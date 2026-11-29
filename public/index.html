@@ -1,0 +1,66 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Leilão FFWS online</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--y:#f7c61a;--k:#14110d;--k2:#201b14;--p:#a24dff;--w:#f6f1e4;--mut:#a79f8a;--ln:#3a3226;color-scheme:dark;box-sizing:border-box}
+*{box-sizing:inherit}body{margin:0;background:var(--k) url(/img/bg.jpg) center/cover fixed;color:var(--w);font:400 16px/1.45 Barlow,system-ui,sans-serif;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;background:rgba(20,17,13,.82);z-index:-1}
+h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;margin:0 0 6px;line-height:1}
+main{max-width:1080px;margin:0 auto;padding:18px}.top{display:flex;align-items:center;gap:14px;margin-bottom:18px}.top img{height:54px}.top h1{font-size:30px}
+.panel{background:var(--k2);border:1px solid var(--ln);border-left:4px solid var(--y);padding:16px;border-radius:6px}
+.row{display:flex;gap:16px;flex-wrap:wrap}.row>*{flex:1 1 300px}
+button,select,input{font:inherit;color:var(--w);background:#2c251a;border:1px solid var(--ln);border-radius:6px;padding:10px 14px}
+button{cursor:pointer;font-weight:600}button:hover:not(:disabled){border-color:var(--y)}button:disabled{opacity:.4;cursor:not-allowed}
+button.go{background:var(--y);color:#14110d;border-color:var(--y);font:800 22px "Barlow Condensed",sans-serif;padding:10px 22px}
+:focus-visible{outline:2px solid var(--p);outline-offset:2px}
+.logos{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin:8px 0}.logos button{padding:6px;aspect-ratio:1}.logos button.on{border-color:var(--y);box-shadow:0 0 0 2px var(--y)}
+.logos img,.tl{width:100%;height:100%;object-fit:contain}
+.card{display:flex;gap:12px;align-items:center;background:#2c251a;border-radius:6px;padding:10px;border-top:3px solid var(--c,var(--y))}
+.card .ph{width:72px;height:72px;border-radius:6px;overflow:hidden;flex:none;background:#14110d}.ph img{width:100%;height:100%;object-fit:cover}
+.av{display:grid;place-items:center;width:100%;height:100%;background:var(--c);color:#14110d;font:800 28px "Barlow Condensed"}
+.card .tl{width:26px;height:26px;flex:none}.card b{display:block;font:800 20px "Barlow Condensed";line-height:1.1}.card small{color:var(--mut)}
+.ri{height:22px;vertical-align:middle}.rt{margin-left:auto;font:800 26px "Barlow Condensed";color:var(--y)}
+.stage{text-align:center;display:grid;gap:12px}.stage .card{font-size:1.3em;justify-content:center}.stage .ph{width:150px;height:150px}.stage b{font-size:34px}
+.price{font:800 84px/1 "Barlow Condensed";color:var(--y)}.bar{height:8px;background:#14110d;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--p)}
+.bids{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.tm{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--ln)}.tm img{width:28px;height:28px;object-fit:contain}.tm span{margin-left:auto;color:var(--y);font-weight:600}.tm.me{color:var(--y)}
+.log{max-height:200px;overflow:auto;color:var(--mut);font-size:14px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+table{width:100%;border-collapse:collapse}td,th{padding:7px 8px;text-align:left;border-bottom:1px solid var(--ln)}td img{width:22px;height:22px;object-fit:contain;vertical-align:middle;margin-right:6px}.num{text-align:right}
+.feed{min-height:120px;font-size:14px}.feed p{margin:3px 0}.win{color:var(--y);font:800 22px "Barlow Condensed"}.stb{height:8px;background:var(--y);border-radius:4px;margin:2px 0 8px}
+</style></head><body><main>
+<div class="top"><img src="/img/theme.webp" alt="Free Fire World Series Brazil 2026"><h1>Leilão FFWS: R$ 100 pra cada técnico</h1></div><div id="v"></div></main>
+<script src="/socket.io/socket.io.js"></script>
+<script>
+const socket=io(),$=s=>document.querySelector(s),RC={BOMBER:"#f59a1b",RIFLER:"#a24dff",RUSHER:"#ff4040",SNIPER:"#3aa7ff",SUPPORT:"#35d07f",COACH:"#f7c61a",ANALISTA:"#d9d2bd"};
+let S=null,LG={},PH={},TM=[],sel="",uname="";
+const ini=n=>n.replace(/[^A-Za-zÀ-ú0-9]/g,"").slice(0,2).toUpperCase(),lg=n=>`<img src="${LG[n]}" alt="">`;
+const filled=t=>t.n,maxBid=t=>t.budget-(6-t.n),elig=(t,i)=>i.k=="p"?t.p.length<5:i.k=="c"?!t.c:!t.a;
+fetch("/api/data").then(r=>r.json()).then(d=>{TM=d.teams;PH=d.photos;LG=Object.fromEntries(TM.map(t=>[t.n,t.logo]));sel=TM[0].n;if(!S)home()});
+socket.on("state",s=>{S=s;({lobby,auction:auc,squad,champ:champ}[s.st])()});
+socket.on("err",m=>alert(m));
+socket.on("disconnect",()=>{$("#v").innerHTML='<div class="panel"><h2>Conexão perdida</h2><p>Recarregue a página e entre na sala de novo.</p></div>'});
+socket.on("feed",({n,ev})=>{const f=$("#fd");if(!f)return;if($("#pm"))$("#pm").disabled=true;let i=0,h="";const t=setInterval(()=>{h+=ev[i++];f.innerHTML=h;if(i>=ev.length)clearInterval(t)},500)});
+const card=i=>{const ph=PH[i.n.toUpperCase()];return`<div class="card" style="--c:${RC[i.role]}"><div class="ph">${i.k=="p"&&ph?`<img src="${ph}" alt="">`:`<span class="av" style="--c:${RC[i.role]}">${ini(i.n)}</span>`}</div><div><b>${i.n}</b><small>${i.k=="p"?`<img class="ri" src="/img/icons/${i.role}.webp" alt=""> ${i.role}`:i.role} · ${i.team}</small></div><span class="rt">${i.r}</span><span class="tl" style="width:26px;height:26px;flex:none">${lg(i.team)}</span></div>`};
+function home(){const q=new URLSearchParams(location.search).get("sala")||"";$("#v").innerHTML=`<div class="panel"><h2>Jogue com a galera</h2><p>Crie uma sala e mande o link, ou entre com o código de uma sala.</p><p><input id="nm" placeholder="Seu nome de técnico" maxlength="18" value="${uname}"></p><p>Escolha seu escudo:</p><div class="logos">${TM.map(t=>`<button data-l="${t.n}" class="${t.n==sel?"on":""}" aria-label="${t.n}"><img src="${t.logo}" alt=""></button>`).join("")}</div>
+<p><button class="go" id="cr">Criar sala</button></p><p><input id="cd" placeholder="Código da sala" maxlength="4" value="${q}" style="text-transform:uppercase;width:150px"> <button id="jn">Entrar na sala</button></p></div>`;
+document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{sel=b.dataset.l;document.querySelectorAll("[data-l]").forEach(x=>x.classList.toggle("on",x==b))});
+const who=()=>({name:uname=$("#nm").value,logo:sel});$("#cr").onclick=()=>socket.emit("create",who());$("#jn").onclick=()=>socket.emit("join",{...who(),code:$("#cd").value})}
+function lobby(){const s=S,n=s.members.length;$("#v").innerHTML=`<div class="row"><div class="panel"><h2>Sala ${s.code}</h2><p>Mande este link para os amigos:<br><input id="lk" readonly value="${location.origin}/?sala=${s.code}" style="width:100%;margin-top:6px"></p><button id="cp">Copiar link</button><h3 style="margin-top:14px">Técnicos na sala (${n})</h3>${s.members.map(m=>`<div class="tm">${lg(m.logo)}${m.name}${m.host?"<small>líder</small>":""}</div>`).join("")}</div>
+<div class="panel"><h3>Configuração</h3>${s.host?`<p><label>Total de técnicos (quem faltar vira bot) <select id="tt">${Array.from({length:14-n+1},(_,i)=>n+i).map(x=>`<option ${x==s.cfg.total?"selected":""}>${x}</option>`).join("")}</select></label></p><button class="go" id="st">Começar leilão</button>`:`<p>Total: ${s.cfg.total} técnicos (${s.cfg.total-n} bots).</p><p>Aguardando o líder começar o leilão…</p>`}</div></div>`;
+$("#cp").onclick=()=>{$("#lk").select();navigator.clipboard&&navigator.clipboard.writeText($("#lk").value)};if(s.host){$("#tt").onchange=e=>socket.emit("cfg",{total:+e.target.value});$("#st").onclick=()=>socket.emit("start")}}
+let t0=0;function auc(){const s=S,c=s.cur,me=s.teams[s.me];t0=Date.now();let h=`<div class="row"><div class="panel stage"><h3>${c?`Item ${s.idx} de ${s.n}`:"Próximo item…"}</h3>`;
+if(c){const it=c.it,by=c.by!=null?s.teams[c.by]:null,mine=c.by==s.me,ps=c.pass.includes(s.me),ok=elig(me,it)&&!mine&&!ps;h+=card(it)+`<div class="price">R$ ${c.bid}</div><div>${by?`Maior lance: <b>${by.name}</b>`:"Sem lances ainda"}</div><div class="bar"><i id="tb"></i></div><div>Tempo: <b id="ts"></b>s</div><div class="bids">${[1,2,5,10].map(k=>`<button data-b="${c.bid+k}" ${!ok||c.bid+k>maxBid(me)?"disabled":""}>+${k}</button>`).join("")}<button id="pp" ${!ok?"disabled":""}>${ps?"Você pulou":"Pular"}</button></div>${elig(me,it)?"":"<small>Você já tem essa vaga preenchida.</small>"}`}
+h+=`</div><div class="panel"><h3>Técnicos</h3>${s.teams.map(t=>`<div class="tm ${t.id==s.me?"me":""}">${lg(t.logo)}${t.name}${t.bot?"":"<small> · humano</small>"}<small>${t.n}/7${c&&c.pass.includes(t.id)?" · pulou":""}</small><span>R$ ${t.budget}</span></div>`).join("")}<h3 style="margin-top:14px">Vendas</h3><div class="log">${s.log.map(l=>`<div>${l}</div>`).join("")}</div></div></div>`;
+$("#v").innerHTML=h;document.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>socket.emit("bid",+b.dataset.b));if($("#pp"))$("#pp").onclick=()=>socket.emit("pass")}
+setInterval(()=>{if(S&&S.st=="auction"&&S.cur&&$("#tb")){const l=Math.max(0,S.cur.left-(Date.now()-t0));$("#tb").style.width=Math.min(100,l/100)+"%";$("#ts").textContent=Math.ceil(l/1000)}},100);
+function squad(){const s=S,me=s.teams[s.me],r=[...s.teams].sort((a,b)=>b.s-a.s),mx=r[0].s,N=s.teams.length;
+$("#v").innerHTML=`<div class="row"><div class="panel"><h2>${me.name}: força ${me.s}</h2><p>Clique em um titular para trocá-lo com o reserva. Funções variadas dão bônus.</p><div class="grid">${me.p.map((p,i)=>`<div><small>${i<4?"Titular":"Reserva"}</small><div ${i<4&&me.p[4]?`data-s="${i}" style="cursor:pointer"`:""}>${card(p)}</div></div>`).join("")}${me.c?`<div><small>Coach</small>${card(me.c)}</div>`:""}${me.a?`<div><small>Analista</small>${card(me.a)}</div>`:""}</div></div>
+<div class="panel"><h3>Força dos esquadrões</h3>${r.map(t=>`<div class="tm ${t.id==s.me?"me":""}">${lg(t.logo)}${t.name}<span>${t.s}</span></div><div class="stb" style="width:${mx>60?(t.s-60)/(mx-60)*100:100}%"></div>`).join("")}
+${s.host?`<p><label>Formato <select id="fm">${[["liga","Pontos corridos",2],["copa","Mata-mata",2],["misto","Pontos corridos + mata-mata (estilo FFCM)",4]].map(([v,n,m])=>`<option value="${v}" ${N<m?"disabled":""}>${n}</option>`).join("")}</select></label></p><button class="go" id="gc" ${N<2?"disabled":""}>Começar campeonato</button>`:"<p>Aguardando o líder escolher o formato…</p>"}</div></div>`;
+document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>socket.emit("swap",+b.dataset.s));if(s.host)$("#gc").onclick=()=>socket.emit("champ",$("#fm").value)}
+function champ(){const s=S,c=s.ch,done=c.si>=c.S.length,T=c.T,nm=id=>s.teams[id].name,rk=ids=>ids.slice().sort((x,y)=>T[y].p-T[x].p||(T[y].rw-T[y].rl)-(T[x].rw-T[x].rl));
+const tb=ids=>`<table><tr><th>#</th><th>Técnico</th><th class="num">Pts</th><th class="num">V-D</th><th class="num">Rounds</th></tr>${rk(ids).map((id,i)=>`<tr class="${id==s.me?"me":""}"><td>${i+1}</td><td>${lg(s.teams[id].logo)}${nm(id)}</td><td class="num">${T[id].p}</td><td class="num">${T[id].sw}-${T[id].sl}</td><td class="num">${T[id].rw}-${T[id].rl}</td></tr>`).join("")}</table>`;
+$("#v").innerHTML=`<div class="row"><div class="panel"><h2>${{liga:"Pontos corridos",copa:"Mata-mata",misto:"Pontos corridos + mata-mata"}[c.fmt]}</h2><small>Clash Squad 4v4: 11 rounds por mapa (vence quem fizer 6). Mapas sem repetir: Bermuda, Kalahari, Nexterra e Solara. Grupos em BO3, semis e final em BO5.</small>${c.fmt=="copa"?"":c.gr.map((x,i)=>(c.gr.length>1?`<h3>Grupo ${"AB"[i]}</h3>`:"")+tb(x)).join("")}${c.hist.map(h=>`<h3>${h.n}</h3>${h.ev.join("")}`).join("")}</div>
+<div class="panel"><h3>${done?"Campeonato encerrado":c.S[c.si]}</h3><div class="feed" id="fd">${c.last?c.last.ev.join(""):""}</div>${done?`<p class="win">${c.champ==s.me?"Você é o campeão!":"Campeão: "+nm(c.champ)} ${lg(s.teams[c.champ].logo)}</p>${s.host?'<button class="go" id="nw">Voltar ao lobby</button>':""}`:s.host?`<button class="go" id="pm" ${c.busy?"disabled":""}>Simular: ${c.S[c.si]}</button>`:"<p>Aguardando o líder simular a próxima fase…</p>"}</div></div>`;
+if($("#nw"))$("#nw").onclick=()=>socket.emit("again");if($("#pm"))$("#pm").onclick=()=>socket.emit("play")}
+</script></body></html>

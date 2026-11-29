@@ -1,0 +1,619 @@
+{
+ "teams": [
+  {
+   "n": "LOUD SNICKERS",
+   "s": "LOUD",
+   "logo": "/img/logos/loud-snickers.webp"
+  },
+  {
+   "n": "LOS",
+   "s": "LOS",
+   "logo": "/img/logos/los.webp"
+  },
+  {
+   "n": "FLUXO W7M",
+   "s": "FX",
+   "logo": "/img/logos/fluxo-w7m.webp"
+  },
+  {
+   "n": "AFROGAMES",
+   "s": "AFG",
+   "logo": "/img/logos/afrogames.webp"
+  },
+  {
+   "n": "INFLUENCE RAGE",
+   "s": "INF",
+   "logo": "/img/logos/influence-rage.webp"
+  },
+  {
+   "n": "CIVIS",
+   "s": "CTZ",
+   "logo": "/img/logos/civis.webp"
+  },
+  {
+   "n": "LOOPS",
+   "s": "LPS",
+   "logo": "/img/logos/loops.webp"
+  },
+  {
+   "n": "RISE GAMING",
+   "s": "RISE",
+   "logo": "/img/logos/rise-gaming.webp"
+  },
+  {
+   "n": "RUSH GAMING",
+   "s": "RUSH",
+   "logo": "/img/logos/rush-gaming.webp"
+  },
+  {
+   "n": "CPT VOX",
+   "s": "CPX",
+   "logo": "/img/logos/cpt-vox.webp"
+  },
+  {
+   "n": "SX TET",
+   "s": "SX",
+   "logo": "/img/logos/sx-tet.webp"
+  },
+  {
+   "n": "TEAM SOLID",
+   "s": "TS",
+   "logo": "/img/logos/team-solid.webp"
+  },
+  {
+   "n": "ALPHA7",
+   "s": "A7",
+   "logo": "/img/logos/alpha7.webp"
+  },
+  {
+   "n": "INTZ",
+   "s": "INTZ",
+   "logo": "/img/logos/intz.webp"
+  }
+ ],
+ "players": [
+  {
+   "n": "NEYWP",
+   "team": "CIVIS",
+   "role": "SNIPER",
+   "r": 93
+  },
+  {
+   "n": "HENRY10",
+   "team": "CIVIS",
+   "role": "RUSHER",
+   "r": 87
+  },
+  {
+   "n": "SOARESXJ",
+   "team": "CIVIS",
+   "role": "RUSHER",
+   "r": 80
+  },
+  {
+   "n": "HUGO7",
+   "team": "CIVIS",
+   "role": "RUSHER",
+   "r": 77
+  },
+  {
+   "n": "DESTROI7",
+   "team": "CIVIS",
+   "role": "BOMBER",
+   "r": 89
+  },
+  {
+   "n": "IGOR7",
+   "team": "INFLUENCE RAGE",
+   "role": "SNIPER",
+   "r": 84
+  },
+  {
+   "n": "NEPOIGN",
+   "team": "INFLUENCE RAGE",
+   "role": "RUSHER",
+   "r": 95
+  },
+  {
+   "n": "LYON",
+   "team": "INFLUENCE RAGE",
+   "role": "RUSHER",
+   "r": 97
+  },
+  {
+   "n": "SASKITO!",
+   "team": "INFLUENCE RAGE",
+   "role": "SUPPORT",
+   "r": 79
+  },
+  {
+   "n": "LIPPE!",
+   "team": "INFLUENCE RAGE",
+   "role": "BOMBER",
+   "r": 76
+  },
+  {
+   "n": "JOÃO7",
+   "team": "INTZ",
+   "role": "RUSHER",
+   "r": 97
+  },
+  {
+   "n": "KAUÁXP",
+   "team": "INTZ",
+   "role": "RUSHER",
+   "r": 80
+  },
+  {
+   "n": "HONEYZL",
+   "team": "INTZ",
+   "role": "SUPPORT",
+   "r": 76
+  },
+  {
+   "n": "GUS",
+   "team": "INTZ",
+   "role": "BOMBER",
+   "r": 86
+  },
+  {
+   "n": "DRAXX7",
+   "team": "LOOPS",
+   "role": "RUSHER",
+   "r": 97
+  },
+  {
+   "n": "VITIN9",
+   "team": "LOOPS",
+   "role": "RUSHER",
+   "r": 88
+  },
+  {
+   "n": "IGUINMVP",
+   "team": "LOOPS",
+   "role": "RUSHER",
+   "r": 97
+  },
+  {
+   "n": "LUAN7",
+   "team": "LOOPS",
+   "role": "RUSHER",
+   "r": 90
+  },
+  {
+   "n": "PÃO7",
+   "team": "LOOPS",
+   "role": "SUPPORT",
+   "r": 88
+  },
+  {
+   "n": "STARK10",
+   "team": "LOOPS",
+   "role": "BOMBER",
+   "r": 86
+  },
+  {
+   "n": "BUTZIN",
+   "team": "FLUXO W7M",
+   "role": "RUSHER",
+   "r": 87
+  },
+  {
+   "n": "MT7",
+   "team": "FLUXO W7M",
+   "role": "SNIPER",
+   "r": 83
+  },
+  {
+   "n": "GIUH",
+   "team": "FLUXO W7M",
+   "role": "RUSHER",
+   "r": 92
+  },
+  {
+   "n": "PROXX7",
+   "team": "FLUXO W7M",
+   "role": "RUSHER",
+   "r": 87
+  },
+  {
+   "n": "BOPS",
+   "team": "FLUXO W7M",
+   "role": "BOMBER",
+   "r": 75
+  },
+  {
+   "n": "PETER",
+   "team": "AFROGAMES",
+   "role": "RUSHER",
+   "r": 81
+  },
+  {
+   "n": "DNSETZZ",
+   "team": "AFROGAMES",
+   "role": "RUSHER",
+   "r": 92
+  },
+  {
+   "n": "NIELFFX",
+   "team": "AFROGAMES",
+   "role": "BOMBER",
+   "r": 75
+  },
+  {
+   "n": "BRABOXX7",
+   "team": "AFROGAMES",
+   "role": "RUSHER",
+   "r": 85
+  },
+  {
+   "n": "SANT10$",
+   "team": "AFROGAMES",
+   "role": "SUPPORT",
+   "r": 87
+  },
+  {
+   "n": "GBZINN7$",
+   "team": "AFROGAMES",
+   "role": "SNIPER",
+   "r": 94
+  },
+  {
+   "n": "LC777!",
+   "team": "ALPHA7",
+   "role": "RUSHER",
+   "r": 90
+  },
+  {
+   "n": "JNMVP7",
+   "team": "ALPHA7",
+   "role": "SUPPORT",
+   "r": 88
+  },
+  {
+   "n": "BRISA7",
+   "team": "ALPHA7",
+   "role": "RUSHER",
+   "r": 76
+  },
+  {
+   "n": "MITOMVP",
+   "team": "ALPHA7",
+   "role": "RUSHER",
+   "r": 96
+  },
+  {
+   "n": "SAM7",
+   "team": "ALPHA7",
+   "role": "BOMBER",
+   "r": 84
+  },
+  {
+   "n": "ÂNGELO7",
+   "team": "CPT VOX",
+   "role": "BOMBER",
+   "r": 87
+  },
+  {
+   "n": "GBTREM22",
+   "team": "CPT VOX",
+   "role": "SNIPER",
+   "r": 89
+  },
+  {
+   "n": "BAD9",
+   "team": "CPT VOX",
+   "role": "RUSHER",
+   "r": 78
+  },
+  {
+   "n": "TREVOR9",
+   "team": "CPT VOX",
+   "role": "RUSHER",
+   "r": 88
+  },
+  {
+   "n": "GENERAL!",
+   "team": "LOS",
+   "role": "RUSHER",
+   "r": 89
+  },
+  {
+   "n": "YAGO",
+   "team": "LOS",
+   "role": "SNIPER",
+   "r": 97
+  },
+  {
+   "n": "RAONE7",
+   "team": "LOS",
+   "role": "BOMBER",
+   "r": 94
+  },
+  {
+   "n": "MTSEXY.",
+   "team": "LOS",
+   "role": "RUSHER",
+   "r": 76
+  },
+  {
+   "n": "RIGBY245",
+   "team": "LOS",
+   "role": "RUSHER",
+   "r": 93
+  },
+  {
+   "n": "GUAXA",
+   "team": "LOUD SNICKERS",
+   "role": "SNIPER",
+   "r": 97
+  },
+  {
+   "n": "TRAP",
+   "team": "LOUD SNICKERS",
+   "role": "BOMBER",
+   "r": 87
+  },
+  {
+   "n": "BZP",
+   "team": "LOUD SNICKERS",
+   "role": "SUPPORT",
+   "r": 76
+  },
+  {
+   "n": "HAK",
+   "team": "LOUD SNICKERS",
+   "role": "SUPPORT",
+   "r": 86
+  },
+  {
+   "n": "NICKZ",
+   "team": "LOUD SNICKERS",
+   "role": "RUSHER",
+   "r": 79
+  },
+  {
+   "n": "ERICK11",
+   "team": "RISE GAMING",
+   "role": "RUSHER",
+   "r": 82
+  },
+  {
+   "n": "NANDOX",
+   "team": "RISE GAMING",
+   "role": "BOMBER",
+   "r": 76
+  },
+  {
+   "n": "KAKAZK",
+   "team": "RISE GAMING",
+   "role": "SUPPORT",
+   "r": 80
+  },
+  {
+   "n": "MALA",
+   "team": "RISE GAMING",
+   "role": "RUSHER",
+   "r": 80
+  },
+  {
+   "n": "PROZIN",
+   "team": "RUSH GAMING",
+   "role": "BOMBER",
+   "r": 81
+  },
+  {
+   "n": "GUIMERLQ",
+   "team": "RUSH GAMING",
+   "role": "RUSHER",
+   "r": 93
+  },
+  {
+   "n": "ERICKING",
+   "team": "RUSH GAMING",
+   "role": "SNIPER",
+   "r": 85
+  },
+  {
+   "n": "MITINX",
+   "team": "RUSH GAMING",
+   "role": "RUSHER",
+   "r": 80
+  },
+  {
+   "n": "BLACK02",
+   "team": "RUSH GAMING",
+   "role": "RUSHER",
+   "r": 85
+  },
+  {
+   "n": "NIKEBOY",
+   "team": "SX TET",
+   "role": "SUPPORT",
+   "r": 73
+  },
+  {
+   "n": "ISACKSR",
+   "team": "SX TET",
+   "role": "BOMBER",
+   "r": 75
+  },
+  {
+   "n": "FURIAZZ7",
+   "team": "SX TET",
+   "role": "RUSHER",
+   "r": 92
+  },
+  {
+   "n": "YATO7",
+   "team": "SX TET",
+   "role": "RUSHER",
+   "r": 96
+  },
+  {
+   "n": "REDXZZZ",
+   "team": "SX TET",
+   "role": "RUSHER",
+   "r": 85
+  },
+  {
+   "n": "WLIU",
+   "team": "SX TET",
+   "role": "BOMBER",
+   "r": 76
+  },
+  {
+   "n": "VITINXP",
+   "team": "TEAM SOLID",
+   "role": "BOMBER",
+   "r": 87
+  },
+  {
+   "n": "BYTE333",
+   "team": "TEAM SOLID",
+   "role": "RUSHER",
+   "r": 78
+  },
+  {
+   "n": "PITBULL",
+   "team": "TEAM SOLID",
+   "role": "RUSHER",
+   "r": 85
+  },
+  {
+   "n": "MOTOVEA",
+   "team": "TEAM SOLID",
+   "role": "SNIPER",
+   "r": 87
+  }
+ ],
+ "coaches": [
+  {
+   "n": "KYM",
+   "team": "CIVIS",
+   "r": 93
+  },
+  {
+   "n": "WF9",
+   "team": "INFLUENCE RAGE",
+   "r": 77
+  },
+  {
+   "n": "CAPGUI",
+   "team": "INTZ",
+   "r": 87
+  },
+  {
+   "n": "LUUKING",
+   "team": "FLUXO W7M",
+   "r": 86
+  },
+  {
+   "n": "JOKER",
+   "team": "LOUD SNICKERS",
+   "r": 89
+  },
+  {
+   "n": "LIPÃO",
+   "team": "LOS",
+   "r": 93
+  },
+  {
+   "n": "ABREU",
+   "team": "RISE GAMING",
+   "r": 92
+  },
+  {
+   "n": "BRYANK1NG",
+   "team": "CPT VOX",
+   "r": 92
+  },
+  {
+   "n": "AZAY",
+   "team": "AFROGAMES",
+   "r": 90
+  },
+  {
+   "n": "PUTSGRILO",
+   "team": "TEAM SOLID",
+   "r": 80
+  },
+  {
+   "n": "QUEIROZ",
+   "team": "ALPHA7",
+   "r": 76
+  },
+  {
+   "n": "JOÃO PEDRO",
+   "team": "SX TET",
+   "r": 76
+  },
+  {
+   "n": "RIBAS",
+   "team": "RUSH GAMING",
+   "r": 93
+  },
+  {
+   "n": "NINJA",
+   "team": "LOOPS",
+   "r": 72
+  }
+ ],
+ "analysts": [
+  {
+   "n": "PEDRO",
+   "team": "INFLUENCE RAGE",
+   "r": 80
+  },
+  {
+   "n": "PEREIRA",
+   "team": "INTZ",
+   "r": 81
+  },
+  {
+   "n": "RENAN",
+   "team": "FLUXO W7M",
+   "r": 78
+  },
+  {
+   "n": "JHAN",
+   "team": "LOUD SNICKERS",
+   "r": 83
+  },
+  {
+   "n": "JAYA",
+   "team": "LOS",
+   "r": 88
+  },
+  {
+   "n": "KING9",
+   "team": "RISE GAMING",
+   "r": 77
+  },
+  {
+   "n": "NINJA",
+   "team": "AFROGAMES",
+   "r": 77
+  },
+  {
+   "n": "CORREIA",
+   "team": "TEAM SOLID",
+   "r": 70
+  },
+  {
+   "n": "FRANK7",
+   "team": "ALPHA7",
+   "r": 82
+  },
+  {
+   "n": "SANTOS",
+   "team": "SX TET",
+   "r": 82
+  },
+  {
+   "n": "C9",
+   "team": "RUSH GAMING",
+   "r": 89
+  }
+ ]
+}
