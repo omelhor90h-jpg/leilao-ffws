@@ -4,9 +4,12 @@ const { Server } = require("socket.io");
 const D = require("./data.json"), PUB = path.join(__dirname, "public");
 const app = express(), srv = http.createServer(app), io = new Server(srv);
 app.use(express.static(PUB));
-app.get("/api/data", (q, r) => { // fotos: basta colocar NOME.png em public/photos
-  const photos = {};
-  try { fs.readdirSync(path.join(PUB, "photos")).forEach(f => { if (/\.(png|jpe?g|webp)$/i.test(f)) photos[path.parse(f).name.toUpperCase()] = "/photos/" + encodeURIComponent(f); }); } catch {}
+const nz = s => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+app.get("/api/data", (q, r) => { // fotos: public/photos/{jogadores,coaches,analistas}/NOME.png (acentos e símbolos não importam)
+  const photos = { p: {}, c: {}, a: {} };
+  for (const [k, dir] of [["p", "jogadores"], ["c", "coaches"], ["a", "analistas"]]) {
+    try { fs.readdirSync(path.join(PUB, "photos", dir)).forEach(f => { if (/\.(png|jpe?g|webp)$/i.test(f)) photos[k][nz(path.parse(f).name)] = `/photos/${dir}/${encodeURIComponent(f)}`; }); } catch {}
+  }
   r.json({ teams: D.teams, photos });
 });
 
@@ -32,7 +35,7 @@ function view(r, m) {
     o.cur = c && { it: c.it, bid: c.bid, by: c.by ? c.by.id : null, left: Math.max(0, c.end - Date.now()), pass: [...c.pass] };
     o.idx = r.idx; o.n = r.queue.length; o.log = r.log.slice(0, 12);
   }
-  if (r.st == "champ") { const c = r.ch; o.ch = { fmt: c.fmt, gr: c.gr, T: c.T, hist: c.hist, last: c.last, S: c.S.map(s => s.n), si: c.si, champ: c.si >= c.S.length ? champion(r) : null, busy: c.busy }; }
+  if (r.st == "champ") { const c = r.ch; o.ch = { mode: c.mode || "4v4", q: c.q, auto: c.auto, fmt: c.fmt, gr: c.gr, T: c.T, hist: c.hist, last: c.last, S: c.S.map(s => s.n), si: c.si, champ: c.si >= c.S.length ? champion(r) : null, busy: c.busy }; }
   return o;
 }
 const push = r => r.members.forEach(m => io.to(m.sid).emit("state", view(r, m)));
@@ -129,11 +132,43 @@ function series(r, a, b, bo) {
   }
   return { wa, wb, ta, tb, gs };
 }
-function champion(r) { const c = r.ch, l = c.S[c.S.length - 1].gs; return c.fmt == "liga" ? rank(c, c.gr[0])[0] : c.W[l[l.length - 1].id]; }
+// ---------- mapa aberto (battle royale) ----------
+const PTS = [12, 9, 8, 7, 6, 5, 4, 3, 2, 1]; // 11º e 12º valem 0; cada abate vale 1
+const brRank = c => Object.keys(c.T).map(Number).sort((x, y) => c.T[y].p - c.T[x].p || c.T[y].w - c.T[x].w || c.T[y].k - c.T[x].k);
+function mkBR(r, fmt, q) { // fmt: "pc" = pontos corridos (q quedas) | "cr" = Champion Rush (quedas infinitas)
+  const c = { mode: "br", fmt, q, si: 0, hist: [], last: null, gr: [], T: {}, busy: 0, win: null, S: [] };
+  r.teams.forEach(t => c.T[t.id] = { p: 0, k: 0, w: 0, act: 0 });
+  for (let i = 0; i < (fmt == "pc" ? q : 1); i++) c.S.push({ n: `Queda ${i + 1}` });
+  return c;
+}
+function queda(r, c) {
+  const n = c.si + 1, left = r.teams.map(t => ({ t, p: str(t) * (.8 + Math.random() * .4) })).sort((a, b) => a.p - b.p), N = left.length, ev = [], pl = {}, kills = {};
+  r.teams.forEach(t => kills[t.id] = 0);
+  for (let i = 0; i < N - 1; i++) {
+    const v = left.shift(), tot = left.reduce((s, x) => s + x.p, 0); let z = Math.random() * tot;
+    const k = left.find(x => (z -= x.p) < 0) || left[0], kn = 2 + Math.floor(Math.random() * 3);
+    kills[k.t.id] += kn; pl[v.t.id] = N - i;
+    ev.push(`<p><b>${nm(r, k.t.id)}</b> eliminou ${nm(r, v.t.id)} (+${kn} abates). Restam ${N - i - 1}.</p>`);
+  }
+  const w = left[0].t; pl[w.id] = 1; kills[w.id] += 2 + Math.floor(Math.random() * 3);
+  const rush = c.fmt == "cr" && c.T[w.id].act > 0; // só vence quem ativou em uma queda anterior
+  r.teams.forEach(t => { const x = c.T[t.id]; x.p += (PTS[pl[t.id] - 1] || 0) + kills[t.id]; x.k += kills[t.id]; if (pl[t.id] == 1) x.w++; });
+  ev.push(`<p class="win">BOOYAH! ${w.name}</p>`);
+  if (c.fmt == "cr") {
+    if (rush) { c.win = w.id; ev.push(`<p class="win">${w.name} venceu o Champion Rush na queda ${n}!</p>`); }
+    else {
+      r.teams.forEach(t => { const x = c.T[t.id]; if (!x.act && x.p >= 110) { x.act = n; ev.push(`<p class="win">${t.name} ativou o Champion Rush na queda ${n} (${x.p} pts) e só pode vencer a partir da queda ${n + 1}.</p>`); } });
+      if (n >= 60) c.win = brRank(c)[0]; // trava de segurança
+    }
+    if (c.win == null && c.si + 1 >= c.S.length) c.S.push({ n: `Queda ${n + 1}` });
+  }
+  return ev;
+}
+function champion(r) { const c = r.ch; if (c.mode == "br") return c.fmt == "cr" ? c.win : brRank(c)[0]; const l = c.S[c.S.length - 1].gs; return c.fmt == "liga" ? rank(c, c.gr[0])[0] : c.W[l[l.length - 1].id]; }
 function play(r) {
   const c = r.ch; if (c.busy || c.si >= c.S.length) return; c.busy = 1;
-  const s = c.S[c.si], ev = [];
-  s.gs.forEach(x => {
+  const s = c.S[c.si], ev = c.mode == "br" ? queda(r, c) : [];
+  (s.gs || []).forEach(x => {
     const a = res(c, x.a), b = res(c, x.b);
     if (a == null || b == null) { const w = a ?? b; c.W[x.id] = w; ev.push(`<p>${nm(r, w)} avança direto (folga)</p>`); return; }
     const q = series(r, a, b, x.bo), w = q.wa > q.wb ? a : b, l = w == a ? b : a;
@@ -142,7 +177,7 @@ function play(r) {
     ev.push(`<p><b>${nm(r, a)}</b> ${q.wa} x ${q.wb} <b>${nm(r, b)}</b><br><small>${q.gs.join(" · ")} (BO${x.bo})</small></p>`);
   });
   io.to(r.code).emit("feed", { n: s.n, ev });
-  setTimeout(() => { if (!rooms[r.code] || r.ch != c) return; if (c.last) c.hist.unshift(c.last); c.last = { n: s.n, ev }; c.si++; c.busy = 0; push(r); }, ev.length * 500 + 900);
+  setTimeout(() => { if (!rooms[r.code] || r.ch != c) return; if (c.last) c.hist.unshift(c.last); c.last = { n: s.n, ev }; c.si++; c.busy = 0; push(r); if (c.auto && c.si < c.S.length) play(r); }, ev.length * 500 + 900);
 }
 
 // ---------- conexões ----------
@@ -177,11 +212,14 @@ io.on("connection", s => {
     if (r.st != "auction" || !c || !t || c.by == t) return; c.pass.add(t.id); push(r);
   });
   s.on("swap", i => { const x = ctx(); if (!x || x.r.st != "squad") return; const t = x.r.teams[x.m.tid]; i = +i; if (t && i >= 0 && i < 4 && t.p[4]) { [t.p[i], t.p[4]] = [t.p[4], t.p[i]]; push(x.r); } });
-  s.on("champ", fmt => {
+  s.on("champ", o => {
     const r = host(); if (!r || r.st != "squad") return; const N = r.teams.length;
-    if (!(fmt == "misto" ? N >= 4 : (fmt == "liga" || fmt == "copa") && N >= 2)) return s.emit("err", "Formato indisponível para esse número de técnicos.");
-    r.ch = mkChamp(r, fmt); r.st = "champ"; push(r);
+    const { mode = "4v4", fmt, q } = typeof o == "string" ? { fmt: o } : o || {};
+    const ok = mode == "br" ? (fmt == "pc" || fmt == "cr") && N >= 2 : fmt == "misto" ? N >= 4 : (fmt == "liga" || fmt == "copa") && N >= 2;
+    if (!ok) return s.emit("err", "Formato indisponível para esse número de técnicos.");
+    r.ch = mode == "br" ? mkBR(r, fmt, [4, 6, 8, 12].includes(+q) ? +q : 6) : mkChamp(r, fmt); r.st = "champ"; push(r);
   });
+  s.on("auto", () => { const r = host(); if (r && r.st == "champ") { r.ch.auto = 1; play(r); } });
   s.on("play", () => { const r = host(); if (r && r.st == "champ") play(r); });
   s.on("again", () => { const r = host(); if (!r) return; clearInterval(r.iv); clearTimeout(r.to); r.st = "lobby"; r.teams = []; r.ch = null; r.members.forEach(m => delete m.tid); push(r); });
   s.on("disconnect", () => {

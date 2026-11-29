@@ -1,5 +1,5 @@
-Coloque aqui as fotos dos jogadores, com o nome do jogador como nome do arquivo.
-Exemplos: NEYWP.png, HENRY10.png, JOAO7.webp (a lista completa está no data.json, campo "n").
-Formatos aceitos: png, jpg, jpeg e webp. Fotos quadradas de uns 300x300 px ficam leves e bonitas.
-Se um jogador não tiver foto, o jogo mostra um avatar com as iniciais.
-Reinicie o servidor (ou faça um novo deploy) depois de adicionar as fotos.
+Fotos separadas por categoria:
+  jogadores/  coaches/  analistas/
+Coloque NOME.png (ou .jpg/.webp) com o mesmo nome do jogo. Acentos, pontos e símbolos são ignorados
+(JOÃO7.png vale para JOAO7). Fotos quadradas de uns 300x300 px ficam leves.
+Sem foto, o jogo mostra um avatar com as iniciais. Reinicie o servidor depois de adicionar fotos.

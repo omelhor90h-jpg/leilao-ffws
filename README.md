@@ -25,6 +25,15 @@ Mande o endereço público que aparecer.
 Railway e Fly.io funcionam de forma parecida. Planos e preços mudam, então confira as condições atuais. Em planos gratuitos o servidor
 pode "dormir" sem uso e demorar alguns segundos para acordar. Importante: as salas ficam na memória, então reiniciar o servidor apaga as salas.
 
+## Modos de campeonato
+**4v4 (Clash Squad)**: 11 rounds por mapa (vence quem fizer 6). Formatos: pontos corridos, mata-mata ou pontos corridos + mata-mata (estilo FFCM; com 8 técnicos usa a chave oficial upper/lower).
+
+**Mapa aberto (battle royale)**: pontuação por queda: kill = 1 ponto; booyah 12; 2º 9; 3º 8; 4º 7; 5º 6; 6º 5; 7º 4; 8º 3; 9º 2; 10º 1; 11º e 12º 0.
+- *Pontos corridos*: número fixo de quedas (4, 6, 8 ou 12). Vence quem somar mais pontos (desempate: booyahs, depois abates).
+- *Champion Rush*: quedas sem limite. Com 110 pontos o time ativa o Champion Rush, e só vence se der booyah em uma queda **depois** da queda em que ativou (ativou na queda 7, só pode vencer da queda 8 em diante).
+
+O líder pode simular fase por fase ou clicar em **Simular até o fim**.
+
 ## Como jogar
 1. Uma pessoa escolhe nome e escudo e clica em **Criar sala**. Copie o link e mande no grupo.
 2. Os amigos abrem o link, escolhem nome e escudo e entram. O líder define o total de técnicos e começa o leilão.
@@ -32,7 +41,7 @@ pode "dormir" sem uso e demorar alguns segundos para acordar. Importante: as sal
 4. No esquadrão, troque titular e reserva. O líder escolhe o formato e simula as fases.
 
 ## Fotos e dados
-- Fotos: coloque `NOME.png` em `public/photos` (veja `public/photos/LEIA-ME.txt`).
+- Fotos: já incluídas em `public/photos/{jogadores,coaches,analistas}`. Para trocar ou adicionar, use `NOME.png` na pasta certa (veja `public/photos/LEIA-ME.txt`).
 - Jogadores, times, coaches e analistas ficam em `data.json` (as notas são provisórias, edite o campo `r`).
 - Outros temas (LATAM, SEA, Lendas): basta criar mais listas no mesmo formato e adaptar o `server.js`.
 
@@ -40,4 +49,3 @@ pode "dormir" sem uso e demorar alguns segundos para acordar. Importante: as sal
 - O servidor valida tudo (lances, saldo, vagas), então não dá para trapacear pelo navegador.
 - Se alguém sair no meio da partida, o time dele vira bot e o jogo continua.
 - Logos, artes da FFWS e fotos de jogadores pertencem aos respectivos donos. Para uso público, peça autorização.
-"# leilao-ffws" 
