@@ -14,7 +14,7 @@ app.get("/api/data", (q, r) => { // fotos: public/photos/<tema>/{jogadores,coach
       try { fs.readdirSync(path.join(PUB, "photos", id, dir)).forEach(f => { if (/\.(png|jpe?g|webp)$/i.test(f)) photos[id][k][nz(path.parse(f).name)] = `/photos/${id}/${dir}/${encodeURIComponent(f)}`; }); } catch {}
     }
   }
-  r.json({ themes: THEMES, teams: Object.fromEntries(Object.entries(DATA).map(([id, d]) => [id, d.teams])), photos });
+  r.json({ themes: THEMES, teams: Object.fromEntries(Object.entries(DATA).map(([id, d]) => [id, d.teams])), photos, catalog: Object.fromEntries(Object.entries(DATA).map(([id,d])=>[id, [["p",d.players],["c",d.coaches],["a",d.analysts]].flatMap(([k,items])=>items.map(({n,team,role,fl})=>({n,team,k,role:role||(k==="c"?"COACH":"ANALISTA"),fl}))) ])) });
 });
 
 const MAPS = ["Bermuda", "Kalahari", "Nexterra", "Solara"], rooms = {}, MAXT = 14;
@@ -214,10 +214,11 @@ io.on("connection", s => {
   const ctx = () => { const r = rooms[s.data.room]; return r && { r, m: r.members.find(x => x.sid == s.id) }; };
   const host = () => { const x = ctx(); return x && x.r.host == s.id ? x.r : null; };
   const enter = (r, name) => {
-    const m = { sid: s.id, name: clean(name) || "Técnico", ready: false }; m.logo = freeLogo(r, m);
+    const m = { token: require("crypto").randomBytes(32).toString("hex"), sid: s.id, name: clean(name) || "Técnico", ready: false }; m.logo = freeLogo(r, m);
     r.members.push(m); r.cfg.total = Math.max(r.cfg.total, r.members.length);
-    s.join(r.code); s.data.room = r.code; push(r);
+    s.join(r.code); s.data.room = r.code; s.emit("session", {code:r.code,token:m.token}); push(r);
   };
+  s.on("resume", ({code,token}={})=>{const r=rooms[code], m=r&&r.members.find(x=>x.token===token);if(!m||typeof token!=="string")return s.emit("resumeFailed");const old=m.sid;clearTimeout(m.grace);m.sid=s.id;if(r.host===old)r.host=s.id;const t=r.teams[m.tid];if(t)t.sid=s.id;s.join(r.code);s.data.room=r.code;push(r);});
   s.on("list", () => s.emit("rooms", listOpen()));
   s.emit("notice", siteNotice);
   s.on("adminLogin", password => { s.data.admin = !!adminPassword && typeof password === "string" && password === adminPassword; s.emit("adminResult", s.data.admin); });
@@ -305,11 +306,13 @@ io.on("connection", s => {
   s.on("again", () => { const r = host(); if (!r) return; clearInterval(r.iv); clearTimeout(r.to); r.st = "lobby"; r.teams = []; r.ch = null; r.offers = []; r.members.forEach(m => { delete m.tid; m.ready = false; }); push(r); });
   s.on("disconnect", () => {
     const x = ctx(); if (!x) return; const { r, m } = x;
+    if(!m)return; const old=s.id; m.grace=setTimeout(()=>{if(m.sid!==old)return;
     r.members = r.members.filter(y => y != m);
     const t = r.teams[m.tid]; if (t) { t.sid = null; t.greed = .65 + Math.random() * .7; } // vira bot e o jogo continua
     if (!r.members.length) { clearInterval(r.iv); clearTimeout(r.to); delete rooms[r.code]; return; }
     if (r.host == s.id) r.host = r.members[0].sid;
     push(r);
+    },120000);
   });
 });
 srv.listen(process.env.PORT || 3000, () => console.log("Leilão FFWS no ar na porta " + (process.env.PORT || 3000)));
