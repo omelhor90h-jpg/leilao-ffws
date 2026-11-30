@@ -1,0 +1,713 @@
+{
+  "teams": [
+    {
+      "n": "LOUD SNICKERS",
+      "s": "LOUD",
+      "logo": "/img/logos/br/loud-snickers.webp"
+    },
+    {
+      "n": "LOS",
+      "s": "LOS",
+      "logo": "/img/logos/br/los.webp"
+    },
+    {
+      "n": "FLUXO W7M",
+      "s": "FX",
+      "logo": "/img/logos/br/fluxo-w7m.webp"
+    },
+    {
+      "n": "AFROGAMES",
+      "s": "AFG",
+      "logo": "/img/logos/br/afrogames.webp"
+    },
+    {
+      "n": "INFLUENCE RAGE",
+      "s": "INF",
+      "logo": "/img/logos/br/influence-rage.webp"
+    },
+    {
+      "n": "CIVIS",
+      "s": "CTZ",
+      "logo": "/img/logos/br/civis.webp"
+    },
+    {
+      "n": "LOOPS",
+      "s": "LPS",
+      "logo": "/img/logos/br/loops.webp"
+    },
+    {
+      "n": "RISE GAMING",
+      "s": "RISE",
+      "logo": "/img/logos/br/rise-gaming.webp"
+    },
+    {
+      "n": "RUSH GAMING",
+      "s": "RUSH",
+      "logo": "/img/logos/br/rush-gaming.webp"
+    },
+    {
+      "n": "CPT VOX",
+      "s": "CPX",
+      "logo": "/img/logos/br/cpt-vox.webp"
+    },
+    {
+      "n": "SX TET",
+      "s": "SX",
+      "logo": "/img/logos/br/sx-tet.webp"
+    },
+    {
+      "n": "TEAM SOLID",
+      "s": "TS",
+      "logo": "/img/logos/br/team-solid.webp"
+    },
+    {
+      "n": "ALPHA7",
+      "s": "A7",
+      "logo": "/img/logos/br/alpha7.webp"
+    },
+    {
+      "n": "INTZ",
+      "s": "INTZ",
+      "logo": "/img/logos/br/intz.webp"
+    }
+  ],
+  "players": [
+    {
+      "n": "NEYWP",
+      "team": "CIVIS",
+      "r": 72,
+      "fl": "brazil",
+      "role": "SNIPER"
+    },
+    {
+      "n": "HENRY10",
+      "team": "CIVIS",
+      "r": 68,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "SOARESXJ",
+      "team": "CIVIS",
+      "r": 66,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "HUGO7",
+      "team": "CIVIS",
+      "r": 66,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "DESTROI7",
+      "team": "CIVIS",
+      "r": 66,
+      "fl": "brazil",
+      "role": "BOMBER"
+    },
+    {
+      "n": "IGOR7",
+      "team": "INFLUENCE RAGE",
+      "r": 89,
+      "fl": "brazil",
+      "role": "SNIPER"
+    },
+    {
+      "n": "NEPOIGN",
+      "team": "INFLUENCE RAGE",
+      "r": 84,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "LYON",
+      "team": "INFLUENCE RAGE",
+      "r": 90,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "SASKITO!",
+      "team": "INFLUENCE RAGE",
+      "r": 80,
+      "fl": "brazil",
+      "role": "SUPPORT"
+    },
+    {
+      "n": "LIPPE!",
+      "team": "INFLUENCE RAGE",
+      "r": 81,
+      "fl": "brazil",
+      "role": "BOMBER"
+    },
+    {
+      "n": "JOÃO7",
+      "team": "INTZ",
+      "r": 87,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "KAUÁXP",
+      "team": "INTZ",
+      "r": 89,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "HONEYZL",
+      "team": "INTZ",
+      "r": 91,
+      "fl": "brazil",
+      "role": "SUPPORT"
+    },
+    {
+      "n": "GUS",
+      "team": "INTZ",
+      "r": 88,
+      "fl": "brazil",
+      "role": "BOMBER"
+    },
+    {
+      "n": "DRAXX7",
+      "team": "LOOPS",
+      "r": 75,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "VITIN9",
+      "team": "LOOPS",
+      "r": 70,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "IGUINMVP",
+      "team": "LOOPS",
+      "r": 68,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "LUAN7",
+      "team": "LOOPS",
+      "r": 73,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "PÃO7",
+      "team": "LOOPS",
+      "r": 80,
+      "fl": "brazil",
+      "role": "SUPPORT"
+    },
+    {
+      "n": "STARK10",
+      "team": "LOOPS",
+      "r": 72,
+      "fl": "brazil",
+      "role": "BOMBER"
+    },
+    {
+      "n": "BUTZIN",
+      "team": "FLUXO W7M",
+      "r": 89,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "MT7",
+      "team": "FLUXO W7M",
+      "r": 95,
+      "fl": "brazil",
+      "role": "SNIPER"
+    },
+    {
+      "n": "GIUH",
+      "team": "FLUXO W7M",
+      "r": 91,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "PROXX7",
+      "team": "FLUXO W7M",
+      "r": 83,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "BOPS",
+      "team": "FLUXO W7M",
+      "r": 90,
+      "fl": "brazil",
+      "role": "BOMBER"
+    },
+    {
+      "n": "PETER",
+      "team": "AFROGAMES",
+      "r": 75,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "DNSETZZ",
+      "team": "AFROGAMES",
+      "r": 78,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "NIELFFX",
+      "team": "AFROGAMES",
+      "r": 68,
+      "fl": "brazil",
+      "role": "BOMBER"
+    },
+    {
+      "n": "BRABOXX7",
+      "team": "AFROGAMES",
+      "r": 71,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "SANT10$",
+      "team": "AFROGAMES",
+      "r": 72,
+      "fl": "brazil",
+      "role": "SUPPORT"
+    },
+    {
+      "n": "GBZINN7$",
+      "team": "AFROGAMES",
+      "r": 78,
+      "fl": "brazil",
+      "role": "SNIPER"
+    },
+    {
+      "n": "LC777!",
+      "team": "ALPHA7",
+      "r": 83,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "JNMVP7",
+      "team": "ALPHA7",
+      "r": 88,
+      "fl": "brazil",
+      "role": "SUPPORT"
+    },
+    {
+      "n": "BRISA7",
+      "team": "ALPHA7",
+      "r": 79,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "MITOMVP",
+      "team": "ALPHA7",
+      "r": 87,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "SAM7",
+      "team": "ALPHA7",
+      "r": 85,
+      "fl": "brazil",
+      "role": "BOMBER"
+    },
+    {
+      "n": "ÂNGELO7",
+      "team": "CPT VOX",
+      "r": 75,
+      "fl": "brazil",
+      "role": "BOMBER"
+    },
+    {
+      "n": "GBTREM22",
+      "team": "CPT VOX",
+      "r": 75,
+      "fl": "brazil",
+      "role": "SNIPER"
+    },
+    {
+      "n": "BAD9",
+      "team": "CPT VOX",
+      "r": 74,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "TREVOR9",
+      "team": "CPT VOX",
+      "r": 82,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "GENERAL!",
+      "team": "LOS",
+      "r": 81,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "YAGO",
+      "team": "LOS",
+      "r": 95,
+      "fl": "brazil",
+      "role": "SNIPER"
+    },
+    {
+      "n": "RAONE7",
+      "team": "LOS",
+      "r": 93,
+      "fl": "brazil",
+      "role": "BOMBER"
+    },
+    {
+      "n": "MTSEXY.",
+      "team": "LOS",
+      "r": 82,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "RIGBY245",
+      "team": "LOS",
+      "r": 95,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "GUAXA",
+      "team": "LOUD SNICKERS",
+      "r": 92,
+      "fl": "brazil",
+      "role": "SNIPER"
+    },
+    {
+      "n": "TRAP",
+      "team": "LOUD SNICKERS",
+      "r": 96,
+      "fl": "brazil",
+      "role": "BOMBER"
+    },
+    {
+      "n": "BZP",
+      "team": "LOUD SNICKERS",
+      "r": 93,
+      "fl": "brazil",
+      "role": "SUPPORT"
+    },
+    {
+      "n": "HAK",
+      "team": "LOUD SNICKERS",
+      "r": 85,
+      "fl": "brazil",
+      "role": "SUPPORT"
+    },
+    {
+      "n": "NICKZ",
+      "team": "LOUD SNICKERS",
+      "r": 92,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "ERICK11",
+      "team": "RISE GAMING",
+      "r": 83,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "NANDOX",
+      "team": "RISE GAMING",
+      "r": 76,
+      "fl": "brazil",
+      "role": "BOMBER"
+    },
+    {
+      "n": "KAKAZK",
+      "team": "RISE GAMING",
+      "r": 88,
+      "fl": "brazil",
+      "role": "SUPPORT"
+    },
+    {
+      "n": "MALA",
+      "team": "RISE GAMING",
+      "r": 81,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "PROZIN",
+      "team": "RUSH GAMING",
+      "r": 83,
+      "fl": "brazil",
+      "role": "BOMBER"
+    },
+    {
+      "n": "GUIMERLQ",
+      "team": "RUSH GAMING",
+      "r": 83,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "ERICKING",
+      "team": "RUSH GAMING",
+      "r": 87,
+      "fl": "brazil",
+      "role": "SNIPER"
+    },
+    {
+      "n": "MITINX",
+      "team": "RUSH GAMING",
+      "r": 84,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "BLACK02",
+      "team": "RUSH GAMING",
+      "r": 81,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "NIKEBOY",
+      "team": "SX TET",
+      "r": 83,
+      "fl": "brazil",
+      "role": "SUPPORT"
+    },
+    {
+      "n": "ISACKSR",
+      "team": "SX TET",
+      "r": 72,
+      "fl": "brazil",
+      "role": "BOMBER"
+    },
+    {
+      "n": "FURIAZZ7",
+      "team": "SX TET",
+      "r": 74,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "YATO7",
+      "team": "SX TET",
+      "r": 75,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "REDXZZZ",
+      "team": "SX TET",
+      "r": 73,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "WLIU",
+      "team": "SX TET",
+      "r": 73,
+      "fl": "brazil",
+      "role": "BOMBER"
+    },
+    {
+      "n": "VITINXP",
+      "team": "TEAM SOLID",
+      "r": 85,
+      "fl": "brazil",
+      "role": "BOMBER"
+    },
+    {
+      "n": "BYTE333",
+      "team": "TEAM SOLID",
+      "r": 82,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "PITBULL",
+      "team": "TEAM SOLID",
+      "r": 91,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "MOTOVEA",
+      "team": "TEAM SOLID",
+      "r": 89,
+      "fl": "brazil",
+      "role": "SNIPER"
+    }
+  ],
+  "coaches": [
+    {
+      "n": "KYM",
+      "team": "CIVIS",
+      "r": 66,
+      "fl": "brazil"
+    },
+    {
+      "n": "WF9",
+      "team": "INFLUENCE RAGE",
+      "r": 87,
+      "fl": "brazil"
+    },
+    {
+      "n": "CAPGUI",
+      "team": "INTZ",
+      "r": 82,
+      "fl": "brazil"
+    },
+    {
+      "n": "LUUKING",
+      "team": "FLUXO W7M",
+      "r": 96,
+      "fl": "brazil"
+    },
+    {
+      "n": "JOKER",
+      "team": "LOUD SNICKERS",
+      "r": 97,
+      "fl": "brazil"
+    },
+    {
+      "n": "LIPÃO",
+      "team": "LOS",
+      "r": 92,
+      "fl": "brazil"
+    },
+    {
+      "n": "ABREU",
+      "team": "RISE GAMING",
+      "r": 80,
+      "fl": "brazil"
+    },
+    {
+      "n": "BRYANK1NG",
+      "team": "CPT VOX",
+      "r": 78,
+      "fl": "brazil"
+    },
+    {
+      "n": "AZAY",
+      "team": "AFROGAMES",
+      "r": 71,
+      "fl": "brazil"
+    },
+    {
+      "n": "PUTSGRILO",
+      "team": "TEAM SOLID",
+      "r": 89,
+      "fl": "brazil"
+    },
+    {
+      "n": "QUEIROZ",
+      "team": "ALPHA7",
+      "r": 81,
+      "fl": "brazil"
+    },
+    {
+      "n": "JOÃO PEDRO",
+      "team": "SX TET",
+      "r": 75,
+      "fl": "brazil"
+    },
+    {
+      "n": "RIBAS",
+      "team": "RUSH GAMING",
+      "r": 84,
+      "fl": "brazil"
+    },
+    {
+      "n": "NINJA",
+      "team": "LOOPS",
+      "r": 68,
+      "fl": "brazil"
+    }
+  ],
+  "analysts": [
+    {
+      "n": "PEDRO",
+      "team": "INFLUENCE RAGE",
+      "r": 87,
+      "fl": "brazil"
+    },
+    {
+      "n": "PEREIRA",
+      "team": "INTZ",
+      "r": 82,
+      "fl": "brazil"
+    },
+    {
+      "n": "RENAN",
+      "team": "FLUXO W7M",
+      "r": 96,
+      "fl": "brazil"
+    },
+    {
+      "n": "JHAN",
+      "team": "LOUD SNICKERS",
+      "r": 97,
+      "fl": "brazil"
+    },
+    {
+      "n": "JAYA",
+      "team": "LOS",
+      "r": 92,
+      "fl": "brazil"
+    },
+    {
+      "n": "KING9",
+      "team": "RISE GAMING",
+      "r": 80,
+      "fl": "brazil"
+    },
+    {
+      "n": "NINJA7",
+      "team": "AFROGAMES",
+      "r": 71,
+      "fl": "brazil"
+    },
+    {
+      "n": "CORREIA",
+      "team": "TEAM SOLID",
+      "r": 89,
+      "fl": "brazil"
+    },
+    {
+      "n": "FRANK7",
+      "team": "ALPHA7",
+      "r": 81,
+      "fl": "brazil"
+    },
+    {
+      "n": "SANTOS",
+      "team": "SX TET",
+      "r": 75,
+      "fl": "brazil"
+    },
+    {
+      "n": "C9",
+      "team": "RUSH GAMING",
+      "r": 84,
+      "fl": "brazil"
+    }
+  ]
+}

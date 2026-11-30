@@ -24,6 +24,7 @@ const sh = a => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x
 const R = a => a[Math.floor(Math.random() * a.length)];
 const clean = s => String(s || "").replace(/[<>&"'`]/g, "").trim().slice(0, 18);
 const mkCode = () => { let c; do c = Array.from({ length: 4 }, () => "ABCDEFGHJKLMNPQRSTUVWXYZ"[Math.floor(Math.random() * 24)]).join(""); while (rooms[c]); return c; };
+const cap = d => Math.min(MAXT,d.teams.length,Math.floor(d.players.length/5),d.coaches.length,d.analysts.length);
 const filled = t => t.p.length + (t.c ? 1 : 0) + (t.a ? 1 : 0);
 const maxBid = t => t.budget - (t.sob ? 0 : 6 - filled(t)); // reserva R$ 1 por vaga que falta
 const elig = (t, i) => i.k == "p" ? t.p.length < 5 : i.k == "c" ? !t.c : !t.a;
@@ -65,7 +66,7 @@ function startAuction(r) {
     ...Array.from({ length: N - hum }, (_, i) => ({ id: hum + i, name: bots[i], logo: bots[i], greed: .65 + Math.random() * .7 }))]
     .map(t => ({ ...t, budget: 100, p: [], c: null, a: null }));
   const pl = (k, a, n) => sh(a).slice(0, n).map(x => ({ ...x, k, id: k + x.n + x.team, role: k == "p" ? x.role : k == "c" ? "COACH" : "ANALISTA" }));
-  r.queue = sh([...pl("p", D.players, N * 7), ...pl("c", D.coaches, Math.min(14, N + 3)), ...pl("a", D.analysts, Math.min(11, N + 3))]);
+  r.queue = sh([...pl("p", D.players, N * 7), ...pl("c", D.coaches, Math.min(D.coaches.length, N + 3)), ...pl("a", D.analysts, Math.min(D.analysts.length, N + 3))]);
   Object.assign(r, { st: "auction", left: [], idx: 0, cur: null, tk: 0, sob: 0, sale: null, offers: [], oid: 0, sid: 0 });
   runAuction(r);
 }
@@ -108,7 +109,7 @@ function fill(r) { // quem não fechou o time recebe as sobras
 }
 
 // ---------- campeonato 4v4 (Clash Squad, 11 rounds, vence quem fizer 6) ----------
-const rank = (c, ids) => ids.slice().sort((x, y) => c.T[y].p - c.T[x].p || (c.T[y].rw - c.T[y].rl) - (c.T[x].rw - c.T[x].rl));
+const rank = (c, ids) => ids.slice().sort((x, y) => c.T[y].p - c.T[x].p || (c.T[y].mw-c.T[y].ml)-(c.T[x].mw-c.T[x].ml) || (c.T[y].rw - c.T[y].rl) - (c.T[x].rw - c.T[x].rl));
 function rounds(ids) {
   const a = [...ids]; if (a.length % 2) a.push(null);
   const n = a.length, o = [];
@@ -118,7 +119,7 @@ function rounds(ids) {
 const res = (c, x) => x == null ? null : typeof x == "number" ? x : x[0] == "W" ? c.W[x.slice(1)] : x[0] == "L" ? c.L[x.slice(1)] : rank(c, c.gr[x[0] == "A" ? 0 : 1])[x[1] - 1];
 function mkChamp(r, fmt) {
   const c = { fmt, si: 0, W: {}, L: {}, hist: [], last: null, gr: [], T: {}, busy: 0 };
-  r.teams.forEach(t => c.T[t.id] = { p: 0, sw: 0, sl: 0, rw: 0, rl: 0 });
+  r.teams.forEach(t => c.T[t.id] = { p: 0, sw: 0, sl: 0, rw: 0, rl: 0, mw: 0, ml: 0 });
   const ids = sh(r.teams.map(t => t.id)), N = ids.length, S = []; let id = 0;
   const g = (a, b, bo, t) => ({ id: ++id, a, b, bo, t });
   if (fmt == "liga") c.gr = [ids];
@@ -126,18 +127,18 @@ function mkChamp(r, fmt) {
   if (fmt != "copa") { const Rr = c.gr.map(rounds); for (let i = 0; i < Math.max(...Rr.map(x => x.length)); i++) S.push({ n: `${fmt == "liga" ? "Rodada" : "Grupos: rodada"} ${i + 1}`, gs: Rr.flatMap(x => (x[i] || []).map(([a, b]) => g(a, b, 3, 1))) }); }
   if (fmt == "copa") {
     let sz = 1; while (sz < N) sz *= 2;
-    const L = [...ids, ...Array(sz - N).fill(null)]; let k = sz / 2, cur = Array.from({ length: k }, (_, i) => g(L[i], L[sz - 1 - i], k <= 2 ? 5 : 3));
+    const L = [...ids, ...Array(sz - N).fill(null)]; let k = sz / 2, cur = Array.from({ length: k }, (_, i) => g(L[i], L[sz - 1 - i], k == 1 ? 5 : 3));
     for (;;) {
       S.push({ n: k == 1 ? "Final" : k == 2 ? "Semifinais" : k == 4 ? "Quartas de final" : `Rodada de ${k * 2}`, gs: cur });
       if (k == 1) break; k /= 2; const p = cur;
-      cur = Array.from({ length: k }, (_, i) => g("W" + p[2 * i].id, "W" + p[2 * i + 1].id, k <= 2 ? 5 : 3));
+      cur = Array.from({ length: k }, (_, i) => g("W" + p[2 * i].id, "W" + p[2 * i + 1].id, k == 1 ? 5 : 3));
     }
   }
   if (fmt == "misto") {
     if (N == 8) { // chave oficial do FFCM (upper/lower), G1 a G10
       const a = g("A1", "B2", 3), b = g("B1", "A2", 3), cc = g("B3", "A4", 3), d = g("A3", "B4", 3), e = g("W" + cc.id, "L" + a.id, 3), f = g("W" + d.id, "L" + b.id, 3);
-      const s1 = g("W" + a.id, "W" + b.id, 5), s2 = g("W" + e.id, "W" + f.id, 5), l = g("W" + s2.id, "L" + s1.id, 5), fi = g("W" + s1.id, "W" + l.id, 5);
-      S.push({ n: "Finais: dia 1 (G1 a G4)", gs: [a, b, cc, d] }, { n: "Finais: dia 2 (G5 e G6)", gs: [e, f] }, { n: "Finais: G7 e G8", gs: [s1, s2] }, { n: "Finais: G9", gs: [l] }, { n: "Grande final (G10)", gs: [fi] });
+      const s2 = g("W" + e.id, "W" + f.id, 3), s1 = g("W" + a.id, "W" + b.id, 5), l = g("W" + s2.id, "L" + s1.id, 5), fi = g("W" + s1.id, "W" + l.id, 5);
+      S.push({ n: "Finais: dia 1 (G1 a G4)", gs: [a, b, cc, d] }, { n: "Finais: dia 2 (G5 e G6)", gs: [e, f] }, { n: "Finais: G7 e G8", gs: [s2, s1] }, { n: "Finais: G9", gs: [l] }, { n: "Grande final (G10)", gs: [fi] });
     } else { const a = g("A1", "B2", 5), b = g("B1", "A2", 5); S.push({ n: "Semifinais", gs: [a, b] }, { n: "Grande final", gs: [g("W" + a.id, "W" + b.id, 5)] }); }
   }
   c.S = S; return c;
@@ -196,7 +197,7 @@ function play(r) {
     if (a == null || b == null) { const w = a ?? b; c.W[x.id] = w; ev.push({ t: "bye", team: w }); return; }
     const q = series(r, a, b, x.bo), w = q.wa > q.wb ? a : b, l = w == a ? b : a;
     c.W[x.id] = w; c.L[x.id] = l;
-    if (x.t) { c.T[a].rw += q.ta; c.T[a].rl += q.tb; c.T[b].rw += q.tb; c.T[b].rl += q.ta; c.T[w].p += 3; c.T[w].sw++; c.T[l].sl++; }
+    if (x.t) { c.T[a].mw+=q.wa; c.T[a].ml+=q.wb; c.T[b].mw+=q.wb; c.T[b].ml+=q.wa; c.T[a].rw += q.ta; c.T[a].rl += q.tb; c.T[b].rw += q.tb; c.T[b].rl += q.ta; c.T[w].p += 3; c.T[w].sw++; c.T[l].sl++; }
     ev.push({ t: "s", a, b, wa: q.wa, wb: q.wb, gs: q.gs, bo: x.bo });
   });
   const ms = br ? 260 : 650;
@@ -228,23 +229,23 @@ io.on("connection", s => {
     siteNotice = String(value || "").trim().slice(0, 180);
     io.emit("notice", siteNotice);
   });
-  s.on("create", ({ name, open, theme } = {}) => {
+  s.on("create", ({ name, open, theme, total, mode, fmt, roomName } = {}) => {
     if (Object.keys(rooms).length >= 300) return s.emit("err", "busy");
-    const c = mkCode(); rooms[c] = { code: c, host: s.id, st: "lobby", members: [], cfg: { total: 4, theme: DATA[theme] ? theme : "br", hideOver: false, open: !!open }, teams: [], offers: [] }; enter(rooms[c], name);
+    const c = mkCode(); rooms[c] = { code: c, host: s.id, st: "lobby", members: [], cfg: { total: Math.max(2,Math.min(cap(DATA[theme] || DATA.br),Math.floor(+total)||4)), roomName: clean(roomName), mode: mode === "br" ? "br" : "4v4", fmt: ["liga","copa","misto","pc","cr"].includes(fmt)?fmt:"liga", theme: DATA[theme] ? theme : "br", hideOver: false, open: !!open }, teams: [], offers: [] }; enter(rooms[c], name);
   });
   s.on("join", ({ code, name } = {}) => {
     const r = rooms[String(code || "").toUpperCase().trim()];
     if (!r) return s.emit("err", "noroom");
     if (r.st != "lobby") return s.emit("err", "started");
-    if (r.members.length >= MAXT) return s.emit("err", "full");
+    if (r.members.length >= cap(dat(r))) return s.emit("err", "full");
     enter(r, name);
   });
   s.on("cfg", (o = {}) => {
     const r = host(); if (!r || r.st != "lobby") return;
-    if (o.total != null) r.cfg.total = Math.min(MAXT, Math.max(r.members.length, +o.total || 1));
+    if (o.total != null) r.cfg.total = Math.min(cap(dat(r)), Math.max(r.members.length, Math.floor(+o.total) || 1));
     if (o.hideOver != null) r.cfg.hideOver = !!o.hideOver;
     if (o.open != null) r.cfg.open = !!o.open;
-    if (o.theme && DATA[o.theme] && o.theme != r.cfg.theme) { r.cfg.theme = o.theme; r.members.forEach(m => m.logo = freeLogo(r, { ...m, logo: null })); }
+    if (o.theme && DATA[o.theme] && o.theme != r.cfg.theme && r.members.length <= cap(DATA[o.theme])) { r.cfg.theme = o.theme; r.cfg.total = Math.min(r.cfg.total,cap(dat(r))); r.members.forEach(m => m.logo = freeLogo(r, { ...m, logo: null })); }
     push(r);
   });
   s.on("badge", logo => { const x = ctx(); if (!x || x.r.st != "lobby") return; const { r, m } = x; if (dat(r).teams.some(t => t.n == logo) && !r.members.some(y => y != m && y.logo == logo)) { m.logo = logo; push(r); } });
@@ -252,6 +253,7 @@ io.on("connection", s => {
   s.on("start", () => {
     const r = host(); if (!r || r.st != "lobby") return;
     if (!r.members.every(m => m.ready)) return s.emit("err", "notready");
+    if(r.cfg.total>cap(dat(r))) return s.emit("err","format");
     startAuction(r);
   });
   s.on("bid", amount => {
@@ -298,7 +300,7 @@ io.on("connection", s => {
     const r = host(); if (!r || r.st != "squad") return; const N = r.teams.length;
     const { mode = "4v4", fmt, q } = typeof o == "string" ? { fmt: o } : o || {};
     const ok = mode == "br" ? (fmt == "pc" || fmt == "cr") && N >= 2 : fmt == "misto" ? N >= 4 : (fmt == "liga" || fmt == "copa") && N >= 2;
-    if (!ok) return s.emit("err", "format");
+    if (!ok || (mode !== "br" && r.teams.some(t=>t.p.length!==5 || !t.c || !t.a))) return s.emit("err", "format");
     r.ch = mode == "br" ? mkBR(r, fmt, [4, 6, 8, 12].includes(+q) ? +q : 6) : mkChamp(r, fmt); r.st = "champ"; push(r);
   });
   s.on("play", () => { const r = host(); if (r && r.st == "champ") play(r); });
