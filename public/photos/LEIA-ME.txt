@@ -1,5 +1,6 @@
-Fotos separadas por categoria:
-  jogadores/  coaches/  analistas/
-Coloque NOME.png (ou .jpg/.webp) com o mesmo nome do jogo. Acentos, pontos e símbolos são ignorados
-(JOÃO7.png vale para JOAO7). Fotos quadradas de uns 300x300 px ficam leves.
-Sem foto, o jogo mostra um avatar com as iniciais. Reinicie o servidor depois de adicionar fotos.
+Fotos por tema e categoria:
+  photos/br/{jogadores,coaches,analistas}      (já incluídas)
+  photos/latam/{jogadores,coaches,analistas}   (vazias: coloque aqui as fotos do LATAM)
+Use NOME.png (ou .jpg/.webp) com o mesmo nome do jogo. Acentos, pontos e símbolos são ignorados (JOÃO7.png vale para JOAO7).
+Atenção: no LATAM há nomes repetidos (ex.: JUAN em dois times, SEBAS); a foto vale para todos com o mesmo nome.
+Fotos quadradas de uns 300x300 px ficam leves. Sem foto, o jogo mostra um avatar com as iniciais. Reinicie o servidor depois de adicionar fotos.
