@@ -43,7 +43,7 @@ function view(r, m) {
   if (r.st == "auction") {
     const c = r.cur;
     o.cur = c && { it: hs(c.it), bid: c.bid, by: c.by ? c.by.id : null, left: Math.max(0, c.end - Date.now()), pass: [...c.pass] };
-    o.available = r.queue.slice(r.idx).map(({n,team,k,role,fl})=>({n,team,k,role,fl})); o.idx = r.idx; o.n = r.queue.length; o.sale = r.sale; o.sob = !!r.sob;
+    o.idx = r.idx; o.n = r.queue.length; o.sale = r.sale; o.sob = !!r.sob;
   }
   if (r.st == "sobras") o.left = r.left.map(hs);
   if (r.st == "squad") {
