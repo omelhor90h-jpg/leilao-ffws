@@ -1,5 +1,6 @@
 // Leilão FFWS online: o servidor manda em tudo (relógio, lances, trocas, campeonato).
 const express = require("express"), http = require("http"), fs = require("fs"), path = require("path");
+const { randomBytes, createHash, timingSafeEqual } = require("node:crypto");
 const { Server } = require("socket.io");
 const PUB = path.join(__dirname, "public"), THEMES = require("./data/themes.json"), DATA = {};
 for (const id of Object.keys(THEMES)) DATA[id] = require(`./data/${id}.json`);
@@ -17,18 +18,93 @@ app.get("/api/data", (q, r) => { // fotos: public/photos/<tema>/{jogadores,coach
   r.json({ themes: THEMES, teams: Object.fromEntries(Object.entries(DATA).map(([id, d]) => [id, d.teams])), photos, catalog: Object.fromEntries(Object.entries(DATA).map(([id,d])=>[id, [["p",d.players],["c",d.coaches],["a",d.analysts]].flatMap(([k,items])=>items.map(({n,team,role,fl})=>({n,team,k,role:role||(k==="c"?"COACH":"ANALISTA"),fl}))) ])) });
 });
 
-const MAPS = ["Bermuda", "Kalahari", "Nexterra", "Solara"], rooms = {}, MAXT = 14;
-let siteNotice = "";
+const MAPS = ["Bermuda", "Kalahari", "Nexterra", "Solara"], rooms = Object.create(null), MAXT = 14;
+const storeDir = process.env.FFWS_DATA_DIR || path.join(__dirname, "var");
+const storeFile = path.join(storeDir, "site.json");
+let site = { notice: null, overrides: {}, feedback: [] };
+if (fs.existsSync(storeFile)) site = { ...site, ...JSON.parse(fs.readFileSync(storeFile, "utf8")) };
+const playerKey = (theme, index) => theme + ":" + index;
+for (const [theme, data] of Object.entries(DATA)) data.players.forEach((p, i) => {
+  if (Object.hasOwn(site.overrides, playerKey(theme, i))) p.r = site.overrides[playerKey(theme, i)];
+});
+function saveSite(next) {
+  fs.mkdirSync(storeDir, { recursive: true });
+  fs.writeFileSync(storeFile + ".tmp", JSON.stringify(next), { mode: 0o600 });
+  fs.renameSync(storeFile + ".tmp", storeFile);
+  site = next;
+}
+const digest = value => createHash("sha256").update(value).digest();
+const adminNick = process.env.ADMIN_NICK;
 const adminPassword = process.env.ADMIN_PASSWORD;
+const adminAttempts = new Map();
+const feedbackAttempts = new Map();
+function rateLimit(map, key, max, window) {
+  const now = Date.now();
+  const item = map.get(key);
+  if (!item || item.until <= now) {
+    map.set(key, { count: 1, until: now + window });
+    return false;
+  }
+  return ++item.count > max;
+}
+setInterval(() => {
+  for (const map of [adminAttempts, feedbackAttempts]) {
+    for (const [key, item] of map) if (item.until <= Date.now()) map.delete(key);
+  }
+}, 60000).unref();
+const bounded = (value, max) => typeof value === "string" ? value.trim().slice(0, max) : "";
+const participants = r => r.members.filter(m => !m.spectator);
+const availableTeam = r => r.teams.find(t => !t.sid);
+function claimTeam(r, m, t) {
+  m.tid = t.id;
+  m.logo = t.logo;
+  t.sid = m.sid;
+  t.name = m.name;
+  r.cur?.pass.delete(t.id);
+}
+function removeMember(r, m) {
+  clearTimeout(m.grace);
+  r.members = r.members.filter(y => y !== m);
+  const t = r.teams[m.tid];
+  if (t) {
+    t.name = t.logo;
+    t.sid = null;
+    t.greed = .65 + Math.random() * .7;
+    r.offers = r.offers.filter(o => o.from !== t.id && o.to !== t.id);
+  }
+  chatAdd(r, { system: true, text: m.name + " saiu da sala." });
+  electHost(r);
+  if (r.members.length) return push(r);
+  clearInterval(r.iv);
+  clearTimeout(r.to);
+  clearTimeout(r.ch?.nextTimer);
+  r.ch = null;
+  delete rooms[r.code];
+}
+function electHost(r) {
+  const connected = m => io.sockets.sockets.has(m.sid);
+  if (participants(r).some(m => m.sid === r.host && connected(m))) return;
+  const next = participants(r).find(connected);
+  if (next) r.host = next.sid;
+  else if (!participants(r).length) {
+    const watcher = r.members.find(connected);
+    if (!watcher) return;
+    watcher.spectator = false;
+    if (r.st === "lobby") watcher.logo = freeLogo(r, watcher);
+    else claimTeam(r, watcher, availableTeam(r));
+    r.host = watcher.sid;
+  }
+}
 const sh = a => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
 const R = a => a[Math.floor(Math.random() * a.length)];
 const clean = s => String(s || "").replace(/[<>&"'`]/g, "").trim().slice(0, 18);
-const mkCode = () => { let c; do c = Array.from({ length: 4 }, () => "ABCDEFGHJKLMNPQRSTUVWXYZ"[Math.floor(Math.random() * 24)]).join(""); while (rooms[c]); return c; };
+const CODE_LETTERS = "ABCDEFGHJKLMNPQRSTUVWXYZ";
+const mkCode = () => { let c; do c = Array.from({ length: 4 }, () => R(CODE_LETTERS)).join(""); while (rooms[c]); return c; };
 const cap = d => Math.min(MAXT,d.teams.length,Math.floor(d.players.length/5),d.coaches.length,d.analysts.length);
 const filled = t => t.p.length + (t.c ? 1 : 0) + (t.a ? 1 : 0);
 const maxBid = t => t.budget - (t.sob ? 0 : 6 - filled(t)); // reserva R$ 1 por vaga que falta
 const elig = (t, i) => i.k == "p" ? t.p.length < 5 : i.k == "c" ? !t.c : !t.a;
-const bonus = (t, p) => p.k == "p" && ((t.c && t.c.team == p.team) || (t.a && t.a.team == p.team)) ? 2 : 0; // coach/analista do mesmo time: +2
+const bonus = (t, p) => p.k == "p" && p.team && ((t.c && t.c.team == p.team) || (t.a && t.a.team == p.team)) ? 2 : 0; // coach/analista do mesmo time: +2
 const er = (t, p) => p.r + bonus(t, p);
 const str = t => t.p.slice(0, 4).reduce((s, p) => s + er(t, p), 0) / 4 + new Set(t.p.slice(0, 4).map(p => p.role)).size * 1.5 + (t.c ? t.c.r * .08 : 0) + (t.a ? t.a.r * .05 : 0) + (t.p[4] ? er(t, t.p[4]) * .05 : 0);
 const val = (b, i) => Math.round(Math.pow(Math.max(i.r - 62, 0) / 34, 1.5) * 26 * b.greed * (i.k == "p" ? 1 : .55)) + 1;
@@ -38,7 +114,7 @@ const dat = r => DATA[r.cfg.theme];
 // ---------- o que cada pessoa enxerga ----------
 function view(r, m) {
   const hide = r.cfg.hideOver, hp = (t, p) => p && { ...p, r: hide ? null : er(t, p), b: hide ? 0 : bonus(t, p) }, hs = s => s && { ...s, r: hide ? null : s.r };
-  const o = { mi: r.members.indexOf(m), code: r.code, st: r.st, host: m.sid == r.host, cfg: r.cfg, me: m.tid ?? -1, members: r.members.map(x => ({ id: x.sid, name: x.name, logo: x.logo, host: x.sid == r.host, ready: !!x.ready })) };
+  const o = { mi: r.members.indexOf(m), code: r.code, st: r.st, host: m.sid == r.host, cfg: r.cfg, spectator: !!m.spectator, me: m.tid ?? -1, members: r.members.map(x => ({ id: x.sid, name: x.name, logo: x.logo, host: x.sid == r.host, ready: !!x.ready, spectator: !!x.spectator, connected: io.sockets.sockets.has(x.sid) })) };
   if (r.st == "lobby") { o.chat = r.chat || []; return o; }
   o.teams = r.teams.map(t => ({ id: t.id, name: t.name, logo: t.logo, budget: t.budget, n: filled(t), bot: !t.sid, mb: maxBid(t), p: t.p.map(p => hp(t, p)), c: hs(t.c), a: hs(t.a), s: r.st == "auction" || hide ? null : +str(t).toFixed(1) }));
   if (r.st == "auction") {
@@ -56,14 +132,17 @@ function view(r, m) {
 }
 function chatAdd(r, entry) { r.chat = [...(r.chat || []), {...entry, time: Date.now()}].slice(-80); }
 const push = r => r.members.forEach(m => io.to(m.sid).emit("state", view(r, m)));
-const listOpen = () => Object.values(rooms).filter(r => r.cfg.open && r.st == "lobby" && r.members.length < MAXT).map(r => ({ code: r.code, host: (r.members.find(m => m.sid == r.host) || {}).name, n: r.members.length, total: r.cfg.total, theme: r.cfg.theme }));
+const listOpen = () => Object.values(rooms).filter(r => r.cfg.open).map(r => ({
+  code: r.code, host: r.members.find(m => m.sid === r.host)?.name, n: participants(r).length,
+  total: r.cfg.total, theme: r.cfg.theme, started: r.st !== "lobby"
+}));
 const freeLogo = (r, m) => { const used = new Set(r.members.filter(x => x != m).map(x => x.logo)); const ts = dat(r).teams; if (m && m.logo && !used.has(m.logo) && ts.some(t => t.n == m.logo)) return m.logo; return (ts.find(t => !used.has(t.n)) || ts[0]).n; };
 
 // ---------- leilão ----------
 function startAuction(r) {
-  const D = dat(r), N = r.cfg.total, hum = r.members.length, used = new Set(r.members.map(m => m.logo));
+  const D = dat(r), N = r.cfg.total, people = participants(r), hum = people.length, used = new Set(people.map(m => m.logo));
   const bots = sh(D.teams.map(t => t.n).filter(n => !used.has(n)));
-  r.teams = [...r.members.map((m, i) => (m.tid = i, { id: i, name: m.name, logo: m.logo, sid: m.sid })),
+  r.teams = [...people.map((m, i) => (m.tid = i, { id: i, name: m.name, logo: m.logo, sid: m.sid })),
     ...Array.from({ length: N - hum }, (_, i) => ({ id: hum + i, name: bots[i], logo: bots[i], greed: .65 + Math.random() * .7 }))]
     .map(t => ({ ...t, budget: 100, p: [], c: null, a: null }));
   const pl = (k, a, n) => sh(a).slice(0, n).map(x => ({ ...x, k, id: k + x.n + x.team, role: k == "p" ? x.role : k == "c" ? "COACH" : "ANALISTA" }));
@@ -105,6 +184,18 @@ function fill(r) { // quem não fechou o time recebe as sobras
       const i = r.left.findIndex(x => x.k == k); if (i < 0) break;
       const it = r.left.splice(i, 1)[0]; k == "p" ? t.p.push(it) : t[k] = it;
     }
+    const rates = [...t.p, t.c, t.a].filter(Boolean).map(item => item.r);
+    const base = dat(r).players;
+    const average = values => Math.round(values.reduce((sum, value) => sum + value, 0) / values.length);
+    const rating = average(rates.length ? rates : base.map(p => p.r));
+    const fictional = (k, slot, role) => ({
+      id: "fictional:" + t.id + ":" + k + ":" + slot, k, n: "Fictício " + slot,
+      team: "", role, r: rating, fictional: true
+    });
+    const roles = ["RUSHER", "RIFLER", "SUPPORT", "SNIPER", "BOMBER"];
+    while (t.p.length < 5) t.p.push(fictional("p", t.p.length + 1, roles[t.p.length]));
+    if (!t.c) t.c = fictional("c", 6, "COACH");
+    if (!t.a) t.a = fictional("a", 7, "ANALISTA");
     if (!t.arr) t.p.sort((a, b) => er(t, b) - er(t, a));
   });
 }
@@ -215,32 +306,125 @@ function play(r) {
 io.on("connection", s => {
   const ctx = () => { const r = rooms[s.data.room]; const m = r && r.members.find(x => x.sid == s.id); return m && {r,m}; };
   const host = () => { const x = ctx(); return x && x.r.host == s.id ? x.r : null; };
-  const enter = (r, name) => {
-    const m = { token: require("crypto").randomBytes(32).toString("hex"), sid: s.id, name: clean(name) || "Técnico", ready: false }; m.logo = freeLogo(r, m);
-    r.members.push(m); chatAdd(r,{system:true,text:m.name+" entrou na sala."}); r.cfg.total = Math.max(r.cfg.total, r.members.length);
-    s.join(r.code); s.data.room = r.code; s.emit("session", {code:r.code,token:m.token}); push(r);
+  const enter = (r, name, spectator = false, team) => {
+    const m = { token: randomBytes(32).toString("hex"), sid: s.id, name: clean(name) || "Técnico", ready: false, spectator };
+    if (team) claimTeam(r, m, team);
+    else if (!spectator) m.logo = freeLogo(r, m);
+    r.members.push(m);
+    chatAdd(r, { system: true, text: m.name + " entrou na sala." });
+    r.cfg.total = Math.max(r.cfg.total, participants(r).length);
+    s.join(r.code);
+    s.data.room = r.code;
+    s.emit("session", { code: r.code, token: m.token });
+    electHost(r);
+    push(r);
   };
-  s.on("resume", ({code,token}={})=>{const r=rooms[code], m=r&&r.members.find(x=>x.token===token);if(!m||typeof token!=="string")return s.emit("resumeFailed");const old=m.sid;clearTimeout(m.grace);m.sid=s.id;if(r.host===old)r.host=s.id;const t=r.teams[m.tid];if(t)t.sid=s.id;s.join(r.code);s.data.room=r.code;push(r);});
-  s.on("list", () => s.emit("rooms", listOpen()));
-  s.emit("notice", siteNotice);
-  s.on("adminLogin", password => { s.data.admin = !!adminPassword && typeof password === "string" && password === adminPassword; s.emit("adminResult", s.data.admin); });
-  s.on("adminLogout", () => { s.data.admin = false; });
-  s.on("adminNotice", value => {
-    if (!s.data.admin) return;
-    siteNotice = String(value || "").trim().slice(0, 180);
-    io.emit("notice", siteNotice);
+  s.on("resume", (payload) => {
+    if (ctx()) return;
+    const { code, token } = payload || {};
+    const r = typeof code === "string" && rooms[code];
+    const m = r && typeof token === "string" && r.members.find(x => x.token === token);
+    if (!m || io.sockets.sockets.has(m.sid)) return s.emit("resumeFailed");
+    const old = m.sid;
+    clearTimeout(m.grace);
+    m.sid = s.id;
+    if (r.host === old) r.host = s.id;
+    const t = r.teams[m.tid];
+    if (t) t.sid = s.id;
+    s.join(r.code);
+    s.data.room = r.code;
+    electHost(r);
+    push(r);
   });
-  s.on("create", ({ name, open, theme, total, mode, fmt, roomName } = {}) => {
+  s.on("leaveRoom", () => {
+    const x = ctx();
+    if (!x) return;
+    s.leave(x.r.code);
+    s.data.room = null;
+    removeMember(x.r, x.m);
+    s.emit("leftRoom");
+  });
+  s.on("list", () => s.emit("rooms", listOpen()));
+  s.emit("notice", site.notice);
+  const ip = s.handshake.address;
+  const adminPlayers = () => Object.fromEntries(Object.entries(DATA).map(([theme, data]) => [
+    theme, data.players.map(({ n, team, r }) => ({ n, team, r }))
+  ]));
+  function commit(next, event) {
+    try { saveSite(next); }
+    catch (err) { console.error("Falha ao gravar dados do site:", err.message); s.emit(event, false); return false; }
+    return true;
+  }
+  s.on("adminLogin", payload => {
+    const { nick, password } = payload || {};
+    const limited = rateLimit(adminAttempts, ip, 8, 60000);
+    s.data.admin = !limited && !!adminNick && !!adminPassword &&
+      typeof nick === "string" && nick.length <= 128 && typeof password === "string" && password.length <= 1024 &&
+      timingSafeEqual(digest(nick), digest(adminNick)) && timingSafeEqual(digest(password), digest(adminPassword));
+    s.emit("adminResult", s.data.admin);
+    if (s.data.admin) s.emit("adminData", { notice: site.notice, feedback: site.feedback, players: adminPlayers() });
+  });
+  s.on("adminLogout", () => { s.data.admin = false; });
+  s.on("adminNotice", payload => {
+    if (!s.data.admin) return;
+    const title = bounded(payload?.title, 80);
+    const description = bounded(payload?.description, 600);
+    if (payload !== null && (!title || !description)) return s.emit("adminSaved", false);
+    const notice = payload === null ? null : { title, description };
+    if (!commit({ ...site, notice }, "adminSaved")) return;
+    io.emit("notice", notice);
+    s.emit("adminSaved", true);
+  });
+  s.on("adminOvr", payload => {
+    if (!s.data.admin) return;
+    const { theme, index, rating } = payload || {};
+    const player = typeof theme === "string" && Object.hasOwn(DATA, theme) && Number.isInteger(index) && DATA[theme].players[index];
+    if (!player || !Number.isInteger(rating) || rating < 1 || rating > 100) return s.emit("adminSaved", false);
+    const overrides = { ...site.overrides, [playerKey(theme, index)]: rating };
+    if (!commit({ ...site, overrides }, "adminSaved")) return;
+    player.r = rating;
+    io.sockets.sockets.forEach(client => { if (client.data.admin) client.emit("adminPlayers", adminPlayers()); });
+    s.emit("adminSaved", true);
+  });
+  let lastFeedback = 0;
+  s.on("feedback", payload => {
+    const message = bounded(payload?.message, 1200);
+    const name = bounded(payload?.name, 40) || "Anônimo";
+    if (!message || Date.now() - lastFeedback < 3000 || rateLimit(feedbackAttempts, ip, 60, 60000) ) return s.emit("feedbackResult", false);
+    const feedback = [{ name, message, date: Date.now() }, ...site.feedback].slice(0, 1000);
+    if (!commit({ ...site, feedback }, "feedbackResult")) return;
+    lastFeedback = Date.now();
+    s.emit("feedbackResult", true);
+    io.sockets.sockets.forEach(client => { if (client.data.admin) client.emit("adminFeedback", feedback); });
+  });
+  s.on("create", payload => {
+    let { name, open, theme, total, mode, fmt, roomName } = payload || {};
     if (ctx()) return;
     if (Object.keys(rooms).length >= 300) return s.emit("err", "busy");
-    const c = mkCode(); rooms[c] = { code: c, host: s.id, st: "lobby", members: [], cfg: { total: Math.max(2,Math.min(cap(DATA[theme] || DATA.br),Math.floor(+total)||4)), roomName: clean(roomName), mode: mode === "br" ? "br" : "4v4", fmt: ["liga","copa","misto","pc","cr"].includes(fmt)?fmt:"liga", theme: DATA[theme] ? theme : "br", hideOver: false, open: !!open }, teams: [], offers: [] }; enter(rooms[c], name);
+    theme = typeof theme === "string" && Object.hasOwn(DATA, theme) ? theme : "br";
+    mode = mode === "br" ? "br" : "4v4";
+    const formats = mode === "br" ? ["pc", "cr"] : ["liga", "copa", "misto"];
+    fmt = formats.includes(fmt) ? fmt : formats[0];
+    const c = mkCode();
+    rooms[c] = { code: c, host: s.id, st: "lobby", members: [], cfg: {
+      total: Math.max(fmt === "misto" ? 4 : 2, Math.min(cap(DATA[theme]), Math.floor(+total) || 4)),
+      roomName: clean(roomName), mode, fmt, theme, hideOver: false, open: !!open
+    }, teams: [], offers: [] };
+    enter(rooms[c], name);
   });
-  s.on("join", ({ code, name } = {}) => {
+  s.on("join", payload => {
+    let { code, name, spectator } = payload || {};
     if (ctx()) return;
     const r = rooms[String(code || "").toUpperCase().trim()];
     if (!r) return s.emit("err", "noroom");
-    if (r.st != "lobby") return s.emit("err", "started");
-    if (r.members.length >= cap(dat(r))) return s.emit("err", "full");
+    if (r.members.length >= 60) return s.emit("err", "full");
+    if (spectator === true) return enter(r, name, true);
+    if (r.st !== "lobby") {
+      const team = availableTeam(r);
+      if (!team) return s.emit("joinAsSpectator");
+      return enter(r, name, false, team);
+    }
+    if (participants(r).length >= cap(dat(r))) return s.emit("err", "full");
     enter(r, name);
   });
   s.on("kick", id => {
@@ -255,21 +439,23 @@ io.on("connection", s => {
     const {r,m}=x, msg=value.trim().slice(0,300);if(!msg || Date.now()-(m.lastChat||0)<800)return;
     m.lastChat=Date.now();chatAdd(r,{name:m.name,logo:m.logo,text:msg});push(r);
   });
-  s.on("cfg", (o = {}) => {
+  s.on("cfg", o => {
+    if (!o || typeof o !== "object") return;
     const r = host(); if (!r || r.st != "lobby") return;
-    if (o.total != null) r.cfg.total = Math.min(cap(dat(r)), Math.max(r.members.length, Math.floor(+o.total) || 1));
+    if (o.total != null) r.cfg.total = Math.min(cap(dat(r)), Math.max(r.cfg.fmt === "misto" ? 4 : 2, participants(r).length, Math.floor(+o.total) || 1));
     if (o.mode === "br" || o.mode === "4v4") { r.cfg.mode=o.mode; r.cfg.fmt=o.mode==="br"?"pc":"liga"; }
     if ((r.cfg.mode==="br"?["pc","cr"]:["liga","copa","misto"]).includes(o.fmt)) r.cfg.fmt=o.fmt;
+    if (r.cfg.fmt === "misto") r.cfg.total = Math.max(4, r.cfg.total);
     if (o.hideOver != null) r.cfg.hideOver = !!o.hideOver;
     if (o.open != null) r.cfg.open = !!o.open;
-    if (o.theme && DATA[o.theme] && o.theme != r.cfg.theme && r.members.length <= cap(DATA[o.theme])) { r.cfg.theme = o.theme; r.cfg.total = Math.min(r.cfg.total,cap(dat(r))); r.members.forEach(m => m.logo = freeLogo(r, { ...m, logo: null })); }
+    if (typeof o.theme === "string" && Object.hasOwn(DATA, o.theme) && o.theme != r.cfg.theme && participants(r).length <= cap(DATA[o.theme])) { r.cfg.theme = o.theme; r.cfg.total = Math.min(r.cfg.total,cap(dat(r))); participants(r).forEach(m => { m.logo = null; }); participants(r).forEach(m => { m.logo = freeLogo(r, m); }); }
     push(r);
   });
-  s.on("badge", logo => { const x = ctx(); if (!x || x.r.st != "lobby") return; const { r, m } = x; if (dat(r).teams.some(t => t.n == logo) && !r.members.some(y => y != m && y.logo == logo)) { m.logo = logo; push(r); } });
-  s.on("ready", () => { const x = ctx(); if (!x || x.r.st != "lobby") return; x.m.ready = !x.m.ready; push(x.r); });
+  s.on("badge", logo => { const x = ctx(); if (!x || x.m.spectator || x.r.st != "lobby") return; const { r, m } = x; if (dat(r).teams.some(t => t.n == logo) && !r.members.some(y => y != m && y.logo == logo)) { m.logo = logo; push(r); } });
+  s.on("ready", () => { const x = ctx(); if (!x || x.m.spectator || x.r.st != "lobby") return; x.m.ready = !x.m.ready; push(x.r); });
   s.on("start", () => {
     const r = host(); if (!r || r.st != "lobby") return;
-    if (!r.members.every(m => m.ready)) return s.emit("err", "notready");
+    if (!participants(r).every(m => m.ready && io.sockets.sockets.has(m.sid))) return s.emit("err", "notready");
     if(r.cfg.total>cap(dat(r))) return s.emit("err","format");
     startAuction(r);
   });
@@ -283,10 +469,11 @@ io.on("connection", s => {
     const x = ctx(); if (!x) return; const { r, m } = x, c = r.cur, t = r.teams[m.tid];
     if (r.st != "auction" || !c || !t || c.by == t) return; c.pass.add(t.id); push(r);
   });
-  s.on("swap", ({ i, j } = {}) => { // troca a posição de dois jogadores do seu time (titulares 0-3, reserva 4)
+  s.on("swap", payload => {
+    let { i, j } = payload || {}; // troca a posição de dois jogadores do seu time (titulares 0-3, reserva 4)
     const x = ctx(); if (!x) return; const { r, m } = x, t = r.teams[m.tid]; i = +i; j = +j;
     if (!t || !["auction", "squad", "champ"].includes(r.st) || (r.st == "champ" && (r.ch.busy || r.ch.si >= r.ch.S.length))) return;
-    if (!(i >= 0 && j >= 0 && i < t.p.length && j < t.p.length && i != j)) return;
+    if (!(Number.isInteger(i) && Number.isInteger(j) && i >= 0 && j >= 0 && i < t.p.length && j < t.p.length && i != j)) return;
     [t.p[i], t.p[j]] = [t.p[j], t.p[i]]; t.arr = 1; push(r);
   });
   s.on("sobras", mode => {
@@ -294,7 +481,8 @@ io.on("connection", s => {
     if (mode == "auction") { r.sob = 1; r.teams.forEach(t => t.sob = 1); r.queue = sh(r.left); r.left = []; r.idx = 0; r.cur = null; r.st = "auction"; runAuction(r); }
     else { fill(r); r.st = "squad"; push(r); }
   });
-  s.on("trade", ({ i, to, j } = {}) => {
+  s.on("trade", payload => {
+    let { i, to, j } = payload || {};
     const x = ctx(); if (!x || x.r.st != "squad") return; const { r, m } = x, a = r.teams[m.tid], b = r.teams[+to];
     if (!a || !b || a == b || !a.p[+i] || !b.p[+j]) return;
     const give = a.p[+i], want = b.p[+j];
@@ -304,7 +492,8 @@ io.on("connection", s => {
     }
     r.offers.push({ id: ++r.oid, from: a.id, to: b.id, gid: give.id, wid: want.id }); push(r);
   });
-  s.on("tradeans", ({ id, ok } = {}) => {
+  s.on("tradeans", payload => {
+    let { id, ok } = payload || {};
     const x = ctx(); if (!x || x.r.st != "squad") return; const { r, m } = x, f = r.offers.find(o => o.id == id && (o.to == m.tid || o.from == m.tid));
     if (!f) return; r.offers = r.offers.filter(o => o != f);
     if (ok && f.to == m.tid) {
@@ -323,16 +512,13 @@ io.on("connection", s => {
   s.on("play", () => { const r = host(); if (r && r.st == "champ") play(r); });
   s.on("auto", () => { const r = host(); if (r && r.st == "champ") { r.ch.auto = 1; play(r); } });
   s.on("pauseAuto", () => { const r = host(); if (r && r.st == "champ") { r.ch.auto = 0; clearTimeout(r.ch.nextTimer); push(r); } });
-  s.on("again", () => { const r = host(); if (!r) return; clearInterval(r.iv); clearTimeout(r.to); r.st = "lobby"; r.teams = []; r.ch = null; r.offers = []; r.members.forEach(m => { delete m.tid; m.ready = false; }); push(r); });
+  s.on("again", () => { const r = host(); if (!r) return; clearInterval(r.iv); clearTimeout(r.to); clearTimeout(r.ch?.nextTimer); r.st = "lobby"; r.teams = []; r.ch = null; r.offers = []; r.members.forEach(m => { delete m.tid; m.ready = false; }); push(r); });
   s.on("disconnect", () => {
     const x = ctx(); if (!x) return; const { r, m } = x;
-    if(!m)return; const old=s.id; m.grace=setTimeout(()=>{if(m.sid!==old || !r.members.includes(m))return;
-    r.members = r.members.filter(y => y != m); chatAdd(r,{system:true,text:m.name+" saiu da sala."});
-    const t = r.teams[m.tid]; if (t) { t.sid = null; t.greed = .65 + Math.random() * .7; } // vira bot e o jogo continua
-    if (!r.members.length) { clearInterval(r.iv); clearTimeout(r.to); delete rooms[r.code]; return; }
-    if (r.host == s.id) r.host = r.members[0].sid;
+    const old = s.id;
+    m.grace = setTimeout(() => { if (m.sid === old && r.members.includes(m)) removeMember(r, m); }, 120000);
+    electHost(r);
     push(r);
-    },120000);
   });
 });
 srv.listen(process.env.PORT || 3000, () => console.log("Leilão FFWS no ar na porta " + (process.env.PORT || 3000)));

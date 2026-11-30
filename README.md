@@ -1,6 +1,6 @@
 # Leilão FFWS online
 
-Jogo de leilão de jogadores da FFWS-BR para jogar com amigos: cada técnico tem R$ 100, dá lances ao vivo
+Jogo de leilão de jogadores da FFWS-BR e FFWS-LATAM para jogar com amigos: cada técnico tem R$ 100, dá lances ao vivo
 (com opção de **pular**), monta 4 titulares + 1 reserva + 1 analista + 1 coach e disputa um campeonato **4v4 (Clash Squad)**
 em pontos corridos, mata-mata ou pontos corridos + mata-mata (estilo FFCM). Até 14 técnicos por sala; quem faltar vira bot.
 
@@ -8,7 +8,7 @@ em pontos corridos, mata-mata ou pontos corridos + mata-mata (estilo FFCM). Até
 1. Instale o Node.js (versão LTS) em https://nodejs.org
 2. No terminal, dentro desta pasta:
    ```
-   npm install
+   npm ci
    npm start
    ```
 3. Abra http://localhost:3000. Amigos na mesma rede Wi-Fi entram por `http://IP-DO-SEU-PC:3000`.
@@ -20,8 +20,9 @@ Mande o endereço público que aparecer.
 ## Colocar no ar (exemplo: Render)
 1. Crie uma conta no GitHub e suba esta pasta como um repositório (sem a pasta node_modules).
 2. Em https://render.com, crie um **Web Service** e conecte o repositório.
-3. Build Command: `npm install`  |  Start Command: `npm start`  |  Runtime: Node.
-4. Render entrega um endereço como `https://seu-leilao.onrender.com`. Mande para os amigos.
+3. Build Command: `npm ci`  |  Start Command: `npm start`  |  Runtime: Node.
+4. Configure o login administrativo conforme a seção Administração.
+5. Render entrega um endereço como `https://seu-leilao.onrender.com`. Mande para os amigos.
 Railway e Fly.io funcionam de forma parecida. Planos e preços mudam, então confira as condições atuais. Em planos gratuitos o servidor
 pode "dormir" sem uso e demorar alguns segundos para acordar. Importante: as salas ficam na memória, então reiniciar o servidor apaga as salas.
 
@@ -51,7 +52,7 @@ O líder pode simular fase por fase ou clicar em **Simular até o fim**.
 4. No esquadrão, troque titular e reserva. O líder escolhe o formato e simula as fases.
 
 ## Fotos e dados
-- Fotos: ficam em `public/photos/<tema>/{jogadores,coaches,analistas}` (`br` já vem completo, `latam` está vazio). Use `NOME.png` na pasta certa (veja `public/photos/LEIA-ME.txt`).
+- Fotos: ficam em `public/photos/<tema>/{jogadores,coaches,analistas}`. Use `NOME.webp` ou `NOME.png` na pasta certa (veja `public/photos/LEIA-ME.txt`).
 - Jogadores, times, coaches e analistas ficam em `data/br.json` e `data/latam.json` (campo `r` = over). As notas do BR vêm do desempenho do Split 2; **as do LATAM são provisórias** (sem estatísticas).
 - Novo tema: crie `data/<id>.json`, registre em `data/themes.json` e coloque as imagens em `public/img/themes/<id>` (bg.jpg, white.webp, black.webp) e `public/img/logos/<id>`. Times sem logo aparecem com um escudo de iniciais.
 
@@ -66,4 +67,19 @@ para um site público confira a licença de uso.
 - Logos, artes da FFWS e fotos de jogadores pertencem aos respectivos donos. Para uso público, peça autorização.
 
 ## Administração
-Configure ADMIN_PASSWORD nas variáveis de ambiente do Render. Sem essa variável, o login fica desativado.
+
+Defina `ADMIN_NICK` e `ADMIN_PASSWORD` no ambiente do processo. No Render, use **Environment** nas configurações do serviço. Para testar localmente, defina as mesmas variáveis no terminal antes de executar `npm start`. O login fica desativado até que ambas estejam definidas.
+
+O painel permite publicar e remover um aviso global com título e descrição, ajustar o OVR dos jogadores de Brasil e LATAM (inteiros de 1 a 100) e ler os mil feedbacks mais recentes enviados pelo site. As alterações de OVR valem a partir dos próximos leilões.
+
+O servidor grava avisos, feedbacks e ajustes de OVR em `var/site.json`. Para manter esses dados entre implantações no Render, monte um disco persistente e defina `FFWS_DATA_DIR` com o caminho do disco. Mantenha uma instância por serviço, pois as salas ficam na memória desse processo.
+
+## Salas em andamento
+
+- Com o código ou link da sala, **Entrar** assume uma equipe disponível controlada por bot e mantém seu elenco e saldo. **Assistir** abre o modo espectador. Se todas as equipes já tiverem técnico, o site oferece a opção de assistir.
+- A reconexão automática na mesma aba conserva a vaga por dois minutos. **Sair da sala** libera a vaga na hora. Se o líder sair ou perder a conexão, a liderança passa ao próximo técnico conectado, quando houver.
+- Ao completar o elenco, o jogo usa as cartas restantes e preenche as vagas que sobrarem com integrantes fictícios. O OVR fictício é a média arredondada das cartas já presentes (ou a média dos jogadores da região, se a equipe não recebeu cartas).
+
+## Créditos
+
+pedroW · [Instagram @pedro.analyst](https://www.instagram.com/pedro.analyst/) · [X @pedroo7w](https://x.com/pedroo7w)
