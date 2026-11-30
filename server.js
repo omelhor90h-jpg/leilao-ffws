@@ -18,6 +18,7 @@ app.get("/api/data", (q, r) => { // fotos: public/photos/<tema>/{jogadores,coach
 });
 
 const MAPS = ["Bermuda", "Kalahari", "Nexterra", "Solara"], rooms = {}, MAXT = 14;
+let siteNotice = "";
 const sh = a => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
 const R = a => a[Math.floor(Math.random() * a.length)];
 const clean = s => String(s || "").replace(/[<>&"'`]/g, "").trim().slice(0, 18);
@@ -156,7 +157,7 @@ const PTS = [12, 9, 8, 7, 6, 5, 4, 3, 2, 1]; // 11º e 12º valem 0; cada abate 
 const brRank = c => Object.keys(c.T).map(Number).sort((x, y) => c.T[y].p - c.T[x].p || c.T[y].w - c.T[x].w || c.T[y].k - c.T[x].k);
 function mkBR(r, fmt, q) { // "pc" = pontos corridos (q quedas) | "cr" = Champion Rush (quedas infinitas)
   const c = { mode: "br", fmt, q, si: 0, hist: [], last: null, gr: [], T: {}, busy: 0, win: null, S: [] };
-  r.teams.forEach(t => c.T[t.id] = { p: 0, k: 0, w: 0, act: 0 });
+  r.teams.forEach(t => c.T[t.id] = { p: 0, place: 0, k: 0, w: 0, act: 0 });
   for (let i = 0; i < (fmt == "pc" ? q : 1); i++) c.S.push({ n: `Queda ${i + 1}` });
   return c;
 }
@@ -173,7 +174,7 @@ function queda(r, c) {
   }
   const w = alive[0].t; pl[w.id] = 1;
   const rush = c.fmt == "cr" && c.T[w.id].act > 0; // só vence quem ativou em uma queda anterior
-  r.teams.forEach(t => { const x = c.T[t.id]; x.p += (PTS[pl[t.id] - 1] || 0) + kills[t.id]; x.k += kills[t.id]; if (pl[t.id] == 1) x.w++; });
+  r.teams.forEach(t => { const x = c.T[t.id], pp = PTS[pl[t.id] - 1] || 0; x.place += pp; x.p += pp + kills[t.id]; x.k += kills[t.id]; if (pl[t.id] == 1) x.w++; });
   ev.push({ t: "b", team: w.id });
   if (c.fmt == "cr") {
     if (rush) { c.win = w.id; ev.push({ t: "w", team: w.id, q: n }); }
@@ -197,14 +198,14 @@ function play(r) {
     if (x.t) { c.T[a].rw += q.ta; c.T[a].rl += q.tb; c.T[b].rw += q.tb; c.T[b].rl += q.ta; c.T[w].p += 3; c.T[w].sw++; c.T[l].sl++; }
     ev.push({ t: "s", a, b, wa: q.wa, wb: q.wb, gs: q.gs, bo: x.bo });
   });
-  const ms = br ? 150 : 500;
+  const ms = br ? 260 : 650;
   io.to(r.code).emit("feed", { n: s.n, ev, ms });
   setTimeout(() => {
     if (!rooms[r.code] || r.ch != c) return;
     if (c.last) c.hist.unshift({ n: c.last.n, ev: br ? c.last.ev.filter(e => e.t != "k") : c.last.ev });
     c.last = { n: s.n, ev }; c.si++; c.busy = 0; push(r);
     if (c.auto && c.si < c.S.length) play(r);
-  }, ev.length * ms + 900);
+  }, ev.length * ms + 3000);
 }
 
 // ---------- conexões ----------
@@ -217,6 +218,13 @@ io.on("connection", s => {
     s.join(r.code); s.data.room = r.code; push(r);
   };
   s.on("list", () => s.emit("rooms", listOpen()));
+  s.emit("notice", siteNotice);
+  s.on("adminNotice", value => {
+    const r = host();
+    if (!r) return;
+    siteNotice = clean(String(value || "").slice(0, 180));
+    io.emit("notice", siteNotice);
+  });
   s.on("create", ({ name, open } = {}) => {
     if (Object.keys(rooms).length >= 300) return s.emit("err", "busy");
     const c = mkCode(); rooms[c] = { code: c, host: s.id, st: "lobby", members: [], cfg: { total: 4, theme: "br", hideOver: false, open: !!open }, teams: [], offers: [] }; enter(rooms[c], name);
