@@ -64,3 +64,6 @@ para um site público confira a licença de uso.
 - O servidor valida tudo (lances, saldo, vagas), então não dá para trapacear pelo navegador.
 - Se alguém sair no meio da partida, o time dele vira bot e o jogo continua.
 - Logos, artes da FFWS e fotos de jogadores pertencem aos respectivos donos. Para uso público, peça autorização.
+
+## Administração
+Configure ADMIN_PASSWORD nas variáveis de ambiente do Render. Sem essa variável, o login fica desativado.

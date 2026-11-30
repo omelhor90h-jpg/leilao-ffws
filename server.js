@@ -19,6 +19,7 @@ app.get("/api/data", (q, r) => { // fotos: public/photos/<tema>/{jogadores,coach
 
 const MAPS = ["Bermuda", "Kalahari", "Nexterra", "Solara"], rooms = {}, MAXT = 14;
 let siteNotice = "";
+const adminPassword = process.env.ADMIN_PASSWORD;
 const sh = a => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
 const R = a => a[Math.floor(Math.random() * a.length)];
 const clean = s => String(s || "").replace(/[<>&"'`]/g, "").trim().slice(0, 18);
@@ -42,7 +43,7 @@ function view(r, m) {
   if (r.st == "auction") {
     const c = r.cur;
     o.cur = c && { it: hs(c.it), bid: c.bid, by: c.by ? c.by.id : null, left: Math.max(0, c.end - Date.now()), pass: [...c.pass] };
-    o.idx = r.idx; o.n = r.queue.length; o.sale = r.sale; o.sob = !!r.sob;
+    o.available = r.queue.slice(r.idx).map(({n,team,k,role,fl})=>({n,team,k,role,fl})); o.idx = r.idx; o.n = r.queue.length; o.sale = r.sale; o.sob = !!r.sob;
   }
   if (r.st == "sobras") o.left = r.left.map(hs);
   if (r.st == "squad") {
@@ -219,15 +220,16 @@ io.on("connection", s => {
   };
   s.on("list", () => s.emit("rooms", listOpen()));
   s.emit("notice", siteNotice);
+  s.on("adminLogin", password => { s.data.admin = !!adminPassword && typeof password === "string" && password === adminPassword; s.emit("adminResult", s.data.admin); });
+  s.on("adminLogout", () => { s.data.admin = false; });
   s.on("adminNotice", value => {
-    const r = host();
-    if (!r) return;
-    siteNotice = clean(String(value || "").slice(0, 180));
+    if (!s.data.admin) return;
+    siteNotice = String(value || "").trim().slice(0, 180);
     io.emit("notice", siteNotice);
   });
-  s.on("create", ({ name, open } = {}) => {
+  s.on("create", ({ name, open, theme } = {}) => {
     if (Object.keys(rooms).length >= 300) return s.emit("err", "busy");
-    const c = mkCode(); rooms[c] = { code: c, host: s.id, st: "lobby", members: [], cfg: { total: 4, theme: "br", hideOver: false, open: !!open }, teams: [], offers: [] }; enter(rooms[c], name);
+    const c = mkCode(); rooms[c] = { code: c, host: s.id, st: "lobby", members: [], cfg: { total: 4, theme: DATA[theme] ? theme : "br", hideOver: false, open: !!open }, teams: [], offers: [] }; enter(rooms[c], name);
   });
   s.on("join", ({ code, name } = {}) => {
     const r = rooms[String(code || "").toUpperCase().trim()];
