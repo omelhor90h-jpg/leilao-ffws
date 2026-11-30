@@ -1,0 +1,4 @@
+Escala 65–98. Percentis regionais de abates (35%), dano (25%) e headshots (10%) por mapa, suavizados por 12 mapas na média regional ponderada. Coletivo (30%): ordem de avanço e classificação nas fases, escala linear 65–98; sem grande final. Comissão: 100% coletivo. Sem mapas: over padrão 80. Amostra pequena: menos de 12 mapas. NF recuperado do ZIP original, pois o quarto print repetia ROW. Dados anteriores preservados, transcrição manual sujeita a revisão. Brasil não incluído.
+Reescala das notas anteriores: 65 + (nota anterior - 65) × 33/29; overs inteiros arredondados. Sem novas estatísticas.
+
+NAMELESS corresponde a COLLADO (DL), over 84. LITOY7, BOTIZZ+, MATYYZN7 e KEYROX: padrão 80 por zero partidas.

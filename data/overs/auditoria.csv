@@ -1,0 +1,247 @@
+﻿regiao,funcao,time,nome,over_anterior,over_site,status
+br,players,CIVIS,NEYWP,81,72,calculado
+br,players,CIVIS,HENRY10,80,68,calculado
+br,players,CIVIS,SOARESXJ,78,66,calculado
+br,players,CIVIS,HUGO7,77,66,calculado
+br,players,CIVIS,DESTROI7,77,66,calculado
+br,players,INFLUENCE RAGE,IGOR7,88,89,calculado
+br,players,INFLUENCE RAGE,NEPOIGN,84,84,calculado
+br,players,INFLUENCE RAGE,LYON,87,90,calculado
+br,players,INFLUENCE RAGE,SASKITO!,78,80,anterior provisório
+br,players,INFLUENCE RAGE,LIPPE!,83,81,calculado
+br,players,INTZ,JOÃO7,86,87,calculado
+br,players,INTZ,KAUÁXP,89,89,calculado
+br,players,INTZ,HONEYZL,89,91,calculado
+br,players,INTZ,GUS,87,88,calculado
+br,players,LOOPS,DRAXX7,82,75,calculado
+br,players,LOOPS,VITIN9,80,70,calculado
+br,players,LOOPS,IGUINMVP,80,68,calculado
+br,players,LOOPS,LUAN7,82,73,calculado
+br,players,LOOPS,PÃO7,83,80,calculado
+br,players,LOOPS,STARK10,82,72,calculado
+br,players,FLUXO W7M,BUTZIN,85,89,calculado
+br,players,FLUXO W7M,MT7,96,95,calculado
+br,players,FLUXO W7M,GIUH,87,91,calculado
+br,players,FLUXO W7M,PROXX7,82,83,calculado
+br,players,FLUXO W7M,BOPS,86,90,calculado
+br,players,AFROGAMES,PETER,82,75,calculado
+br,players,AFROGAMES,DNSETZZ,83,78,calculado
+br,players,AFROGAMES,NIELFFX,78,68,calculado
+br,players,AFROGAMES,BRABOXX7,79,71,calculado
+br,players,AFROGAMES,SANT10$,81,72,calculado
+br,players,AFROGAMES,GBZINN7$,83,78,calculado
+br,players,ALPHA7,LC777!,85,83,calculado
+br,players,ALPHA7,JNMVP7,86,88,calculado
+br,players,ALPHA7,BRISA7,83,79,calculado
+br,players,ALPHA7,MITOMVP,86,87,calculado
+br,players,ALPHA7,SAM7,85,85,calculado
+br,players,CPT VOX,ÂNGELO7,81,75,calculado
+br,players,CPT VOX,GBTREM22,80,75,calculado
+br,players,CPT VOX,BAD9,80,74,calculado
+br,players,CPT VOX,TREVOR9,83,82,calculado
+br,players,LOS,GENERAL!,82,81,calculado
+br,players,LOS,YAGO,98,95,calculado
+br,players,LOS,RAONE7,89,93,calculado
+br,players,LOS,MTSEXY.,83,82,calculado
+br,players,LOS,RIGBY245,91,95,calculado
+br,players,LOUD SNICKERS,GUAXA,86,92,calculado
+br,players,LOUD SNICKERS,TRAP,90,96,calculado
+br,players,LOUD SNICKERS,BZP,89,93,calculado
+br,players,LOUD SNICKERS,HAK,85,85,calculado
+br,players,LOUD SNICKERS,NICKZ,87,92,calculado
+br,players,RISE GAMING,ERICK11,84,83,calculado
+br,players,RISE GAMING,NANDOX,81,76,calculado
+br,players,RISE GAMING,KAKAZK,86,88,calculado
+br,players,RISE GAMING,MALA,83,81,calculado
+br,players,RUSH GAMING,PROZIN,83,83,calculado
+br,players,RUSH GAMING,GUIMERLQ,83,83,calculado
+br,players,RUSH GAMING,ERICKING,86,87,calculado
+br,players,RUSH GAMING,MITINX,84,84,calculado
+br,players,RUSH GAMING,BLACK02,83,81,calculado
+br,players,SX TET,NIKEBOY,84,83,calculado
+br,players,SX TET,ISACKSR,80,72,calculado
+br,players,SX TET,FURIAZZ7,81,74,calculado
+br,players,SX TET,YATO7,81,75,calculado
+br,players,SX TET,REDXZZZ,80,73,calculado
+br,players,SX TET,WLIU,81,73,calculado
+br,players,TEAM SOLID,VITINXP,84,85,calculado
+br,players,TEAM SOLID,BYTE333,83,82,calculado
+br,players,TEAM SOLID,PITBULL,89,91,calculado
+br,players,TEAM SOLID,MOTOVEA,89,89,calculado
+br,coaches,CIVIS,KYM,70,66,calculado
+br,coaches,INFLUENCE RAGE,WF9,84,87,calculado
+br,coaches,INTZ,CAPGUI,82,82,calculado
+br,coaches,FLUXO W7M,LUUKING,93,96,calculado
+br,coaches,LOUD SNICKERS,JOKER,94,97,calculado
+br,coaches,LOS,LIPÃO,90,92,calculado
+br,coaches,RISE GAMING,ABREU,80,80,calculado
+br,coaches,CPT VOX,BRYANK1NG,78,78,calculado
+br,coaches,AFROGAMES,AZAY,74,71,calculado
+br,coaches,TEAM SOLID,PUTSGRILO,87,89,calculado
+br,coaches,ALPHA7,QUEIROZ,81,81,calculado
+br,coaches,SX TET,JOÃO PEDRO,78,75,calculado
+br,coaches,RUSH GAMING,RIBAS,83,84,calculado
+br,coaches,LOOPS,NINJA,75,68,calculado
+br,analysts,INFLUENCE RAGE,PEDRO,86,87,calculado
+br,analysts,INTZ,PEREIRA,81,82,calculado
+br,analysts,FLUXO W7M,RENAN,91,96,calculado
+br,analysts,LOUD SNICKERS,JHAN,93,97,calculado
+br,analysts,LOS,JAYA,90,92,calculado
+br,analysts,RISE GAMING,KING9,81,80,calculado
+br,analysts,AFROGAMES,NINJA7,74,71,calculado
+br,analysts,TEAM SOLID,CORREIA,87,89,calculado
+br,analysts,ALPHA7,FRANK7,82,81,calculado
+br,analysts,SX TET,SANTOS,78,75,calculado
+br,analysts,RUSH GAMING,C9,84,84,calculado
+latam,players,LYON,HAAXSZ,73,92,calculado
+latam,players,LYON,GAMEZK1NG,75,98,calculado
+latam,players,LYON,DELLA,82,92,calculado
+latam,players,LYON,JOKER,84,98,calculado
+latam,players,LYON,JOACOZD,73,96,calculado
+latam,players,LYON,TURBO,78,91,calculado
+latam,players,HNS ESPORT,ISAIASZXX,80,82,calculado
+latam,players,HNS ESPORT,SOUZA,77,84,calculado
+latam,players,HNS ESPORT,ISAIAS,86,89,calculado
+latam,players,HNS ESPORT,YUREM,75,83,calculado
+latam,players,HNS ESPORT,PIEROXY,89,78,calculado
+latam,players,ROW ESPORTS,GUTIZADA,79,76,calculado
+latam,players,ROW ESPORTS,KEOZADA,78,73,calculado
+latam,players,ROW ESPORTS,CRISTO,80,71,calculado
+latam,players,ROW ESPORTS,SANTU,80,72,calculado
+latam,players,ROW ESPORTS,IMA,92,70,calculado
+latam,players,NOVA LEGIÓN,DARK10,72,89,calculado
+latam,players,NOVA LEGIÓN,SEBAS,87,93,calculado
+latam,players,NOVA LEGIÓN,STRIKE,71,96,calculado
+latam,players,NOVA LEGIÓN,CARLXS,85,90,calculado
+latam,players,NOVA LEGIÓN,JAIRITOP,78,78,calculado
+latam,players,LEVIATÁN,MAXI,84,93,calculado
+latam,players,LEVIATÁN,JOTA,91,92,calculado
+latam,players,LEVIATÁN,FAQ7,75,88,calculado
+latam,players,LEVIATÁN,PACO07,86,93,calculado
+latam,players,LEVIATÁN,RODRI,80,84,calculado
+latam,players,LEVIATÁN,BEJOTA,86,88,calculado
+latam,players,ALL GLORY GAMERHOOD,IZUKO,91,72,calculado
+latam,players,ALL GLORY GAMERHOOD,TRIX,86,82,calculado
+latam,players,ALL GLORY GAMERHOOD,HUGOO,75,75,calculado
+latam,players,ALL GLORY GAMERHOOD,STRIKS,84,83,calculado
+latam,players,ALL GLORY GAMERHOOD,KOES,86,79,calculado
+latam,players,9Z TEAM,CHIX,72,90,calculado
+latam,players,9Z TEAM,PINGUI,84,88,calculado
+latam,players,9Z TEAM,NICOZADA,89,90,calculado
+latam,players,9Z TEAM,CHRIS,82,72,calculado
+latam,players,9Z TEAM,SEBASBBY,82,79,calculado
+latam,players,MÍA CORP,CHARLY,76,67,calculado
+latam,players,MÍA CORP,KARMITA,78,73,calculado
+latam,players,MÍA CORP,ENZITO,76,79,calculado
+latam,players,MÍA CORP,MUSLIM,83,80,calculado
+latam,players,MÍA CORP,PELON7,85,71,calculado
+latam,players,MÍA CORP,DAVIDMVP,77,68,calculado
+latam,players,CACM ESPORTS,JUAN7,75,84,calculado
+latam,players,CACM ESPORTS,FLOKI,91,88,calculado
+latam,players,CACM ESPORTS,ROLDAN,84,84,calculado
+latam,players,CACM ESPORTS,SMOKE,80,92,calculado
+latam,players,CACM ESPORTS,LEXXO9,90,87,calculado
+latam,players,BLUE CHEESE,ESTEBAN,74,84,calculado
+latam,players,BLUE CHEESE,JOSTIN,90,81,calculado
+latam,players,BLUE CHEESE,STU,78,88,calculado
+latam,players,BLUE CHEESE,NARANJO,80,80,calculado
+latam,players,BLUE CHEESE,KROWA,86,76,calculado
+latam,players,ESTORM DRK,MOLINA,89,88,calculado
+latam,players,ESTORM DRK,KINN,90,89,calculado
+latam,players,ESTORM DRK,MACUIN,78,80,calculado
+latam,players,ESTORM DRK,MATYZN,89,80,calculado
+latam,players,ESTORM DRK,JOACO,89,87,calculado
+latam,players,LMG ESPORT,NACHOZD,77,79,calculado
+latam,players,LMG ESPORT,PLAYERJK,70,81,calculado
+latam,players,LMG ESPORT,NICKO,82,68,calculado
+latam,players,LMG ESPORT,MOSCA,89,76,calculado
+latam,players,LMG ESPORT,FURY,80,72,calculado
+latam,players,LMG ESPORT,VIDALAO,81,74,calculado
+latam,players,GUNDYNASTY,BNLXXY,75,96,calculado
+latam,players,GUNDYNASTY,ANDREXZ,76,85,calculado
+latam,players,GUNDYNASTY,DAVID444,77,95,calculado
+latam,players,GUNDYNASTY,RUSHFXP,76,92,calculado
+latam,players,GUNDYNASTY,LUKKZ7,90,83,calculado
+latam,players,INFINITY,CHUCKY,77,80,calculado
+latam,players,INFINITY,POVEDA,83,91,calculado
+latam,players,INFINITY,DAVID9,78,93,calculado
+latam,players,INFINITY,PABLOO98,88,91,calculado
+latam,players,INFINITY,VIXOBBY,77,87,calculado
+latam,players,QUISQUEYA FD,QLUSO,87,75,calculado
+latam,players,QUISQUEYA FD,ELITE,78,89,calculado
+latam,players,QUISQUEYA FD,PIPE,91,88,calculado
+latam,players,QUISQUEYA FD,KRIPPY,74,82,calculado
+latam,players,QUISQUEYA FD,JUANITO,81,76,calculado
+latam,players,BLOODY BROTHERS,LOPESXL,78,87,calculado
+latam,players,BLOODY BROTHERS,SHYRO,76,84,calculado
+latam,players,BLOODY BROTHERS,VEGATHK,84,84,calculado
+latam,players,BLOODY BROTHERS,VENE,79,85,calculado
+latam,players,BLOODY BROTHERS,WASON,71,76,calculado
+latam,players,FUEGO,MINIBUE,88,71,calculado
+latam,players,FUEGO,CARLXS10,84,74,calculado
+latam,players,FUEGO,YIDAN,85,74,calculado
+latam,players,FUEGO,YONIS9,71,68,calculado
+latam,players,FUEGO,MINIMI,79,75,calculado
+latam,players,FUEGO,HACKSIÑO,80,71,calculado
+latam,players,CHILL ESPORTS,LEITO,86,78,calculado
+latam,players,CHILL ESPORTS,SASKARY,82,85,calculado
+latam,players,CHILL ESPORTS,SICA,88,76,calculado
+latam,players,CHILL ESPORTS,EÑE,74,78,calculado
+latam,players,CHILL ESPORTS,BELTRAN7,94,70,calculado
+latam,players,CHILL ESPORTS,ALZATE,84,74,calculado
+latam,players,DOCELUNAS,NOVA9,78,85,calculado
+latam,players,DOCELUNAS,LITOY7,74,80,sem partidas - padrão 80
+latam,players,DOCELUNAS,FAROXTHK,87,84,calculado
+latam,players,DOCELUNAS,NAMELESS,92,84,calculado (alias COLLADO)
+latam,players,DOCELUNAS,SANTYNP7,80,88,calculado
+latam,players,NF E-SPORT,AGUZ,82,90,calculado
+latam,players,NF E-SPORT,FER,90,90,calculado
+latam,players,NF E-SPORT,BRAZYLYQ,75,90,calculado
+latam,players,NF E-SPORT,N1NJA,87,84,calculado
+latam,players,NF E-SPORT,ARXN7,76,81,calculado
+latam,players,LUCK SQUAD,BOTIZZ+,91,80,sem partidas - padrão 80
+latam,players,LUCK SQUAD,XBER,81,79,calculado
+latam,players,LUCK SQUAD,GIMHZX,76,70,calculado
+latam,players,LUCK SQUAD,JUAN,77,80,calculado
+latam,players,LUCK SQUAD,OMAARZD,85,67,calculado
+latam,players,LUCK SQUAD,PONIZIN,74,72,calculado
+latam,players,LOL ESPORTS,WAWUL,78,70,calculado
+latam,players,LOL ESPORTS,TILINZNN,85,76,calculado
+latam,players,LOL ESPORTS,FRXNN25,89,81,calculado
+latam,players,LOL ESPORTS,XTEP,85,75,calculado
+latam,players,LOL ESPORTS,KEYZ,73,72,calculado
+latam,players,BVS,CANELO7,71,80,calculado
+latam,players,BVS,ENZOO10,75,75,calculado
+latam,players,BVS,FRANN.,77,75,calculado
+latam,players,BVS,TIZI7!,88,72,calculado
+latam,players,BVS,MATYYZN7,72,80,sem partidas - padrão 80
+latam,players,NYRAX STE,ALDHXR7,75,73,calculado
+latam,players,NYRAX STE,KEYROX,80,80,sem partidas - padrão 80
+latam,players,NYRAX STE,AVICII,85,73,calculado
+latam,players,NYRAX STE,FULL,81,76,calculado
+latam,players,NYRAX STE,JUANX,78,79,calculado
+latam,players,NYRAX STE,PAVÓN,71,80,calculado
+latam,coaches,LYON,BENJA,78,98,calculado
+latam,coaches,HNS ESPORT,HIDE,85,85,calculado
+latam,coaches,ROW ESPORTS,TATO,77,71,calculado
+latam,coaches,NOVA LEGIÓN,KIRA,79,95,calculado
+latam,coaches,LEVIATÁN,LUKAS,80,93,calculado
+latam,coaches,ALL GLORY GAMERHOOD,MILBRA,75,76,calculado
+latam,coaches,9Z TEAM,MARIANO,83,87,calculado
+latam,coaches,MÍA CORP,ANDY,74,72,calculado
+latam,coaches,CACM ESPORTS,MAVERICK,77,91,calculado
+latam,coaches,BLUE CHEESE,ZAZA,78,82,calculado
+latam,coaches,ESTORM DRK,ALCA,76,89,calculado
+latam,coaches,LMG ESPORT,LUIS,83,75,calculado
+latam,coaches,GUNDYNASTY,SULLIVAN,85,97,calculado
+latam,coaches,INFINITY,RASHID,80,92,calculado
+latam,coaches,QUISQUEYA FD,SOFIA,75,83,calculado
+latam,coaches,BLOODY BROTHERS,MUFASA,79,88,calculado
+latam,analysts,HNS ESPORT,STUNX,75,85,calculado
+latam,analysts,ALL GLORY GAMERHOOD,GALLARDO,83,76,calculado
+latam,analysts,CACM ESPORTS,MCFLY,80,91,calculado
+latam,analysts,BLUE CHEESE,GM,85,82,calculado
+latam,analysts,LMG ESPORT,ANDY,71,75,calculado
+latam,analysts,GUNDYNASTY,ANDRW,81,97,calculado
+latam,analysts,QUISQUEYA FD,PAN,86,83,calculado
+latam,analysts,BLOODY BROTHERS,SEBAS,86,88,calculado
