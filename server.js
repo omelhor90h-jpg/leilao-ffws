@@ -189,7 +189,7 @@ function queda(r, c) {
 }
 function champion(r) { const c = r.ch; if (c.mode == "br") return c.fmt == "cr" ? c.win : brRank(c)[0]; const l = c.S[c.S.length - 1].gs; return c.fmt == "liga" ? rank(c, c.gr[0])[0] : c.W[l[l.length - 1].id]; }
 function play(r) {
-  const c = r.ch; if (c.busy || c.si >= c.S.length) return; c.busy = 1;
+  const c = r.ch; if (c.busy || c.si >= c.S.length) return; c.busy = 1; push(r);
   const s = c.S[c.si], br = c.mode == "br", ev = br ? queda(r, c) : [];
   (s.gs || []).forEach(x => {
     const a = res(c, x.a), b = res(c, x.b);
@@ -205,7 +205,7 @@ function play(r) {
     if (!rooms[r.code] || r.ch != c) return;
     if (c.last) c.hist.unshift({ n: c.last.n, ev: br ? c.last.ev.filter(e => e.t != "k") : c.last.ev });
     c.last = { n: s.n, ev }; c.si++; c.busy = 0; push(r);
-    if (c.auto && c.si < c.S.length) play(r);
+    if (c.auto && c.si < c.S.length) c.nextTimer = setTimeout(() => { if (r.ch === c && c.auto) play(r); }, 15000);
   }, ev.length * ms + 3000);
 }
 
@@ -266,7 +266,7 @@ io.on("connection", s => {
   });
   s.on("swap", ({ i, j } = {}) => { // troca a posição de dois jogadores do seu time (titulares 0-3, reserva 4)
     const x = ctx(); if (!x) return; const { r, m } = x, t = r.teams[m.tid]; i = +i; j = +j;
-    if (!t || !["auction", "squad", "champ"].includes(r.st) || (r.st == "champ" && r.ch.busy)) return;
+    if (!t || !["auction", "squad", "champ"].includes(r.st) || (r.st == "champ" && (r.ch.busy || r.ch.si >= r.ch.S.length))) return;
     if (!(i >= 0 && j >= 0 && i < t.p.length && j < t.p.length && i != j)) return;
     [t.p[i], t.p[j]] = [t.p[j], t.p[i]]; t.arr = 1; push(r);
   });
@@ -303,6 +303,7 @@ io.on("connection", s => {
   });
   s.on("play", () => { const r = host(); if (r && r.st == "champ") play(r); });
   s.on("auto", () => { const r = host(); if (r && r.st == "champ") { r.ch.auto = 1; play(r); } });
+  s.on("pauseAuto", () => { const r = host(); if (r && r.st == "champ") { r.ch.auto = 0; clearTimeout(r.ch.nextTimer); push(r); } });
   s.on("again", () => { const r = host(); if (!r) return; clearInterval(r.iv); clearTimeout(r.to); r.st = "lobby"; r.teams = []; r.ch = null; r.offers = []; r.members.forEach(m => { delete m.tid; m.ready = false; }); push(r); });
   s.on("disconnect", () => {
     const x = ctx(); if (!x) return; const { r, m } = x;
