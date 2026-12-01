@@ -1,0 +1,1002 @@
+[
+  {
+    "name": "ANTISOCIAL TEAM",
+    "players": [
+      {
+        "name": "POLLUX",
+        "role": "support",
+        "photo": "ANTISOCIAL TEAM-POLLUX.png",
+        "r": 80
+      },
+      {
+        "name": "GUTO",
+        "role": "grenadier",
+        "photo": "ANTISOCIAL TEAM-GUTO.png",
+        "r": 80
+      },
+      {
+        "name": "FNX",
+        "role": "rush",
+        "photo": "ANTISOCIAL TEAM-FNX.png",
+        "r": 80
+      },
+      {
+        "name": "BAHIA",
+        "role": "rush",
+        "photo": "ANTISOCIAL TEAM-BAHIA.png",
+        "r": 80
+      },
+      {
+        "name": "PIKYZZJ",
+        "role": "reserve",
+        "photo": "ANTISOCIAL TEAM-PIKYZZJ.png",
+        "r": 80
+      }
+    ],
+    "coach": "JOHN79",
+    "analyst": "ANGELO/MT",
+    "manager": "MAVI",
+    "staffRatings": {
+      "coach": 80,
+      "analyst": 80,
+      "manager": 80
+    }
+  },
+  {
+    "name": "FURY UNITED",
+    "players": [
+      {
+        "name": "WPALAN",
+        "role": "support",
+        "photo": "FURY UNITED-WPALAN.png",
+        "r": 80
+      },
+      {
+        "name": "ROCHA",
+        "role": "grenadier",
+        "photo": "FURY UNITED-ROCHA.png",
+        "r": 80
+      },
+      {
+        "name": "ALINE2K",
+        "role": "rush",
+        "photo": "FURY UNITED-ALINE2K.png",
+        "r": 80
+      },
+      {
+        "name": "MGX88",
+        "role": "rush",
+        "photo": "FURY UNITED-MGX88.png",
+        "r": 80
+      },
+      {
+        "name": "LUCASAWP",
+        "role": "reserve",
+        "photo": "FURY UNITED-LUCASAWP.png",
+        "r": 80
+      }
+    ],
+    "coach": "KING9",
+    "analyst": "JOTAPE/GUINHO",
+    "manager": "MISS",
+    "staffRatings": {
+      "coach": 80,
+      "analyst": 80,
+      "manager": 80
+    }
+  },
+  {
+    "name": "SIX EIGHT",
+    "players": [
+      {
+        "name": "HOG.XL",
+        "role": "support",
+        "photo": "SIX EIGHT-HOG.XL.png",
+        "r": 80
+      },
+      {
+        "name": "ADDY7",
+        "role": "grenadier",
+        "photo": "SIX EIGHT-ADDY7.png",
+        "r": 80
+      },
+      {
+        "name": "VITIN9",
+        "role": "rush",
+        "photo": "SIX EIGHT-VITIN9.png",
+        "r": 80
+      },
+      {
+        "name": "PROZIN7X",
+        "role": "rush",
+        "photo": "SIX EIGHT-PROZIN7X.png",
+        "r": 80
+      },
+      {
+        "name": "DREY22",
+        "role": "reserve",
+        "photo": "SIX EIGHT-DREY22.png",
+        "r": 80
+      }
+    ],
+    "coach": "REVOADA",
+    "analyst": "ALEMÃO",
+    "manager": "KEMY",
+    "staffRatings": {
+      "coach": 80,
+      "analyst": 80,
+      "manager": 80
+    }
+  },
+  {
+    "name": "PHOENIX HAWK",
+    "players": [
+      {
+        "name": "CARLINWP",
+        "role": "support",
+        "photo": "PHOENIX HAWK-CARLINWP.png",
+        "r": 80
+      },
+      {
+        "name": "CACHORIN7",
+        "role": "grenadier",
+        "r": 80
+      },
+      {
+        "name": "SHOTZZXR",
+        "role": "rush",
+        "photo": "PHOENIX HAWK-SHOTZZXR.png",
+        "r": 80
+      },
+      {
+        "name": "ITZKING",
+        "role": "rush",
+        "photo": "PHOENIX HAWK-ITZKING.png",
+        "r": 80
+      },
+      {
+        "name": "ROJÃOWQ",
+        "role": "reserve",
+        "photo": "PHOENIX HAWK-ROJÃOWQ.png",
+        "r": 80
+      }
+    ],
+    "coach": "FROIS",
+    "analyst": "VT",
+    "manager": "NANDA",
+    "staffRatings": {
+      "coach": 80,
+      "analyst": 80,
+      "manager": 80
+    }
+  },
+  {
+    "name": "KBM! FDS",
+    "players": [
+      {
+        "name": "YANN7AWP",
+        "role": "support",
+        "photo": "KBM! FDS-YANN7AWP.png",
+        "r": 80
+      },
+      {
+        "name": "JUCA10XL",
+        "role": "grenadier",
+        "photo": "KBM! FDS-JUCA10XL.png",
+        "r": 80
+      },
+      {
+        "name": "BOLACHA",
+        "role": "rush",
+        "photo": "KBM! FDS-BOLACHA.png",
+        "r": 80
+      },
+      {
+        "name": "MASTER",
+        "role": "rush",
+        "photo": "KBM! FDS-MASTER.png",
+        "r": 80
+      }
+    ],
+    "coach": "AVG",
+    "analyst": "VT",
+    "manager": "RENAGOL",
+    "staffRatings": {
+      "coach": 80,
+      "analyst": 80,
+      "manager": 80
+    }
+  },
+  {
+    "name": "OUTPLAY",
+    "players": [
+      {
+        "name": "THEUS7AWP",
+        "role": "support",
+        "photo": "OUTPLAY-THEUS7AWP.png",
+        "r": 80
+      },
+      {
+        "name": "JPX7",
+        "role": "grenadier",
+        "photo": "OUTPLAY-JPX7.png",
+        "r": 80
+      },
+      {
+        "name": "AZY",
+        "role": "rush",
+        "photo": "OUTPLAY-AZY.png",
+        "r": 80
+      },
+      {
+        "name": "LHKING",
+        "role": "rush",
+        "photo": "OUTPLAY-LHKING.png",
+        "r": 80
+      },
+      {
+        "name": "OUSADIN",
+        "role": "reserve",
+        "photo": "OUTPLAY-OUSADIN.png",
+        "r": 80
+      }
+    ],
+    "coach": "LUBILU",
+    "analyst": "",
+    "manager": "BELLA",
+    "staffRatings": {
+      "coach": 80,
+      "manager": 80
+    }
+  },
+  {
+    "name": "LOOPS",
+    "players": [
+      {
+        "name": "PÃO7",
+        "role": "support",
+        "photo": "LOOPS-PÃO7.png",
+        "r": 80
+      },
+      {
+        "name": "BROTA10",
+        "role": "grenadier",
+        "photo": "LOOPS-BROTA10.png",
+        "r": 80
+      },
+      {
+        "name": "VTEGA",
+        "role": "rush",
+        "photo": "LOOPS-VTEGA.png",
+        "r": 80
+      },
+      {
+        "name": "LOST",
+        "role": "rush",
+        "photo": "LOOPS-LOST.png",
+        "r": 80
+      },
+      {
+        "name": "NESQUIK7",
+        "role": "reserve",
+        "photo": "LOOPS-NESQUIK7.png",
+        "r": 80
+      }
+    ],
+    "coach": "NINJA",
+    "analyst": "",
+    "manager": "NINA/DRESSA",
+    "staffRatings": {
+      "coach": 80,
+      "manager": 80
+    }
+  },
+  {
+    "name": "RUSH LEOPARDOS ACADEMY",
+    "players": [
+      {
+        "name": "PTERBOT",
+        "role": "support",
+        "r": 80
+      },
+      {
+        "name": "BNK",
+        "role": "grenadier",
+        "photo": "RUSH LEOPARDOS ACADEMY-BNK.png",
+        "r": 80
+      },
+      {
+        "name": "JAPA",
+        "role": "rush",
+        "photo": "RUSH LEOPARDOS ACADEMY-JAPA.png",
+        "r": 80
+      },
+      {
+        "name": "BALLA7",
+        "role": "rush",
+        "r": 80
+      }
+    ],
+    "coach": "NITE",
+    "analyst": "C9",
+    "manager": "BELLA",
+    "staffRatings": {
+      "coach": 80,
+      "analyst": 80,
+      "manager": 80
+    }
+  },
+  {
+    "name": "VASCO ESPORTS",
+    "players": [
+      {
+        "name": "NEYWP",
+        "role": "support",
+        "r": 80
+      },
+      {
+        "name": "NICE69",
+        "role": "grenadier",
+        "photo": "VASCO ESPORTS-NICE69.png",
+        "r": 80
+      },
+      {
+        "name": "BRISA7",
+        "role": "rush",
+        "photo": "VASCO ESPORTS-BRISA7.png",
+        "r": 80
+      },
+      {
+        "name": "RZN7",
+        "role": "rush",
+        "photo": "VASCO ESPORTS-RZN7.png",
+        "r": 80
+      },
+      {
+        "name": "GORDIN7",
+        "role": "reserve",
+        "r": 80
+      },
+      {
+        "name": "MENEZES",
+        "role": "reserve",
+        "r": 80
+      }
+    ],
+    "coach": "FRANK",
+    "analyst": "",
+    "manager": "SEPHÓRA",
+    "staffRatings": {
+      "coach": 80,
+      "manager": 80
+    }
+  },
+  {
+    "name": "CPT VOX ACADEMY",
+    "players": [
+      {
+        "name": "MANDELAWP",
+        "role": "support",
+        "photo": "CPT VOX ACADEMY-MANDELAWP.png",
+        "r": 80
+      },
+      {
+        "name": "DUVOLT",
+        "role": "grenadier",
+        "r": 80
+      },
+      {
+        "name": "RUAN",
+        "role": "rush",
+        "photo": "CPT VOX ACADEMY-RUAN.png",
+        "r": 80
+      },
+      {
+        "name": "KGX",
+        "role": "rush",
+        "photo": "CPT VOX ACADEMY-KGX.png",
+        "r": 80
+      },
+      {
+        "name": "2N",
+        "role": "reserve",
+        "photo": "CPT VOX ACADEMY-2N.png",
+        "r": 80
+      }
+    ],
+    "coach": "NINJA",
+    "analyst": "RK",
+    "manager": "NANDA",
+    "staffRatings": {
+      "coach": 80,
+      "analyst": 80,
+      "manager": 80
+    }
+  },
+  {
+    "name": "CIVIS",
+    "players": [
+      {
+        "name": "ZETSU",
+        "role": "support",
+        "photo": "CIVIS-ZETSU.png",
+        "r": 80
+      },
+      {
+        "name": "GOABE",
+        "role": "grenadier",
+        "photo": "CIVIS-GOABE.png",
+        "r": 80
+      },
+      {
+        "name": "MENOR7",
+        "role": "rush",
+        "photo": "CIVIS-MENOR7.png",
+        "r": 80
+      },
+      {
+        "name": "HENRY",
+        "role": "rush",
+        "r": 80
+      },
+      {
+        "name": "ROVEX",
+        "role": "reserve",
+        "photo": "CIVIS-ROVEX.png",
+        "r": 80
+      },
+      {
+        "name": "RYAN10!",
+        "role": "reserve",
+        "r": 80
+      }
+    ],
+    "coach": "LZZ",
+    "analyst": "URSO",
+    "manager": "ISA",
+    "staffRatings": {
+      "coach": 80,
+      "analyst": 80,
+      "manager": 80
+    }
+  },
+  {
+    "name": "A NOVA ORDEM",
+    "players": [
+      {
+        "name": "PROZIN",
+        "role": "support",
+        "photo": "NVO-PROZIN.png",
+        "r": 80
+      },
+      {
+        "name": "MR",
+        "role": "grenadier",
+        "photo": "NVO-MR.png",
+        "r": 80
+      },
+      {
+        "name": "ASTRO",
+        "role": "rush",
+        "photo": "NVO-ASTRO.png",
+        "r": 80
+      },
+      {
+        "name": "LC",
+        "role": "rush",
+        "photo": "NVO-LC.png",
+        "r": 80
+      },
+      {
+        "name": "FPZETE",
+        "role": "reserve",
+        "photo": "NVO-FPZETE.png",
+        "r": 80
+      }
+    ],
+    "coach": "",
+    "analyst": "PH",
+    "manager": "CAIQUE",
+    "staffRatings": {
+      "analyst": 80,
+      "manager": 80
+    }
+  },
+  {
+    "name": "VISION STCZ",
+    "players": [
+      {
+        "name": "MG7WP",
+        "role": "support",
+        "photo": "VISION STCZ-MG7WP.png",
+        "r": 80
+      },
+      {
+        "name": "JVR",
+        "role": "grenadier",
+        "r": 80
+      },
+      {
+        "name": "WILLPRODIGY",
+        "role": "rush",
+        "photo": "VISION STCZ-WILLPRODIGY.png",
+        "r": 80
+      },
+      {
+        "name": "KINGZJ",
+        "role": "rush",
+        "photo": "VISION STCZ-KINGZJ.png",
+        "r": 80
+      },
+      {
+        "name": "KAIO7",
+        "role": "reserve",
+        "r": 80
+      }
+    ],
+    "coach": "BRYANK1NG",
+    "analyst": "",
+    "manager": "FABRÍCIO",
+    "staffRatings": {
+      "coach": 80,
+      "manager": 80
+    }
+  },
+  {
+    "name": "FUTURY",
+    "players": [
+      {
+        "name": "NEXTWP7",
+        "role": "support",
+        "r": 80
+      },
+      {
+        "name": "THK1NG7",
+        "role": "grenadier",
+        "r": 80
+      },
+      {
+        "name": "SEVEN7ZK",
+        "role": "rush",
+        "photo": "FUTURY-SEVEN7ZK.png",
+        "r": 80
+      },
+      {
+        "name": "PEZEFFX",
+        "role": "rush",
+        "photo": "FUTURY-PEZEFFX.png",
+        "r": 80
+      },
+      {
+        "name": "VTR7ZZ",
+        "role": "reserve",
+        "r": 80
+      },
+      {
+        "name": "SANTSX11",
+        "role": "reserve",
+        "photo": "FUTURY-SANTSX11.png",
+        "r": 80
+      }
+    ],
+    "coach": "JOÃO",
+    "analyst": "BAN/TN",
+    "manager": "GABINO",
+    "staffRatings": {
+      "coach": 80,
+      "analyst": 80,
+      "manager": 80
+    }
+  },
+  {
+    "name": "SANA ESPORTS",
+    "players": [
+      {
+        "name": "FXIS7",
+        "role": "support",
+        "photo": "SANA-FXIS7.png",
+        "r": 80
+      },
+      {
+        "name": "FOX9",
+        "role": "grenadier",
+        "photo": "SANA-GUIFOX.png",
+        "r": 80
+      },
+      {
+        "name": "DRK10",
+        "role": "rush",
+        "photo": "SANA ESPORTS-DRK10.png",
+        "r": 80
+      },
+      {
+        "name": "TERRORZN",
+        "role": "rush",
+        "photo": "SANA-TERRORZN.png",
+        "r": 80
+      },
+      {
+        "name": "NICOLAS",
+        "role": "reserve",
+        "photo": "SANA-NICOLAS.png",
+        "r": 80
+      },
+      {
+        "name": "BIEL7BC",
+        "role": "reserve",
+        "photo": "SANA-BIEL7BC.png",
+        "r": 80
+      }
+    ],
+    "coach": "LHZZ47",
+    "analyst": "",
+    "manager": "DARA",
+    "staffRatings": {
+      "coach": 80,
+      "manager": 80
+    }
+  },
+  {
+    "name": "TET",
+    "players": [
+      {
+        "name": "STROX",
+        "role": "support",
+        "photo": "TET-STROX.png",
+        "r": 80
+      },
+      {
+        "name": "KEVEN",
+        "role": "grenadier",
+        "photo": "TET-KEVEN.png",
+        "r": 80
+      },
+      {
+        "name": "ROCK7",
+        "role": "rush",
+        "photo": "TET-ROCK7.png",
+        "r": 80
+      },
+      {
+        "name": "ITALO7",
+        "role": "rush",
+        "photo": "TET-ITALO7.png",
+        "r": 80
+      },
+      {
+        "name": "GN7",
+        "role": "reserve",
+        "photo": "TET-GN7.png",
+        "r": 80
+      },
+      {
+        "name": "RENANZIN",
+        "role": "reserve",
+        "r": 80
+      }
+    ],
+    "coach": "CL7",
+    "analyst": "DRAKEN",
+    "manager": "JAPA",
+    "staffRatings": {
+      "coach": 80,
+      "analyst": 80,
+      "manager": 80
+    }
+  },
+  {
+    "name": "BELLIGOL",
+    "players": [
+      {
+        "name": "WZK",
+        "role": "support",
+        "r": 80
+      },
+      {
+        "name": "JNQR",
+        "role": "grenadier",
+        "r": 80
+      },
+      {
+        "name": "GUI",
+        "role": "rush",
+        "r": 80
+      },
+      {
+        "name": "ANDREY",
+        "role": "rush",
+        "r": 80
+      }
+    ],
+    "coach": "",
+    "analyst": "",
+    "manager": "DAVI",
+    "staffRatings": {
+      "manager": 80
+    }
+  },
+  {
+    "name": "DUX INVICTUS",
+    "players": [
+      {
+        "name": "EASY",
+        "role": "support",
+        "photo": "DUX INVICTUS-EASY.png",
+        "r": 80
+      },
+      {
+        "name": "JOKER7",
+        "role": "grenadier",
+        "photo": "DUX INVICTUS-JOKER7.png",
+        "r": 80
+      },
+      {
+        "name": "R7",
+        "role": "rush",
+        "photo": "DUX INVICTUS-R7.png",
+        "r": 80
+      },
+      {
+        "name": "GUIFOX",
+        "role": "rush",
+        "photo": "DUX INVICTUS-GUIFOX.png",
+        "r": 80
+      },
+      {
+        "name": "LOBATO",
+        "role": "reserve",
+        "photo": "DUX INVICTUS-LOBATO.png",
+        "r": 80
+      }
+    ],
+    "coach": "SDZIN",
+    "analyst": "PEDRO/JN",
+    "manager": "CLEMENTE",
+    "staffRatings": {
+      "coach": 80,
+      "analyst": 80,
+      "manager": 80
+    }
+  },
+  {
+    "name": "TL RISE",
+    "players": [
+      {
+        "name": "RDZKING",
+        "role": "support",
+        "photo": "TL RISE-RDZKING.png",
+        "r": 80
+      },
+      {
+        "name": "RONIZIN",
+        "role": "grenadier",
+        "photo": "TL RISE-RONIZIN.png",
+        "r": 80
+      },
+      {
+        "name": "LOSE",
+        "role": "rush",
+        "photo": "TL RISE-LOSE.png",
+        "r": 80
+      },
+      {
+        "name": "ACEMVP",
+        "role": "rush",
+        "photo": "TL RISE-ACEMVP.png",
+        "r": 80
+      },
+      {
+        "name": "DVZIN",
+        "role": "reserve",
+        "photo": "TL RISE-DVZIN.png",
+        "r": 80
+      }
+    ],
+    "coach": "VIANA",
+    "analyst": "BRUNIN/MISTER",
+    "manager": "RAVENA",
+    "staffRatings": {
+      "coach": 80,
+      "analyst": 80,
+      "manager": 80
+    }
+  },
+  {
+    "name": "RS GAMING",
+    "players": [
+      {
+        "name": "DX7",
+        "role": "support",
+        "r": 80
+      },
+      {
+        "name": "HRZ",
+        "role": "grenadier",
+        "r": 80
+      },
+      {
+        "name": "MEQTREFF",
+        "role": "rush",
+        "r": 80
+      },
+      {
+        "name": "GUXTA",
+        "role": "rush",
+        "r": 80
+      },
+      {
+        "name": "KNKING",
+        "role": "reserve",
+        "r": 80
+      }
+    ],
+    "coach": "MARVZ",
+    "analyst": "",
+    "manager": "MARVZ",
+    "staffRatings": {
+      "coach": 80,
+      "manager": 80
+    }
+  },
+  {
+    "name": "REAL SD6",
+    "players": [
+      {
+        "name": "YOKO7",
+        "role": "support",
+        "photo": "REAL SD6-YOKO7.png",
+        "r": 80
+      },
+      {
+        "name": "CHICO9",
+        "role": "grenadier",
+        "photo": "REAL SD6-CHICO9.png",
+        "r": 80
+      },
+      {
+        "name": "BATATA",
+        "role": "rush",
+        "photo": "REAL SD6-BATATA.png",
+        "r": 80
+      },
+      {
+        "name": "ROGER7",
+        "role": "rush",
+        "r": 80
+      },
+      {
+        "name": "SONECA7W",
+        "role": "reserve",
+        "photo": "REAL SD6-SONECA7W.png",
+        "r": 80
+      },
+      {
+        "name": "LUAN22",
+        "role": "reserve",
+        "photo": "REAL SD6-LUAN22.png",
+        "r": 80
+      }
+    ],
+    "coach": "",
+    "analyst": "MESSI/DACRUZ",
+    "manager": "CHEFINHA",
+    "staffRatings": {
+      "analyst": 80,
+      "manager": 80
+    }
+  },
+  {
+    "name": "ALT F4",
+    "players": [
+      {
+        "name": "THEUS29",
+        "role": "support",
+        "r": 80
+      },
+      {
+        "name": "SILVA",
+        "role": "grenadier",
+        "r": 80
+      },
+      {
+        "name": "LZGOD",
+        "role": "rush",
+        "r": 80
+      },
+      {
+        "name": "PEDRINW",
+        "role": "rush",
+        "r": 80
+      },
+      {
+        "name": "DAV1CRX",
+        "role": "reserve",
+        "r": 80
+      },
+      {
+        "name": "CELYXL",
+        "role": "reserve",
+        "r": 80
+      }
+    ],
+    "coach": "",
+    "analyst": "ELJOX",
+    "manager": "KADU7",
+    "staffRatings": {
+      "analyst": 80,
+      "manager": 80
+    }
+  },
+  {
+    "name": "K9",
+    "players": [
+      {
+        "name": "JV7AWP",
+        "role": "support",
+        "photo": "K9-JV7AWP.png",
+        "r": 80
+      },
+      {
+        "name": "VTN",
+        "role": "grenadier",
+        "r": 80
+      },
+      {
+        "name": "LUAN7",
+        "role": "rush",
+        "photo": "K9-LUAN7.png",
+        "r": 80
+      },
+      {
+        "name": "WLZ.R7",
+        "role": "rush",
+        "photo": "K9-WLZ.R7.png",
+        "r": 80
+      }
+    ],
+    "coach": "LIPEE",
+    "analyst": "SANTOSS",
+    "manager": "NANDA",
+    "staffRatings": {
+      "coach": 80,
+      "analyst": 80,
+      "manager": 80
+    }
+  },
+  {
+    "name": "MAZE",
+    "players": [
+      {
+        "name": "KAZUMA",
+        "role": "support",
+        "photo": "MAZE-KAZUMA.png",
+        "r": 80
+      },
+      {
+        "name": "ISOPOR21",
+        "role": "grenadier",
+        "photo": "MAZE-ISOPOR21.png",
+        "r": 80
+      },
+      {
+        "name": "DENE10!",
+        "role": "rush",
+        "photo": "MAZE-DENE10!.png",
+        "r": 80
+      },
+      {
+        "name": "MK7",
+        "role": "rush",
+        "photo": "MAZE-MK7.png",
+        "r": 80
+      }
+    ],
+    "coach": "WANHEDA",
+    "analyst": "GREGUI",
+    "manager": "",
+    "staffRatings": {
+      "coach": 80,
+      "analyst": 80
+    }
+  }
+]

@@ -1,4 +1,4 @@
-﻿regiao,funcao,time,nome,over_anterior,over_site,status
+regiao,funcao,time,nome,over_anterior,over_site,status
 br,players,CIVIS,NEYWP,81,72,calculado
 br,players,CIVIS,HENRY10,80,68,calculado
 br,players,CIVIS,SOARESXJ,78,66,calculado
@@ -10,7 +10,7 @@ br,players,INFLUENCE RAGE,LYON,87,90,calculado
 br,players,INFLUENCE RAGE,SASKITO!,78,80,anterior provisório
 br,players,INFLUENCE RAGE,LIPPE!,83,81,calculado
 br,players,INTZ,JOÃO7,86,87,calculado
-br,players,INTZ,KAUÁXP,89,89,calculado
+br,players,INTZ,KAUÃXP,89,89,calculado
 br,players,INTZ,HONEYZL,89,91,calculado
 br,players,INTZ,GUS,87,88,calculado
 br,players,LOOPS,DRAXX7,82,75,calculado

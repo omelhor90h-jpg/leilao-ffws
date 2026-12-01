@@ -27,7 +27,12 @@ button.go{background:var(--y);color:#14110d;border-color:var(--y);font-weight:90
 .ri{height:20px;vertical-align:middle}.rt{margin-left:auto;font:900 24px GFF;color:var(--yt)}.rt sup{font-size:11px;color:#35d07f}
 .stage{text-align:center;display:grid;gap:10px}.stage .card{font-size:1.25em;justify-content:center}.stage .ph{width:140px;height:140px}.stage b{font-size:26px;justify-content:center}
 .price{font:900 70px/1 GFF;color:var(--yt)}.price.bump{animation:bump .3s}.bar{height:8px;background:var(--k);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--p)}
-.bids{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.bids kbd{opacity:.6;font-size:11px;margin-left:4px}.cust{display:flex;gap:6px;justify-content:center}.cust input{width:110px}
+.bids{display:flex;gap:12px 14px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.bids button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;white-space:nowrap}
+.bids kbd{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 3px;border:1px solid var(--ln);border-radius:4px;background:var(--k);color:var(--mut);font-size:11px;line-height:1}
+.cust{display:flex;gap:12px;align-items:stretch;justify-content:center;padding-top:12px;margin-top:4px;border-top:1px solid var(--ln)}
+.cust input{width:min(160px,50%);min-width:0}.cust button{min-height:44px}
+@media(max-width:480px){.bids{column-gap:10px}.bids button{padding-inline:10px}.cust{gap:10px}}
 .tm{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--ln)}.tm .tl{width:28px;height:28px}.tm>span:last-child{margin-left:auto;color:var(--yt);font-weight:700}.tm.me{color:var(--yt)}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:8px;margin-top:6px}.tile>div:nth-child(2){min-width:0;flex:1}.tile b{white-space:nowrap;overflow:hidden}
 .tile{display:flex;gap:8px;align-items:center;background:var(--b2);border-radius:6px;padding:6px;border:2px solid transparent}.tile .ph{width:48px;height:48px}.tile b{font-size:14px}.tile .rt{font-size:18px}
@@ -55,63 +60,737 @@ table{width:100%;border-collapse:collapse}td,th{padding:6px 8px;text-align:left;
 
 .card{min-width:0;gap:8px}.card>div:nth-child(2){flex:1;min-width:0;overflow-wrap:anywhere}.card b{flex-wrap:wrap}.card .rt{flex:none;margin-left:0}.card .tl{flex:0 0 24px;width:24px;height:24px}.card .ph{width:56px;height:64px}.stage .card .ph{width:140px;height:140px}.podium .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}.confetti i{pointer-events:none}
 .sim-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin:18px 0 22px}.sim-actions button{margin:0;min-height:44px;padding:12px 18px}
-.room-fields{display:grid;gap:12px;margin:16px 0}.room-fields label{display:flex;gap:8px;align-items:center;justify-content:space-between}.room-fields select,.room-fields input:not([type=checkbox]){max-width:65%}.sim-actions{display:flex;flex-wrap:wrap;gap:16px;margin:20px 0} .lobby-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}.lobby-grid .panel{padding:26px;border-radius:16px;min-width:0}.lobby-settings p label:has(select){display:flex;flex-direction:column;gap:8px}.lobby-settings select{width:100%;padding:12px}.lobby-settings p{margin:16px 0}.lobby-summary{border:1px solid var(--ln);border-radius:12px;padding:16px;margin:20px 0}.lobby-summary p{margin:8px 0 0}.lobby-grid #cp,.lobby-grid #rd,.lobby-grid #st{width:100%;padding:13px}.lobby-grid .logos{gap:8px}.lobby-grid .tm{padding:10px 0}@media(max-width:700px){.lobby-grid{grid-template-columns:1fr}} .lobby-chat{grid-column:1/-1}.kick-btn{margin-left:8px;font-size:12px;padding:5px 8px;color:#ef7777}#chatLog{height:220px;overflow:auto;border:1px solid var(--line,#555);border-radius:8px;padding:10px;margin:10px 0}.chat-line,.chat-system{display:flex;align-items:center;gap:8px;padding:6px 0;overflow-wrap:anywhere}.chat-line span:nth-last-child(2),.chat-system span{flex:1;min-width:0}.chat-system{opacity:.7;font-size:12px}.chat-line small,.chat-system small{opacity:.6;white-space:nowrap}#chatForm{display:flex;gap:8px}#chatInput{flex:1;min-width:0}.site-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px;margin:22px auto;padding:12px;color:var(--mut)}.site-footer a{color:var(--yt)}.site-fields{display:grid;gap:8px;margin:12px 0}.site-fields input,.site-fields select,.site-fields textarea{width:100%;box-sizing:border-box}.site-fields textarea{background:var(--b2);color:var(--w);font:inherit;padding:10px;min-height:85px}#notice p,#feedbackInbox p,#formatDescription{white-space:pre-wrap;overflow-wrap:anywhere}#feedbackInbox{max-height:230px;overflow:auto}.room-toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:12px}#adminDialog{max-height:85vh;overflow:auto}</style></head><body><main><div class="top" id="top"></div><div id="notice" class="panel" style="display:none;margin-bottom:12px;border-left-color:var(--p)"></div><div id="roomToolbar" class="room-toolbar" style="display:none"><span id="roomRole"></span><button id="leaveRoom" type="button">Sair da sala</button></div><div id="v"></div><footer class="site-footer"><span>Créditos · pedroW</span><a href="https://www.instagram.com/pedro.analyst/" target="_blank" rel="noopener noreferrer">Instagram · @pedro.analyst</a><a href="https://x.com/pedroo7w" target="_blank" rel="noopener noreferrer">X · @pedroo7w</a><button id="feedbackOpen" type="button">Enviar feedback</button></footer></main>
-<dialog id="feedbackDialog" aria-labelledby="feedbackTitle"><h2 id="feedbackTitle">Enviar feedback</h2><form id="feedbackForm" class="site-fields"><label>Nick (opcional)<input id="feedbackName" maxlength="40"></label><label>Mensagem<textarea id="feedbackMessage" required maxlength="1200"></textarea></label><button class="go">Enviar</button></form><p id="feedbackStatus" role="status"></p><form method="dialog"><button>Fechar</button></form></dialog>
-<dialog id="formatDialog" aria-labelledby="formatTitle"><h2 id="formatTitle"></h2><p id="formatDescription"></p><form method="dialog"><button>Fechar</button></form></dialog><dialog id="adminDialog" aria-labelledby="adminTitle"><form method="dialog" class="admin-close"><button aria-label="Fechar">×</button></form><header class="admin-head"><div class="admin-shield"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m8 12 3 3 5-6"/></svg></div><h2 id="adminTitle">PAINEL ADMINISTRATIVO</h2><p>Acesso exclusivo à administração do Leilão FFWS</p></header><form id="adminLoginBox"><div class="site-fields"><label>Nick administrativo<input id="adminNick" autocomplete="username" maxlength="128" required></label></div><label for="adminPassword">Senha de acesso</label><div class="admin-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Digite sua senha" required><button type="button" id="adminToggle" aria-label="Mostrar senha" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div><button class="admin-access" id="adminLogin" type="submit">ACESSAR PAINEL <span aria-hidden="true">→</span></button></form><div id="adminControls" hidden><h3>Aviso global</h3><div class="site-fields"><label>Título<input id="adminNoticeTitle" maxlength="80"></label><label>Descrição<textarea id="adminMessage" maxlength="600"></textarea></label></div><button class="admin-access" id="adminPublish">Publicar aviso</button><div class="admin-actions"><button id="adminClear">Remover aviso</button><button id="adminLogout">Sair</button></div><h3 style="margin-top:18px">OVR dos jogadores</h3><form id="ovrForm" class="site-fields"><label>Região<select id="ovrTheme"><option value="br">Brasil</option><option value="latam">LATAM</option></select></label><label>Jogador<select id="ovrPlayer" required></select></label><label>OVR<input id="ovrRating" type="number" min="1" max="100" step="1" required></label><button>Salvar OVR</button></form><h3>Feedbacks recebidos</h3><div id="feedbackInbox"></div></div><p id="adminStatus" role="status" aria-live="polite"></p><footer class="admin-foot">♧ Ambiente restrito e protegido</footer></dialog><dialog id="availableDialog"><h3>Cartas disponíveis</h3><div id="availableList"></div><form method="dialog"><button>Fechar</button></form></dialog>
-<dialog id="createDialog"><form method="dialog" class="admin-close"><button aria-label="Fechar">×</button></form><h2>Criar sala</h2><p>Escolha o campeonato que deseja disputar.</p><button class="champ-choice on" data-champ="br"><img src="/img/flags/brazil.webp" alt="Brasil"><span>FFWS-BR<small>Free Fire World Series Brasil</small></span></button><button class="champ-choice" data-champ="latam"><img id="latamChoiceLogo" src="/img/themes/latam/white.webp" alt="FFWS-LATAM"><span>FFWS-LATAM<small>Free Fire World Series Latinoamérica</small></span></button><div class="room-fields"><label>Nome da sala<input id="roomName" maxlength="18" placeholder="Minha sala"></label><label>Modo<select id="roomMode"><option value="4v4">4v4</option><option value="br">Battle Royale</option></select></label><label>Formato<select id="roomFmt"></select></label><button type="button" data-format-info="roomFmt">Saiba mais</button><label>Equipes<select id="roomTotal"></select></label><label><input type="checkbox" id="roomOpen"> Sala pública</label><p id="roomSummary" class="small"></p></div><button class="go" id="createConfirm">Confirmar e criar sala</button></dialog><script src="/socket.io/socket.io.js"></script>
+.room-fields{display:grid;gap:12px;margin:16px 0}.room-fields label{display:flex;gap:8px;align-items:center;justify-content:space-between}.room-fields select,.room-fields input:not([type=checkbox]){max-width:65%}.sim-actions{display:flex;flex-wrap:wrap;gap:16px;margin:20px 0} .lobby-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}.lobby-grid .panel{padding:26px;border-radius:16px;min-width:0}.lobby-settings p label:has(select){display:flex;flex-direction:column;gap:8px}.lobby-settings select{width:100%;padding:12px}.lobby-settings p{margin:16px 0}.lobby-summary{border:1px solid var(--ln);border-radius:12px;padding:16px;margin:20px 0}.lobby-summary p{margin:8px 0 0}.lobby-grid #cp,.lobby-grid #rd,.lobby-grid #st{width:100%;padding:13px}.lobby-grid .logos{gap:8px}.lobby-grid .tm{padding:10px 0}@media(max-width:700px){.lobby-grid{grid-template-columns:1fr}} .lobby-chat{grid-column:1/-1}.kick-btn{margin-left:8px;font-size:12px;padding:5px 8px;color:#ef7777}#chatLog{height:220px;overflow:auto;border:1px solid var(--line,#555);border-radius:8px;padding:10px;margin:10px 0}.chat-line,.chat-system{display:flex;align-items:center;gap:8px;padding:6px 0;overflow-wrap:anywhere}.chat-line span:nth-last-child(2),.chat-system span{flex:1;min-width:0}.chat-system{opacity:.7;font-size:12px}.chat-line small,.chat-system small{opacity:.6;white-space:nowrap}#chatForm{display:flex;gap:8px}#chatInput{flex:1;min-width:0}.site-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px;margin:22px auto;padding:12px;color:var(--mut)}.site-footer a{color:var(--yt)}.site-fields{display:grid;gap:8px;margin:12px 0}.site-fields input,.site-fields select,.site-fields textarea{width:100%;box-sizing:border-box}.site-fields textarea{background:var(--b2);color:var(--w);font:inherit;padding:10px;min-height:85px}#notice p,#feedbackInbox p,#formatDescription{white-space:pre-wrap;overflow-wrap:anywhere}#feedbackInbox{max-height:230px;overflow:auto}.room-toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:12px}#adminDialog{max-height:85vh;overflow:auto}
+.home-grid,.post-grid{display:grid;grid-template-columns:minmax(270px,.86fr) minmax(0,1.14fr);gap:16px;align-items:start}
+.home-card,.rooms-card,.roster-card,.trade-card,.vote-card{padding:clamp(15px,2.6vw,26px);min-width:0}
+.home-card h2,.rooms-card h2,.vote-card h2,.trade-card h2{margin:0 0 8px}.home-card p,.vote-card p{margin:6px 0 16px}
+.home-form{display:grid;gap:13px}.home-form>label:not(.check-public),.trade-fields label{display:grid;gap:6px;font-size:13px;color:var(--mut)}
+.home-form input:not([type=checkbox]),.trade-fields select{width:100%;min-width:0}
+.home-form #cr{justify-self:start}.check-public{display:flex;align-items:center;gap:8px;font-size:13px}
+.join-fields{display:flex;gap:7px;flex-wrap:wrap;align-items:end;border-top:1px solid var(--ln);padding-top:13px;margin-top:2px}
+.join-fields label{display:grid;gap:5px;color:var(--mut);font-size:13px;flex:1 1 100px;max-width:185px}
+.join-fields input{width:100%;text-transform:uppercase}
+.public-rooms{overflow-x:auto;margin-top:12px}
+.public-room{display:grid;grid-template-columns:minmax(100px,1fr) max-content max-content;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid var(--ln);min-width:365px}
+.public-room:last-child{border-bottom:0}.public-room-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.public-room-meta,.public-room-actions{display:flex;align-items:center;gap:5px;white-space:nowrap}
+.public-room-meta{color:var(--mut);font-size:11px}.room-status{padding:3px 6px;border-radius:5px;background:var(--b2);color:var(--w)}
+.public-room button{padding:7px 8px;font-size:12px;white-space:nowrap}
+.post-layout{display:grid;gap:16px}.post-grid .panel{min-width:0}.post-grid .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.trade-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}.trade-fields button{justify-self:start;grid-column:1/-1}
+.roster-card .tiles{margin-top:14px}.trade-card{min-height:auto}.trade-card h3{margin-top:18px}
+.vote-options{display:grid;grid-template-columns:1fr 1fr;gap:10px}.vote-option{text-align:left;display:grid;gap:6px;padding:12px;white-space:normal}
+.vote-option[aria-pressed=true]{border-color:var(--y);box-shadow:inset 0 0 0 1px var(--y)}
+.vote-option small{color:var(--mut)}.vote-info{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:12px 0}
+.feed .weapon-name{display:inline-block;margin-inline-start:6px;padding:2px 6px;border-radius:4px;background:var(--b2);color:var(--yt);font-size:11px;white-space:nowrap}.feed .revive{color:#76bd92}.feed .squad-out{display:flex;align-items:center;gap:10px;padding:10px 12px;margin:8px 0;border-inline-start:4px solid #e68040;background:var(--b2);color:var(--w);font-weight:800}.squad-out .tl{flex:none}.squad-out .out-place{margin-inline-start:auto;white-space:nowrap;color:var(--yt)}
+@media(max-width:850px){.home-grid,.post-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:500px){
+.public-room{min-width:0;grid-template-columns:minmax(0,1fr) max-content max-content;gap:5px}
+.public-room-title{font-size:12px}.public-room-meta{font-size:10px;gap:4px}.public-room button{font-size:11px;padding:7px 5px}
+.room-status{width:6px;height:6px;padding:0;border-radius:50%;background:var(--y);position:relative}
+.room-status span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+@media(max-width:500px){.trade-fields,.vote-options{grid-template-columns:1fr}.trade-fields button{width:100%}}
+
+.home-guide{margin-top:16px;padding:0;min-width:0}
+.home-guide summary{cursor:pointer;font-weight:900;padding:12px 16px}
+.home-guide>summary{font-size:16px;padding:16px 20px}
+.home-guide[open]>summary{border-bottom:1px solid var(--ln)}
+.guide-topics{display:grid;gap:8px;padding:12px}
+.guide-buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.guide-buttons button{min-width:0;padding:10px 5px;white-space:normal;line-height:1.25}
+.guide-buttons button[aria-expanded=true]{background:var(--y);border-color:var(--y);color:#17110a}
+.guide-topic[hidden]{display:none}
+.guide-topic{min-width:0;border:1px solid var(--ln);border-radius:8px;background:var(--k2)}
+.guide-content{padding:12px 16px 14px}.guide-format-grid{display:grid;gap:8px 20px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.guide-format-grid h3{margin:8px 0}.guide-format-grid dt{font-weight:800}.guide-format-grid dd{margin:4px 0 12px;color:var(--mut);font-size:13px}
+.guide-content ol{padding-left:22px;margin:2px 0 0}.guide-content li+li{margin-top:8px}
+@media(max-width:600px){.guide-format-grid{grid-template-columns:1fr}}
+.mvp-panel{margin-top:16px}.mvp-panel h2{margin:0 0 6px}.mvp-panel p{margin:0 0 12px}
+.mvp-table-wrap{overflow:auto;max-height:480px}.mvp-table{width:100%;text-align:left;margin:0}
+.mvp-table th,.mvp-table td{padding:8px}.mvp-table thead{position:sticky;top:0;background:var(--k2)}
+.mvp-table tr:first-child td{font-weight:900;color:var(--yt)}
+
+.podium{isolation:isolate;padding-top:clamp(22px,5vw,48px)}
+.champion-hero{position:relative;display:grid;justify-items:center;gap:12px;padding:10px 12px 22px}
+.champion-hero::before{content:"";position:absolute;z-index:-1;inset:-45px -10% -22px;background:radial-gradient(ellipse at 50% 43%,rgba(247,198,26,.22),rgba(247,198,26,.06) 38%,transparent 68%);pointer-events:none}
+.champion-hero::after{content:"";position:absolute;bottom:0;width:min(260px,75%);height:1px;background:linear-gradient(90deg,transparent,var(--y),transparent)}
+.champion-hero .crown{padding:7px 14px;border-radius:999px;letter-spacing:.14em}
+.champion-hero .champ-head{display:grid;justify-items:center;gap:18px;margin:3px 0 0}
+.champion-hero .cname{font-size:clamp(26px,5vw,48px);overflow-wrap:anywhere}
+.champion-crest{position:relative;display:grid;place-items:center;width:clamp(90px,15vw,138px);aspect-ratio:1;border-radius:50%;border:1px solid rgba(247,198,26,.55);background:radial-gradient(circle,rgba(247,198,26,.23),rgba(32,25,13,.12) 70%);box-shadow:0 0 35px rgba(247,198,26,.16)}
+.champion-crest::before,.champion-crest::after{content:"";position:absolute;inset:-7px;border:1px solid rgba(247,198,26,.28);border-radius:50%;pointer-events:none}
+.champion-crest::after{inset:6px;border-color:rgba(247,198,26,.13)}
+.champion-crest .clogo{width:65%;height:65%}
+.champion-hero p{margin:0}.champion-roster{position:relative;margin-top:18px}
+.champion-entrance .crown{animation:champ-rise .55s ease-out both}
+.champion-entrance .champion-crest{animation:champ-crest .85s cubic-bezier(.2,.8,.25,1.2) .12s both}
+.champion-entrance .champion-crest::before{animation:champ-ring 1.05s ease-out .37s both}
+.champion-entrance .cname,.champion-entrance .champion-hero p{animation:champ-rise .65s ease-out .48s both}
+.champion-entrance .champion-roster{animation:champ-rise .7s ease-out .67s both}
+.champion-particles{position:absolute;inset:0 0 auto;height:100%;overflow:hidden;z-index:2;pointer-events:none}
+.champion-particles i{position:absolute;top:-16px;width:var(--size);height:calc(var(--size)*1.65);background:var(--color);border-radius:2px;animation:champ-fall var(--duration) linear var(--delay) both}
+@keyframes champ-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes champ-crest{from{opacity:0;transform:scale(.55) rotate(-8deg)}to{opacity:1;transform:none}}
+@keyframes champ-ring{0%{opacity:0;transform:scale(.85)}36%{opacity:1}100%{opacity:0;transform:scale(1.24)}}
+@keyframes champ-fall{0%{opacity:0;transform:translate(0,0) rotate(0)}8%,75%{opacity:1}100%{opacity:0;transform:translate(var(--drift),var(--drop)) rotate(var(--spin))}}
+@media(prefers-reduced-motion:reduce){.champion-entrance *,.champion-entrance *::before,.champion-entrance *::after{animation:none!important}.champion-particles{display:none}}
+
+.site-poll[hidden],.admin-poll [hidden]{display:none}.site-poll{margin:0 0 14px}.site-poll h2{margin:0 0 6px}.site-poll h3{margin:0 0 10px;overflow-wrap:anywhere}
+.poll-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px}
+.poll-options button{text-align:left;white-space:normal;overflow-wrap:anywhere;display:grid;gap:4px}
+.poll-options button[aria-pressed=true]{border-color:var(--y);background:var(--b2);opacity:1}
+.poll-options small{color:var(--mut)}.poll-footer{margin:10px 0 0}
+.admin-poll{margin-top:20px;padding-top:15px;border-top:1px solid var(--ln)}
+.admin-poll p:empty{display:none}.admin-poll p{overflow-wrap:anywhere}
+.guide-bonus,.guide-fictional{margin:14px 0 0;padding:10px 12px;border-left:2px solid var(--y);background:var(--b2)}
+.guide-bonus p,.guide-fictional p{margin:5px 0 0}
+.champ-locked{cursor:not-allowed;opacity:.72}.laff-mark{display:grid;place-items:center;width:62px;height:48px;flex:none;letter-spacing:.07em;border:1px solid var(--ln);border-radius:7px;color:var(--yt)}
+.ui-label{display:contents}
+#adminLoginBox .site-fields label{display:grid;gap:8px;justify-content:stretch;align-items:start;white-space:nowrap}
+#adminLoginBox .site-fields #adminNick{width:100%;min-width:0;margin:0}
+#adminDialog.admin-signed-in{box-sizing:border-box;width:min(760px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);padding:clamp(18px,4vw,32px)}
+#adminDialog.admin-signed-in .admin-head{padding-bottom:14px;margin-bottom:16px}
+#adminDialog.admin-signed-in .admin-shield{width:48px;height:48px;margin-bottom:10px}
+#adminControls .site-fields label{display:grid;gap:6px;align-items:start;justify-content:stretch}
+#adminControls #adminMessage{min-height:clamp(140px,22vh,200px);margin:0}
+@media(min-width:640px){#ovrForm{grid-template-columns:1fr 2fr minmax(90px,.65fr)}#ovrForm button{grid-column:1/-1}}
+
+[data-watch][aria-pressed="true"],.watch-alert{color:var(--y)}.trade-preview{grid-column:1/-1;width:100%;padding-block:10px}.trade-preview>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px}.trade-preview ul{padding-inline-start:1.2em}
+.round-history details{border-bottom:1px solid var(--b2);padding:8px 0}.round-history summary{cursor:pointer}.round-history .round-events{height:auto;max-height:22rem;padding-inline-start:2rem}.round-events li::marker{color:var(--yt)}
+#laffTeams{margin-block:10px}#laffTeams summary{cursor:pointer;padding:7px}#laffTeams>div{max-height:45vh;overflow:auto;background:linear-gradient(#141019df,#141019ef),url(/laff/bg.png) center/cover;color:white}#laffTeams img{vertical-align:middle;object-fit:contain}#laffTeams li{padding:3px}
+</style></head><body><main><div class="top" id="top"></div><div id="notice" class="panel" style="display:none;margin-bottom:12px;border-left-color:var(--p)"></div><section id="sitePoll" class="panel site-poll" hidden aria-label="Enquete da comunidade" data-ui-aria-label="Enquete da comunidade"></section><div id="roomToolbar" class="room-toolbar" style="display:none"><span id="roomRole"></span><button id="leaveRoom" type="button"><span class="ui-label" data-ui="Sair da sala">Sair da sala</span></button></div><div id="v"></div><footer class="site-footer"><span><span class="ui-label" data-ui="Créditos · pedroW">Créditos · pedroW</span></span><a href="https://www.instagram.com/pedro.analyst/" target="_blank" rel="noopener noreferrer">Instagram · @pedro.analyst</a><a href="https://x.com/pedroo7w" target="_blank" rel="noopener noreferrer">X · @pedroo7w</a><button id="feedbackOpen" type="button"><span class="ui-label" data-ui="Enviar feedback">Enviar feedback</span></button></footer></main>
+<dialog id="feedbackDialog" aria-labelledby="feedbackTitle"><h2 id="feedbackTitle"><span class="ui-label" data-ui="Enviar feedback">Enviar feedback</span></h2><form id="feedbackForm" class="site-fields"><label><span class="ui-label" data-ui="Nick (opcional)">Nick (opcional)</span><input id="feedbackName" maxlength="40"></label><label><span class="ui-label" data-ui="Mensagem">Mensagem</span><textarea id="feedbackMessage" required maxlength="1200"></textarea></label><button class="go"><span class="ui-label" data-ui="Enviar">Enviar</span></button></form><p id="feedbackStatus" role="status"></p><form method="dialog"><button><span class="ui-label" data-ui="Fechar">Fechar</span></button></form></dialog>
+<dialog id="formatDialog" aria-labelledby="formatTitle"><h2 id="formatTitle"></h2><p id="formatDescription"></p><form method="dialog"><button><span class="ui-label" data-ui="Fechar">Fechar</span></button></form></dialog><dialog id="adminDialog" aria-labelledby="adminTitle"><form method="dialog" class="admin-close"><button aria-label="Fechar" data-ui-aria-label="Fechar">×</button></form><header class="admin-head"><div class="admin-shield"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m8 12 3 3 5-6"/></svg></div><h2 id="adminTitle"><span class="ui-label" data-ui="PAINEL ADMINISTRATIVO">PAINEL ADMINISTRATIVO</span></h2><p><span class="ui-label" data-ui="Acesso exclusivo à administração do Leilão FFWS">Acesso exclusivo à administração do Leilão FFWS</span></p></header><form id="adminLoginBox"><div class="site-fields"><label><span class="ui-label" data-ui="Nick administrativo">Nick administrativo</span><input id="adminNick" autocomplete="username" maxlength="128" required></label></div><label for="adminPassword"><span class="ui-label" data-ui="Senha de acesso">Senha de acesso</span></label><div class="admin-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Digite sua senha" data-ui-placeholder="Digite sua senha" required><button type="button" id="adminToggle" aria-label="Mostrar senha" data-ui-aria-label="Mostrar senha" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div><button class="admin-access" id="adminLogin" type="submit"><span class="ui-label" data-ui="ACESSAR PAINEL">ACESSAR PAINEL</span> <span aria-hidden="true">→</span></button></form><div id="adminControls" hidden><h3><span class="ui-label" data-ui="Aviso global">Aviso global</span></h3><div class="site-fields"><label><span class="ui-label" data-ui="Título">Título</span><input id="adminNoticeTitle" maxlength="80"></label><label><span class="ui-label" data-ui="Descrição">Descrição</span><textarea id="adminMessage" maxlength="600"></textarea></label></div><button class="admin-access" id="adminPublish"><span class="ui-label" data-ui="Publicar aviso">Publicar aviso</span></button><div class="admin-actions"><button id="adminClear"><span class="ui-label" data-ui="Remover aviso">Remover aviso</span></button><button id="adminLogout"><span class="ui-label" data-ui="Sair">Sair</span></button></div><section class="admin-poll"><h3><span class="ui-label" data-ui="Enquete global">Enquete global</span></h3>
+<div id="adminCurrentPoll" hidden><p id="adminPollSummary"></p><button id="adminClosePoll" type="button"><span class="ui-label" data-ui="Encerrar enquete">Encerrar enquete</span></button></div>
+<form id="adminPollForm" class="site-fields">
+<label><span class="ui-label" data-ui="Pergunta">Pergunta</span><input id="adminPollQuestion" required maxlength="140"></label>
+<label><span class="ui-label" data-ui="Opções">Opções</span><textarea id="adminPollOptions" aria-describedby="adminPollHelp" required maxlength="405"></textarea></label>
+<label><span class="ui-label" data-ui="Duração (minutos)">Duração (minutos)</span><input id="adminPollMinutes" type="number" min="1" max="10080" value="60" step="1" required></label>
+<small id="adminPollHelp"><span class="ui-label" data-ui="Digite de 2 a 5 opções, uma por linha.">Digite de 2 a 5 opções, uma por linha.</span></small>
+<button type="submit"><span class="ui-label" data-ui="Publicar enquete">Publicar enquete</span></button>
+</form><p id="adminPollStatus" role="status"></p></section><h3 style="margin-top:18px"><span class="ui-label" data-ui="OVR dos jogadores">OVR dos jogadores</span></h3><form id="ovrForm" class="site-fields"><label><span class="ui-label" data-ui="Região">Região</span><select id="ovrTheme"><option value="br"><span class="ui-label" data-ui="Brasil">Brasil</span></option><option value="latam">LATAM</option></select></label><label><span class="ui-label" data-ui="Jogador">Jogador</span><select id="ovrPlayer" required></select></label><label>OVR<input id="ovrRating" type="number" min="1" max="100" step="1" required></label><button><span class="ui-label" data-ui="Salvar OVR">Salvar OVR</span></button></form><h3><span class="ui-label" data-ui="Feedbacks recebidos">Feedbacks recebidos</span></h3><div id="feedbackInbox"></div></div><p id="adminStatus" role="status" aria-live="polite"></p><footer class="admin-foot"><span class="ui-label" data-ui="♧ Ambiente restrito e protegido">♧ Ambiente restrito e protegido</span></footer></dialog><dialog id="availableDialog"><h3><span class="ui-label" data-ui="Cartas disponíveis">Cartas disponíveis</span></h3><div id="availableList"></div><form method="dialog"><button><span class="ui-label" data-ui="Fechar">Fechar</span></button></form></dialog>
+<dialog id="createDialog"><form method="dialog" class="admin-close"><button aria-label="Fechar" data-ui-aria-label="Fechar">×</button></form><h2><span class="ui-label" data-ui="Criar sala">Criar sala</span></h2><p><span class="ui-label" data-ui="Escolha o campeonato que deseja disputar.">Escolha o campeonato que deseja disputar.</span></p><button class="champ-choice on" data-champ="br"><img src="/img/flags/brazil.webp" alt="Brasil"><span>FFWS-BR<small>Free Fire World Series Brasil</small></span></button><button class="champ-choice" data-champ="latam"><img id="latamChoiceLogo" src="/img/themes/latam/white.webp" alt="FFWS-LATAM"><span>FFWS-LATAM<small>Free Fire World Series Latinoamérica</small></span></button><button class="champ-choice champ-locked" type="button" disabled><strong class="laff-mark">LAFF</strong><span>LAFF<small><span class="ui-label" data-ui="Em breve">Em breve</span></small></span></button><details id="laffTeams"><summary><span class="ui-label" data-ui="Elencos do LAFF">Elencos do LAFF</span></summary><div></div></details><div class="room-fields"><label><span class="ui-label" data-ui="Nome da sala">Nome da sala</span><input id="roomName" maxlength="18" placeholder="Minha sala" data-ui-placeholder="Minha sala"></label><label><span class="ui-label" data-ui="Modo">Modo</span><select id="roomMode"><option value="4v4">4v4</option><option value="br">Battle Royale</option></select></label><label><span class="ui-label" data-ui="Formato">Formato</span><select id="roomFmt"></select></label><button type="button" data-format-info="roomFmt"><span class="ui-label" data-ui="Saiba mais">Saiba mais</span></button><label><span class="ui-label" data-ui="Equipes">Equipes</span><select id="roomTotal"></select></label><label><input type="checkbox" id="roomOpen"> Sala pública</label><p id="roomSummary" class="small"></p></div><button class="go" id="createConfirm"><span class="ui-label" data-ui="Confirmar e criar sala">Confirmar e criar sala</span></button></dialog><script src="/socket.io/socket.io.js"></script>
 <script>
-const L={pt:{title:"Leilão FFWS: R$ 100 pra cada técnico",home_h:"Jogue com a galera",home_p:"Crie uma sala e mande o link, ou entre com o código de uma sala.",yourname:"Seu nome de técnico",create:"Criar sala",open_chk:"Sala aberta (qualquer pessoa pode entrar)",code:"Código da sala",join:"Entrar na sala",open_rooms:"Salas abertas",no_open:"Nenhuma sala aberta agora.",enter:"Entrar",host_of:"Sala de {0}",room:"Sala {0}",share:"Mande este link para os amigos:",copy:"Copiar link",members:"Técnicos na sala ({0})",leader:"líder",badge:"Seu escudo",ready_btn:"Estou pronto",ready_on:"Pronto. Toque para cancelar",ready_n:"{0} de {1} prontos",missing:"Falta confirmar: {0}",start_a:"Começar leilão",config:"Configuração",theme:"Campeonato",total:"Total de técnicos (quem faltar vira bot)",hide:"Esconder o over dos jogadores",open_room:"Sala aberta (aparece na lista)",wait_leader:"Aguardando o líder começar…",item_of:"Item {0} de {1}",sob_title:"Leilão das sobras",next_item:"Próximo item…",no_bids:"Sem lances ainda",top_bid:"Maior lance: {0}",time:"Tempo",pass:"Pular",passed:"Você pulou",all:"Tudo R$ {0}",custom:"Outro valor",bid_btn:"Dar lance",keys:"Atalhos: 1 = +1 · 2 = +5 · 3 = +10 · T = tudo · P = pular",slot_full:"Você já tem essa vaga preenchida.",last_sale:"Última venda: {0} → {1} por R$ {2}",unsold:"{0} ficou sem lances",techs:"Técnicos",human:"humano",passed_tag:"pulou",my_team:"Meu time",starter:"Titular",reserve:"Reserva",coach:"Coach",analyst:"Analista",swap_hint:"Clique na foto de um jogador e depois em outro para trocar as posições.",left_h:"Sobraram jogadores",left_p:"Alguns técnicos não fecharam o time. Escolha o que fazer com as sobras.",auto_fill:"Distribuir automaticamente",sob_auction:"Fazer leilão das sobras",vacancies:"Vagas abertas",strength:"{0}: força {1}",strengths:"Força dos esquadrões",mode:"Modo",format:"Formato",m4:"4v4 (Clash Squad)",mbr:"Mapa aberto (battle royale)",f_liga:"Pontos corridos",f_copa:"Mata-mata",f_misto:"Pontos corridos + mata-mata (estilo FFCM)",f_pc:"Pontos corridos (quedas fixas)",f_cr:"Champion Rush (110 pts + booyah)",quedas:"Quedas",start_c:"Começar campeonato",wait_fmt:"Aguardando o líder escolher o formato…",bonus_hint:"Coach ou analista do mesmo time dá +2 no over do jogador.",trades:"Trocas",my_player:"Seu jogador",other_team:"Time",their_player:"Jogador dele",propose:"Propor troca",offers:"Ofertas",no_offers:"Nenhuma oferta.",accept:"Aceitar",decline:"Recusar",gives:"{0} oferece {1} por {2}",waiting:"Aguardando {0}…",sub_h:"Substituições entre as quedas",c_ended:"Campeonato encerrado",champion:"CAMPEÃO",you_champ:"Você é o campeão!",squad_champ:"Elenco campeão",view_table:"Ver tabela e resultados",view_champ:"Ver tela do campeão",back_lobby:"Voltar ao lobby",sim:"Simular: {0}",sim_all:"Simular até o fim",wait_play:"Aguardando o líder simular a próxima fase…",result_of:"Resultado: {0}",rules_br:"Kill vale 1 ponto. Booyah 12, 2º 9, 3º 8, 4º 7, 5º 6, 6º 5, 7º 4, 8º 3, 9º 2, 10º 1, 11º e 12º 0.",rules_cr:" Com 110 pontos o time ativa o Champion Rush e só vence com um booyah em uma queda posterior à ativação. As quedas não têm limite.",rules_pc:" São {0} quedas.",rules_4:"Clash Squad 4v4: 11 rounds por mapa (vence quem fizer 6). Mapas sem repetir: Bermuda, Kalahari, Nexterra e Solara. Grupos em BO3, semis e final em BO5.",t_liga:"4v4: pontos corridos",t_copa:"4v4: mata-mata",t_misto:"4v4: pontos corridos + mata-mata",t_pc:"Mapa aberto: pontos corridos",t_cr:"Mapa aberto: Champion Rush",tech:"Técnico",pts:"Pts",kills:"Abates",booyahs:"Booyahs",place:"Colocação",rush:"Rush",wl:"V-D",rounds:"Rounds",grp:"Grupo {0}",act_in:"ativou na queda {0}",ev_kill:"{0} ({1}) eliminou {2} ({3})",ev_b:"BOOYAH! {0}",ev_a:"{0} ativou o Champion Rush na queda {1} ({2} pts) e só pode vencer a partir da queda {3}.",ev_w:"{0} venceu o Champion Rush na queda {1}!",ev_bye:"{0} avança direto (folga)",st_br:"{0} pts · {1} abates · {2} booyahs",st_rush:" · ativou o Rush na queda {0}",st_4:"{0}-{1} em séries · rounds {2}-{3}",e_noroom:"Sala não encontrada.",e_started:"O leilão dessa sala já começou.",e_full:"Sala cheia.",e_busy:"Servidor ocupado, tente de novo.",e_notready:"Nem todo mundo está pronto.",e_format:"Formato indisponível para esse número de técnicos.",e_tradeno:"O time não aceitou a troca (o bot só aceita receber um jogador de nota igual ou maior).",lost_h:"Conexão perdida",lost_p:"Recarregue a página e entre na sala de novo.",o_dark:"Escuro",o_light:"Claro"},
-en:{title:"FFWS Auction: R$ 100 per coach",home_h:"Play with your friends",home_p:"Create a room and share the link, or join with a room code.",yourname:"Your manager name",create:"Create room",open_chk:"Open room (anyone can join)",code:"Room code",join:"Join room",open_rooms:"Open rooms",no_open:"No open rooms right now.",enter:"Join",host_of:"{0}'s room",room:"Room {0}",share:"Send this link to your friends:",copy:"Copy link",members:"Managers in the room ({0})",leader:"host",badge:"Your badge",ready_btn:"I'm ready",ready_on:"Ready. Tap to cancel",ready_n:"{0} of {1} ready",missing:"Waiting for: {0}",start_a:"Start auction",config:"Settings",theme:"Tournament",total:"Total managers (missing ones become bots)",hide:"Hide player overalls",open_room:"Open room (listed publicly)",wait_leader:"Waiting for the host to start…",item_of:"Item {0} of {1}",sob_title:"Leftovers auction",next_item:"Next item…",no_bids:"No bids yet",top_bid:"Top bid: {0}",time:"Time",pass:"Pass",passed:"You passed",all:"All R$ {0}",custom:"Other amount",bid_btn:"Place bid",keys:"Shortcuts: 1 = +1 · 2 = +5 · 3 = +10 · T = all in · P = pass",slot_full:"You already filled this slot.",last_sale:"Last sale: {0} → {1} for R$ {2}",unsold:"{0} got no bids",techs:"Managers",human:"human",passed_tag:"passed",my_team:"My team",starter:"Starter",reserve:"Substitute",coach:"Coach",analyst:"Analyst",swap_hint:"Click a player's photo, then another, to swap their positions.",left_h:"Players left over",left_p:"Some managers did not fill their squad. Choose what to do with the leftovers.",auto_fill:"Assign automatically",sob_auction:"Auction the leftovers",vacancies:"Open slots",strength:"{0}: strength {1}",strengths:"Squad strength",mode:"Mode",format:"Format",m4:"4v4 (Clash Squad)",mbr:"Open map (battle royale)",f_liga:"Round robin",f_copa:"Knockout",f_misto:"Round robin + knockout (FFCM style)",f_pc:"Round robin (fixed drops)",f_cr:"Champion Rush (110 pts + booyah)",quedas:"Drops",start_c:"Start tournament",wait_fmt:"Waiting for the host to choose the format…",bonus_hint:"A coach or analyst from the same team gives that player +2 overall.",trades:"Trades",my_player:"Your player",other_team:"Team",their_player:"Their player",propose:"Offer trade",offers:"Offers",no_offers:"No offers.",accept:"Accept",decline:"Decline",gives:"{0} offers {1} for {2}",waiting:"Waiting for {0}…",sub_h:"Substitutions between drops",c_ended:"Tournament over",champion:"CHAMPION",you_champ:"You are the champion!",squad_champ:"Champion squad",view_table:"View table and results",view_champ:"View champion screen",back_lobby:"Back to lobby",sim:"Simulate: {0}",sim_all:"Simulate to the end",wait_play:"Waiting for the host to simulate the next stage…",result_of:"Result: {0}",rules_br:"A kill is worth 1 point. Booyah 12, 2nd 9, 3rd 8, 4th 7, 5th 6, 6th 5, 7th 4, 8th 3, 9th 2, 10th 1, 11th and 12th 0.",rules_cr:" At 110 points a team unlocks Champion Rush and only wins with a booyah in a later drop. Drops are unlimited.",rules_pc:" {0} drops.",rules_4:"Clash Squad 4v4: 11 rounds per map (first to 6 wins). Maps do not repeat: Bermuda, Kalahari, Nexterra and Solara. Groups are BO3, semis and final BO5.",t_liga:"4v4: round robin",t_copa:"4v4: knockout",t_misto:"4v4: round robin + knockout",t_pc:"Open map: round robin",t_cr:"Open map: Champion Rush",tech:"Manager",pts:"Pts",kills:"Kills",booyahs:"Booyahs",place:"Placement",rush:"Rush",wl:"W-L",rounds:"Rounds",grp:"Group {0}",act_in:"unlocked in drop {0}",ev_kill:"{0} ({1}) eliminated {2} ({3})",ev_b:"BOOYAH! {0}",ev_a:"{0} unlocked Champion Rush in drop {1} ({2} pts) and can only win from drop {3} on.",ev_w:"{0} won Champion Rush in drop {1}!",ev_bye:"{0} advances (bye)",st_br:"{0} pts · {1} kills · {2} booyahs",st_rush:" · unlocked Rush in drop {0}",st_4:"{0}-{1} in series · rounds {2}-{3}",e_noroom:"Room not found.",e_started:"This room's auction has already started.",e_full:"Room is full.",e_busy:"Server busy, try again.",e_notready:"Not everyone is ready.",e_format:"Format unavailable for this number of managers.",e_tradeno:"The team declined (bots only accept a player with an equal or higher overall).",lost_h:"Connection lost",lost_p:"Reload the page and join the room again.",o_dark:"Dark",o_light:"Light"},
-es:{title:"Subasta FFWS: R$ 100 por técnico",home_h:"Juega con tus amigos",home_p:"Crea una sala y comparte el enlace, o entra con el código de una sala.",yourname:"Tu nombre de técnico",create:"Crear sala",open_chk:"Sala abierta (cualquiera puede entrar)",code:"Código de la sala",join:"Entrar a la sala",open_rooms:"Salas abiertas",no_open:"No hay salas abiertas ahora.",enter:"Entrar",host_of:"Sala de {0}",room:"Sala {0}",share:"Envía este enlace a tus amigos:",copy:"Copiar enlace",members:"Técnicos en la sala ({0})",leader:"líder",badge:"Tu escudo",ready_btn:"Estoy listo",ready_on:"Listo. Toca para cancelar",ready_n:"{0} de {1} listos",missing:"Falta confirmar: {0}",start_a:"Empezar subasta",config:"Configuración",theme:"Torneo",total:"Total de técnicos (los que falten serán bots)",hide:"Ocultar el over de los jugadores",open_room:"Sala abierta (aparece en la lista)",wait_leader:"Esperando que el líder empiece…",item_of:"Ítem {0} de {1}",sob_title:"Subasta de sobrantes",next_item:"Siguiente ítem…",no_bids:"Sin ofertas aún",top_bid:"Mayor oferta: {0}",time:"Tiempo",pass:"Pasar",passed:"Pasaste",all:"Todo R$ {0}",custom:"Otro valor",bid_btn:"Ofertar",keys:"Atajos: 1 = +1 · 2 = +5 · 3 = +10 · T = todo · P = pasar",slot_full:"Ya tienes esa plaza ocupada.",last_sale:"Última venta: {0} → {1} por R$ {2}",unsold:"{0} se quedó sin ofertas",techs:"Técnicos",human:"humano",passed_tag:"pasó",my_team:"Mi equipo",starter:"Titular",reserve:"Suplente",coach:"Coach",analyst:"Analista",swap_hint:"Haz clic en la foto de un jugador y luego en otro para cambiar sus posiciones.",left_h:"Sobraron jugadores",left_p:"Algunos técnicos no completaron su equipo. Elige qué hacer con los sobrantes.",auto_fill:"Repartir automáticamente",sob_auction:"Subastar los sobrantes",vacancies:"Plazas libres",strength:"{0}: fuerza {1}",strengths:"Fuerza de los equipos",mode:"Modo",format:"Formato",m4:"4v4 (Clash Squad)",mbr:"Mapa abierto (battle royale)",f_liga:"Todos contra todos",f_copa:"Eliminatoria",f_misto:"Todos contra todos + eliminatoria (estilo FFCM)",f_pc:"Todos contra todos (caídas fijas)",f_cr:"Champion Rush (110 pts + booyah)",quedas:"Caídas",start_c:"Empezar torneo",wait_fmt:"Esperando que el líder elija el formato…",bonus_hint:"Un coach o analista del mismo equipo da +2 al over del jugador.",trades:"Intercambios",my_player:"Tu jugador",other_team:"Equipo",their_player:"Su jugador",propose:"Proponer cambio",offers:"Ofertas",no_offers:"Sin ofertas.",accept:"Aceptar",decline:"Rechazar",gives:"{0} ofrece {1} por {2}",waiting:"Esperando a {0}…",sub_h:"Sustituciones entre caídas",c_ended:"Torneo terminado",champion:"CAMPEÓN",you_champ:"¡Eres el campeón!",squad_champ:"Plantel campeón",view_table:"Ver tabla y resultados",view_champ:"Ver pantalla del campeón",back_lobby:"Volver al lobby",sim:"Simular: {0}",sim_all:"Simular hasta el final",wait_play:"Esperando que el líder simule la siguiente fase…",result_of:"Resultado: {0}",rules_br:"Una baja vale 1 punto. Booyah 12, 2º 9, 3º 8, 4º 7, 5º 6, 6º 5, 7º 4, 8º 3, 9º 2, 10º 1, 11º y 12º 0.",rules_cr:" Con 110 puntos el equipo activa el Champion Rush y solo gana con un booyah en una caída posterior a la activación. Las caídas no tienen límite.",rules_pc:" Son {0} caídas.",rules_4:"Clash Squad 4v4: 11 rondas por mapa (gana quien llegue a 6). Mapas sin repetir: Bermuda, Kalahari, Nexterra y Solara. Grupos en BO3, semis y final en BO5.",t_liga:"4v4: todos contra todos",t_copa:"4v4: eliminatoria",t_misto:"4v4: todos contra todos + eliminatoria",t_pc:"Mapa abierto: todos contra todos",t_cr:"Mapa abierto: Champion Rush",tech:"Técnico",pts:"Pts",kills:"Bajas",booyahs:"Booyahs",place:"Colocação",rush:"Rush",wl:"V-D",rounds:"Rondas",grp:"Grupo {0}",act_in:"activó en la caída {0}",ev_kill:"{0} ({1}) eliminó a {2} ({3})",ev_b:"¡BOOYAH! {0}",ev_a:"{0} activó el Champion Rush en la caída {1} ({2} pts) y solo puede ganar desde la caída {3}.",ev_w:"¡{0} ganó el Champion Rush en la caída {1}!",ev_bye:"{0} avanza directo (descanso)",st_br:"{0} pts · {1} bajas · {2} booyahs",st_rush:" · activó el Rush en la caída {0}",st_4:"{0}-{1} en series · rondas {2}-{3}",e_noroom:"Sala no encontrada.",e_started:"La subasta de esta sala ya empezó.",e_full:"Sala llena.",e_busy:"Servidor ocupado, intenta de nuevo.",e_notready:"No todos están listos.",e_format:"Formato no disponible para este número de técnicos.",e_tradeno:"El equipo no aceptó (los bots solo aceptan un jugador de over igual o mayor).",lost_h:"Conexión perdida",lost_p:"Recarga la página y entra de nuevo a la sala.",o_dark:"Oscuro",o_light:"Claro"}};
+const UI_TEXT = {
+"Como o OVR é calculado":{"en":"How OVR is calculated","es":"Cómo se calcula el OVR"},
+"Brasil e LATAM usam notas de 65 a 98. A nota compara o desempenho por queda dentro da região: 35% abates, 25% dano, 10% assistências no Brasil ou tiros na cabeça na LATAM, e 30% resultado da equipe. O cálculo usa o equivalente a 12 quedas na média regional para reduzir o peso de amostras pequenas.":{"en":"Brazil and LATAM use ratings from 65 to 98. Performance per match is compared within each region: 35% kills, 25% damage, 10% assists in Brazil or headshots in LATAM, and 30% team results. The calculation adds the equivalent of 12 matches at the regional average to reduce the impact of small samples.","es":"Brasil y LATAM usan notas de 65 a 98. Se compara el rendimiento por caída dentro de cada región: 35% bajas, 25% daño, 10% asistencias en Brasil o tiros a la cabeza en LATAM y 30% resultados del equipo. Se añade el equivalente a 12 caídas en la media regional para reducir el efecto de las muestras pequeñas."},
+"No Brasil, o resultado coletivo combina a classificação geral (60%) com a final (40%). Na LATAM, conta o avanço e a colocação nas fases. Coach e analista recebem a nota coletiva. No LAFF, todos os participantes começam com OVR base 80.":{"en":"In Brazil, the team score combines the overall stage (60%) and the final (40%). LATAM uses advancement and stage standings. Coaches and analysts receive the team score. In LAFF, every participant starts with a base OVR of 80.","es":"En Brasil, la nota colectiva combina la fase general (60%) y la final (40%). En LATAM cuentan el avance y la posición en las fases. El entrenador y el analista reciben la nota colectiva. En LAFF, todos los participantes empiezan con un OVR base de 80."},
+  "Elencos do LAFF":{"en":"LAFF rosters","es":"Plantillas de LAFF"},
+  "Granadeiro":{"en":"Grenadier","es":"Granadero"},
+  "Suporte":{"en":"Support","es":"Soporte"},
+  "Gerente":{"en":"Manager","es":"Mánager"},
+  "Falha ao carregar os elencos.":{"en":"Could not load the rosters.","es":"No se pudieron cargar las plantillas."},
+  "Linha do tempo das quedas":{"en":"Round timelines","es":"Cronología de las caídas"},
+  "Jogada decisiva":{"en":"Decisive play","es":"Jugada decisiva"},
+  "O histórico aparece ao terminar a primeira queda.":{"en":"The timeline appears after the first round.","es":"La cronología aparece al terminar la primera caída."},
+  "Observar carta":{"en":"Watch card","es":"Seguir carta"},
+  "Carta da sua lista em leilão":{"en":"A card on your watchlist is up for auction","es":"Una carta de tu lista está en subasta"},
+  "Elencos após a troca":{"en":"Rosters after the trade","es":"Plantillas tras el intercambio"},
+"Jogador fictício":{"en":"Fictional player","es":"Jugador ficticio"},"Após distribuir as cartas que sobraram, o jogo preenche as vagas com integrantes fictícios até completar quatro titulares, um reserva, um coach e um analista. O OVR de cada fictício é a média arredondada dos OVRs base dos integrantes reais da equipe, incluindo a comissão técnica. Se as únicas cartas reais têm OVR 80 e 85, cada fictício recebe 83. Se o elenco estiver vazio, vale a média dos jogadores da região.":{"en":"After distributing the remaining cards, the game fills open slots with fictional members until each team has four starters, one substitute, a coach and an analyst. Each fictional member gets the rounded average base OVR of the real team members, including staff. If the only real cards have OVRs of 80 and 85, each fictional member gets 83. An empty team uses the regional player average.","es":"Tras repartir las cartas restantes, el juego cubre las vacantes con integrantes ficticios hasta completar cuatro titulares, un suplente, un entrenador y un analista. Cada integrante ficticio recibe el promedio redondeado de los OVR base de los integrantes reales, incluido el cuerpo técnico. Si las únicas cartas reales tienen OVR de 80 y 85, cada integrante ficticio recibe 83. Si el equipo está vacío, se usa el promedio de los jugadores de la región."},
+  "Equipe eliminada":{"en":"Team eliminated","es":"Equipo eliminado"},
+  "Em breve": {"en":"Coming soon","es":"Próximamente"},
+  "O LAFF será liberado em breve.": {"en":"LAFF will unlock soon.","es":"LAFF estará disponible pronto."},
+  "Multileilão concluído. As cartas restantes foram distribuídas.": {"en":"Extra auction complete. Remaining cards were assigned.","es":"Terminó la subasta adicional. Se repartieron las cartas restantes."},
+  "A sala escolheu Trocas. As cartas restantes foram distribuídas.": {"en":"The room chose Trades. Remaining cards were assigned.","es":"La sala eligió Intercambios. Se repartieron las cartas restantes."},
+  "Os elencos já estavam completos ao fim do leilão.": {"en":"All rosters were already complete when the auction ended.","es":"Todas las plantillas ya estaban completas al terminar la subasta."},
+  "As equipes com vagas ficaram sem saldo para o Multileilão.": {"en":"Teams with open slots ran out of budget for an extra auction.","es":"Los equipos con plazas vacantes se quedaron sin saldo para otra subasta."},
+  "Não sobraram cartas para as funções com vagas.": {"en":"No cards remained for the roles with open slots.","es":"No quedaron cartas para los roles con plazas vacantes."},
+  "Saldo insuficiente para cobrir o lance atual.": {"en":"Not enough budget to top the current bid.","es":"No hay saldo suficiente para superar la puja actual."},
+  "Duração (minutos)": {"en":"Duration (minutes)","es":"Duración (minutos)"},
+  "Termina em {0}": {"en":"Ends in {0}","es":"Termina en {0}"},
+  "Bônus de OVR (+2)": {"en":"OVR bonus (+2)","es":"Bonificación de OVR (+2)"},
+  "Um jogador ganha +2 de OVR se o coach ou o analista do seu elenco for do mesmo time de origem dele. O bônus é aplicado uma vez, mesmo se os dois forem desse time. Exemplo: um OVR 85 passa a 87.": {"en":"A player gains +2 OVR if your roster's coach or analyst is from the player's original team. The bonus applies once, even if both staff members are from that team. For example, an 85 OVR becomes 87.","es":"Un jugador gana +2 de OVR si el entrenador o el analista de tu plantilla pertenece a su equipo de origen. La bonificación se aplica una sola vez, aunque ambos sean de ese equipo. Por ejemplo, un OVR de 85 pasa a 87."},
+  "Enquete da comunidade": {"en":"Community poll","es":"Encuesta de la comunidad"},
+  "Enquete global": {"en":"Site poll","es":"Encuesta general"},
+  "Pergunta": {"en":"Question","es":"Pregunta"},
+  "Opções": {"en":"Options","es":"Opciones"},
+  "Digite de 2 a 5 opções, uma por linha.": {"en":"Enter 2 to 5 options, one per line.","es":"Introduce de 2 a 5 opciones, una por línea."},
+  "Publicar enquete": {"en":"Publish poll","es":"Publicar encuesta"},
+  "Encerrar enquete": {"en":"Close poll","es":"Cerrar encuesta"},
+  "Enquete aberta": {"en":"Poll open","es":"Encuesta abierta"},
+  "Enquete encerrada": {"en":"Poll closed","es":"Encuesta cerrada"},
+  "{0} votos": {"en":"{0} votes","es":"{0} votos"},
+  "1 voto": {"en":"1 vote","es":"1 voto"},
+  "Seu voto": {"en":"Your vote","es":"Tu voto"},
+  "Enquete atualizada.": {"en":"Poll updated.","es":"Encuesta actualizada."},
+  "Confira a pergunta, as opções e se já existe uma enquete aberta.": {"en":"Check the question, the options, and whether a poll is already open.","es":"Revisa la pregunta, las opciones y si ya hay una encuesta abierta."},
+  "Voto registrado.": {"en":"Vote recorded.","es":"Voto registrado."},
+  "Não foi possível registrar o voto.": {"en":"Could not record your vote.","es":"No se pudo registrar el voto."},
+  "Função": {"en":"Role","es":"Rol"},
+  "Todas as funções": {"en":"All roles","es":"Todos los roles"},
+  "Sua carta": {"en":"Your card","es":"Tu carta"},
+  "Carta da outra equipe": {"en":"Other team's card","es":"Carta del otro equipo"},
+  "Ranking de MVP": {"en":"MVP rankings","es":"Clasificación de MVP"},
+  "Revives": {"en":"Revives","es":"Reanimaciones"},
+  "Mais abates. Em caso de empate, mais revives.": {"en":"Most kills, with revives as the tiebreaker.","es":"Más bajas. En caso de empate, más reanimaciones."},
+  "Mais abates nas rodadas simuladas.": {"en":"Most kills in simulated rounds.","es":"Más bajas en las rondas simuladas."},
+  "Formatos": {"en":"Formats","es":"Formatos"},
+  "Como jogar": {"en":"How to play","es":"Cómo jugar"},
+  "Pontos corridos (BR)": {"en":"Points standings","es":"Clasificación por puntos"},
+  "Crie uma sala ou entre pelo código. Escolha um escudo e marque que está pronto.": {"en":"Create a room or join with a code. Pick a badge and mark yourself ready.","es":"Crea una sala o entra con un código. Elige un escudo e indica que estás listo."},
+  "Use R$ 100 para dar lances e montar seu elenco com quatro titulares, um reserva, um coach e um analista.": {"en":"Use R$100 to bid and build a roster with four starters, one substitute, a coach and an analyst.","es":"Usa R$ 100 para pujar y formar un equipo con cuatro titulares, un suplente, un entrenador y un analista."},
+  "Se houver votação pós-leilão, escolha entre Multileilão e Trocas. Com os elencos prontos, o líder inicia o campeonato.": {"en":"If a post-auction vote opens, choose between an extra auction and trades. Once rosters are complete, the host starts the championship.","es":"Si se abre una votación después de la subasta, elige entre una subasta adicional e intercambios. Cuando se completen los equipos, el líder inicia el campeonato."},
+  "Nenhuma carta encontrada.": {"en":"No cards found.","es":"No se encontraron cartas."},
+  "Sair da sala": {
+    "en": "Leave room",
+    "es": "Salir de la sala"
+  },
+  "Créditos · pedroW": {
+    "en": "Credits · pedroW",
+    "es": "Créditos · pedroW"
+  },
+  "Enviar feedback": {
+    "en": "Send feedback",
+    "es": "Enviar comentarios"
+  },
+  "Nick (opcional)": {
+    "en": "Nickname (optional)",
+    "es": "Apodo (opcional)"
+  },
+  "Mensagem": {
+    "en": "Message",
+    "es": "Mensaje"
+  },
+  "Enviar": {
+    "en": "Send",
+    "es": "Enviar"
+  },
+  "Fechar": {
+    "en": "Close",
+    "es": "Cerrar"
+  },
+  "PAINEL ADMINISTRATIVO": {
+    "en": "ADMIN PANEL",
+    "es": "PANEL DE ADMINISTRACIÓN"
+  },
+  "Acesso exclusivo à administração do Leilão FFWS": {
+    "en": "Access for FFWS Auction administrators",
+    "es": "Acceso para administradores de la Subasta FFWS"
+  },
+  "Nick administrativo": {
+    "en": "Admin nickname",
+    "es": "Apodo de administrador"
+  },
+  "Senha de acesso": {
+    "en": "Password",
+    "es": "Contraseña"
+  },
+  "Digite sua senha": {
+    "en": "Enter your password",
+    "es": "Introduce tu contraseña"
+  },
+  "Mostrar senha": {
+    "en": "Show password",
+    "es": "Mostrar contraseña"
+  },
+  "Ocultar senha": {
+    "en": "Hide password",
+    "es": "Ocultar contraseña"
+  },
+  "ACESSAR PAINEL": {
+    "en": "SIGN IN",
+    "es": "INICIAR SESIÓN"
+  },
+  "Aviso global": {
+    "en": "Site announcement",
+    "es": "Aviso general"
+  },
+  "Título": {
+    "en": "Title",
+    "es": "Título"
+  },
+  "Descrição": {
+    "en": "Description",
+    "es": "Descripción"
+  },
+  "Publicar aviso": {
+    "en": "Publish announcement",
+    "es": "Publicar aviso"
+  },
+  "Remover aviso": {
+    "en": "Remove announcement",
+    "es": "Eliminar aviso"
+  },
+  "Sair": {
+    "en": "Sign out",
+    "es": "Cerrar sesión"
+  },
+  "OVR dos jogadores": {
+    "en": "Player OVR",
+    "es": "OVR de los jugadores"
+  },
+  "Região": {
+    "en": "Region",
+    "es": "Región"
+  },
+  "Brasil": {
+    "en": "Brazil",
+    "es": "Brasil"
+  },
+  "Jogador": {
+    "en": "Player",
+    "es": "Jugador"
+  },
+  "Salvar OVR": {
+    "en": "Save OVR",
+    "es": "Guardar OVR"
+  },
+  "Feedbacks recebidos": {
+    "en": "Feedback inbox",
+    "es": "Comentarios recibidos"
+  },
+  "♧ Ambiente restrito e protegido": {
+    "en": "♧ Restricted access",
+    "es": "♧ Acceso restringido"
+  },
+  "Cartas disponíveis": {
+    "en": "Available cards",
+    "es": "Cartas disponibles"
+  },
+  "Criar sala": {
+    "en": "Create room",
+    "es": "Crear sala"
+  },
+  "Escolha o campeonato que deseja disputar.": {
+    "en": "Choose the championship you want to play.",
+    "es": "Elige el campeonato que quieres disputar."
+  },
+  "Nome da sala": {
+    "en": "Room name",
+    "es": "Nombre de la sala"
+  },
+  "Minha sala": {
+    "en": "My room",
+    "es": "Mi sala"
+  },
+  "Modo": {
+    "en": "Mode",
+    "es": "Modo"
+  },
+  "Formato": {
+    "en": "Format",
+    "es": "Formato"
+  },
+  "Saiba mais": {
+    "en": "Learn more",
+    "es": "Más información"
+  },
+  "Equipes": {
+    "en": "Teams",
+    "es": "Equipos"
+  },
+  "Sala pública": {
+    "en": "Public room",
+    "es": "Sala pública"
+  },
+  "Confirmar e criar sala": {
+    "en": "Confirm and create room",
+    "es": "Confirmar y crear sala"
+  },
+  "Idioma": {
+    "en": "Language",
+    "es": "Idioma"
+  },
+  "Autenticado": {
+    "en": "Signed in",
+    "es": "Sesión iniciada"
+  },
+  "Credenciais inválidas ou acesso temporariamente indisponível.": {
+    "en": "Invalid credentials or access temporarily unavailable.",
+    "es": "Credenciales incorrectas o acceso no disponible temporalmente."
+  },
+  "Alteração salva.": {
+    "en": "Changes saved.",
+    "es": "Cambios guardados."
+  },
+  "Não foi possível salvar. Confira os campos.": {
+    "en": "Could not save. Check the fields.",
+    "es": "No se pudo guardar. Revisa los campos."
+  },
+  "Nenhum feedback recebido.": {
+    "en": "No feedback yet.",
+    "es": "Todavía no hay comentarios."
+  },
+  "Enviando…": {
+    "en": "Sending…",
+    "es": "Enviando…"
+  },
+  "Feedback enviado.": {
+    "en": "Feedback sent.",
+    "es": "Comentario enviado."
+  },
+  "Não foi possível enviar. Tente novamente mais tarde.": {
+    "en": "Could not send feedback. Try again later.",
+    "es": "No se pudo enviar el comentario. Inténtalo más tarde."
+  },
+  "Pontos corridos": {
+    "en": "Round robin",
+    "es": "Todos contra todos"
+  },
+  "Mata-mata": {
+    "en": "Knockout",
+    "es": "Eliminación directa"
+  },
+  "Grupos + mata-mata": {
+    "en": "Groups + knockout",
+    "es": "Grupos + eliminatorias"
+  },
+  "{0} equipes": {
+    "en": "{0} teams",
+    "es": "{0} equipos"
+  },
+  "5 jogadores, coach e analista": {
+    "en": "5 players, a coach and an analyst",
+    "es": "5 jugadores, un entrenador y un analista"
+  },
+  "Modo espectador": {
+    "en": "Spectator mode",
+    "es": "Modo espectador"
+  },
+  "4v4 · Pontos corridos": {
+    "en": "4v4 · Round robin",
+    "es": "4v4 · Todos contra todos"
+  },
+  "Todos jogam contra todos. A liderança da tabela ao fim da fase define o campeão.": {
+    "en": "Every team plays every other team. The team at the top of the final standings wins.",
+    "es": "Todos los equipos juegan entre sí. El primero de la tabla final es campeón."
+  },
+  "4v4 · Mata-mata": {
+    "en": "4v4 · Knockout",
+    "es": "4v4 · Eliminación directa"
+  },
+  "O vencedor de cada confronto avança. O vencedor da final é campeão.": {
+    "en": "The winner of each match advances. The winner of the final is the champion.",
+    "es": "El ganador de cada enfrentamiento avanza. El ganador de la final es campeón."
+  },
+  "4v4 · Grupos + mata-mata": {
+    "en": "4v4 · Groups + knockout",
+    "es": "4v4 · Grupos + eliminatorias"
+  },
+  "As equipes disputam a fase de grupos antes das eliminatórias. Com oito equipes, a fase final usa chaves superior e inferior.": {
+    "en": "Teams play a group stage before the playoffs. With eight teams, the playoffs use upper and lower brackets.",
+    "es": "Los equipos juegan una fase de grupos antes de las eliminatorias. Con ocho equipos, la fase final tiene cuadros superior e inferior."
+  },
+  "Battle Royale · Pontos corridos": {
+    "en": "Battle Royale · Points standings",
+    "es": "Battle Royale · Clasificación por puntos"
+  },
+  "As equipes jogam 4, 6, 8 ou 12 quedas. A pontuação combina colocação e abates. Booyahs e abates desempatarão a tabela.": {
+    "en": "Teams play 4, 6, 8 or 12 rounds. Placement and kills earn points. Booyahs and then kills break ties.",
+    "es": "Los equipos juegan 4, 6, 8 o 12 partidas. La posición y las bajas dan puntos. Los Booyahs y luego las bajas desempatan."
+  },
+  "Ao atingir 110 pontos, a equipe ativa o Champion Rush. Um Booyah em uma queda posterior dá o título.": {
+    "en": "At 110 points, the team activates Champion Rush. A Booyah in a later round wins the title.",
+    "es": "Al sumar 110 puntos, el equipo activa Champion Rush. Un Booyah en una partida posterior le da el título."
+  },
+  "As equipes já têm técnico. Deseja assistir como espectador?": {
+    "en": "All teams have a coach. Watch as a spectator?",
+    "es": "Todos los equipos tienen entrenador. ¿Quieres entrar como espectador?"
+  },
+  "Em andamento": {
+    "en": "In progress",
+    "es": "En curso"
+  },
+  "Assistir": {
+    "en": "Watch",
+    "es": "Ver"
+  },
+  "Pesquisar nome, equipe ou função": {
+    "en": "Search by name, team or role",
+    "es": "Buscar por nombre, equipo o rol"
+  },
+  "Você foi removido da sala pelo líder.": {
+    "en": "The host removed you from the room.",
+    "es": "El líder te expulsó de la sala."
+  },
+  "Código": {
+    "en": "Code",
+    "es": "Código"
+  },
+  "Espectador": {
+    "en": "Spectator",
+    "es": "Espectador"
+  },
+  "Reconectando": {
+    "en": "Reconnecting",
+    "es": "Reconectando"
+  },
+  "Remover": {
+    "en": "Remove",
+    "es": "Expulsar"
+  },
+  "Modalidade": {
+    "en": "Game mode",
+    "es": "Modalidad"
+  },
+  "4 titulares + 1 reserva + 1 coach + 1 analista": {
+    "en": "4 starters + 1 substitute + 1 coach + 1 analyst",
+    "es": "4 titulares + 1 suplente + 1 entrenador + 1 analista"
+  },
+  "Chat da sala": {
+    "en": "Room chat",
+    "es": "Chat de la sala"
+  },
+  "Digite uma mensagem": {
+    "en": "Type a message",
+    "es": "Escribe un mensaje"
+  },
+  "Remover {0} da sala?": {
+    "en": "Remove {0} from the room?",
+    "es": "¿Expulsar a {0} de la sala?"
+  },
+  "Link copiado!": {
+    "en": "Link copied!",
+    "es": "¡Enlace copiado!"
+  },
+  "Selecione e copie o link": {
+    "en": "Select and copy the link",
+    "es": "Selecciona y copia el enlace"
+  },
+  "{0} entrou na sala.": {
+    "en": "{0} joined the room.",
+    "es": "{0} entró en la sala."
+  },
+  "{0} saiu da sala.": {
+    "en": "{0} left the room.",
+    "es": "{0} salió de la sala."
+  },
+  "{0} foi removido pelo líder.": {
+    "en": "The host removed {0}.",
+    "es": "El líder expulsó a {0}."
+  },
+  "Votação pós-leilão": {
+    "en": "Post-auction vote",
+    "es": "Votación posterior a la subasta"
+  },
+  "Escolha como a sala vai seguir. Em caso de empate, a sala segue para trocas.": {
+    "en": "Choose what happens next. A tie opens trades.",
+    "es": "Vota cómo seguirá la sala. En caso de empate, se habilitan los intercambios."
+  },
+  "Multileilão": {
+    "en": "Extra auction",
+    "es": "Subasta adicional"
+  },
+  "Abra mais uma rodada de lances para as cartas restantes.": {
+    "en": "Open another bidding round for the remaining cards.",
+    "es": "Abre otra ronda de pujas por las cartas restantes."
+  },
+  "Trocas": {
+    "en": "Trades",
+    "es": "Intercambios"
+  },
+  "Complete os elencos automaticamente e libere as propostas entre equipes.": {
+    "en": "Fill open roster slots automatically and enable trade offers.",
+    "es": "Completa las plazas vacantes automáticamente y habilita las ofertas de intercambio."
+  },
+  "{0} de {1} técnicos votaram": {
+    "en": "{0} of {1} coaches voted",
+    "es": "Han votado {0} de {1} entrenadores"
+  },
+  "Vagas por equipe": {
+    "en": "Team roster slots",
+    "es": "Plazas por equipo"
+  },
+  "Cartas restantes": {
+    "en": "Remaining cards",
+    "es": "Cartas restantes"
+  },
+  "Fictício {0}": {
+    "en": "Fictional {0}",
+    "es": "Ficticio {0}"
+  },
+  "Sem foto": {
+    "en": "No photo",
+    "es": "Sin foto"
+  },
+  "Anônimo": {
+    "en": "Anonymous",
+    "es": "Anónimo"
+  },
+  "Pausar / Pause": {
+    "en": "Pause",
+    "es": "Pausar"
+  },
+  "Aguarde o fim da queda / Wait for round end": {
+    "en": "Wait for the round to end",
+    "es": "Espera a que termine la partida"
+  },
+  "15s para a próxima queda / next round": {
+    "en": "15 s until the next round",
+    "es": "15 s para la próxima partida"
+  }
+};
+const L={pt:{title:"Leilão FFWS: R$ 100 pra cada técnico",home_h:"Jogue com a galera",home_p:"Crie uma sala e mande o link, ou entre com o código de uma sala.",yourname:"Seu nome de técnico",create:"Criar sala",open_chk:"Sala aberta (qualquer pessoa pode entrar)",code:"Código da sala",join:"Entrar na sala",open_rooms:"Salas abertas",no_open:"Nenhuma sala aberta agora.",enter:"Entrar",host_of:"Sala de {0}",room:"Sala {0}",share:"Mande este link para os amigos:",copy:"Copiar link",members:"Técnicos na sala ({0})",leader:"líder",badge:"Seu escudo",ready_btn:"Estou pronto",ready_on:"Pronto. Toque para cancelar",ready_n:"{0} de {1} prontos",missing:"Falta confirmar: {0}",start_a:"Começar leilão",force_start:"Forçar início",e_majority:"Mais da metade dos técnicos precisa estar pronta.",config:"Configuração",theme:"Campeonato",total:"Total de técnicos (quem faltar vira bot)",hide:"Esconder o over dos jogadores",open_room:"Sala aberta (aparece na lista)",wait_leader:"Aguardando o líder começar…",item_of:"Item {0} de {1}",sob_title:"Multileilão",next_item:"Próximo item…",no_bids:"Sem lances ainda",top_bid:"Maior lance: {0}",time:"Tempo",pass:"Pular",passed:"Você pulou",all:"Tudo R$ {0}",custom:"Outro valor",bid_btn:"Dar lance",keys:"Atalhos: 1 = +1 · 2 = +5 · 3 = +10 · T = tudo · P = pular",slot_full:"Você já tem essa vaga preenchida.",last_sale:"Última venda: {0} → {1} por R$ {2}",unsold:"{0} ficou sem lances",techs:"Técnicos",human:"humano",passed_tag:"pulou",my_team:"Meu time",starter:"Titular",reserve:"Reserva",coach:"Coach",analyst:"Analista",swap_hint:"Clique na foto de um jogador e depois em outro para trocar as posições.",left_h:"Sobraram jogadores",left_p:"Alguns técnicos não fecharam o time. Escolha o que fazer com as sobras.",auto_fill:"Distribuir automaticamente",sob_auction:"Fazer leilão das sobras",vacancies:"Vagas abertas",strength:"{0}: força {1}",strengths:"Força dos esquadrões",mode:"Modo",format:"Formato",m4:"4v4 (Clash Squad)",mbr:"Mapa aberto (battle royale)",f_liga:"Pontos corridos",f_copa:"Mata-mata",f_misto:"Pontos corridos + mata-mata (estilo FFCM)",f_pc:"Pontos corridos (quedas fixas)",f_cr:"Champion Rush (110 pts + booyah)",quedas:"Quedas",start_c:"Começar campeonato",wait_fmt:"Aguardando o líder escolher o formato…",bonus_hint:"Coach ou analista do mesmo time dá +2 no over do jogador.",trades:"Trocas",my_player:"Seu jogador",other_team:"Time",their_player:"Jogador dele",propose:"Propor troca",offers:"Ofertas",no_offers:"Nenhuma oferta.",accept:"Aceitar",decline:"Recusar",gives:"{0} oferece {1} por {2}",waiting:"Aguardando {0}…",sub_h:"Substituições entre as quedas",c_ended:"Campeonato encerrado",champion:"CAMPEÃO",you_champ:"Você é o campeão!",squad_champ:"Elenco campeão",view_table:"Ver tabela e resultados",view_champ:"Ver tela do campeão",back_lobby:"Voltar ao lobby",sim:"Simular: {0}",sim_all:"Simular até o fim",wait_play:"Aguardando o líder simular a próxima fase…",result_of:"Resultado: {0}",rules_br:"Kill vale 1 ponto. Booyah 12, 2º 9, 3º 8, 4º 7, 5º 6, 6º 5, 7º 4, 8º 3, 9º 2, 10º 1, 11º e 12º 0.",rules_cr:" Com 110 pontos o time ativa o Champion Rush e só vence com um booyah em uma queda posterior à ativação. As quedas não têm limite.",rules_pc:" São {0} quedas.",rules_4:"Clash Squad 4v4: 11 rounds por mapa (vence quem fizer 6). Mapas sem repetir: Bermuda, Kalahari, Nexterra e Solara. Grupos em BO3, semis e final em BO5.",t_liga:"4v4: pontos corridos",t_copa:"4v4: mata-mata",t_misto:"4v4: pontos corridos + mata-mata",t_pc:"Mapa aberto: pontos corridos",t_cr:"Mapa aberto: Champion Rush",tech:"Técnico",pts:"Pts",kills:"Abates",booyahs:"Booyahs",place:"Colocação",rush:"Rush",wl:"V-D",rounds:"Rounds",grp:"Grupo {0}",act_in:"ativou na queda {0}",ev_kill:"{0} ({1}) derrubou {2} ({3})",ev_revive:"reviveu",ev_out:"{0} foi eliminado.",ev_b:"BOOYAH! {0}",ev_a:"{0} ativou o Champion Rush na queda {1} ({2} pts) e só pode vencer a partir da queda {3}.",ev_w:"{0} venceu o Champion Rush na queda {1}!",ev_bye:"{0} avança direto (folga)",st_br:"{0} pts · {1} abates · {2} booyahs",st_rush:" · ativou o Rush na queda {0}",st_4:"{0}-{1} em séries · rounds {2}-{3}",e_noroom:"Sala não encontrada.",e_started:"O leilão dessa sala já começou.",e_full:"Sala cheia.",e_busy:"Servidor ocupado, tente de novo.",e_notready:"Nem todo mundo está pronto.",e_format:"Formato indisponível para esse número de técnicos.",e_tradeno:"O time não aceitou a troca (o bot só aceita receber um jogador de nota igual ou maior).",lost_h:"Conexão perdida",lost_p:"Recarregue a página e entre na sala de novo.",o_dark:"Escuro",o_light:"Claro"},
+en:{title:"FFWS Auction: R$ 100 per coach",home_h:"Play with your friends",home_p:"Create a room and share the link, or join with a room code.",yourname:"Your manager name",create:"Create room",open_chk:"Open room (anyone can join)",code:"Room code",join:"Join room",open_rooms:"Open rooms",no_open:"No open rooms right now.",enter:"Join",host_of:"{0}'s room",room:"Room {0}",share:"Send this link to your friends:",copy:"Copy link",members:"Managers in the room ({0})",leader:"host",badge:"Your badge",ready_btn:"I'm ready",ready_on:"Ready. Tap to cancel",ready_n:"{0} of {1} ready",missing:"Waiting for: {0}",start_a:"Start auction",config:"Settings",theme:"Tournament",total:"Total managers (missing ones become bots)",hide:"Hide player overalls",open_room:"Open room (listed publicly)",wait_leader:"Waiting for the host to start…",item_of:"Item {0} of {1}",sob_title:"Extra auction",next_item:"Next item…",no_bids:"No bids yet",top_bid:"Top bid: {0}",time:"Time",pass:"Pass",passed:"You passed",all:"All R$ {0}",custom:"Other amount",bid_btn:"Place bid",keys:"Shortcuts: 1 = +1 · 2 = +5 · 3 = +10 · T = all in · P = pass",slot_full:"You already filled this slot.",last_sale:"Last sale: {0} → {1} for R$ {2}",unsold:"{0} got no bids",techs:"Managers",human:"human",passed_tag:"passed",my_team:"My team",starter:"Starter",reserve:"Substitute",coach:"Coach",analyst:"Analyst",swap_hint:"Click a player's photo, then another, to swap their positions.",left_h:"Players left over",left_p:"Some managers did not fill their squad. Choose what to do with the leftovers.",auto_fill:"Assign automatically",sob_auction:"Auction the leftovers",vacancies:"Open slots",strength:"{0}: strength {1}",strengths:"Squad strength",mode:"Mode",format:"Format",m4:"4v4 (Clash Squad)",mbr:"Open map (battle royale)",f_liga:"Round robin",f_copa:"Knockout",f_misto:"Round robin + knockout (FFCM style)",f_pc:"Round robin (fixed drops)",f_cr:"Champion Rush (110 pts + booyah)",quedas:"Drops",start_c:"Start tournament",wait_fmt:"Waiting for the host to choose the format…",bonus_hint:"A coach or analyst from the same team gives that player +2 overall.",trades:"Trades",my_player:"Your player",other_team:"Team",their_player:"Their player",propose:"Offer trade",offers:"Offers",no_offers:"No offers.",accept:"Accept",decline:"Decline",gives:"{0} offers {1} for {2}",waiting:"Waiting for {0}…",sub_h:"Substitutions between drops",c_ended:"Tournament over",champion:"CHAMPION",you_champ:"You are the champion!",squad_champ:"Champion squad",view_table:"View table and results",view_champ:"View champion screen",back_lobby:"Back to lobby",sim:"Simulate: {0}",sim_all:"Simulate to the end",wait_play:"Waiting for the host to simulate the next stage…",result_of:"Result: {0}",rules_br:"A kill is worth 1 point. Booyah 12, 2nd 9, 3rd 8, 4th 7, 5th 6, 6th 5, 7th 4, 8th 3, 9th 2, 10th 1, 11th and 12th 0.",rules_cr:" At 110 points a team unlocks Champion Rush and only wins with a booyah in a later drop. Drops are unlimited.",rules_pc:" {0} drops.",rules_4:"Clash Squad 4v4: 11 rounds per map (first to 6 wins). Maps do not repeat: Bermuda, Kalahari, Nexterra and Solara. Groups are BO3, semis and final BO5.",t_liga:"4v4: round robin",t_copa:"4v4: knockout",t_misto:"4v4: round robin + knockout",t_pc:"Open map: round robin",t_cr:"Open map: Champion Rush",tech:"Manager",pts:"Pts",kills:"Kills",booyahs:"Booyahs",place:"Placement",rush:"Rush",wl:"W-L",rounds:"Rounds",grp:"Group {0}",act_in:"unlocked in drop {0}",ev_kill:"{0} ({1}) knocked down {2} ({3})",ev_revive:"revived",ev_out:"{0} was eliminated.",ev_b:"BOOYAH! {0}",ev_a:"{0} unlocked Champion Rush in drop {1} ({2} pts) and can only win from drop {3} on.",ev_w:"{0} won Champion Rush in drop {1}!",ev_bye:"{0} advances (bye)",st_br:"{0} pts · {1} kills · {2} booyahs",st_rush:" · unlocked Rush in drop {0}",st_4:"{0}-{1} in series · rounds {2}-{3}",e_noroom:"Room not found.",e_started:"This room's auction has already started.",e_full:"Room is full.",e_busy:"Server busy, try again.",e_notready:"Not everyone is ready.",force_start:"Force start",e_majority:"More than half the coaches must be ready.",e_format:"Format unavailable for this number of managers.",e_tradeno:"The team declined (bots only accept a player with an equal or higher overall).",lost_h:"Connection lost",lost_p:"Reload the page and join the room again.",o_dark:"Dark",o_light:"Light"},
+es:{title:"Subasta FFWS: R$ 100 por técnico",home_h:"Juega con tus amigos",home_p:"Crea una sala y comparte el enlace, o entra con el código de una sala.",yourname:"Tu nombre de técnico",create:"Crear sala",open_chk:"Sala abierta (cualquiera puede entrar)",code:"Código de la sala",join:"Entrar a la sala",open_rooms:"Salas abiertas",no_open:"No hay salas abiertas ahora.",enter:"Entrar",host_of:"Sala de {0}",room:"Sala {0}",share:"Envía este enlace a tus amigos:",copy:"Copiar enlace",members:"Técnicos en la sala ({0})",leader:"líder",badge:"Tu escudo",ready_btn:"Estoy listo",ready_on:"Listo. Toca para cancelar",ready_n:"{0} de {1} listos",missing:"Falta confirmar: {0}",start_a:"Empezar subasta",config:"Configuración",theme:"Torneo",total:"Total de técnicos (los que falten serán bots)",hide:"Ocultar el over de los jugadores",open_room:"Sala abierta (aparece en la lista)",wait_leader:"Esperando que el líder empiece…",item_of:"Ítem {0} de {1}",sob_title:"Subasta adicional",next_item:"Siguiente ítem…",no_bids:"Sin ofertas aún",top_bid:"Mayor oferta: {0}",time:"Tiempo",pass:"Pasar",passed:"Pasaste",all:"Todo R$ {0}",custom:"Otro valor",bid_btn:"Ofertar",keys:"Atajos: 1 = +1 · 2 = +5 · 3 = +10 · T = todo · P = pasar",slot_full:"Ya tienes esa plaza ocupada.",last_sale:"Última venta: {0} → {1} por R$ {2}",unsold:"{0} se quedó sin ofertas",techs:"Técnicos",human:"humano",passed_tag:"pasó",my_team:"Mi equipo",starter:"Titular",reserve:"Suplente",coach:"Coach",analyst:"Analista",swap_hint:"Haz clic en la foto de un jugador y luego en otro para cambiar sus posiciones.",left_h:"Sobraron jugadores",left_p:"Algunos técnicos no completaron su equipo. Elige qué hacer con los sobrantes.",auto_fill:"Repartir automáticamente",sob_auction:"Subastar los sobrantes",vacancies:"Plazas libres",strength:"{0}: fuerza {1}",strengths:"Fuerza de los equipos",mode:"Modo",format:"Formato",m4:"4v4 (Clash Squad)",mbr:"Mapa abierto (battle royale)",f_liga:"Todos contra todos",f_copa:"Eliminatoria",f_misto:"Todos contra todos + eliminatoria (estilo FFCM)",f_pc:"Todos contra todos (caídas fijas)",f_cr:"Champion Rush (110 pts + booyah)",quedas:"Caídas",start_c:"Empezar torneo",wait_fmt:"Esperando que el líder elija el formato…",bonus_hint:"Un coach o analista del mismo equipo da +2 al over del jugador.",trades:"Intercambios",my_player:"Tu jugador",other_team:"Equipo",their_player:"Su jugador",propose:"Proponer cambio",offers:"Ofertas",no_offers:"Sin ofertas.",accept:"Aceptar",decline:"Rechazar",gives:"{0} ofrece {1} por {2}",waiting:"Esperando a {0}…",sub_h:"Sustituciones entre caídas",c_ended:"Torneo terminado",champion:"CAMPEÓN",you_champ:"¡Eres el campeón!",squad_champ:"Plantel campeón",view_table:"Ver tabla y resultados",view_champ:"Ver pantalla del campeón",back_lobby:"Volver al lobby",sim:"Simular: {0}",sim_all:"Simular hasta el final",wait_play:"Esperando que el líder simule la siguiente fase…",result_of:"Resultado: {0}",rules_br:"Una baja vale 1 punto. Booyah 12, 2º 9, 3º 8, 4º 7, 5º 6, 6º 5, 7º 4, 8º 3, 9º 2, 10º 1, 11º y 12º 0.",rules_cr:" Con 110 puntos el equipo activa el Champion Rush y solo gana con un booyah en una caída posterior a la activación. Las caídas no tienen límite.",rules_pc:" Son {0} caídas.",rules_4:"Clash Squad 4v4: 11 rondas por mapa (gana quien llegue a 6). Mapas sin repetir: Bermuda, Kalahari, Nexterra y Solara. Grupos en BO3, semis y final en BO5.",t_liga:"4v4: todos contra todos",t_copa:"4v4: eliminatoria",t_misto:"4v4: todos contra todos + eliminatoria",t_pc:"Mapa abierto: todos contra todos",t_cr:"Mapa abierto: Champion Rush",tech:"Técnico",pts:"Pts",kills:"Bajas",booyahs:"Booyahs",place:"Colocação",rush:"Rush",wl:"V-D",rounds:"Rondas",grp:"Grupo {0}",act_in:"activó en la caída {0}",ev_kill:"{0} ({1}) derribó a {2} ({3})",ev_revive:"revivió a",ev_out:"{0} quedó eliminado.",ev_b:"¡BOOYAH! {0}",ev_a:"{0} activó el Champion Rush en la caída {1} ({2} pts) y solo puede ganar desde la caída {3}.",ev_w:"¡{0} ganó el Champion Rush en la caída {1}!",ev_bye:"{0} avanza directo (descanso)",st_br:"{0} pts · {1} bajas · {2} booyahs",st_rush:" · activó el Rush en la caída {0}",st_4:"{0}-{1} en series · rondas {2}-{3}",e_noroom:"Sala no encontrada.",e_started:"La subasta de esta sala ya empezó.",e_full:"Sala llena.",e_busy:"Servidor ocupado, intenta de nuevo.",e_notready:"No todos están listos.",force_start:"Forzar inicio",e_majority:"Más de la mitad de los técnicos debe estar lista.",e_format:"Formato no disponible para este número de técnicos.",e_tradeno:"El equipo no aceptó (los bots solo aceptan un jugador de over igual o mayor).",lost_h:"Conexión perdida",lost_p:"Recarga la página y entra de nuevo a la sala.",o_dark:"Oscuro",o_light:"Claro"}};
 const SN={en:[["Grupos: rodada","Groups: round"],["Rodada de","Round of"],["Rodada","Round"],["Quartas de final","Quarterfinals"],["Semifinais","Semifinals"],["Grande final","Grand final"],["Final","Final"],["Finais: dia","Finals: day"],["Finais:","Finals:"],["Queda","Drop"]],es:[["Grupos: rodada","Grupos: ronda"],["Rodada de","Ronda de"],["Rodada","Ronda"],["Quartas de final","Cuartos de final"],["Semifinais","Semifinales"],["Grande final","Gran final"],["Final","Final"],["Finais: dia","Finales: día"],["Finais:","Finales:"],["Queda","Caída"]]};
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),RC={BOMBER:"#f59a1b",RIFLER:"#a24dff",RUSHER:"#ff4040",SNIPER:"#3aa7ff",SUPPORT:"#35d07f",COACH:"#f7c61a",ANALISTA:"#d9d2bd"};
 const ls={get:(k,d)=>{try{return localStorage.getItem(k)||d}catch{return d}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
 let lang=ls.get("lang",(navigator.language||"pt").slice(0,2));if(!L[lang])lang="pt";let mode=ls.get("mode","dark");
+function ui(key,...args){
+  return (UI_TEXT[key]?.[lang]||key).replace(/\{(\d+)\}/g,(_,i)=>args[i]);
+}
+function localizeControls(){
+  document.querySelectorAll("[data-ui]").forEach(el=>{el.textContent=ui(el.dataset.ui)});
+  for (const attr of ["aria-label","placeholder"]) {
+    document.querySelectorAll("[data-ui-"+attr+"]").forEach(el=>{
+      if(el.id==="adminToggle"&&el.getAttribute("aria-pressed")==="true")
+        el.setAttribute(attr,ui("Ocultar senha"));
+      else el.setAttribute(attr,ui(el.getAttribute("data-ui-"+attr)));
+    });
+  }
+  for(const el of document.querySelectorAll("[data-ui-status]"))el.textContent=ui(el.dataset.uiStatus);
+}
+function uiStatus(selector,key){
+  const el=$(selector);
+  el.dataset.uiStatus=key;
+  el.textContent=ui(key);
+}
 const tr=(k,...a)=>String(L[lang][k]??L.pt[k]??k).replace(/\{(\d)\}/g,(_,i)=>a[i]);
 const sn=s=>lang=="pt"?s:SN[lang].reduce((x,[a,b])=>x.split(a).join(b),s);
 const nz=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().replace(/[^A-Z0-9]/g,"");
 const hue=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))%360,7);
-const navType=performance.getEntriesByType("navigation")[0]?.type;
-if(navType!=="reload"){try{sessionStorage.removeItem("ffwsSession")}catch{}}
-const socket=io();let S=null,DT={themes:{},teams:{},photos:{}},ROOMS=[],sel=-1,showTbl=false,t0=0,lastBid=null,lastIdx=0,seenSale=0,trd={i:0,to:null,j:0},cf={md:"4v4",fm:"liga",q:6},uname="",openChk=false;
-let homeTheme="inicio", catalogTheme=ls.get("catalogTheme","br"), catalogOpen=false, catalogTerm="";
+
+
+const socket=io();let S=null,DT={themes:{},teams:{},photos:{}},ROOMS=[],sel=-1,showTbl=false,t0=0,lastBid=null,lastIdx=0,seenSale=0,trd={i:0,to:null,j:0},cf={md:"4v4",fm:"liga",q:6},uname=ls.get("ffwsTechnicianNick",""),openChk=false;
+let homeTheme="inicio", catalogTheme=ls.get("catalogTheme","br"), catalogTerm="", catalogRole="";
+let guideOpen=false, guideSection="";
+const guideTopics=[["guideFormats","Formatos"],["catalogBox","Cartas disponíveis"],["guidePlay","Como jogar"]];
 const th=()=>(S&&S.cfg&&S.cfg.theme)||homeTheme,TL=()=>DT.teams[th()]||[],TEAM=(n,theme=th())=>(DT.teams[theme]||[]).find(t=>t.n==n);
 const lg=(n="",theme=th())=>{const x=TEAM(n,theme);return x&&x.logo?`<img src="${x.logo}" alt="">`:`<span class="bd" style="--h:${hue(n)}">${x?x.s.slice(0,3):n.slice(0,3)}</span>`};
-const photo=(i,theme=th())=>{const p=((DT.photos[theme]||{})[i.k]||{})[nz(i.n)];return p?`<img src="${p}" alt="">`:`<svg viewBox="0 0 80 90" width="100%" height="100%" aria-label="Sem foto"><circle cx="40" cy="29" r="15" fill="#777"/><path d="M10 90V75Q10 49 40 49T70 75V90" fill="#777"/></svg>`};
+const photo=(i,theme=th())=>{const p=((DT.photos[theme]||{})[i.k]||{})[nz(i.n)];return p?`<img src="${p}" alt="">`:`<svg viewBox="0 0 80 90" width="100%" height="100%" aria-label="${ui("Sem foto")}"><circle cx="40" cy="29" r="15" fill="#777"/><path d="M10 90V75Q10 49 40 49T70 75V90" fill="#777"/></svg>`};
 const role=i=>i.k=="p"?`<img class="ri" src="/img/icons/${i.role}.webp" alt=""> ${i.role}`:tr(i.k=="c"?"coach":"analyst");
 const ov=i=>i.r==null?"?":i.r+(i.b?`<sup>+${i.b}</sup>`:""),fl=i=>i.fl?`<img class="fl" src="/img/flags/${i.fl}.webp" alt="">`:"";
-const catalogCard=(i,theme=th())=>`<div class="card"><div class="ph">${photo(i,theme)}</div><div><b>${fl(i)}${i.n}</b><small>${i.team} · ${role(i)}</small></div><span class="tl">${lg(i.team,theme)}</span></div>`;
-const card=i=>`<div class="card" style="--c:${RC[i.role]}"><div class="ph">${photo(i)}</div><div><b>${fl(i)}${i.n}</b><small>${role(i)} · ${i.team}</small></div><span class="rt">${ov(i)}</span><span class="tl">${lg(i.team)}</span></div>`;
+const watchKey=(theme,i)=>"ffws.watch."+JSON.stringify([theme,i.k,i.team,i.n]);
+const watching=(theme,i)=>localStorage.getItem(watchKey(theme,i))==="1";
+function watchButton(i,theme,index){
+  const marked=watching(theme,i);
+  return `<button type="button" data-watch="${index}" aria-pressed="${marked}" aria-label="${ui("Observar carta")} · ${playerName(i)}">${marked?"★":"☆"}</button>`;
+}
+const catalogCard=(i,theme,index)=>`<div class="card"><div class="ph">${photo(i,theme)}</div><div><b>${fl(i)}${playerName(i)}</b><small>${i.team} · ${role(i)}</small></div><span class="tl">${lg(i.team,theme)}</span>${watchButton(i,theme,index)}</div>`;
+const playerName=i=>i.fictional?ui("Fictício {0}",i.n.split(" ").at(-1)):i.n;
+const card=i=>`<div class="card" style="--c:${RC[i.role]}"><div class="ph">${photo(i)}</div><div><b>${fl(i)}${playerName(i)}</b><small>${role(i)} · ${i.team}</small></div><span class="rt">${ov(i)}</span><span class="tl">${lg(i.team)}</span></div>`;
 const elig=(t,i)=>i.k=="p"?t.p.length<5:i.k=="c"?!t.c:!t.a;
 // ---------- chrome (cabeçalho, tema, idioma) ----------
-function chrome(){const m=DT.themes[th()]||{};document.documentElement.dataset.mode=mode;document.documentElement.lang=lang;document.body.style.backgroundImage=`url(/img/themes/${th()}/bg.jpg)`;
-$("#top").innerHTML=`<img src="/img/themes/${th()}/${mode=="dark"?"white":"black"}.webp" alt="${m.name||"FFWS"}"><h1>${tr("title")}</h1><div class="ctl">${!S?`<button id="adminOpen">Admin</button>`:""}<select id="lg" aria-label="Language">${[["pt","PT"],["en","EN"],["es","ES"]].map(([v,n])=>`<option value="${v}" ${v==lang?"selected":""}>${n}</option>`).join("")}</select><button id="md" aria-label="${tr(mode=="dark"?"o_light":"o_dark")}">${mode=="dark"?"☀":"☾"}</button></div>`;
+function chrome(){showLaffRosters();localizeControls();renderSitePoll();document.title={pt:"Leilão FFWS",en:"FFWS Auction",es:"Subasta FFWS"}[lang];const m=DT.themes[th()]||{};document.documentElement.dataset.mode=mode;document.documentElement.lang=lang;document.body.style.backgroundImage=`url(/img/themes/${th()}/bg.jpg)`;
+$("#top").innerHTML=`<img src="/img/themes/${th()}/${mode=="dark"?"white":"black"}.webp" alt="${m.name||"FFWS"}"><h1>${tr("title")}</h1><div class="ctl">${!S?`<button id="adminOpen">Admin</button>`:""}<select id="lg" aria-label="${ui("Idioma")}">${[["pt","PT"],["en","EN"],["es","ES"]].map(([v,n])=>`<option value="${v}" ${v==lang?"selected":""}>${n}</option>`).join("")}</select><button id="md" aria-label="${tr(mode=="dark"?"o_light":"o_dark")}">${mode=="dark"?"☀":"☾"}</button></div>`;
 if($("#adminOpen"))$("#adminOpen").onclick=()=>$("#adminDialog").showModal();$("#lg").onchange=e=>{lang=e.target.value;ls.set("lang",lang);chrome();render()};$("#md").onclick=()=>{mode=mode=="dark"?"light":"dark";ls.set("mode",mode);chrome()}}
 // ---------- rede ----------
 fetch("/api/data").then(r=>r.json()).then(d=>{DT=d;chrome();render()});
-socket.on("state",s=>{const previous=S;S=s;if((!previous||s.st==="lobby")&&s.cfg.mode){cf.md=s.cfg.mode;cf.fm=s.cfg.fmt;}if(s.st!="champ"){showTbl=false;celebrated=false;}if(!Object.keys(DT.themes).length)return;if(!previous || previous.cfg.theme!==s.cfg.theme || previous.st!==s.st)chrome();render()});
+socket.on("state",s=>{clearTimeout(resumeTimer);resumeAttempts=0;const previous=S;S=s;if((!previous||s.st==="lobby")&&s.cfg.mode){cf.md=s.cfg.mode;cf.fm=s.cfg.fmt;}if(s.st!="champ"){showTbl=false;celebrated=false;}if(!Object.keys(DT.themes).length)return;if(!previous || previous.cfg.theme!==s.cfg.theme || previous.st!==s.st)chrome();render()});
 socket.on("rooms",r=>{ROOMS=r;const o=$("#or");if(o)o.innerHTML=orHTML()});
-$("#adminLoginBox").onsubmit=e=>{e.preventDefault();socket.emit("adminLogin",{nick:$("#adminNick").value.trim(),password:$("#adminPassword").value});$("#adminPassword").value="";$("#adminPassword").type="password";$("#adminToggle").setAttribute("aria-pressed","false");$("#adminToggle").setAttribute("aria-label","Mostrar senha")};$("#adminToggle").onclick=()=>{const p=$("#adminPassword"), show=p.type==="password";p.type=show?"text":"password";$("#adminToggle").setAttribute("aria-pressed",String(show));$("#adminToggle").setAttribute("aria-label",show?"Ocultar senha":"Mostrar senha")};function adminUI(ok,status="") {
+$("#adminLoginBox").onsubmit=e=>{e.preventDefault();socket.emit("adminLogin",{nick:$("#adminNick").value.trim(),password:$("#adminPassword").value});$("#adminPassword").value="";$("#adminPassword").type="password";$("#adminToggle").setAttribute("aria-pressed","false");$("#adminToggle").setAttribute("aria-label",ui("Mostrar senha"))};$("#adminToggle").onclick=()=>{const p=$("#adminPassword"), show=p.type==="password";p.type=show?"text":"password";$("#adminToggle").setAttribute("aria-pressed",String(show));$("#adminToggle").setAttribute("aria-label",ui(show?"Ocultar senha":"Mostrar senha"))};function adminUI(ok,status="") {
+  uiStatus("#adminPollStatus","");
+  $("#adminDialog").classList.toggle("admin-signed-in",ok);
   $("#adminControls").hidden=!ok;
   $("#adminLoginBox").hidden=ok;
-  $("#adminStatus").textContent=status;
+  uiStatus("#adminStatus",status);
   if(!ok) { $("#feedbackInbox").replaceChildren(); $("#ovrPlayer").replaceChildren(); adminPlayers={}; }
 }
+let publicPollState=null, pollDeadline=null, savedPollChoice=null, votePending=false, pollStatus="";
+let pollKey=ls.get("ffwsPollKey","");
+if(!/^[a-f0-9]{32}$/.test(pollKey)){
+  pollKey=Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,"0")).join("");
+  ls.set("ffwsPollKey",pollKey);
+}
+function pollVotesText(count){return count===1?ui("1 voto"):ui("{0} votos",count)}
+function updateSitePollClock(){
+  const clock=$("#sitePollClock");
+  if(!clock||pollDeadline==null)return;
+  const left=Math.max(0,Math.ceil((pollDeadline-Date.now())/1000));
+  if(!left&&publicPollState?.open){
+    publicPollState={...publicPollState,open:false};
+    renderSitePoll();
+    return;
+  }
+  const plain=part=>String(part).padStart(2,"0");
+  const remaining=Math.floor(left/3600)+":"+plain(Math.floor(left/60)%60)+":"+plain(left%60);
+  clock.textContent=ui("Termina em {0}",remaining);
+}
+setInterval(updateSitePollClock,500);
+function renderSitePoll(){
+  const panel=$("#sitePoll"), poll=publicPollState;
+  const current=$("#adminCurrentPoll");
+  current.hidden=!poll;
+  $("#adminPollForm").hidden=!!poll?.open;
+  $("#adminClosePoll").hidden=!poll?.open;
+  $("#adminPollSummary").textContent=poll?ui(poll.open?"Enquete aberta":"Enquete encerrada")+" · "+poll.question:"";
+  panel.hidden=!poll||!!S;
+  panel.replaceChildren();
+  if(panel.hidden)return;
+  const title=document.createElement("h2"), question=document.createElement("h3"), options=document.createElement("div");
+  title.textContent=ui("Enquete da comunidade");
+  question.textContent=poll.question;
+  options.className="poll-options";
+  const selection=savedPollChoice?.id===poll.id?savedPollChoice.choice:null;
+  poll.options.forEach((label,i)=>{
+    const button=document.createElement("button"), name=document.createElement("b"), result=document.createElement("small");
+    button.type="button";
+    button.disabled=!socket.connected||!poll.open||selection!=null||votePending;
+    button.setAttribute("aria-pressed",String(selection===i));
+    name.textContent=label;
+    result.textContent=pollVotesText(poll.counts[i])+(selection===i?" · "+ui("Seu voto"):"");
+    button.append(name,result);
+    button.onclick=()=>{
+      votePending=true;
+      pollStatus="";
+      socket.emit("pollVote",{id:poll.id,choice:i});
+      renderSitePoll();
+    };
+    options.append(button);
+  });
+  const footer=document.createElement("p");
+  footer.className="small poll-footer";
+  footer.setAttribute("role","status");
+  footer.textContent=[ui(poll.open?"Enquete aberta":"Enquete encerrada"),
+    pollVotesText(poll.counts.reduce((a,b)=>a+b,0)),ui(pollStatus)].filter(Boolean).join(" · ");
+  panel.append(title,question,options,footer);
+  if(poll.open&&pollDeadline!=null){
+    const clock=document.createElement("p");
+    clock.id="sitePollClock";
+    clock.className="small poll-footer";
+    panel.append(clock);
+    updateSitePollClock();
+  }
+}
+socket.on("sitePoll",poll=>{
+  if(poll?.id!==publicPollState?.id){votePending=false;pollStatus=""}
+  publicPollState=poll;
+  pollDeadline=poll?.endsAt==null?null:Date.now()+Math.max(0,poll.endsAt-poll.serverTime);
+  renderSitePoll();
+});
+socket.on("pollSelection",choice=>{savedPollChoice=choice;renderSitePoll()});
+socket.on("pollVoteResult",ok=>{
+  votePending=false;
+  pollStatus=ok?"Voto registrado.":"Não foi possível registrar o voto.";
+  renderSitePoll();
+});
+$("#adminPollForm").onsubmit=e=>{
+  e.preventDefault();
+  const options=$("#adminPollOptions").value.split(/\r?\n/).map(o=>o.trim()).filter(Boolean);
+  socket.emit("adminPublishPoll",{question:$("#adminPollQuestion").value,options,minutes:$("#adminPollMinutes").valueAsNumber});
+};
+$("#adminClosePoll").onclick=()=>socket.emit("adminClosePoll",publicPollState?.id);
+socket.on("adminPollResult",ok=>{
+  uiStatus("#adminPollStatus",ok?"Enquete atualizada.":"Confira a pergunta, as opções e se já existe uma enquete aberta.");
+  if(ok)$("#adminPollForm").reset();
+});
 let adminPlayers={};
 socket.on("adminResult",ok=>adminUI(ok,ok?"Autenticado":"Credenciais inválidas ou acesso temporariamente indisponível."));
 $("#adminPublish").onclick=()=>socket.emit("adminNotice",{title:$("#adminNoticeTitle").value,description:$("#adminMessage").value});
 $("#adminClear").onclick=()=>socket.emit("adminNotice",null);
 $("#adminLogout").onclick=()=>{socket.emit("adminLogout");adminUI(false)};
-socket.on("adminSaved",ok=>{$("#adminStatus").textContent=ok?"Alteração salva.":"Não foi possível salvar. Confira os campos."});
+socket.on("adminSaved",ok=>{uiStatus("#adminStatus",ok?"Alteração salva.":"Não foi possível salvar. Confira os campos.")});
 function renderInbox(items) {
   const entries=items.map(item=>{
     const article=document.createElement("article"), heading=document.createElement("b"), p=document.createElement("p");
-    heading.textContent=item.name+" · "+new Date(item.date).toLocaleString();
+    heading.textContent=(item.name==="Anônimo"?ui("Anônimo"):item.name)+" · "+new Date(item.date).toLocaleString(lang);
     p.textContent=item.message;
     article.append(heading,p);
     return article;
   });
-  $("#feedbackInbox").replaceChildren(...(entries.length?entries:[document.createTextNode("Nenhum feedback recebido.")]));
+  $("#feedbackInbox").replaceChildren(...(entries.length?entries:[document.createTextNode(ui("Nenhum feedback recebido."))]));
 }
 function updateRating() {
   $("#ovrRating").value=adminPlayers[$("#ovrTheme").value]?.[$("#ovrPlayer").value]?.r??"";
@@ -137,11 +816,11 @@ socket.on("adminFeedback",renderInbox);
 $("#feedbackOpen").onclick=()=>$("#feedbackDialog").showModal();
 $("#feedbackForm").onsubmit=e=>{
   e.preventDefault();
-  $("#feedbackStatus").textContent="Enviando…";
+  uiStatus("#feedbackStatus","Enviando…");
   socket.emit("feedback",{name:$("#feedbackName").value,message:$("#feedbackMessage").value});
 };
 socket.on("feedbackResult",ok=>{
-  $("#feedbackStatus").textContent=ok?"Feedback enviado.":"Não foi possível enviar. Tente novamente mais tarde.";
+  uiStatus("#feedbackStatus",ok?"Feedback enviado.":"Não foi possível enviar. Tente novamente mais tarde.");
   if(ok)$("#feedbackForm").reset();
 });
 socket.on("notice",value=>{
@@ -155,20 +834,69 @@ socket.on("notice",value=>{
   }
   n.style.display=value?"block":"none";
 });
-socket.on("err",c=>alert(tr("e_"+c)));
-socket.on("session",x=>sessionStorage.setItem("ffwsSession",JSON.stringify(x)));socket.on("connect",()=>{$("#leaveRoom").disabled=false;try{const x=JSON.parse(sessionStorage.getItem("ffwsSession"));if(x){socket.emit("resume",x);return}}catch{}if(!S)render()});socket.on("resumeFailed",returnHome);
-socket.on("disconnect",()=>{adminUI(false);$("#leaveRoom").disabled=true;$("#v").innerHTML=`<div class="panel"><h2>${tr("lost_h")}</h2><p>${tr("lost_p")}</p></div>`});
-socket.on("feed",({ev,ms})=>{const f=$("#fd");if(!f||!ev.length)return;$$ ("[data-i]").forEach(b=>{b.removeAttribute("data-i");b.onclick=null});sel=-1;if($("#pm"))$("#pm").disabled=$("#au").disabled=true;let i=0,h="";f.innerHTML="";const t=setInterval(()=>{f.insertAdjacentHTML("beforeend",evH(ev[i++]));f.scrollTop=f.scrollHeight;if(i>=ev.length)clearInterval(t)},ms)});
-let chosenChamp="br"; const roomForm=()=>{const m=$("#roomMode").value,f=$("#roomFmt"),old=f.value,t=$("#roomTotal"),n=+t.value||8,max=chosenChamp==="br"?11:8;f.innerHTML=(m==="br"?[["pc","Pontos corridos"],["cr","Champion Rush"]]:[["liga","Pontos corridos"],["copa","Mata-mata"],["misto","Grupos + mata-mata"]]).map(([v,l])=>`<option value="${v}">${l}</option>`).join("");if([...f.options].some(o=>o.value===old))f.value=old;t.innerHTML=Array.from({length:max-(f.value==="misto"?4:2)+1},(_,i)=>`<option>${i+(f.value==="misto"?4:2)}</option>`).join("");t.value=Math.max(f.value==="misto"?4:2,Math.min(n,max));$("#roomSummary").textContent=`${chosenChamp.toUpperCase()} · ${t.value} equipes · ${f.selectedOptions[0].textContent} · 5 jogadores, coach e analista`;}; ["#roomMode","#roomFmt","#roomTotal"].forEach(id=>$(id).onchange=roomForm); $$("[data-champ]").forEach(b=>b.onclick=()=>{chosenChamp=b.dataset.champ; $$("[data-champ]").forEach(x=>x.classList.toggle("on",x===b));roomForm()}); $("#createConfirm").onclick=()=>{ $("#createDialog").close(); socket.emit("create",{name:uname,open:$("#roomOpen").checked,theme:chosenChamp,total:+$("#roomTotal").value,mode:$("#roomMode").value,fmt:$("#roomFmt").value,roomName:$("#roomName").value})};
+socket.on("err",c=>alert(c==="laff_locked"?ui("O LAFF será liberado em breve."):tr("e_"+c)));
+const sessionKey="ffwsSession";
+function readSession(storage){
+  try{
+    const value=JSON.parse(storage.getItem(sessionKey));
+    return typeof value?.code==="string"&&typeof value?.token==="string"?value:null;
+  }catch{return null}
+}
+let roomSession=readSession(sessionStorage);
+let resumeTimer, resumeAttempts=0;
+function saveRoomSession(value){
+  clearTimeout(resumeTimer);
+  resumeAttempts=0;
+  roomSession=value;
+  const encoded=JSON.stringify(value);
+  try{sessionStorage.setItem(sessionKey,encoded)}catch{}
+  ls.set(sessionKey,encoded);
+}
+function resumeRoom(){
+  const stored=roomSession||readSession(localStorage);
+  const invite=new URLSearchParams(location.search).get("sala")?.toUpperCase();
+  if(!stored||(!roomSession&&invite&&invite!==stored.code))return false;
+  roomSession=stored;
+  socket.emit("resume",stored);
+  return true;
+}
+socket.on("session",saveRoomSession);
+socket.on("connect",()=>{
+  $("#leaveRoom").disabled=false;
+  socket.emit("pollSubscribe",pollKey);
+  if(!resumeRoom()&&!S)render();
+});
+socket.on("resumeFailed",reason=>{
+  if(reason==="active"){
+    if(++resumeAttempts<=25)resumeTimer=setTimeout(()=>{if(socket.connected)resumeRoom()},2000);
+    return;
+  }
+  returnHome();
+});
+function reconnectWhenVisible(){
+  if(document.visibilityState==="visible"&&!socket.connected&&!socket.active)socket.connect();
+}
+document.addEventListener("visibilitychange",reconnectWhenVisible);
+window.addEventListener("pageshow",reconnectWhenVisible);
+socket.on("disconnect",()=>{votePending=false;renderSitePoll();clearTimeout(resumeTimer);resumeAttempts=0;adminUI(false);$("#leaveRoom").disabled=true;$("#v").innerHTML=`<div class="panel"><h2>${tr("lost_h")}</h2><p>${tr("lost_p")}</p></div>`});
+socket.on("feed",({ev,ms})=>{const f=$("#fd");if(!f||!ev.length)return;$$ ("[data-i]").forEach(b=>{b.removeAttribute("data-i");b.onclick=null});sel=-1;if($("#pm"))$("#pm").disabled=$("#au").disabled=true;let i=0,h="";f.innerHTML="";const t=setInterval(()=>{if(!f.isConnected||S?.st!=="champ"||i>=ev.length){clearInterval(t);return}f.insertAdjacentHTML("beforeend",evH(ev[i++]));f.scrollTop=f.scrollHeight;if(i>=ev.length)clearInterval(t)},ms)});
+let chosenChamp="br"; const roomForm=()=>{const m=$("#roomMode").value,f=$("#roomFmt"),old=f.value,t=$("#roomTotal"),n=+t.value||8,max=chosenChamp==="br"?11:8;f.innerHTML=(m==="br"?[["pc","Pontos corridos"],["cr","Champion Rush"]]:[["liga","Pontos corridos"],["copa","Mata-mata"],["misto","Grupos + mata-mata"]]).map(([v,l])=>`<option value="${v}">${ui(l)}</option>`).join("");if([...f.options].some(o=>o.value===old))f.value=old;t.innerHTML=Array.from({length:max-(f.value==="misto"?4:2)+1},(_,i)=>`<option>${i+(f.value==="misto"?4:2)}</option>`).join("");t.value=Math.max(f.value==="misto"?4:2,Math.min(n,max));$("#roomSummary").textContent=`${chosenChamp.toUpperCase()} · ${ui("{0} equipes",t.value)} · ${f.selectedOptions[0].textContent} · ${ui("5 jogadores, coach e analista")}`;}; ["#roomMode","#roomFmt","#roomTotal"].forEach(id=>$(id).onchange=roomForm); $$("[data-champ]").forEach(b=>b.onclick=()=>{chosenChamp=b.dataset.champ; $$("[data-champ]").forEach(x=>x.classList.toggle("on",x===b));roomForm()}); $("#createConfirm").onclick=()=>{ $("#createDialog").close(); socket.emit("create",{name:uname,open:$("#roomOpen").checked,theme:chosenChamp,total:+$("#roomTotal").value,mode:$("#roomMode").value,fmt:$("#roomFmt").value,roomName:$("#roomName").value})};
 const render=()=>{
+  renderSitePoll();
   $("#roomToolbar").style.display=S?"flex":"none";
-  $("#roomRole").textContent=S?.spectator?"Modo espectador":S?.code||"";
+  $("#roomRole").textContent=S?.spectator?ui("Modo espectador"):S?.code||"";
   if(!S)return home();
   ({lobby,auction:auc,sobras,squad,champ})[S.st]();
 };
 $("#leaveRoom").onclick=()=>socket.emit("leaveRoom");
 function returnHome(){
-  sessionStorage.removeItem("ffwsSession");
+  clearTimeout(resumeTimer);
+  resumeAttempts=0;
+  try{sessionStorage.removeItem(sessionKey)}catch{}
+  if(roomSession&&readSession(localStorage)?.token===roomSession.token){
+    try{localStorage.removeItem(sessionKey)}catch{}
+  }
+  roomSession=null;
   S=null;
   sel=-1;
   showTbl=false;
@@ -191,8 +919,8 @@ document.addEventListener("click",event=>{
   const fmt=document.getElementById(button.dataset.formatInfo)?.value||S?.cfg.fmt;
   const info=formatDetails[fmt];
   if(!info)return;
-  $("#formatTitle").textContent=info[0];
-  $("#formatDescription").textContent=info[1];
+  $("#formatTitle").textContent=ui(info[0]);
+  $("#formatDescription").textContent=ui(info[1]);
   $("#formatDialog").showModal();
 });
 let lastJoin;
@@ -201,78 +929,284 @@ function joinRoom(code,name,spectator=false){
   socket.emit("join",{code,name,spectator});
 }
 socket.on("joinAsSpectator",()=>{
-  if(lastJoin&&confirm("As equipes já têm técnico. Deseja assistir como espectador?"))joinRoom(lastJoin.code,lastJoin.name,true);
+  if(lastJoin&&confirm(ui("As equipes já têm técnico. Deseja assistir como espectador?")))joinRoom(lastJoin.code,lastJoin.name,true);
 });
 const tn=id=>S.teams[id].name;
-function evH(e){const k=e.t;return k=="k"?`<p>${tr("ev_kill",`<b>${e.kp}</b>`,tn(e.kt),e.vp,tn(e.vt))}</p>`:k=="b"?`<p class="win">${tr("ev_b",tn(e.team))}</p>`:k=="a"?`<p class="win">${tr("ev_a",tn(e.team),e.q,e.pts,e.q+1)}</p>`:k=="w"?`<p class="win">${tr("ev_w",tn(e.team),e.q)}</p>`:k=="bye"?`<p>${tr("ev_bye",tn(e.team))}</p>`:`<p><b>${tn(e.a)}</b> ${e.wa} x ${e.wb} <b>${tn(e.b)}</b><br><small>${e.gs.join(" · ")} (BO${e.bo})</small></p>`}
+const feedName=(n,fictional)=>playerName({n,fictional});
+function evH(e){const k=e.t;return k=="revive"?`<p class="revive"><b>${feedName(e.helper,e.helperFictional)}</b> ${tr("ev_revive")} <b>${feedName(e.player,e.playerFictional)}</b> (${tn(e.team)})</p>`:k=="out"?`<p class="squad-out"><span class="tl">${lg(S.teams[e.team].logo)}</span><span><small>${ui("Equipe eliminada")}</small><br>${tn(e.team)}</span><span class="out-place">${e.place?"#"+e.place:""}</span></p>`:k=="k"?`<p>${tr("ev_kill",`<b>${feedName(e.kp,e.kpFictional)}</b>`,tn(e.kt),feedName(e.vp,e.vpFictional),tn(e.vt))}${e.weapon?`<span class="weapon-name">${e.weapon}</span>`:""}</p>`:k=="b"?`<p class="win">${tr("ev_b",tn(e.team))}</p>`:k=="a"?`<p class="win">${tr("ev_a",tn(e.team),e.q,e.pts,e.q+1)}</p>`:k=="w"?`<p class="win">${tr("ev_w",tn(e.team),e.q)}</p>`:k=="bye"?`<p>${tr("ev_bye",tn(e.team))}</p>`:`<p><b>${tn(e.a)}</b> ${e.wa} x ${e.wb} <b>${tn(e.b)}</b><br><small>${e.gs.join(" · ")} (BO${e.bo})</small></p>`}
 // ---------- home ----------
-const orHTML=()=>ROOMS.length?ROOMS.map(r=>`<div class="tm"><span style="margin:0;color:inherit">${tr("host_of",r.host||"?")}</span><small class="small">${(DT.themes[r.theme]||{}).name} · ${r.n}/${r.total}${r.started?" · Em andamento":""}</small><span><button data-j="${r.code}">${tr("enter")}</button> <button data-j="${r.code}" data-watch>Assistir</button></span></div>`).join(""):`<p class="small">${tr("no_open")}</p>`;
-function home(){const q=new URLSearchParams(location.search).get("sala")?.toUpperCase().match(/^[A-Z]{4}$/)?.[0]||"";$("#v").innerHTML=`<div class="row"><div class="panel"><h2>${tr("home_h")}</h2><p>${tr("home_p")}</p><p><input id="nm" placeholder="${tr("yourname")}" maxlength="18" value="${uname.replace(/[<>&"']/g,"")}"></p><p><label><input type="checkbox" id="oc" ${openChk?"checked":""}> ${tr("open_chk")}</label></p><p><button class="go" id="cr">${tr("create")}</button></p><p><input id="cd" placeholder="${tr("code")}" maxlength="4" value="${q}" style="text-transform:uppercase;width:150px"> <button id="jn">${tr("join")}</button> <button id="watch">Assistir</button></p></div><div class="panel"><h3>${tr("open_rooms")}</h3><div id="or">${orHTML()}</div></div></div><details class="panel" id="catalogBox" style="margin-top:16px" ${catalogOpen?"open":""}><summary>Cartas disponíveis <span>⌄</span></summary><div class="catalog-tools"><select id="catalogTheme">${Object.entries(DT.themes).map(([id,x])=>`<option value="${id}" ${id===catalogTheme?"selected":""}>${x.name}</option>`).join("")}</select><input id="catalogSearch" placeholder="Pesquisar nome, equipe ou função"></div><div id="homeCatalog" class="catalog"></div></details>`;
-const refreshCatalog=()=>{catalogTerm=$("#catalogSearch").value;const term=nz(catalogTerm);$("#homeCatalog").innerHTML=(DT.catalog?.[catalogTheme]||[]).filter(i=>nz(i.n+" "+i.team+" "+i.role).includes(term)).map(i=>catalogCard(i,catalogTheme)).join("")};$("#catalogSearch").value=catalogTerm;$("#catalogSearch").oninput=refreshCatalog;$("#catalogBox").ontoggle=e=>{catalogOpen=e.target.open};$("#catalogTheme").onchange=e=>{catalogTheme=e.target.value;ls.set("catalogTheme",catalogTheme);refreshCatalog()};refreshCatalog();
-const nm=()=>uname=$("#nm").value;$("#oc").onchange=e=>openChk=e.target.checked;$("#cr").onclick=()=>{nm();$("#latamChoiceLogo").src=`/img/themes/latam/${mode==="dark"?"white":"black"}.webp`;$("#roomOpen").checked=openChk;roomForm();$("#createDialog").showModal()};$("#jn").onclick=()=>joinRoom($("#cd").value,nm());$("#watch").onclick=()=>joinRoom($("#cd").value,nm(),true);
+const orHTML=()=>ROOMS.length?ROOMS.map(r=>{
+  const title=r.roomName||tr("host_of",r.host||"?");
+  return `<article class="public-room"><span class="public-room-title" title="${title}">${title}</span><span class="public-room-meta"><span>${(DT.themes[r.theme]||{}).name||r.theme.toUpperCase()} · ${r.n}/${r.total}</span>${r.started?`<span class="room-status" title="${ui("Em andamento")}"><span>${ui("Em andamento")}</span></span>`:""}</span><span class="public-room-actions"><button data-j="${r.code}">${tr("enter")}</button><button data-j="${r.code}" data-watch>${ui("Assistir")}</button></span></article>`;
+}).join(""):`<p class="small">${tr("no_open")}</p>`;
+
+function homeGuide(){
+  const visibility=id=>guideSection===id?"":"hidden";
+  const formatList=(title,entries)=>`<div><h3>${title}</h3><dl>${entries.map(([id,label])=>`<dt>${ui(label)}</dt><dd>${ui(formatDetails[id][1])}</dd>`).join("")}</dl></div>`;
+  const steps=[
+    "Crie uma sala ou entre pelo código. Escolha um escudo e marque que está pronto.",
+    "Use R$ 100 para dar lances e montar seu elenco com quatro titulares, um reserva, um coach e um analista.",
+    "Se houver votação pós-leilão, escolha entre Multileilão e Trocas. Com os elencos prontos, o líder inicia o campeonato."
+  ];
+  return `<details class="panel home-guide" id="homeGuide" ${guideOpen?"open":""}><summary>${ui("Saiba mais")}</summary><div class="guide-topics">
+    <div class="guide-buttons">${guideTopics.map(([id,label])=>`<button type="button" data-guide-section="${id}" aria-controls="${id}" aria-expanded="${guideSection===id}">${ui(label)}</button>`).join("")}</div>
+    <section class="guide-topic" id="guideFormats" ${visibility("guideFormats")} aria-label="${ui("Formatos")}">
+      <div class="guide-content guide-format-grid">
+        ${formatList("Clash Squad · 4v4",[["liga","Pontos corridos"],["copa","Mata-mata"],["misto","Grupos + mata-mata"]])}
+        ${formatList("Battle Royale",[["pc","Pontos corridos (BR)"],["cr","Champion Rush"]])}
+      </div>
+    </section>
+    <section class="guide-topic" id="catalogBox" ${visibility("catalogBox")} aria-label="${ui("Cartas disponíveis")}">
+      <div class="guide-content"><div class="catalog-tools">
+        <select id="catalogTheme" aria-label="${ui("Região")}">${Object.entries(DT.themes).map(([id,x])=>`<option value="${id}" ${id===catalogTheme?"selected":""}>${x.name}</option>`).join("")}</select>
+        <select id="catalogRole" aria-label="${ui("Função")}"></select>
+        <input id="catalogSearch" aria-label="${ui("Pesquisar nome, equipe ou função")}" placeholder="${ui("Pesquisar nome, equipe ou função")}">
+      </div><div id="homeCatalog" class="catalog"></div></div>
+    </section>
+    <section class="guide-topic" id="guidePlay" ${visibility("guidePlay")} aria-label="${ui("Como jogar")}">
+      <div class="guide-content"><ol>${steps.map(text=>`<li>${ui(text)}</li>`).join("")}</ol><aside class="guide-fictional"><strong>${ui("Como o OVR é calculado")}</strong><p>${ui("Brasil e LATAM usam notas de 65 a 98. A nota compara o desempenho por queda dentro da região: 35% abates, 25% dano, 10% assistências no Brasil ou tiros na cabeça na LATAM, e 30% resultado da equipe. O cálculo usa o equivalente a 12 quedas na média regional para reduzir o peso de amostras pequenas.")}</p><p>${ui("No Brasil, o resultado coletivo combina a classificação geral (60%) com a final (40%). Na LATAM, conta o avanço e a colocação nas fases. Coach e analista recebem a nota coletiva. No LAFF, todos os participantes começam com OVR base 80.")}</p></aside><aside class="guide-bonus"><strong>${ui("Bônus de OVR (+2)")}</strong><p>${ui("Um jogador ganha +2 de OVR se o coach ou o analista do seu elenco for do mesmo time de origem dele. O bônus é aplicado uma vez, mesmo se os dois forem desse time. Exemplo: um OVR 85 passa a 87.")}</p></aside><aside class="guide-fictional"><strong>${ui("Jogador fictício")}</strong><p>${ui("Após distribuir as cartas que sobraram, o jogo preenche as vagas com integrantes fictícios até completar quatro titulares, um reserva, um coach e um analista. O OVR de cada fictício é a média arredondada dos OVRs base dos integrantes reais da equipe, incluindo a comissão técnica. Se as únicas cartas reais têm OVR 80 e 85, cada fictício recebe 83. Se o elenco estiver vazio, vale a média dos jogadores da região.")}</p></aside></div>
+    </section>
+  </div></details>`;
+}
+function home(){
+const q=new URLSearchParams(location.search).get("sala")?.toUpperCase().match(/^[A-Z]{4}$/)?.[0]||"";
+$("#v").innerHTML=`<div class="home-grid"><section class="panel home-card"><h2>${tr("home_h")}</h2><p>${tr("home_p")}</p><div class="home-form">
+<label for="nm">${tr("yourname")}<input id="nm" maxlength="18" value="${uname.replace(/[<>&"']/g,"")}"></label>
+<label class="check-public"><input type="checkbox" id="oc" ${openChk?"checked":""}> ${tr("open_chk")}</label>
+<button class="go" id="cr">${tr("create")}</button>
+<div class="join-fields"><label for="cd">${tr("code")}<input id="cd" maxlength="4" value="${q}"></label><button id="jn">${tr("join")}</button><button id="watch">${ui("Assistir")}</button></div>
+</div></section><section class="panel rooms-card"><h2>${tr("open_rooms")}</h2><div id="or" class="public-rooms">${orHTML()}</div></section></div>${homeGuide()}`;
+const catalogRoleOf=card=>card.k==="p"?card.role:card.k;
+const catalogRoleLabel=key=>key==="c"?tr("coach"):key==="a"?tr("analyst"):key;
+function refreshCatalogRoles(){
+  const roles=[...new Set((DT.catalog?.[catalogTheme]||[]).map(catalogRoleOf))].filter(Boolean);
+  roles.sort((a,b)=>catalogRoleLabel(a).localeCompare(catalogRoleLabel(b),lang));
+  if(!roles.includes(catalogRole))catalogRole="";
+  const select=$("#catalogRole");
+  select.replaceChildren(new Option(ui("Todas as funções"),""),...roles.map(key=>new Option(catalogRoleLabel(key),key)));
+  select.value=catalogRole;
+}
+const refreshCatalog=()=>{
+  catalogTerm=$("#catalogSearch").value;
+  const term=nz(catalogTerm);
+  const cards=(DT.catalog?.[catalogTheme]||[]).filter(card=>{
+    const role=catalogRoleOf(card);
+    return (!catalogRole||role===catalogRole)&&nz(card.n+" "+card.team+" "+card.role+" "+catalogRoleLabel(role)).includes(term);
+  });
+  $("#homeCatalog").innerHTML=cards.map((i,index)=>catalogCard(i,catalogTheme,index)).join("")||
+    `<p class="small">${ui("Nenhuma carta encontrada.")}</p>`;
+  $$("[data-watch]").forEach(button=>button.onclick=()=>{
+    const item=cards[Number(button.dataset.watch)],key=watchKey(catalogTheme,item);
+    if(watching(catalogTheme,item))localStorage.removeItem(key);else localStorage.setItem(key,"1");
+    button.setAttribute("aria-pressed",String(watching(catalogTheme,item)));
+    button.textContent=watching(catalogTheme,item)?"★":"☆";
+  });
+};
+const guide=$("#homeGuide");
+guide.ontoggle=()=>{if(guide.isConnected)guideOpen=guide.open};
+const guideButtons=$$("[data-guide-section]");
+guideButtons.forEach(button=>button.onclick=()=>{
+  const id=button.dataset.guideSection;
+  guideSection=guideSection===id?"":id;
+  guideButtons.forEach(control=>{
+    const section=control.dataset.guideSection;
+    const expanded=section===guideSection;
+    control.setAttribute("aria-expanded",String(expanded));
+    document.getElementById(section).hidden=!expanded;
+  });
+});
+$("#catalogSearch").value=catalogTerm;
+$("#catalogSearch").oninput=refreshCatalog;
+$("#catalogRole").onchange=e=>{catalogRole=e.target.value;refreshCatalog()};
+$("#catalogTheme").onchange=e=>{
+  catalogTheme=e.target.value;
+  ls.set("catalogTheme",catalogTheme);
+  refreshCatalogRoles();
+  refreshCatalog();
+};
+refreshCatalogRoles();
+refreshCatalog();
+const nm=()=>{
+  uname=$("#nm").value;
+  ls.set("ffwsTechnicianNick",uname);
+  return uname;
+};
+$("#nm").oninput=nm;$("#oc").onchange=e=>openChk=e.target.checked;$("#cr").onclick=()=>{nm();$("#latamChoiceLogo").src=`/img/themes/latam/${mode==="dark"?"white":"black"}.webp`;$("#roomOpen").checked=openChk;roomForm();$("#createDialog").showModal()};$("#jn").onclick=()=>joinRoom($("#cd").value,nm());$("#watch").onclick=()=>joinRoom($("#cd").value,nm(),true);
 $("#or").onclick=e=>{const b=e.target.closest("[data-j]");if(b)joinRoom(b.dataset.j,nm(),b.hasAttribute("data-watch"))};socket.emit("list")}
 setInterval(()=>{if(!S&&$("#or"))socket.emit("list")},4000);
 // ---------- lobby ----------
-socket.on("kicked",()=>{returnHome();alert("Você foi removido da sala pelo líder.")});
+socket.on("kicked",()=>{returnHome();alert(ui("Você foi removido da sala pelo líder."))});
 function lobby(){const draft=$("#chatInput")?.value||"", focused=document.activeElement?.id==="chatInput";const s=S,people=s.members.filter(m=>!m.spectator),n=people.length,rd=people.filter(m=>m.ready&&m.connected),mi=s.mi,mym=s.members[mi]||{};
-const missing=people.filter(m=>!m.ready||!m.connected).map(m=>m.name).join(", "),allr=rd.length==n;
-$("#v").innerHTML=`<div class="lobby-grid"><div class="panel lobby-invite"><h2>${s.cfg.roomName||tr("room",s.code)}</h2><p class="small">Código: ${s.code}</p><p class="small">${tr("share")}</p><input id="lk" readonly value="${location.origin}/?sala=${s.code}" style="width:100%"><p><button id="cp">${tr("copy")}</button></p><h3>${tr("members",n)}</h3>${s.members.map((m,i)=>`<div class="tm"><span class="tl">${lg(m.logo)}</span>${m.name}${m.spectator?" · Espectador":""}${!m.connected?" · Reconectando":""}${m.host?`<small class="small"> · ${tr("leader")}</small>`:""}<span class="${m.ready?"ready":"wait"}">${m.ready?"✓":"…"}</span>${s.host&&i!==mi?`<button class="kick-btn" data-kick="${i}">Remover</button>`:""}</div>`).join("")}<h3 style="margin-top:12px">${tr("badge")}</h3><div class="logos">${TL().map(t=>{const o=s.members.findIndex(m=>m.logo==t.n);return`<button data-l="${t.n}" aria-label="${t.n}" class="${o==mi?"on":""}" ${s.spectator||(o>=0&&o!=mi)?"disabled":""}>${lg(t.n)}</button>`}).join("")}</div></div>
-<div class="panel lobby-settings"><h3>${tr("config")}</h3>${s.host?`<p><label>${tr("theme")} <select id="th">${Object.entries(DT.themes).map(([id,x])=>`<option value="${id}" ${id==s.cfg.theme?"selected":""}>${x.name}</option>`).join("")}</select></label></p><p><label>Modalidade <select id="lm"><option value="br" ${s.cfg.mode==="br"?"selected":""}>Battle Royale</option><option value="4v4" ${s.cfg.mode!=="br"?"selected":""}>4v4 · Clash Squad</option></select></label></p><p><label>Formato <select id="lf">${(s.cfg.mode==="br"?[["pc","Pontos corridos"],["cr","Champion Rush"]]:[["liga","Pontos corridos"],["copa","Mata-mata"],["misto","Grupos + mata-mata"]]).map(([v,l])=>`<option value="${v}" ${s.cfg.fmt===v?"selected":""}>${l}</option>`).join("")}</select></label></p><p><label>${tr("total")} <select id="tt">${Array.from({length:(s.cfg.theme==="latam"?8:11)-Math.max(2,n)+1},(_,i)=>Math.max(2,n)+i).map(x=>`<option ${x==s.cfg.total?"selected":""}>${x}</option>`).join("")}</select></label></p><p><label><input type="checkbox" id="ho" ${s.cfg.hideOver?"checked":""}> ${tr("hide")}</label></p><p><label><input type="checkbox" id="op" ${s.cfg.open?"checked":""}> ${tr("open_room")}</label></p>`:`<p>${(DT.themes[s.cfg.theme]||{}).name} · ${s.cfg.total} (${s.cfg.total-n} bots) · ${s.cfg.mode} · ${{liga:"Pontos corridos",copa:"Mata-mata",misto:"Grupos + mata-mata",pc:"Pontos corridos",cr:"Champion Rush"}[s.cfg.fmt]||""}</p>`}
-<p><button type="button" data-format-info="lf">Saiba mais</button></p><div class="lobby-summary"><b>${s.cfg.total} equipes · ${s.cfg.mode==="br"?"Battle Royale":"4v4"}</b><p class="small">4 titulares + 1 reserva + 1 coach + 1 analista</p><p class="small">${tr("ready_n",rd.length,n)}</p></div><p><button id="rd" ${s.spectator?"hidden":""} class="${mym.ready?"on":""}">${mym.ready?"✓ "+tr("ready_on"):tr("ready_btn")}</button></p>${s.host?`<p><button class="go" id="st" ${allr?"":"disabled"}>${tr("start_a")}</button></p>${allr?"":`<p class="small">${tr("missing",missing)}</p>`}`:`<p class="small">${tr("wait_leader")}</p>`}</div><div class="panel lobby-chat"><h3>Chat da sala</h3><div id="chatLog" role="log" aria-live="polite"></div><form id="chatForm"><input id="chatInput" maxlength="300" placeholder="Digite uma mensagem" autocomplete="off"><button type="submit">Enviar</button></form></div></div>`;
-const log=$("#chatLog");for(const m of s.chat||[]){const line=document.createElement("div");line.className=m.system?"chat-system":"chat-line";if(!m.system){const badge=document.createElement("span");badge.className="tl";badge.innerHTML=lg(m.logo);line.append(badge);}const txt=document.createElement("span");txt.textContent=(m.system?"":m.name+": ")+m.text;line.append(txt);const time=document.createElement("small");time.textContent=new Date(m.time).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});line.append(time);log.append(line);}log.scrollTop=log.scrollHeight;$("#chatInput").value=draft;if(focused)$("#chatInput").focus({preventScroll:true});$("#chatForm").onsubmit=e=>{e.preventDefault();const input=$("#chatInput"),v=input.value.trim();if(v){socket.emit("chat",v);input.value="";}};$$ ("[data-kick]").forEach(b=>b.onclick=()=>{const m=s.members[+b.dataset.kick];if(m&&confirm("Remover "+m.name+" da sala?"))socket.emit("kick",m.id)});
-$("#cp").onclick=async()=>{$("#lk").select();try{if(navigator.clipboard)await navigator.clipboard.writeText($("#lk").value);else if(!document.execCommand("copy"))throw Error();$("#cp").textContent="Link copiado!"}catch{$("#cp").textContent="Selecione e copie o link"}};$("#rd").onclick=()=>socket.emit("ready");$$("[data-l]").forEach(b=>b.onclick=()=>socket.emit("badge",b.dataset.l));
-if(s.host){$("#lm").onchange=e=>socket.emit("cfg",{mode:e.target.value});$("#lf").onchange=e=>socket.emit("cfg",{fmt:e.target.value});$("#th").onchange=e=>socket.emit("cfg",{theme:e.target.value});$("#tt").onchange=e=>socket.emit("cfg",{total:+e.target.value});$("#ho").onchange=e=>socket.emit("cfg",{hideOver:e.target.checked});$("#op").onchange=e=>socket.emit("cfg",{open:e.target.checked});$("#st").onclick=()=>socket.emit("start")}}
+const missing=people.filter(m=>!m.ready||!m.connected).map(m=>m.name).join(", "),allr=rd.length==n,canForce=!allr&&rd.length>n/2;
+$("#v").innerHTML=`<div class="lobby-grid"><div class="panel lobby-invite"><h2>${s.cfg.roomName||tr("room",s.code)}</h2><p class="small">${ui("Código")}: ${s.code}</p><p class="small">${tr("share")}</p><input id="lk" readonly value="${location.origin}/?sala=${s.code}" style="width:100%"><p><button id="cp">${tr("copy")}</button></p><h3>${tr("members",n)}</h3>${s.members.map((m,i)=>`<div class="tm"><span class="tl">${lg(m.logo)}</span>${m.name}${m.spectator?" · "+ui("Espectador"):""}${!m.connected?" · "+ui("Reconectando"):""}${m.host?`<small class="small"> · ${tr("leader")}</small>`:""}<span class="${m.ready?"ready":"wait"}">${m.ready?"✓":"…"}</span>${s.host&&i!==mi?`<button class="kick-btn" data-kick="${i}">${ui("Remover")}</button>`:""}</div>`).join("")}<h3 style="margin-top:12px">${tr("badge")}</h3><div class="logos">${TL().map(t=>{const o=s.members.findIndex(m=>m.logo==t.n);return`<button data-l="${t.n}" aria-label="${t.n}" class="${o==mi?"on":""}" ${s.spectator||(o>=0&&o!=mi)?"disabled":""}>${lg(t.n)}</button>`}).join("")}</div></div>
+<div class="panel lobby-settings"><h3>${tr("config")}</h3>${s.host?`<p><label>${tr("theme")} <select id="th">${Object.entries(DT.themes).map(([id,x])=>`<option value="${id}" ${id==s.cfg.theme?"selected":""}>${x.name}</option>`).join("")}</select></label></p><p><label>Modalidade <select id="lm"><option value="br" ${s.cfg.mode==="br"?"selected":""}>Battle Royale</option><option value="4v4" ${s.cfg.mode!=="br"?"selected":""}>4v4 · Clash Squad</option></select></label></p><p><label>Formato <select id="lf">${(s.cfg.mode==="br"?[["pc","Pontos corridos"],["cr","Champion Rush"]]:[["liga","Pontos corridos"],["copa","Mata-mata"],["misto","Grupos + mata-mata"]]).map(([v,l])=>`<option value="${v}" ${s.cfg.fmt===v?"selected":""}>${ui(l)}</option>`).join("")}</select></label></p><p><label>${tr("total")} <select id="tt">${Array.from({length:(s.cfg.theme==="latam"?8:11)-Math.max(2,n)+1},(_,i)=>Math.max(2,n)+i).map(x=>`<option ${x==s.cfg.total?"selected":""}>${x}</option>`).join("")}</select></label></p><p><label><input type="checkbox" id="ho" ${s.cfg.hideOver?"checked":""}> ${tr("hide")}</label></p><p><label><input type="checkbox" id="op" ${s.cfg.open?"checked":""}> ${tr("open_room")}</label></p>`:`<p>${(DT.themes[s.cfg.theme]||{}).name} · ${s.cfg.total} (${s.cfg.total-n} bots) · ${s.cfg.mode} · ${ui({liga:"Pontos corridos",copa:"Mata-mata",misto:"Grupos + mata-mata",pc:"Pontos corridos",cr:"Champion Rush"}[s.cfg.fmt]||"")}</p>`}
+<p><button type="button" data-format-info="lf">${ui("Saiba mais")}</button></p><div class="lobby-summary"><b>${ui("{0} equipes",s.cfg.total)} · ${s.cfg.mode==="br"?"Battle Royale":"4v4"}</b><p class="small">${ui("4 titulares + 1 reserva + 1 coach + 1 analista")}</p><p class="small">${tr("ready_n",rd.length,n)}</p></div><p><button id="rd" ${s.spectator?"hidden":""} class="${mym.ready?"on":""}">${mym.ready?"✓ "+tr("ready_on"):tr("ready_btn")}</button></p>${s.host?`<p><button class="go" id="st" ${allr?"":"disabled"}>${tr("start_a")}</button></p>${allr?"":`<p><button id="forceStart" ${canForce?"":"disabled"}>${tr("force_start")}</button></p><p class="small">${tr("missing",missing)}</p>${canForce?"":`<p class="small">${tr("e_majority")}</p>`}`}`:`<p class="small">${tr("wait_leader")}</p>`}</div><div class="panel lobby-chat"><h3>${ui("Chat da sala")}</h3><div id="chatLog" role="log" aria-live="polite"></div><form id="chatForm"><input id="chatInput" maxlength="300" placeholder="${ui("Digite uma mensagem")}" autocomplete="off"><button type="submit">${ui("Enviar")}</button></form></div></div>`;
+const log=$("#chatLog");for(const m of s.chat||[]){const line=document.createElement("div");line.className=m.system?"chat-system":"chat-line";if(!m.system){const badge=document.createElement("span");badge.className="tl";badge.innerHTML=lg(m.logo);line.append(badge);}const txt=document.createElement("span");txt.textContent=m.system?ui(m.text,m.name):m.name+": "+m.text;line.append(txt);const time=document.createElement("small");time.textContent=new Date(m.time).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});line.append(time);log.append(line);}log.scrollTop=log.scrollHeight;$("#chatInput").value=draft;if(focused)$("#chatInput").focus({preventScroll:true});$("#chatForm").onsubmit=e=>{e.preventDefault();const input=$("#chatInput"),v=input.value.trim();if(v){socket.emit("chat",v);input.value="";}};$$ ("[data-kick]").forEach(b=>b.onclick=()=>{const m=s.members[+b.dataset.kick];if(m&&confirm(ui("Remover {0} da sala?",m.name)))socket.emit("kick",m.id)});
+$("#cp").onclick=async()=>{$("#lk").select();try{if(navigator.clipboard)await navigator.clipboard.writeText($("#lk").value);else if(!document.execCommand("copy"))throw Error();$("#cp").textContent=ui("Link copiado!")}catch{$("#cp").textContent=ui("Selecione e copie o link")}};$("#rd").onclick=()=>socket.emit("ready");$$("[data-l]").forEach(b=>b.onclick=()=>socket.emit("badge",b.dataset.l));
+if(s.host){$("#lm").onchange=e=>socket.emit("cfg",{mode:e.target.value});$("#lf").onchange=e=>socket.emit("cfg",{fmt:e.target.value});$("#th").onchange=e=>socket.emit("cfg",{theme:e.target.value});$("#tt").onchange=e=>socket.emit("cfg",{total:+e.target.value});$("#ho").onchange=e=>socket.emit("cfg",{hideOver:e.target.checked});$("#op").onchange=e=>socket.emit("cfg",{open:e.target.checked});$("#st").onclick=()=>socket.emit("start");if($("#forceStart"))$("#forceStart").onclick=()=>socket.emit("start",true)}}
 // ---------- meu time (clique na foto para trocar posições) ----------
 const canSwap=()=>S&&S.me>=0&&(S.st=="auction"||S.st=="squad"||(S.st=="champ"&&!S.ch.busy&&S.ch.si<S.ch.S.length));
-function mine(t,staff){const sw=canSwap();const slot=(p,i)=>`<div class="tile ${sel==i?"sel":""} ${p?"":"empty"}" ${p&&sw?`data-i="${i}"`:""}><div class="ph">${p?photo(p):""}</div><div><small>${i<4?tr("starter"):tr("reserve")}</small>${p?`<b>${fl(p)}${p.n}</b><small>${p.role}</small>`:""}</div>${p?`<span class="rt">${ov(p)}</span>`:""}</div>`;
-return`<div class="tiles">${Array.from({length:5},(_,i)=>slot(t.p[i],i)).join("")}${staff?[t.c,t.a].map(x=>x?`<div class="tile"><div class="ph">${photo(x)}</div><div><small>${tr(x.k=="c"?"coach":"analyst")}</small><b>${fl(x)}${x.n}</b></div><span class="rt">${ov(x)}</span></div>`:"").join(""):""}</div>`}
+function mine(t,staff){const sw=canSwap();const slot=(p,i)=>`<div class="tile ${sel==i?"sel":""} ${p?"":"empty"}" ${p&&sw?`data-i="${i}"`:""}><div class="ph">${p?photo(p):""}</div><div><small>${i<4?tr("starter"):tr("reserve")}</small>${p?`<b>${fl(p)}${playerName(p)}</b><small>${p.role}</small>`:""}</div>${p?`<span class="rt">${ov(p)}</span>`:""}</div>`;
+return`<div class="tiles">${Array.from({length:5},(_,i)=>slot(t.p[i],i)).join("")}${staff?[t.c,t.a].map(x=>x?`<div class="tile"><div class="ph">${photo(x)}</div><div><small>${tr(x.k=="c"?"coach":"analyst")}</small><b>${fl(x)}${playerName(x)}</b></div><span class="rt">${ov(x)}</span></div>`:"").join(""):""}</div>`}
 function bindSwap(){$$("[data-i]").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(sel<0)sel=i;else if(sel==i)sel=-1;else{socket.emit("swap",{i:sel,j:i});sel=-1}render()})}
 // ---------- leilão ----------
-const bidTo=a=>{if(S&&S.st=="auction"&&S.cur&&a>S.cur.bid&&a<=(S.teams[S.me]?.mb??0))socket.emit("bid",a)};
+const currentBidCard=()=>({idx:S.idx,extra:S.sob});
+const passCard=()=>socket.emit("pass",currentBidCard());
+const bidTo=a=>{if(S&&S.st=="auction"&&S.cur&&a>S.cur.bid&&a<=(S.teams[S.me]?.mb??0))socket.emit("bid",{...currentBidCard(),amount:a})};
 document.addEventListener("keydown",e=>{if(!S||S.me<0||S.st!="auction"||!S.cur||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.ctrlKey||e.metaKey)return;const c=S.cur,me=S.teams[S.me],k=e.key.toLowerCase();
-if(k=="1")bidTo(c.bid+1);else if(k=="2")bidTo(c.bid+5);else if(k=="3")bidTo(c.bid+10);else if(k=="t")bidTo(me.mb);else if(k=="p"&&c.by!=S.me)socket.emit("pass")});
+if(k=="1")bidTo(c.bid+1);else if(k=="2")bidTo(c.bid+5);else if(k=="3")bidTo(c.bid+10);else if(k=="t")bidTo(me.mb);else if(k=="p"&&c.by!=S.me)passCard()});
 function auc(){const s=S,c=s.cur,me=s.teams[s.me];t0=Date.now();if(s.idx!=lastIdx){lastIdx=s.idx;lastBid=null}
 let h=`<div class="row"><div class="panel stage"><h3>${s.sob?tr("sob_title")+" · ":""}${c?tr("item_of",s.idx,s.n):tr("next_item")}</h3><div class="sale ${s.sale&&s.sale.id!=seenSale?"new":""}">${s.sale?(s.sale.to?tr("last_sale",s.sale.n,s.sale.to,s.sale.p):tr("unsold",s.sale.n)):""}</div>`;if(s.sale)seenSale=s.sale.id;
-if(c){const it=c.it,by=c.by!=null?s.teams[c.by]:null,mineB=c.by==s.me,ps=c.pass.includes(s.me),ok=!!me&&elig(me,it)&&!mineB&&!ps,can=a=>!ok||a>me.mb;
+if(c){const it=c.it,by=c.by!=null?s.teams[c.by]:null,mineB=c.by==s.me,ps=c.pass.includes(s.me),ok=!!me&&elig(me,it)&&!mineB&&!ps&&me.mb>c.bid,can=a=>!ok||a>me.mb;
+if(me&&watching(s.cfg.theme,it))h+=`<p class="watch-alert" role="status">★ ${ui("Carta da sua lista em leilão")}</p>`;
 h+=card(it)+`<div class="price ${lastBid!==null&&c.bid!==lastBid?"bump":""}" id="pr">R$ ${c.bid}</div><div>${by?tr("top_bid",by.name):tr("no_bids")}</div><div class="bar"><i id="tb" style="width:${Math.min(100,c.left/100)}%"></i></div><div>${tr("time")}: <b id="ts">${Math.ceil(c.left/1000)}</b>s</div>${me?`<div class="bids">${[[1,1],[5,2],[10,3]].map(([k,n])=>`<button data-b="${c.bid+k}" ${can(c.bid+k)?"disabled":""}>+${k}<kbd>${n}</kbd></button>`).join("")}<button data-b="${me.mb}" ${!ok||me.mb<=c.bid?"disabled":""}>${tr("all",me.mb)}<kbd>T</kbd></button><button id="pp" ${!ok?"disabled":""}>${ps?tr("passed"):tr("pass")}<kbd>P</kbd></button></div>
-<div class="cust"><input id="cv" type="number" min="${c.bid+1}" max="${me.mb}" placeholder="${tr("custom")}" ${!ok?"disabled":""}><button id="cb" ${!ok?"disabled":""}>${tr("bid_btn")}</button></div><div class="small">${tr("keys")}</div>${elig(me,it)?"":`<small>${tr("slot_full")}</small>`}`:""}`;lastBid=c.bid}
+<div class="cust"><input id="cv" type="number" min="${c.bid+1}" max="${me.mb}" placeholder="${tr("custom")}" ${!ok?"disabled":""}><button id="cb" ${!ok?"disabled":""}>${tr("bid_btn")}</button></div><div class="small">${tr("keys")}</div>${!elig(me,it)?`<small>${tr("slot_full")}</small>`:!mineB&&!ps&&me.mb<=c.bid?`<small>${ui("Saldo insuficiente para cobrir o lance atual.")}</small>`:""}`:""}`;lastBid=c.bid}
 h+=`</div><div class="panel">${me?`<h3>${tr("my_team")} <small class="small">R$ ${me.budget}</small></h3>${mine(me,true)}<p class="small">${tr("swap_hint")}</p>`:""}<h3 style="margin-top:12px">${tr("techs")}</h3>${s.teams.map(t=>`<div class="tm ${t.id==s.me?"me":""}"><span class="tl">${lg(t.logo)}</span>${t.name}${t.bot?"":`<small class="small"> · ${tr("human")}</small>`}<small class="small">${t.n}/7${c&&c.pass.includes(t.id)?" · "+tr("passed_tag"):""}</small><span>R$ ${t.budget}</span></div>`).join("")}</div></div>`;
-const oldBar=$("#tb"), oldTime=$("#ts"), oldInput=$("#cv"), oldValue=oldInput?.value, focused=document.activeElement===oldInput;$("#v").innerHTML=h;if(oldBar&&$("#tb")){ $("#tb").replaceWith(oldBar); oldBar.style.width=Math.min(100,c.left/100)+"%"; }if(oldTime&&$("#ts")){ $("#ts").replaceWith(oldTime); oldTime.textContent=Math.ceil(c.left/1000); }if($("#cv")&&oldValue!=null){$("#cv").value=oldValue;if(focused)$("#cv").focus({preventScroll:true})}$$("[data-b]").forEach(b=>b.onclick=()=>bidTo(+b.dataset.b));if($("#pp"))$("#pp").onclick=()=>socket.emit("pass");
+const oldBar=$("#tb"), oldTime=$("#ts"), oldInput=$("#cv"), oldValue=oldInput?.value, focused=document.activeElement===oldInput;$("#v").innerHTML=h;if(oldBar&&$("#tb")){ $("#tb").replaceWith(oldBar); oldBar.style.width=Math.min(100,c.left/100)+"%"; }if(oldTime&&$("#ts")){ $("#ts").replaceWith(oldTime); oldTime.textContent=Math.ceil(c.left/1000); }if($("#cv")&&oldValue!=null){$("#cv").value=oldValue;if(focused)$("#cv").focus({preventScroll:true})}$$("[data-b]").forEach(b=>b.onclick=()=>bidTo(+b.dataset.b));if($("#pp"))$("#pp").onclick=()=>passCard();
 if($("#cb")){const go=()=>{bidTo(Math.floor(+$("#cv").value));$("#cv").value=""};$("#cb").onclick=go;$("#cv").onkeydown=e=>{if(e.key=="Enter")go()}}bindSwap()}
 setInterval(()=>{if(S&&S.st=="auction"&&S.cur&&$("#tb")){const l=Math.max(0,S.cur.left-(Date.now()-t0));$("#tb").style.width=Math.min(100,l/100)+"%";$("#ts").textContent=Math.ceil(l/1000)}},100);
 // ---------- sobras ----------
-function sobras(){const s=S;$("#v").innerHTML=`<div class="row"><div class="panel"><h2>${tr("left_h")} (${s.left.length})</h2><p>${tr("left_p")}</p><div class="grid">${s.left.slice(0,24).map(card).join("")}</div></div><div class="panel"><h3>${tr("vacancies")}</h3>${s.teams.filter(t=>t.n<7).map(t=>`<div class="tm ${t.id==s.me?"me":""}"><span class="tl">${lg(t.logo)}</span>${t.name}<small class="small">${t.n}/7</small><span>R$ ${t.budget}</span></div>`).join("")}${s.host?`<p><button class="go" id="sa">${tr("sob_auction")}</button></p><p><button id="sf">${tr("auto_fill")}</button></p>`:`<p class="small">${tr("wait_leader")}</p>`}</div></div>`;
-if(s.host){$("#sa").onclick=()=>socket.emit("sobras","auction");$("#sf").onclick=()=>socket.emit("sobras","auto")}}
+function updatePollClock(){
+  const el=$("#voteClock");
+  if(el&&S?.poll)el.textContent=Math.max(0,Math.ceil((S.poll.end-Date.now())/1000))+" s";
+}
+setInterval(updatePollClock,500);
+function sobras(){
+  const s=S,p=s.poll;
+  const choice=(id,title,description)=>`<button class="vote-option" data-vote="${id}" aria-pressed="${p.mine===id}" ${s.spectator?"disabled":""}><b>${ui(title)} · ${p[id]}</b><small>${ui(description)}</small></button>`;
+  $("#v").innerHTML=`<div class="post-layout"><section class="panel vote-card"><h2>${ui("Votação pós-leilão")}</h2><p>${ui("Escolha como a sala vai seguir. Em caso de empate, a sala segue para trocas.")}</p><div class="vote-options">
+  ${choice("auction","Multileilão","Abra mais uma rodada de lances para as cartas restantes.")}
+  ${choice("trade","Trocas","Complete os elencos automaticamente e libere as propostas entre equipes.")}
+  </div><div class="vote-info small"><span>${ui("{0} de {1} técnicos votaram",p.auction+p.trade,p.total)}</span><span id="voteClock"></span></div></section>
+  <div class="post-grid"><section class="panel roster-card"><h2>${ui("Vagas por equipe")}</h2>${s.teams.filter(t=>t.n<7).map(t=>`<div class="tm ${t.id===s.me?"me":""}"><span class="tl">${lg(t.logo)}</span>${t.name}<small class="small">${t.n}/7</small><span>R$ ${t.budget}</span></div>`).join("")}</section>
+  <section class="panel roster-card"><h2>${ui("Cartas restantes")} (${s.left.length})</h2><div class="grid">${s.left.map(card).join("")}</div></section></div></div>`;
+  updatePollClock();
+  $$("[data-vote]").forEach(button=>button.onclick=()=>socket.emit("postAuctionVote",button.dataset.vote));
+}
 // ---------- esquadrão ----------
 const FM={"4v4":[["liga","f_liga",2],["copa","f_copa",2],["misto","f_misto",4]],br:[["pc","f_pc",2],["cr","f_cr",2]]};
+function tradeName(item){
+  return item.k==="p"?playerName(item):tr(item.k==="c"?"coach":"analyst")+" · "+playerName(item);
+}
+function tradeOptions(team, selected, kind){
+  const items=[...team.p.map((p,i)=>[i,p]),["c",team.c],["a",team.a]];
+  return items.filter(([,p])=>p&&(!kind||p.k===kind)).map(([slot,p])=>
+    `<option value="${slot}" ${slot===selected?"selected":""}>${tradeName(p)} (${p.r??"?"})</option>`
+  ).join("");
+}
+function tradePreview(a,b,give,want){
+  if(!give||!want)return "";
+  function projected(team,outgoing,incoming){
+    const next={...team,p:team.p.map(p=>p.id===outgoing.id?incoming:p)};
+    if(outgoing.k!=="p")next[outgoing.k]=incoming;
+    const rows=next.p.map(p=>{
+      const oldTeam=p.id===incoming.id?(team===a?b:a):team;
+      const synergy=t=>p.team&&[t.c,t.a].some(staff=>staff?.team===p.team)?2:0;
+      const before=synergy(oldTeam),after=synergy(next);
+      const rating=p.r==null?"":String(p.r-before+after);
+      const change=before===after?"":after?" ↑ +2":" ↓ −2";
+      return `<li>${playerName(p)} <b>${rating}${change}</b></li>`;
+    }).join("");
+    return `<div><strong>${team.name}</strong><ul>${rows}</ul><small>${[next.c,next.a].filter(Boolean).map(tradeName).join(" · ")}</small></div>`;
+  }
+  return `<div class="trade-preview"><h3>${ui("Elencos após a troca")}</h3><div>${projected(a,give,want)}${projected(b,want,give)}</div></div>`;
+}
+const postResults={
+  auction:"Multileilão concluído. As cartas restantes foram distribuídas.",
+  trade:"A sala escolheu Trocas. As cartas restantes foram distribuídas.",
+  full:"Os elencos já estavam completos ao fim do leilão.",
+  budget:"As equipes com vagas ficaram sem saldo para o Multileilão.",
+  cards:"Não sobraram cartas para as funções com vagas."
+};
 function squad(){
 if(S.spectator){
   $("#v").innerHTML='<div class="grid">'+S.teams.map(t=>`<div class="panel"><h3><span class="tl" style="display:inline-block;vertical-align:middle">${lg(t.logo)}</span> ${t.name}</h3>${mine(t,true)}</div>`).join("")+'</div>';
   return;
 }
 const s=S,me=s.teams[s.me],N=s.teams.length,r=[...s.teams].sort((a,b)=>(b.s||0)-(a.s||0)),mx=r[0].s||1,others=s.teams.filter(x=>x.id!=s.me);
-if(trd.to==null||!others.some(x=>x.id==trd.to))trd.to=others[0]&&others[0].id;const tt=s.teams[trd.to],inc=s.offers.filter(f=>f.to==s.me),out=s.offers.filter(f=>f.from==s.me);
-$("#v").innerHTML=`<div class="row"><div class="panel"><h2>${tr("strength",me.name,me.s==null?"?":me.s)}</h2><p class="small">${tr("swap_hint")} ${tr("bonus_hint")}</p>${mine(me,true)}
-<h3 style="margin-top:14px">${tr("trades")}</h3>${others.length?`<p><select id="t1">${me.p.map((p,i)=>`<option value="${i}" ${trd.i==i?"selected":""}>${p.n} (${p.r==null?"?":p.r})</option>`).join("")}</select> ⇄ <select id="t2">${others.map(x=>`<option value="${x.id}" ${x.id==trd.to?"selected":""}>${x.name}</option>`).join("")}</select> <select id="t3">${tt.p.map((p,i)=>`<option value="${i}" ${trd.j==i?"selected":""}>${p.n} (${p.r==null?"?":p.r})</option>`).join("")}</select> <button id="tp">${tr("propose")}</button></p>`:""}
-<h3>${tr("offers")}</h3>${inc.length+out.length?inc.map(f=>`<div class="tm">${tr("gives",tn(f.from),f.give.n,f.want.n)}<span><button data-o="${f.id}" data-ok="1">${tr("accept")}</button> <button data-o="${f.id}">${tr("decline")}</button></span></div>`).join("")+out.map(f=>`<div class="tm">${tr("waiting",tn(f.to))} (${f.give.n} ⇄ ${f.want.n})<span><button data-o="${f.id}">✕</button></span></div>`).join(""):`<p class="small">${tr("no_offers")}</p>`}</div>
-<div class="panel"><h3>${tr("strengths")}</h3>${r.map(t=>`<div class="tm ${t.id==s.me?"me":""}"><span class="tl">${lg(t.logo)}</span>${t.name}<span>${t.s==null?"?":t.s}</span></div><div class="stb" style="width:${t.s==null?30:mx>60?(t.s-60)/(mx-60)*100:100}%"></div>`).join("")}
-${s.host?`<p><label>${tr("mode")} <select id="md2"><option value="4v4">${tr("m4")}</option><option value="br">${tr("mbr")}</option></select></label></p><p><label>${tr("format")} <select id="fm"></select></label> <button type="button" data-format-info="fm">Saiba mais</button> <label id="ql">${tr("quedas")} <select id="qn">${[4,6,8,12].map(x=>`<option>${x}</option>`).join("")}</select></label></p><button class="go" id="gc" ${N<2?"disabled":""}>${tr("start_c")}</button>`:`<p class="small">${tr("wait_fmt")}</p>`}</div></div>`;
-bindSwap();const re=()=>render();$("#t1")&&($("#t1").onchange=e=>{trd.i=+e.target.value});$("#t3")&&($("#t3").onchange=e=>{trd.j=+e.target.value});$("#t2")&&($("#t2").onchange=e=>{trd.to=+e.target.value;trd.j=0;re()});$("#tp")&&($("#tp").onclick=()=>socket.emit("trade",{i:trd.i,to:trd.to,j:trd.j}));
+if(trd.to==null||!others.some(x=>x.id==trd.to))trd.to=others[0]&&others[0].id;const tt=s.teams[trd.to],kind=typeof trd.i==="number"?"p":trd.i,inc=s.offers.filter(f=>f.to==s.me),out=s.offers.filter(f=>f.from==s.me);
+$("#v").innerHTML=`<div class="post-layout">${s.postResult?`<p class="panel small" role="status">${ui(postResults[s.postResult])}</p>`:""}<div class="post-grid"><section class="panel roster-card"><h2>${tr("strength",me.name,me.s==null?"?":me.s)}</h2><p class="small">${tr("swap_hint")} ${tr("bonus_hint")}</p>${mine(me,true)}</section><div class="post-layout">
+${s.postMode==="trade"?`<section class="panel trade-card"><h2>${tr("trades")}</h2>${others.length?`<div class="trade-fields"><label>${ui("Sua carta")}<select id="t1">${tradeOptions(me,trd.i)}</select></label><label>${tr("other_team")}<select id="t2">${others.map(x=>`<option value="${x.id}" ${x.id==trd.to?"selected":""}>${x.name}</option>`).join("")}</select></label><label>${ui("Carta da outra equipe")}<select id="t3">${tradeOptions(tt,kind==="p"?trd.j:kind,kind)}</select></label>${tradePreview(me,tt,kind==="p"?me.p[trd.i]:me[kind],kind==="p"?tt.p[trd.j]:tt[kind])}<button class="go" id="tp">${tr("propose")}</button></div>`:""}
+<h3>${tr("offers")}</h3>${inc.length+out.length?inc.map(f=>`${tradePreview(me,s.teams[f.from],f.want,f.give)}<div class="tm">${tr("gives",tn(f.from),tradeName(f.give),tradeName(f.want))}<span><button data-o="${f.id}" data-ok="1">${tr("accept")}</button> <button data-o="${f.id}">${tr("decline")}</button></span></div>`).join("")+out.map(f=>`<div class="tm">${tr("waiting",tn(f.to))} (${tradeName(f.give)} ⇄ ${tradeName(f.want)})<span><button data-o="${f.id}">✕</button></span></div>`).join(""):`<p class="small">${tr("no_offers")}</p>`}</section>`:""}
+<section class="panel roster-card"><h3>${tr("strengths")}</h3>${r.map(t=>`<div class="tm ${t.id==s.me?"me":""}"><span class="tl">${lg(t.logo)}</span>${t.name}<span>${t.s==null?"?":t.s}</span></div><div class="stb" style="width:${t.s==null?30:mx>60?(t.s-60)/(mx-60)*100:100}%"></div>`).join("")}
+${s.host?`<p><label>${tr("mode")} <select id="md2"><option value="4v4">${tr("m4")}</option><option value="br">${tr("mbr")}</option></select></label></p><p><label>${tr("format")} <select id="fm"></select></label> <button type="button" data-format-info="fm">${ui("Saiba mais")}</button> <label id="ql">${tr("quedas")} <select id="qn">${[4,6,8,12].map(x=>`<option>${x}</option>`).join("")}</select></label></p><button class="go" id="gc" ${N<2?"disabled":""}>${tr("start_c")}</button>`:`<p class="small">${tr("wait_fmt")}</p>`}</section></div></div></div>`;
+bindSwap();const re=()=>render();$("#t1")&&($("#t1").onchange=e=>{const slot=e.target.value;trd.i=slot==="c"||slot==="a"?slot:Number(slot);trd.j=0;re();$("#t1").focus()});$("#t3")&&($("#t3").onchange=e=>{trd.j=kind==="p"?+e.target.value:0;re();$("#t3").focus()});$("#t2")&&($("#t2").onchange=e=>{trd.to=+e.target.value;trd.j=0;re();$("#t2").focus()});$("#tp")&&($("#tp").onclick=()=>socket.emit("trade",{i:trd.i,to:trd.to,j:kind==="p"?trd.j:kind}));
 $$("[data-o]").forEach(b=>b.onclick=()=>socket.emit("tradeans",{id:+b.dataset.o,ok:!!b.dataset.ok}));
 if(s.host){const fm=$("#fm"),up=()=>{cf.md=$("#md2").value;cf.fm=fm.value;cf.q=+$("#qn").value;$("#ql").style.display=cf.md=="br"&&cf.fm=="pc"?"":"none"},fl2=()=>{fm.innerHTML=FM[$("#md2").value].map(([v,n,m])=>`<option value="${v}" ${N<m?"disabled":""}>${tr(n)}</option>`).join("");const ok=[...fm.options].find(o=>o.value==cf.fm&&!o.disabled)||[...fm.options].find(o=>!o.disabled);if(ok)fm.value=ok.value;up()};$("#md2").value=cf.md;$("#qn").value=cf.q;fl2();$("#md2").onchange=()=>{cf.fm="";fl2()};fm.onchange=up;$("#qn").onchange=up;$("#gc").onclick=()=>socket.emit("champ",{mode:cf.md,fmt:cf.fm,q:cf.q})}}
 // ---------- campeonato ----------
 let celebrated=false;
-function confetti(el){if(celebrated)return;celebrated=true;let h="";for(let i=0;i<70;i++)h+=`<i style="left:${Math.random()*100}%;--h:${Math.random()*360|0};animation-duration:${2+Math.random()*2}s;animation-delay:${Math.random()*1}s"></i>`;el.insertAdjacentHTML("afterbegin",`<div class="confetti">${h}</div>`);const layer=el.querySelector(".confetti");setTimeout(()=>layer.remove(),5000)}
+function celebrateChampion(podium){
+  if(celebrated)return;
+  celebrated=true;
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  podium.classList.add("champion-entrance");
+  const layer=document.createElement("div");
+  layer.className="champion-particles";
+  layer.setAttribute("aria-hidden","true");
+  layer.style.setProperty("--drop",Math.ceil(podium.clientHeight+25)+"px");
+  const colors=["#ffcf32","#e5a617","#ffd75c","#f5bd25","#ffe28a"];
+  const count=podium.clientWidth<500?32:60;
+  for(let i=0;i<count;i++){
+    const particle=document.createElement("i");
+    particle.style.left=Math.random()*100+"%";
+    particle.style.setProperty("--size",4+Math.random()*5+"px");
+    particle.style.setProperty("--color",colors[i%colors.length]);
+    particle.style.setProperty("--duration",2+Math.random()*1.7+"s");
+    particle.style.setProperty("--delay",.25+Math.random()*1.05+"s");
+    particle.style.setProperty("--drift",(Math.random()-.5)*180+"px");
+    particle.style.setProperty("--spin",(Math.random()-.5)*1250+"deg");
+    layer.append(particle);
+  }
+  podium.prepend(layer);
+  setTimeout(()=>layer.remove(),5100);
+}
+function roundTimeline(round){
+  const winner=round.ev.find(e=>e.t==="b");
+  const highlights=round.ev.filter((e,i)=>e.t!=="k"||(round.ev[i+1]?.t==="out"&&round.ev[i+1].place===2));
+  return `<details data-round="${round.n}"><summary><b>${sn(round.n)}</b> · ${winner?tr("ev_b",tn(winner.team)):""}</summary><ol class="feed round-events">${highlights.map(e=>`<li>${e.t==="k"?`<strong>${ui("Jogada decisiva")}</strong>`:""}${evH(e)}</li>`).join("")}</ol></details>`;
+}
+function mvpPanel(c){
+  if(!c.mvp?.length)return "";
+  const br=c.mode==="br";
+  return `<section class="panel mvp-panel" aria-labelledby="mvpTitle">
+    <h2 id="mvpTitle">${ui("Ranking de MVP")}</h2>
+    <p class="small">${ui(br?"Mais abates. Em caso de empate, mais revives.":"Mais abates nas rodadas simuladas.")}</p>
+    <div class="mvp-table-wrap"><table class="mvp-table"><thead><tr>
+      <th scope="col">#</th><th scope="col">${ui("Jogador")}</th><th scope="col">${tr("other_team")}</th><th scope="col" class="num">${tr("kills")}</th>${br?`<th scope="col" class="num">${ui("Revives")}</th>`:""}
+    </tr></thead><tbody>${c.mvp.map(p=>`<tr><td>${p.rank}</td><td>${playerName(p)}</td><td>${tn(p.team)}</td><td class="num">${p.kills}</td>${br?`<td class="num">${p.revives}</td>`:""}</tr>`).join("")}</tbody></table></div>
+  </section>`;
+}
 function champ(){const s=S,c=s.ch,done=c.si>=c.S.length,T=c.T,rk=ids=>ids.slice().sort((x,y)=>T[y].p-T[x].p||(T[y].mw-T[y].ml)-(T[x].mw-T[x].ml)||(T[y].rw-T[y].rl)-(T[x].rw-T[x].rl)),row=id=>`<td>${"<span class=tl style=display:inline-block;vertical-align:middle;margin-right:6px>"+lg(s.teams[id].logo)+"</span>"}${tn(id)}</td>`;
 const tb=ids=>`<table><tr><th>#</th><th>${tr("tech")}</th><th class="num">${tr("pts")}</th><th class="num">${tr("wl")}</th><th class="num">${tr("rounds")}</th></tr>${rk(ids).map((id,i)=>`<tr class="${id==s.me?"me":""}"><td>${i+1}</td>${row(id)}<td class="num">${T[id].p}</td><td class="num">${T[id].sw}-${T[id].sl}</td><td class="num">${T[id].rw}-${T[id].rl}</td></tr>`).join("")}</table>`;
 const bt=()=>`<div class="champ-table-scroll"><table class="champ-table"><tr><th>#</th><th>${tr("tech")}</th><th class="num">${tr("pts")}</th><th class="num">${tr("place")}</th><th class="num">${tr("kills")}</th><th class="num">${tr("booyahs")}</th>${c.fmt=="cr"?`<th class="num">${tr("rush")}</th>`:""}</tr>${Object.keys(T).map(Number).sort((x,y)=>T[y].p-T[x].p||T[y].w-T[x].w||T[y].k-T[x].k).map((id,i)=>`<tr class="${id==s.me?"me":""}"><td>${i+1}</td>${row(id)}<td class="num">${T[id].p}</td><td class="num">${T[id].place||0}</td><td class="num">${T[id].k}</td><td class="num">${T[id].w}</td>${c.fmt=="cr"?`<td class="num">${T[id].act?tr("act_in",T[id].act):T[id].p+"/110"}</td>`:""}</tr>`).join("")}</table></div>`;
 if(done&&!showTbl){const ch=s.teams[c.champ],x=T[c.champ],st=c.mode=="br"?tr("st_br",x.p,x.k,x.w)+(c.fmt=="cr"&&x.act?tr("st_rush",x.act):""):(x.sw+x.sl?tr("st_4",x.sw,x.sl,x.rw,x.rl):"");
-$("#v").innerHTML=`<div class="panel podium"><div class="crown">${tr("champion")}</div><div class="champ-head"><div class="clogo tl">${lg(ch.logo)}</div><h2 class="cname">${ch.name}</h2></div>${c.champ==s.me?`<p class="win">${tr("you_champ")}</p>`:""}<p class="small">${st}</p><h3 style="margin-top:18px">${tr("squad_champ")}</h3><div class="grid">${ch.p.map(card).join("")}${ch.c?card(ch.c):""}${ch.a?card(ch.a):""}</div><p><button id="vt">${tr("view_table")}</button> ${s.host?`<button class="go" id="nw">${tr("back_lobby")}</button>`:""}</p></div>`;
-confetti($(".podium"));$("#vt").onclick=()=>{showTbl=true;champ()};if($("#nw"))$("#nw").onclick=()=>socket.emit("again");return}
+$("#v").innerHTML=`<div class="panel podium"><header class="champion-hero"><div class="crown">${tr("champion")}</div><div class="champ-head"><div class="champion-crest"><div class="clogo tl">${lg(ch.logo)}</div></div><h2 class="cname">${ch.name}</h2></div>${c.champ==s.me?`<p class="win">${tr("you_champ")}</p>`:""}<p class="small">${st}</p></header><div class="champion-roster"><h3>${tr("squad_champ")}</h3><div class="grid">${ch.p.map(card).join("")}${ch.c?card(ch.c):""}${ch.a?card(ch.a):""}</div></div><p><button id="vt">${tr("view_table")}</button> ${s.host?`<button class="go" id="nw">${tr("back_lobby")}</button>`:""}</p></div>${mvpPanel(c)}`;
+celebrateChampion($(".podium"));$("#vt").onclick=()=>{showTbl=true;champ()};if($("#nw"))$("#nw").onclick=()=>socket.emit("again");return}
 const me=s.me>=0?s.teams[s.me]:null,br=c.mode=="br";
-$("#v").innerHTML=`<div class="row"><div class="panel"><h2>${tr("t_"+c.fmt)}</h2><small class="small">${br?tr("rules_br")+(c.fmt=="cr"?tr("rules_cr"):tr("rules_pc",c.q)):tr("rules_4")}</small>${br?bt():c.fmt=="copa"?"":c.gr.map((x,i)=>(c.gr.length>1?`<h3>${tr("grp","AB"[i])}</h3>`:"")+tb(x)).join("")}${br?`<div class="hist">${[c.last,...c.hist].filter(Boolean).map(h=>`<div class="hl"><b>${sn(h.n)}</b> ${h.ev.filter(e=>"baw".includes(e.t)).map(e=>evH(e).replace(/<[^>]+>/g,"")).join(" · ")}</div>`).join("")}</div>`:c.hist.map(h=>`<h3>${sn(h.n)}</h3>${h.ev.map(evH).join("")}`).join("")}</div>
-<div class="panel"><h3>${done?tr("c_ended"):sn(c.S[c.si])}</h3>${c.last?`<small class="small">${tr("result_of",sn(c.last.n))}</small>`:""}<div class="feed" id="fd">${c.last?c.last.ev.map(evH).join(""):""}</div>${done?`<p class="win">${tr("champion")}: ${tn(c.champ)}</p><button id="vc">${tr("view_champ")}</button> ${s.host?`<button class="go" id="nw">${tr("back_lobby")}</button>`:""}`:s.host?`<div class="sim-actions"><button class="go" id="pm" ${c.busy||c.auto?"disabled":""}>${tr("sim",sn(c.S[c.si]))}</button> <button id="au" ${c.busy||c.auto?"disabled":""}>${tr("sim_all")}</button> ${c.auto?`<button id="pauseAuto">Pausar / Pause</button>`:""}</div>`:`<p class="small">${tr("wait_play")}</p>`}
-${me&&!done?`<h3 style="margin-top:14px">${tr("sub_h")}</h3>${mine(me,false)}<p class="small">${c.busy?"Aguarde o fim da queda / Wait for round end":tr("swap_hint")}${c.auto&&!c.busy?" · 15s para a próxima queda / next round":""}</p>`:""}</div></div>`;
+const expanded=new Set([...$$("[data-round][open]")].map(el=>el.dataset.round));
+$("#v").innerHTML=`<div class="row"><div class="panel"><h2>${tr("t_"+c.fmt)}</h2><small class="small">${br?tr("rules_br")+(c.fmt=="cr"?tr("rules_cr"):tr("rules_pc",c.q)):tr("rules_4")}</small>${br?bt():c.fmt=="copa"?"":c.gr.map((x,i)=>(c.gr.length>1?`<h3>${tr("grp","AB"[i])}</h3>`:"")+tb(x)).join("")}${br?`<section class="round-history"><h3>${ui("Linha do tempo das quedas")}</h3>${[c.last,...c.hist].filter(Boolean).map(roundTimeline).join("")||`<p class="small">${ui("O histórico aparece ao terminar a primeira queda.")}</p>`}</section>`:c.hist.map(h=>`<h3>${sn(h.n)}</h3>${h.ev.map(evH).join("")}`).join("")}</div>
+<div class="panel"><h3>${done?tr("c_ended"):sn(c.S[c.si])}</h3>${c.last?`<small class="small">${tr("result_of",sn(c.last.n))}</small>`:""}<div class="feed" id="fd">${c.last?c.last.ev.map(evH).join(""):""}</div>${done?`<p class="win">${tr("champion")}: ${tn(c.champ)}</p><button id="vc">${tr("view_champ")}</button> ${s.host?`<button class="go" id="nw">${tr("back_lobby")}</button>`:""}`:s.host?`<div class="sim-actions"><button class="go" id="pm" ${c.busy||c.auto?"disabled":""}>${tr("sim",sn(c.S[c.si]))}</button> <button id="au" ${c.busy||c.auto?"disabled":""}>${tr("sim_all")}</button> ${c.auto?`<button id="pauseAuto">${ui("Pausar / Pause")}</button>`:""}</div>`:`<p class="small">${tr("wait_play")}</p>`}
+${me&&!done?`<h3 style="margin-top:14px">${tr("sub_h")}</h3>${mine(me,false)}<p class="small">${c.busy?ui("Aguarde o fim da queda / Wait for round end"):tr("swap_hint")}${c.auto&&!c.busy?" · "+ui("15s para a próxima queda / next round"):""}</p>`:""}</div></div>${done?mvpPanel(c):""}`;
+$$("[data-round]").forEach(el=>el.open=expanded.has(el.dataset.round));
 if($("#vc"))$("#vc").onclick=()=>{showTbl=false;champ()};if($("#nw"))$("#nw").onclick=()=>socket.emit("again");if($("#pm"))$("#pm").onclick=()=>socket.emit("play");if($("#au"))$("#au").onclick=()=>socket.emit("auto");if($("#pauseAuto"))$("#pauseAuto").onclick=()=>socket.emit("pauseAuto");bindSwap()}
+let laffRosters;
+async function showLaffRosters(){
+  const details=document.querySelector("#laffTeams");
+  if(!details.open)return;
+  const box=details.querySelector("div");
+  try{
+    laffRosters??=fetch("/laff/teams.json").then(response=>{
+      if(!response.ok)throw Error();
+      return response.json();
+    });
+    const teams=await laffRosters;
+    const roles={support:ui("Suporte"),grenadier:ui("Granadeiro"),rush:"Rush",reserve:tr("reserve")};
+    box.innerHTML=teams.map(team=>{
+      const staff=[[tr("coach"),team.coach,team.staffRatings.coach],[tr("analyst"),team.analyst,team.staffRatings.analyst],[ui("Gerente"),team.manager,team.staffRatings.manager]];
+      return `<details><summary><img width="36" height="36" loading="lazy" alt="" src="/laff/logos/${encodeURIComponent(team.name)}.png"> ${team.name}</summary><ul>${team.players.map(p=>`<li><img width="38" height="48" loading="lazy" alt="" src="${p.photo?"/laff/photos/"+encodeURIComponent(p.photo):"/laff/silhueta.png"}"><b>${p.name}</b> · ${roles[p.role]} · OVR ${p.r}</li>`).join("")}${staff.filter(([,name])=>name).map(([role,name,r])=>`<li>${role} · ${name} · OVR ${r}</li>`).join("")}</ul></details>`;
+    }).join("");
+  }catch{laffRosters=null;box.textContent=ui("Falha ao carregar os elencos.")}
+}
+document.querySelector("#laffTeams").ontoggle=showLaffRosters;
 home();
 </script></body></html>

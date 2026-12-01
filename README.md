@@ -29,12 +29,12 @@ pode "dormir" sem uso e demorar alguns segundos para acordar. Importante: as sal
 
 ## Recursos
 - Temas **FFWS-BR** e **FFWS-LATAM**, claro/escuro, idiomas PT/EN/ES e bandeiras dos jogadores.
-- Lobby com sala **aberta** (aparece na lista da tela inicial) ou **privada**, e botão **Pronto** (o líder só inicia quando todos confirmam).
+- Lobby com sala **aberta** (aparece na lista da tela inicial) ou **privada**, e botão **Pronto** (com início forçado disponível quando a maioria confirma).
 - Leilão com atalhos: `1` = +1, `2` = +5, `3` = +10, `T` = tudo (reserva R$ 1 por vaga que falta), `P` = pular, além de campo para outro valor.
 - Opção de **esconder o over**. Coach ou analista do mesmo time dá **+2** no over do jogador.
 - **Meu time**: clique na foto de um jogador e depois em outro para trocar as posições (também entre as quedas).
-- Fim do leilão: as sobras vão para quem não fechou o time, ou o líder faz um **leilão das sobras**. Trocas de jogadores entre técnicos (bots só aceitam receber nota igual ou maior).
-- Kill feed mostra qual jogador eliminou qual.
+- Fim do leilão: se houver cartas e vagas para uma rodada extra, os técnicos têm até 30 segundos para votar em **Multileilão** ou **Trocas**. Maioria absoluta encerra a votação mais cedo. Empate ou ausência de votos leva a Trocas. O jogo distribui as cartas restantes automaticamente após a votação de Trocas ou ao final do Multileilão. Quando não há como realizar uma rodada extra, a tela dos elencos mostra o motivo.
+- No Battle Royale, o killfeed mostra uma mensagem a cada 650 ms, incluindo a arma simulada de cada derrubada, os revives por aliados ainda de pé e a eliminação do esquadrão. A simulação usa as 71 entradas únicas encontradas no [catálogo oficial do Free Fire](https://ff.garena.com/pt/weapons/). Cada equipe pode realizar até um revive por queda.
 
 ## Modos de campeonato
 **4v4 (Clash Squad)**: 11 rounds por mapa (vence quem fizer 6). Formatos: pontos corridos, mata-mata ou pontos corridos + mata-mata (estilo FFCM; com 8 técnicos usa a chave oficial upper/lower).
@@ -43,7 +43,7 @@ pode "dormir" sem uso e demorar alguns segundos para acordar. Importante: as sal
 - *Pontos corridos*: número fixo de quedas (4, 6, 8 ou 12). Vence quem somar mais pontos (desempate: booyahs, depois abates).
 - *Champion Rush*: quedas sem limite. Com 110 pontos o time ativa o Champion Rush, e só vence se der booyah em uma queda **depois** da queda em que ativou (ativou na queda 7, só pode vencer da queda 8 em diante).
 
-O líder pode simular fase por fase ou clicar em **Simular até o fim**.
+O líder pode simular fase por fase ou clicar em **Simular até o fim**. A tela final inclui o ranking individual de MVP por abates. No Battle Royale, os revives desempatarão o ranking. No 4v4, os abates individuais são simulados por rodada.
 
 ## Como jogar
 1. Uma pessoa escolhe nome e escudo e clica em **Criar sala**. Copie o link e mande no grupo.
@@ -66,19 +66,32 @@ para um site público confira a licença de uso.
 - Se alguém sair no meio da partida, o time dele vira bot e o jogo continua.
 - Logos, artes da FFWS e fotos de jogadores pertencem aos respectivos donos. Para uso público, peça autorização.
 
+## Idiomas
+
+O seletor **PT / EN / ES** traduz os controles, mensagens do sistema, votação, trocas, painel administrativo e killfeed. O navegador lembra a escolha. Avisos publicados, feedbacks, nomes e mensagens de jogadores aparecem no idioma em que foram escritos.
+
 ## Administração
 
 Defina `ADMIN_NICK` e `ADMIN_PASSWORD` no ambiente do processo. No Render, use **Environment** nas configurações do serviço. Para testar localmente, defina as mesmas variáveis no terminal antes de executar `npm start`. O login fica desativado até que ambas estejam definidas.
 
-O painel permite publicar e remover um aviso global com título e descrição, ajustar o OVR dos jogadores de Brasil e LATAM (inteiros de 1 a 100) e ler os mil feedbacks mais recentes enviados pelo site. As alterações de OVR valem a partir dos próximos leilões.
+O painel permite publicar uma enquete com duas a cinco opções e duração de 1 a 10.080 minutos. A tela inicial mostra os totais e o tempo restante. O encerramento é automático, e o admin pode encerrar antes. O voto usa um identificador salvo no navegador. O painel também permite publicar e remover um aviso global com título e descrição, ajustar o OVR dos jogadores de Brasil e LATAM (inteiros de 1 a 100) e ler os mil feedbacks mais recentes enviados pelo site. As alterações de OVR valem a partir dos próximos leilões.
 
-O servidor grava avisos, feedbacks e ajustes de OVR em `var/site.json`. Para manter esses dados entre implantações no Render, monte um disco persistente e defina `FFWS_DATA_DIR` com o caminho do disco. Mantenha uma instância por serviço, pois as salas ficam na memória desse processo.
+O servidor grava avisos, enquetes, feedbacks e ajustes de OVR em `var/site.json`. Para manter esses dados entre implantações no Render, monte um disco persistente e defina `FFWS_DATA_DIR` com o caminho do disco. Mantenha uma instância por serviço, pois as salas ficam na memória desse processo.
+
+## Nick e início do leilão
+
+- O navegador lembra o nick do técnico e o preenche na próxima visita. O campo pode ser editado a qualquer momento.
+- O líder pode iniciar normalmente quando todos os técnicos estiverem prontos. O botão **Forçar início** libera o leilão quando mais da metade dos técnicos estiver pronta. Bots e espectadores ficam fora da contagem. Técnicos que ainda estão reconectando conservam a vaga e contam como pendentes.
 
 ## Salas em andamento
 
 - Com o código ou link da sala, **Entrar** assume uma equipe disponível controlada por bot e mantém seu elenco e saldo. **Assistir** abre o modo espectador. Se todas as equipes já tiverem técnico, o site oferece a opção de assistir.
-- A reconexão automática na mesma aba conserva a vaga por dois minutos. **Sair da sala** libera a vaga na hora. Se o líder sair ou perder a conexão, a liderança passa ao próximo técnico conectado, quando houver.
+- A reconexão automática conserva a vaga por cinco minutos após a desconexão, inclusive ao fechar e reabrir o site no mesmo navegador. **Sair da sala** libera a vaga na hora. Se o líder sair ou perder a conexão, a liderança passa ao próximo técnico conectado, quando houver.
 - Ao completar o elenco, o jogo usa as cartas restantes e preenche as vagas que sobrarem com integrantes fictícios. O OVR fictício é a média arredondada das cartas já presentes (ou a média dos jogadores da região, se a equipe não recebeu cartas).
+
+## Trocas
+
+Na fase de trocas, o menu de cartas inclui jogadores, coach e analista. A carta oferecida define as opções da outra equipe: jogador por jogador, coach por coach e analista por analista. Um bot aceita se receber uma carta com OVR igual ou superior.
 
 ## Créditos
 
