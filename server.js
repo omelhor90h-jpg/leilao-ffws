@@ -780,7 +780,6 @@ io.on("connection", s => {
     else if (!spectator) m.logo = freeLogo(r, m);
     r.members.push(m);
     chatAdd(r, { system: true, name: m.name, text: "{0} entrou na sala." });
-    r.cfg.total = Math.max(r.cfg.total, participants(r).length);
     s.join(r.code);
     s.data.room = r.code;
     s.emit("session", { code: r.code, token: m.token });
@@ -953,7 +952,7 @@ io.on("connection", s => {
       if (!team) return s.emit("joinAsSpectator");
       return enter(r, name, false, team);
     }
-    if (participants(r).length >= cap(dat(r))) return s.emit("err", "full");
+    if (participants(r).length >= Math.min(r.cfg.total, cap(dat(r)))) return s.emit("err", "full"); // limite fixo: quem cria a sala escolhe
     enter(r, name);
   });
   s.on("kick", id => {
