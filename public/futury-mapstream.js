@@ -64,7 +64,7 @@
 .ms-p .nick{font-size:8.5px;line-height:1.15;color:#fff;background:rgba(0,0,0,.66);padding:0 4px;border-radius:3px;white-space:nowrap;max-width:70px;overflow:hidden;text-overflow:ellipsis}
 .ms-p .hp{width:24px;height:3px;border-radius:2px;background:rgba(255,255,255,.18);overflow:hidden}.ms-p .hp i{display:block;height:100%;background:#4ade80}
 .ms-p.down .ball{filter:grayscale(1);opacity:.55;border-style:dashed}.ms-p.down .nick{color:#fca5a5}
-.ms-p.dead{opacity:0}
+.ms-p.dead,.ms-p.down{opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s} /* derrubado ou morto sai do mapa; revivido volta */
 /* logo da K9 é escura: no mapa fica branca */
 #ftMapstream img[src$="/laff/logos/K9.png"]{filter:brightness(0) invert(1)}
 .ms-p.heal .hp{box-shadow:0 0 0 1px #4ade80,0 0 6px #4ade80}.ms-p.heal .ball::after{content:"+";position:absolute;top:-7px;right:-7px;font:900 11px/1 sans-serif;color:#4ade80;text-shadow:0 0 3px #000}
