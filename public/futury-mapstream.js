@@ -23,7 +23,7 @@
   const HEAL_RATE = 22;     // HP curado por evento (cerca de 5s de partida em 8x)
   const MAX_ROT = 5;        // igual ao servidor: pontos de rotação por time
   // Imagens enviadas pelo usuário (com as lojas 🛒). As coordenadas das lojas vêm do servidor, em % da imagem.
-  const MAP_IMAGES = { bermuda: "/maps/bermuda.webp", kalahari: "/maps/kalahari.webp", purgatorio: "/maps/purgatorio.webp", nexterra: "/maps/nexterra.webp", solara: "/maps/solara.webp" };
+  const MAP_IMAGES = { bermuda: "/maps/bermuda.webp?v=2", kalahari: "/maps/kalahari.webp?v=2", purgatorio: "/maps/purgatorio.webp?v=2", nexterra: "/maps/nexterra.webp?v=2", solara: "/maps/solara.webp?v=2" };
   const MAP_LABEL = { bermuda: "Bermuda", kalahari: "Kalahari", purgatorio: "Purgatório", nexterra: "Nexterra", solara: "Solara" };
   const COLORS = ["#ff4d4d", "#4da6ff", "#ffd24d", "#4dff88", "#c44dff", "#ff8c1a", "#1affd5", "#ff4da6", "#a6ff4d", "#8080ff", "#f0f0f0", "#d4a017"];
 
