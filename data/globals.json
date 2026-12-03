@@ -994,5 +994,31 @@
       "photo": "/globals/coaches/SULLIVAN.webp"
     }
   ],
-  "analysts": []
+  "analysts": [
+    {
+      "n": "LORENZ",
+      "team": "RRQ",
+      "r": 78
+    },
+    {
+      "n": "JAYA",
+      "team": "LOS",
+      "r": 82
+    },
+    {
+      "n": "RENAN",
+      "team": "FLUXO W7M",
+      "r": 94
+    },
+    {
+      "n": "VT",
+      "team": "Stellar Esport",
+      "r": 66
+    },
+    {
+      "n": "VAIBHAV",
+      "team": "ParadoX Gaming",
+      "r": 72
+    }
+  ]
 }

@@ -489,7 +489,8 @@ const STORES = {
   bermuda: [[39,13.6],[24.8,19.4],[22.3,26.6],[44,27.9],[70.4,27.9],[12.6,33.9],[30.9,35.6],[45.3,44.5],[76,50.7],[93.1,51.6],[57.7,51.9],[19.8,52.4],[33.1,61.6],[45.2,68],[13,72.1],[55.3,73.6],[86.7,78],[49.8,86.3]],
   purgatorio: [[49.4,11.1],[62,11.9],[28.4,22.2],[57.1,22.4],[39,27.2],[85.7,35.3],[67.5,41.2],[27.5,43.1],[84.9,57.1],[50.8,58],[10.5,61.2],[72.5,64.3],[26.9,73.7],[18.7,75.5],[44.4,76.4],[67.9,81.8]]
 };
-const FIGHT_RANGE = 8; // % do mapa: quanto maior, mais longe os times brigam
+const FIGHT_RANGE = 4; // % do mapa: quanto maior, mais longe os times brigam
+const KILL_RANGE = 12; // % do mapa: distância máxima de uma kill (se ninguém estiver perto, briga o par mais próximo)
 // Loot: cair dentro de uma cidade (perto da loja dela) deixa o time mais forte na queda.
 const LOOT_RINGS = [4, 7, 11], LOOT_BONUS = .07; // até 4% da loja = nível 3, até 7% = 2, até 11% = 1; +7% de força por nível
 const lootLevel = (stores, p) => { const d = Math.min(Infinity, ...stores.map(([x, y]) => Math.hypot(x - p.x, y - p.y))); return d <= LOOT_RINGS[0] ? 3 : d <= LOOT_RINGS[1] ? 2 : d <= LOOT_RINGS[2] ? 1 : 0; };
@@ -539,7 +540,7 @@ function queda(r, c) {
     return { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k };
   }
   // Peso de briga: times perto se enfrentam muito mais (quem está do outro lado do mapa quase nunca).
-  const near = (a, b) => { const p = posAt(a), q = posAt(b); return Math.exp(-Math.hypot(p.x - q.x, p.y - q.y) / FIGHT_RANGE) + .01; };
+  const dist = (a, b) => { const p = posAt(a), q = posAt(b); return Math.hypot(p.x - q.x, p.y - q.y); };
   function storeNear(team) {
     const at = posAt(team);
     let best = null, dist = Infinity;
@@ -557,12 +558,12 @@ function queda(r, c) {
     for (const player of team.up) playerStats(c, team.t, player);
   }
   // Derruba um jogador da vítima; se o esquadrão acabar, ele sai da queda.
-  function knock(victim, attacker) {
+  function knock(victim, attacker, d) {
     const player = victim.up.splice(Math.floor(Math.random() * victim.up.length), 1)[0];
     const shooter = R(attacker.up);
     if (!weapons.has(shooter)) weapons.set(shooter, R(BR_WEAPONS));
     victim.down.push({ player, attacker: attacker.t.id, stats: playerStats(c, attacker.t, shooter) });
-    ev.push({ t: "k", kLogo:attacker.t.logo, vLogo:victim.t.logo, kt: attacker.t.id, kp: shooter.n, kpFictional: shooter.fictional, vt: victim.t.id, vp: player.n, vpFictional: player.fictional, weapon: weapons.get(shooter) });
+    ev.push({ t: "k", kLogo:attacker.t.logo, vLogo:victim.t.logo, kt: attacker.t.id, kp: shooter.n, kpFictional: shooter.fictional, vt: victim.t.id, vp: player.n, vpFictional: player.fictional, weapon: weapons.get(shooter), d: d == null ? undefined : Math.round(d * 10) / 10 });
     if (!victim.up.length) {
       for (const down of victim.down) {
         kills[down.attacker]++;
@@ -598,11 +599,17 @@ function queda(r, c) {
       playerStats(c, rescue.t, helper).revives++;
       ev.push({ t: "revive", team: rescue.t.id, helper: helper.n, helperFictional: helper.fictional, player: player.n, playerFictional: player.fictional, store });
     }
-    const weakest = alive.slice().sort((a, b) => a.power - b.power).slice(0, 2);
-    const victim = Math.random() < .72 ? weakest[0] : weakest[1];
-    const opponents = alive.filter(x => x !== victim), weight = x => x.power * x.up.length * near(victim, x);
-    let roll = Math.random() * opponents.reduce((sum, x) => sum + weight(x), 0);
-    knock(victim, opponents.find(x => (roll -= weight(x)) < 0) || opponents[0]);
+    // Escolhe quem derruba quem entre os pares que estão perto (até KILL_RANGE).
+    // O time mais fraco ainda tende a cair primeiro, e o mais forte/mais perto tende a atirar.
+    const byPower = alive.slice().sort((a, b) => a.power - b.power), frailty = x => [1, .4][byPower.indexOf(x)] ?? .08;
+    const pairs = [];
+    for (const v of alive) for (const a of alive) if (a !== v) pairs.push({ v, a, d: dist(v, a) });
+    const weight = p => p.d > KILL_RANGE ? 0 : frailty(p.v) * p.a.power * p.a.up.length * Math.exp(-p.d / FIGHT_RANGE);
+    const total = pairs.reduce((sum, p) => sum + weight(p), 0);
+    let pick;
+    if (total > 0) { let roll = Math.random() * total; pick = pairs.find(p => (roll -= weight(p)) < 0) || pairs[0]; }
+    else { const close = pairs.reduce((m, p) => p.d < m.d ? p : m); pick = close.v.power <= close.a.power ? close : { v: close.a, a: close.v, d: close.d }; }
+    knock(pick.v, pick.a, pick.d);
   }
   const w = alive[0].t; pl[w.id] = 1;
   const rush = c.fmt == "cr" && c.T[w.id].act > 0; // só vence quem ativou em uma queda anterior
