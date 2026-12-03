@@ -33,7 +33,9 @@ button.go{background:var(--y);color:#14110d;border-color:var(--y);font-weight:90
 .cust{display:flex;gap:12px;align-items:stretch;justify-content:center;padding-top:12px;margin-top:4px;border-top:1px solid var(--ln)}
 .cust input{width:min(160px,50%);min-width:0}.cust button{min-height:44px}
 @media(max-width:480px){.bids{column-gap:10px}.bids button{padding-inline:10px}.cust{gap:10px}}
-.tm{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--ln)}.tm .tl{width:28px;height:28px}.tm>span:last-child{margin-left:auto;color:var(--yt);font-weight:700}.tm.me{color:var(--yt)}
+.tm{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--ln)}
+.tm>small,.tm>span:last-child{white-space:nowrap;flex:none}.room-badges{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px;min-width:0;vertical-align:middle;margin-inline-start:4px}.room-badges .ft-special-badge{margin:0;white-space:nowrap;padding:2px 8px;font-size:.72rem;line-height:1.4}
+.room-chip{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;padding:2px 9px;border-radius:999px;font-size:.72rem;font-weight:800;line-height:1.4;letter-spacing:.02em}.room-chip.role{background:linear-gradient(180deg,#ffd84a,#e0a800);color:#1a1404;border:1px solid #ffe27a;box-shadow:0 0 8px rgba(247,198,26,.35)}.room-chip.team{background:var(--b2);color:var(--w);border:1px solid var(--y)}.room-chip img{width:15px;height:15px;object-fit:contain;flex:none}.tm .tl{width:28px;height:28px}.tm>span:last-child{margin-left:auto;color:var(--yt);font-weight:700}.tm.me{color:var(--yt)}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:8px;margin-top:6px}.tile>div:nth-child(2){min-width:0;flex:1}.tile b{white-space:nowrap;overflow:hidden}
 .tile{display:flex;gap:8px;align-items:center;background:var(--b2);border-radius:6px;padding:6px;border:2px solid transparent}.tile .ph{width:48px;height:48px}.tile b{font-size:14px}.tile .rt{font-size:18px}
 .tile[data-i]{cursor:pointer}.tile[data-i]:hover{border-color:var(--y)}.tile.sel{border-color:var(--p);box-shadow:0 0 12px var(--p)}.tile.empty{opacity:.4;border:2px dashed var(--ln)}
@@ -1412,7 +1414,8 @@ function roomBadges(person){
  const label=document.createElement("span");
  label.textContent=(badge?.futuryRole||"Membro").toUpperCase()+" FUTURY";
  if(person?.futury)label.className="ft-special-badge";
- return (person?.futury?label.outerHTML:"")+roles.map(role=>`<span class="ft-special-badge">${role}</span>`).join("")+teams.map(([team,src])=>`<span class="ft-special-badge"><img class="ft-badge" src="${src}" alt=""> Analista · ${team}</span>`).join("");
+ const html=(person?.futury?label.outerHTML:"")+roles.map(role=>`<span class="room-chip role">${role}</span>`).join("")+teams.map(([team,src])=>`<span class="room-chip team" title="Analista · ${team}"><img src="${src}" alt="">${team}</span>`).join("");
+ return html?`<span class="room-badges">${html}</span>`:"";
 }
 function ftApply(data){
  if(data.token){ftToken=data.token;ls.set("ftToken",ftToken)}
