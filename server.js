@@ -625,7 +625,8 @@ const futuryMembers=[
  {nick:"GABINO",role:"Coach",photo:"/futury/GABINO.jpg"},
  {nick:"FIXA",role:"Coach",photo:"/futury/FIXA.jpg"},
  {nick:"BABALU",role:"Jogador",photo:"/futury/BABALU.jpg"},
- {nick:"PAOLLO",role:"CEO",photo:"/futury/PAOLLO.jpg"}
+ {nick:"PAOLLO",role:"CEO",photo:"/futury/PAOLLO.jpg"},
+ {nick:"PSI WESLEY",role:"Psicólogo"}
 ];
 const futuryLimits=new Map();
 setInterval(()=>{for(const [k,v] of futuryLimits)if(v.until<=Date.now())futuryLimits.delete(k)},60000).unref();
