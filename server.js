@@ -158,6 +158,11 @@ const cap = d => Math.min(MAXT,d.teams.length);
 const filled = t => t.p.length + (t.c ? 1 : 0) + (t.a ? 1 : 0);
 const maxBid = t => t.budget - (t.sob ? 0 : 6 - filled(t)); // reserva R$ 1 por vaga que falta
 const elig = (t, i) => i.k == "p" ? t.p.length < 5 : i.k == "c" ? !t.c : !t.a;
+// Carta do time marcada para troca serve para a carta em leilão (jogador por jogador, coach por coach, analista por analista).
+const swapFits = (t, i) => !!t.sob && t.out != null && (i.k == "p" ? Number.isInteger(t.out) && t.out < t.p.length : t.out === i.k && !!t[i.k]);
+const canBid = (t, i) => elig(t, i) || swapFits(t, i);
+// No Multileilão um humano com o time cheio ainda pode marcar uma carta para troca, então a carta espera por ele.
+const mayBid = (r, t, i) => canBid(t, i) || (!!r.sob && !!t.sid && (i.k == "p" ? t.p.length > 0 : !!t[i.k]));
 const bonus = (t, p) => p.k == "p" && p.team && ((t.c && t.c.team == p.team) || (t.a && t.a.team == p.team)) ? 2 : 0; // coach/analista do mesmo time: +2
 const er = (t, p) => p.r + bonus(t, p);
 const str = t => { const members=[...t.p,t.c,t.a].filter(Boolean); return members.reduce((sum,p)=>sum+er(t,p),0)/Math.max(1,members.length); };
@@ -195,7 +200,7 @@ function view(r, m) {
   const o = { futuryTheme, mi: r.members.indexOf(m), code: r.code, st: r.st, host: m.sid == r.host, cfg: r.cfg, spectator: !!m.spectator, nextBudgetBonus: m.nextBudgetBonus || 0, me: m.tid ?? -1, members: r.members.map(x => ({ id: x.sid, name: x.name, futury:memberBadge(x), badges:roomBadges(x), logo: x.logo, host: x.sid == r.host, ready: !!x.ready, spectator: !!x.spectator, connected: io.sockets.sockets.has(x.sid) })) };
   if (r.st == "lobby") { o.chat = r.chat || []; return o; }
   o.chat = (r.chat || []).slice(-40);
-  o.teams = r.teams.map(t => ({ id: t.id, name: t.name, futury:memberBadge(r.members.find(x=>x.sid===t.sid)), badges:roomBadges(r.members.find(x=>x.sid===t.sid)), logo: t.logo, budget: r.cfg.hideMoney && t.id !== m.tid ? null : t.budget, n: filled(t), bot: !t.sid, mb: r.cfg.hideMoney && t.id !== m.tid ? null : maxBid(t), p: t.p.map(p => hp(t, p)), c: hs(t.c), a: hs(t.a), s: r.st == "auction" || hide ? null : +str(t).toFixed(1) }));
+  o.teams = r.teams.map(t => ({ id: t.id, name: t.name, out: t.out ?? null, futury:memberBadge(r.members.find(x=>x.sid===t.sid)), badges:roomBadges(r.members.find(x=>x.sid===t.sid)), logo: t.logo, budget: r.cfg.hideMoney && t.id !== m.tid ? null : t.budget, n: filled(t), bot: !t.sid, mb: r.cfg.hideMoney && t.id !== m.tid ? null : maxBid(t), p: t.p.map(p => hp(t, p)), c: hs(t.c), a: hs(t.a), s: r.st == "auction" || hide ? null : +str(t).toFixed(1) }));
   if (r.st == "auction") {
     const c = r.cur;
     o.cur = c && { it: hs(c.it), bids:r.bidFeed, bid: c.bid, by: c.by ? c.by.id : null, left: Math.max(0, c.end - Date.now()), pass: [...c.pass] };
@@ -258,7 +263,7 @@ function runAuction(r) { clearInterval(r.iv); r.iv = setInterval(() => tick(r), 
 function next(r) {
   while (r.idx < r.queue.length) {
     const it = r.queue[r.idx++];
-    if (r.teams.some(t => elig(t, it) && maxBid(t) >= 1)) { r.cur = { it, bid: 0, by: null, pass: new Set(), end: Date.now() + 10000 }; r.bidFeed = []; return push(r); }
+    if (r.teams.some(t => mayBid(r, t, it) && maxBid(t) >= 1)) { r.cur = { it, bid: 0, by: null, pass: new Set(), end: Date.now() + 10000 }; r.bidFeed = []; return push(r); }
     r.left.push(it);
   }
   clearInterval(r.iv);
@@ -293,7 +298,7 @@ function updatePoll(r, expired = false) {
   r.sob = 1;
   r.teams.forEach(t => t.sob = 1);
   const cards = [...r.left, ...(r.pool || [])];
-  const queue = cards.filter(it => r.teams.some(t => elig(t, it) && t.budget >= 1));
+  const queue = cards.filter(it => r.teams.some(t => (elig(t, it) || t.sid) && t.budget >= 1));
   const queued = new Set(queue);
   Object.assign(r, { queue: sh(queue), left: cards.filter(it => !queued.has(it)), pool: [],
     idx: 0, cur: null, sale: null, tk: 0, st: "auction" });
@@ -311,7 +316,7 @@ function bid(r, t, a) { const c = r.cur; c.bid = a; c.by = t; c.end = Math.max(c
   (r.bidFeed ||= []).push(entry);
   if(r.bidFeed.length>50)r.bidFeed.shift();
   pushBid(r,entry); }
-const done = (r, c) => !r.teams.some(t => t != c.by && elig(t, c.it) && maxBid(t) > c.bid && !c.pass.has(t.id));
+const done = (r, c) => !r.teams.some(t => t != c.by && mayBid(r, t, c.it) && maxBid(t) > c.bid && !c.pass.has(t.id));
 function tick(r) {
   const c = r.cur; if (!c) return;
 
@@ -321,7 +326,15 @@ function tick(r) {
   }
   if (c.end - Date.now() <= 0 || done(r, c)) {
     const { it, bid: p, by } = c; r.cur = null;
-    if (by) { by.budget -= p; it.k == "p" ? by.p.push(it) : by[it.k] = it; r.sale = { id: ++r.sid, n: it.n, to: by.name, p }; }
+    if (by) {
+      by.budget -= p;
+      let gone = null;
+      if (!elig(by, it) && swapFits(by, it)) { // troca: a carta marcada sai e volta para o leilão
+        if (it.k == "p") { gone = by.p[by.out]; by.p[by.out] = it; } else { gone = by[it.k]; by[it.k] = it; }
+        by.out = null; r.queue.push(gone);
+      } else it.k == "p" ? by.p.push(it) : by[it.k] = it;
+      r.sale = { id: ++r.sid, n: it.n, to: by.name, p, out: gone ? gone.n : null };
+    }
     else { r.left.push(it); r.sale = { id: ++r.sid, n: it.n, to: null, p: 0 }; }
     push(r); r.to = setTimeout(() => next(r), 1000);
   }
@@ -467,12 +480,13 @@ function mkBR(r, fmt, q) { // "pc" = pontos corridos (q quedas) | "cr" = Champio
 const BR_MAPS = ["bermuda", "kalahari", "nexterra", "purgatorio", "solara"];
 // Lojas (🛒) de cada mapa, em % da imagem (public/maps/*.webp). Revive só acontece numa loja.
 const STORES = {
-  nexterra: [[65.8,19.5],[45.3,21.3],[35.8,22],[51.7,22.9],[39.5,28.1],[16.6,32],[82.5,35.9],[49.7,37.7],[64.7,45.5],[37.2,46.7],[79.2,47.8],[13.1,51],[54.3,61.5],[39.7,70.5],[73.2,72.8],[20.3,76.2],[57.3,78.9],[39.9,87.7]],
-  solara: [[45.9,13.9],[73.8,16],[63.7,20.1],[26.5,21.2],[80.4,22],[31.6,27.9],[50.2,32.5],[57.4,37.9],[16.9,41.3],[89,41.8],[39.2,42],[29.9,51.6],[59,61.3],[44.8,62.1],[89.2,64],[70.9,68.2],[27.5,76.2],[77,80.9],[84.3,83.1],[53.7,89.3]],
-  kalahari: [[31.5,15.8],[24.8,20.5],[46,22],[65.1,22.2],[73.2,22.9],[57.4,28.7],[83.5,36.1],[28.9,38.6],[46.1,39.1],[61.1,39.1],[80.8,41.5],[48.6,51.5],[81,54.7],[28.7,57],[13.6,58.9],[61.8,64.7],[82.2,76.1],[26.9,78.3],[44.9,80.9]],
-  bermuda: [[39.4,13.9],[25.4,19.6],[23.2,26.5],[44.3,27.9],[70,27.9],[13.6,33.6],[31.5,35.1],[14.6,38.9],[45.5,43.7],[29.4,47.2],[75.4,49.7],[92.2,50.6],[57.7,50.9],[20.7,51.5],[66,53.9],[33.6,60.2],[82.8,61.6],[45.5,66.4],[13.9,70.4],[55.4,71.8],[16.6,75.2],[22.1,76.1],[85.9,76.1],[54.4,79.7],[50,84.2]],
-  purgatorio: [[50.2,12],[62.5,13.1],[29.8,23],[57.7,23.2],[40.1,27.9],[85.7,35.9],[73.5,37.8],[67.9,41.6],[28.9,43.6],[84.8,57],[51.6,58],[12.4,61.1],[72.8,64.1],[28.2,73.2],[20.2,75.1],[45.5,76],[68.3,81.2]]
+  nexterra: [[65.8,19.5],[45.3,21.3],[16.6,32],[82.5,35.9],[49.7,37.7],[64.7,45.5],[37.2,46.7],[79.2,47.8],[13.1,51],[54.3,61.5],[39.7,70.5],[73.2,72.8],[20.3,76.2],[57.3,78.9],[39.9,87.7]],
+  solara: [[45.9,13.9],[63.7,20.1],[80.4,22],[31.6,27.9],[57.4,37.9],[16.9,41.3],[89,41.8],[39.2,42],[29.9,51.6],[59,61.3],[44.8,62.1],[89.2,64],[70.9,68.2],[27.5,76.2],[84.3,83.1],[53.7,89.3]],
+  kalahari: [[24.8,20.5],[46,22],[73.2,22.9],[57.4,28.7],[83.5,36.1],[28.9,38.6],[46.1,39.1],[61.1,39.1],[48.6,51.5],[81,54.7],[28.7,57],[13.6,58.9],[61.8,64.7],[82.2,76.1],[26.9,78.3],[44.9,80.9]],
+  bermuda: [[39.4,13.9],[25.4,19.6],[23.2,26.5],[44.3,27.9],[70,27.9],[13.6,33.6],[31.5,35.1],[45.5,43.7],[75.4,49.7],[92.2,50.6],[57.7,50.9],[20.7,51.5],[33.6,60.2],[45.5,66.4],[13.9,70.4],[55.4,71.8],[85.9,76.1],[50,84.2]],
+  purgatorio: [[50.2,12],[62.5,13.1],[29.8,23],[57.7,23.2],[40.1,27.9],[85.7,35.9],[67.9,41.6],[28.9,43.6],[84.8,57],[51.6,58],[12.4,61.1],[72.8,64.1],[28.2,73.2],[20.2,75.1],[45.5,76],[68.3,81.2]]
 };
+const FIGHT_RANGE = 8; // % do mapa: quanto maior, mais longe os times brigam
 const STORE_REACH = 16; // distância máxima (% do mapa) que o time anda até uma loja para reviver
 const mapFor = n => BR_MAPS[(n - 1) % BR_MAPS.length];
 const CALL_RADIUS = 9; // em % do mapa: times que caem mais perto que isso brigam logo no pouso
@@ -511,10 +525,17 @@ function queda(r, c) {
   const drops = dropsFor(r, c), rots = rotsFor(r, c, drops), zone = { x: 30 + Math.random() * 40, y: 30 + Math.random() * 40 };
   const map = mapFor(n), stores = STORES[map] || [], expected = Math.max(1, r.teams.length * 5);
   // Loja mais próxima de onde o time está agora (queda -> rotação -> safe).
-  function storeNear(team) {
+  // Onde o time está agora: queda -> pontos da rotação -> safe, conforme a partida anda.
+  function posAt(team) {
     const d = drops[team.t.id] || { x: 50, y: 50 }, path = [d, ...(rots[team.t.id] || []), zone];
     const p = Math.min(1, ev.length / expected) * (path.length - 1), i = Math.min(path.length - 2, Math.floor(p)), k = p - i;
-    const a = path[i], b = path[i + 1], at = { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k };
+    const a = path[i], b = path[i + 1];
+    return { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k };
+  }
+  // Peso de briga: times perto se enfrentam muito mais (quem está do outro lado do mapa quase nunca).
+  const near = (a, b) => { const p = posAt(a), q = posAt(b); return Math.exp(-Math.hypot(p.x - q.x, p.y - q.y) / FIGHT_RANGE) + .01; };
+  function storeNear(team) {
+    const at = posAt(team);
     let best = null, dist = Infinity;
     for (const [x, y] of stores) { const dd = Math.hypot(x - at.x, y - at.y); if (dd < dist) { dist = dd; best = { x, y }; } }
     return dist <= STORE_REACH ? best : null;
@@ -572,9 +593,9 @@ function queda(r, c) {
     }
     const weakest = alive.slice().sort((a, b) => a.power - b.power).slice(0, 2);
     const victim = Math.random() < .72 ? weakest[0] : weakest[1];
-    const opponents = alive.filter(x => x !== victim);
-    let roll = Math.random() * opponents.reduce((sum, x) => sum + x.power * x.up.length, 0);
-    knock(victim, opponents.find(x => (roll -= x.power * x.up.length) < 0) || opponents[0]);
+    const opponents = alive.filter(x => x !== victim), weight = x => x.power * x.up.length * near(victim, x);
+    let roll = Math.random() * opponents.reduce((sum, x) => sum + weight(x), 0);
+    knock(victim, opponents.find(x => (roll -= weight(x)) < 0) || opponents[0]);
   }
   const w = alive[0].t; pl[w.id] = 1;
   const rush = c.fmt == "cr" && c.T[w.id].act > 0; // só vence quem ativou em uma queda anterior
@@ -725,7 +746,7 @@ const futuryMembers=[
  ...DATA.laff.players.filter(p=>p.team==="FUTURY").map(p=>({nick:p.n,role:"Jogador",photo:p.photo})),
  ...DATA.laff.coaches.filter(p=>p.team==="FUTURY").map(p=>({nick:p.n,role:"Coach",photo:p.photo})),
  {nick:"BAN",role:"Analista",photo:"/futury/BAN.jpg"},
- {nick:"TN",role:"Analista",photo:"/futury/TN.jpg"},
+ {nick:"TN",role:"Analista",photo:"/futury/TN.png"},
  {nick:"GABINO",role:"Coach",photo:"/futury/GABINO.jpg"},
  {nick:"FIXA",role:"Coach",photo:"/futury/FIXA.jpg"},
  {nick:"BABALU",role:"Jogador",photo:"/futury/BABALU.jpg"},
@@ -978,21 +999,30 @@ io.on("connection", s => {
     const request = payload && typeof payload === "object";
     if (request && !matchesCard(r, payload)) return;
     const amount = Math.floor(+(request ? payload.amount : payload));
-    if (r.st != "auction" || !c || !t || !(amount > c.bid) || amount > maxBid(t) || !elig(t, c.it) || c.by == t || c.pass.has(t.id)) return;
+    if (r.st != "auction" || !c || !t || !(amount > c.bid) || amount > maxBid(t) || !canBid(t, c.it) || c.by == t || c.pass.has(t.id)) return;
     bid(r, t, amount);
   });
   s.on("pass", payload => {
     const x = ctx(); if (!x) return; const { r, m } = x, c = r.cur, t = r.teams[m.tid];
-    if (r.st != "auction" || !c || !t || c.by == t || !elig(t, c.it) || (payload && !matchesCard(r, payload))) return;
+    if (r.st != "auction" || !c || !t || c.by == t || !mayBid(r, t, c.it) || (payload && !matchesCard(r, payload))) return;
     if (c.pass.has(t.id)) return;
     c.pass.add(t.id); pushBid(r);
+  });
+  s.on("sobOut", slot => { // Multileilão: marca (ou desmarca) a carta do time que sai se você ganhar a próxima
+    const x = ctx(); if (!x) return; const { r, m } = x, t = r.teams[m.tid];
+    if (!t || r.st != "auction" || !r.sob) return;
+    if (slot == null || slot === t.out) t.out = null;
+    else if (Number.isInteger(slot) && slot >= 0 && slot < t.p.length) t.out = slot;
+    else if ((slot === "c" || slot === "a") && t[slot]) t.out = slot;
+    else return;
+    push(r);
   });
   s.on("swap", payload => {
     let { i, j } = payload || {}; // troca a posição de dois jogadores do seu time (titulares 0-3, reserva 4)
     const x = ctx(); if (!x) return; const { r, m } = x, t = r.teams[m.tid]; i = +i; j = +j;
     if (!t || !["auction", "squad", "champ"].includes(r.st) || (r.st == "champ" && (r.ch.busy || r.ch.si >= r.ch.S.length))) return;
     if (!(Number.isInteger(i) && Number.isInteger(j) && i >= 0 && j >= 0 && i < t.p.length && j < t.p.length && i != j)) return;
-    [t.p[i], t.p[j]] = [t.p[j], t.p[i]]; t.arr = 1; push(r);
+    [t.p[i], t.p[j]] = [t.p[j], t.p[i]]; t.arr = 1; t.out = null; push(r);
   });
   s.on("postAuctionVote", choice => {
     const x = ctx();

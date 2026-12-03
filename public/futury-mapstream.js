@@ -19,6 +19,8 @@
   const MAX_HP = 200;
   const CALL_RADIUS = 9;    // igual ao servidor
   const MAX_TEAMS = 12;
+  const HEAL_WAIT = 2;      // eventos sem tomar dano antes de começar a curar
+  const HEAL_RATE = 22;     // HP curado por evento (cerca de 5s de partida em 8x)
   const MAX_ROT = 5;        // igual ao servidor: pontos de rotação por time
   // Imagens enviadas pelo usuário (com as lojas 🛒). As coordenadas das lojas vêm do servidor, em % da imagem.
   const MAP_IMAGES = { bermuda: "/maps/bermuda.webp", kalahari: "/maps/kalahari.webp", purgatorio: "/maps/purgatorio.webp", nexterra: "/maps/nexterra.webp", solara: "/maps/solara.webp" };
@@ -60,6 +62,12 @@
 .ms-p .hp{width:24px;height:3px;border-radius:2px;background:rgba(255,255,255,.18);overflow:hidden}.ms-p .hp i{display:block;height:100%;background:#4ade80}
 .ms-p.down .ball{filter:grayscale(1);opacity:.55;border-style:dashed}.ms-p.down .nick{color:#fca5a5}
 .ms-p.dead{opacity:0}
+/* logo da K9 é escura: no mapa fica branca */
+#ftMapstream img[src$="/laff/logos/K9.png"]{filter:brightness(0) invert(1)}
+.ms-p.heal .hp{box-shadow:0 0 0 1px #4ade80,0 0 6px #4ade80}.ms-p.heal .ball::after{content:"+";position:absolute;top:-7px;right:-7px;font:900 11px/1 sans-serif;color:#4ade80;text-shadow:0 0 3px #000}
+.ms-elim{position:absolute;left:50%;top:14%;transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:10px;padding:9px 16px;border-radius:12px;background:linear-gradient(90deg,#7f1d1d,#450a0a);border:1px solid #f87171;box-shadow:0 8px 30px #000a,0 0 18px #ef444466;color:#fff;font-size:14px;white-space:nowrap;animation:msElim .35s ease-out;pointer-events:none}
+.ms-elim[hidden]{display:none}.ms-elim .lg{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:#111;overflow:hidden}.ms-elim .lg img{width:100%;height:100%;object-fit:contain}.ms-elim .pl{font-weight:900;color:#fca5a5}.ms-elim b::before{content:"💀 "}
+@keyframes msElim{from{opacity:0;transform:translate(-50%,-12px) scale(.92)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
 .ms-tabs{display:inline-flex;gap:4px;margin-right:6px;vertical-align:middle}.ms-tabs button{padding:3px 9px;font-size:11px;font-weight:800;border-radius:6px;background:#1a2233;color:#cbd5e1;border:1px solid #334155;cursor:pointer}.ms-tabs button[aria-pressed=true]{background:#0ea5e9;color:#04121f;border-color:#38bdf8}.ms-tabs button:disabled{opacity:.6;cursor:default}.ms-tabs button.ready{background:#16a34a;color:#fff;border-color:#4ade80}.ms-map.rot{cursor:alias}.pick-clock{color:#facc15}
 .ms-drop{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none;z-index:2}
 .ms-drop .ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;border:1px dashed var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
@@ -111,14 +119,14 @@
       <div class="ms-head"><span>MAPSTREAM 2D · Leilão FFWS · ${esc(MAP_LABEL[mapId] || mapId)}</span><span class="${newMode === "live" ? "live" : "plan"}">${newMode === "live" ? "● " + esc(t_("PARTIDA SIMULADA")) + " · " + SPEED + "x" : "● " + esc(t_("ESCOLHA DE QUEDA"))}</span></div>
       <div class="ms-row">
         <div class="ms-side"></div>
-        <div class="ms-map"><img class="bg" alt="" src="${MAP_IMAGES[mapId] || MAP_IMAGES.bermuda}"><div class="ms-stores"></div><div class="ms-zone" hidden></div><svg class="ms-svg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg><div class="ms-layer"></div><div class="ms-ticker"></div><div class="ms-banner" hidden></div></div>
+        <div class="ms-map"><img class="bg" alt="" src="${MAP_IMAGES[mapId] || MAP_IMAGES.bermuda}"><div class="ms-stores"></div><div class="ms-zone" hidden></div><svg class="ms-svg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg><div class="ms-layer"></div><div class="ms-ticker"></div><div class="ms-banner" hidden></div><div class="ms-elim" hidden></div></div>
         <div class="ms-teams"></div>
       </div>
       <div class="ms-help" hidden></div>`;
     view = {
       side: section.querySelector(".ms-side"), map: section.querySelector(".ms-map"), zone: section.querySelector(".ms-zone"),
       svg: section.querySelector(".ms-svg"), layer: section.querySelector(".ms-layer"), ticker: section.querySelector(".ms-ticker"),
-      banner: section.querySelector(".ms-banner"), stores: section.querySelector(".ms-stores"), teams: section.querySelector(".ms-teams"), help: section.querySelector(".ms-help")
+      banner: section.querySelector(".ms-banner"), stores: section.querySelector(".ms-stores"), elim: section.querySelector(".ms-elim"), teams: section.querySelector(".ms-teams"), help: section.querySelector(".ms-help")
     };
     view.map.addEventListener("click", onMapClick);
     view.help.addEventListener("click", e => {
@@ -232,21 +240,26 @@
   const smooth = k => k * k * (3 - 2 * k);
 
   // ---------- partida ao vivo ----------
-  function simulate(s, live, due) {
+  function simulate(s, live, due, tNow = due) {
     const teams = s.teams || [], players = new Map(), callTeams = new Set();
-    for (const t of teams) for (const p of starters(t)) players.set(t.id + "|" + p.n, { team: t.id, n: p.n, hp: MAX_HP, st: "alive" });
+    for (const t of teams) for (const p of starters(t)) players.set(t.id + "|" + p.n, { team: t.id, n: p.n, hp: MAX_HP, st: "alive", hit: -99, healing: false });
     const P = (team, n) => players.get(team + "|" + n);
+    // cura: depois de HEAL_WAIT eventos sem dano, o jogador vivo recupera HP aos poucos
+    const heal = (i, amount) => { for (const p of players.values()) { p.healing = false; if (p.st === "alive" && p.hp < MAX_HP && i - p.hit >= HEAL_WAIT) { p.hp = Math.min(MAX_HP, p.hp + amount); p.healing = true; } } };
     for (let i = 0; i < due; i++) {
+      heal(i, HEAL_RATE);
       const e = live.ev[i], r = seed(s.code, live.n, i);
       if (e.t === "k") {
-        const v = P(e.vt, e.vp); if (v) { v.hp = 0; v.st = "down"; }
-        const k = P(e.kt, e.kp); if (k && k.st === "alive") k.hp = Math.max(1, k.hp - (12 + r % 70));
+        const v = P(e.vt, e.vp); if (v) { v.hp = 0; v.st = "down"; v.hit = i; }
+        const k = P(e.kt, e.kp); if (k && k.st === "alive") { k.hp = Math.max(1, k.hp - (12 + r % 70)); k.hit = i; }
       } else if (e.t === "revive") {
-        const p = P(e.team, e.player); if (p) { p.st = "alive"; p.hp = 50 + r % 60; }
+        const p = P(e.team, e.player); if (p) { p.st = "alive"; p.hp = 50 + r % 60; p.hit = i; }
       } else if (e.t === "out") {
         for (const p of players.values()) if (p.team === e.team) { p.st = "dead"; p.hp = 0; }
       } else if (e.t === "call") e.teams.forEach(id => callTeams.add(id));
     }
+    if (due < live.ev.length) heal(due, Math.round(HEAL_RATE * clamp(tNow - due, 0, 1))); // cura contínua entre um evento e outro
+    for (const p of players.values()) p.hp = Math.round(p.hp);
     return { players, callTeams };
   }
 
@@ -275,7 +288,7 @@
     const total = live.ev.length * live.ms, elapsed = clamp(Date.now() - live.start, 0, total);
     const due = Math.min(live.ev.length, Math.floor(elapsed / live.ms));
     const progress = total ? elapsed / total : 1, ended = due >= live.ev.length;
-    const { players, callTeams } = simulate(s, live, due);
+    const { players, callTeams } = simulate(s, live, due, elapsed / live.ms);
     const teams = s.teams || [], z = live.zone || { x: 50, y: 50 };
     view.map.classList.remove("pick");
     view.help.hidden = true;
@@ -291,12 +304,21 @@
     view.stores.querySelectorAll(".ms-store").forEach((el, i) => { const st = live.stores[i]; el.classList.toggle("hot", hot.has(st[0] + "," + st[1])); });
 
     // jogadores no mapa
-    const pos = new Map();
+    const pos = new Map(), spots = new Map(teams.map((t, idx) => [t.id, teamSpot(t, idx, live, progress, teams.length)]));
+    // Na hora do tiro, quem atira avança em direção ao time da vítima (ninguém mata do outro lado do mapa).
+    const fight = new Map(), tNow = elapsed / live.ms;
+    for (let i = Math.max(0, Math.floor(tNow) - 2); i < Math.min(live.ev.length, Math.floor(tNow) + 2); i++) {
+      const e = live.ev[i]; if (e.t !== "k") continue;
+      const w = clamp(1 - Math.abs(tNow - (i + 1)) / 1.3, 0, 1), to = spots.get(e.vt);
+      if (w > 0 && to && !(fight.get(e.kt + "|" + e.kp)?.w > w)) fight.set(e.kt + "|" + e.kp, { ...to, w: smooth(w) * .7 });
+    }
     teams.forEach((t, idx) => {
-      const spot = teamSpot(t, idx, live, progress, teams.length);
+      const spot = spots.get(t.id);
       starters(t).forEach((p, i) => {
         const key = t.id + "|" + p.n, st = players.get(key);
         let own = playerSpot(spot, live, s, t, p, i, progress, elapsed);
+        const hit = fight.get(key);
+        if (hit) own = { x: own.x + (hit.x - own.x) * hit.w, y: own.y + (hit.y - own.y) * hit.w };
         const go = atStore.get(key);
         if (go) own = { x: own.x + (go.x + go.dx - own.x) * go.w, y: own.y + (go.y - own.y) * go.w };
         const x = clamp(own.x, 2, 98), y = clamp(own.y, 2, 98);
@@ -313,6 +335,7 @@
         el.style.left = x + "%"; el.style.top = y + "%";
         el.classList.toggle("down", st?.st === "down");
         el.classList.toggle("dead", st?.st === "dead");
+        el.classList.toggle("heal", !!st?.healing);
         const bar = el.querySelector(".hp i");
         bar.style.width = (st ? st.hp / MAX_HP * 100 : 0) + "%";
         bar.style.background = hpColor(st?.hp ?? 0);
@@ -339,6 +362,17 @@
       else if (e.t === "out") recent.push(`<div>💀 ${esc(teams[e.team]?.name)} · #${e.place}</div>`);
     }
     setHTML(view.ticker, "ticker", recent.join(""));
+    // aviso de eliminação: fica uns 2s na tela depois que o time cai
+    let elim = null;
+    for (let i = due - 1; i >= 0 && i >= due - 4; i--) {
+      const e = live.ev[i];
+      if (e.t === "out" && elapsed / live.ms - (i + 1) < 3) { elim = e; break; }
+    }
+    view.elim.hidden = !elim || ended;
+    if (elim && !ended) {
+      const t = teams[elim.team];
+      setHTML(view.elim, "elim", `<span class="lg">${logo(t)}</span><span><b>${esc(t?.name || "")}</b> ${esc(t_("foi eliminado"))}</span><span class="pl">#${elim.place}${elim.points != null ? " · +" + elim.points + " pts" : ""}</span>`);
+    }
     const win = ended ? live.ev.find(e => e.t === "b") : null;
     view.banner.hidden = !win;
     if (win) setHTML(view.banner, "banner", `🏆 ${esc(teams[win.team]?.name)} — BOOYAH!`);
@@ -356,7 +390,7 @@
     }).sort((a, b) => a.out - b.out);
     setHTML(view.teams, "teams", `<div class="hd"><span>${esc(t_("Equipes"))}</span><span>${aliveTeams} ${esc(t_("vivas"))} · ${teams.length}</span></div>` + rows.map(({ t, list, up, out }) =>
       `<div class="ms-team${out ? " out" : ""}" style="--c:${color(t.id)}"><div class="top"><span class="lg">${logo(t)}</span><span class="nm">${esc(t.name)}${callTeams.has(t.id) ? " ⚔️" : ""}</span><span class="ct">${up}/${list.length}</span></div>` +
-      list.map(p => `<div class="ms-pl ${p.st}"><span>${esc(p.n)}</span><span class="bar"><i style="width:${p.hp / MAX_HP * 100}%;background:${hpColor(p.hp)}"></i></span><b>${p.st === "down" ? "↓" : p.hp}</b></div>`).join("") + `</div>`).join(""));
+      list.map(p => `<div class="ms-pl ${p.st}"><span>${esc(p.n)}</span><span class="bar"><i style="width:${p.hp / MAX_HP * 100}%;background:${hpColor(p.hp)}"></i></span><b>${p.st === "down" ? "↓" : (p.healing ? "💊" : "") + p.hp}</b></div>`).join("") + `</div>`).join(""));
   }
   const hpColor = hp => hp > 120 ? "#4ade80" : hp > 60 ? "#facc15" : "#f87171";
 
