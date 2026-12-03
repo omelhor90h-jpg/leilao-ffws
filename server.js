@@ -194,14 +194,15 @@ function swapTrade(r, a, i, b, j) {
 
 // ---------- o que cada pessoa enxerga ----------
 function view(r, m) {
-  const hide = r.cfg.hideOver, hp = (t, p) => p && { ...p, r: hide ? null : er(t, p), b: hide ? 0 : bonus(t, p) }, hs = s => s && { ...s, r: hide ? null : s.r }, blind = s => s && { ...s, r: null }, pd = (t, x) => x && (r.cfg.hideMoney && t.id !== m.tid ? { ...x, paid: undefined } : x); // pd: valor pago some se o dinheiro dos outros estiver escondido; carta à venda: over só aparece depois de comprada
+  const hid = t => t.id !== m.tid && !!r.members.find(x => x.sid === t.sid)?.hideMoney; // cada técnico escolhe esconder o próprio saldo
+  const hide = r.cfg.hideOver, hp = (t, p) => p && { ...p, r: hide ? null : er(t, p), b: hide ? 0 : bonus(t, p) }, hs = s => s && { ...s, r: hide ? null : s.r }, blind = s => s && { ...s, r: null }, pd = (t, x) => x && (hid(t) ? { ...x, paid: undefined } : x); // pd: valor pago some se o dinheiro dos outros estiver escondido; carta à venda: over só aparece depois de comprada
   const leader = r.members.find(member => member.sid === r.host);
   const account = futuryAuth.identity(site, leader?.ftToken);
   const futuryTheme = !!account && (account.custom ? account.tag?.toUpperCase() === "FUTURY" : !account.profileTeams?.length);
-  const o = { futuryTheme, mi: r.members.indexOf(m), code: r.code, st: r.st, host: m.sid == r.host, cfg: r.cfg, spectator: !!m.spectator, nextBudgetBonus: m.nextBudgetBonus || 0, me: m.tid ?? -1, members: r.members.map(x => ({ id: x.sid, name: x.name, futury:memberBadge(x), badges:roomBadges(x), logo: x.logo, host: x.sid == r.host, ready: !!x.ready, spectator: !!x.spectator, connected: io.sockets.sockets.has(x.sid) })) };
+  const o = { futuryTheme, mi: r.members.indexOf(m), code: r.code, st: r.st, host: m.sid == r.host, cfg: r.cfg, spectator: !!m.spectator, nextBudgetBonus: m.nextBudgetBonus || 0, me: m.tid ?? -1, members: r.members.map(x => ({ id: x.sid, name: x.name, hideMoney: !!x.hideMoney, futury:memberBadge(x), badges:roomBadges(x), logo: x.logo, host: x.sid == r.host, ready: !!x.ready, spectator: !!x.spectator, connected: io.sockets.sockets.has(x.sid) })) };
   if (r.st == "lobby") { o.chat = r.chat || []; return o; }
   o.chat = (r.chat || []).slice(-40);
-  o.teams = r.teams.map(t => ({ id: t.id, name: t.name, out: t.out ?? null, futury:memberBadge(r.members.find(x=>x.sid===t.sid)), badges:roomBadges(r.members.find(x=>x.sid===t.sid)), logo: t.logo, budget: r.cfg.hideMoney && t.id !== m.tid ? null : t.budget, n: filled(t), bot: !t.sid, mb: r.cfg.hideMoney && t.id !== m.tid ? null : maxBid(t), p: t.p.map(p => pd(t, hp(t, p))), c: pd(t, hs(t.c)), a: pd(t, hs(t.a)), s: r.st == "auction" || hide ? null : +str(t).toFixed(1) }));
+  o.teams = r.teams.map(t => ({ id: t.id, name: t.name, out: t.out ?? null, futury:memberBadge(r.members.find(x=>x.sid===t.sid)), badges:roomBadges(r.members.find(x=>x.sid===t.sid)), logo: t.logo, budget: hid(t) ? null : t.budget, n: filled(t), bot: !t.sid, mb: hid(t) ? null : maxBid(t), p: t.p.map(p => pd(t, hp(t, p))), c: pd(t, hs(t.c)), a: pd(t, hs(t.a)), s: r.st == "auction" || hide ? null : +str(t).toFixed(1) }));
   if (r.st == "auction") {
     const c = r.cur;
     o.cur = c && { it: blind(c.it), bids:r.bidFeed, bid: c.bid, by: c.by ? c.by.id : null, left: Math.max(0, c.end - Date.now()), pass: [...c.pass] };
@@ -983,7 +984,7 @@ io.on("connection", s => {
     const c = mkCode();
     rooms[c] = { code: c, host: s.id, st: "lobby", members: [], cfg: {
       total: Math.max(fmt === "misto" ? 4 : 2, Math.min(cap(DATA[theme]), Math.floor(+total) || 4)),
-      roomName: clean(roomName), mode, fmt, theme, hideMoney: payload?.hideMoney === true, hideOver: false, open: !!open
+      roomName: clean(roomName), mode, fmt, theme, hideMoney: false, hideOver: false, open: !!open
     }, teams: [], offers: [] };
     enter(rooms[c], name);
   });
@@ -1021,13 +1022,13 @@ io.on("connection", s => {
     if (o.mode === "br" || o.mode === "4v4") { r.cfg.mode=o.mode; r.cfg.fmt=o.mode==="br"?"pc":"liga"; }
     if ((r.cfg.mode==="br"?["pc","cr"]:["liga","copa","misto"]).includes(o.fmt)) r.cfg.fmt=o.fmt;
     if (r.cfg.fmt === "misto") r.cfg.total = Math.max(4, r.cfg.total);
-    if (o.hideMoney != null) r.cfg.hideMoney = o.hideMoney === true;
     if (o.hideOver != null) r.cfg.hideOver = !!o.hideOver;
     if (o.open != null) r.cfg.open = !!o.open;
     if (typeof o.theme === "string" && Object.hasOwn(DATA, o.theme) && o.theme != r.cfg.theme && participants(r).length <= cap(DATA[o.theme])) { r.cfg.theme = o.theme; r.cfg.total = Math.min(r.cfg.total,cap(dat(r))); participants(r).forEach(m => { m.logo = null; }); participants(r).forEach(m => { m.logo = freeLogo(r, m); }); }
     push(r);
   });
   s.on("badge", logo => { const x = ctx(); if (!x || x.m.spectator || x.r.st != "lobby") return; const { r, m } = x; if (dat(r).teams.some(t => t.n == logo) && !r.members.some(y => y != m && y.logo == logo)) { m.logo = logo; push(r); } });
+  s.on("hideMoney", v => { const x = ctx(); if (!x || x.m.spectator) return; x.m.hideMoney = v === true; push(x.r); });
   s.on("ready", () => { const x = ctx(); if (!x || x.m.spectator || x.r.st != "lobby") return; x.m.ready = !x.m.ready; push(x.r); });
   s.on("start", force => {
     const r = host(); if (!r || r.st != "lobby") return;
