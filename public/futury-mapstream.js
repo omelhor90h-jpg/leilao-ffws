@@ -20,7 +20,10 @@
   const CALL_RADIUS = 9;    // igual ao servidor
   const MAX_TEAMS = 12;
   const HEAL_WAIT = 2;      // eventos sem tomar dano antes de começar a curar
-  const HEAL_RATE = 22;     // HP curado por evento (cerca de 5s de partida em 6x)
+  const HEAL_RATE = 25;     // HP curado por evento enquanto usa um kit
+  const KIT_HP = 75;        // cada kit cura até 75 de vida
+  const KIT_CHANCE = 12;    // % de chance, a cada evento, de um jogador vivo achar um kit no chão
+  const KIT_MAX = 3;        // kits que cada jogador consegue carregar
   const MAX_ROT = 5;        // igual ao servidor: pontos de rotação por time
   // Imagens enviadas pelo usuário (com as lojas 🛒). As coordenadas das lojas vêm do servidor, em % da imagem.
   const MAP_IMAGES = { bermuda: "/maps/bermuda.webp?v=2", kalahari: "/maps/kalahari.webp?v=2", purgatorio: "/maps/purgatorio.webp?v=2", nexterra: "/maps/nexterra.webp?v=2", solara: "/maps/solara.webp?v=2" };
@@ -72,6 +75,7 @@
 #fd [data-ev]{cursor:pointer;border-radius:6px}#fd [data-ev]:hover{background:#ffffff14}
 .ms-team .loot{font-size:10px;font-weight:900;margin-left:auto;margin-right:6px;white-space:nowrap;opacity:.75}.ms-team .loot.l2{opacity:.9}.ms-team .loot.l3{opacity:1;color:#fde047}.ms-team .loot+.tk{margin-left:0}
 .ms-team .co{font-size:11px;font-weight:900;color:#facc15;margin-right:6px;white-space:nowrap}#ftMapstream .ms-team .top .nm{flex:1;min-width:0}#ftMapstream .ms-team .top .loot,#ftMapstream .ms-team .top .tk{margin-left:0}
+.ms-coins{position:absolute;inset:0;pointer-events:none}.ms-coin{position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff7c2,#facc15 55%,#a16207);box-shadow:0 0 4px #facc15aa}
 .ms-tabs{display:inline-flex;gap:4px;margin-right:6px;vertical-align:middle}.ms-tabs button{padding:3px 9px;font-size:11px;font-weight:800;border-radius:6px;background:#1a2233;color:#cbd5e1;border:1px solid #334155;cursor:pointer}.ms-tabs button[aria-pressed=true]{background:#0ea5e9;color:#04121f;border-color:#38bdf8}.ms-tabs button:disabled{opacity:.6;cursor:default}.ms-tabs button.ready{background:#16a34a;color:#fff;border-color:#4ade80}.ms-map.rot{cursor:alias}.pick-clock{color:#facc15}
 .ms-drop{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none;z-index:2}
 .ms-drop .ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;border:1px dashed var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
@@ -94,7 +98,7 @@
 .ms-team .top .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ms-team .top .ct{font-size:11px;color:rgba(255,255,255,.6);font-variant-numeric:tabular-nums}
 .ms-team .tk{font-size:11px;font-weight:900;color:#fde68a;margin-left:auto;margin-right:8px;white-space:nowrap}.ms-pl .pk{font-size:10px;font-weight:800;color:#fde68a;text-align:right;white-space:nowrap}
-.ms-pl{display:grid;grid-template-columns:minmax(0,1fr) 30px 62px 42px;align-items:center;gap:6px;font-size:10.5px;margin-top:3px}
+.ms-pl{display:grid;grid-template-columns:minmax(0,1fr) 54px 56px 36px;align-items:center;gap:6px;font-size:10.5px;margin-top:3px}
 .ms-pl span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ms-pl .bar{height:5px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}.ms-pl .bar i{display:block;height:100%;transition:width .4s}
 .ms-pl b{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
@@ -124,14 +128,14 @@
       <div class="ms-head"><span>MAPSTREAM 2D · Leilão FFWS · ${esc(MAP_LABEL[mapId] || mapId)}</span><span class="${newMode === "live" ? "live" : "plan"}">${newMode === "live" ? "● " + esc(t_("PARTIDA SIMULADA")) + " · " + SPEED + "x" : "● " + esc(t_("ESCOLHA DE QUEDA"))}</span></div>
       <div class="ms-row">
         <div class="ms-side"></div>
-        <div class="ms-map"><img class="bg" alt="" src="${MAP_IMAGES[mapId] || MAP_IMAGES.bermuda}"><div class="ms-stores"></div><div class="ms-zone" hidden></div><svg class="ms-svg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg><div class="ms-layer"></div><div class="ms-ticker"></div><div class="ms-banner" hidden></div><div class="ms-elim" hidden></div></div>
+        <div class="ms-map"><img class="bg" alt="" src="${MAP_IMAGES[mapId] || MAP_IMAGES.bermuda}"><div class="ms-coins"></div><div class="ms-stores"></div><div class="ms-zone" hidden></div><svg class="ms-svg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg><div class="ms-layer"></div><div class="ms-ticker"></div><div class="ms-banner" hidden></div><div class="ms-elim" hidden></div></div>
         <div class="ms-teams"></div>
       </div>
       <div class="ms-help" hidden></div>`;
     view = {
       side: section.querySelector(".ms-side"), map: section.querySelector(".ms-map"), zone: section.querySelector(".ms-zone"),
       svg: section.querySelector(".ms-svg"), layer: section.querySelector(".ms-layer"), ticker: section.querySelector(".ms-ticker"),
-      banner: section.querySelector(".ms-banner"), stores: section.querySelector(".ms-stores"), elim: section.querySelector(".ms-elim"), teams: section.querySelector(".ms-teams"), help: section.querySelector(".ms-help")
+      banner: section.querySelector(".ms-banner"), stores: section.querySelector(".ms-stores"), coins: section.querySelector(".ms-coins"), elim: section.querySelector(".ms-elim"), teams: section.querySelector(".ms-teams"), help: section.querySelector(".ms-help")
     };
     view.map.addEventListener("click", onMapClick);
     view.help.addEventListener("click", e => {
@@ -198,6 +202,7 @@
     view.map.classList.toggle("rot", picking && pickMode === "rot");
     view.zone.hidden = true; view.ticker.innerHTML = "";
     drawStores(c.nextStores);
+    drawCoins(c.nextCoins, null);
     view.svg.innerHTML = `<defs>${teams.map(t => `<marker id="msArr${t.id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${color(t.id)}"/></marker>`).join("")}</defs>` +
       teams.filter(t => drops[t.id] && rots[t.id]?.length).map(t => { const path = [drops[t.id], ...rots[t.id]];
         return path.slice(1).map((b, i) => `<line x1="${path[i].x}" y1="${path[i].y}" x2="${b.x}" y2="${b.y}" stroke="${color(t.id)}" stroke-width=".55" stroke-dasharray="1.6 1" marker-end="url(#msArr${t.id})"/>`).join(""); }).join("") +
@@ -208,7 +213,7 @@
     }).join(""));
     const chosen = teams.filter(t => drops[t.id]).length;
     const rotated = teams.filter(t => rots[t.id]?.length).length, ready = c.ready || {}, myRot = rots[s.me] || [];
-    setHTML(view.side, "side", `<span class="k">${esc(t_("PRÓXIMA QUEDA"))}</span><span class="v">${esc(MAP_LABEL[c.nextMap] || c.nextMap)}</span>${c.pick ? `<span class="k">${esc(t_("ESCOLHA"))}</span><span class="v pick-clock">${Math.ceil(left / 1000)}s</span>` : ""}<small>📍 ${esc(t_("{0} de {1} times escolheram", chosen, teams.length))}</small><small>🧭 ${esc(t_("{0} de {1} rotações", rotated, teams.length))}</small><small>${esc(t_("Quem não escolher cai em um lugar aleatório."))}</small><small>💰 ${esc(t_("Cair dentro de uma cidade (perto da loja) dá loot melhor e deixa o time mais forte."))}</small>${myDrop ? `<small>${esc(t_("Seu loot"))}: <b>${esc(t_(["Nenhum", "Baixo", "Médio", "Alto"][lootLevel(c.nextStores, myDrop)]))}</b></small>` : ""}`);
+    setHTML(view.side, "side", `<span class="k">${esc(t_("PRÓXIMA QUEDA"))}</span><span class="v">${esc(MAP_LABEL[c.nextMap] || c.nextMap)}</span>${c.pick ? `<span class="k">${esc(t_("ESCOLHA"))}</span><span class="v pick-clock">${Math.ceil(left / 1000)}s</span>` : ""}<small>📍 ${esc(t_("{0} de {1} times escolheram", chosen, teams.length))}</small><small>🧭 ${esc(t_("{0} de {1} rotações", rotated, teams.length))}</small><small>${esc(t_("Quem não escolher cai em um lugar aleatório."))}</small><small>💰 ${esc(t_("Cair dentro de uma cidade (perto da loja) dá loot melhor e deixa o time mais forte."))}</small><small>🪙 ${esc(t_("Passe perto das moedas para pegar. Reviver custa 4 moedas e só dá perto de uma loja."))}</small>${myDrop ? `<small>${esc(t_("Seu loot"))}: <b>${esc(t_(["Nenhum", "Baixo", "Médio", "Alto"][lootLevel(c.nextStores, myDrop)]))}</b></small>` : ""}`);
     setHTML(view.teams, "teams", `<div class="hd"><span>${esc(t_("Equipes"))}</span><span>${teams.length}</span></div>` + teams.map(t =>
       `<div class="ms-team" style="--c:${color(t.id)}"><div class="top"><span class="lg">${logo(t)}</span><span class="nm">${esc(t.name)}</span>${lootTag(lootLevel(c.nextStores, drops[t.id]))}<span class="ct">${drops[t.id] ? (hot.has(t.id) ? "⚔️" : "📍") : "—"}${rots[t.id]?.length ? "🧭" + rots[t.id].length : ""}${ready[t.id] ? " ✅" : ""}</span></div></div>`).join(""));
     view.help.hidden = false;
@@ -251,11 +256,19 @@
   // ---------- partida ao vivo ----------
   function simulate(s, live, due, tNow = due) {
     const teams = s.teams || [], players = new Map(), callTeams = new Set();
-    for (const t of teams) for (const p of starters(t)) players.set(t.id + "|" + p.n, { team: t.id, n: p.n, hp: MAX_HP, st: "alive", hit: -99, healing: false, kills: 0 });
+    for (const t of teams) for (const p of starters(t)) players.set(t.id + "|" + p.n, { team: t.id, n: p.n, hp: MAX_HP, st: "alive", hit: -99, healing: false, kills: 0, kits: 0, kit: 0 });
     const P = (team, n) => players.get(team + "|" + n);
-    // cura: depois de HEAL_WAIT eventos sem dano, o jogador vivo recupera HP aos poucos
-    const heal = (i, amount) => { for (const p of players.values()) { p.healing = false; if (p.st === "alive" && p.hp < MAX_HP && i - p.hit >= HEAL_WAIT) { p.hp = Math.min(MAX_HP, p.hp + amount); p.healing = true; } } };
+    // cura só com kit achado no chão: depois de HEAL_WAIT eventos sem dano, quem tem kit usa e recupera a vida aos poucos
+    const heal = (i, rate) => { for (const p of players.values()) {
+      p.healing = false;
+      if (p.st !== "alive" || p.hp >= MAX_HP || i - p.hit < HEAL_WAIT) continue;
+      if (!p.kit && p.kits) { p.kits--; p.kit = KIT_HP; }
+      if (!p.kit) continue;
+      const add = Math.min(p.kit, rate, MAX_HP - p.hp); p.hp += add; p.kit -= add; p.healing = add > 0;
+    } };
+    const findKits = i => { for (const p of players.values()) if (p.st === "alive" && p.kits < KIT_MAX && seed(s.code, live.n, i, p.team, p.n, "kit") % 100 < KIT_CHANCE) p.kits++; };
     for (let i = 0; i < due; i++) {
+      findKits(i);
       heal(i, HEAL_RATE);
       const e = live.ev[i], r = seed(s.code, live.n, i);
       if (e.t === "k") {
@@ -268,7 +281,7 @@
         for (const p of players.values()) if (p.team === e.team) { p.st = "dead"; p.hp = 0; }
       } else if (e.t === "call") e.teams.forEach(id => callTeams.add(id));
     }
-    if (due < live.ev.length) heal(due, Math.round(HEAL_RATE * clamp(tNow - due, 0, 1))); // cura contínua entre um evento e outro
+    if (due < live.ev.length) heal(due, Math.round(HEAL_RATE * clamp(tNow - due, 0, 1))); // cura contínua entre um evento e outro (só com kit)
     for (const p of players.values()) p.hp = Math.round(p.hp);
     return { players, callTeams };
   }
@@ -320,6 +333,7 @@
 
     // lojas e revive na loja
     drawStores(live.stores);
+    drawCoins(live.coins, new Set((live.pickups || []).filter(([i]) => i <= due).map(([, , k]) => k)));
     const { out: atStore, hot } = storeOverrides(live, elapsed / live.ms);
     view.stores.querySelectorAll(".ms-store").forEach((el, i) => { const st = live.stores[i]; el.classList.toggle("hot", hot.has(st[0] + "," + st[1])); });
 
@@ -418,14 +432,21 @@
     }).sort((a, b) => a.out - b.out);
     setHTML(view.teams, "teams", `<div class="hd"><span>${esc(t_("Equipes"))}</span><span>${aliveTeams} ${esc(t_("vivas"))} · ${teams.length}</span></div>` + rows.map(({ t, list, up, out, kills, coins }) =>
       `<div class="ms-team${out ? " out" : ""}" style="--c:${color(t.id)}"><div class="top"><span class="lg">${logo(t)}</span><span class="nm">${esc(t.name)}${callTeams.has(t.id) ? " ⚔️" : ""}</span>${lootTag(live.loot?.[t.id])}<span class="co" title="${esc(t_("Moedas (4 para reviver na loja)"))}">🪙 ${coins}</span><span class="tk" title="${esc(t_("Abates"))}">🎯 ${kills}</span><span class="ct">${up}/${list.length}</span></div>` +
-      list.map(p => `<div class="ms-pl ${p.st}"><span>${esc(p.n)}</span><span class="pk" title="${esc(t_("Abates"))}">${p.kills ? "🎯" + p.kills : ""}</span><span class="bar"><i style="width:${p.hp / MAX_HP * 100}%;background:${hpColor(p.hp)}"></i></span><b>${p.st === "down" ? "↓" : p.hp}</b></div>`).join("") + `</div>`).join(""));
+      list.map(p => `<div class="ms-pl ${p.st}"><span>${esc(p.n)}</span><span class="pk" title="${esc(t_("Abates"))} · ${esc(t_("Kits"))}: ${p.kits}">${p.kills ? "🎯" + p.kills : ""}${p.kits && p.st !== "dead" ? " 🩹" + p.kits : ""}</span><span class="bar"><i style="width:${p.hp / MAX_HP * 100}%;background:${hpColor(p.hp)}"></i></span><b>${p.st === "down" ? "↓" : p.hp}</b></div>`).join("") + `</div>`).join(""));
   }
   // moedas: começa com o nível do loot, +1 por derrubada, -4 por revive (mesma conta do servidor)
   const REVIVE_COST = 4;
+  // moedas pegas no chão até agora, menos 4 por revive (mesma conta do servidor)
   function coinsAt(live, team, due) {
-    let n = live.loot?.[team] || 0;
-    for (let i = 0; i < due; i++) { const e = live.ev[i]; if (e.t === "k" && e.kt === team) n++; else if (e.t === "revive" && e.team === team) n -= REVIVE_COST; }
+    let n = (live.pickups || []).filter(([i, t]) => t === team && i <= due).length;
+    for (let i = 0; i < due; i++) { const e = live.ev[i]; if (e.t === "revive" && e.team === team) n -= REVIVE_COST; }
     return Math.max(0, n);
+  }
+  function drawCoins(list, gone) {
+    const key = JSON.stringify(list || []) + "|" + [...(gone || [])].join(",");
+    if (view.coins.dataset.key === key) return;
+    view.coins.dataset.key = key;
+    view.coins.innerHTML = (list || []).map(([x, y], i) => gone?.has(i) ? "" : `<span class="ms-coin" style="left:${x}%;top:${y}%"></span>`).join("");
   }
   const hpColor = hp => hp > 120 ? "#4ade80" : hp > 60 ? "#facc15" : "#f87171";
 

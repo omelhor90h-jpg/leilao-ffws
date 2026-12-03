@@ -220,7 +220,7 @@ function view(r, m) {
     };
     o.offers = r.offers.map(f => ({ id: f.id, from: f.from, to: f.to, give: find(f.from, f.gid), want: find(f.to, f.wid) })).filter(f => (f.from == m.tid || f.to == m.tid) && f.give && f.want);
   }
-  if (r.st == "champ") { const c = r.ch; o.ch = { mode: c.mode || "4v4", q: c.q, auto: c.auto, fmt: c.fmt, gr: c.gr, T: c.T, hist: c.hist, last: c.last, S: c.S.map(s => s.n), si: c.si, champ: c.si >= c.S.length ? champion(r) : null, busy: c.busy, live:c.live?{...c.live,elapsed:Date.now()-c.live.start}:null, drops: c.drops || {}, rots: c.rots || {}, ready: c.ready || {}, pick: c.pick ? { left: Math.max(0, c.pick.until - Date.now()) } : null, nextMap: c.mode === "br" && c.si < c.S.length ? mapFor(c.si + 1) : null, nextStores: c.mode === "br" && c.si < c.S.length ? STORES[mapFor(c.si + 1)] || [] : [] }; if (o.ch.champ != null) o.ch.mvp = mvpRanking(c); }
+  if (r.st == "champ") { const c = r.ch; o.ch = { mode: c.mode || "4v4", q: c.q, auto: c.auto, fmt: c.fmt, gr: c.gr, T: c.T, hist: c.hist, last: c.last, S: c.S.map(s => s.n), si: c.si, champ: c.si >= c.S.length ? champion(r) : null, busy: c.busy, live:c.live?{...c.live,elapsed:Date.now()-c.live.start}:null, drops: c.drops || {}, rots: c.rots || {}, ready: c.ready || {}, pick: c.pick ? { left: Math.max(0, c.pick.until - Date.now()) } : null, nextMap: c.mode === "br" && c.si < c.S.length ? mapFor(c.si + 1) : null, nextStores: c.mode === "br" && c.si < c.S.length ? STORES[mapFor(c.si + 1)] || [] : [], nextCoins: c.mode === "br" && c.si < c.S.length ? COINS[mapFor(c.si + 1)] || [] : [] }; if (o.ch.champ != null) o.ch.mvp = mvpRanking(c); }
   return o;
 }
 function chatAdd(r, entry) { r.chat = [...(r.chat || []), {...entry, time: Date.now()}].slice(-80); }
@@ -489,12 +489,24 @@ const STORES = {
   bermuda: [[39,13.6],[24.8,19.4],[22.3,26.6],[44,27.9],[70.4,27.9],[12.6,33.9],[30.9,35.6],[45.3,44.5],[76,50.7],[93.1,51.6],[57.7,51.9],[19.8,52.4],[33.1,61.6],[45.2,68],[13,72.1],[55.3,73.6],[86.7,78],[49.8,86.3]],
   purgatorio: [[49.4,11.1],[62,11.9],[28.4,22.2],[57.1,22.4],[39,27.2],[85.7,35.3],[67.5,41.2],[27.5,43.1],[84.9,57.1],[50.8,58],[10.5,61.2],[72.5,64.3],[26.9,73.7],[18.7,75.5],[44.4,76.4],[67.9,81.8]]
 };
+// Moedas no chão (marcadores dos mapas "lmoedas", em % da imagem 1000x1000). Quem passa perto pega; cada ponto dá 1 moeda e some.
+const COINS = {
+  solara: [[42.3,10.4],[45,12.9],[39.2,13],[79,15.6],[26.9,18.1],[64.4,18.5],[53,18.7],[74,18.8],[81.6,20.1],[70.7,22.7],[25.5,25],[41,25],[22.5,28.8],[25.3,29.8],[72.2,30.1],[66.7,30.7],[56.8,36.2],[59.4,36.6],[10,37.8],[54,37.8],[26,38.8],[86.9,39.4],[13,41.1],[38,41.4],[70.8,41.6],[88.5,42.3],[82.1,42.6],[85.7,42.6],[35.2,42.8],[13,44.3],[25.2,44.7],[89.7,44.8],[9.7,47.6],[47.5,48.1],[40.6,48.8],[61.8,49.4],[25.1,52.3],[48,57.3],[14.6,59.2],[60.2,59.8],[71.4,60.2],[85.4,60.4],[42,60.9],[57.7,61.4],[56.9,62.3],[66.1,62.4],[43.8,64.9],[88.3,65.6],[93.5,65.9],[41.3,66],[35.7,66.8],[84.9,67.5],[70.5,67.7],[71,70],[30.4,71],[38.6,72.9],[84.6,75.1],[21.5,77.1],[60.3,80.2],[68.2,80.2],[19.2,81.1],[26.4,81.3],[86.4,83.5],[27.5,84.3],[39.9,84.8],[83.2,85.8],[57.2,87.2],[47.9,87.9],[51.8,89.6],[82.8,89.8]],
+  purgatorio: [[43.8,10.8],[30.8,11.7],[50.1,11.7],[62.8,13],[63.4,15.5],[66.1,17.7],[40.1,20.6],[25.5,20.7],[77.5,20.9],[54.5,21.4],[47.2,22.2],[67.5,23.8],[13.5,26.8],[38.7,28],[54,28.5],[25.3,29.1],[85.2,29.5],[69.4,30.2],[46.7,32.5],[12.1,35],[86.9,35.9],[65,36.9],[22.9,37.2],[53.8,37.4],[37.4,38.3],[70.9,38.9],[80.7,39.7],[45,42.4],[25.6,43.6],[69,44.1],[92.2,45.2],[55.1,46.1],[81.1,47.7],[4.1,48],[73.1,50.7],[46.4,51.6],[23.9,52.2],[86.8,54.3],[81,54.5],[14.9,54.8],[64.7,54.8],[7.9,56],[53,56.3],[44.9,57.5],[24.7,59.9],[31.1,60.1],[85.2,61.1],[65.2,61.7],[9.8,61.8],[53.4,61.9],[72.2,63],[61.2,66.8],[82.1,69.8],[28,71.7],[14.7,73.7],[76.1,74.8],[41.2,76],[44.7,77.5],[41.1,79.4],[50.1,80.1],[65,80.7],[67.5,83.2],[71.7,84.3],[46.5,87.7],[59.9,90.5]],
+  bermuda: [[55.7,10.4],[37.3,13.6],[62.8,15.1],[41.4,16.8],[28.5,18.6],[25.8,18.8],[44.2,19.7],[58.9,20.4],[29.4,21.5],[71.5,26],[20.7,26.3],[70.6,27.7],[56,28.3],[47.9,29],[20.2,29.2],[51.9,29.5],[61.9,29.7],[72.5,29.8],[18.5,30.8],[13,33.4],[29.7,34.4],[15,35.1],[12.6,36.7],[31.3,37],[51.7,37.3],[64.8,37.7],[30.3,39.5],[39,40.4],[56.6,41.1],[75.7,41.1],[89.3,41.1],[22.7,42.4],[81.9,43.2],[46.1,44.5],[68.8,45.2],[91.9,46.9],[42.8,47.5],[58.6,48.3],[33.6,48.8],[93,49.8],[68.9,50.6],[23.6,51.1],[90.7,51.1],[75.4,51.5],[42.5,51.7],[54.8,52],[17.7,54.1],[58.6,55.6],[47,56.1],[92.2,56.3],[21.8,56.8],[75.7,57.6],[34.5,59.1],[60.8,59.5],[67.6,62.1],[36.4,63.9],[31.1,64.1],[52.3,66.9],[43.1,67.9],[36.1,69.1],[46.7,69.4],[59,69.5],[23.2,70.2],[95.4,70.5],[42.3,71],[13.3,72],[9.3,72.2],[57.3,73.4],[15.4,74.9],[92.6,75.7],[86.8,79.3],[84.2,80.3],[50,84.7],[47,85.9],[76,86.4],[84.8,86.4],[50,86.7]],
+  kalahari: [[35.2,13.4],[50,17.4],[47.3,18],[22.7,18.6],[77.9,19],[66.9,19.8],[71.1,19.9],[46,20.4],[73.6,20.5],[25.4,20.9],[50.2,21.4],[30.9,26.9],[56.9,28.9],[83.8,34.7],[61.3,36],[28.2,36.6],[80.1,36.9],[86.7,37.5],[31.7,38.2],[25.2,38.7],[44.7,38.8],[59.4,39.9],[82.4,40],[55.9,40.2],[28.2,41.8],[35.4,43.3],[64.6,43.5],[47.7,50.4],[44.1,51.7],[84.5,52.2],[47.8,53],[79.8,53.6],[34.4,53.8],[13.9,54.5],[81.7,55],[15.4,56.5],[12.8,57.5],[24.1,58.3],[80,59.7],[14.5,60.2],[59.3,60.2],[37.3,60.5],[58.6,62.4],[61.4,62.7],[58.1,64.6],[9.8,72.8],[80.2,74.1],[44.2,75.2],[26.9,75.6],[82.7,75.6],[61,76.8],[77,77.4],[24,77.8],[20,78.9],[79.7,78.9],[44.4,79.2],[26.7,81],[43.6,82],[43.8,84.5]],
+  nexterra: [[41.5,16.3],[45.3,17],[70.4,17.1],[46.2,22],[69.4,22],[65.6,22.5],[35.6,22.9],[41.6,22.9],[19.9,23.3],[51.1,25],[71.3,25.1],[88.4,29.2],[45.3,29.3],[13.8,29.9],[61.3,31],[10.6,34.2],[16.9,35.2],[73.5,37.5],[27.5,38.2],[10.8,38.6],[84.5,40.2],[53.5,40.6],[42.1,42.7],[65.9,42.9],[37.2,44],[63.6,44.7],[77.2,46.5],[51.7,46.8],[90.8,47.2],[38.1,47.7],[34.3,47.9],[60.5,48.3],[67.1,49],[24.1,49.2],[72.9,49.2],[81.1,49.2],[36.8,50.5],[9.8,52.7],[46.3,53.4],[16.8,53.5],[74,53.6],[53.6,54.8],[39.4,56.9],[60,57.7],[89.3,59.3],[32.7,60.7],[48.5,61.2],[19.5,63.4],[56.1,64],[12.2,66.8],[36.8,69.1],[28.3,69.5],[69.4,69.9],[18.2,70.1],[82.2,70.5],[42.4,71.4],[74.9,72.1],[37.8,72.2],[62.1,73],[72.3,73.3],[75.9,73.6],[17.1,76.1],[56.3,77.4],[25.3,77.7],[39.6,78],[17.1,78.2],[59.1,78.4],[67.1,78.6],[76,80.8],[58.6,82.2],[31.2,82.8],[54.6,83],[72.8,84.9],[47.8,87.4],[37.3,89],[63.4,89.8]]
+};
+const COIN_REACH = 4;    // % do mapa: distância para pegar uma moeda
+const FORCE_RANGE = 6;   // % do mapa: dois times assim tão perto trocam tiro (ninguém passa direto)...
+const FLEE_CHANCE = .4;  // ...a não ser o time com 1 só jogador de pé, que pode fugir e depois tentar salvar na loja
+const FLEE_REVIVE = .7;  // chance de revive de quem fugiu (o normal é .33), se tiver loja perto e 4 moedas
 const FIGHT_RANGE = 4; // % do mapa: quanto maior, mais longe os times brigam
 const KILL_RANGE = 12; // % do mapa: distância máxima de uma kill (se ninguém estiver perto, briga o par mais próximo)
 // Loot: cair dentro de uma cidade (perto da loja dela) deixa o time mais forte na queda.
 const LOOT_RINGS = [4, 7, 11], LOOT_BONUS = .07; // até 4% da loja = nível 3, até 7% = 2, até 11% = 1; +7% de força por nível
 const lootLevel = (stores, p) => { const d = Math.min(Infinity, ...stores.map(([x, y]) => Math.hypot(x - p.x, y - p.y))); return d <= LOOT_RINGS[0] ? 3 : d <= LOOT_RINGS[1] ? 2 : d <= LOOT_RINGS[2] ? 1 : 0; };
-const REVIVE_COST = 4; // moedas para reviver na loja; o time começa com o nível do loot e ganha 1 por derrubada
+const REVIVE_COST = 4; // moedas para reviver; só dá para reviver perto de uma loja
 const STORE_REACH = 16; // distância máxima (% do mapa) que o time anda até uma loja para reviver
 const mapFor = n => BR_MAPS[(n - 1) % BR_MAPS.length];
 const CALL_RADIUS = 9; // em % do mapa: times que caem mais perto que isso brigam logo no pouso
@@ -548,12 +560,22 @@ function queda(r, c) {
     for (const [x, y] of stores) { const dd = Math.hypot(x - at.x, y - at.y); if (dd < dist) { dist = dd; best = { x, y }; } }
     return dist <= STORE_REACH ? best : null;
   }
+  const coinSpots = COINS[map] || [], taken = new Set(), pickups = [];
+  // pega as moedas do chão perto de onde o time está agora
+  function collect(team) {
+    const at = posAt(team);
+    coinSpots.forEach(([x, y], i) => {
+      if (taken.has(i) || Math.hypot(x - at.x, y - at.y) > COIN_REACH) return;
+      taken.add(i); team.coins++; pickups.push([ev.length, team.t.id, i]);
+    });
+  }
   c.drops = {}; c.rots = {}; c.ready = {};
   const loot = Object.fromEntries(r.teams.map(t => [t.id, lootLevel(stores, drops[t.id])]));
   const alive = r.teams.map(t => ({
     t, power: str(t) * (.8 + Math.random() * .4) * (1 + LOOT_BONUS * loot[t.id]),
-    up: [...t.p.slice(0, 4)], down: [], coins: loot[t.id]
+    up: [...t.p.slice(0, 4)], down: [], coins: 0
   }));
+  for (const team of alive) collect(team); // o que está no lugar da queda
   for (const team of alive) {
     kills[team.t.id] = 0;
     for (const player of team.up) playerStats(c, team.t, player);
@@ -564,7 +586,6 @@ function queda(r, c) {
     const shooter = R(attacker.up);
     if (!weapons.has(shooter)) weapons.set(shooter, R(BR_WEAPONS));
     victim.down.push({ player, attacker: attacker.t.id, stats: playerStats(c, attacker.t, shooter) });
-    attacker.coins++;
     ev.push({ t: "k", kLogo:attacker.t.logo, vLogo:victim.t.logo, kt: attacker.t.id, kp: shooter.n, kpFictional: shooter.fictional, vt: victim.t.id, vp: player.n, vpFictional: player.fictional, weapon: weapons.get(shooter), d: d == null ? undefined : Math.round(d * 10) / 10 });
     if (!victim.up.length) {
       for (const down of victim.down) {
@@ -591,9 +612,13 @@ function queda(r, c) {
     }
   }
   while (alive.length > 1) {
-    const rescue = R(alive.filter(x => x.coins >= REVIVE_COST && x.down.length && x.up.length));
+    for (const team of alive) collect(team);
+    const canSave = alive.filter(x => x.coins >= REVIVE_COST && x.down.length && x.up.length);
+    const rescue = R(canSave.filter(x => x.fled).length ? canSave.filter(x => x.fled) : canSave);
     const store = rescue && storeNear(rescue);
-    if (store && Math.random() < .33) {
+    if (rescue) rescue.fled = false;
+    if (store && Math.random() < (rescue.fledOnce ? FLEE_REVIVE : .33)) {
+      rescue.fledOnce = false;
       const { player } = rescue.down.pop();
       const helper = R(rescue.up);
       rescue.up.push(player);
@@ -607,6 +632,12 @@ function queda(r, c) {
     const pairs = [];
     for (const v of alive) for (const a of alive) if (a !== v) pairs.push({ v, a, d: dist(v, a) });
     const weight = p => p.d > KILL_RANGE ? 0 : frailty(p.v) * p.a.power * p.a.up.length * Math.exp(-p.d / FIGHT_RANGE);
+    // dois times muito perto sempre trocam tiro: se houver algum par assim, a próxima derrubada sai dele
+    // quem está sozinho pode fugir desta troca (não cai agora) e ganha chance maior de salvar na loja
+    const fled = new Set(alive.filter(x => x.up.length === 1 && x.down.length && Math.random() < FLEE_CHANCE));
+    if (fled.size && pairs.some(p => !fled.has(p.v))) { for (let i = pairs.length - 1; i >= 0; i--) if (fled.has(pairs[i].v)) pairs.splice(i, 1); fled.forEach(x => { x.fled = true; x.fledOnce = true; }); }
+    const close = pairs.filter(p => p.d <= FORCE_RANGE);
+    if (close.length) { const keep = new Set(close); for (let i = pairs.length - 1; i >= 0; i--) if (!keep.has(pairs[i])) pairs.splice(i, 1); }
     const total = pairs.reduce((sum, p) => sum + weight(p), 0);
     let pick;
     if (total > 0) { let roll = Math.random() * total; pick = pairs.find(p => (roll -= weight(p)) < 0) || pairs[0]; }
@@ -629,7 +660,7 @@ function queda(r, c) {
     const rank = pl[id], placement = PTS[rank - 1] || 0;
     return { id, rank, placement, kills: kills[id], revives: ev.filter(e => e.t === "revive" && e.team === id).length, points: placement + kills[id] };
   }).sort((a, b) => a.rank - b.rank);
-  return { ev, stats, map, drops, rots, zone, stores, loot };
+  return { ev, stats, map, drops, rots, zone, stores, loot, coins: coinSpots, pickups };
 }
 function champion(r) { const c = r.ch; if (c.mode == "br") return c.fmt == "cr" ? c.win : brRank(c)[0]; const l = c.S[c.S.length - 1].gs; return c.fmt == "liga" ? rank(c, c.gr[0])[0] : c.W[l[l.length - 1].id]; }
 function roundHighlights(events) {
@@ -740,7 +771,7 @@ function runPlay(r) {
     ev.push({ t: "s", a, b, wa: q.wa, wb: q.wb, gs: q.gs, bo: x.bo });
   });
   const ms = 650;
-  c.live={n:s.n,map:result.map,drops:result.drops,rots:result.rots,zone:result.zone,stores:result.stores,loot:result.loot,ev,ms,start:Date.now()}; push(r);
+  c.live={n:s.n,map:result.map,drops:result.drops,rots:result.rots,zone:result.zone,stores:result.stores,loot:result.loot,coins:result.coins,pickups:result.pickups,ev,ms,start:Date.now()}; push(r);
   io.to(r.code).emit("feed", { n: s.n, ev, ms });
   setTimeout(() => {
     if (!rooms[r.code] || r.ch != c) return;
