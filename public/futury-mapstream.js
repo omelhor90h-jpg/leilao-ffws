@@ -89,10 +89,11 @@
 .ms-team .top .lg{width:18px;height:18px;display:grid;place-items:center;flex:none}.ms-team .top .lg img{width:100%;height:100%;object-fit:contain}
 .ms-team .top .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ms-team .top .ct{font-size:11px;color:rgba(255,255,255,.6);font-variant-numeric:tabular-nums}
-.ms-pl{display:grid;grid-template-columns:minmax(0,1fr) 70px 30px;align-items:center;gap:6px;font-size:10.5px;margin-top:3px}
+.ms-team .tk{font-size:11px;font-weight:900;color:#fde68a;margin-left:auto;margin-right:8px;white-space:nowrap}.ms-pl .pk{font-size:10px;font-weight:800;color:#fde68a;text-align:right;white-space:nowrap}
+.ms-pl{display:grid;grid-template-columns:minmax(0,1fr) 30px 62px 42px;align-items:center;gap:6px;font-size:10.5px;margin-top:3px}
 .ms-pl span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ms-pl .bar{height:5px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}.ms-pl .bar i{display:block;height:100%;transition:width .4s}
-.ms-pl b{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.ms-pl b{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
 .ms-pl.down span{color:#fca5a5}.ms-pl.dead{opacity:.45;text-decoration:line-through}
 .ms-help{padding:8px 12px;border-top:1px solid rgba(255,255,255,.08);color:rgba(255,255,255,.7);font-size:12px}
 .ms-help .warn{color:#fca5a5;font-weight:700}
@@ -242,7 +243,7 @@
   // ---------- partida ao vivo ----------
   function simulate(s, live, due, tNow = due) {
     const teams = s.teams || [], players = new Map(), callTeams = new Set();
-    for (const t of teams) for (const p of starters(t)) players.set(t.id + "|" + p.n, { team: t.id, n: p.n, hp: MAX_HP, st: "alive", hit: -99, healing: false });
+    for (const t of teams) for (const p of starters(t)) players.set(t.id + "|" + p.n, { team: t.id, n: p.n, hp: MAX_HP, st: "alive", hit: -99, healing: false, kills: 0 });
     const P = (team, n) => players.get(team + "|" + n);
     // cura: depois de HEAL_WAIT eventos sem dano, o jogador vivo recupera HP aos poucos
     const heal = (i, amount) => { for (const p of players.values()) { p.healing = false; if (p.st === "alive" && p.hp < MAX_HP && i - p.hit >= HEAL_WAIT) { p.hp = Math.min(MAX_HP, p.hp + amount); p.healing = true; } } };
@@ -251,7 +252,8 @@
       const e = live.ev[i], r = seed(s.code, live.n, i);
       if (e.t === "k") {
         const v = P(e.vt, e.vp); if (v) { v.hp = 0; v.st = "down"; v.hit = i; }
-        const k = P(e.kt, e.kp); if (k && k.st === "alive") { k.hp = Math.max(1, k.hp - (12 + r % 70)); k.hit = i; }
+        const k = P(e.kt, e.kp); if (k) k.kills++;
+        if (k && k.st === "alive") { k.hp = Math.max(1, k.hp - (12 + r % 70)); k.hit = i; }
       } else if (e.t === "revive") {
         const p = P(e.team, e.player); if (p) { p.st = "alive"; p.hp = 50 + r % 60; p.hit = i; }
       } else if (e.t === "out") {
@@ -386,11 +388,11 @@
     const rows = teams.map(t => {
       const list = starters(t).map(p => players.get(t.id + "|" + p.n)).filter(Boolean);
       const up = list.filter(p => p.st === "alive").length, out = list.every(p => p.st === "dead");
-      return { t, list, up, out };
+      return { t, list, up, out, kills: list.reduce((n, p) => n + p.kills, 0) };
     }).sort((a, b) => a.out - b.out);
-    setHTML(view.teams, "teams", `<div class="hd"><span>${esc(t_("Equipes"))}</span><span>${aliveTeams} ${esc(t_("vivas"))} · ${teams.length}</span></div>` + rows.map(({ t, list, up, out }) =>
-      `<div class="ms-team${out ? " out" : ""}" style="--c:${color(t.id)}"><div class="top"><span class="lg">${logo(t)}</span><span class="nm">${esc(t.name)}${callTeams.has(t.id) ? " ⚔️" : ""}</span><span class="ct">${up}/${list.length}</span></div>` +
-      list.map(p => `<div class="ms-pl ${p.st}"><span>${esc(p.n)}</span><span class="bar"><i style="width:${p.hp / MAX_HP * 100}%;background:${hpColor(p.hp)}"></i></span><b>${p.st === "down" ? "↓" : (p.healing ? "💊" : "") + p.hp}</b></div>`).join("") + `</div>`).join(""));
+    setHTML(view.teams, "teams", `<div class="hd"><span>${esc(t_("Equipes"))}</span><span>${aliveTeams} ${esc(t_("vivas"))} · ${teams.length}</span></div>` + rows.map(({ t, list, up, out, kills }) =>
+      `<div class="ms-team${out ? " out" : ""}" style="--c:${color(t.id)}"><div class="top"><span class="lg">${logo(t)}</span><span class="nm">${esc(t.name)}${callTeams.has(t.id) ? " ⚔️" : ""}</span><span class="tk" title="${esc(t_("Abates"))}">🎯 ${kills}</span><span class="ct">${up}/${list.length}</span></div>` +
+      list.map(p => `<div class="ms-pl ${p.st}"><span>${esc(p.n)}</span><span class="pk" title="${esc(t_("Abates"))}">${p.kills ? "🎯" + p.kills : ""}</span><span class="bar"><i style="width:${p.hp / MAX_HP * 100}%;background:${hpColor(p.hp)}"></i></span><b>${p.st === "down" ? "↓" : (p.healing ? "💊" : "") + p.hp}</b></div>`).join("") + `</div>`).join(""));
   }
   const hpColor = hp => hp > 120 ? "#4ade80" : hp > 60 ? "#facc15" : "#f87171";
 
