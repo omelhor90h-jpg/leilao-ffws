@@ -494,6 +494,7 @@ const KILL_RANGE = 12; // % do mapa: distância máxima de uma kill (se ninguém
 // Loot: cair dentro de uma cidade (perto da loja dela) deixa o time mais forte na queda.
 const LOOT_RINGS = [4, 7, 11], LOOT_BONUS = .07; // até 4% da loja = nível 3, até 7% = 2, até 11% = 1; +7% de força por nível
 const lootLevel = (stores, p) => { const d = Math.min(Infinity, ...stores.map(([x, y]) => Math.hypot(x - p.x, y - p.y))); return d <= LOOT_RINGS[0] ? 3 : d <= LOOT_RINGS[1] ? 2 : d <= LOOT_RINGS[2] ? 1 : 0; };
+const REVIVE_COST = 4; // moedas para reviver na loja; o time começa com o nível do loot e ganha 1 por derrubada
 const STORE_REACH = 16; // distância máxima (% do mapa) que o time anda até uma loja para reviver
 const mapFor = n => BR_MAPS[(n - 1) % BR_MAPS.length];
 const CALL_RADIUS = 9; // em % do mapa: times que caem mais perto que isso brigam logo no pouso
@@ -551,7 +552,7 @@ function queda(r, c) {
   const loot = Object.fromEntries(r.teams.map(t => [t.id, lootLevel(stores, drops[t.id])]));
   const alive = r.teams.map(t => ({
     t, power: str(t) * (.8 + Math.random() * .4) * (1 + LOOT_BONUS * loot[t.id]),
-    up: [...t.p.slice(0, 4)], down: [], revived: false
+    up: [...t.p.slice(0, 4)], down: [], coins: loot[t.id]
   }));
   for (const team of alive) {
     kills[team.t.id] = 0;
@@ -563,6 +564,7 @@ function queda(r, c) {
     const shooter = R(attacker.up);
     if (!weapons.has(shooter)) weapons.set(shooter, R(BR_WEAPONS));
     victim.down.push({ player, attacker: attacker.t.id, stats: playerStats(c, attacker.t, shooter) });
+    attacker.coins++;
     ev.push({ t: "k", kLogo:attacker.t.logo, vLogo:victim.t.logo, kt: attacker.t.id, kp: shooter.n, kpFictional: shooter.fictional, vt: victim.t.id, vp: player.n, vpFictional: player.fictional, weapon: weapons.get(shooter), d: d == null ? undefined : Math.round(d * 10) / 10 });
     if (!victim.up.length) {
       for (const down of victim.down) {
@@ -589,13 +591,13 @@ function queda(r, c) {
     }
   }
   while (alive.length > 1) {
-    const rescue = R(alive.filter(x => !x.revived && x.down.length && x.up.length));
+    const rescue = R(alive.filter(x => x.coins >= REVIVE_COST && x.down.length && x.up.length));
     const store = rescue && storeNear(rescue);
     if (store && Math.random() < .33) {
       const { player } = rescue.down.pop();
       const helper = R(rescue.up);
       rescue.up.push(player);
-      rescue.revived = true;
+      rescue.coins -= REVIVE_COST;
       playerStats(c, rescue.t, helper).revives++;
       ev.push({ t: "revive", team: rescue.t.id, helper: helper.n, helperFictional: helper.fictional, player: player.n, playerFictional: player.fictional, store });
     }
