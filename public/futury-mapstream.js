@@ -54,7 +54,7 @@
 .ms-map.pick{cursor:crosshair}
 .ms-zone{position:absolute;border-radius:50%;border:2px solid #38bdf8;box-shadow:0 0 0 9999px rgba(3,7,18,.45);transform:translate(-50%,-50%);pointer-events:none;transition:width .6s linear,height .6s linear}
 .ms-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.ms-p{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:1px;transition:left .8s ease,top .8s ease,opacity .5s;pointer-events:none;z-index:2}
+.ms-p{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:1px;transition:left .45s linear,top .45s linear,opacity .5s;pointer-events:none;z-index:2}
 .ms-p .ball{width:22px;height:22px;border-radius:50%;border:2px solid var(--c);background:#111;box-shadow:0 0 7px var(--c);display:grid;place-items:center;overflow:hidden}
 .ms-p .ball img{width:100%;height:100%;object-fit:contain}.ms-p .ball .bd{font-size:7px}
 .ms-p .nick{font-size:8.5px;line-height:1.15;color:#fff;background:rgba(0,0,0,.66);padding:0 4px;border-radius:3px;white-space:nowrap;max-width:70px;overflow:hidden;text-overflow:ellipsis}
@@ -195,7 +195,15 @@
     return { x: d.x + (tx - d.x) * k, y: d.y + (ty - d.y) * k };
   }
   const zoneDiameter = p => 150 - 138 * clamp(p, 0, 1);
-  const OFF = [[-2.6, -2.2], [2.6, -2.2], [-2.6, 2.4], [2.6, 2.4]];
+  // Cada jogador anda por conta própria: tem um lado preferido em volta do time, que muda
+  // com o tempo, e um ritmo próprio para chegar na safe (uns vão na frente, outros atrás).
+  function playerSpot(spot, live, s, t, p, i, progress, elapsed) {
+    const h = seed(s.code, live.n, t.id, p.n);
+    const ang = (h % 360) * Math.PI / 180 + i * 1.7 + Math.sin(elapsed / (2600 + h % 1900) + h) * 1.1;
+    const spread = 3.5 + (h % 50) / 10 * (1 - progress * .5) + Math.sin(elapsed / (3100 + h % 2300) + i) * 2.2;
+    const lag = ((h >> 8) % 100) / 100 - .5; // -0.5..0.5: ritmo próprio
+    return { x: spot.x + Math.cos(ang) * spread + lag * 6 * (1 - progress), y: spot.y + Math.sin(ang) * spread * .9 + lag * 4 * (1 - progress) };
+  }
 
   function renderLive(s, live) {
     const total = live.ev.length * live.ms, elapsed = clamp(Date.now() - live.start, 0, total);
@@ -217,7 +225,8 @@
       const spot = teamSpot(t, idx, live, progress, teams.length);
       starters(t).forEach((p, i) => {
         const key = t.id + "|" + p.n, st = players.get(key);
-        const x = clamp(spot.x + OFF[i][0], 2, 98), y = clamp(spot.y + OFF[i][1], 2, 98);
+        const own = playerSpot(spot, live, s, t, p, i, progress, elapsed);
+        const x = clamp(own.x, 2, 98), y = clamp(own.y, 2, 98);
         pos.set(key, { x, y });
         let el = dots.get(key);
         if (!el) {
