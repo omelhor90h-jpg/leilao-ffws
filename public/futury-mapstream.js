@@ -49,7 +49,7 @@
 .ms-row{display:flex;flex-wrap:wrap}
 .ms-side{flex:1 1 110px;min-width:100px;padding:10px;border-right:1px solid rgba(255,255,255,.08);color:#fff;display:flex;flex-direction:column;gap:6px}
 .ms-side .k{font-size:10px;font-weight:800;color:#38bdf8}.ms-side .v{font-size:22px;font-weight:900;font-variant-numeric:tabular-nums}.ms-side small{color:rgba(255,255,255,.5);font-size:10px}
-.ms-map{flex:3 1 300px;min-width:260px;position:relative;container-type:inline-size;aspect-ratio:1/1;overflow:hidden;background:#05060a;user-select:none}
+.ms-map{flex:3 1 300px;min-width:260px;align-self:flex-start;position:relative;container-type:inline-size;aspect-ratio:1/1;overflow:hidden;background:#05060a;user-select:none}
 .ms-map>img.bg{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover;opacity:.88;pointer-events:none}
 .ms-map.pick{cursor:crosshair}
 .ms-zone{position:absolute;border-radius:50%;border:2px solid #38bdf8;box-shadow:0 0 0 9999px rgba(3,7,18,.45);transform:translate(-50%,-50%);pointer-events:none;transition:width .6s linear,height .6s linear}
@@ -217,7 +217,7 @@
     // safe
     view.zone.hidden = false;
     const dia = zoneDiameter(progress);
-    Object.assign(view.zone.style, { left: z.x + "%", top: z.y + "%", width: dia + "%", height: dia + "%" });
+    Object.assign(view.zone.style, { left: z.x + "%", top: z.y + "%", width: dia + "cqw", height: dia + "cqw" });
 
     // jogadores no mapa
     const pos = new Map();
