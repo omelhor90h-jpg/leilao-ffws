@@ -39,10 +39,6 @@ app.get("/api/data", (q, r) => { // fotos: public/photos/<tema>/{jogadores,coach
   r.send(catalogJson);
 });
 
-const skillCatalog=require("./public/skills.json");
-const defaultSkills=["Alok","Kelly","Andrew","Shiro"];
-const tactics=(t,type)=>(t.skills||defaultSkills).filter(name=>(skillCatalog.active[name]||skillCatalog.passive[name])===type).length;
-const combat=t=>str(t)*(1+.018*tactics(t,"ataque")+.014*tactics(t,"defesa")+.012*tactics(t,"mobilidade")+.012*tactics(t,"cura")+.008*tactics(t,"resgate"));
 const MAPS = ["Bermuda", "Kalahari", "Nexterra", "Solara"], rooms = Object.create(null), MAXT = 12;
 const storeDir = process.env.FFWS_DATA_DIR || path.join(__dirname, "var");
 const storeFile = path.join(storeDir, "site.json");
@@ -191,13 +187,16 @@ function swapTrade(r, a, i, b, j) {
 // ---------- o que cada pessoa enxerga ----------
 function view(r, m) {
   const hide = r.cfg.hideOver, hp = (t, p) => p && { ...p, r: hide ? null : er(t, p), b: hide ? 0 : bonus(t, p) }, hs = s => s && { ...s, r: hide ? null : s.r };
-  const o = { mi: r.members.indexOf(m), code: r.code, st: r.st, host: m.sid == r.host, cfg: r.cfg, spectator: !!m.spectator, nextBudgetBonus: m.nextBudgetBonus || 0, me: m.tid ?? -1, members: r.members.map(x => ({ id: x.sid, name: x.name, futury:memberBadge(x), logo: x.logo, host: x.sid == r.host, ready: !!x.ready, spectator: !!x.spectator, connected: io.sockets.sockets.has(x.sid) })) };
+  const leader = r.members.find(member => member.sid === r.host);
+  const account = futuryAuth.identity(site, leader?.ftToken);
+  const futuryTheme = !!account && (account.custom ? account.tag?.toUpperCase() === "FUTURY" : !account.profileTeams?.length);
+  const o = { futuryTheme, mi: r.members.indexOf(m), code: r.code, st: r.st, host: m.sid == r.host, cfg: r.cfg, spectator: !!m.spectator, nextBudgetBonus: m.nextBudgetBonus || 0, me: m.tid ?? -1, members: r.members.map(x => ({ id: x.sid, name: x.name, futury:memberBadge(x), badges:roomBadges(x), logo: x.logo, host: x.sid == r.host, ready: !!x.ready, spectator: !!x.spectator, connected: io.sockets.sockets.has(x.sid) })) };
   if (r.st == "lobby") { o.chat = r.chat || []; return o; }
   o.chat = (r.chat || []).slice(-40);
-  o.teams = r.teams.map(t => ({ id: t.id, name: t.name, futury:memberBadge(r.members.find(x=>x.sid===t.sid)), logo: t.logo, skills:t.id===m.tid?t.skills:undefined, budget: r.cfg.hideMoney && t.id !== m.tid ? null : t.budget, n: filled(t), bot: !t.sid, mb: r.cfg.hideMoney && t.id !== m.tid ? null : maxBid(t), p: t.p.map(p => hp(t, p)), c: hs(t.c), a: hs(t.a), s: r.st == "auction" || hide ? null : +str(t).toFixed(1) }));
+  o.teams = r.teams.map(t => ({ id: t.id, name: t.name, futury:memberBadge(r.members.find(x=>x.sid===t.sid)), badges:roomBadges(r.members.find(x=>x.sid===t.sid)), logo: t.logo, budget: r.cfg.hideMoney && t.id !== m.tid ? null : t.budget, n: filled(t), bot: !t.sid, mb: r.cfg.hideMoney && t.id !== m.tid ? null : maxBid(t), p: t.p.map(p => hp(t, p)), c: hs(t.c), a: hs(t.a), s: r.st == "auction" || hide ? null : +str(t).toFixed(1) }));
   if (r.st == "auction") {
     const c = r.cur;
-    o.cur = c && { it: hs(c.it), bid: c.bid, by: c.by ? c.by.id : null, left: Math.max(0, c.end - Date.now()), pass: [...c.pass] };
+    o.cur = c && { it: hs(c.it), bids:r.bidFeed, bid: c.bid, by: c.by ? c.by.id : null, left: Math.max(0, c.end - Date.now()), pass: [...c.pass] };
     o.idx = r.idx; o.n = r.queue.length; o.sale = r.sale; o.sob = !!r.sob;
   }
   if (r.st == "sobras") {
@@ -220,9 +219,9 @@ const push = r => r.members.forEach(m => {
   const socket = io.sockets.sockets.get(m.sid);
   if (socket) socket.emit("state", view(r,m));
 });
-function pushBid(r) {
+function pushBid(r, entry) {
   const c = r.cur;
-  const update = { code:r.code, idx:r.idx, sob:!!r.sob, bid:c.bid, by:c.by?.id ?? null, pass:[...c.pass], left:Math.max(0,c.end-Date.now()) };
+  const update = { code:r.code, idx:r.idx, sob:!!r.sob, entry, bid:c.bid, by:c.by?.id ?? null, pass:[...c.pass], left:Math.max(0,c.end-Date.now()) };
   for (const m of r.members) {
     const socket = io.sockets.sockets.get(m.sid);
     if (!socket) continue;
@@ -242,11 +241,11 @@ function startAuction(r) {
   const bots = sh(D.teams.map(t => t.n).filter(n => !used.has(n)));
   r.teams = [...people.map((m, i) => (m.tid = i, { id: i, name: m.name, logo: m.logo, sid: m.sid, bonusBudget: m.nextBudgetBonus || 0 })),
     ...Array.from({ length: N - hum }, (_, i) => ({ id: hum + i, name: bots[i], logo: bots[i], greed: .65 + Math.random() * .7 }))]
-    .map(t => ({ ...t, skills:[...defaultSkills], budget: 100 + (t.bonusBudget || 0), p: [], c: null, a: null }));
+    .map(t => ({ ...t, budget: 100 + (t.bonusBudget || 0), p: [], c: null, a: null }));
   for (const member of people) delete member.nextBudgetBonus;
-  const pl = (k, a, n) => sh(a).slice(0, n).map(x => ({ ...x, k, id: k + x.n + x.team, role: k == "p" ? x.role : k == "c" ? "COACH" : "ANALISTA" }));
+  const pl = (k, a, n) => sh(a).slice(0, n).map(x => ({ ...x, r: Math.min(Math.max(98,x.r), x.r + (k==="p"?(r.ovrProgress?.[JSON.stringify([r.cfg.theme,x.team,x.n])]||0):0)), k, id: k + x.n + x.team, role: k == "p" ? x.role : k == "c" ? "COACH" : "ANALISTA" }));
   r.queue = sh([...pl("p", D.players, N * 7), ...pl("c", D.coaches, Math.min(D.coaches.length, N + 3)), ...pl("a", D.analysts, Math.min(D.analysts.length, N + 3))]);
-  Object.assign(r, { st: "auction", postMode: "trade", postResult: null, poll: null, left: [], idx: 0, cur: null, tk: 0, sob: 0, sale: null, offers: [], oid: 0, sid: 0 });
+  Object.assign(r, { st: "auction", bidFeed: [], postMode: "trade", postResult: null, poll: null, left: [], idx: 0, cur: null, tk: 0, sob: 0, sale: null, offers: [], oid: 0, sid: 0 });
   runAuction(r);
 }
 function runAuction(r) { clearInterval(r.iv); r.iv = setInterval(() => tick(r), 100); next(r); }
@@ -301,7 +300,11 @@ function finishRoster(r, result) {
   r.st = "squad";
   push(r);
 }
-function bid(r, t, a) { const c = r.cur; c.bid = a; c.by = t; c.end = Math.max(c.end, Date.now() + 4000); pushBid(r); }
+function bid(r, t, a) { const c = r.cur; c.bid = a; c.by = t; c.end = Math.max(c.end, Date.now() + 4000);
+  const entry={name:t.name,amount:a,card:c.it.n,fictional:!!c.it.fictional};
+  (r.bidFeed ||= []).push(entry);
+  if(r.bidFeed.length>50)r.bidFeed.shift();
+  pushBid(r,entry); }
 const done = (r, c) => !r.teams.some(t => t != c.by && elig(t, c.it) && maxBid(t) > c.bid && !c.pass.has(t.id));
 function tick(r) {
   const c = r.cur; if (!c) return;
@@ -419,7 +422,7 @@ function series(r, a, b, bo) {
   };
   let wa = 0, wb = 0, ta = 0, tb = 0; const gs = [];
   while (wa < need && wb < need) {
-    const x = (combat(r.teams[a]) - combat(r.teams[b])) / 10 + (Math.random() - .5) * .8, p = 1 / (1 + Math.exp(-x));
+    const x = (str(r.teams[a]) - str(r.teams[b])) / 10 + (Math.random() - .5) * .8, p = 1 / (1 + Math.exp(-x));
     let ra = 0, rb = 0;
     while (ra < 6 && rb < 6) {
       const winner = Math.random() < p ? 0 : 1;
@@ -457,7 +460,7 @@ function mkBR(r, fmt, q) { // "pc" = pontos corridos (q quedas) | "cr" = Champio
 function queda(r, c) {
   const n = c.si + 1, ev = [], pl = {}, kills = {}, weapons = new Map();
   const alive = r.teams.map(t => ({
-    t, power: combat(t) * (.8 + Math.random() * .4),
+    t, power: str(t) * (.8 + Math.random() * .4),
     up: [...t.p.slice(0, 4)], down: [], revived: false
   }));
   for (const team of alive) {
@@ -466,7 +469,7 @@ function queda(r, c) {
   }
   while (alive.length > 1) {
     const rescue = R(alive.filter(x => !x.revived && x.down.length && x.up.length));
-    if (rescue && Math.random() < .33+.06*tactics(rescue.t,"resgate")) {
+    if (rescue && Math.random() < .33) {
       const { player } = rescue.down.pop();
       const helper = R(rescue.up);
       rescue.up.push(player);
@@ -483,7 +486,7 @@ function queda(r, c) {
     const shooter = R(attacker.up);
     if (!weapons.has(shooter)) weapons.set(shooter, R(BR_WEAPONS));
     victim.down.push({ player, attacker: attacker.t.id, stats: playerStats(c, attacker.t, shooter) });
-    ev.push({ t: "k", kt: attacker.t.id, kp: shooter.n, kpFictional: shooter.fictional, vt: victim.t.id, vp: player.n, vpFictional: player.fictional, weapon: weapons.get(shooter) });
+    ev.push({ t: "k", kLogo:attacker.t.logo, vLogo:victim.t.logo, kt: attacker.t.id, kp: shooter.n, kpFictional: shooter.fictional, vt: victim.t.id, vp: player.n, vpFictional: player.fictional, weapon: weapons.get(shooter) });
     if (!victim.up.length) {
       for (const down of victim.down) {
         kills[down.attacker]++;
@@ -491,13 +494,13 @@ function queda(r, c) {
       }
       pl[victim.t.id] = alive.length;
       alive.splice(alive.indexOf(victim), 1);
-      ev.push({ t: "out", team: victim.t.id, place: pl[victim.t.id] });
+      ev.push({ t: "out", team: victim.t.id, place: pl[victim.t.id], points:PTS[pl[victim.t.id]-1]||0, credits:victim.down.map(d=>d.attacker) });
     }
   }
   const w = alive[0].t; pl[w.id] = 1;
   const rush = c.fmt == "cr" && c.T[w.id].act > 0; // só vence quem ativou em uma queda anterior
   r.teams.forEach(t => { const x = c.T[t.id], pp = PTS[pl[t.id] - 1] || 0; x.place += pp; x.p += pp + kills[t.id]; x.k += kills[t.id]; if (pl[t.id] == 1) x.w++; });
-  ev.push({ t: "b", team: w.id });
+  ev.push({ t: "b", team: w.id, points:PTS[0] });
   if (c.fmt == "cr") {
     if (rush) { c.win = w.id; ev.push({ t: "w", team: w.id, q: n }); }
     else {
@@ -510,7 +513,7 @@ function queda(r, c) {
     const rank = pl[id], placement = PTS[rank - 1] || 0;
     return { id, rank, placement, kills: kills[id], revives: ev.filter(e => e.t === "revive" && e.team === id).length, points: placement + kills[id] };
   }).sort((a, b) => a.rank - b.rank);
-  return { ev, stats };
+  return { ev, stats, map:["bermuda","kalahari","nexterra","purgatorio","solara"][(n-1)%5] };
 }
 function champion(r) { const c = r.ch; if (c.mode == "br") return c.fmt == "cr" ? c.win : brRank(c)[0]; const l = c.S[c.S.length - 1].gs; return c.fmt == "liga" ? rank(c, c.gr[0])[0] : c.W[l[l.length - 1].id]; }
 function roundHighlights(events) {
@@ -539,7 +542,7 @@ function awardNextAuctionBonus(r) {
   });
 }
 function recordResults(r,prior,result){
-  const c=r.ch,table={...(site.playerRanking||{})};
+  const c=r.ch,table={...(site.playerRanking||{})}, coaches={...(site.coachRanking||{})};
   const winner=c.si>=c.S.length?champion(r):null;
   const booyah=result.stats?.[0]?.id;
   for(const team of r.teams)for(const [index,p] of team.p.entries()){
@@ -551,14 +554,35 @@ function recordResults(r,prior,result){
     if(team.id===winner)row.titles++;
     table[key]=row;
   }
-  saveSite({...site,playerRanking:table});
+  r.ovrProgress ||= Object.create(null);
+  for (const team of r.teams) {
+    const member=r.members.find(m=>m.tid===team.id&&!m.spectator);
+    let kills=0;
+    for(const p of team.p){
+      const id=team.id+":"+p.id, gain=(c.mvp.get(id)?.kills||0)-(prior.get(id)||0);
+      kills+=gain;
+      if(!p.fictional&&gain>=3){
+        const key=JSON.stringify([r.cfg.theme,p.team,p.n]);
+        r.ovrProgress[key]=Math.min(5,(r.ovrProgress[key]||0)+1);
+        if(p.r<98)p.r++;
+      }
+    }
+    if(!member)continue;
+    const name=member.name;
+    const key=JSON.stringify([name.toLowerCase()]);
+    const row={...(coaches[key]||{name,kills:0,booyahs:0,titles:0})};
+    if(memberBadge(member))row.futury=true;
+    row.kills+=kills;row.booyahs+=Number(team.id===booyah);row.titles+=Number(team.id===winner);coaches[key]=row;
+  }
+  saveSite({...site,playerRanking:table,coachRanking:coaches});
 }
 app.get("/api/futury",(req,res)=>{
   const roster=DATA.laff;
   const select=(cards,k)=>cards.filter(p=>p.team==="FUTURY").map(p=>({...p,k,role:p.role||(k==="c"?"COACH":"ANALISTA")}));
-  res.set("Cache-Control","public, max-age=60").json({players:select(roster.players,"p"),staff:[...select(roster.coaches,"c"),...select(roster.analysts,"a")],stats:Object.values(site.playerRanking||{}).filter(p=>p.theme==="laff"&&p.club==="FUTURY")});
+  res.set("Cache-Control","public, max-age=60").json({players:select(roster.players,"p"),staff:[...select(roster.coaches,"c"),...select(roster.analysts,"a")],stats:Object.values(site.coachRanking||{}).filter(p=>p.futury)});
 });
-app.get("/api/player-ranking",(req,res)=>res.json(Object.values(site.playerRanking||{})));
+app.get("/api/player-ranking",(req,res)=>res.set("Cache-Control","no-store").json(Object.values(site.playerRanking||{})));
+app.get("/api/coach-ranking",(req,res)=>res.set("Cache-Control","no-store").json(Object.values(site.coachRanking||{})));
 function play(r) {
   const c = r.ch; if (c.busy || c.si >= c.S.length) return; c.busy = 1;
   const priorKills=new Map([...c.mvp].map(([id,p])=>[id,p.kills]));
@@ -572,7 +596,7 @@ function play(r) {
     ev.push({ t: "s", a, b, wa: q.wa, wb: q.wb, gs: q.gs, bo: x.bo });
   });
   const ms = 650;
-  c.live={n:s.n,ev,ms,start:Date.now()}; push(r);
+  c.live={n:s.n,map:result.map,ev,ms,start:Date.now()}; push(r);
   io.to(r.code).emit("feed", { n: s.n, ev, ms });
   setTimeout(() => {
     if (!rooms[r.code] || r.ch != c) return;
@@ -588,6 +612,9 @@ function play(r) {
 // ---------- conexões ----------
 const futuryAuth=require("./futury-auth");
 const futuryMembers=[
+ {nick:"DAV",role:"Colaborador",custom:true},
+ {nick:"LUCAS9",role:"Idealizador",custom:true},
+ {nick:"pedroW",role:"Analista",badge:false,profileTeams:["Influence Rage","DUX Invictus"]},
  ...DATA.laff.players.filter(p=>p.team==="FUTURY").map(p=>({nick:p.n,role:"Jogador",photo:p.photo})),
  ...DATA.laff.coaches.filter(p=>p.team==="FUTURY").map(p=>({nick:p.n,role:"Coach",photo:p.photo})),
  {nick:"BAN",role:"Analista",photo:"/futury/BAN.jpg"},
@@ -599,7 +626,13 @@ const futuryMembers=[
 ];
 const futuryLimits=new Map();
 setInterval(()=>{for(const [k,v] of futuryLimits)if(v.until<=Date.now())futuryLimits.delete(k)},60000).unref();
-const memberBadge=m=>!!m&&futuryAuth.identity(site,m.ftToken)?.badge!==false&&!!futuryAuth.identity(site,m.ftToken);
+const roomBadges=m=>{
+  const account=futuryAuth.identity(site,m?.ftToken);
+  if(!account)return null;
+  const {ownerRole,profileTeams,special}=futuryAuth.publicAccount(account);
+  return {ownerRole,profileTeams,special,futuryRole:account.role};
+};
+const memberBadge=m=>!!m&&((account)=>!!account&&!account.custom&&account.badge!==false)(futuryAuth.identity(site,m.ftToken));
 io.on("connection", s => {
   const events = new Map();
   s.use((packet, next) => {
@@ -804,7 +837,7 @@ io.on("connection", s => {
   s.on("chat", value => {
     const x=ctx();if(!x || typeof value!=="string")return;
     const {r,m}=x, msg=value.trim().slice(0,300);if(!msg || Date.now()-(m.lastChat||0)<800)return;
-    m.lastChat=Date.now();chatAdd(r,{name:m.name,logo:m.logo,text:msg,futury:memberBadge(m)});if(r.st==="lobby")push(r);else io.to(r.code).emit("matchChat",r.chat.at(-1));
+    m.lastChat=Date.now();chatAdd(r,{name:m.name,logo:m.logo,text:msg,futury:memberBadge(m),badges:roomBadges(m)});if(r.st==="lobby")push(r);else io.to(r.code).emit("matchChat",r.chat.at(-1));
   });
   s.on("cfg", o => {
     if (!o || typeof o !== "object") return;
@@ -897,11 +930,6 @@ io.on("connection", s => {
     const ok = mode == "br" ? (fmt == "pc" || fmt == "cr") && N >= 2 : fmt == "misto" ? N >= 4 : (fmt == "liga" || fmt == "copa") && N >= 2;
     if (!ok || (mode !== "br" && r.teams.some(t=>t.p.length!==5 || !t.c || !t.a))) return s.emit("err", "format");
     r.ch = mode == "br" ? mkBR(r, fmt, Number.isInteger(+q) && +q>=1 && +q<=24 ? +q : 6) : mkChamp(r, fmt); r.st = "champ"; push(r);
-  });
-  s.on("skills", picks=>{
-    const x=ctx();if(!x||x.m.spectator||!(x.r.st==="squad"||(x.r.st==="champ"&&!x.r.ch.busy&&x.r.ch.si<x.r.ch.S.length)))return;
-    if(!Array.isArray(picks)||picks.length!==4||!picks.every(v=>typeof v==="string")||new Set(picks).size!==4||!Object.hasOwn(skillCatalog.active,picks[0])||!picks.slice(1).every(v=>Object.hasOwn(skillCatalog.passive,v)))return;
-    x.r.teams[x.m.tid].skills=[...picks];push(x.r);
   });
   s.on("play", () => { const r = host(); if (r && r.st == "champ") play(r); });
   s.on("auto", () => { const r = host(); if (r && r.st == "champ") { r.ch.auto = 1; play(r); } });

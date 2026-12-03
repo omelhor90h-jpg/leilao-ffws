@@ -39,11 +39,14 @@
       }
     ],
     "coach": "JOHN79",
-    "analyst": "ANGELO/MT",
+    "analyst": "ANGELO",
     "staffRatings": {
       "coach": 80,
       "analyst": 80
-    }
+    },
+    "extraAnalysts": [
+      "MT"
+    ]
   },
   {
     "name": "FURY UNITED",
@@ -85,11 +88,14 @@
       }
     ],
     "coach": "KING9",
-    "analyst": "JOTAPE/GUINHO",
+    "analyst": "JOTAPE",
     "staffRatings": {
       "coach": 80,
       "analyst": 80
-    }
+    },
+    "extraAnalysts": [
+      "GUINHO"
+    ]
   },
   {
     "name": "SIX EIGHT",
@@ -161,13 +167,6 @@
         "photo": "LAFF-CACHORIN7.png"
       },
       {
-        "name": "SHOTZZXR",
-        "role": "rusher",
-        "photo": "PHOENIX HAWK-SHOTZZXR.png",
-        "r": 80,
-        "reserve": false
-      },
-      {
         "name": "ITZKING",
         "role": "rusher",
         "photo": "PHOENIX HAWK-ITZKING.png",
@@ -183,7 +182,7 @@
       }
     ],
     "coach": "FROIS",
-    "analyst": "VT",
+    "analyst": "VT7",
     "staffRatings": {
       "coach": 80,
       "analyst": 80
@@ -446,7 +445,7 @@
         "reserve": true
       }
     ],
-    "coach": "NINJA",
+    "coach": "NINJA7",
     "analyst": "RK",
     "staffRatings": {
       "coach": 80,
@@ -503,7 +502,17 @@
     "staffRatings": {
       "coach": 80,
       "analyst": 80
-    }
+    },
+    "extraCoaches": [
+      "WILL"
+    ],
+    "extraStaffRatings": {
+      "WILL": 80,
+      "GUI7": 80
+    },
+    "extraAnalysts": [
+      "GUI7"
+    ]
   },
   {
     "name": "A NOVA ORDEM",
@@ -589,9 +598,10 @@
       }
     ],
     "coach": "BRYANK1NG",
-    "analyst": "",
+    "analyst": "CEARA",
     "staffRatings": {
-      "coach": 80
+      "coach": 80,
+      "analyst": 80
     }
   },
   {
@@ -746,6 +756,12 @@
     "staffRatings": {
       "coach": 80,
       "analyst": 80
+    },
+    "extraAnalysts": [
+      "GABRIEL"
+    ],
+    "extraStaffRatings": {
+      "GABRIEL": 80
     }
   },
   {
@@ -820,11 +836,14 @@
       }
     ],
     "coach": "SDZIN",
-    "analyst": "PEDRO/JN",
+    "analyst": "PEDRO",
     "staffRatings": {
       "coach": 80,
       "analyst": 80
-    }
+    },
+    "extraAnalysts": [
+      "JN10"
+    ]
   },
   {
     "name": "TL RISE",
@@ -866,11 +885,14 @@
       }
     ],
     "coach": "VIANA",
-    "analyst": "BRUNIN/MISTER",
+    "analyst": "BRUNIN",
     "staffRatings": {
       "coach": 80,
       "analyst": 80
-    }
+    },
+    "extraAnalysts": [
+      "MISTER"
+    ]
   },
   {
     "name": "RS GAMING",
@@ -959,10 +981,13 @@
       }
     ],
     "coach": "",
-    "analyst": "MESSI/DACRUZ",
+    "analyst": "MESSI",
     "staffRatings": {
       "analyst": 80
-    }
+    },
+    "extraAnalysts": [
+      "DACRUZ"
+    ]
   },
   {
     "name": "ALT F4",

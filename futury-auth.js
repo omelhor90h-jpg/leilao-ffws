@@ -4,7 +4,8 @@ const {randomBytes,createHash}=require("node:crypto");
 const hash=value=>createHash("sha256").update(value).digest("hex");
 const token=()=>randomBytes(32).toString("hex");
 const key=name=>name.normalize("NFC").toLowerCase();
-const publicAccount=a=>({nick:a.nick,role:a.role,photo:a.photo,active:a.active,first:!a.password,last:a.last||null,badge:a.badge!==false});
+const temporary=a=>key(a.nick)==="pedrow"&&a.profileTeams?.length?"CEO":key(a.nick)==="dav"?"Colaborador":key(a.nick)==="lucas9"?"Idealizador":a.custom?a.role:a.nick+"-FT";
+const publicAccount=a=>({nick:a.nick,role:a.role,photo:a.photo,active:a.active,first:!a.password,last:a.last||null,badge:!a.custom&&a.badge!==false,profileTeams:a.profileTeams||[],ownerRole:key(a.nick)==="pedrow"&&a.profileTeams?.length?"CEO":null,special:a.badge!==false&&["dav","lucas9"].includes(key(a.nick))?{role:key(a.nick)==="dav"?"Colaborador":"Idealizador",tag:""}:null});
 module.exports=function install(socket,read,save,members,limited,onIdentity){
   function accounts(){
     return {...Object.fromEntries(members.map(m=>[key(m.nick),{...m,active:false}])),...read().futuryAccounts};
@@ -32,6 +33,17 @@ module.exports=function install(socket,read,save,members,limited,onIdentity){
     return {token:raw,account:publicAccount(a)};
   }
   reply("ftAccounts",()=>({accounts:Object.values(accounts()).map(publicAccount)}),true);
+  reply("ftCreate",({nick,tag,role})=>{
+    if(![nick,tag,role].every(v=>typeof v==="string"))throw Error();
+    nick=nick.trim();tag=tag.trim();role=role.trim();
+    if(!nick||nick.length>18||!role||role.length>32||!/^[a-z0-9_-]{0,18}$/i.test(tag))throw Error();
+    const all=accounts(),id=key(nick);
+    if(Object.hasOwn(all,id)||["__proto__","constructor","prototype"].includes(id))throw Error();
+    const code=token();
+    const account={nick,tag,role,custom:true,badge:true,active:true,activation:hash(code)};
+    all[id]=account;persist(all);
+    return {account:publicAccount(account),code};
+  },true);
   reply("ftAdmin",({nick,action,badge})=>{
     if(typeof nick!=="string")throw Error();
     const all=accounts(),a=all[key(nick)];
@@ -53,7 +65,7 @@ module.exports=function install(socket,read,save,members,limited,onIdentity){
       if(!bcrypt.compareSync(password,a.password))throw Error();
       return session(a,all);
     }
-    if(password!==a.nick+"-FT")throw Error();
+    if(password!==temporary(a))throw Error();
     if(typeof code!=="string"||hash(code)!==a.activation)throw Error();
     if(next==null)return {change:true,account:publicAccount(a)};
     validate(a,next,confirmation);a.password=bcrypt.hashSync(next,10);delete a.activation;a.sessions={};
@@ -70,10 +82,12 @@ module.exports=function install(socket,read,save,members,limited,onIdentity){
   });
 };
 function validate(a,next,confirmation){
-  if(typeof next!=="string"||next!==confirmation||[...next].length<12||Buffer.byteLength(next)>72||next===a.nick+"-FT")throw Error();
+  if(typeof next!=="string"||next!==confirmation||[...next].length<12||Buffer.byteLength(next)>72||next===temporary(a))throw Error();
 }
 module.exports.identity=(site,raw)=>{
   if(!raw)return null;
   const digest=hash(raw);
   return Object.values(site.futuryAccounts||{}).find(a=>a.active&&a.password&&a.sessions?.[digest]>Date.now())||null;
 };
+
+module.exports.publicAccount=publicAccount;

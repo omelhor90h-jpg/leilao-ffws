@@ -1,0 +1,29 @@
+ data/globals.json                      |  74 [32m++++++++++++++++++++++[m[31m-----------[m
+ public/futury/mascote-sem-fundo.png    | Bin [31m0[m -> [32m950254[m bytes
+ public/img/logos/globals/902000034.png | Bin [31m0[m -> [32m91540[m bytes
+ public/img/logos/globals/902000035.png | Bin [31m0[m -> [32m620172[m bytes
+ public/img/logos/globals/902000036.png | Bin [31m0[m -> [32m249572[m bytes
+ public/img/logos/globals/902000037.png | Bin [31m0[m -> [32m294799[m bytes
+ public/img/logos/globals/902000038.png | Bin [31m0[m -> [32m279233[m bytes
+ public/img/logos/globals/902000039.png | Bin [31m0[m -> [32m70264[m bytes
+ public/img/logos/globals/902000040.png | Bin [31m0[m -> [32m205937[m bytes
+ public/img/logos/globals/902000041.png | Bin [31m0[m -> [32m338828[m bytes
+ public/img/logos/globals/902000042.png | Bin [31m0[m -> [32m72903[m bytes
+ public/img/logos/globals/902000043.png | Bin [31m0[m -> [32m119026[m bytes
+ public/img/logos/globals/902000044.png | Bin [31m0[m -> [32m92310[m bytes
+ public/img/logos/globals/902000045.png | Bin [31m0[m -> [32m46821[m bytes
+ public/img/logos/globals/902000046.png | Bin [31m0[m -> [32m50927[m bytes
+ public/img/logos/globals/902000047.png | Bin [31m0[m -> [32m72642[m bytes
+ public/img/logos/globals/902000048.png | Bin [31m0[m -> [32m54630[m bytes
+ public/img/logos/globals/902000049.png | Bin [31m0[m -> [32m65458[m bytes
+ public/img/logos/globals/902000050.png | Bin [31m0[m -> [32m49577[m bytes
+ public/img/logos/globals/902000051.png | Bin [31m0[m -> [32m958161[m bytes
+ public/img/logos/globals/902000052.png | Bin [31m0[m -> [32m261622[m bytes
+ public/img/logos/globals/902000053.png | Bin [31m0[m -> [32m235169[m bytes
+ public/img/logos/globals/902000054.png | Bin [31m0[m -> [32m112165[m bytes
+ public/img/logos/globals/902000055.png | Bin [31m0[m -> [32m52444[m bytes
+ public/img/logos/globals/902000056.png | Bin [31m0[m -> [32m66505[m bytes
+ public/img/logos/globals/902000057.png | Bin [31m0[m -> [32m59905[m bytes
+ public/index.html                      |   9 [32m++[m[31m--[m
+ server.js                              |  29 [32m+++++++++++[m[31m--[m
+ 28 files changed, 80 insertions(+), 32 deletions(-)

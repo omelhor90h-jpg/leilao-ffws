@@ -249,13 +249,6 @@
       "photo": "/laff/photos/LAFF-CACHORIN7.png"
     },
     {
-      "n": "SHOTZZXR",
-      "team": "PHOENIX HAWK",
-      "role": "RUSHER",
-      "r": 80,
-      "photo": "/laff/photos/PHOENIX%20HAWK-SHOTZZXR.png"
-    },
-    {
       "n": "ITZKING",
       "team": "PHOENIX HAWK",
       "role": "RUSHER",
@@ -995,17 +988,20 @@
     {
       "n": "JOHN79",
       "team": "ANTISOCIAL TEAM",
-      "r": 80
+      "r": 80,
+      "photo": "/laff/staff/JOHN79.png"
     },
     {
       "n": "KING9",
       "team": "FURY UNITED",
-      "r": 80
+      "r": 80,
+      "photo": "/laff/staff/KING9.png"
     },
     {
       "n": "REVOADA",
       "team": "SIX EIGHT",
-      "r": 80
+      "r": 80,
+      "photo": "/laff/staff/REVOADA.jpg"
     },
     {
       "n": "FROIS",
@@ -1025,7 +1021,8 @@
     {
       "n": "NINJA",
       "team": "LOOPS",
-      "r": 80
+      "r": 80,
+      "photo": "/laff/staff/LOOPS-NINJA.jpg"
     },
     {
       "n": "NITE",
@@ -1038,19 +1035,21 @@
       "r": 80
     },
     {
-      "n": "NINJA",
+      "n": "NINJA7",
       "team": "CPT VOX ACADEMY",
       "r": 80
     },
     {
       "n": "LZZ",
       "team": "CIVIS",
-      "r": 80
+      "r": 80,
+      "photo": "/laff/staff/LZZ.png"
     },
     {
       "n": "BRYANK1NG",
       "team": "VISION STCZ",
-      "r": 80
+      "r": 80,
+      "photo": "/laff/staff/BRYANK1NG.png"
     },
     {
       "n": "JOÃO",
@@ -1066,17 +1065,20 @@
     {
       "n": "CL7",
       "team": "TET",
-      "r": 80
+      "r": 80,
+      "photo": "/laff/staff/CL7.png"
     },
     {
       "n": "SDZIN",
       "team": "DUX INVICTUS",
-      "r": 80
+      "r": 80,
+      "photo": "/laff/staff/SDZIN.png"
     },
     {
       "n": "VIANA",
       "team": "TL RISE",
-      "r": 80
+      "r": 80,
+      "photo": "/laff/staff/TL-RISE-VIANA.png"
     },
     {
       "n": "MARVZ",
@@ -1092,33 +1094,53 @@
       "n": "WANHEDA",
       "team": "MAZE",
       "r": 80
+    },
+    {
+      "n": "WILL",
+      "team": "CIVIS",
+      "r": 80,
+      "photo": "/laff/staff/WILL.png"
     }
   ],
   "analysts": [
     {
-      "n": "ANGELO/MT",
+      "n": "ANGELO",
       "team": "ANTISOCIAL TEAM",
       "r": 80
     },
     {
-      "n": "JOTAPE/GUINHO",
-      "team": "FURY UNITED",
+      "n": "MT",
+      "team": "ANTISOCIAL TEAM",
       "r": 80
+    },
+    {
+      "n": "JOTAPE",
+      "team": "FURY UNITED",
+      "r": 80,
+      "photo": "/laff/staff/JOTAPE.png"
+    },
+    {
+      "n": "GUINHO",
+      "team": "FURY UNITED",
+      "r": 80,
+      "photo": "/laff/staff/GUINHO.png"
     },
     {
       "n": "ALEMÃO",
       "team": "SIX EIGHT",
-      "r": 80
+      "r": 80,
+      "photo": "/laff/staff/ALEMAO.jpg"
     },
     {
-      "n": "VT",
+      "n": "VT7",
       "team": "PHOENIX HAWK",
       "r": 80
     },
     {
       "n": "VT",
       "team": "KBM! FDS",
-      "r": 80
+      "r": 80,
+      "photo": "/laff/staff/VT.png"
     },
     {
       "n": "C9",
@@ -1133,7 +1155,8 @@
     {
       "n": "URSO",
       "team": "CIVIS",
-      "r": 80
+      "r": 80,
+      "photo": "/laff/staff/URSO.png"
     },
     {
       "n": "PH",
@@ -1155,20 +1178,38 @@
     {
       "n": "DRAKEN",
       "team": "TET",
-      "r": 80
+      "r": 80,
+      "photo": "/laff/staff/DRAKEN.png"
     },
     {
-      "n": "PEDRO/JN",
+      "n": "PEDRO",
       "team": "DUX INVICTUS",
       "r": 80
     },
     {
-      "n": "BRUNIN/MISTER",
+      "n": "JN10",
+      "team": "DUX INVICTUS",
+      "r": 80,
+      "photo": "/laff/staff/JN10.png"
+    },
+    {
+      "n": "BRUNIN",
+      "team": "TL RISE",
+      "r": 80,
+      "photo": "/laff/staff/BRUNIN.jpg"
+    },
+    {
+      "n": "MISTER",
       "team": "TL RISE",
       "r": 80
     },
     {
-      "n": "MESSI/DACRUZ",
+      "n": "MESSI",
+      "team": "REAL SD6",
+      "r": 80
+    },
+    {
+      "n": "DACRUZ",
       "team": "REAL SD6",
       "r": 80
     },
@@ -1186,6 +1227,24 @@
       "n": "GREGUI",
       "team": "MAZE",
       "r": 80
+    },
+    {
+      "n": "GABRIEL",
+      "team": "TET",
+      "r": 80,
+      "photo": "/laff/staff/GABRIEL.png"
+    },
+    {
+      "n": "CEARA",
+      "team": "VISION STCZ",
+      "r": 80,
+      "photo": "/laff/staff/CEARA.png"
+    },
+    {
+      "n": "GUI7",
+      "team": "CIVIS",
+      "r": 80,
+      "photo": "/laff/staff/GUI7.png"
     }
   ]
 }
