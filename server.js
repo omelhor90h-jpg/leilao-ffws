@@ -212,7 +212,7 @@ function view(r, m) {
     };
     o.offers = r.offers.map(f => ({ id: f.id, from: f.from, to: f.to, give: find(f.from, f.gid), want: find(f.to, f.wid) })).filter(f => (f.from == m.tid || f.to == m.tid) && f.give && f.want);
   }
-  if (r.st == "champ") { const c = r.ch; o.ch = { mode: c.mode || "4v4", q: c.q, auto: c.auto, fmt: c.fmt, gr: c.gr, T: c.T, hist: c.hist, last: c.last, S: c.S.map(s => s.n), si: c.si, champ: c.si >= c.S.length ? champion(r) : null, busy: c.busy, live:c.live?{...c.live,elapsed:Date.now()-c.live.start}:null, drops: c.drops || {}, nextMap: c.mode === "br" && c.si < c.S.length ? mapFor(c.si + 1) : null }; if (o.ch.champ != null) o.ch.mvp = mvpRanking(c); }
+  if (r.st == "champ") { const c = r.ch; o.ch = { mode: c.mode || "4v4", q: c.q, auto: c.auto, fmt: c.fmt, gr: c.gr, T: c.T, hist: c.hist, last: c.last, S: c.S.map(s => s.n), si: c.si, champ: c.si >= c.S.length ? champion(r) : null, busy: c.busy, live:c.live?{...c.live,elapsed:Date.now()-c.live.start}:null, drops: c.drops || {}, nextMap: c.mode === "br" && c.si < c.S.length ? mapFor(c.si + 1) : null, nextStores: c.mode === "br" && c.si < c.S.length ? STORES[mapFor(c.si + 1)] || [] : [] }; if (o.ch.champ != null) o.ch.mvp = mvpRanking(c); }
   return o;
 }
 function chatAdd(r, entry) { r.chat = [...(r.chat || []), {...entry, time: Date.now()}].slice(-80); }
@@ -462,7 +462,16 @@ function mkBR(r, fmt, q) { // "pc" = pontos corridos (q quedas) | "cr" = Champio
   return c;
 }
 // ---------- mapa da queda: ponto de queda e quebra de call ----------
-const BR_MAPS = ["bermuda", "kalahari", "nexterra", "purgatorio", "solara"];
+const BR_MAPS = ["bermuda", "kalahari", "nexterra", "alpine", "solara"];
+// Lojas (🛒) de cada mapa, em % da imagem (public/maps/*.webp). Revive só acontece numa loja.
+const STORES = {
+  nexterra: [[65.8,19.5],[45.3,21.3],[35.8,22],[51.7,22.9],[39.5,28.1],[16.6,32],[82.5,35.9],[49.7,37.7],[64.7,45.5],[37.2,46.7],[79.2,47.8],[13.1,51],[54.3,61.5],[39.7,70.5],[73.2,72.8],[20.3,76.2],[57.3,78.9],[39.9,87.7]],
+  solara: [[45.9,13.9],[73.8,16],[63.7,20.1],[26.5,21.2],[80.4,22],[31.6,27.9],[50.2,32.5],[57.4,37.9],[16.9,41.3],[89,41.8],[39.2,42],[29.9,51.6],[59,61.3],[44.8,62.1],[89.2,64],[70.9,68.2],[27.5,76.2],[77,80.9],[84.3,83.1],[53.7,89.3]],
+  kalahari: [[31.5,15.8],[24.8,20.5],[46,22],[65.1,22.2],[73.2,22.9],[57.4,28.7],[83.5,36.1],[28.9,38.6],[46.1,39.1],[61.1,39.1],[80.8,41.5],[48.6,51.5],[81,54.7],[28.7,57],[13.6,58.9],[61.8,64.7],[82.2,76.1],[26.9,78.3],[44.9,80.9]],
+  bermuda: [[39.4,13.9],[25.4,19.6],[23.2,26.5],[44.3,27.9],[70,27.9],[13.6,33.6],[31.5,35.1],[14.6,38.9],[45.5,43.7],[29.4,47.2],[75.4,49.7],[92.2,50.6],[57.7,50.9],[20.7,51.5],[66,53.9],[33.6,60.2],[82.8,61.6],[45.5,66.4],[13.9,70.4],[55.4,71.8],[16.6,75.2],[22.1,76.1],[85.9,76.1],[54.4,79.7],[50,84.2]],
+  alpine: [[50.2,12],[62.5,13.1],[29.8,23],[57.7,23.2],[40.1,27.9],[85.7,35.9],[73.5,37.8],[67.9,41.6],[28.9,43.6],[84.8,57],[51.6,58],[12.4,61.1],[72.8,64.1],[28.2,73.2],[20.2,75.1],[45.5,76],[68.3,81.2]]
+};
+const STORE_REACH = 16; // distância máxima (% do mapa) que o time anda até uma loja para reviver
 const mapFor = n => BR_MAPS[(n - 1) % BR_MAPS.length];
 const CALL_RADIUS = 9; // em % do mapa: times que caem mais perto que isso brigam logo no pouso
 const clampPct = v => Math.min(95, Math.max(5, +v));
@@ -487,6 +496,15 @@ function callGroups(r, drops) {
 function queda(r, c) {
   const n = c.si + 1, ev = [], pl = {}, kills = {}, weapons = new Map();
   const drops = dropsFor(r, c), zone = { x: 30 + Math.random() * 40, y: 30 + Math.random() * 40 };
+  const map = mapFor(n), stores = STORES[map] || [], expected = Math.max(1, r.teams.length * 5);
+  // Loja mais próxima de onde o time está agora (ele vai do ponto de queda até a safe).
+  function storeNear(team) {
+    const d = drops[team.t.id] || { x: 50, y: 50 }, p = Math.min(1, ev.length / expected);
+    const at = { x: d.x + (zone.x - d.x) * p, y: d.y + (zone.y - d.y) * p };
+    let best = null, dist = Infinity;
+    for (const [x, y] of stores) { const dd = Math.hypot(x - at.x, y - at.y); if (dd < dist) { dist = dd; best = { x, y }; } }
+    return dist <= STORE_REACH ? best : null;
+  }
   c.drops = {};
   const alive = r.teams.map(t => ({
     t, power: str(t) * (.8 + Math.random() * .4),
@@ -529,13 +547,14 @@ function queda(r, c) {
   }
   while (alive.length > 1) {
     const rescue = R(alive.filter(x => !x.revived && x.down.length && x.up.length));
-    if (rescue && Math.random() < .33) {
+    const store = rescue && storeNear(rescue);
+    if (store && Math.random() < .33) {
       const { player } = rescue.down.pop();
       const helper = R(rescue.up);
       rescue.up.push(player);
       rescue.revived = true;
       playerStats(c, rescue.t, helper).revives++;
-      ev.push({ t: "revive", team: rescue.t.id, helper: helper.n, helperFictional: helper.fictional, player: player.n, playerFictional: player.fictional });
+      ev.push({ t: "revive", team: rescue.t.id, helper: helper.n, helperFictional: helper.fictional, player: player.n, playerFictional: player.fictional, store });
     }
     const weakest = alive.slice().sort((a, b) => a.power - b.power).slice(0, 2);
     const victim = Math.random() < .72 ? weakest[0] : weakest[1];
@@ -559,7 +578,7 @@ function queda(r, c) {
     const rank = pl[id], placement = PTS[rank - 1] || 0;
     return { id, rank, placement, kills: kills[id], revives: ev.filter(e => e.t === "revive" && e.team === id).length, points: placement + kills[id] };
   }).sort((a, b) => a.rank - b.rank);
-  return { ev, stats, map: mapFor(n), drops, zone };
+  return { ev, stats, map, drops, zone, stores };
 }
 function champion(r) { const c = r.ch; if (c.mode == "br") return c.fmt == "cr" ? c.win : brRank(c)[0]; const l = c.S[c.S.length - 1].gs; return c.fmt == "liga" ? rank(c, c.gr[0])[0] : c.W[l[l.length - 1].id]; }
 function roundHighlights(events) {
@@ -647,7 +666,7 @@ function play(r) {
     ev.push({ t: "s", a, b, wa: q.wa, wb: q.wb, gs: q.gs, bo: x.bo });
   });
   const ms = 650;
-  c.live={n:s.n,map:result.map,drops:result.drops,zone:result.zone,ev,ms,start:Date.now()}; push(r);
+  c.live={n:s.n,map:result.map,drops:result.drops,zone:result.zone,stores:result.stores,ev,ms,start:Date.now()}; push(r);
   io.to(r.code).emit("feed", { n: s.n, ev, ms });
   setTimeout(() => {
     if (!rooms[r.code] || r.ch != c) return;

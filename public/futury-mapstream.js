@@ -19,14 +19,9 @@
   const MAX_HP = 200;
   const CALL_RADIUS = 9;    // igual ao servidor
   const MAX_TEAMS = 12;
-  const MAP_IMAGES = {
-    bermuda: "https://media.base44.com/images/public/69d668bcb294ad101a6f5318/d14c941f5_bermuda.jpg",
-    kalahari: "https://media.base44.com/images/public/69d668bcb294ad101a6f5318/4e5aee5a9_kalahari.jpg",
-    purgatorio: "https://media.base44.com/images/public/69d668bcb294ad101a6f5318/3ccea5987_purgatorio.jpg",
-    nexterra: "https://media.base44.com/images/public/69d668bcb294ad101a6f5318/553a4472b_NOVATERRA.jpg",
-    solara: "https://media.base44.com/images/public/69d668bcb294ad101a6f5318/dec7a5e19_solara.jpg"
-  };
-  const MAP_LABEL = { bermuda: "Bermuda", kalahari: "Kalahari", purgatorio: "Purgatório", nexterra: "Nexterra", solara: "Solara" };
+  // Imagens enviadas pelo usuário (com as lojas 🛒). As coordenadas das lojas vêm do servidor, em % da imagem.
+  const MAP_IMAGES = { bermuda: "/maps/bermuda.webp", kalahari: "/maps/kalahari.webp", alpine: "/maps/alpine.webp", nexterra: "/maps/nexterra.webp", solara: "/maps/solara.webp" };
+  const MAP_LABEL = { bermuda: "Bermuda", kalahari: "Kalahari", alpine: "Alpine", nexterra: "Nexterra", solara: "Solara" };
   const COLORS = ["#ff4d4d", "#4da6ff", "#ffd24d", "#4dff88", "#c44dff", "#ff8c1a", "#1affd5", "#ff4da6", "#a6ff4d", "#8080ff", "#f0f0f0", "#d4a017"];
 
   const state = () => (typeof S !== "undefined" ? S : null);
@@ -50,8 +45,11 @@
 .ms-side{flex:1 1 110px;min-width:100px;padding:10px;border-right:1px solid rgba(255,255,255,.08);color:#fff;display:flex;flex-direction:column;gap:6px}
 .ms-side .k{font-size:10px;font-weight:800;color:#38bdf8}.ms-side .v{font-size:22px;font-weight:900;font-variant-numeric:tabular-nums}.ms-side small{color:rgba(255,255,255,.5);font-size:10px}
 .ms-map{flex:3 1 300px;min-width:260px;align-self:flex-start;position:relative;container-type:inline-size;aspect-ratio:1/1;overflow:hidden;background:#05060a;user-select:none}
-.ms-map>img.bg{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover;opacity:.88;pointer-events:none}
+.ms-map>img.bg{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:fill;opacity:.88;pointer-events:none}
 .ms-map.pick{cursor:crosshair}
+.ms-stores{position:absolute;inset:0;pointer-events:none;z-index:1}
+.ms-store{position:absolute;transform:translate(-50%,-50%);font-size:11px;line-height:1;width:17px;height:17px;display:grid;place-items:center;border-radius:50%;background:rgba(10,14,24,.72);border:1px solid rgba(255,255,255,.35);opacity:.8;transition:transform .3s,box-shadow .3s,opacity .3s}
+.ms-store.hot{opacity:1;transform:translate(-50%,-50%) scale(1.45);border-color:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.35),0 0 14px #4ade80}
 .ms-zone{position:absolute;border-radius:50%;border:2px solid #38bdf8;box-shadow:0 0 0 9999px rgba(3,7,18,.45);transform:translate(-50%,-50%);pointer-events:none;transition:width .6s linear,height .6s linear}
 .ms-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .ms-p{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:1px;transition:left .45s linear,top .45s linear,opacity .5s;pointer-events:none;z-index:2}
@@ -111,14 +109,14 @@
       <div class="ms-head"><span>MAPSTREAM 2D · Leilão FFWS · ${esc(MAP_LABEL[mapId] || mapId)}</span><span class="${newMode === "live" ? "live" : "plan"}">${newMode === "live" ? "● " + esc(t_("PARTIDA SIMULADA")) + " · " + SPEED + "x" : "● " + esc(t_("ESCOLHA DE QUEDA"))}</span></div>
       <div class="ms-row">
         <div class="ms-side"></div>
-        <div class="ms-map"><img class="bg" alt="" src="${MAP_IMAGES[mapId] || MAP_IMAGES.bermuda}"><div class="ms-zone" hidden></div><svg class="ms-svg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg><div class="ms-layer"></div><div class="ms-ticker"></div><div class="ms-banner" hidden></div></div>
+        <div class="ms-map"><img class="bg" alt="" src="${MAP_IMAGES[mapId] || MAP_IMAGES.bermuda}"><div class="ms-stores"></div><div class="ms-zone" hidden></div><svg class="ms-svg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg><div class="ms-layer"></div><div class="ms-ticker"></div><div class="ms-banner" hidden></div></div>
         <div class="ms-teams"></div>
       </div>
       <div class="ms-help" hidden></div>`;
     view = {
       side: section.querySelector(".ms-side"), map: section.querySelector(".ms-map"), zone: section.querySelector(".ms-zone"),
       svg: section.querySelector(".ms-svg"), layer: section.querySelector(".ms-layer"), ticker: section.querySelector(".ms-ticker"),
-      banner: section.querySelector(".ms-banner"), teams: section.querySelector(".ms-teams"), help: section.querySelector(".ms-help")
+      banner: section.querySelector(".ms-banner"), stores: section.querySelector(".ms-stores"), teams: section.querySelector(".ms-teams"), help: section.querySelector(".ms-help")
     };
     view.map.addEventListener("click", onMapClick);
   }
@@ -152,6 +150,7 @@
     const pairs = clashes(teams, drops), hot = new Set(pairs.flat().map(t => t.id));
     view.map.classList.toggle("pick", canPick(s));
     view.zone.hidden = true; view.svg.innerHTML = ""; view.ticker.innerHTML = "";
+    drawStores(c.nextStores);
     setHTML(view.layer, "plan", teams.filter(t => drops[t.id]).map(t => {
       const d = drops[t.id];
       return `<div class="ms-drop${t.id === s.me ? " me" : ""}${hot.has(t.id) ? " clash" : ""}" style="left:${d.x}%;top:${d.y}%;--c:${color(t.id)}"><span class="ring" style="width:${CALL_RADIUS * 2}cqw;height:${CALL_RADIUS * 2}cqw"></span><span class="ball">${logo(t)}</span><span class="nick">${esc(t.name)}</span></div>`;
@@ -167,6 +166,27 @@
       : esc(t_("Os técnicos estão escolhendo onde cair."))) +
       (pairs.length ? ` <span class="warn">⚔️ ${esc(t_("Quebra de call"))}: ${pairs.map(([a, b]) => esc(a.name) + " x " + esc(b.name)).join(" · ")}</span>` : ""));
   }
+
+  function drawStores(list) {
+    const key = JSON.stringify(list || []);
+    if (view.stores.dataset.key === key) return;
+    view.stores.dataset.key = key;
+    view.stores.innerHTML = (list || []).map(([x, y], i) => `<span class="ms-store" data-i="${i}" style="left:${x}%;top:${y}%" title="${esc(t_("Loja"))}">🛒</span>`).join("");
+  }
+
+  // Durante um revive o ajudante vai até a loja, e quem foi revivido nasce lá e volta pro time.
+  function storeOverrides(live, t) {
+    const out = new Map(), hot = new Set();
+    live.ev.forEach((e, i) => {
+      if (e.t !== "revive" || !e.store) return;
+      const at = i + 1, dist = t - at;
+      const wHelp = clamp(1 - Math.abs(dist) / 1.8, 0, 1);
+      if (wHelp > 0) { out.set(e.team + "|" + e.helper, { ...e.store, w: smooth(wHelp), dx: -1.4 }); hot.add(e.store.x + "," + e.store.y); }
+      if (dist >= 0 && dist < 1.8) out.set(e.team + "|" + e.player, { ...e.store, w: smooth(1 - dist / 1.8), dx: 1.4 });
+    });
+    return { out, hot };
+  }
+  const smooth = k => k * k * (3 - 2 * k);
 
   // ---------- partida ao vivo ----------
   function simulate(s, live, due) {
@@ -219,13 +239,20 @@
     const dia = zoneDiameter(progress);
     Object.assign(view.zone.style, { left: z.x + "%", top: z.y + "%", width: dia + "cqw", height: dia + "cqw" });
 
+    // lojas e revive na loja
+    drawStores(live.stores);
+    const { out: atStore, hot } = storeOverrides(live, elapsed / live.ms);
+    view.stores.querySelectorAll(".ms-store").forEach((el, i) => { const st = live.stores[i]; el.classList.toggle("hot", hot.has(st[0] + "," + st[1])); });
+
     // jogadores no mapa
     const pos = new Map();
     teams.forEach((t, idx) => {
       const spot = teamSpot(t, idx, live, progress, teams.length);
       starters(t).forEach((p, i) => {
         const key = t.id + "|" + p.n, st = players.get(key);
-        const own = playerSpot(spot, live, s, t, p, i, progress, elapsed);
+        let own = playerSpot(spot, live, s, t, p, i, progress, elapsed);
+        const go = atStore.get(key);
+        if (go) own = { x: own.x + (go.x + go.dx - own.x) * go.w, y: own.y + (go.y - own.y) * go.w };
         const x = clamp(own.x, 2, 98), y = clamp(own.y, 2, 98);
         pos.set(key, { x, y });
         let el = dots.get(key);
@@ -262,7 +289,7 @@
       const e = live.ev[i];
       if (e.t === "k") recent.push(`<div>🔫 ${esc(e.kp)} → ${esc(e.vp)}</div>`);
       else if (e.t === "call") recent.push(`<div class="call">⚔️ ${esc(t_("Quebra de call"))}: ${e.teams.map(id => esc(teams[id]?.name)).join(" x ")}</div>`);
-      else if (e.t === "revive") recent.push(`<div class="rev">🚑 ${esc(e.helper)} ${esc(t_("reviveu"))} ${esc(e.player)}</div>`);
+      else if (e.t === "revive") recent.push(`<div class="rev">🛒 ${esc(e.helper)} ${esc(t_("reviveu"))} ${esc(e.player)} ${esc(t_("na loja"))}</div>`);
       else if (e.t === "out") recent.push(`<div>💀 ${esc(teams[e.team]?.name)} · #${e.place}</div>`);
     }
     setHTML(view.ticker, "ticker", recent.join(""));

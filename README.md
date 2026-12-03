@@ -34,7 +34,7 @@ pode "dormir" sem uso e demorar alguns segundos para acordar. Importante: as sal
 - Opção de **esconder o over**. Coach ou analista do mesmo time dá **+2** no over do jogador.
 - **Meu time**: clique na foto de um jogador e depois em outro para trocar as posições (também entre as quedas).
 - Fim do leilão: se houver cartas e vagas para uma rodada extra, os técnicos têm até 30 segundos para votar em **Multileilão** ou **Trocas**. Maioria absoluta encerra a votação mais cedo. Empate ou ausência de votos leva a Trocas. O jogo distribui as cartas restantes automaticamente após a votação de Trocas ou ao final do Multileilão. Quando não há como realizar uma rodada extra, a tela dos elencos mostra o motivo.
-- No Battle Royale, o killfeed mostra uma mensagem a cada 650 ms, incluindo a arma simulada de cada derrubada, os revives por aliados ainda de pé e a eliminação do esquadrão. A simulação usa as 71 entradas únicas encontradas no [catálogo oficial do Free Fire](https://ff.garena.com/pt/weapons/). Cada equipe pode realizar até um revive por queda.
+- No Battle Royale, o killfeed mostra uma mensagem a cada 650 ms, incluindo a arma simulada de cada derrubada, os revives na loja e a eliminação do esquadrão. A simulação usa as 71 entradas únicas encontradas no [catálogo oficial do Free Fire](https://ff.garena.com/pt/weapons/). Cada equipe pode realizar até um revive por queda.
 
 ## Modos de campeonato
 **4v4 (Clash Squad)**: 11 rounds por mapa (vence quem fizer 6). Formatos: pontos corridos, mata-mata ou pontos corridos + mata-mata (estilo FFCM; com 8 técnicos usa a chave oficial upper/lower).
@@ -114,4 +114,5 @@ No modo **Battle Royale**, a tela do campeonato mostra um mapa 2D próprio, no v
 - **Quebra de call:** times que caem a menos de `CALL_RADIUS` (9% do mapa) um do outro trocam tiro antes do resto da queda. Isso acontece no servidor (`queda()` em `server.js`) e muda o resultado. No killfeed aparece "Quebra de call".
 - **Durante a queda:** cada jogador aparece com a logo do time e o nick, com a vida de 0 a 200. Derrubados ficam cinza; revividos voltam com parte da vida. A safe fecha em 5 fases e o relógio da partida corre em 8x.
 - A vida é ilustrativa e calculada a partir dos eventos, então todos na sala veem o mesmo.
-- As imagens dos mapas vêm do mesmo endereço usado pelo widget da FUTURY. O 4v4 não usa o mapa.
+- **Revive só na loja:** um aliado só revive o colega numa loja (🛒) a até `STORE_REACH` (16% do mapa) de onde o time está. As lojas de cada mapa ficam em `STORES` (`server.js`), em % da imagem. No mapa, o ajudante vai até a loja, ela acende, e quem foi revivido nasce lá.
+- Rodízio de mapas: Bermuda, Kalahari, Nexterra, Alpine e Solara. As imagens ficam em `public/maps/*.webp`. O 4v4 não usa o mapa.
