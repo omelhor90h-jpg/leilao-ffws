@@ -41,6 +41,7 @@ app.get("/api/data", (q, r) => { // fotos: public/photos/<tema>/{jogadores,coach
   r.send(catalogJson);
 });
 
+const SOB_ROUNDS = 3, SOB_PER_ROUND = 4; // Multileilão: 3 rodadas de 4 cartas
 const MAPS = ["Bermuda", "Kalahari", "Nexterra", "Solara"], rooms = Object.create(null), MAXT = 12;
 const storeDir = process.env.FFWS_DATA_DIR || path.join(__dirname, "var");
 const storeFile = path.join(storeDir, "site.json");
@@ -193,7 +194,7 @@ function swapTrade(r, a, i, b, j) {
 
 // ---------- o que cada pessoa enxerga ----------
 function view(r, m) {
-  const hide = r.cfg.hideOver, hp = (t, p) => p && { ...p, r: hide ? null : er(t, p), b: hide ? 0 : bonus(t, p) }, hs = s => s && { ...s, r: hide ? null : s.r };
+  const hide = r.cfg.hideOver, hp = (t, p) => p && { ...p, r: hide ? null : er(t, p), b: hide ? 0 : bonus(t, p) }, hs = s => s && { ...s, r: hide ? null : s.r }, blind = s => s && { ...s, r: null }; // carta à venda: over só aparece depois de comprada
   const leader = r.members.find(member => member.sid === r.host);
   const account = futuryAuth.identity(site, leader?.ftToken);
   const futuryTheme = !!account && (account.custom ? account.tag?.toUpperCase() === "FUTURY" : !account.profileTeams?.length);
@@ -203,11 +204,11 @@ function view(r, m) {
   o.teams = r.teams.map(t => ({ id: t.id, name: t.name, out: t.out ?? null, futury:memberBadge(r.members.find(x=>x.sid===t.sid)), badges:roomBadges(r.members.find(x=>x.sid===t.sid)), logo: t.logo, budget: r.cfg.hideMoney && t.id !== m.tid ? null : t.budget, n: filled(t), bot: !t.sid, mb: r.cfg.hideMoney && t.id !== m.tid ? null : maxBid(t), p: t.p.map(p => hp(t, p)), c: hs(t.c), a: hs(t.a), s: r.st == "auction" || hide ? null : +str(t).toFixed(1) }));
   if (r.st == "auction") {
     const c = r.cur;
-    o.cur = c && { it: hs(c.it), bids:r.bidFeed, bid: c.bid, by: c.by ? c.by.id : null, left: Math.max(0, c.end - Date.now()), pass: [...c.pass] };
-    o.idx = r.idx; o.n = r.queue.length; o.sale = r.sale; o.sob = !!r.sob;
+    o.cur = c && { it: blind(c.it), bids:r.bidFeed, bid: c.bid, by: c.by ? c.by.id : null, left: Math.max(0, c.end - Date.now()), pass: [...c.pass] };
+    o.idx = r.idx; o.n = r.queue.length; o.sale = r.sale; o.sob = !!r.sob; if (r.sob) Object.assign(o, { sobRound: Math.max(1, Math.ceil(r.idx / SOB_PER_ROUND)), sobRounds: SOB_ROUNDS, sobPer: SOB_PER_ROUND });
   }
   if (r.st == "sobras") {
-    o.left = r.left.map(hs);
+    o.left = r.left.map(blind);
     o.poolCount = (r.pool || []).length;
     o.poll = { ...pollTally(r), end: r.poll.end, mine: r.poll.votes.get(m.token) };
   }
@@ -299,8 +300,10 @@ function updatePoll(r, expired = false) {
   r.teams.forEach(t => t.sob = 1);
   const cards = [...r.left, ...(r.pool || [])];
   const queue = cards.filter(it => r.teams.some(t => (elig(t, it) || t.sid) && t.budget >= 1));
-  const queued = new Set(queue);
-  Object.assign(r, { queue: sh(queue), left: cards.filter(it => !queued.has(it)), pool: [],
+  // só 12 cartas entram (3 rodadas de 4); o resto fica nas sobras
+  const picked = sh(queue).slice(0, SOB_ROUNDS * SOB_PER_ROUND);
+  const queued = new Set(picked);
+  Object.assign(r, { queue: picked, left: cards.filter(it => !queued.has(it)), pool: [],
     idx: 0, cur: null, sale: null, tk: 0, st: "auction" });
   if (!queue.length) return finishRoster(r, r.teams.every(t => filled(t) === 7) ? "full" : "cards");
   return runAuction(r);
@@ -331,7 +334,7 @@ function tick(r) {
       let gone = null;
       if (!elig(by, it) && swapFits(by, it)) { // troca: a carta marcada sai e volta para o leilão
         if (it.k == "p") { gone = by.p[by.out]; by.p[by.out] = it; } else { gone = by[it.k]; by[it.k] = it; }
-        by.out = null; r.queue.push(gone);
+        by.out = null; r.left.push(gone); // a carta trocada vai para as sobras
       } else it.k == "p" ? by.p.push(it) : by[it.k] = it;
       r.sale = { id: ++r.sid, n: it.n, to: by.name, p, out: gone ? gone.n : null };
     }
@@ -487,6 +490,9 @@ const STORES = {
   purgatorio: [[49.4,11.1],[62,11.9],[28.4,22.2],[57.1,22.4],[39,27.2],[85.7,35.3],[67.5,41.2],[27.5,43.1],[84.9,57.1],[50.8,58],[10.5,61.2],[72.5,64.3],[26.9,73.7],[18.7,75.5],[44.4,76.4],[67.9,81.8]]
 };
 const FIGHT_RANGE = 8; // % do mapa: quanto maior, mais longe os times brigam
+// Loot: cair dentro de uma cidade (perto da loja dela) deixa o time mais forte na queda.
+const LOOT_RINGS = [4, 7, 11], LOOT_BONUS = .07; // até 4% da loja = nível 3, até 7% = 2, até 11% = 1; +7% de força por nível
+const lootLevel = (stores, p) => { const d = Math.min(Infinity, ...stores.map(([x, y]) => Math.hypot(x - p.x, y - p.y))); return d <= LOOT_RINGS[0] ? 3 : d <= LOOT_RINGS[1] ? 2 : d <= LOOT_RINGS[2] ? 1 : 0; };
 const STORE_REACH = 16; // distância máxima (% do mapa) que o time anda até uma loja para reviver
 const mapFor = n => BR_MAPS[(n - 1) % BR_MAPS.length];
 const CALL_RADIUS = 9; // em % do mapa: times que caem mais perto que isso brigam logo no pouso
@@ -541,8 +547,9 @@ function queda(r, c) {
     return dist <= STORE_REACH ? best : null;
   }
   c.drops = {}; c.rots = {}; c.ready = {};
+  const loot = Object.fromEntries(r.teams.map(t => [t.id, lootLevel(stores, drops[t.id])]));
   const alive = r.teams.map(t => ({
-    t, power: str(t) * (.8 + Math.random() * .4),
+    t, power: str(t) * (.8 + Math.random() * .4) * (1 + LOOT_BONUS * loot[t.id]),
     up: [...t.p.slice(0, 4)], down: [], revived: false
   }));
   for (const team of alive) {
@@ -613,7 +620,7 @@ function queda(r, c) {
     const rank = pl[id], placement = PTS[rank - 1] || 0;
     return { id, rank, placement, kills: kills[id], revives: ev.filter(e => e.t === "revive" && e.team === id).length, points: placement + kills[id] };
   }).sort((a, b) => a.rank - b.rank);
-  return { ev, stats, map, drops, rots, zone, stores };
+  return { ev, stats, map, drops, rots, zone, stores, loot };
 }
 function champion(r) { const c = r.ch; if (c.mode == "br") return c.fmt == "cr" ? c.win : brRank(c)[0]; const l = c.S[c.S.length - 1].gs; return c.fmt == "liga" ? rank(c, c.gr[0])[0] : c.W[l[l.length - 1].id]; }
 function roundHighlights(events) {
@@ -724,7 +731,7 @@ function runPlay(r) {
     ev.push({ t: "s", a, b, wa: q.wa, wb: q.wb, gs: q.gs, bo: x.bo });
   });
   const ms = 650;
-  c.live={n:s.n,map:result.map,drops:result.drops,rots:result.rots,zone:result.zone,stores:result.stores,ev,ms,start:Date.now()}; push(r);
+  c.live={n:s.n,map:result.map,drops:result.drops,rots:result.rots,zone:result.zone,stores:result.stores,loot:result.loot,ev,ms,start:Date.now()}; push(r);
   io.to(r.code).emit("feed", { n: s.n, ev, ms });
   setTimeout(() => {
     if (!rooms[r.code] || r.ch != c) return;
