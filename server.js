@@ -252,7 +252,7 @@ function runAuction(r) { clearInterval(r.iv); r.iv = setInterval(() => tick(r), 
 function next(r) {
   while (r.idx < r.queue.length) {
     const it = r.queue[r.idx++];
-    if (r.teams.some(t => elig(t, it) && maxBid(t) >= 1)) { r.cur = { it, bid: 0, by: null, pass: new Set(), end: Date.now() + 10000 }; return push(r); }
+    if (r.teams.some(t => elig(t, it) && maxBid(t) >= 1)) { r.cur = { it, bid: 0, by: null, pass: new Set(), end: Date.now() + 10000 }; r.bidFeed = []; return push(r); }
     r.left.push(it);
   }
   clearInterval(r.iv);
