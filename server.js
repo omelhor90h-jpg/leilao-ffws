@@ -637,7 +637,7 @@ function awardNextAuctionBonus(r) {
   const eligible = order.filter(Number.isInteger)
     .map(id => r.members.find(m => !m.spectator && m.tid === id))
     .filter(Boolean);
-  [10, 6, 3].forEach((bonus, index) => {
+  [10, 5, 3].forEach((bonus, index) => {
     if (eligible[index]) eligible[index].nextBudgetBonus = bonus;
   });
 }
