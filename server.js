@@ -652,7 +652,9 @@ app.get("/api/futury",(req,res)=>{
 // Só jogadores que ainda estão nos elencos (quem saiu dos dados some do ranking, mas o histórico fica salvo)
 const inRoster=p=>DATA[p.theme]?.players.some(x=>x.n===p.name&&x.team===p.club);
 app.get("/api/player-ranking",(req,res)=>res.set("Cache-Control","no-store").json(Object.values(site.playerRanking||{}).filter(inRoster)));
-app.get("/api/coach-ranking",(req,res)=>res.set("Cache-Control","no-store").json(Object.values(site.coachRanking||{})));
+// Selo FUTURY no ranking segue a conta (pelo nick), não só quem estava logado quando a partida acabou.
+const ftNickBadge=name=>{const k=String(name||"").normalize("NFC").toLowerCase(),a={...Object.fromEntries(futuryMembers.map(m=>[m.nick.normalize("NFC").toLowerCase(),m])),...(site.futuryAccounts||{})}[k];return k==="pedrow"||!!a&&!a.custom&&a.badge!==false}; // pedroW (CEO) sempre com selo no ranking
+app.get("/api/coach-ranking",(req,res)=>res.set("Cache-Control","no-store").json(Object.values(site.coachRanking||{}).map(p=>({...p,futury:ftNickBadge(p.name)}))));
 function play(r) {
   const c = r.ch; if (c.busy || c.si >= c.S.length) return; c.busy = 1;
   const priorKills=new Map([...c.mvp].map(([id,p])=>[id,p.kills]));
