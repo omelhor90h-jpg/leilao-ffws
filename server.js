@@ -195,7 +195,7 @@ function swapTrade(r, a, i, b, j) {
 // ---------- o que cada pessoa enxerga ----------
 function view(r, m) {
   const hid = t => t.id !== m.tid && !!r.members.find(x => x.sid === t.sid)?.hideMoney; // cada técnico escolhe esconder o próprio saldo
-  const hide = r.cfg.hideOver, hp = (t, p) => p && { ...p, r: hide ? null : er(t, p), b: hide ? 0 : bonus(t, p) }, hs = s => s && { ...s, r: hide ? null : s.r }, blind = s => s && { ...s, r: null }, pd = (t, x) => x && (hid(t) ? { ...x, paid: undefined } : x); // pd: valor pago some se o dinheiro dos outros estiver escondido; carta à venda: over só aparece depois de comprada
+  const hide = r.cfg.hideOver, hp = (t, p) => p && { ...p, r: hide ? null : er(t, p), b: hide ? 0 : bonus(t, p) }, hs = s => s && { ...s, r: hide ? null : s.r }, blind = s => s && { ...s, r: null }, pd = (t, x) => x && (hid(t) ? { ...x, paid: undefined, ...(r.st == "auction" || r.st == "sobras" ? { r: null, b: 0 } : {}) } : x); // pd: quem esconde o saldo esconde o valor pago e, durante o leilão, o over das cartas dele; carta à venda: over só aparece depois de comprada
   const leader = r.members.find(member => member.sid === r.host);
   const account = futuryAuth.identity(site, leader?.ftToken);
   const futuryTheme = !!account && (account.custom ? account.tag?.toUpperCase() === "FUTURY" : !account.profileTeams?.length);
