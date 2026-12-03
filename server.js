@@ -770,7 +770,7 @@ function runPlay(r) {
     if (x.t) { c.T[a].mw+=q.wa; c.T[a].ml+=q.wb; c.T[b].mw+=q.wb; c.T[b].ml+=q.wa; c.T[a].rw += q.ta; c.T[a].rl += q.tb; c.T[b].rw += q.tb; c.T[b].rl += q.ta; c.T[w].p += 3; c.T[w].sw++; c.T[l].sl++; }
     ev.push({ t: "s", a, b, wa: q.wa, wb: q.wb, gs: q.gs, bo: x.bo });
   });
-  const ms = 650;
+  const ms = br ? 975 : 650; // mapa um pouco mais lento (4x no relógio da partida)
   c.live={n:s.n,map:result.map,drops:result.drops,rots:result.rots,zone:result.zone,stores:result.stores,loot:result.loot,coins:result.coins,pickups:result.pickups,ev,ms,start:Date.now()}; push(r);
   io.to(r.code).emit("feed", { n: s.n, ev, ms });
   setTimeout(() => {

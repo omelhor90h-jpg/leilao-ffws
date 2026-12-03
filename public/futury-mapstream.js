@@ -15,7 +15,7 @@
 (function () {
   "use strict";
 
-  const SPEED = 6;          // relógio da partida em 6x
+  const SPEED = 4;          // relógio da partida em 4x
   const MAX_HP = 200;
   const CALL_RADIUS = 9;    // igual ao servidor
   const MAX_TEAMS = 12;
