@@ -28,7 +28,7 @@ app.use(express.static(PUB, {setHeaders(res, file) {
 const nz = s => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().replace(/[^A-Z0-9]/g, "");
 let catalogJson;
 app.get("/api/data", (q, r) => { // fotos: public/photos/<tema>/{jogadores,coaches,analistas}/NOME.png
-  r.type("json").set("Cache-Control","public, max-age=300");
+  r.type("json").set("Cache-Control","no-cache"); // sempre confere (ETag): foto ou carta nova aparece na hora
   if (catalogJson) return r.send(catalogJson);
   const photos = {};
   for (const id in THEMES) {
