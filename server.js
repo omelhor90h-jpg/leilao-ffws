@@ -572,7 +572,10 @@ function recordResults(r,prior,result){
     const key=JSON.stringify([name.toLowerCase()]);
     const row={...(coaches[key]||{name,kills:0,booyahs:0,titles:0})};
     if(memberBadge(member))row.futury=true;
-    row.kills+=kills;row.booyahs+=Number(team.id===booyah);row.titles+=Number(team.id===winner);coaches[key]=row;
+    row.kills+=kills;row.booyahs+=Number(team.id===booyah);row.titles+=Number(team.id===winner);
+    const theme=r.cfg.theme,part={...(row.byTheme?.[theme]||{kills:0,booyahs:0,titles:0})};
+    part.kills+=kills;part.booyahs+=Number(team.id===booyah);part.titles+=Number(team.id===winner);
+    row.byTheme={...(row.byTheme||{}),[theme]:part};coaches[key]=row;
   }
   saveSite({...site,playerRanking:table,coachRanking:coaches});
 }
