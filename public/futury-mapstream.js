@@ -19,6 +19,7 @@
   const MAX_HP = 200;
   const CALL_RADIUS = 9;    // igual ao servidor
   const MAX_TEAMS = 12;
+  const MAX_ROT = 5;        // igual ao servidor: pontos de rotação por time
   // Imagens enviadas pelo usuário (com as lojas 🛒). As coordenadas das lojas vêm do servidor, em % da imagem.
   const MAP_IMAGES = { bermuda: "/maps/bermuda.webp", kalahari: "/maps/kalahari.webp", purgatorio: "/maps/purgatorio.webp", nexterra: "/maps/nexterra.webp", solara: "/maps/solara.webp" };
   const MAP_LABEL = { bermuda: "Bermuda", kalahari: "Kalahari", purgatorio: "Purgatório", nexterra: "Nexterra", solara: "Solara" };
@@ -59,7 +60,7 @@
 .ms-p .hp{width:24px;height:3px;border-radius:2px;background:rgba(255,255,255,.18);overflow:hidden}.ms-p .hp i{display:block;height:100%;background:#4ade80}
 .ms-p.down .ball{filter:grayscale(1);opacity:.55;border-style:dashed}.ms-p.down .nick{color:#fca5a5}
 .ms-p.dead{opacity:0}
-.ms-tabs{display:inline-flex;gap:4px;margin-right:6px;vertical-align:middle}.ms-tabs button{padding:3px 9px;font-size:11px;font-weight:800;border-radius:6px;background:#1a2233;color:#cbd5e1;border:1px solid #334155;cursor:pointer}.ms-tabs button[aria-pressed=true]{background:#0ea5e9;color:#04121f;border-color:#38bdf8}.ms-tabs button:disabled{opacity:.6;cursor:default}.ms-map.rot{cursor:alias}.pick-clock{color:#facc15}
+.ms-tabs{display:inline-flex;gap:4px;margin-right:6px;vertical-align:middle}.ms-tabs button{padding:3px 9px;font-size:11px;font-weight:800;border-radius:6px;background:#1a2233;color:#cbd5e1;border:1px solid #334155;cursor:pointer}.ms-tabs button[aria-pressed=true]{background:#0ea5e9;color:#04121f;border-color:#38bdf8}.ms-tabs button:disabled{opacity:.6;cursor:default}.ms-tabs button.ready{background:#16a34a;color:#fff;border-color:#4ade80}.ms-map.rot{cursor:alias}.pick-clock{color:#facc15}
 .ms-drop{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none;z-index:2}
 .ms-drop .ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;border:1px dashed var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
 .ms-drop .ball{width:28px;height:28px;border-radius:50%;border:2px solid var(--c);background:#111;overflow:hidden;display:grid;place-items:center;position:relative;z-index:1}
@@ -122,7 +123,16 @@
     view.map.addEventListener("click", onMapClick);
     view.help.addEventListener("click", e => {
       const b = e.target.closest("[data-pick]"); if (!b || b.disabled) return;
-      pickMode = b.dataset.pick; const s = state(); if (s) renderPlan(s);
+      const s = state(); if (!s) return;
+      if (b.dataset.pick === "undo") {
+        const list = [...(s.ch.rots?.[s.me] || [])]; list.pop();
+        s.ch.rots = { ...(s.ch.rots || {}), [s.me]: list };
+        socket.emit("drop", { kind: "rotUndo" });
+      } else if (b.dataset.pick === "ready") {
+        s.ch.ready = { ...(s.ch.ready || {}), [s.me]: true };
+        socket.emit("drop", { kind: "ready" });
+      } else pickMode = b.dataset.pick;
+      renderPlan(s);
     });
   }
 
@@ -151,7 +161,9 @@
       socket.emit("drop", { x: +x.toFixed(1), y: +y.toFixed(1) });
       pickMode = "rot";
     } else {
-      s.ch.rots = { ...(s.ch.rots || {}), [s.me]: { x, y } };
+      const list = s.ch.rots?.[s.me] || [];
+      if (list.length >= MAX_ROT) return;
+      s.ch.rots = { ...(s.ch.rots || {}), [s.me]: [...list, { x, y }] };
       socket.emit("drop", { x: +x.toFixed(1), y: +y.toFixed(1), kind: "rot" });
     }
     renderPlan(s);
@@ -174,24 +186,25 @@
     view.zone.hidden = true; view.ticker.innerHTML = "";
     drawStores(c.nextStores);
     view.svg.innerHTML = `<defs>${teams.map(t => `<marker id="msArr${t.id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${color(t.id)}"/></marker>`).join("")}</defs>` +
-      teams.filter(t => drops[t.id] && rots[t.id]).map(t => `<line x1="${drops[t.id].x}" y1="${drops[t.id].y}" x2="${rots[t.id].x}" y2="${rots[t.id].y}" stroke="${color(t.id)}" stroke-width=".55" stroke-dasharray="1.6 1" marker-end="url(#msArr${t.id})"/>`).join("") +
-      teams.filter(t => rots[t.id]).map(t => `<circle cx="${rots[t.id].x}" cy="${rots[t.id].y}" r="1.3" fill="none" stroke="${color(t.id)}" stroke-width=".5"/>`).join("");
+      teams.filter(t => drops[t.id] && rots[t.id]?.length).map(t => { const path = [drops[t.id], ...rots[t.id]];
+        return path.slice(1).map((b, i) => `<line x1="${path[i].x}" y1="${path[i].y}" x2="${b.x}" y2="${b.y}" stroke="${color(t.id)}" stroke-width=".55" stroke-dasharray="1.6 1" marker-end="url(#msArr${t.id})"/>`).join(""); }).join("") +
+      teams.filter(t => rots[t.id]?.length).map(t => rots[t.id].map((p, i) => `<circle cx="${p.x}" cy="${p.y}" r="1.6" fill="rgba(0,0,0,.55)" stroke="${color(t.id)}" stroke-width=".5"/><text x="${p.x}" y="${p.y + .75}" font-size="2.1" font-weight="700" text-anchor="middle" fill="#fff">${i + 1}</text>`).join("")).join("");
     setHTML(view.layer, "plan", teams.filter(t => drops[t.id]).map(t => {
       const d = drops[t.id];
       return `<div class="ms-drop${t.id === s.me ? " me" : ""}${hot.has(t.id) ? " clash" : ""}" style="left:${d.x}%;top:${d.y}%;--c:${color(t.id)}"><span class="ring" style="width:${CALL_RADIUS * 2}cqw;height:${CALL_RADIUS * 2}cqw"></span><span class="ball">${logo(t)}</span><span class="nick">${esc(t.name)}</span></div>`;
     }).join(""));
     const chosen = teams.filter(t => drops[t.id]).length;
-    const rotated = teams.filter(t => rots[t.id]).length;
+    const rotated = teams.filter(t => rots[t.id]?.length).length, ready = c.ready || {}, myRot = rots[s.me] || [];
     setHTML(view.side, "side", `<span class="k">${esc(t_("PRÓXIMA QUEDA"))}</span><span class="v">${esc(MAP_LABEL[c.nextMap] || c.nextMap)}</span>${c.pick ? `<span class="k">${esc(t_("ESCOLHA"))}</span><span class="v pick-clock">${Math.ceil(left / 1000)}s</span>` : ""}<small>📍 ${esc(t_("{0} de {1} times escolheram", chosen, teams.length))}</small><small>🧭 ${esc(t_("{0} de {1} rotações", rotated, teams.length))}</small><small>${esc(t_("Quem não escolher cai em um lugar aleatório."))}</small>`);
     setHTML(view.teams, "teams", `<div class="hd"><span>${esc(t_("Equipes"))}</span><span>${teams.length}</span></div>` + teams.map(t =>
-      `<div class="ms-team" style="--c:${color(t.id)}"><div class="top"><span class="lg">${logo(t)}</span><span class="nm">${esc(t.name)}</span><span class="ct">${drops[t.id] ? (hot.has(t.id) ? "⚔️" : "📍") : "—"}${rots[t.id] ? "🧭" : ""}</span></div></div>`).join(""));
+      `<div class="ms-team" style="--c:${color(t.id)}"><div class="top"><span class="lg">${logo(t)}</span><span class="nm">${esc(t.name)}</span><span class="ct">${drops[t.id] ? (hot.has(t.id) ? "⚔️" : "📍") : "—"}${rots[t.id]?.length ? "🧭" + rots[t.id].length : ""}${ready[t.id] ? " ✅" : ""}</span></div></div>`).join(""));
     view.help.hidden = false;
     const me = teams[s.me];
-    const tabs = picking ? `<span class="ms-tabs"><button type="button" data-pick="drop" aria-pressed="${pickMode === "drop"}" ${myDrop ? "disabled" : ""}>📍 ${esc(t_("Queda"))}${myDrop ? " ✓" : ""}</button><button type="button" data-pick="rot" aria-pressed="${pickMode === "rot"}">🧭 ${esc(t_("Rotação"))}${rots[s.me] ? " ✓" : ""}</button></span> ` : "";
+    const tabs = picking ? `<span class="ms-tabs"><button type="button" data-pick="drop" aria-pressed="${pickMode === "drop"}" ${myDrop ? "disabled" : ""}>📍 ${esc(t_("Queda"))}${myDrop ? " ✓" : ""}</button><button type="button" data-pick="rot" aria-pressed="${pickMode === "rot"}">🧭 ${esc(t_("Rotação"))} ${myRot.length}/${MAX_ROT}</button>${myRot.length ? `<button type="button" data-pick="undo">↩ ${esc(t_("Desfazer"))}</button>` : ""}${myDrop ? `<button type="button" data-pick="ready" class="ready" ${ready[s.me] ? "disabled" : ""}>✓ ${esc(t_(ready[s.me] ? "Pronto!" : "Pronto"))}</button>` : ""}</span> ` : "";
     setHTML(view.help, "help", tabs + (picking
       ? (pickMode === "drop"
         ? esc(t_("Clique no mapa para escolher onde {0} cai. Só dá para escolher uma vez.", me?.name || ""))
-        : esc(t_("Clique no mapa para marcar por onde {0} vai rotar.", me?.name || "")))
+        : esc(t_("Clique no mapa para marcar os pontos da rotação de {0}, em ordem (até {1}). Depois clique em Pronto.", me?.name || "", MAX_ROT)))
       : c.pick ? esc(t_("Os técnicos estão escolhendo a queda e a rotação."))
       : esc(t_("Quando o líder iniciar a queda, todos têm 30s para escolher onde cair e por onde rotar."))) +
       (pairs.length ? ` <span class="warn">⚔️ ${esc(t_("Quebra de call"))}: ${pairs.map(([a, b]) => esc(a.name) + " x " + esc(b.name)).join(" · ")}</span>` : ""));
@@ -243,8 +256,9 @@
     const zoneR = zoneDiameter(progress) / 2 * .55, ang = (idx / Math.max(1, total)) * Math.PI * 2;
     const tx = z.x + Math.cos(ang) * Math.min(zoneR, 30), ty = z.y + Math.sin(ang) * Math.min(zoneR, 30);
     const lerp = (a, b, k) => { k = k * k * (3 - 2 * k); return { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k }; };
-    if (!o) return lerp(d, { x: tx, y: ty }, ease);
-    return ease < .5 ? lerp(d, o, ease * 2) : lerp(o, { x: tx, y: ty }, (ease - .5) * 2); // primeiro a rotação, depois a safe
+    const path = [d, ...(Array.isArray(o) ? o : o ? [o] : []), { x: tx, y: ty }]; // queda -> pontos da rotação -> safe
+    const p = ease * (path.length - 1), i = Math.min(path.length - 2, Math.floor(p));
+    return lerp(path[i], path[i + 1], p - i);
   }
   const zoneDiameter = p => 150 - 138 * clamp(p, 0, 1);
   // Cada jogador anda por conta própria: tem um lado preferido em volta do time, que muda

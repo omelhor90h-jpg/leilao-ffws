@@ -953,7 +953,7 @@
       "team": "K9",
       "role": "RUSHER",
       "r": 80,
-      "photo": "/laff/silhueta.png"
+      "photo": "/laff/photos/K9-CHSHOWW.png"
     },
     {
       "n": "KAZUMA",
@@ -1088,7 +1088,8 @@
     {
       "n": "LIPEE",
       "team": "K9",
-      "r": 80
+      "r": 80,
+      "photo": "/laff/staff/K9-LIPEE.png"
     },
     {
       "n": "WANHEDA",

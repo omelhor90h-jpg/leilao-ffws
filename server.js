@@ -214,7 +214,7 @@ function view(r, m) {
     };
     o.offers = r.offers.map(f => ({ id: f.id, from: f.from, to: f.to, give: find(f.from, f.gid), want: find(f.to, f.wid) })).filter(f => (f.from == m.tid || f.to == m.tid) && f.give && f.want);
   }
-  if (r.st == "champ") { const c = r.ch; o.ch = { mode: c.mode || "4v4", q: c.q, auto: c.auto, fmt: c.fmt, gr: c.gr, T: c.T, hist: c.hist, last: c.last, S: c.S.map(s => s.n), si: c.si, champ: c.si >= c.S.length ? champion(r) : null, busy: c.busy, live:c.live?{...c.live,elapsed:Date.now()-c.live.start}:null, drops: c.drops || {}, rots: c.rots || {}, pick: c.pick ? { left: Math.max(0, c.pick.until - Date.now()) } : null, nextMap: c.mode === "br" && c.si < c.S.length ? mapFor(c.si + 1) : null, nextStores: c.mode === "br" && c.si < c.S.length ? STORES[mapFor(c.si + 1)] || [] : [] }; if (o.ch.champ != null) o.ch.mvp = mvpRanking(c); }
+  if (r.st == "champ") { const c = r.ch; o.ch = { mode: c.mode || "4v4", q: c.q, auto: c.auto, fmt: c.fmt, gr: c.gr, T: c.T, hist: c.hist, last: c.last, S: c.S.map(s => s.n), si: c.si, champ: c.si >= c.S.length ? champion(r) : null, busy: c.busy, live:c.live?{...c.live,elapsed:Date.now()-c.live.start}:null, drops: c.drops || {}, rots: c.rots || {}, ready: c.ready || {}, pick: c.pick ? { left: Math.max(0, c.pick.until - Date.now()) } : null, nextMap: c.mode === "br" && c.si < c.S.length ? mapFor(c.si + 1) : null, nextStores: c.mode === "br" && c.si < c.S.length ? STORES[mapFor(c.si + 1)] || [] : [] }; if (o.ch.champ != null) o.ch.mvp = mvpRanking(c); }
   return o;
 }
 function chatAdd(r, entry) { r.chat = [...(r.chat || []), {...entry, time: Date.now()}].slice(-80); }
@@ -478,6 +478,7 @@ const mapFor = n => BR_MAPS[(n - 1) % BR_MAPS.length];
 const CALL_RADIUS = 9; // em % do mapa: times que caem mais perto que isso brigam logo no pouso
 const clampPct = v => Math.min(95, Math.max(5, +v));
 const PICK_MS = 30000; // tempo para escolher queda e rotação antes de cada queda
+const MAX_ROT = 5;      // pontos de rotação por time
 function dropsFor(r, c) {
   const drops = {};
   for (const t of r.teams) {
@@ -489,9 +490,9 @@ function dropsFor(r, c) {
 function rotsFor(r, c, drops) {
   const rots = {};
   for (const t of r.teams) {
-    const p = c.rots?.[t.id], d = drops[t.id];
-    rots[t.id] = p ? { x: p.x, y: p.y, chosen: true }
-      : { x: clampPct(d.x + (50 - d.x) * .5 + (Math.random() - .5) * 30), y: clampPct(d.y + (50 - d.y) * .5 + (Math.random() - .5) * 30), chosen: false };
+    const list = c.rots?.[t.id], d = drops[t.id];
+    rots[t.id] = list?.length ? list.map(p => ({ x: p.x, y: p.y, chosen: true }))
+      : [{ x: clampPct(d.x + (50 - d.x) * .5 + (Math.random() - .5) * 30), y: clampPct(d.y + (50 - d.y) * .5 + (Math.random() - .5) * 30), chosen: false }];
   }
   return rots;
 }
@@ -511,14 +512,14 @@ function queda(r, c) {
   const map = mapFor(n), stores = STORES[map] || [], expected = Math.max(1, r.teams.length * 5);
   // Loja mais próxima de onde o time está agora (queda -> rotação -> safe).
   function storeNear(team) {
-    const d = drops[team.t.id] || { x: 50, y: 50 }, o = rots[team.t.id] || d, p = Math.min(1, ev.length / expected);
-    const [a, b, k] = p < .5 ? [d, o, p * 2] : [o, zone, (p - .5) * 2];
-    const at = { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k };
+    const d = drops[team.t.id] || { x: 50, y: 50 }, path = [d, ...(rots[team.t.id] || []), zone];
+    const p = Math.min(1, ev.length / expected) * (path.length - 1), i = Math.min(path.length - 2, Math.floor(p)), k = p - i;
+    const a = path[i], b = path[i + 1], at = { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k };
     let best = null, dist = Infinity;
     for (const [x, y] of stores) { const dd = Math.hypot(x - at.x, y - at.y); if (dd < dist) { dist = dd; best = { x, y }; } }
     return dist <= STORE_REACH ? best : null;
   }
-  c.drops = {}; c.rots = {};
+  c.drops = {}; c.rots = {}; c.ready = {};
   const alive = r.teams.map(t => ({
     t, power: str(t) * (.8 + Math.random() * .4),
     up: [...t.p.slice(0, 4)], down: [], revived: false
@@ -675,7 +676,7 @@ function play(r) {
 }
 // 30s para cada técnico escolher onde cai (uma vez só) e por onde rota. Acaba antes se todos escolherem.
 function startPick(r) {
-  const c = r.ch; c.busy = 1; c.drops = {}; c.rots = {};
+  const c = r.ch; c.busy = 1; c.drops = {}; c.rots = {}; c.ready = {};
   c.pick = { until: Date.now() + PICK_MS };
   clearTimeout(c.pickTimer); c.pickTimer = setTimeout(() => endPick(r, c), PICK_MS);
   push(r);
@@ -687,7 +688,7 @@ function endPick(r, c) {
 }
 function pickDone(r, c) {
   const humans = r.teams.filter(t => t.sid);
-  if (humans.length && humans.every(t => c.drops?.[t.id] && c.rots?.[t.id])) endPick(r, c);
+  if (humans.length && humans.every(t => c.drops?.[t.id] && c.ready?.[t.id])) endPick(r, c);
 }
 function runPlay(r) {
   const c = r.ch; if (c.busy || c.si >= c.S.length) return; c.busy = 1;
@@ -1042,11 +1043,17 @@ io.on("connection", s => {
   s.on("drop", spot => {
     const x = ctx(); if (!x || !spot || typeof spot !== "object") return;
     const { r, m } = x, c = r.ch;
-    if (r.st !== "champ" || c?.mode !== "br" || !c.pick || m.spectator || !(m.tid >= 0) || !Number.isFinite(spot.x) || !Number.isFinite(spot.y)) return;
-    const p = { x: clampPct(spot.x), y: clampPct(spot.y) };
-    if (spot.kind === "rot") c.rots = { ...(c.rots || {}), [m.tid]: p };
-    else if (!c.drops?.[m.tid]) c.drops = { ...(c.drops || {}), [m.tid]: p }; // a call só pode ser escolhida uma vez
-    else return;
+    if (r.st !== "champ" || c?.mode !== "br" || !c.pick || m.spectator || !(m.tid >= 0)) return;
+    const list = [...(c.rots?.[m.tid] || [])];
+    if (spot.kind === "rotUndo") { list.pop(); c.rots = { ...(c.rots || {}), [m.tid]: list }; }
+    else if (spot.kind === "ready") { if (!c.drops?.[m.tid]) return; c.ready = { ...(c.ready || {}), [m.tid]: true }; }
+    else {
+      if (!Number.isFinite(spot.x) || !Number.isFinite(spot.y)) return;
+      const p = { x: clampPct(spot.x), y: clampPct(spot.y) };
+      if (spot.kind === "rot") { if (list.length >= MAX_ROT) return; list.push(p); c.rots = { ...(c.rots || {}), [m.tid]: list }; }
+      else if (!c.drops?.[m.tid]) c.drops = { ...(c.drops || {}), [m.tid]: p }; // a call só pode ser escolhida uma vez
+      else return;
+    }
     push(r);
     pickDone(r, c);
   });
