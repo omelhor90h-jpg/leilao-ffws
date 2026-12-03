@@ -201,6 +201,7 @@ function view(r, m) {
   }
   if (r.st == "sobras") {
     o.left = r.left.map(hs);
+    o.poolCount = (r.pool || []).length;
     o.poll = { ...pollTally(r), end: r.poll.end, mine: r.poll.votes.get(m.token) };
   }
   if (r.st == "squad") { o.postMode = r.postMode; o.postResult = r.postResult; }
@@ -243,9 +244,12 @@ function startAuction(r) {
     ...Array.from({ length: N - hum }, (_, i) => ({ id: hum + i, name: bots[i], logo: bots[i], greed: .65 + Math.random() * .7 }))]
     .map(t => ({ ...t, budget: 100 + (t.bonusBudget || 0), p: [], c: null, a: null }));
   for (const member of people) delete member.nextBudgetBonus;
-  const pl = (k, a, n) => sh(a).slice(0, n).map(x => ({ ...x, r: Math.min(Math.max(98,x.r), x.r + (k==="p"?(r.ovrProgress?.[JSON.stringify([r.cfg.theme,x.team,x.n])]||0):0)), k, id: k + x.n + x.team, role: k == "p" ? x.role : k == "c" ? "COACH" : "ANALISTA" }));
+  // Cartas que não entram no leilão ficam em r.pool: elas voltam no Multileilão, se ele vencer a votação.
+  const pool = [];
+  const card = (k, x) => ({ ...x, r: Math.min(Math.max(98,x.r), x.r + (k==="p"?(r.ovrProgress?.[JSON.stringify([r.cfg.theme,x.team,x.n])]||0):0)), k, id: k + x.n + x.team, role: k == "p" ? x.role : k == "c" ? "COACH" : "ANALISTA" });
+  const pl = (k, a, n) => { const all = sh(a).map(x => card(k, x)); pool.push(...all.slice(n)); return all.slice(0, n); };
   r.queue = sh([...pl("p", D.players, N * 7), ...pl("c", D.coaches, Math.min(D.coaches.length, N + 3)), ...pl("a", D.analysts, Math.min(D.analysts.length, N + 3))]);
-  Object.assign(r, { st: "auction", bidFeed: [], postMode: "trade", postResult: null, poll: null, left: [], idx: 0, cur: null, tk: 0, sob: 0, sale: null, offers: [], oid: 0, sid: 0 });
+  Object.assign(r, { st: "auction", bidFeed: [], postMode: null, postResult: null, poll: null, left: [], pool, idx: 0, cur: null, tk: 0, sob: 0, sale: null, offers: [], oid: 0, sid: 0 });
   runAuction(r);
 }
 function runAuction(r) { clearInterval(r.iv); r.iv = setInterval(() => tick(r), 100); next(r); }
@@ -257,16 +261,15 @@ function next(r) {
   }
   clearInterval(r.iv);
   if (r.sob) return finishRoster(r, "auction");
-  const remaining = r.left.filter(it => r.teams.some(t => elig(t, it)));
-  const canAuction = remaining.some(it => r.teams.some(t => t.budget >= 1 && elig(t, it)));
-  if (canAuction) {
+  // Sempre há votação no fim do leilão: Multileilão (sobras + quem não entrou) x Trocas.
+  // As trocas só são liberadas se vencerem.
+  if (participants(r).length) {
     r.st = "sobras";
     r.poll = { votes: new Map(), end: Date.now() + 30000 };
     r.poll.timer = setTimeout(() => updatePoll(r, true), 30000);
     return push(r);
   }
-  const result = r.teams.every(t => filled(t) === 7) ? "full" : remaining.length ? "budget" : "cards";
-  finishRoster(r, result);
+  finishRoster(r, r.teams.every(t => filled(t) === 7) ? "full" : "cards");
 }
 function pollTally(r) {
   const people = participants(r);
@@ -282,17 +285,18 @@ function updatePoll(r, expired = false) {
   if (!expired && auction <= total / 2 && trade <= total / 2 && auction + trade < total) return push(r);
   clearTimeout(r.poll.timer);
   r.poll = null;
-  if (auction > trade) {
-    r.postMode = "auction";
-    r.sob = 1;
-    r.teams.forEach(t => t.sob = 1);
-    const queue = r.left.filter(it => r.teams.some(t => elig(t, it) && t.budget >= 1));
-    const queued = new Set(queue);
-    Object.assign(r, { queue: sh(queue), left: r.left.filter(it => !queued.has(it)),
-      idx: 0, cur: null, sale: null, tk: 0, st: "auction" });
-    return runAuction(r);
-  }
-  finishRoster(r, "trade");
+  if (trade > auction) { r.postMode = "trade"; return finishRoster(r, "trade"); }
+  // Multileilão (também em empate ou sem votos): sobras + cartas que não entraram no leilão. Sem trocas depois.
+  r.postMode = "auction";
+  r.sob = 1;
+  r.teams.forEach(t => t.sob = 1);
+  const cards = [...r.left, ...(r.pool || [])];
+  const queue = cards.filter(it => r.teams.some(t => elig(t, it) && t.budget >= 1));
+  const queued = new Set(queue);
+  Object.assign(r, { queue: sh(queue), left: cards.filter(it => !queued.has(it)), pool: [],
+    idx: 0, cur: null, sale: null, tk: 0, st: "auction" });
+  if (!queue.length) return finishRoster(r, r.teams.every(t => filled(t) === 7) ? "full" : "cards");
+  return runAuction(r);
 }
 function finishRoster(r, result) {
   r.postResult = result;
