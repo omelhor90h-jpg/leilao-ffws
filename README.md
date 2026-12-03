@@ -110,7 +110,8 @@ Compartilhe o código individual por um canal privado. Gerar outro código revog
 
 No modo **Battle Royale**, a tela do campeonato mostra um mapa 2D próprio, no visual do MapStream da FUTURY. O código fica em `public/futury-mapstream.js`.
 
-- **Antes da queda:** cada técnico clica no mapa para escolher onde o time cai (evento `drop`). Quem não escolher cai em um ponto aleatório.
+- **Antes da queda (30s):** quando o líder inicia a queda, todos têm 30s (`PICK_MS`) para escolher no mapa onde o time cai (só uma vez) e por onde vai rotar (pode mudar). Se todos os técnicos humanos escolherem antes, a queda começa na hora. Quem não escolher cai e rota num ponto aleatório. O time anda da queda até a rotação e depois para a safe.
+- **Recompensas:** o tópico "OVR e dinheiro" do Saiba mais explica o +1 de OVR (3 abates ou mais numa fase, até +5 na sala) e o saldo extra (+R$ 10/6/3) no próximo leilão.
 - **Quebra de call:** times que caem a menos de `CALL_RADIUS` (9% do mapa) um do outro trocam tiro antes do resto da queda. Isso acontece no servidor (`queda()` em `server.js`) e muda o resultado. No killfeed aparece "Quebra de call".
 - **Durante a queda:** cada jogador aparece com a logo do time e o nick, com a vida de 0 a 200. Derrubados ficam cinza; revividos voltam com parte da vida. A safe fecha em 5 fases e o relógio da partida corre em 8x.
 - A vida é ilustrativa e calculada a partir dos eventos, então todos na sala veem o mesmo.

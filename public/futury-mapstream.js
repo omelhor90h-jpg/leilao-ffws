@@ -59,6 +59,7 @@
 .ms-p .hp{width:24px;height:3px;border-radius:2px;background:rgba(255,255,255,.18);overflow:hidden}.ms-p .hp i{display:block;height:100%;background:#4ade80}
 .ms-p.down .ball{filter:grayscale(1);opacity:.55;border-style:dashed}.ms-p.down .nick{color:#fca5a5}
 .ms-p.dead{opacity:0}
+.ms-tabs{display:inline-flex;gap:4px;margin-right:6px;vertical-align:middle}.ms-tabs button{padding:3px 9px;font-size:11px;font-weight:800;border-radius:6px;background:#1a2233;color:#cbd5e1;border:1px solid #334155;cursor:pointer}.ms-tabs button[aria-pressed=true]{background:#0ea5e9;color:#04121f;border-color:#38bdf8}.ms-tabs button:disabled{opacity:.6;cursor:default}.ms-map.rot{cursor:alias}.pick-clock{color:#facc15}
 .ms-drop{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none;z-index:2}
 .ms-drop .ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;border:1px dashed var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
 .ms-drop .ball{width:28px;height:28px;border-radius:50%;border:2px solid var(--c);background:#111;overflow:hidden;display:grid;place-items:center;position:relative;z-index:1}
@@ -119,13 +120,23 @@
       banner: section.querySelector(".ms-banner"), stores: section.querySelector(".ms-stores"), teams: section.querySelector(".ms-teams"), help: section.querySelector(".ms-help")
     };
     view.map.addEventListener("click", onMapClick);
+    view.help.addEventListener("click", e => {
+      const b = e.target.closest("[data-pick]"); if (!b || b.disabled) return;
+      pickMode = b.dataset.pick; const s = state(); if (s) renderPlan(s);
+    });
   }
 
   const setHTML = (el, key, html) => { if (drawn[key] !== html) { drawn[key] = html; el.innerHTML = html; } };
 
   // ---------- escolha de queda ----------
   function canPick(s) {
-    return s && s.st === "champ" && s.ch?.mode === "br" && !s.ch.busy && !s.ch.live && !s.spectator && s.me >= 0;
+    return !!(s && s.st === "champ" && s.ch?.mode === "br" && s.ch.pick && !s.ch.live && !s.spectator && s.me >= 0);
+  }
+  let pickMode = "drop", pickLeft = null, pickT0 = 0;
+  function pickRemaining(c) {
+    if (!c.pick) { pickLeft = null; return 0; }
+    if (c.pick.left !== pickLeft) { pickLeft = c.pick.left; pickT0 = Date.now(); }
+    return Math.max(0, pickLeft - (Date.now() - pickT0));
   }
   function onMapClick(event) {
     const s = state();
@@ -133,8 +144,16 @@
     const box = view.map.getBoundingClientRect();
     const x = clamp((event.clientX - box.left) / box.width * 100, 5, 95);
     const y = clamp((event.clientY - box.top) / box.height * 100, 5, 95);
-    s.ch.drops = { ...(s.ch.drops || {}), [s.me]: { x, y } }; // resposta imediata; o servidor confirma
-    socket.emit("drop", { x: +x.toFixed(1), y: +y.toFixed(1) });
+    const mine = s.ch.drops?.[s.me];
+    if (pickMode === "drop" && mine) pickMode = "rot"; // a queda só pode ser escolhida uma vez
+    if (pickMode === "drop") {
+      s.ch.drops = { ...(s.ch.drops || {}), [s.me]: { x, y } }; // resposta imediata; o servidor confirma
+      socket.emit("drop", { x: +x.toFixed(1), y: +y.toFixed(1) });
+      pickMode = "rot";
+    } else {
+      s.ch.rots = { ...(s.ch.rots || {}), [s.me]: { x, y } };
+      socket.emit("drop", { x: +x.toFixed(1), y: +y.toFixed(1), kind: "rot" });
+    }
     renderPlan(s);
   }
   function clashes(teams, drops) {
@@ -146,24 +165,35 @@
     return out;
   }
   function renderPlan(s) {
-    const c = s.ch, teams = s.teams || [], drops = c.drops || {};
+    const c = s.ch, teams = s.teams || [], drops = c.drops || {}, rots = c.rots || {};
     const pairs = clashes(teams, drops), hot = new Set(pairs.flat().map(t => t.id));
-    view.map.classList.toggle("pick", canPick(s));
-    view.zone.hidden = true; view.svg.innerHTML = ""; view.ticker.innerHTML = "";
+    const picking = canPick(s), left = pickRemaining(c), myDrop = drops[s.me];
+    if (!c.pick) pickMode = "drop"; else if (myDrop && pickMode === "drop") pickMode = "rot";
+    view.map.classList.toggle("pick", picking);
+    view.map.classList.toggle("rot", picking && pickMode === "rot");
+    view.zone.hidden = true; view.ticker.innerHTML = "";
     drawStores(c.nextStores);
+    view.svg.innerHTML = `<defs>${teams.map(t => `<marker id="msArr${t.id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${color(t.id)}"/></marker>`).join("")}</defs>` +
+      teams.filter(t => drops[t.id] && rots[t.id]).map(t => `<line x1="${drops[t.id].x}" y1="${drops[t.id].y}" x2="${rots[t.id].x}" y2="${rots[t.id].y}" stroke="${color(t.id)}" stroke-width=".55" stroke-dasharray="1.6 1" marker-end="url(#msArr${t.id})"/>`).join("") +
+      teams.filter(t => rots[t.id]).map(t => `<circle cx="${rots[t.id].x}" cy="${rots[t.id].y}" r="1.3" fill="none" stroke="${color(t.id)}" stroke-width=".5"/>`).join("");
     setHTML(view.layer, "plan", teams.filter(t => drops[t.id]).map(t => {
       const d = drops[t.id];
       return `<div class="ms-drop${t.id === s.me ? " me" : ""}${hot.has(t.id) ? " clash" : ""}" style="left:${d.x}%;top:${d.y}%;--c:${color(t.id)}"><span class="ring" style="width:${CALL_RADIUS * 2}cqw;height:${CALL_RADIUS * 2}cqw"></span><span class="ball">${logo(t)}</span><span class="nick">${esc(t.name)}</span></div>`;
     }).join(""));
     const chosen = teams.filter(t => drops[t.id]).length;
-    setHTML(view.side, "side", `<span class="k">${esc(t_("PRÓXIMA QUEDA"))}</span><span class="v">${esc(MAP_LABEL[c.nextMap] || c.nextMap)}</span><small>${esc(t_("{0} de {1} times escolheram", chosen, teams.length))}</small><small>${esc(t_("Quem não escolher cai em um lugar aleatório."))}</small>`);
+    const rotated = teams.filter(t => rots[t.id]).length;
+    setHTML(view.side, "side", `<span class="k">${esc(t_("PRÓXIMA QUEDA"))}</span><span class="v">${esc(MAP_LABEL[c.nextMap] || c.nextMap)}</span>${c.pick ? `<span class="k">${esc(t_("ESCOLHA"))}</span><span class="v pick-clock">${Math.ceil(left / 1000)}s</span>` : ""}<small>📍 ${esc(t_("{0} de {1} times escolheram", chosen, teams.length))}</small><small>🧭 ${esc(t_("{0} de {1} rotações", rotated, teams.length))}</small><small>${esc(t_("Quem não escolher cai em um lugar aleatório."))}</small>`);
     setHTML(view.teams, "teams", `<div class="hd"><span>${esc(t_("Equipes"))}</span><span>${teams.length}</span></div>` + teams.map(t =>
-      `<div class="ms-team" style="--c:${color(t.id)}"><div class="top"><span class="lg">${logo(t)}</span><span class="nm">${esc(t.name)}</span><span class="ct">${drops[t.id] ? (hot.has(t.id) ? "⚔️" : "📍") : "—"}</span></div></div>`).join(""));
+      `<div class="ms-team" style="--c:${color(t.id)}"><div class="top"><span class="lg">${logo(t)}</span><span class="nm">${esc(t.name)}</span><span class="ct">${drops[t.id] ? (hot.has(t.id) ? "⚔️" : "📍") : "—"}${rots[t.id] ? "🧭" : ""}</span></div></div>`).join(""));
     view.help.hidden = false;
     const me = teams[s.me];
-    setHTML(view.help, "help", (canPick(s)
-      ? esc(t_("Clique no mapa para escolher onde {0} cai.", me?.name || ""))
-      : esc(t_("Os técnicos estão escolhendo onde cair."))) +
+    const tabs = picking ? `<span class="ms-tabs"><button type="button" data-pick="drop" aria-pressed="${pickMode === "drop"}" ${myDrop ? "disabled" : ""}>📍 ${esc(t_("Queda"))}${myDrop ? " ✓" : ""}</button><button type="button" data-pick="rot" aria-pressed="${pickMode === "rot"}">🧭 ${esc(t_("Rotação"))}${rots[s.me] ? " ✓" : ""}</button></span> ` : "";
+    setHTML(view.help, "help", tabs + (picking
+      ? (pickMode === "drop"
+        ? esc(t_("Clique no mapa para escolher onde {0} cai. Só dá para escolher uma vez.", me?.name || ""))
+        : esc(t_("Clique no mapa para marcar por onde {0} vai rotar.", me?.name || "")))
+      : c.pick ? esc(t_("Os técnicos estão escolhendo a queda e a rotação."))
+      : esc(t_("Quando o líder iniciar a queda, todos têm 30s para escolher onde cair e por onde rotar."))) +
       (pairs.length ? ` <span class="warn">⚔️ ${esc(t_("Quebra de call"))}: ${pairs.map(([a, b]) => esc(a.name) + " x " + esc(b.name)).join(" · ")}</span>` : ""));
   }
 
@@ -208,11 +238,13 @@
   }
 
   function teamSpot(t, idx, live, progress, total) {
-    const d = live.drops?.[t.id] || { x: 50, y: 50 }, z = live.zone || { x: 50, y: 50 };
-    const ease = clamp(progress * 1.25, 0, 1), k = ease * ease * (3 - 2 * ease);
+    const d = live.drops?.[t.id] || { x: 50, y: 50 }, z = live.zone || { x: 50, y: 50 }, o = live.rots?.[t.id];
+    const ease = clamp(progress * 1.25, 0, 1);
     const zoneR = zoneDiameter(progress) / 2 * .55, ang = (idx / Math.max(1, total)) * Math.PI * 2;
     const tx = z.x + Math.cos(ang) * Math.min(zoneR, 30), ty = z.y + Math.sin(ang) * Math.min(zoneR, 30);
-    return { x: d.x + (tx - d.x) * k, y: d.y + (ty - d.y) * k };
+    const lerp = (a, b, k) => { k = k * k * (3 - 2 * k); return { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k }; };
+    if (!o) return lerp(d, { x: tx, y: ty }, ease);
+    return ease < .5 ? lerp(d, o, ease * 2) : lerp(o, { x: tx, y: ty }, (ease - .5) * 2); // primeiro a rotação, depois a safe
   }
   const zoneDiameter = p => 150 - 138 * clamp(p, 0, 1);
   // Cada jogador anda por conta própria: tem um lado preferido em volta do time, que muda
