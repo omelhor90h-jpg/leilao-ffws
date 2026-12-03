@@ -2,99 +2,123 @@
   "teams": [
     {
       "n": "LYON",
-      "s": "LYON"
+      "s": "LYON",
+      "logo": "/img/logos/globals/902000034.png"
     },
     {
       "n": "Bigetron by Vitality",
-      "s": "BTR"
+      "s": "BTR",
+      "logo": "/img/logos/globals/902000047.png"
     },
     {
       "n": "GOW",
-      "s": "GOW"
+      "s": "GOW",
+      "logo": "/img/logos/globals/902000043.png"
     },
     {
       "n": "P Esports",
-      "s": "PE"
+      "s": "PE",
+      "logo": "/img/logos/globals/902000044.png"
     },
     {
       "n": "All Gamers Global",
-      "s": "AG"
+      "s": "AG",
+      "logo": "/img/logos/globals/902000046.png"
     },
     {
       "n": "Team Flash",
-      "s": "FL"
+      "s": "FL",
+      "logo": "/img/logos/globals/902000042.png"
     },
     {
       "n": "RRQ",
-      "s": "RRQ"
+      "s": "RRQ",
+      "logo": "/img/logos/globals/902000048.png"
     },
     {
       "n": "ONIC",
-      "s": "ONIC"
+      "s": "ONIC",
+      "logo": "/img/logos/globals/902000049.png"
     },
     {
       "n": "Buriram United Esports",
-      "s": "BRU"
+      "s": "BRU",
+      "logo": "/img/logos/globals/902000045.png"
     },
     {
       "n": "LOUD",
-      "s": "LOUD"
+      "s": "LOUD",
+      "logo": "/img/logos/globals/902000054.png"
     },
     {
       "n": "LOS",
-      "s": "LOS"
+      "s": "LOS",
+      "logo": "/img/logos/globals/902000055.png"
     },
     {
       "n": "FLUXO W7M",
-      "s": "FX"
+      "s": "FX",
+      "logo": "/img/logos/globals/902000053.png"
     },
     {
       "n": "Blue Cheese",
-      "s": "BC"
+      "s": "BC",
+      "logo": "/img/logos/globals/902000056.png"
     },
     {
       "n": "GunDynasty",
-      "s": "GD"
+      "s": "GD",
+      "logo": "/img/logos/globals/902000057.png"
     },
     {
       "n": "Stellar Esport",
-      "s": "STG"
+      "s": "STG",
+      "logo": "/img/logos/globals/902000041.png"
     },
     {
       "n": "Team INF",
-      "s": "INF"
+      "s": "INF",
+      "logo": "/img/logos/globals/902000036.png"
     },
     {
       "n": "PIRATE ESPORTS",
-      "s": "PRT"
+      "s": "PRT",
+      "logo": "/img/logos/globals/902000037.png"
     },
     {
       "n": "Total Winner Esports",
-      "s": "TW"
+      "s": "TW",
+      "logo": "/img/logos/globals/902000038.png"
     },
     {
       "n": "Horaa Esports",
-      "s": "HORA"
+      "s": "HORA",
+      "logo": "/img/logos/globals/902000039.png"
     },
     {
       "n": "xProjekt",
-      "s": "XP"
+      "s": "XP",
+      "logo": "/img/logos/globals/902000040.png"
     },
     {
       "n": "ParadoX Gaming",
-      "s": "PDX"
+      "s": "PDX",
+      "logo": "/img/logos/globals/902000035.png"
     },
     {
       "n": "Team Apex Gaming",
-      "s": "TAG"
+      "s": "TAG",
+      "logo": "/img/logos/globals/902000050.png"
     },
     {
       "n": "Resurrection Esports",
-      "s": "RES"
+      "s": "RES",
+      "logo": "/img/logos/globals/902000051.png"
     },
     {
       "n": "TSG Pros",
-      "s": "TSG"
+      "s": "TSG",
+      "logo": "/img/logos/globals/902000052.png"
     }
   ],
   "players": [

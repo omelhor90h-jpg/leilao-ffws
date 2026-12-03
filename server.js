@@ -191,7 +191,7 @@ function swapTrade(r, a, i, b, j) {
 // ---------- o que cada pessoa enxerga ----------
 function view(r, m) {
   const hide = r.cfg.hideOver, hp = (t, p) => p && { ...p, r: hide ? null : er(t, p), b: hide ? 0 : bonus(t, p) }, hs = s => s && { ...s, r: hide ? null : s.r };
-  const o = { mi: r.members.indexOf(m), code: r.code, st: r.st, host: m.sid == r.host, cfg: r.cfg, spectator: !!m.spectator, me: m.tid ?? -1, members: r.members.map(x => ({ id: x.sid, name: x.name, futury:memberBadge(x), logo: x.logo, host: x.sid == r.host, ready: !!x.ready, spectator: !!x.spectator, connected: io.sockets.sockets.has(x.sid) })) };
+  const o = { mi: r.members.indexOf(m), code: r.code, st: r.st, host: m.sid == r.host, cfg: r.cfg, spectator: !!m.spectator, nextBudgetBonus: m.nextBudgetBonus || 0, me: m.tid ?? -1, members: r.members.map(x => ({ id: x.sid, name: x.name, futury:memberBadge(x), logo: x.logo, host: x.sid == r.host, ready: !!x.ready, spectator: !!x.spectator, connected: io.sockets.sockets.has(x.sid) })) };
   if (r.st == "lobby") { o.chat = r.chat || []; return o; }
   o.chat = (r.chat || []).slice(-40);
   o.teams = r.teams.map(t => ({ id: t.id, name: t.name, futury:memberBadge(r.members.find(x=>x.sid===t.sid)), logo: t.logo, skills:t.id===m.tid?t.skills:undefined, budget: r.cfg.hideMoney && t.id !== m.tid ? null : t.budget, n: filled(t), bot: !t.sid, mb: r.cfg.hideMoney && t.id !== m.tid ? null : maxBid(t), p: t.p.map(p => hp(t, p)), c: hs(t.c), a: hs(t.a), s: r.st == "auction" || hide ? null : +str(t).toFixed(1) }));
@@ -240,9 +240,10 @@ const freeLogo = (r, m) => { const used = new Set(r.members.filter(x => x != m).
 function startAuction(r) {
   const D = dat(r), N = r.cfg.total, people = participants(r), hum = people.length, used = new Set(people.map(m => m.logo));
   const bots = sh(D.teams.map(t => t.n).filter(n => !used.has(n)));
-  r.teams = [...people.map((m, i) => (m.tid = i, { id: i, name: m.name, logo: m.logo, sid: m.sid })),
+  r.teams = [...people.map((m, i) => (m.tid = i, { id: i, name: m.name, logo: m.logo, sid: m.sid, bonusBudget: m.nextBudgetBonus || 0 })),
     ...Array.from({ length: N - hum }, (_, i) => ({ id: hum + i, name: bots[i], logo: bots[i], greed: .65 + Math.random() * .7 }))]
-    .map(t => ({ ...t, skills:[...defaultSkills], budget: 100, p: [], c: null, a: null }));
+    .map(t => ({ ...t, skills:[...defaultSkills], budget: 100 + (t.bonusBudget || 0), p: [], c: null, a: null }));
+  for (const member of people) delete member.nextBudgetBonus;
   const pl = (k, a, n) => sh(a).slice(0, n).map(x => ({ ...x, k, id: k + x.n + x.team, role: k == "p" ? x.role : k == "c" ? "COACH" : "ANALISTA" }));
   r.queue = sh([...pl("p", D.players, N * 7), ...pl("c", D.coaches, Math.min(D.coaches.length, N + 3)), ...pl("a", D.analysts, Math.min(D.analysts.length, N + 3))]);
   Object.assign(r, { st: "auction", postMode: "trade", postResult: null, poll: null, left: [], idx: 0, cur: null, tk: 0, sob: 0, sale: null, offers: [], oid: 0, sid: 0 });
@@ -516,6 +517,27 @@ function roundHighlights(events) {
   return events.filter((event, index) => event.t !== "k" ||
     (events[index + 1]?.t === "out" && events[index + 1].place === 2));
 }
+function awardNextAuctionBonus(r) {
+  const c = r.ch;
+  const winner = champion(r);
+  let order;
+  if (c.mode === "br") {
+    order = [winner, ...brRank(c).filter(id => id !== winner)];
+  } else if (c.fmt === "liga") {
+    order = rank(c, c.gr[0]);
+  } else {
+    const finalists = c.S.at(-1).gs.at(-1);
+    const orderByProgress = [...c.S].reverse().flatMap(stage =>
+      [...stage.gs].reverse().flatMap(series => [c.W[series.id], c.L[series.id]]));
+    order = [...new Set([winner, c.L[finalists.id], ...orderByProgress])];
+  }
+  const eligible = order.filter(Number.isInteger)
+    .map(id => r.members.find(m => !m.spectator && m.tid === id))
+    .filter(Boolean);
+  [10, 6, 3].forEach((bonus, index) => {
+    if (eligible[index]) eligible[index].nextBudgetBonus = bonus;
+  });
+}
 function recordResults(r,prior,result){
   const c=r.ch,table={...(site.playerRanking||{})};
   const winner=c.si>=c.S.length?champion(r):null;
@@ -556,6 +578,7 @@ function play(r) {
     if (!rooms[r.code] || r.ch != c) return;
     if (c.last) c.hist.unshift({ ...c.last, ev: br ? roundHighlights(c.last.ev) : c.last.ev });
     c.live=null; c.last = { n: s.n, ...result }; c.si++; c.busy = 0;
+    if (c.si >= c.S.length) awardNextAuctionBonus(r);
     try { recordResults(r,priorKills,result); } catch(error){console.error("Falha ao salvar ranking",error.message)}
     push(r);
     if (c.auto && c.si < c.S.length) c.nextTimer = setTimeout(() => { if (r.ch === c && c.auto) play(r); }, 15000);
