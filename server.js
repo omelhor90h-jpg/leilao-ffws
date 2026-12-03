@@ -584,7 +584,9 @@ app.get("/api/futury",(req,res)=>{
   const select=(cards,k)=>cards.filter(p=>p.team==="FUTURY").map(p=>({...p,k,role:p.role||(k==="c"?"COACH":"ANALISTA")}));
   res.set("Cache-Control","public, max-age=60").json({players:select(roster.players,"p"),staff:[...select(roster.coaches,"c"),...select(roster.analysts,"a")],stats:Object.values(site.coachRanking||{}).filter(p=>p.futury)});
 });
-app.get("/api/player-ranking",(req,res)=>res.set("Cache-Control","no-store").json(Object.values(site.playerRanking||{})));
+// Só jogadores que ainda estão nos elencos (quem saiu dos dados some do ranking, mas o histórico fica salvo)
+const inRoster=p=>DATA[p.theme]?.players.some(x=>x.n===p.name&&x.team===p.club);
+app.get("/api/player-ranking",(req,res)=>res.set("Cache-Control","no-store").json(Object.values(site.playerRanking||{}).filter(inRoster)));
 app.get("/api/coach-ranking",(req,res)=>res.set("Cache-Control","no-store").json(Object.values(site.coachRanking||{})));
 function play(r) {
   const c = r.ch; if (c.busy || c.si >= c.S.length) return; c.busy = 1;

@@ -730,7 +730,7 @@ function watchButton(i,theme,index){
 }
 const catalogCard=(i,theme,index)=>`<div class="card ${ftCard(i,theme)}"><div class="ph">${photo(i,theme)}</div><div><b>${fl(i)}${playerName(i)}</b><small>${i.team} · ${role(i)}</small></div><span class="tl">${lg(i.team,theme)}</span>${watchButton(i,theme,index)}</div>`;
 const playerName=i=>i.fictional?ui("Fictício {0}",i.n.split(" ").at(-1)):i.n;
-const card=i=>`<div class="card ${ftCard(i)}" style="--c:${RC[i.role]}"><div class="ph">${photo(i)}</div><div><b>${fl(i)}${playerName(i)}</b><small>${role(i)} · ${i.team}</small></div><span class="rt">${ov(i)}</span><span class="tl">${lg(i.team)}</span></div>`;
+const card=i=>`<div class="card ${ftCard(i)}" style="--c:${RC[i.role]}"><div class="ph">${photo(i)}</div><div><b>${fl(i)}${playerName(i)}</b><small>${role(i)} · ${i.team}</small></div><span class="rt">${ov(i)}</span>${ftCard(i)?"":`<span class="tl">${lg(i.team)}</span>`}</div>`;
 const elig=(t,i)=>i.k=="p"?t.p.length<5:i.k=="c"?!t.c:!t.a;
 // ---------- chrome (cabeçalho, tema, idioma) ----------
 function chrome(){showLaffRosters();localizeControls();renderSitePoll();document.title={pt:"Leilão FFWS",en:"FFWS Auction",es:"Subasta FFWS"}[lang];const m=DT.themes[th()]||{};document.documentElement.dataset.mode=mode;document.documentElement.lang=lang;document.body.style.backgroundImage=th()==="laff"?"url(/laff/bg.png)":`url(/img/themes/${th()==="globals"?"inicio":th()}/bg.jpg)`;
