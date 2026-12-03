@@ -115,4 +115,4 @@ No modo **Battle Royale**, a tela do campeonato mostra um mapa 2D próprio, no v
 - **Durante a queda:** cada jogador aparece com a logo do time e o nick, com a vida de 0 a 200. Derrubados ficam cinza; revividos voltam com parte da vida. A safe fecha em 5 fases e o relógio da partida corre em 8x.
 - A vida é ilustrativa e calculada a partir dos eventos, então todos na sala veem o mesmo.
 - **Revive só na loja:** um aliado só revive o colega numa loja (🛒) a até `STORE_REACH` (16% do mapa) de onde o time está. As lojas de cada mapa ficam em `STORES` (`server.js`), em % da imagem. No mapa, o ajudante vai até a loja, ela acende, e quem foi revivido nasce lá.
-- Rodízio de mapas: Bermuda, Kalahari, Nexterra, Alpine e Solara. As imagens ficam em `public/maps/*.webp`. O 4v4 não usa o mapa.
+- Rodízio de mapas: Bermuda, Kalahari, Nexterra, Purgatório e Solara. As imagens ficam em `public/maps/*.webp`. O 4v4 não usa o mapa.

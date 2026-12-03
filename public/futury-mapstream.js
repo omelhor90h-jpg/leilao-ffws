@@ -20,8 +20,8 @@
   const CALL_RADIUS = 9;    // igual ao servidor
   const MAX_TEAMS = 12;
   // Imagens enviadas pelo usuário (com as lojas 🛒). As coordenadas das lojas vêm do servidor, em % da imagem.
-  const MAP_IMAGES = { bermuda: "/maps/bermuda.webp", kalahari: "/maps/kalahari.webp", alpine: "/maps/alpine.webp", nexterra: "/maps/nexterra.webp", solara: "/maps/solara.webp" };
-  const MAP_LABEL = { bermuda: "Bermuda", kalahari: "Kalahari", alpine: "Alpine", nexterra: "Nexterra", solara: "Solara" };
+  const MAP_IMAGES = { bermuda: "/maps/bermuda.webp", kalahari: "/maps/kalahari.webp", purgatorio: "/maps/purgatorio.webp", nexterra: "/maps/nexterra.webp", solara: "/maps/solara.webp" };
+  const MAP_LABEL = { bermuda: "Bermuda", kalahari: "Kalahari", purgatorio: "Purgatório", nexterra: "Nexterra", solara: "Solara" };
   const COLORS = ["#ff4d4d", "#4da6ff", "#ffd24d", "#4dff88", "#c44dff", "#ff8c1a", "#1affd5", "#ff4da6", "#a6ff4d", "#8080ff", "#f0f0f0", "#d4a017"];
 
   const state = () => (typeof S !== "undefined" ? S : null);
