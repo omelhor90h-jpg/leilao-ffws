@@ -1141,10 +1141,16 @@
       "r": 80
     },
     {
-      "n": "BAN/TN",
+      "n": "BAN",
       "team": "FUTURY",
       "r": 80,
       "photo": "/futury/BAN.jpg"
+    },
+    {
+      "n": "TN",
+      "team": "FUTURY",
+      "r": 80,
+      "photo": "/futury/TN.jpg"
     },
     {
       "n": "DRAKEN",

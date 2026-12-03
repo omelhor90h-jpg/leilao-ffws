@@ -641,11 +641,14 @@
       }
     ],
     "coach": "JOÃO",
-    "analyst": "BAN/TN",
+    "analyst": "BAN",
     "staffRatings": {
       "coach": 80,
       "analyst": 80
-    }
+    },
+    "extraAnalysts": [
+      "TN"
+    ]
   },
   {
     "name": "SANA ESPORTS",
