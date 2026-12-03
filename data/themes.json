@@ -1,8 +1,14 @@
 {
- "br": {
-  "name": "FFWS-BR"
- },
- "latam": {
-  "name": "FFWS-LATAM"
- }
+  "br": {
+    "name": "FFWS-BR"
+  },
+  "latam": {
+    "name": "FFWS-LATAM"
+  },
+  "globals": {
+    "name": "FFWS Global Finals"
+  },
+  "laff": {
+    "name": "LAFF 2026 Split 2"
+  }
 }

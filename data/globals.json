@@ -1,0 +1,925 @@
+{
+  "teams": [
+    {
+      "n": "LYON",
+      "s": "LYON"
+    },
+    {
+      "n": "Bigetron by Vitality",
+      "s": "BTR"
+    },
+    {
+      "n": "GOW",
+      "s": "GOW"
+    },
+    {
+      "n": "P Esports",
+      "s": "PE"
+    },
+    {
+      "n": "All Gamers Global",
+      "s": "AG"
+    },
+    {
+      "n": "Team Flash",
+      "s": "FL"
+    },
+    {
+      "n": "RRQ",
+      "s": "RRQ"
+    },
+    {
+      "n": "ONIC",
+      "s": "ONIC"
+    },
+    {
+      "n": "Buriram United Esports",
+      "s": "BRU"
+    },
+    {
+      "n": "LOUD",
+      "s": "LOUD"
+    },
+    {
+      "n": "LOS",
+      "s": "LOS"
+    },
+    {
+      "n": "FLUXO W7M",
+      "s": "FX"
+    },
+    {
+      "n": "Blue Cheese",
+      "s": "BC"
+    },
+    {
+      "n": "GunDynasty",
+      "s": "GD"
+    },
+    {
+      "n": "Stellar Esport",
+      "s": "STG"
+    },
+    {
+      "n": "Team INF",
+      "s": "INF"
+    },
+    {
+      "n": "PIRATE ESPORTS",
+      "s": "PRT"
+    },
+    {
+      "n": "Total Winner Esports",
+      "s": "TW"
+    },
+    {
+      "n": "Horaa Esports",
+      "s": "HORA"
+    },
+    {
+      "n": "xProjekt",
+      "s": "XP"
+    },
+    {
+      "n": "ParadoX Gaming",
+      "s": "PDX"
+    },
+    {
+      "n": "Team Apex Gaming",
+      "s": "TAG"
+    },
+    {
+      "n": "Resurrection Esports",
+      "s": "RES"
+    },
+    {
+      "n": "TSG Pros",
+      "s": "TSG"
+    }
+  ],
+  "players": [
+    {
+      "n": "GAMEZKING",
+      "team": "LYON",
+      "role": "RUSHER",
+      "r": 91
+    },
+    {
+      "n": "JOKER",
+      "team": "LYON",
+      "role": "SUPPORT",
+      "r": 87
+    },
+    {
+      "n": "DELLA",
+      "team": "LYON",
+      "role": "RUSHER",
+      "r": 83
+    },
+    {
+      "n": "JOACOZD",
+      "team": "LYON",
+      "role": "SUPPORT",
+      "r": 87
+    },
+    {
+      "n": "HAAXSZ",
+      "team": "LYON",
+      "role": "BOMBER",
+      "r": 80
+    },
+    {
+      "n": "SNEAKY",
+      "team": "ParadoX Gaming",
+      "role": "SNIPER",
+      "r": 66
+    },
+    {
+      "n": "WINDY",
+      "team": "ParadoX Gaming",
+      "role": "RUSHER",
+      "r": 75
+    },
+    {
+      "n": "DENRIQUE",
+      "team": "ParadoX Gaming",
+      "role": "SUPPORT",
+      "r": 69
+    },
+    {
+      "n": "LEDX",
+      "team": "ParadoX Gaming",
+      "role": "SNIPER",
+      "r": 67
+    },
+    {
+      "n": "L2K",
+      "team": "ParadoX Gaming",
+      "role": "SUPPORT",
+      "r": 80
+    },
+    {
+      "n": "MIKEY09",
+      "team": "Team INF",
+      "role": "SNIPER",
+      "r": 74
+    },
+    {
+      "n": "RUSTY07",
+      "team": "Team INF",
+      "role": "BOMBER",
+      "r": 69
+    },
+    {
+      "n": "OVI",
+      "team": "Team INF",
+      "role": "RUSHER",
+      "r": 76
+    },
+    {
+      "n": "ROMAN",
+      "team": "Team INF",
+      "role": "RUSHER",
+      "r": 78
+    },
+    {
+      "n": "MATRIX",
+      "team": "Team INF",
+      "role": "SUPPORT",
+      "r": 75
+    },
+    {
+      "n": "AZOIC",
+      "team": "PIRATE ESPORTS",
+      "role": "SNIPER",
+      "r": 66
+    },
+    {
+      "n": "TOKI",
+      "team": "PIRATE ESPORTS",
+      "role": "SNIPER",
+      "r": 68
+    },
+    {
+      "n": "RASEL",
+      "team": "PIRATE ESPORTS",
+      "role": "BOMBER",
+      "r": 65
+    },
+    {
+      "n": "FLAMEX77",
+      "team": "PIRATE ESPORTS",
+      "role": "SUPPORT",
+      "r": 72
+    },
+    {
+      "n": "TAJZ",
+      "team": "PIRATE ESPORTS",
+      "role": "RUSHER",
+      "r": 73
+    },
+    {
+      "n": "AFLATOON",
+      "team": "Total Winner Esports",
+      "role": "SNIPER",
+      "r": 70
+    },
+    {
+      "n": "HUNTER",
+      "team": "Total Winner Esports",
+      "role": "BOMBER",
+      "r": 68
+    },
+    {
+      "n": "SAMI",
+      "team": "Total Winner Esports",
+      "role": "RUSHER",
+      "r": 71
+    },
+    {
+      "n": "PRINCE",
+      "team": "Total Winner Esports",
+      "role": "RUSHER",
+      "r": 71
+    },
+    {
+      "n": "MOMIN",
+      "team": "Total Winner Esports",
+      "role": "RUSHER",
+      "r": 67
+    },
+    {
+      "n": "BLUEE",
+      "team": "Horaa Esports",
+      "role": "RUSHER",
+      "r": 79
+    },
+    {
+      "n": "STOPZ",
+      "team": "Horaa Esports",
+      "role": "BOMBER",
+      "r": 70
+    },
+    {
+      "n": "BHUDU",
+      "team": "Horaa Esports",
+      "role": "SNIPER",
+      "r": 70
+    },
+    {
+      "n": "SPARSY",
+      "team": "Horaa Esports",
+      "role": "RUSHER",
+      "r": 69
+    },
+    {
+      "n": "SAVAGE",
+      "team": "Horaa Esports",
+      "role": "RUSHER",
+      "r": 76
+    },
+    {
+      "n": "Z4CK",
+      "team": "xProjekt",
+      "role": "BOMBER",
+      "r": 73
+    },
+    {
+      "n": "SKYITOO",
+      "team": "xProjekt",
+      "role": "RUSHER",
+      "r": 88
+    },
+    {
+      "n": "LBEHJAAA",
+      "team": "xProjekt",
+      "role": "RUSHER",
+      "r": 83
+    },
+    {
+      "n": "POOKIX",
+      "team": "xProjekt",
+      "role": "SNIPER",
+      "r": 82
+    },
+    {
+      "n": "PERUU",
+      "team": "xProjekt",
+      "role": "RIFLER",
+      "r": 79
+    },
+    {
+      "n": "LINS7",
+      "team": "Stellar Esport",
+      "role": "SNIPER",
+      "r": 70
+    },
+    {
+      "n": "LOTEXBAU",
+      "team": "Stellar Esport",
+      "role": "SNIPER",
+      "r": 74
+    },
+    {
+      "n": "ERICKA",
+      "team": "Stellar Esport",
+      "role": "RUSHER",
+      "r": 70
+    },
+    {
+      "n": "LORO",
+      "team": "Stellar Esport",
+      "role": "RUSHER",
+      "r": 75
+    },
+    {
+      "n": "SALAMI",
+      "team": "Stellar Esport",
+      "role": "SNIPER",
+      "r": 71
+    },
+    {
+      "n": "ABCD",
+      "team": "Team Flash",
+      "role": "RUSHER",
+      "r": 87
+    },
+    {
+      "n": "THEGOD",
+      "team": "Team Flash",
+      "role": "SNIPER",
+      "r": 94
+    },
+    {
+      "n": "MINKCUOG",
+      "team": "Team Flash",
+      "role": "SUPPORT",
+      "r": 92
+    },
+    {
+      "n": "NLUANN",
+      "team": "Team Flash",
+      "role": "SNIPER",
+      "r": 94
+    },
+    {
+      "n": "THEZOM",
+      "team": "Team Flash",
+      "role": "BOMBER",
+      "r": 86
+    },
+    {
+      "n": "DEMON",
+      "team": "GOW",
+      "role": "RUSHER",
+      "r": 83
+    },
+    {
+      "n": "PICIUU",
+      "team": "GOW",
+      "role": "SUPPORT",
+      "r": 85
+    },
+    {
+      "n": "GOCU",
+      "team": "GOW",
+      "role": "RUSHER",
+      "r": 86
+    },
+    {
+      "n": "MTAI",
+      "team": "GOW",
+      "role": "SUPPORT",
+      "r": 85
+    },
+    {
+      "n": "DYAN",
+      "team": "GOW",
+      "role": "BOMBER",
+      "r": 83
+    },
+    {
+      "n": "NERO",
+      "team": "P Esports",
+      "role": "BOMBER",
+      "r": 93
+    },
+    {
+      "n": "BEDEP",
+      "team": "P Esports",
+      "role": "SUPPORT",
+      "r": 89
+    },
+    {
+      "n": "ALAN",
+      "team": "P Esports",
+      "role": "BOMBER",
+      "r": 92
+    },
+    {
+      "n": "CTUAN",
+      "team": "P Esports",
+      "role": "SNIPER",
+      "r": 93
+    },
+    {
+      "n": "LBT",
+      "team": "P Esports",
+      "role": "RUSHER",
+      "r": 96
+    },
+    {
+      "n": "WASSANA",
+      "team": "Buriram United Esports",
+      "role": "RUSHER",
+      "r": 92
+    },
+    {
+      "n": "JOENA",
+      "team": "Buriram United Esports",
+      "role": "BOMBER",
+      "r": 89
+    },
+    {
+      "n": "MOSHI",
+      "team": "Buriram United Esports",
+      "role": "SNIPER",
+      "r": 89
+    },
+    {
+      "n": "GETNA777",
+      "team": "Buriram United Esports",
+      "role": "SUPPORT",
+      "r": 85
+    },
+    {
+      "n": "TERNA",
+      "team": "Buriram United Esports",
+      "role": "SUPPORT",
+      "r": 89
+    },
+    {
+      "n": "DEW",
+      "team": "All Gamers Global",
+      "role": "SNIPER",
+      "r": 89
+    },
+    {
+      "n": "SAIFA",
+      "team": "All Gamers Global",
+      "role": "RUSHER",
+      "r": 94
+    },
+    {
+      "n": "TEAMSR",
+      "team": "All Gamers Global",
+      "role": "RUSHER",
+      "r": 88
+    },
+    {
+      "n": "BAROS",
+      "team": "All Gamers Global",
+      "role": "BOMBER",
+      "r": 79
+    },
+    {
+      "n": "NAMELESS",
+      "team": "All Gamers Global",
+      "role": "SUPPORT",
+      "r": 82
+    },
+    {
+      "n": "KOJAA",
+      "team": "Bigetron by Vitality",
+      "role": "BOMBER",
+      "r": 83
+    },
+    {
+      "n": "FELLOW",
+      "team": "Bigetron by Vitality",
+      "role": "RUSHER",
+      "r": 79
+    },
+    {
+      "n": "C1B3NK",
+      "team": "Bigetron by Vitality",
+      "role": "SNIPER",
+      "r": 79
+    },
+    {
+      "n": "KYONGG",
+      "team": "Bigetron by Vitality",
+      "role": "RUSHER",
+      "r": 77
+    },
+    {
+      "n": "TIUSZZ",
+      "team": "Bigetron by Vitality",
+      "role": "RUSHER",
+      "r": 79
+    },
+    {
+      "n": "DUTZZ",
+      "team": "RRQ",
+      "role": "BOMBER",
+      "r": 86
+    },
+    {
+      "n": "ABAY",
+      "team": "RRQ",
+      "role": "RUSHER",
+      "r": 89
+    },
+    {
+      "n": "MAAL77",
+      "team": "RRQ",
+      "role": "SNIPER",
+      "r": 81
+    },
+    {
+      "n": "RANZ",
+      "team": "RRQ",
+      "role": "RUSHER",
+      "r": 80
+    },
+    {
+      "n": "JEEK",
+      "team": "RRQ",
+      "role": "SNIPER",
+      "r": 78
+    },
+    {
+      "n": "POOM",
+      "team": "ONIC",
+      "role": "SNIPER",
+      "r": 85
+    },
+    {
+      "n": "ADAM",
+      "team": "ONIC",
+      "role": "RUSHER",
+      "r": 83
+    },
+    {
+      "n": "PUTRA",
+      "team": "ONIC",
+      "role": "RUSHER",
+      "r": 78
+    },
+    {
+      "n": "GEDAY",
+      "team": "ONIC",
+      "role": "BOMBER",
+      "r": 80
+    },
+    {
+      "n": "CRIME",
+      "team": "ONIC",
+      "role": "SUPPORT",
+      "r": 86
+    },
+    {
+      "n": "KDGOD",
+      "team": "Team Apex Gaming",
+      "role": "SNIPER",
+      "r": 75
+    },
+    {
+      "n": "SAHIL7",
+      "team": "Team Apex Gaming",
+      "role": "BOMBER",
+      "r": 70
+    },
+    {
+      "n": "SHOTO17",
+      "team": "Team Apex Gaming",
+      "role": "RUSHER",
+      "r": 80
+    },
+    {
+      "n": "WOLVIN",
+      "team": "Team Apex Gaming",
+      "role": "SUPPORT",
+      "r": 74
+    },
+    {
+      "n": "LOUIS",
+      "team": "Team Apex Gaming",
+      "role": "RUSHER",
+      "r": 71
+    },
+    {
+      "n": "SIDAK07",
+      "team": "Resurrection Esports",
+      "role": "BOMBER",
+      "r": 77
+    },
+    {
+      "n": "DAAFIQ20",
+      "team": "Resurrection Esports",
+      "role": "RUSHER",
+      "r": 83
+    },
+    {
+      "n": "KRISH",
+      "team": "Resurrection Esports",
+      "role": "RUSHER",
+      "r": 80
+    },
+    {
+      "n": "UJJWAL",
+      "team": "Resurrection Esports",
+      "role": "SUPPORT",
+      "r": 80
+    },
+    {
+      "n": "ZIYAN21",
+      "team": "Resurrection Esports",
+      "role": "SNIPER",
+      "r": 82
+    },
+    {
+      "n": "STRUGGLE",
+      "team": "TSG Pros",
+      "role": "BOMBER",
+      "r": 67
+    },
+    {
+      "n": "BLOOD14",
+      "team": "TSG Pros",
+      "role": "RUSHER",
+      "r": 71
+    },
+    {
+      "n": "SOMI17",
+      "team": "TSG Pros",
+      "role": "RUSHER",
+      "r": 70
+    },
+    {
+      "n": "ARJUN",
+      "team": "TSG Pros",
+      "role": "SNIPER",
+      "r": 75
+    },
+    {
+      "n": "SALLU09",
+      "team": "TSG Pros",
+      "role": "SNIPER",
+      "r": 80
+    },
+    {
+      "n": "TRAP",
+      "team": "LOUD",
+      "role": "BOMBER",
+      "r": 92
+    },
+    {
+      "n": "NICKZ",
+      "team": "LOUD",
+      "role": "RUSHER",
+      "r": 91
+    },
+    {
+      "n": "BZP",
+      "team": "LOUD",
+      "role": "SUPPORT",
+      "r": 92
+    },
+    {
+      "n": "GUAXA",
+      "team": "LOUD",
+      "role": "SNIPER",
+      "r": 83
+    },
+    {
+      "n": "HAK",
+      "team": "LOUD",
+      "role": "SUPPORT",
+      "r": 82
+    },
+    {
+      "n": "GENERAL",
+      "team": "LOS",
+      "role": "RUSHER",
+      "r": 77
+    },
+    {
+      "n": "RAONE7",
+      "team": "LOS",
+      "role": "BOMBER",
+      "r": 91
+    },
+    {
+      "n": "RIGBY245",
+      "team": "LOS",
+      "role": "RUSHER",
+      "r": 91
+    },
+    {
+      "n": "YAGO",
+      "team": "LOS",
+      "role": "SNIPER",
+      "r": 90
+    },
+    {
+      "n": "MTSEXY",
+      "team": "LOS",
+      "role": "RUSHER",
+      "r": 84
+    },
+    {
+      "n": "KROWA",
+      "team": "Blue Cheese",
+      "role": "BOMBER",
+      "r": 72
+    },
+    {
+      "n": "JOSTIN",
+      "team": "Blue Cheese",
+      "role": "RUSHER",
+      "r": 77
+    },
+    {
+      "n": "ESTEBAN",
+      "team": "Blue Cheese",
+      "role": "RUSHER",
+      "r": 80
+    },
+    {
+      "n": "STU",
+      "team": "Blue Cheese",
+      "role": "SUPPORT",
+      "r": 78
+    },
+    {
+      "n": "NARANJO",
+      "team": "Blue Cheese",
+      "role": "RUSHER",
+      "r": 80
+    },
+    {
+      "n": "BNLXXY",
+      "team": "GunDynasty",
+      "role": "SUPPORT",
+      "r": 88
+    },
+    {
+      "n": "DAVID444",
+      "team": "GunDynasty",
+      "role": "RUSHER",
+      "r": 86
+    },
+    {
+      "n": "RUSHHRLQ",
+      "team": "GunDynasty",
+      "role": "RUSHER",
+      "r": 78
+    },
+    {
+      "n": "ANDREXZ",
+      "team": "GunDynasty",
+      "role": "BOMBER",
+      "r": 72
+    },
+    {
+      "n": "LUKKZ7",
+      "team": "GunDynasty",
+      "role": "RUSHER",
+      "r": 78
+    },
+    {
+      "n": "BOPS",
+      "team": "FLUXO W7M",
+      "role": "BOMBER",
+      "r": 95
+    },
+    {
+      "n": "BUTZIN",
+      "team": "FLUXO W7M",
+      "role": "RUSHER",
+      "r": 95
+    },
+    {
+      "n": "GIUH",
+      "team": "FLUXO W7M",
+      "role": "RUSHER",
+      "r": 93
+    },
+    {
+      "n": "MT7",
+      "team": "FLUXO W7M",
+      "role": "SNIPER",
+      "r": 92
+    },
+    {
+      "n": "PROXX7",
+      "team": "FLUXO W7M",
+      "role": "RUSHER",
+      "r": 80
+    }
+  ],
+  "coaches": [
+    {
+      "n": "Benja",
+      "team": "LYON",
+      "r": 82
+    },
+    {
+      "n": "ATIQUR RAHMAN",
+      "team": "PIRATE ESPORTS",
+      "r": 65
+    },
+    {
+      "n": "NAIN",
+      "team": "Total Winner Esports",
+      "r": 66
+    },
+    {
+      "n": "R3NZY",
+      "team": "Horaa Esports",
+      "r": 69
+    },
+    {
+      "n": "MRALI",
+      "team": "xProjekt",
+      "r": 75
+    },
+    {
+      "n": "BRN",
+      "team": "Stellar Esport",
+      "r": 68
+    },
+    {
+      "n": "SHIN",
+      "team": "Team Flash",
+      "r": 91
+    },
+    {
+      "n": "4SURE",
+      "team": "GOW",
+      "r": 80
+    },
+    {
+      "n": "HOANGANH",
+      "team": "P Esports",
+      "r": 94
+    },
+    {
+      "n": "DLONG",
+      "team": "Buriram United Esports",
+      "r": 89
+    },
+    {
+      "n": "PEPONLY",
+      "team": "All Gamers Global",
+      "r": 87
+    },
+    {
+      "n": "CHRISJO",
+      "team": "Bigetron by Vitality",
+      "r": 80
+    },
+    {
+      "n": "ADY",
+      "team": "RRQ",
+      "r": 80
+    },
+    {
+      "n": "AFM",
+      "team": "ONIC",
+      "r": 77
+    },
+    {
+      "n": "FROIS",
+      "team": "Team Apex Gaming",
+      "r": 70
+    },
+    {
+      "n": "LUUKING",
+      "team": "FLUXO W7M",
+      "r": 96
+    },
+    {
+      "n": "JOKER",
+      "team": "LOUD",
+      "r": 91
+    },
+    {
+      "n": "LIPAO",
+      "team": "LOS",
+      "r": 84
+    },
+    {
+      "n": "KIRA",
+      "team": "Blue Cheese",
+      "r": 75
+    },
+    {
+      "n": "SULLIVAN",
+      "team": "GunDynasty",
+      "r": 80
+    }
+  ],
+  "analysts": []
+}

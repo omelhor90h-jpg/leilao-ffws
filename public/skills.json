@@ -1,0 +1,16 @@
+{
+  "active": {
+    "Alok": "cura",
+    "Kenta": "defesa",
+    "Tatsuya": "mobilidade",
+    "Dimitri": "resgate"
+  },
+  "passive": {
+    "Kelly": "mobilidade",
+    "Hayato": "ataque",
+    "Andrew": "defesa",
+    "Thiva": "resgate",
+    "Jota": "cura",
+    "Shiro": "ataque"
+  }
+}

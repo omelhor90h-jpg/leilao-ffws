@@ -6,40 +6,43 @@
         "name": "POLLUX",
         "role": "support",
         "photo": "ANTISOCIAL TEAM-POLLUX.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "GUTO",
-        "role": "grenadier",
+        "role": "bomber",
         "photo": "ANTISOCIAL TEAM-GUTO.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "FNX",
-        "role": "rush",
+        "role": "rusher",
         "photo": "ANTISOCIAL TEAM-FNX.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "BAHIA",
-        "role": "rush",
+        "role": "rusher",
         "photo": "ANTISOCIAL TEAM-BAHIA.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "PIKYZZJ",
-        "role": "reserve",
+        "role": "rusher",
         "photo": "ANTISOCIAL TEAM-PIKYZZJ.png",
-        "r": 80
+        "r": 80,
+        "reserve": true
       }
     ],
     "coach": "JOHN79",
     "analyst": "ANGELO/MT",
-    "manager": "MAVI",
     "staffRatings": {
       "coach": 80,
-      "analyst": 80,
-      "manager": 80
+      "analyst": 80
     }
   },
   {
@@ -49,40 +52,43 @@
         "name": "WPALAN",
         "role": "support",
         "photo": "FURY UNITED-WPALAN.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "ROCHA",
-        "role": "grenadier",
+        "role": "bomber",
         "photo": "FURY UNITED-ROCHA.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "ALINE2K",
-        "role": "rush",
+        "role": "rusher",
         "photo": "FURY UNITED-ALINE2K.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "MGX88",
-        "role": "rush",
+        "role": "rusher",
         "photo": "FURY UNITED-MGX88.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "LUCASAWP",
-        "role": "reserve",
+        "role": "support",
         "photo": "FURY UNITED-LUCASAWP.png",
-        "r": 80
+        "r": 80,
+        "reserve": true
       }
     ],
     "coach": "KING9",
     "analyst": "JOTAPE/GUINHO",
-    "manager": "MISS",
     "staffRatings": {
       "coach": 80,
-      "analyst": 80,
-      "manager": 80
+      "analyst": 80
     }
   },
   {
@@ -92,40 +98,49 @@
         "name": "HOG.XL",
         "role": "support",
         "photo": "SIX EIGHT-HOG.XL.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "ADDY7",
-        "role": "grenadier",
+        "role": "bomber",
         "photo": "SIX EIGHT-ADDY7.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "VITIN9",
-        "role": "rush",
+        "role": "rusher",
         "photo": "SIX EIGHT-VITIN9.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "PROZIN7X",
-        "role": "rush",
+        "role": "rusher",
         "photo": "SIX EIGHT-PROZIN7X.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "DREY22",
-        "role": "reserve",
+        "role": "support",
         "photo": "SIX EIGHT-DREY22.png",
-        "r": 80
+        "r": 80,
+        "reserve": true
+      },
+      {
+        "name": "FAEL",
+        "role": "rusher",
+        "r": 80,
+        "reserve": true
       }
     ],
     "coach": "REVOADA",
     "analyst": "ALEMÃO",
-    "manager": "KEMY",
     "staffRatings": {
       "coach": 80,
-      "analyst": 80,
-      "manager": 80
+      "analyst": 80
     }
   },
   {
@@ -135,39 +150,43 @@
         "name": "CARLINWP",
         "role": "support",
         "photo": "PHOENIX HAWK-CARLINWP.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "CACHORIN7",
-        "role": "grenadier",
-        "r": 80
+        "role": "bomber",
+        "r": 80,
+        "reserve": false,
+        "photo": "LAFF-CACHORIN7.png"
       },
       {
         "name": "SHOTZZXR",
-        "role": "rush",
+        "role": "rusher",
         "photo": "PHOENIX HAWK-SHOTZZXR.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "ITZKING",
-        "role": "rush",
+        "role": "rusher",
         "photo": "PHOENIX HAWK-ITZKING.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "ROJÃOWQ",
-        "role": "reserve",
+        "role": "rusher",
         "photo": "PHOENIX HAWK-ROJÃOWQ.png",
-        "r": 80
+        "r": 80,
+        "reserve": true
       }
     ],
     "coach": "FROIS",
     "analyst": "VT",
-    "manager": "NANDA",
     "staffRatings": {
       "coach": 80,
-      "analyst": 80,
-      "manager": 80
+      "analyst": 80
     }
   },
   {
@@ -177,34 +196,36 @@
         "name": "YANN7AWP",
         "role": "support",
         "photo": "KBM! FDS-YANN7AWP.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "JUCA10XL",
-        "role": "grenadier",
+        "role": "bomber",
         "photo": "KBM! FDS-JUCA10XL.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "BOLACHA",
-        "role": "rush",
+        "role": "rusher",
         "photo": "KBM! FDS-BOLACHA.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "MASTER",
-        "role": "rush",
+        "role": "rusher",
         "photo": "KBM! FDS-MASTER.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       }
     ],
     "coach": "AVG",
     "analyst": "VT",
-    "manager": "RENAGOL",
     "staffRatings": {
       "coach": 80,
-      "analyst": 80,
-      "manager": 80
+      "analyst": 80
     }
   },
   {
@@ -214,39 +235,42 @@
         "name": "THEUS7AWP",
         "role": "support",
         "photo": "OUTPLAY-THEUS7AWP.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "JPX7",
-        "role": "grenadier",
+        "role": "bomber",
         "photo": "OUTPLAY-JPX7.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "AZY",
-        "role": "rush",
+        "role": "rusher",
         "photo": "OUTPLAY-AZY.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "LHKING",
-        "role": "rush",
+        "role": "rusher",
         "photo": "OUTPLAY-LHKING.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "OUSADIN",
-        "role": "reserve",
+        "role": "rusher",
         "photo": "OUTPLAY-OUSADIN.png",
-        "r": 80
+        "r": 80,
+        "reserve": true
       }
     ],
     "coach": "LUBILU",
     "analyst": "",
-    "manager": "BELLA",
     "staffRatings": {
-      "coach": 80,
-      "manager": 80
+      "coach": 80
     }
   },
   {
@@ -256,39 +280,42 @@
         "name": "PÃO7",
         "role": "support",
         "photo": "LOOPS-PÃO7.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "BROTA10",
-        "role": "grenadier",
+        "role": "bomber",
         "photo": "LOOPS-BROTA10.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "VTEGA",
-        "role": "rush",
+        "role": "rusher",
         "photo": "LOOPS-VTEGA.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "LOST",
-        "role": "rush",
+        "role": "rusher",
         "photo": "LOOPS-LOST.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "NESQUIK7",
-        "role": "reserve",
+        "role": "rusher",
         "photo": "LOOPS-NESQUIK7.png",
-        "r": 80
+        "r": 80,
+        "reserve": true
       }
     ],
     "coach": "NINJA",
     "analyst": "",
-    "manager": "NINA/DRESSA",
     "staffRatings": {
-      "coach": 80,
-      "manager": 80
+      "coach": 80
     }
   },
   {
@@ -297,33 +324,37 @@
       {
         "name": "PTERBOT",
         "role": "support",
-        "r": 80
+        "r": 80,
+        "reserve": false,
+        "photo": "LAFF-PTERBOT.png"
       },
       {
         "name": "BNK",
-        "role": "grenadier",
+        "role": "bomber",
         "photo": "RUSH LEOPARDOS ACADEMY-BNK.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "JAPA",
-        "role": "rush",
+        "role": "rusher",
         "photo": "RUSH LEOPARDOS ACADEMY-JAPA.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "BALLA7",
-        "role": "rush",
-        "r": 80
+        "role": "rusher",
+        "r": 80,
+        "reserve": false,
+        "photo": "LAFF-BALLA7.png"
       }
     ],
     "coach": "NITE",
     "analyst": "C9",
-    "manager": "BELLA",
     "staffRatings": {
       "coach": 80,
-      "analyst": 80,
-      "manager": 80
+      "analyst": 80
     }
   },
   {
@@ -332,43 +363,48 @@
       {
         "name": "NEYWP",
         "role": "support",
-        "r": 80
+        "r": 80,
+        "reserve": false,
+        "photo": "LAFF-NEYWP.png"
       },
       {
         "name": "NICE69",
-        "role": "grenadier",
+        "role": "bomber",
         "photo": "VASCO ESPORTS-NICE69.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "BRISA7",
-        "role": "rush",
+        "role": "rusher",
         "photo": "VASCO ESPORTS-BRISA7.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "RZN7",
-        "role": "rush",
+        "role": "rusher",
         "photo": "VASCO ESPORTS-RZN7.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "GORDIN7",
-        "role": "reserve",
-        "r": 80
+        "role": "rusher",
+        "r": 80,
+        "reserve": true
       },
       {
         "name": "MENEZES",
-        "role": "reserve",
-        "r": 80
+        "role": "rusher",
+        "r": 80,
+        "reserve": true
       }
     ],
     "coach": "FRANK",
     "analyst": "",
-    "manager": "SEPHÓRA",
     "staffRatings": {
-      "coach": 80,
-      "manager": 80
+      "coach": 80
     }
   },
   {
@@ -378,39 +414,43 @@
         "name": "MANDELAWP",
         "role": "support",
         "photo": "CPT VOX ACADEMY-MANDELAWP.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "DUVOLT",
-        "role": "grenadier",
-        "r": 80
+        "role": "bomber",
+        "r": 80,
+        "reserve": false,
+        "photo": "LAFF-DUVOLT.png"
       },
       {
         "name": "RUAN",
-        "role": "rush",
+        "role": "rusher",
         "photo": "CPT VOX ACADEMY-RUAN.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "KGX",
-        "role": "rush",
+        "role": "rusher",
         "photo": "CPT VOX ACADEMY-KGX.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "2N",
-        "role": "reserve",
+        "role": "rusher",
         "photo": "CPT VOX ACADEMY-2N.png",
-        "r": 80
+        "r": 80,
+        "reserve": true
       }
     ],
     "coach": "NINJA",
     "analyst": "RK",
-    "manager": "NANDA",
     "staffRatings": {
       "coach": 80,
-      "analyst": 80,
-      "manager": 80
+      "analyst": 80
     }
   },
   {
@@ -420,44 +460,49 @@
         "name": "ZETSU",
         "role": "support",
         "photo": "CIVIS-ZETSU.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "GOABE",
-        "role": "grenadier",
+        "role": "bomber",
         "photo": "CIVIS-GOABE.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "MENOR7",
-        "role": "rush",
+        "role": "rusher",
         "photo": "CIVIS-MENOR7.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "HENRY",
-        "role": "rush",
-        "r": 80
+        "role": "rusher",
+        "r": 80,
+        "reserve": false,
+        "photo": "LAFF-HENRY.png"
       },
       {
         "name": "ROVEX",
-        "role": "reserve",
+        "role": "rusher",
         "photo": "CIVIS-ROVEX.png",
-        "r": 80
+        "r": 80,
+        "reserve": true
       },
       {
         "name": "RYAN10!",
-        "role": "reserve",
-        "r": 80
+        "role": "rusher",
+        "r": 80,
+        "reserve": true
       }
     ],
     "coach": "LZZ",
     "analyst": "URSO",
-    "manager": "ISA",
     "staffRatings": {
       "coach": 80,
-      "analyst": 80,
-      "manager": 80
+      "analyst": 80
     }
   },
   {
@@ -467,39 +512,42 @@
         "name": "PROZIN",
         "role": "support",
         "photo": "NVO-PROZIN.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "MR",
-        "role": "grenadier",
+        "role": "bomber",
         "photo": "NVO-MR.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "ASTRO",
-        "role": "rush",
+        "role": "rusher",
         "photo": "NVO-ASTRO.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "LC",
-        "role": "rush",
+        "role": "rusher",
         "photo": "NVO-LC.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "FPZETE",
-        "role": "reserve",
+        "role": "rusher",
         "photo": "NVO-FPZETE.png",
-        "r": 80
+        "r": 80,
+        "reserve": true
       }
     ],
     "coach": "",
     "analyst": "PH",
-    "manager": "CAIQUE",
     "staffRatings": {
-      "analyst": 80,
-      "manager": 80
+      "analyst": 80
     }
   },
   {
@@ -509,37 +557,41 @@
         "name": "MG7WP",
         "role": "support",
         "photo": "VISION STCZ-MG7WP.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "JVR",
-        "role": "grenadier",
-        "r": 80
+        "role": "bomber",
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "WILLPRODIGY",
-        "role": "rush",
+        "role": "rusher",
         "photo": "VISION STCZ-WILLPRODIGY.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "KINGZJ",
-        "role": "rush",
+        "role": "rusher",
         "photo": "VISION STCZ-KINGZJ.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "KAIO7",
-        "role": "reserve",
-        "r": 80
+        "role": "rusher",
+        "r": 80,
+        "reserve": true,
+        "photo": "LAFF-KAIO7.png"
       }
     ],
     "coach": "BRYANK1NG",
     "analyst": "",
-    "manager": "FABRÍCIO",
     "staffRatings": {
-      "coach": 80,
-      "manager": 80
+      "coach": 80
     }
   },
   {
@@ -548,44 +600,51 @@
       {
         "name": "NEXTWP7",
         "role": "support",
-        "r": 80
+        "r": 80,
+        "reserve": false,
+        "photo": "/futury/NEXTWP7.jpg"
       },
       {
         "name": "THK1NG7",
-        "role": "grenadier",
-        "r": 80
+        "role": "bomber",
+        "r": 80,
+        "reserve": false,
+        "photo": "/futury/THK1NG7.jpg"
       },
       {
         "name": "SEVEN7ZK",
-        "role": "rush",
-        "photo": "FUTURY-SEVEN7ZK.png",
-        "r": 80
+        "role": "rusher",
+        "photo": "/futury/SEVEN7ZK.jpg",
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "PEZEFFX",
-        "role": "rush",
-        "photo": "FUTURY-PEZEFFX.png",
-        "r": 80
+        "role": "rusher",
+        "photo": "/futury/PEZEFFX.jpg",
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "VTR7ZZ",
-        "role": "reserve",
-        "r": 80
+        "role": "support",
+        "r": 80,
+        "reserve": true,
+        "photo": "/futury/VTR7ZZ.jpg"
       },
       {
         "name": "SANTSX11",
-        "role": "reserve",
-        "photo": "FUTURY-SANTSX11.png",
-        "r": 80
+        "role": "bomber",
+        "photo": "/futury/SANTSX11.jpg",
+        "r": 80,
+        "reserve": true
       }
     ],
     "coach": "JOÃO",
     "analyst": "BAN/TN",
-    "manager": "GABINO",
     "staffRatings": {
       "coach": 80,
-      "analyst": 80,
-      "manager": 80
+      "analyst": 80
     }
   },
   {
@@ -595,45 +654,49 @@
         "name": "FXIS7",
         "role": "support",
         "photo": "SANA-FXIS7.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "FOX9",
-        "role": "grenadier",
+        "role": "bomber",
         "photo": "SANA-GUIFOX.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "DRK10",
-        "role": "rush",
+        "role": "rusher",
         "photo": "SANA ESPORTS-DRK10.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "TERRORZN",
-        "role": "rush",
+        "role": "rusher",
         "photo": "SANA-TERRORZN.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "NICOLAS",
-        "role": "reserve",
+        "role": "rusher",
         "photo": "SANA-NICOLAS.png",
-        "r": 80
+        "r": 80,
+        "reserve": true
       },
       {
         "name": "BIEL7BC",
-        "role": "reserve",
+        "role": "rusher",
         "photo": "SANA-BIEL7BC.png",
-        "r": 80
+        "r": 80,
+        "reserve": true
       }
     ],
     "coach": "LHZZ47",
     "analyst": "",
-    "manager": "DARA",
     "staffRatings": {
-      "coach": 80,
-      "manager": 80
+      "coach": 80
     }
   },
   {
@@ -643,45 +706,43 @@
         "name": "STROX",
         "role": "support",
         "photo": "TET-STROX.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "KEVEN",
-        "role": "grenadier",
+        "role": "bomber",
         "photo": "TET-KEVEN.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "ROCK7",
-        "role": "rush",
+        "role": "rusher",
         "photo": "TET-ROCK7.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "ITALO7",
-        "role": "rush",
+        "role": "rusher",
         "photo": "TET-ITALO7.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "GN7",
-        "role": "reserve",
+        "role": "support",
         "photo": "TET-GN7.png",
-        "r": 80
-      },
-      {
-        "name": "RENANZIN",
-        "role": "reserve",
-        "r": 80
+        "r": 80,
+        "reserve": true
       }
     ],
     "coach": "CL7",
     "analyst": "DRAKEN",
-    "manager": "JAPA",
     "staffRatings": {
       "coach": 80,
-      "analyst": 80,
-      "manager": 80
+      "analyst": 80
     }
   },
   {
@@ -690,30 +751,31 @@
       {
         "name": "WZK",
         "role": "support",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "JNQR",
-        "role": "grenadier",
-        "r": 80
+        "role": "bomber",
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "GUI",
-        "role": "rush",
-        "r": 80
+        "role": "rusher",
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "ANDREY",
-        "role": "rush",
-        "r": 80
+        "role": "rusher",
+        "r": 80,
+        "reserve": false
       }
     ],
     "coach": "",
     "analyst": "",
-    "manager": "DAVI",
-    "staffRatings": {
-      "manager": 80
-    }
+    "staffRatings": {}
   },
   {
     "name": "DUX INVICTUS",
@@ -722,40 +784,43 @@
         "name": "EASY",
         "role": "support",
         "photo": "DUX INVICTUS-EASY.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "JOKER7",
-        "role": "grenadier",
+        "role": "support",
         "photo": "DUX INVICTUS-JOKER7.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "R7",
-        "role": "rush",
+        "role": "rusher",
         "photo": "DUX INVICTUS-R7.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "GUIFOX",
-        "role": "rush",
+        "role": "rusher",
         "photo": "DUX INVICTUS-GUIFOX.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "LOBATO",
-        "role": "reserve",
+        "role": "rusher",
         "photo": "DUX INVICTUS-LOBATO.png",
-        "r": 80
+        "r": 80,
+        "reserve": true
       }
     ],
     "coach": "SDZIN",
     "analyst": "PEDRO/JN",
-    "manager": "CLEMENTE",
     "staffRatings": {
       "coach": 80,
-      "analyst": 80,
-      "manager": 80
+      "analyst": 80
     }
   },
   {
@@ -765,40 +830,43 @@
         "name": "RDZKING",
         "role": "support",
         "photo": "TL RISE-RDZKING.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "RONIZIN",
-        "role": "grenadier",
+        "role": "bomber",
         "photo": "TL RISE-RONIZIN.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "LOSE",
-        "role": "rush",
+        "role": "rusher",
         "photo": "TL RISE-LOSE.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "ACEMVP",
-        "role": "rush",
+        "role": "rusher",
         "photo": "TL RISE-ACEMVP.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "DVZIN",
-        "role": "reserve",
+        "role": "rusher",
         "photo": "TL RISE-DVZIN.png",
-        "r": 80
+        "r": 80,
+        "reserve": true
       }
     ],
     "coach": "VIANA",
     "analyst": "BRUNIN/MISTER",
-    "manager": "RAVENA",
     "staffRatings": {
       "coach": 80,
-      "analyst": 80,
-      "manager": 80
+      "analyst": 80
     }
   },
   {
@@ -807,35 +875,38 @@
       {
         "name": "DX7",
         "role": "support",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "HRZ",
-        "role": "grenadier",
-        "r": 80
+        "role": "bomber",
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "MEQTREFF",
-        "role": "rush",
-        "r": 80
+        "role": "rusher",
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "GUXTA",
-        "role": "rush",
-        "r": 80
+        "role": "rusher",
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "KNKING",
-        "role": "reserve",
-        "r": 80
+        "role": "rusher",
+        "r": 80,
+        "reserve": true
       }
     ],
     "coach": "MARVZ",
     "analyst": "",
-    "manager": "MARVZ",
     "staffRatings": {
-      "coach": 80,
-      "manager": 80
+      "coach": 80
     }
   },
   {
@@ -845,44 +916,49 @@
         "name": "YOKO7",
         "role": "support",
         "photo": "REAL SD6-YOKO7.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "CHICO9",
-        "role": "grenadier",
+        "role": "bomber",
         "photo": "REAL SD6-CHICO9.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "BATATA",
-        "role": "rush",
+        "role": "rusher",
         "photo": "REAL SD6-BATATA.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "ROGER7",
-        "role": "rush",
-        "r": 80
+        "role": "rusher",
+        "r": 80,
+        "reserve": false,
+        "photo": "LAFF-ROGER7.png"
       },
       {
         "name": "SONECA7W",
-        "role": "reserve",
+        "role": "rusher",
         "photo": "REAL SD6-SONECA7W.png",
-        "r": 80
+        "r": 80,
+        "reserve": true
       },
       {
         "name": "LUAN22",
-        "role": "reserve",
+        "role": "support",
         "photo": "REAL SD6-LUAN22.png",
-        "r": 80
+        "r": 80,
+        "reserve": true
       }
     ],
     "coach": "",
     "analyst": "MESSI/DACRUZ",
-    "manager": "CHEFINHA",
     "staffRatings": {
-      "analyst": 80,
-      "manager": 80
+      "analyst": 80
     }
   },
   {
@@ -891,40 +967,44 @@
       {
         "name": "THEUS29",
         "role": "support",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "SILVA",
-        "role": "grenadier",
-        "r": 80
+        "role": "bomber",
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "LZGOD",
-        "role": "rush",
-        "r": 80
+        "role": "rusher",
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "PEDRINW",
-        "role": "rush",
-        "r": 80
+        "role": "rusher",
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "DAV1CRX",
-        "role": "reserve",
-        "r": 80
+        "role": "rusher",
+        "r": 80,
+        "reserve": true
       },
       {
         "name": "CELYXL",
-        "role": "reserve",
-        "r": 80
+        "role": "rusher",
+        "r": 80,
+        "reserve": true
       }
     ],
     "coach": "",
     "analyst": "ELJOX",
-    "manager": "KADU7",
     "staffRatings": {
-      "analyst": 80,
-      "manager": 80
+      "analyst": 80
     }
   },
   {
@@ -934,33 +1014,49 @@
         "name": "JV7AWP",
         "role": "support",
         "photo": "K9-JV7AWP.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "VTN",
-        "role": "grenadier",
-        "r": 80
+        "role": "bomber",
+        "r": 80,
+        "reserve": false,
+        "photo": "LAFF-VTN.png"
       },
       {
         "name": "LUAN7",
-        "role": "rush",
+        "role": "rusher",
         "photo": "K9-LUAN7.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "WLZ.R7",
-        "role": "rush",
+        "role": "rusher",
         "photo": "K9-WLZ.R7.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
+      },
+      {
+        "name": "BRAYAN7",
+        "role": "rusher",
+        "r": 80,
+        "reserve": true,
+        "photo": "LAFF-BRAYAN7.png"
+      },
+      {
+        "name": "CHSHOWW",
+        "role": "rusher",
+        "r": 80,
+        "reserve": true
       }
     ],
     "coach": "LIPEE",
     "analyst": "SANTOSS",
-    "manager": "NANDA",
     "staffRatings": {
       "coach": 80,
-      "analyst": 80,
-      "manager": 80
+      "analyst": 80
     }
   },
   {
@@ -970,30 +1066,33 @@
         "name": "KAZUMA",
         "role": "support",
         "photo": "MAZE-KAZUMA.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "ISOPOR21",
-        "role": "grenadier",
+        "role": "bomber",
         "photo": "MAZE-ISOPOR21.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "DENE10!",
-        "role": "rush",
+        "role": "rusher",
         "photo": "MAZE-DENE10!.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       },
       {
         "name": "MK7",
-        "role": "rush",
+        "role": "rusher",
         "photo": "MAZE-MK7.png",
-        "r": 80
+        "r": 80,
+        "reserve": false
       }
     ],
     "coach": "WANHEDA",
     "analyst": "GREGUI",
-    "manager": "",
     "staffRatings": {
       "coach": 80,
       "analyst": 80

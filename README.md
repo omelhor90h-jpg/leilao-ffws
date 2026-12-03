@@ -96,3 +96,12 @@ Na fase de trocas, o menu de cartas inclui jogadores, coach e analista. A carta 
 ## Créditos
 
 pedroW · [Instagram @pedro.analyst](https://www.instagram.com/pedro.analyst/) · [X @pedroo7w](https://x.com/pedroo7w)
+## FUTURY no Railway
+
+Instale com npm ci e inicie com npm start. Use uma única réplica para preservar o estado das salas em memória.
+Monte um volume persistente no Railway e configure FFWS_DATA_DIR para o caminho de montagem.
+Se houver um site.json existente, preserve esse arquivo e configure FFWS_DATA_DIR para o volume
+que já o contém. As contas e os hashes das sessões são gravados junto com os dados anteriores.
+ADMIN_NICK e ADMIN_PASSWORD continuam sendo definidos nas variáveis privadas da hospedagem.
+Para ativar a conta de um integrante, abra Gerenciar FUTURY no painel e gere o código.
+Compartilhe o código individual por um canal privado. Gerar outro código revoga as sessões da conta.
