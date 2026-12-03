@@ -999,7 +999,7 @@ let chosenChamp="br"; const roomForm=()=>{const m=$("#roomMode").value,f=$("#roo
 
 function renderExtras(){
  const playing=S&&S.st!=="lobby";
- $("#extras").hidden=!playing; $("#rankBox").hidden=!!S&&S.st!=="champ";
+ $("#extras").hidden=!playing; $("#rankBox").hidden=!!S; // ranking só na tela inicial, fora das salas
  if(!playing)return;
  const log=$("#matchChatLog");
  log.replaceChildren(...(S.chat||[]).map(chatLine));
