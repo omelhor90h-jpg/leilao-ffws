@@ -106,16 +106,12 @@ ADMIN_NICK e ADMIN_PASSWORD continuam sendo definidos nas variáveis privadas da
 Para ativar a conta de um integrante, abra Gerenciar FUTURY no painel e gere o código.
 Compartilhe o código individual por um canal privado. Gerar outro código revoga as sessões da conta.
 
-## Mapa ao vivo (FUTURY MapStream)
+## Mapa ao vivo (MapStream 2D)
 
-No modo **Mapa aberto (battle royale)**, a tela da partida mostra o widget MapStream da FUTURY logo abaixo do campeonato.
-O código fica em `public/futury-mapstream.js` e é carregado no fim do `public/index.html`.
+No modo **Battle Royale**, a tela do campeonato mostra um mapa 2D próprio, no visual do MapStream da FUTURY. O código fica em `public/futury-mapstream.js`.
 
-- O widget é carregado de `https://futuryesports.com/mapstream-widget.js` com o mapa da queda (`data-map`). A cada queda o mapa muda, então o `<script>` é recriado.
-- Eventos enviados, no mesmo ritmo do killfeed (650 ms por evento):
-  - `match_start` quando a queda começa, com as equipes (`id` = `ffws-team-<id interno>`, cor fixa por equipe, 4 jogadores).
-  - `kill` a cada jogador eliminado, com nome e equipe de quem matou e de quem morreu. Derrubada que termina em revive não conta, nem derrubada do time que deu booyah (mesma regra de pontuação do servidor).
-  - `match_end` no booyah, com a equipe vencedora.
-- O widget recebe todas as equipes da sala, até 12 (constante `MAX_TEAMS`). A documentação da FUTURY cita até 8; confirme com eles que 12 funciona.
-- O 4v4 (Clash Squad) não usa o widget.
-- O arquivo do widget tem cache de 1 hora. Ao testar mudanças do lado da FUTURY, use aba anônima ou Ctrl+Shift+R.
+- **Antes da queda:** cada técnico clica no mapa para escolher onde o time cai (evento `drop`). Quem não escolher cai em um ponto aleatório.
+- **Quebra de call:** times que caem a menos de `CALL_RADIUS` (9% do mapa) um do outro trocam tiro antes do resto da queda. Isso acontece no servidor (`queda()` em `server.js`) e muda o resultado. No killfeed aparece "Quebra de call".
+- **Durante a queda:** cada jogador aparece com a logo do time e o nick, com a vida de 0 a 200. Derrubados ficam cinza; revividos voltam com parte da vida. A safe fecha em 5 fases e o relógio da partida corre em 8x.
+- A vida é ilustrativa e calculada a partir dos eventos, então todos na sala veem o mesmo.
+- As imagens dos mapas vêm do mesmo endereço usado pelo widget da FUTURY. O 4v4 não usa o mapa.

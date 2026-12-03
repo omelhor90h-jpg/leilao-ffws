@@ -1,54 +1,98 @@
 /*
- * Integração do widget FUTURY MapStream com a simulação de quedas (Battle Royale).
+ * MapStream 2D do Leilão FFWS (Battle Royale) — mapa próprio, no visual do MapStream da FUTURY.
  *
- * Como funciona:
- * - O servidor simula a queda inteira e manda a lista de eventos (S.ch.live.ev).
- * - O navegador mostra um evento a cada S.ch.live.ms (650 ms) no killfeed.
- * - Este arquivo acompanha o mesmo relógio e chama window.FuturyMapStream.sendEvent
- *   nos três momentos: match_start, kill e match_end.
+ * Dois modos:
+ * - Antes da queda: cada técnico clica no mapa para escolher onde o time cai (socket "drop").
+ *   Times que caem a menos de CALL_RADIUS % um do outro têm quebra de call: o servidor faz
+ *   eles trocarem tiro antes do resto da queda (evento "call").
+ * - Durante a queda: segue o mesmo relógio do killfeed (S.ch.live.ms por evento) e mostra
+ *   cada jogador com a logo do time e o nick, a vida de 0 a 200 e a safe fechando.
+ *   O relógio da partida corre em 8x.
  *
- * Regras de tradução dos eventos da simulação:
- * - "k" (derrubada) vira "kill", exceto quando aquele jogador é revivido depois
- *   ou quando é do time que deu booyah (nesses casos ele não foi eliminado).
- * - "b" (booyah) vira "match_end".
- * - Só o modo Battle Royale usa o widget. O 4v4 não tem mapa aberto.
+ * A vida é ilustrativa, mas sai sempre igual para todos na sala: é calculada a partir dos
+ * eventos da queda (derrubado = 0, revivido volta com parte da vida, quem atira perde um pouco).
  */
 (function () {
   "use strict";
 
-  const WIDGET_SRC = "https://futuryesports.com/mapstream-widget.js";
-  const WIDGET_KEY = "ffws_cTVY6zrq7U9966Y4Ifc1cg7npz2Udxn66sRbNfgW7SA";
-  const TARGET_ID = "futury-mapstream";
-  const MAX_TEAMS = 12; // máximo de equipes do jogo (a doc da FUTURY cita até 8)
-  const PLAYERS_PER_TEAM = 4;
-
-  // Nome do mapa no servidor -> nome aceito pelo widget
-  const MAP_NAMES = {
-    bermuda: "Bermuda",
-    kalahari: "Kalahari",
-    purgatorio: "Purgatory",
-    purgatory: "Purgatory",
-    nexterra: "Nexterra",
-    solara: "Solara",
-    alpine: "Alpine",
-    "bermuda remastered": "Bermuda Remastered"
+  const SPEED = 8;          // relógio da partida em 8x
+  const MAX_HP = 200;
+  const CALL_RADIUS = 9;    // igual ao servidor
+  const MAX_TEAMS = 12;
+  const MAP_IMAGES = {
+    bermuda: "https://media.base44.com/images/public/69d668bcb294ad101a6f5318/d14c941f5_bermuda.jpg",
+    kalahari: "https://media.base44.com/images/public/69d668bcb294ad101a6f5318/4e5aee5a9_kalahari.jpg",
+    purgatorio: "https://media.base44.com/images/public/69d668bcb294ad101a6f5318/3ccea5987_purgatorio.jpg",
+    nexterra: "https://media.base44.com/images/public/69d668bcb294ad101a6f5318/553a4472b_NOVATERRA.jpg",
+    solara: "https://media.base44.com/images/public/69d668bcb294ad101a6f5318/dec7a5e19_solara.jpg"
   };
+  const MAP_LABEL = { bermuda: "Bermuda", kalahari: "Kalahari", purgatorio: "Purgatório", nexterra: "Nexterra", solara: "Solara" };
+  const COLORS = ["#ff4d4d", "#4da6ff", "#ffd24d", "#4dff88", "#c44dff", "#ff8c1a", "#1affd5", "#ff4da6", "#a6ff4d", "#8080ff", "#f0f0f0", "#d4a017"];
 
-  // Cores bem distintas entre si para até 12 equipes
-  const COLORS = [
-    "#ff4d4d", "#4da6ff", "#ffd24d", "#4dff88", "#c44dff", "#ff8c1a",
-    "#1affd5", "#ff4da6", "#a6ff4d", "#8080ff", "#ffffff", "#b38600"
-  ];
-
-  let section = null;        // contêiner fixo, fora do #v (que é redesenhado)
-  let note = null;
-  let loadedMap = null;      // mapa do <script> atual
-  let ready = false;         // widget avisou que carregou
-  let queue = [];            // eventos esperando o widget ficar pronto
-  let round = null;          // { key, plan, sent, ended }
-
-  // A variável S é a global "let S" do script principal do index.html.
   const state = () => (typeof S !== "undefined" ? S : null);
+  const t_ = (text, ...args) => (typeof ui === "function" ? ui(text, ...args) : text);
+  const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const logo = t => (typeof lg === "function" ? lg(t?.logo || t?.name || "") : "");
+  const color = id => COLORS[id % COLORS.length];
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const pad = n => String(n).padStart(2, "0");
+  const clock = ms => pad(Math.floor(ms / 60000)) + ":" + pad(Math.floor(ms / 1000) % 60);
+  const seed = (...parts) => { let h = 2166136261; for (const ch of parts.join("|")) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return h >>> 0; };
+  const starters = t => (t?.p || []).filter(Boolean).slice(0, 4);
+
+  // ---------- estilos ----------
+  const style = document.createElement("style");
+  style.textContent = `
+#ftMapstream{padding:0;overflow:hidden;background:#0a0c14;border-color:rgba(255,255,255,.1)}
+.ms-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid rgba(255,255,255,.08);font-size:11px;font-weight:800;color:rgba(255,255,255,.8);letter-spacing:.04em}
+.ms-head .live{color:#34d399}.ms-head .plan{color:#fbbf24}
+.ms-row{display:flex;flex-wrap:wrap}
+.ms-side{flex:1 1 110px;min-width:100px;padding:10px;border-right:1px solid rgba(255,255,255,.08);color:#fff;display:flex;flex-direction:column;gap:6px}
+.ms-side .k{font-size:10px;font-weight:800;color:#38bdf8}.ms-side .v{font-size:22px;font-weight:900;font-variant-numeric:tabular-nums}.ms-side small{color:rgba(255,255,255,.5);font-size:10px}
+.ms-map{flex:3 1 300px;min-width:260px;position:relative;container-type:inline-size;aspect-ratio:1/1;overflow:hidden;background:#05060a;user-select:none}
+.ms-map>img.bg{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover;opacity:.88;pointer-events:none}
+.ms-map.pick{cursor:crosshair}
+.ms-zone{position:absolute;border-radius:50%;border:2px solid #38bdf8;box-shadow:0 0 0 9999px rgba(3,7,18,.45);transform:translate(-50%,-50%);pointer-events:none;transition:width .6s linear,height .6s linear}
+.ms-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ms-p{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:1px;transition:left .8s ease,top .8s ease,opacity .5s;pointer-events:none;z-index:2}
+.ms-p .ball{width:22px;height:22px;border-radius:50%;border:2px solid var(--c);background:#111;box-shadow:0 0 7px var(--c);display:grid;place-items:center;overflow:hidden}
+.ms-p .ball img{width:100%;height:100%;object-fit:contain}.ms-p .ball .bd{font-size:7px}
+.ms-p .nick{font-size:8.5px;line-height:1.15;color:#fff;background:rgba(0,0,0,.66);padding:0 4px;border-radius:3px;white-space:nowrap;max-width:70px;overflow:hidden;text-overflow:ellipsis}
+.ms-p .hp{width:24px;height:3px;border-radius:2px;background:rgba(255,255,255,.18);overflow:hidden}.ms-p .hp i{display:block;height:100%;background:#4ade80}
+.ms-p.down .ball{filter:grayscale(1);opacity:.55;border-style:dashed}.ms-p.down .nick{color:#fca5a5}
+.ms-p.dead{opacity:0}
+.ms-drop{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none;z-index:2}
+.ms-drop .ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;border:1px dashed var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
+.ms-drop .ball{width:28px;height:28px;border-radius:50%;border:2px solid var(--c);background:#111;overflow:hidden;display:grid;place-items:center;position:relative;z-index:1}
+.ms-drop .ball img{width:100%;height:100%;object-fit:contain}
+.ms-drop .nick{font-size:10px;font-weight:800;color:#fff;background:rgba(0,0,0,.7);padding:1px 5px;border-radius:4px;white-space:nowrap;position:relative;z-index:1}
+.ms-drop.me .ball{box-shadow:0 0 0 3px #fbbf24,0 0 14px #fbbf24}
+.ms-drop.clash .ring{border:2px solid #f87171;background:rgba(248,113,113,.18)}
+.ms-ticker{position:absolute;top:8px;right:8px;display:flex;flex-direction:column;gap:4px;align-items:flex-end;max-width:72%;z-index:3;pointer-events:none}
+.ms-ticker div{font-size:11px;color:#fff;background:rgba(0,0,0,.66);padding:3px 8px;border-radius:6px;border:1px solid rgba(255,255,255,.15)}
+.ms-ticker .call{border-color:#f87171;color:#fecaca;font-weight:800}.ms-ticker .rev{border-color:#4ade80;color:#bbf7d0}
+.ms-p.revived .ball{animation:msRev 1.2s ease}@keyframes msRev{0%{box-shadow:0 0 0 0 #4ade80}60%{box-shadow:0 0 0 10px rgba(74,222,128,0)}}
+.ms-banner{position:absolute;left:8px;right:8px;bottom:8px;z-index:3;font-size:12px;font-weight:700;color:#fff;background:rgba(0,0,0,.7);padding:6px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.15);pointer-events:none}
+.ms-teams{flex:2 1 220px;min-width:200px;padding:10px;border-left:1px solid rgba(255,255,255,.08);max-height:min(70vh,640px);overflow:auto;color:#fff;display:flex;flex-direction:column;gap:8px}
+.ms-teams .hd{display:flex;justify-content:space-between;font-size:10px;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.04em}
+.ms-team{border:1px solid rgba(255,255,255,.08);border-left:3px solid var(--c);border-radius:6px;padding:6px 8px;background:rgba(255,255,255,.02)}
+.ms-team.out{opacity:.38}
+.ms-team .top{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800}
+.ms-team .top .lg{width:18px;height:18px;display:grid;place-items:center;flex:none}.ms-team .top .lg img{width:100%;height:100%;object-fit:contain}
+.ms-team .top .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ms-team .top .ct{font-size:11px;color:rgba(255,255,255,.6);font-variant-numeric:tabular-nums}
+.ms-pl{display:grid;grid-template-columns:minmax(0,1fr) 70px 30px;align-items:center;gap:6px;font-size:10.5px;margin-top:3px}
+.ms-pl span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ms-pl .bar{height:5px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}.ms-pl .bar i{display:block;height:100%;transition:width .4s}
+.ms-pl b{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.ms-pl.down span{color:#fca5a5}.ms-pl.dead{opacity:.45;text-decoration:line-through}
+.ms-help{padding:8px 12px;border-top:1px solid rgba(255,255,255,.08);color:rgba(255,255,255,.7);font-size:12px}
+.ms-help .warn{color:#fca5a5;font-weight:700}
+`;
+  document.head.append(style);
+
+  // ---------- estrutura ----------
+  let section = null, view = null, mode = null, dots = new Map(), drawn = {};
 
   function ensureSection() {
     if (section && section.isConnected) return;
@@ -56,140 +100,195 @@
     section.id = "ftMapstream";
     section.className = "panel";
     section.hidden = true;
-    section.innerHTML = `<div id="${TARGET_ID}"></div><p class="small" hidden></p>`;
-    note = section.querySelector("p");
-    const v = document.getElementById("v");
-    v.insertAdjacentElement("afterend", section);
+    document.getElementById("v").insertAdjacentElement("afterend", section);
+    mode = null;
   }
 
-  function loadWidget(mapName) {
-    if (loadedMap === mapName) return;
-    // Troca de mapa: remove o <script> anterior e recria com o novo data-map.
-    document.querySelectorAll("script[data-futury-mapstream]").forEach(el => el.remove());
-    const target = document.getElementById(TARGET_ID);
-    if (target) target.replaceChildren();
-    ready = false;
-    loadedMap = mapName;
-    const s = document.createElement("script");
-    s.src = WIDGET_SRC;
-    s.async = true;
-    s.dataset.key = WIDGET_KEY;
-    s.dataset.map = mapName;
-    s.dataset.target = TARGET_ID;
-    s.dataset.futuryMapstream = "";
-    s.onerror = () => console.warn("[MapStream] não foi possível carregar", WIDGET_SRC);
-    section.append(s);
+  function build(newMode, mapId) {
+    mode = newMode + "|" + mapId;
+    dots = new Map(); drawn = {};
+    section.innerHTML = `
+      <div class="ms-head"><span>MAPSTREAM 2D · Leilão FFWS · ${esc(MAP_LABEL[mapId] || mapId)}</span><span class="${newMode === "live" ? "live" : "plan"}">${newMode === "live" ? "● " + esc(t_("PARTIDA SIMULADA")) + " · " + SPEED + "x" : "● " + esc(t_("ESCOLHA DE QUEDA"))}</span></div>
+      <div class="ms-row">
+        <div class="ms-side"></div>
+        <div class="ms-map"><img class="bg" alt="" src="${MAP_IMAGES[mapId] || MAP_IMAGES.bermuda}"><div class="ms-zone" hidden></div><svg class="ms-svg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg><div class="ms-layer"></div><div class="ms-ticker"></div><div class="ms-banner" hidden></div></div>
+        <div class="ms-teams"></div>
+      </div>
+      <div class="ms-help" hidden></div>`;
+    view = {
+      side: section.querySelector(".ms-side"), map: section.querySelector(".ms-map"), zone: section.querySelector(".ms-zone"),
+      svg: section.querySelector(".ms-svg"), layer: section.querySelector(".ms-layer"), ticker: section.querySelector(".ms-ticker"),
+      banner: section.querySelector(".ms-banner"), teams: section.querySelector(".ms-teams"), help: section.querySelector(".ms-help")
+    };
+    view.map.addEventListener("click", onMapClick);
   }
 
-  window.addEventListener("futury-mapstream-ready", () => {
-    ready = true;
-    const pending = queue;
-    queue = [];
-    pending.forEach(([type, data]) => send(type, data));
-  });
+  const setHTML = (el, key, html) => { if (drawn[key] !== html) { drawn[key] = html; el.innerHTML = html; } };
 
-  function send(type, data) {
-    const api = window.FuturyMapStream;
-    if (!ready || !api || typeof api.sendEvent !== "function") {
-      queue.push([type, data]);
-      return;
-    }
-    try {
-      api.sendEvent(type, data);
-    } catch (error) {
-      console.warn("[MapStream] falha ao enviar", type, error);
-    }
+  // ---------- escolha de queda ----------
+  function canPick(s) {
+    return s && s.st === "champ" && s.ch?.mode === "br" && !s.ch.busy && !s.ch.live && !s.spectator && s.me >= 0;
   }
-
-  const teamId = id => "ffws-team-" + id;
-  const teamName = id => state()?.teams?.[id]?.name || "Equipe " + (Number(id) + 1);
-
-  // Lê a lista completa da queda e decide o que vai para o widget em cada índice.
-  function buildPlan(events) {
-    const revived = new Set();
-    const downs = {}; // pilha de derrubadas por equipe (o revive tira a mais recente)
-    events.forEach((e, i) => {
-      if (e.t === "k") (downs[e.vt] ||= []).push(i);
-      if (e.t === "revive") {
-        const idx = downs[e.team]?.pop();
-        if (idx != null) revived.add(idx);
-      }
-    });
-    // Derrubados do time que deu booyah sobrevivem: só conta abate de quem teve o
-    // esquadrão eliminado (mesma regra de pontuação do servidor).
-    const wiped = new Set(events.filter(e => e.t === "out").map(e => e.team));
-    const plan = new Map();
-    events.forEach((e, i) => {
-      if (e.t === "k" && !revived.has(i) && wiped.has(e.vt)) {
-        plan.set(i, ["kill", {
-          killer: { nome: e.kp, teamId: teamId(e.kt) },
-          vitima: { teamId: teamId(e.vt), nome: e.vp }
-        }]);
-      } else if (e.t === "b") {
-        plan.set(i, ["match_end", {
-          vencedor: { teamId: teamId(e.team), nome: teamName(e.team) }
-        }]);
-      }
-    });
-    return plan;
-  }
-
-  function startRound(key, live, teams) {
-    round = { key, plan: buildPlan(live.ev), sent: -1 };
-    queue = []; // descarta sobras da queda anterior
-    send("match_start", {
-      teams: teams.map((t, i) => ({
-        id: teamId(t.id ?? i),
-        nome: t.name,
-        cor: COLORS[i % COLORS.length],
-        jogadores: PLAYERS_PER_TEAM
-      }))
-    });
-  }
-
-  function tick() {
+  function onMapClick(event) {
     const s = state();
-    const c = s?.ch;
-    const isBR = s?.st === "champ" && c?.mode === "br";
-    if (!isBR) {
-      if (section) section.hidden = true;
-      round = null;
-      return;
-    }
-    ensureSection();
-    const teams = s.teams || [];
-    if (teams.length > MAX_TEAMS) {
-      section.hidden = false;
-      note.hidden = false;
-      note.textContent = `Mapa ao vivo disponível em salas com até ${MAX_TEAMS} equipes.`;
-      document.getElementById(TARGET_ID).hidden = true;
-      return;
-    }
-    note.hidden = true;
-    document.getElementById(TARGET_ID).hidden = false;
-
-    const live = c.live;
-    if (!live) {
-      // Entre quedas: mantém o painel da última queda visível, se houver.
-      section.hidden = !round && !loadedMap;
-      return;
-    }
-    section.hidden = false;
-
-    const mapName = MAP_NAMES[String(live.map || "").toLowerCase()] || "Bermuda";
-    const key = `${s.code}|${live.n}|${live.map}`;
-    if (!round || round.key !== key) {
-      loadWidget(mapName);
-      startRound(key, live, teams);
-    }
-
-    const due = Math.min(live.ev.length, Math.max(0, Math.floor((Date.now() - live.start) / live.ms)));
-    while (round.sent < due - 1) {
-      round.sent++;
-      const item = round.plan.get(round.sent);
-      if (item) send(item[0], item[1]);
-    }
+    if (!mode?.startsWith("plan") || !canPick(s)) return;
+    const box = view.map.getBoundingClientRect();
+    const x = clamp((event.clientX - box.left) / box.width * 100, 5, 95);
+    const y = clamp((event.clientY - box.top) / box.height * 100, 5, 95);
+    s.ch.drops = { ...(s.ch.drops || {}), [s.me]: { x, y } }; // resposta imediata; o servidor confirma
+    socket.emit("drop", { x: +x.toFixed(1), y: +y.toFixed(1) });
+    renderPlan(s);
+  }
+  function clashes(teams, drops) {
+    const out = [];
+    teams.forEach((a, i) => teams.forEach((b, j) => {
+      if (j <= i || !drops[a.id] || !drops[b.id]) return;
+      if (Math.hypot(drops[a.id].x - drops[b.id].x, drops[a.id].y - drops[b.id].y) < CALL_RADIUS) out.push([a, b]);
+    }));
+    return out;
+  }
+  function renderPlan(s) {
+    const c = s.ch, teams = s.teams || [], drops = c.drops || {};
+    const pairs = clashes(teams, drops), hot = new Set(pairs.flat().map(t => t.id));
+    view.map.classList.toggle("pick", canPick(s));
+    view.zone.hidden = true; view.svg.innerHTML = ""; view.ticker.innerHTML = "";
+    setHTML(view.layer, "plan", teams.filter(t => drops[t.id]).map(t => {
+      const d = drops[t.id];
+      return `<div class="ms-drop${t.id === s.me ? " me" : ""}${hot.has(t.id) ? " clash" : ""}" style="left:${d.x}%;top:${d.y}%;--c:${color(t.id)}"><span class="ring" style="width:${CALL_RADIUS * 2}cqw;height:${CALL_RADIUS * 2}cqw"></span><span class="ball">${logo(t)}</span><span class="nick">${esc(t.name)}</span></div>`;
+    }).join(""));
+    const chosen = teams.filter(t => drops[t.id]).length;
+    setHTML(view.side, "side", `<span class="k">${esc(t_("PRÓXIMA QUEDA"))}</span><span class="v">${esc(MAP_LABEL[c.nextMap] || c.nextMap)}</span><small>${esc(t_("{0} de {1} times escolheram", chosen, teams.length))}</small><small>${esc(t_("Quem não escolher cai em um lugar aleatório."))}</small>`);
+    setHTML(view.teams, "teams", `<div class="hd"><span>${esc(t_("Equipes"))}</span><span>${teams.length}</span></div>` + teams.map(t =>
+      `<div class="ms-team" style="--c:${color(t.id)}"><div class="top"><span class="lg">${logo(t)}</span><span class="nm">${esc(t.name)}</span><span class="ct">${drops[t.id] ? (hot.has(t.id) ? "⚔️" : "📍") : "—"}</span></div></div>`).join(""));
+    view.help.hidden = false;
+    const me = teams[s.me];
+    setHTML(view.help, "help", (canPick(s)
+      ? esc(t_("Clique no mapa para escolher onde {0} cai.", me?.name || ""))
+      : esc(t_("Os técnicos estão escolhendo onde cair."))) +
+      (pairs.length ? ` <span class="warn">⚔️ ${esc(t_("Quebra de call"))}: ${pairs.map(([a, b]) => esc(a.name) + " x " + esc(b.name)).join(" · ")}</span>` : ""));
   }
 
+  // ---------- partida ao vivo ----------
+  function simulate(s, live, due) {
+    const teams = s.teams || [], players = new Map(), callTeams = new Set();
+    for (const t of teams) for (const p of starters(t)) players.set(t.id + "|" + p.n, { team: t.id, n: p.n, hp: MAX_HP, st: "alive" });
+    const P = (team, n) => players.get(team + "|" + n);
+    for (let i = 0; i < due; i++) {
+      const e = live.ev[i], r = seed(s.code, live.n, i);
+      if (e.t === "k") {
+        const v = P(e.vt, e.vp); if (v) { v.hp = 0; v.st = "down"; }
+        const k = P(e.kt, e.kp); if (k && k.st === "alive") k.hp = Math.max(1, k.hp - (12 + r % 70));
+      } else if (e.t === "revive") {
+        const p = P(e.team, e.player); if (p) { p.st = "alive"; p.hp = 50 + r % 60; }
+      } else if (e.t === "out") {
+        for (const p of players.values()) if (p.team === e.team) { p.st = "dead"; p.hp = 0; }
+      } else if (e.t === "call") e.teams.forEach(id => callTeams.add(id));
+    }
+    return { players, callTeams };
+  }
+
+  function teamSpot(t, idx, live, progress, total) {
+    const d = live.drops?.[t.id] || { x: 50, y: 50 }, z = live.zone || { x: 50, y: 50 };
+    const ease = clamp(progress * 1.25, 0, 1), k = ease * ease * (3 - 2 * ease);
+    const zoneR = zoneDiameter(progress) / 2 * .55, ang = (idx / Math.max(1, total)) * Math.PI * 2;
+    const tx = z.x + Math.cos(ang) * Math.min(zoneR, 30), ty = z.y + Math.sin(ang) * Math.min(zoneR, 30);
+    return { x: d.x + (tx - d.x) * k, y: d.y + (ty - d.y) * k };
+  }
+  const zoneDiameter = p => 150 - 138 * clamp(p, 0, 1);
+  const OFF = [[-2.6, -2.2], [2.6, -2.2], [-2.6, 2.4], [2.6, 2.4]];
+
+  function renderLive(s, live) {
+    const total = live.ev.length * live.ms, elapsed = clamp(Date.now() - live.start, 0, total);
+    const due = Math.min(live.ev.length, Math.floor(elapsed / live.ms));
+    const progress = total ? elapsed / total : 1, ended = due >= live.ev.length;
+    const { players, callTeams } = simulate(s, live, due);
+    const teams = s.teams || [], z = live.zone || { x: 50, y: 50 };
+    view.map.classList.remove("pick");
+    view.help.hidden = true;
+
+    // safe
+    view.zone.hidden = false;
+    const dia = zoneDiameter(progress);
+    Object.assign(view.zone.style, { left: z.x + "%", top: z.y + "%", width: dia + "%", height: dia + "%" });
+
+    // jogadores no mapa
+    const pos = new Map();
+    teams.forEach((t, idx) => {
+      const spot = teamSpot(t, idx, live, progress, teams.length);
+      starters(t).forEach((p, i) => {
+        const key = t.id + "|" + p.n, st = players.get(key);
+        const x = clamp(spot.x + OFF[i][0], 2, 98), y = clamp(spot.y + OFF[i][1], 2, 98);
+        pos.set(key, { x, y });
+        let el = dots.get(key);
+        if (!el) {
+          el = document.createElement("div");
+          el.className = "ms-p";
+          el.style.setProperty("--c", color(t.id));
+          el.innerHTML = `<span class="ball">${logo(t)}</span><span class="nick">${esc(p.n)}</span><span class="hp"><i></i></span>`;
+          el.style.left = x + "%"; el.style.top = y + "%";
+          view.layer.append(el); dots.set(key, el);
+        }
+        el.style.left = x + "%"; el.style.top = y + "%";
+        el.classList.toggle("down", st?.st === "down");
+        el.classList.toggle("dead", st?.st === "dead");
+        const bar = el.querySelector(".hp i");
+        bar.style.width = (st ? st.hp / MAX_HP * 100 : 0) + "%";
+        bar.style.background = hpColor(st?.hp ?? 0);
+      });
+    });
+
+    // tiros recentes
+    const shots = [];
+    for (let i = Math.max(0, due - 3); i < due; i++) {
+      const e = live.ev[i];
+      if (e.t !== "k") continue;
+      const a = pos.get(e.kt + "|" + e.kp), b = pos.get(e.vt + "|" + e.vp);
+      if (a && b) shots.push(`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${color(e.kt)}" stroke-width=".45" stroke-dasharray="1.2 .8" opacity="${.35 + .25 * (i - due + 3)}"/>`);
+    }
+    view.svg.innerHTML = shots.join("");
+
+    // ticker no mapa
+    const recent = [];
+    for (let i = due - 1; i >= 0 && recent.length < 4; i--) {
+      const e = live.ev[i];
+      if (e.t === "k") recent.push(`<div>🔫 ${esc(e.kp)} → ${esc(e.vp)}</div>`);
+      else if (e.t === "call") recent.push(`<div class="call">⚔️ ${esc(t_("Quebra de call"))}: ${e.teams.map(id => esc(teams[id]?.name)).join(" x ")}</div>`);
+      else if (e.t === "revive") recent.push(`<div class="rev">🚑 ${esc(e.helper)} ${esc(t_("reviveu"))} ${esc(e.player)}</div>`);
+      else if (e.t === "out") recent.push(`<div>💀 ${esc(teams[e.team]?.name)} · #${e.place}</div>`);
+    }
+    setHTML(view.ticker, "ticker", recent.join(""));
+    const win = ended ? live.ev.find(e => e.t === "b") : null;
+    view.banner.hidden = !win;
+    if (win) setHTML(view.banner, "banner", `🏆 ${esc(teams[win.team]?.name)} — BOOYAH!`);
+
+    // lateral: relógio 8x e safe
+    const phase = Math.min(5, Math.floor(progress * 5) + 1), phaseLeft = ((phase / 5) - progress) * total * SPEED;
+    const aliveTeams = teams.filter(t => [...players.values()].some(p => p.team === t.id && p.st !== "dead")).length;
+    setHTML(view.side, "side", `<span class="k">${ended ? esc(t_("PARTIDA ENCERRADA")) : "SAFE " + phase + "/5"}</span><span class="v">${clock(elapsed * SPEED)}</span><small>${ended ? "" : esc(t_("Safe fecha em {0}", clock(Math.max(0, phaseLeft))))}</small><small>${SPEED}x · ${aliveTeams} ${esc(t_("equipes vivas"))}</small>`);
+
+    // equipes com a vida de cada jogador
+    const rows = teams.map(t => {
+      const list = starters(t).map(p => players.get(t.id + "|" + p.n)).filter(Boolean);
+      const up = list.filter(p => p.st === "alive").length, out = list.every(p => p.st === "dead");
+      return { t, list, up, out };
+    }).sort((a, b) => a.out - b.out);
+    setHTML(view.teams, "teams", `<div class="hd"><span>${esc(t_("Equipes"))}</span><span>${aliveTeams} ${esc(t_("vivas"))} · ${teams.length}</span></div>` + rows.map(({ t, list, up, out }) =>
+      `<div class="ms-team${out ? " out" : ""}" style="--c:${color(t.id)}"><div class="top"><span class="lg">${logo(t)}</span><span class="nm">${esc(t.name)}${callTeams.has(t.id) ? " ⚔️" : ""}</span><span class="ct">${up}/${list.length}</span></div>` +
+      list.map(p => `<div class="ms-pl ${p.st}"><span>${esc(p.n)}</span><span class="bar"><i style="width:${p.hp / MAX_HP * 100}%;background:${hpColor(p.hp)}"></i></span><b>${p.st === "down" ? "↓" : p.hp}</b></div>`).join("") + `</div>`).join(""));
+  }
+  const hpColor = hp => hp > 120 ? "#4ade80" : hp > 60 ? "#facc15" : "#f87171";
+
+  // ---------- laço ----------
+  function tick() {
+    const s = state(), c = s?.ch;
+    const isBR = s?.st === "champ" && c?.mode === "br" && (s.teams || []).length <= MAX_TEAMS;
+    const live = isBR ? c.live : null, planning = isBR && !live && c.nextMap;
+    if (!live && !planning) { if (section) section.hidden = true; return; }
+    ensureSection();
+    section.hidden = false;
+    const key = live ? "live|" + live.map + "|" + live.n + "|" + live.start : "plan|" + c.nextMap + "|" + c.si;
+    if (section.dataset.key !== key) { build(live ? "live" : "plan", live ? live.map || "bermuda" : c.nextMap); section.dataset.key = key; }
+    if (live) renderLive(s, live); else renderPlan(s);
+  }
   setInterval(tick, 200);
 })();

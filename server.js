@@ -211,7 +211,7 @@ function view(r, m) {
     };
     o.offers = r.offers.map(f => ({ id: f.id, from: f.from, to: f.to, give: find(f.from, f.gid), want: find(f.to, f.wid) })).filter(f => (f.from == m.tid || f.to == m.tid) && f.give && f.want);
   }
-  if (r.st == "champ") { const c = r.ch; o.ch = { mode: c.mode || "4v4", q: c.q, auto: c.auto, fmt: c.fmt, gr: c.gr, T: c.T, hist: c.hist, last: c.last, S: c.S.map(s => s.n), si: c.si, champ: c.si >= c.S.length ? champion(r) : null, busy: c.busy, live:c.live?{...c.live,elapsed:Date.now()-c.live.start}:null }; if (o.ch.champ != null) o.ch.mvp = mvpRanking(c); }
+  if (r.st == "champ") { const c = r.ch; o.ch = { mode: c.mode || "4v4", q: c.q, auto: c.auto, fmt: c.fmt, gr: c.gr, T: c.T, hist: c.hist, last: c.last, S: c.S.map(s => s.n), si: c.si, champ: c.si >= c.S.length ? champion(r) : null, busy: c.busy, live:c.live?{...c.live,elapsed:Date.now()-c.live.start}:null, drops: c.drops || {}, nextMap: c.mode === "br" && c.si < c.S.length ? mapFor(c.si + 1) : null }; if (o.ch.champ != null) o.ch.mvp = mvpRanking(c); }
   return o;
 }
 function chatAdd(r, entry) { r.chat = [...(r.chat || []), {...entry, time: Date.now()}].slice(-80); }
@@ -457,8 +457,33 @@ function mkBR(r, fmt, q) { // "pc" = pontos corridos (q quedas) | "cr" = Champio
   for (let i = 0; i < (fmt == "pc" ? q : 1); i++) c.S.push({ n: `Queda ${i + 1}` });
   return c;
 }
+// ---------- mapa da queda: ponto de queda e quebra de call ----------
+const BR_MAPS = ["bermuda", "kalahari", "nexterra", "purgatorio", "solara"];
+const mapFor = n => BR_MAPS[(n - 1) % BR_MAPS.length];
+const CALL_RADIUS = 9; // em % do mapa: times que caem mais perto que isso brigam logo no pouso
+const clampPct = v => Math.min(95, Math.max(5, +v));
+function dropsFor(r, c) {
+  const drops = {};
+  for (const t of r.teams) {
+    const d = c.drops?.[t.id];
+    drops[t.id] = d ? { x: d.x, y: d.y, chosen: true } : { x: 12 + Math.random() * 76, y: 12 + Math.random() * 76, chosen: false };
+  }
+  return drops;
+}
+function callGroups(r, drops) {
+  const parent = r.teams.map((_, i) => i), root = i => parent[i] === i ? i : (parent[i] = root(parent[i]));
+  r.teams.forEach((a, i) => r.teams.forEach((b, j) => {
+    if (j <= i) return;
+    if (Math.hypot(drops[a.id].x - drops[b.id].x, drops[a.id].y - drops[b.id].y) < CALL_RADIUS) parent[root(i)] = root(j);
+  }));
+  const groups = new Map();
+  r.teams.forEach((t, i) => { const k = root(i); groups.set(k, [...(groups.get(k) || []), t.id]); });
+  return [...groups.values()].filter(g => g.length > 1);
+}
 function queda(r, c) {
   const n = c.si + 1, ev = [], pl = {}, kills = {}, weapons = new Map();
+  const drops = dropsFor(r, c), zone = { x: 30 + Math.random() * 40, y: 30 + Math.random() * 40 };
+  c.drops = {};
   const alive = r.teams.map(t => ({
     t, power: str(t) * (.8 + Math.random() * .4),
     up: [...t.p.slice(0, 4)], down: [], revived: false
@@ -466,6 +491,37 @@ function queda(r, c) {
   for (const team of alive) {
     kills[team.t.id] = 0;
     for (const player of team.up) playerStats(c, team.t, player);
+  }
+  // Derruba um jogador da vítima; se o esquadrão acabar, ele sai da queda.
+  function knock(victim, attacker) {
+    const player = victim.up.splice(Math.floor(Math.random() * victim.up.length), 1)[0];
+    const shooter = R(attacker.up);
+    if (!weapons.has(shooter)) weapons.set(shooter, R(BR_WEAPONS));
+    victim.down.push({ player, attacker: attacker.t.id, stats: playerStats(c, attacker.t, shooter) });
+    ev.push({ t: "k", kLogo:attacker.t.logo, vLogo:victim.t.logo, kt: attacker.t.id, kp: shooter.n, kpFictional: shooter.fictional, vt: victim.t.id, vp: player.n, vpFictional: player.fictional, weapon: weapons.get(shooter) });
+    if (!victim.up.length) {
+      for (const down of victim.down) {
+        kills[down.attacker]++;
+        down.stats.kills++;
+      }
+      pl[victim.t.id] = alive.length;
+      alive.splice(alive.indexOf(victim), 1);
+      ev.push({ t: "out", team: victim.t.id, place: pl[victim.t.id], points:PTS[pl[victim.t.id]-1]||0, credits:victim.down.map(d=>d.attacker) });
+    }
+  }
+  // Quebra de call: quem caiu no mesmo lugar troca tiro antes do resto da queda.
+  for (const group of callGroups(r, drops)) {
+    ev.push({ t: "call", teams: group });
+    const fights = group.length + Math.floor(Math.random() * group.length * 2);
+    for (let i = 0; i < fights && alive.length > 1; i++) {
+      const here = alive.filter(x => group.includes(x.t.id));
+      if (here.length < 2) break;
+      const weakest = here.slice().sort((a, b) => a.power - b.power);
+      const victim = Math.random() < .65 ? weakest[0] : R(here);
+      const others = here.filter(x => x !== victim);
+      let roll = Math.random() * others.reduce((sum, x) => sum + x.power * x.up.length, 0);
+      knock(victim, others.find(x => (roll -= x.power * x.up.length) < 0) || others[0]);
+    }
   }
   while (alive.length > 1) {
     const rescue = R(alive.filter(x => !x.revived && x.down.length && x.up.length));
@@ -481,21 +537,7 @@ function queda(r, c) {
     const victim = Math.random() < .72 ? weakest[0] : weakest[1];
     const opponents = alive.filter(x => x !== victim);
     let roll = Math.random() * opponents.reduce((sum, x) => sum + x.power * x.up.length, 0);
-    const attacker = opponents.find(x => (roll -= x.power * x.up.length) < 0) || opponents[0];
-    const player = victim.up.splice(Math.floor(Math.random() * victim.up.length), 1)[0];
-    const shooter = R(attacker.up);
-    if (!weapons.has(shooter)) weapons.set(shooter, R(BR_WEAPONS));
-    victim.down.push({ player, attacker: attacker.t.id, stats: playerStats(c, attacker.t, shooter) });
-    ev.push({ t: "k", kLogo:attacker.t.logo, vLogo:victim.t.logo, kt: attacker.t.id, kp: shooter.n, kpFictional: shooter.fictional, vt: victim.t.id, vp: player.n, vpFictional: player.fictional, weapon: weapons.get(shooter) });
-    if (!victim.up.length) {
-      for (const down of victim.down) {
-        kills[down.attacker]++;
-        down.stats.kills++;
-      }
-      pl[victim.t.id] = alive.length;
-      alive.splice(alive.indexOf(victim), 1);
-      ev.push({ t: "out", team: victim.t.id, place: pl[victim.t.id], points:PTS[pl[victim.t.id]-1]||0, credits:victim.down.map(d=>d.attacker) });
-    }
+    knock(victim, opponents.find(x => (roll -= x.power * x.up.length) < 0) || opponents[0]);
   }
   const w = alive[0].t; pl[w.id] = 1;
   const rush = c.fmt == "cr" && c.T[w.id].act > 0; // só vence quem ativou em uma queda anterior
@@ -513,7 +555,7 @@ function queda(r, c) {
     const rank = pl[id], placement = PTS[rank - 1] || 0;
     return { id, rank, placement, kills: kills[id], revives: ev.filter(e => e.t === "revive" && e.team === id).length, points: placement + kills[id] };
   }).sort((a, b) => a.rank - b.rank);
-  return { ev, stats, map:["bermuda","kalahari","nexterra","purgatorio","solara"][(n-1)%5] };
+  return { ev, stats, map: mapFor(n), drops, zone };
 }
 function champion(r) { const c = r.ch; if (c.mode == "br") return c.fmt == "cr" ? c.win : brRank(c)[0]; const l = c.S[c.S.length - 1].gs; return c.fmt == "liga" ? rank(c, c.gr[0])[0] : c.W[l[l.length - 1].id]; }
 function roundHighlights(events) {
@@ -601,7 +643,7 @@ function play(r) {
     ev.push({ t: "s", a, b, wa: q.wa, wb: q.wb, gs: q.gs, bo: x.bo });
   });
   const ms = 650;
-  c.live={n:s.n,map:result.map,ev,ms,start:Date.now()}; push(r);
+  c.live={n:s.n,map:result.map,drops:result.drops,zone:result.zone,ev,ms,start:Date.now()}; push(r);
   io.to(r.code).emit("feed", { n: s.n, ev, ms });
   setTimeout(() => {
     if (!rooms[r.code] || r.ch != c) return;
@@ -938,6 +980,13 @@ io.on("connection", s => {
     r.ch = mode == "br" ? mkBR(r, fmt, Number.isInteger(+q) && +q>=1 && +q<=24 ? +q : 6) : mkChamp(r, fmt); r.st = "champ"; push(r);
   });
   s.on("play", () => { const r = host(); if (r && r.st == "champ") play(r); });
+  s.on("drop", spot => {
+    const x = ctx(); if (!x || !spot || typeof spot !== "object") return;
+    const { r, m } = x, c = r.ch;
+    if (r.st !== "champ" || c?.mode !== "br" || c.busy || m.spectator || !(m.tid >= 0) || !Number.isFinite(spot.x) || !Number.isFinite(spot.y)) return;
+    c.drops = { ...(c.drops || {}), [m.tid]: { x: clampPct(spot.x), y: clampPct(spot.y) } };
+    push(r);
+  });
   s.on("auto", () => { const r = host(); if (r && r.st == "champ") { r.ch.auto = 1; play(r); } });
   s.on("pauseAuto", () => { const r = host(); if (r && r.st == "champ") { r.ch.auto = 0; clearTimeout(r.ch.nextTimer); push(r); } });
   s.on("again", () => { const r = host(); if (!r) return; clearInterval(r.iv); clearTimeout(r.to); clearTimeout(r.poll?.timer); r.poll = null; clearTimeout(r.ch?.nextTimer); r.st = "lobby"; r.teams = []; r.ch = null; r.offers = []; r.members.forEach(m => { delete m.tid; m.ready = false; }); push(r); });
