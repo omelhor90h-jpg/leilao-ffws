@@ -512,35 +512,42 @@
       "team": "A NOVA ORDEM",
       "role": "SUPPORT",
       "r": 80,
-      "photo": "/laff/photos/NVO-PROZIN.png"
+      "photo": "/laff/photos/NVO-PROZIN-2.png"
     },
     {
       "n": "MR",
       "team": "A NOVA ORDEM",
       "role": "BOMBER",
       "r": 80,
-      "photo": "/laff/photos/NVO-MR.png"
+      "photo": "/laff/photos/NVO-MR-2.png"
     },
     {
       "n": "ASTRO",
       "team": "A NOVA ORDEM",
       "role": "RUSHER",
       "r": 80,
-      "photo": "/laff/photos/NVO-ASTRO.png"
+      "photo": "/laff/photos/NVO-ASTRO-2.png"
     },
     {
       "n": "LC",
       "team": "A NOVA ORDEM",
       "role": "RUSHER",
       "r": 80,
-      "photo": "/laff/photos/NVO-LC.png"
+      "photo": "/laff/photos/NVO-LC-2.png"
     },
     {
       "n": "FPZETE",
       "team": "A NOVA ORDEM",
       "role": "RUSHER",
       "r": 80,
-      "photo": "/laff/photos/NVO-FPZETE.png"
+      "photo": "/laff/photos/NVO-FPZETE-2.png"
+    },
+    {
+      "n": "SEUPAI",
+      "team": "A NOVA ORDEM",
+      "role": "RUSHER",
+      "r": 80,
+      "photo": "/laff/silhueta.png"
     },
     {
       "n": "MG7WP",
