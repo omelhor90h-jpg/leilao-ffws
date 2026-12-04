@@ -127,14 +127,16 @@
       "team": "LYON",
       "r": 92,
       "fl": "brazil",
-      "role": "BOMBER"
+      "role": "BOMBER",
+      "igl": true
     },
     {
       "n": "GAMEZK1NG",
       "team": "LYON",
       "r": 98,
       "fl": "chile",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "igl": true
     },
     {
       "n": "DELLA",
@@ -491,7 +493,8 @@
       "team": "BLUE CHEESE",
       "r": 76,
       "fl": "argentina",
-      "role": "BOMBER"
+      "role": "BOMBER",
+      "igl": true
     },
     {
       "n": "MOLINA",
@@ -575,14 +578,16 @@
       "n": "BNLXXY",
       "team": "GUNDYNASTY",
       "fl": "argentina",
-      "role": "SNIPER"
+      "role": "SNIPER",
+      "igl": true
     },
     {
       "n": "ANDREXZ",
       "team": "GUNDYNASTY",
       "r": 85,
       "fl": "colombia",
-      "role": "BOMBER"
+      "role": "BOMBER",
+      "igl": true
     },
     {
       "n": "DAVID444",

@@ -958,7 +958,7 @@
       "role": "SNIPER",
       "r": 88,
       "fl": "argentina",
-      "igl": 1
+      "igl": true
     },
     {
       "n": "DAVID444",
@@ -979,7 +979,8 @@
       "team": "GunDynasty",
       "role": "BOMBER",
       "r": 72,
-      "fl": "colombia"
+      "fl": "colombia",
+      "igl": true
     },
     {
       "n": "LUKKZ7",
