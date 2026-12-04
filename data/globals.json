@@ -127,35 +127,35 @@
       "team": "LYON",
       "role": "RUSHER",
       "r": 91,
-      "fl": "mexico"
+      "fl": "chile"
     },
     {
       "n": "JOKER",
       "team": "LYON",
       "role": "SUPPORT",
       "r": 87,
-      "fl": "mexico"
+      "fl": "chile"
     },
     {
       "n": "DELLA",
       "team": "LYON",
       "role": "RUSHER",
       "r": 83,
-      "fl": "mexico"
+      "fl": "argentina"
     },
     {
       "n": "JOACOZD",
       "team": "LYON",
       "role": "SUPPORT",
       "r": 87,
-      "fl": "mexico"
+      "fl": "chile"
     },
     {
       "n": "HAAXSZ",
       "team": "LYON",
       "role": "BOMBER",
       "r": 80,
-      "fl": "mexico"
+      "fl": "brazil"
     },
     {
       "n": "SNEAKY",
@@ -377,28 +377,28 @@
       "team": "Stellar Esport",
       "role": "SNIPER",
       "r": 70,
-      "fl": "united-states"
+      "fl": "brazil"
     },
     {
       "n": "LOTEXBAU",
       "team": "Stellar Esport",
       "role": "SNIPER",
       "r": 74,
-      "fl": "united-states"
+      "fl": "nicaragua"
     },
     {
       "n": "ERICKA",
       "team": "Stellar Esport",
       "role": "RUSHER",
       "r": 70,
-      "fl": "united-states"
+      "fl": "dominican-republic"
     },
     {
       "n": "LORO",
       "team": "Stellar Esport",
       "role": "RUSHER",
       "r": 75,
-      "fl": "united-states"
+      "fl": "cuba"
     },
     {
       "n": "SALAMI",
@@ -927,14 +927,14 @@
       "team": "GunDynasty",
       "role": "SUPPORT",
       "r": 88,
-      "fl": "mexico"
+      "fl": "argentina"
     },
     {
       "n": "DAVID444",
       "team": "GunDynasty",
       "role": "RUSHER",
       "r": 86,
-      "fl": "mexico"
+      "fl": "dominican-republic"
     },
     {
       "n": "RUSHHRLQ",
@@ -948,14 +948,14 @@
       "team": "GunDynasty",
       "role": "BOMBER",
       "r": 72,
-      "fl": "mexico"
+      "fl": "colombia"
     },
     {
       "n": "LUKKZ7",
       "team": "GunDynasty",
       "role": "RUSHER",
       "r": 78,
-      "fl": "mexico"
+      "fl": "argentina"
     },
     {
       "n": "BOPS",
@@ -999,7 +999,7 @@
       "team": "LYON",
       "r": 82,
       "photo": "/globals/coaches/BENJA.webp",
-      "fl": "mexico"
+      "fl": "argentina"
     },
     {
       "n": "ATIQUR RAHMAN",
@@ -1131,7 +1131,7 @@
       "team": "GunDynasty",
       "r": 80,
       "photo": "/globals/coaches/SULLIVAN.webp",
-      "fl": "mexico"
+      "fl": "ecuador"
     }
   ],
   "analysts": [
