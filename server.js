@@ -484,8 +484,20 @@ const CS_CHARS = [
   { id: "a124", n: "A124", h: "Thrill of Battle", d: "Desliga habilidades inimigas", b: .04 },
   { id: "iris", n: "Iris", h: "Wall Brawl", d: "Atira através de gel", b: .05 },
   { id: "orion", n: "Orion", h: "Crimson Crush", d: "Escudo que suga HP", b: .05 },
-  { id: "santino", n: "Santino", h: "Shape Splitter", d: "Clone e teleporte", b: .04 }
+  { id: "santino", n: "Santino", h: "Shape Splitter", d: "Clone e teleporte", b: .04 },
+  { id: "ray", n: "Ray", h: "Bond of Eclipse", d: "Investida para entrar na troca", b: .05 },
+  { id: "morse", n: "Morse", h: "Stealth Bytes", d: "Some do radar para flanquear", b: .04 },
+  { id: "kassie", n: "Kassie", h: "Electro Therapy", d: "Cura aliados", b: .05 },
+  { id: "koda", n: "Koda", h: "Aurora Vision", d: "Revela inimigos", b: .04 },
+  { id: "ryden", n: "Ryden", h: "Spider Trap", d: "Armadilha que prende inimigos", b: .04 },
+  { id: "ignis", n: "Ignis", h: "", d: "Habilidade ativa", b: .04 },
+  { id: "evelyn", n: "Evelyn", h: "", d: "Habilidade ativa", b: .04 },
+  { id: "kamir", n: "Kamir", h: "", d: "Habilidade ativa", b: .04 },
+  { id: "nero", n: "Nero", h: "", d: "Habilidade ativa", b: .04 },
+  { id: "oscar", n: "Oscar", h: "", d: "Habilidade ativa", b: .04 }
 ];
+// p = tem foto em public/img/chars/<id>.webp (sem foto o cliente mostra a inicial)
+for (const x of CS_CHARS) x.p = fs.existsSync(path.join(__dirname, "public/img/chars", x.id + ".webp")) ? 1 : 0;
 const CS_CHAR = Object.fromEntries(CS_CHARS.map(x => [x.id, x]));
 // Picks e bans de cada série (FFCM): A bane, B bane, A escolhe 1, B escolhe 2, A escolhe 2, B escolhe 2, A escolhe 1.
 const DRAFT_ORDER = [[0, "ban"], [1, "ban"], [0, "pick"], [1, "pick"], [1, "pick"], [0, "pick"], [0, "pick"], [1, "pick"], [1, "pick"], [0, "pick"]];

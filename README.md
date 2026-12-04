@@ -128,7 +128,7 @@ No modo **Battle Royale**, a tela do campeonato mostra um mapa 2D próprio, no v
 
 ### MapStream do 4v4 (`public/futury-cs.js`)
 
-- **Picks e bans:** antes de cada rodada, toda série que tem técnico de verdade faz o draft de personagens com habilidade ativa (`CS_CHARS`, 16 personagens): A bane, B bane, A escolhe 1, B escolhe 2, A escolhe 2, B escolhe 2, A escolhe 1 (`DRAFT_ORDER`). Cada escolha tem 20 s; quem não escolhe a tempo e os bots ficam com um dos melhores livres. A 1ª escolha do time vai para o 1º titular, e assim por diante; cada personagem dá um pouco de força a quem usa e aparece no card do jogador. Séries só de bots escolhem na hora.
+- **Picks e bans:** antes de cada rodada, toda série que tem técnico de verdade faz o draft de personagens com habilidade ativa (`CS_CHARS`, 26 personagens, com foto em `public/img/chars/<id>.webp`; sem foto aparece a inicial): A bane, B bane, A escolhe 1, B escolhe 2, A escolhe 2, B escolhe 2, A escolhe 1 (`DRAFT_ORDER`). Cada escolha tem 20 s; quem não escolhe a tempo e os bots ficam com um dos melhores livres. A 1ª escolha do time vai para o 1º titular, e assim por diante; cada personagem dá um pouco de força a quem usa e aparece no card do jogador. Séries só de bots escolhem na hora.
 - O mapa usa imagens próprias sem ícones (`public/maps/cs/`). O último abate do round cai perto do fim do tempo, para o round não ficar parado com um time só.
 
 - As séries da rodada correm juntas. Cada técnico vê a do próprio time e pode trocar de confronto pelas abas.
