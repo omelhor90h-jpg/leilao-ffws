@@ -212,7 +212,7 @@
     view.ticker.innerHTML = ""; Object.assign(view.world.style, { left: "0%", top: "0%", width: "100%", height: "100%" });
     // fase 1 da safe já aparece na escolha de queda (tracejada)
     view.zone.hidden = !c.nextZone; view.zone.classList.toggle("plan", !!c.nextZone);
-    if (c.nextZone) { const dia = zoneDiameter(.2); Object.assign(view.zone.style, { left: c.nextZone.x + "%", top: c.nextZone.y + "%", width: dia + "%", height: dia + "%" }); }
+    if (c.nextZone) { const dia = zoneDiameter(.2); Object.assign(view.zone.style, { left: (c.nextZone.sx ?? c.nextZone.x) + "%", top: (c.nextZone.sy ?? c.nextZone.y) + "%", width: dia + "%", height: dia + "%" }); }
     drawStores(c.nextStores);
     drawCoins(c.nextCoins, null);
     drawMarks(c.nextBarr, c.nextHearts, null, null, null);
@@ -329,6 +329,8 @@
     return best;
   }
   const zoneDiameter = p => p < .2 ? 86 : 86 - 74 * clamp((p - .2) / .8, 0, 1); // igual ao SAFE_DIA do servidor
+  // centro da safe agora: ela anda de (sx, sy) até (x, y) enquanto fecha (igual ao zoneAt do servidor)
+  const zoneAt = (z, p) => { const k = (86 - zoneDiameter(p)) / 74, sx = z.sx ?? z.x, sy = z.sy ?? z.y; return { x: sx + (z.x - sx) * k, y: sy + (z.y - sy) * k }; };
   // Cada jogador anda por conta própria: tem um lado preferido em volta do time, que muda
   // com o tempo, e um ritmo próprio para chegar na safe (uns vão na frente, outros atrás).
   function playerSpot(spot, live, s, t, p, i, progress, elapsed) {
@@ -362,7 +364,8 @@
     // safe
     view.zone.hidden = false; view.zone.classList.remove("plan");
     const zp = clamp(elapsed / live.ms / Math.max(1, teams.length * 5), 0, 1), dia = zoneDiameter(zp); // mesma conta do servidor
-    Object.assign(view.zone.style, { left: z.x + "%", top: z.y + "%", width: dia + "%", height: dia + "%" }); // % do mundo (quadrado)
+    const zc = zoneAt(z, zp);
+    Object.assign(view.zone.style, { left: zc.x + "%", top: zc.y + "%", width: dia + "%", height: dia + "%" }); // % do mundo (quadrado)
 
     // lojas e revive na loja
     drawStores(live.stores);
@@ -418,7 +421,7 @@
 
     // zoom na safe quando ela fecha, mas sem cortar quem ainda está vivo fora da safe; sem mostrar borda fora do mapa.
     // O zoom muda o tamanho do mundo (não usa transform: scale), assim o mapa usa a imagem original e fica nítido.
-    let x0 = z.x - dia / 2, x1 = z.x + dia / 2, y0 = z.y - dia / 2, y1 = z.y + dia / 2;
+    let x0 = zc.x - dia / 2, x1 = zc.x + dia / 2, y0 = zc.y - dia / 2, y1 = zc.y + dia / 2;
     for (const [key, p] of pos) if (players.get(key)?.st !== "dead") { x0 = Math.min(x0, p.x - 5); x1 = Math.max(x1, p.x + 5); y0 = Math.min(y0, p.y - 5); y1 = Math.max(y1, p.y + 5); }
     const want = clamp(Math.min(86 / dia, 94 / Math.max(x1 - x0, y1 - y0)), 1, 2.5), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
     const cam = view.cam = view.cam && !ended ? view.cam : { zs: want, cx, cy }, ease = .12;

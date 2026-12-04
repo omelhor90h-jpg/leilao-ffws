@@ -632,7 +632,16 @@ function dropsFor(r, c) {
 // Centro da safe da próxima queda: sorteado antes, para mostrar a fase 1 na escolha de queda.
 // Safe (% do mapa): fase 1 parada com 86 de diâmetro, depois fecha até 12. O centro fica entre 43 e 57 para a fase 1 caber no mapa.
 const SAFE_DIA = p => p < .2 ? 86 : 86 - 74 * Math.min(1, (p - .2) / .8); // fase 1 grande; o centro fica entre 43 e 57 para ela não sair do mapa
-function zoneFor(c) { return c.nextZone ||= { x: 43 + Math.random() * 14, y: 43 + Math.random() * 14 }; }
+// A safe anda enquanto fecha: começa centrada em (sx, sy), entre 43 e 57 para a fase 1 não sair do mapa, e termina
+// em (x, y), sorteado no mapa todo. O centro anda junto com o raio, então cada fase fica dentro da anterior
+// (por isso o fim fica a no máximo 37% do começo: 43 do raio da fase 1 menos 6 do raio da última).
+function zoneFor(c) {
+  if (c.nextZone?.sx != null) return c.nextZone;
+  const sx = 43 + Math.random() * 14, sy = 43 + Math.random() * 14;
+  let x, y; do { x = 8 + Math.random() * 84; y = 8 + Math.random() * 84; } while (Math.hypot(x - sx, y - sy) > 37);
+  return c.nextZone = { x, y, sx, sy };
+}
+const zoneAt = (z, p) => { const k = (86 - SAFE_DIA(p)) / 74, sx = z.sx ?? z.x, sy = z.sy ?? z.y; return { x: sx + (z.x - sx) * k, y: sy + (z.y - sy) * k }; };
 function rotsFor(r, c, drops) {
   const rots = {};
   for (const t of r.teams) {
@@ -671,7 +680,7 @@ function queda(r, c) {
   function storeNear(team) {
     const at = posAt(team);
     let best = null, dist = Infinity;
-    for (const [x, y] of stores) { if (zoneP() >= .8 && Math.hypot(x - zone.x, y - zone.y) > zoneR()) continue; /* na última safe, loja no gás não serve */ const dd = Math.hypot(x - at.x, y - at.y); if (dd < dist) { dist = dd; best = { x, y }; } }
+    for (const [x, y] of stores) { if (zoneP() >= .8 && Math.hypot(x - zoneAt(zone, zoneP()).x, y - zoneAt(zone, zoneP()).y) > zoneR()) continue; /* na última safe, loja no gás não serve */ const dd = Math.hypot(x - at.x, y - at.y); if (dd < dist) { dist = dd; best = { x, y }; } }
     return dist <= STORE_REACH ? best : null;
   }
   const coinSpots = COINS[map] || [], taken = new Set(), pickups = [];
@@ -765,7 +774,7 @@ function queda(r, c) {
     for (const team of alive.slice()) {
       if (alive.length < 2 || !team.up.length || zoneP() < .2) continue; // na fase 1 a safe ainda não dá dano
       const at = posAt(team);
-      if (Math.hypot(at.x - zone.x, at.y - zone.y) <= zoneR() + 1 || Math.random() >= SAFE_DMG[Math.min(4, Math.floor(zoneP() * 5))]) continue;
+      if (Math.hypot(at.x - zoneAt(zone, zoneP()).x, at.y - zoneAt(zone, zoneP()).y) <= zoneR() + 1 || Math.random() >= SAFE_DMG[Math.min(4, Math.floor(zoneP() * 5))]) continue;
       const player = team.up.splice(Math.floor(Math.random() * team.up.length), 1)[0];
       team.down.push({ player, attacker: null });
       ev.push({ t: "z", vt: team.t.id, vLogo: team.t.logo, vp: player.n, vpFictional: player.fictional });
