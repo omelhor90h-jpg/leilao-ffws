@@ -183,7 +183,8 @@ function formFit(t, f) {
   return { f, fit, off, alt, noIgl, k: 1 - FORM_OFF * off - FORM_ALT * alt - (noIgl ? FORM_NOIGL : 0) };
 }
 const bestForm = t => Object.keys(FORMS).map(f => formFit(t, f)).sort((a, b) => b.k - a.k)[0].f; // automática: a que encaixa melhor
-const teamForm = t => formFit(t, FORMS[t.f] ? t.f : bestForm(t));
+const FORMS_ON = false; // formação desligada por enquanto (sem efeito na força e escondida na tela)
+const teamForm = t => FORMS_ON ? formFit(t, FORMS[t.f] ? t.f : bestForm(t)) : { k: 1 };
 const str = t => { const members=[...t.p,t.c,t.a].filter(Boolean); return members.reduce((sum,p)=>sum+er(t,p),0)/Math.max(1,members.length) * teamForm(t).k; };
 const val = (b, i) => Math.round(Math.pow(Math.max(i.r - 62, 0) / 34, 1.5) * 26 * b.greed * (i.k == "p" ? 1 : .55)) + 1;
 const nm = (r, id) => r.teams[id].name;
@@ -220,7 +221,7 @@ function view(r, m) {
   const o = { futuryTheme, mi: r.members.indexOf(m), code: r.code, st: r.st, host: m.sid == r.host, cfg: r.cfg, spectator: !!m.spectator, nextBudgetBonus: m.nextBudgetBonus || 0, me: m.tid ?? -1, members: r.members.map(x => ({ id: x.sid, name: x.name, hideMoney: !!x.hideMoney, futury:memberBadge(x), badges:roomBadges(x), logo: x.logo, host: x.sid == r.host, ready: !!x.ready, spectator: !!x.spectator, connected: io.sockets.sockets.has(x.sid) })) };
   if (r.st == "lobby") { o.chat = r.chat || []; return o; }
   o.chat = (r.chat || []).slice(-40);
-  o.teams = r.teams.map(t => ({ id: t.id, name: t.name, out: t.out ?? null, futury:memberBadge(r.members.find(x=>x.sid===t.sid)), badges:roomBadges(r.members.find(x=>x.sid===t.sid)), logo: t.logo, budget: hid(t) ? null : t.budget, n: filled(t), bot: !t.sid, mb: hid(t) ? null : maxBid(t), f: t.f || null, ig: t.iglReq ? 1 : 0, form: (({ f, fit, off, alt, noIgl }) => ({ f, fit, off, alt, noIgl }))(teamForm(t)), p: t.p.map(p => pd(t, hp(t, p))), c: pd(t, hs(t.c)), a: pd(t, hs(t.a)), s: r.st == "auction" || hide ? null : +str(t).toFixed(1) }));
+  o.teams = r.teams.map(t => ({ id: t.id, name: t.name, out: t.out ?? null, futury:memberBadge(r.members.find(x=>x.sid===t.sid)), badges:roomBadges(r.members.find(x=>x.sid===t.sid)), logo: t.logo, budget: hid(t) ? null : t.budget, n: filled(t), bot: !t.sid, mb: hid(t) ? null : maxBid(t), f: t.f || null, ig: t.iglReq ? 1 : 0, form: FORMS_ON ? (({ f, fit, off, alt, noIgl }) => ({ f, fit, off, alt, noIgl }))(teamForm(t)) : null, p: t.p.map(p => pd(t, hp(t, p))), c: pd(t, hs(t.c)), a: pd(t, hs(t.a)), s: r.st == "auction" || hide ? null : +str(t).toFixed(1) }));
   if (r.st == "auction") {
     const c = r.cur;
     o.cur = c && { it: blind(c.it), bids:r.bidFeed, bid: c.bid, by: c.by ? c.by.id : null, left: Math.max(0, c.end - Date.now()), pass: [...c.pass] };
@@ -1457,7 +1458,7 @@ io.on("connection", s => {
   s.on("formation", f => { // escolhe a formação do seu time (null = automática); mesmas regras de quando pode trocar a posição
     const x = ctx(); if (!x) return; const { r, m } = x, t = r.teams[m.tid];
     if (!t || !["auction", "squad", "champ"].includes(r.st) || (r.st == "champ" && (r.ch.busy || r.ch.si >= r.ch.S.length))) return;
-    if (f != null && !FORMS[f]) return;
+    if (!FORMS_ON || (f != null && !FORMS[f])) return;
     t.f = f || null; push(r);
   });
   s.on("postAuctionVote", choice => {
