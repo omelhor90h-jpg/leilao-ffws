@@ -470,7 +470,7 @@ function csBuy(map, pl, budget, role, sniperTaken) {
 // Personagens com habilidade ativa (habilidade única ativada, como no FFCM). b = força a mais para quem usa.
 const CS_CHARS = [
   { id: "alok", n: "Alok", h: "Som na Caixa", d: "Aura que cura e acelera", b: .06 },
-  { id: "skyler", n: "Skyler", h: "Riptide Rhythm", d: "Quebra paredes de gel", b: .06 },
+  { id: "skyler", n: "Skyler", h: "Quebradeira", d: "Quebra paredes de gel", b: .06 },
   { id: "chrono", n: "Chrono", h: "Escudo Tunado", d: "Campo que bloqueia 800 de dano", b: .05 },
   { id: "wukong", n: "Wukong", h: "Ilusão", d: "Vira arbusto por 15 s", b: .04 },
   { id: "tatsuya", n: "Tatsuya", h: "Disparo Rebelde", d: "Arrancada rápida (2 cargas)", b: .05 },
