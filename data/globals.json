@@ -127,7 +127,8 @@
       "team": "LYON",
       "role": "RUSHER",
       "r": 91,
-      "fl": "chile"
+      "fl": "chile",
+      "igl": 1
     },
     {
       "n": "JOKER",
@@ -155,14 +156,16 @@
       "team": "LYON",
       "role": "BOMBER",
       "r": 80,
-      "fl": "brazil"
+      "fl": "brazil",
+      "igl": 1
     },
     {
       "n": "SNEAKY",
       "team": "ParadoX Gaming",
       "role": "SNIPER",
       "r": 66,
-      "fl": "south-africa"
+      "fl": "south-africa",
+      "igl": 1
     },
     {
       "n": "WINDY",
@@ -197,7 +200,8 @@
       "team": "Team INF",
       "role": "SNIPER",
       "r": 74,
-      "fl": "bangladesh"
+      "fl": "bangladesh",
+      "igl": 1
     },
     {
       "n": "RUSTY07",
@@ -232,7 +236,8 @@
       "team": "PIRATE ESPORTS",
       "role": "SNIPER",
       "r": 66,
-      "fl": "bangladesh"
+      "fl": "bangladesh",
+      "igl": 1
     },
     {
       "n": "TOKI",
@@ -267,7 +272,8 @@
       "team": "Total Winner Esports",
       "role": "SNIPER",
       "r": 70,
-      "fl": "pakistan"
+      "fl": "pakistan",
+      "igl": 1
     },
     {
       "n": "HUNTER",
@@ -302,7 +308,8 @@
       "team": "Horaa Esports",
       "role": "RUSHER",
       "r": 79,
-      "fl": "nepal"
+      "fl": "nepal",
+      "igl": 1
     },
     {
       "n": "STOPZ",
@@ -338,7 +345,8 @@
       "role": "BOMBER",
       "r": 73,
       "photo": "/globals/players/Z4CK.webp",
-      "fl": "morocco"
+      "fl": "morocco",
+      "igl": 1
     },
     {
       "n": "SKYITOO",
@@ -377,12 +385,13 @@
       "team": "Stellar Esport",
       "role": "SNIPER",
       "r": 70,
-      "fl": "brazil"
+      "fl": "brazil",
+      "igl": 1
     },
     {
       "n": "LOTEXBAU",
       "team": "Stellar Esport",
-      "role": "SNIPER",
+      "role": "RUSHER",
       "r": 74,
       "fl": "nicaragua"
     },
@@ -403,7 +412,7 @@
     {
       "n": "SALAMI",
       "team": "Stellar Esport",
-      "role": "SNIPER",
+      "role": "RUSHER",
       "r": 71,
       "fl": "united-states"
     },
@@ -412,7 +421,8 @@
       "team": "Team Flash",
       "role": "RUSHER",
       "r": 87,
-      "fl": "vietnam"
+      "fl": "vietnam",
+      "igl": 1
     },
     {
       "n": "THEGOD",
@@ -424,7 +434,7 @@
     {
       "n": "MINKCUOG",
       "team": "Team Flash",
-      "role": "SNIPER",
+      "role": "RUSHER",
       "r": 92,
       "fl": "vietnam"
     },
@@ -447,7 +457,8 @@
       "team": "GOW",
       "role": "RUSHER",
       "r": 83,
-      "fl": "vietnam"
+      "fl": "vietnam",
+      "igl": 1
     },
     {
       "n": "PICIUU",
@@ -466,7 +477,7 @@
     {
       "n": "MTAI",
       "team": "GOW",
-      "role": "SNIPER",
+      "role": "RUSHER",
       "r": 85,
       "fl": "vietnam"
     },
@@ -483,12 +494,13 @@
       "role": "BOMBER",
       "r": 93,
       "photo": "/globals/players/NERO.webp",
-      "fl": "vietnam"
+      "fl": "vietnam",
+      "igl": 1
     },
     {
       "n": "BEDEP",
       "team": "P Esports",
-      "role": "SNIPER",
+      "role": "RUSHER",
       "r": 89,
       "photo": "/globals/players/BEDEP.webp",
       "fl": "vietnam"
@@ -531,7 +543,8 @@
       "role": "BOMBER",
       "r": 89,
       "photo": "/globals/players/JOENA.webp",
-      "fl": "thailand"
+      "fl": "thailand",
+      "igl": 1
     },
     {
       "n": "MOSHI",
@@ -544,7 +557,7 @@
     {
       "n": "GETNA777",
       "team": "Buriram United Esports",
-      "role": "SNIPER",
+      "role": "RUSHER",
       "r": 85,
       "photo": "/globals/players/GETNA777.webp",
       "fl": "thailand"
@@ -552,7 +565,7 @@
     {
       "n": "TERNA",
       "team": "Buriram United Esports",
-      "role": "SNIPER",
+      "role": "RUSHER",
       "r": 89,
       "photo": "/globals/players/TERNA.webp",
       "fl": "thailand"
@@ -563,7 +576,8 @@
       "role": "SNIPER",
       "r": 89,
       "photo": "/globals/players/DEW.webp",
-      "fl": "thailand"
+      "fl": "thailand",
+      "igl": 1
     },
     {
       "n": "SAIFA",
@@ -592,7 +606,7 @@
     {
       "n": "NAMELESS",
       "team": "All Gamers Global",
-      "role": "SNIPER",
+      "role": "RUSHER",
       "r": 82,
       "photo": "/globals/players/NAMELESS.webp",
       "fl": "thailand"
@@ -602,7 +616,8 @@
       "team": "Bigetron by Vitality",
       "role": "BOMBER",
       "r": 83,
-      "fl": "indonesia"
+      "fl": "indonesia",
+      "igl": 1
     },
     {
       "n": "FELLOW",
@@ -637,7 +652,8 @@
       "team": "RRQ",
       "role": "BOMBER",
       "r": 86,
-      "fl": "indonesia"
+      "fl": "indonesia",
+      "igl": 1
     },
     {
       "n": "ABAY",
@@ -663,7 +679,7 @@
     {
       "n": "JEEK",
       "team": "RRQ",
-      "role": "SNIPER",
+      "role": "RUSHER",
       "r": 78,
       "fl": "indonesia"
     },
@@ -672,7 +688,8 @@
       "team": "ONIC",
       "role": "SNIPER",
       "r": 85,
-      "fl": "indonesia"
+      "fl": "indonesia",
+      "igl": 1
     },
     {
       "n": "ADAM",
@@ -708,7 +725,8 @@
       "role": "SNIPER",
       "r": 75,
       "photo": "/globals/players/KDGOD.webp",
-      "fl": "india"
+      "fl": "india",
+      "igl": 1
     },
     {
       "n": "SAHIL7",
@@ -748,7 +766,8 @@
       "role": "BOMBER",
       "r": 77,
       "photo": "/globals/players/SIDAK07.webp",
-      "fl": "india"
+      "fl": "india",
+      "igl": 1
     },
     {
       "n": "DAAFIQ20",
@@ -787,7 +806,8 @@
       "team": "TSG Pros",
       "role": "BOMBER",
       "r": 67,
-      "fl": "india"
+      "fl": "india",
+      "igl": 1
     },
     {
       "n": "BLOOD14",
@@ -822,7 +842,8 @@
       "team": "LOUD",
       "role": "BOMBER",
       "r": 92,
-      "fl": "brazil"
+      "fl": "brazil",
+      "igl": 1
     },
     {
       "n": "NICKZ",
@@ -834,7 +855,7 @@
     {
       "n": "BZP",
       "team": "LOUD",
-      "role": "SNIPER",
+      "role": "RUSHER",
       "r": 92,
       "fl": "brazil"
     },
@@ -848,7 +869,7 @@
     {
       "n": "HAK",
       "team": "LOUD",
-      "role": "SNIPER",
+      "role": "RUSHER",
       "r": 82,
       "fl": "brazil"
     },
@@ -857,7 +878,8 @@
       "team": "LOS",
       "role": "RUSHER",
       "r": 77,
-      "fl": "brazil"
+      "fl": "brazil",
+      "igl": 1
     },
     {
       "n": "RAONE7",
@@ -892,7 +914,8 @@
       "team": "Blue Cheese",
       "role": "BOMBER",
       "r": 72,
-      "fl": "argentina"
+      "fl": "argentina",
+      "igl": 1
     },
     {
       "n": "JOSTIN",
@@ -927,7 +950,8 @@
       "team": "GunDynasty",
       "role": "SNIPER",
       "r": 88,
-      "fl": "argentina"
+      "fl": "argentina",
+      "igl": 1
     },
     {
       "n": "DAVID444",
@@ -962,7 +986,8 @@
       "team": "FLUXO W7M",
       "role": "BOMBER",
       "r": 95,
-      "fl": "brazil"
+      "fl": "brazil",
+      "igl": 1
     },
     {
       "n": "BUTZIN",
