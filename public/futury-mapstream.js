@@ -321,12 +321,14 @@
   // Mesma conta do servidor (posAt): o time anda pelo caminho conforme os eventos da queda,
   // assim quem briga no servidor está perto no mapa também.
   const LOOT_PHASE = .1, TRAVEL_END = .8, BARR_COST = 8;
+  const STYLE_GO = { misto: [.1, .8], adiantado: [.05, .6], atrasado: [.2, .92], agressivo: [.06, .7] };
   function teamSpot(t, idx, live, tNow, total) {
     const d = live.drops?.[t.id] || { x: 50, y: 50 }, z = live.zone || { x: 50, y: 50 }, o = live.rots?.[t.id];
-    const go = clamp((tNow / Math.max(1, total * 5) - LOOT_PHASE) / (TRAVEL_END - LOOT_PHASE), 0, 1);
+    const [ga, gb] = STYLE_GO[t.sty] || [LOOT_PHASE, TRAVEL_END]; // estilo de jogo: quando sai e quando chega (igual ao servidor)
+    const go = clamp((tNow / Math.max(1, total * 5) - ga) / (gb - ga), 0, 1);
     const path = [d, ...(Array.isArray(o) ? o : o ? [o] : []), z]; // queda -> pontos da rotação -> safe
     const p = go * (path.length - 1), i = Math.min(path.length - 2, Math.floor(p)), k = p - i;
-    const ang = (idx / Math.max(1, total)) * Math.PI * 2, off = 2.5 * go; // na safe cada time fica num cantinho
+    const ang = (idx / Math.max(1, total)) * Math.PI * 2, off = (t.sty === "atrasado" ? 4 : t.sty === "agressivo" ? 1.2 : 2.5) * go; // atrasado fica mais na borda // na safe cada time fica num cantinho
     return { x: path[i].x + (path[i + 1].x - path[i].x) * k + Math.cos(ang) * off, y: path[i].y + (path[i + 1].y - path[i].y) * k + Math.sin(ang) * off };
   }
   // Coração: do "hs" até o "hr" (ou até o time cair) o time fica parado nele, igual ao servidor.

@@ -182,6 +182,11 @@ function formFit(t, f) {
   const off = fit.filter(x => x === "off").length, alt = fit.filter(x => x === "alt").length, noIgl = !!t.iglReq && !st.some(p => p.igl);
   return { f, fit, off, alt, noIgl, k: 1 - FORM_OFF * off - FORM_ALT * alt - (noIgl ? FORM_NOIGL : 0) };
 }
+// Estilo de jogo (só muda quando o time anda para a safe; não mexe na força):
+// adiantado sai cedo e pega lugar na safe, atrasado joga por dentro da borda e entra por último, agressivo sai cedo
+// atrás de briga, misto é o padrão. Bot sem técnico ganha um estilo fixo pelo número do time.
+const STYLES = { misto: [.1, .8], adiantado: [.05, .6], atrasado: [.2, .92], agressivo: [.06, .7] };
+const styleOf = t => STYLES[t.sty] ? t.sty : t.sid ? "misto" : Object.keys(STYLES)[t.id % 4];
 const AUTO_FORM = "2r1s1b"; // automática: 2 rushs, 1 sniper e 1 bomba
 const FORMS_ON = true; // formação ligada: escolhida pelo técnico, pesa na força do time
 const teamForm = t => FORMS_ON ? formFit(t, FORMS[t.f] ? t.f : AUTO_FORM) : { k: 1 };
@@ -221,7 +226,7 @@ function view(r, m) {
   const o = { futuryTheme, mi: r.members.indexOf(m), code: r.code, st: r.st, host: m.sid == r.host, cfg: r.cfg, spectator: !!m.spectator, nextBudgetBonus: m.nextBudgetBonus || 0, me: m.tid ?? -1, members: r.members.map(x => ({ id: x.sid, name: x.name, hideMoney: !!x.hideMoney, futury:memberBadge(x), badges:roomBadges(x), logo: x.logo, host: x.sid == r.host, ready: !!x.ready, spectator: !!x.spectator, connected: io.sockets.sockets.has(x.sid) })) };
   if (r.st == "lobby") { o.chat = r.chat || []; return o; }
   o.chat = (r.chat || []).slice(-40);
-  o.teams = r.teams.map(t => ({ id: t.id, name: t.name, out: t.out ?? null, futury:memberBadge(r.members.find(x=>x.sid===t.sid)), badges:roomBadges(r.members.find(x=>x.sid===t.sid)), logo: t.logo, budget: hid(t) ? null : t.budget, n: filled(t), bot: !t.sid, mb: hid(t) ? null : maxBid(t), f: t.f || null, ig: t.iglReq ? 1 : 0, form: FORMS_ON ? (({ f, fit, off, alt, noIgl }) => ({ f, fit, off, alt, noIgl }))(teamForm(t)) : null, p: t.p.map(p => pd(t, hp(t, p))), c: pd(t, hs(t.c)), a: pd(t, hs(t.a)), s: r.st == "auction" || hide ? null : +str(t).toFixed(1) }));
+  o.teams = r.teams.map(t => ({ id: t.id, name: t.name, out: t.out ?? null, futury:memberBadge(r.members.find(x=>x.sid===t.sid)), badges:roomBadges(r.members.find(x=>x.sid===t.sid)), logo: t.logo, budget: hid(t) ? null : t.budget, n: filled(t), bot: !t.sid, mb: hid(t) ? null : maxBid(t), f: t.f || null, sty: styleOf(t), styPick: t.sty || null, ig: t.iglReq ? 1 : 0, form: FORMS_ON ? (({ f, fit, off, alt, noIgl }) => ({ f, fit, off, alt, noIgl }))(teamForm(t)) : null, p: t.p.map(p => pd(t, hp(t, p))), c: pd(t, hs(t.c)), a: pd(t, hs(t.a)), s: r.st == "auction" || hide ? null : +str(t).toFixed(1) }));
   if (r.st == "auction") {
     const c = r.cur;
     o.cur = c && { it: blind(c.it), bids:r.bidFeed, bid: c.bid, by: c.by ? c.by.id : null, left: Math.max(0, c.end - Date.now()), pass: [...c.pass] };
@@ -807,11 +812,11 @@ function queda(r, c) {
   const map = mapFor(n), stores = STORES[map] || [], expected = Math.max(1, r.teams.length * 5);
   // Loja mais próxima de onde o time está agora (queda -> rotação -> safe).
   // Onde o time está agora: queda -> pontos da rotação -> safe, conforme a partida anda.
-  const travel = () => Math.min(1, Math.max(0, (ev.length / expected - LOOT_PHASE) / (TRAVEL_END - LOOT_PHASE)));
+  const travel = team => { const [a, b] = team ? STYLES[styleOf(team.t)] : [LOOT_PHASE, TRAVEL_END]; return Math.min(1, Math.max(0, (ev.length / expected - a) / (b - a))); };
   function posAt(team) {
     if (team.heart) return team.heart.at; // parado no coração
     const d = drops[team.t.id] || { x: 50, y: 50 }, path = [d, ...(rots[team.t.id] || []), zone];
-    const p = travel() * (path.length - 1), i = Math.min(path.length - 2, Math.floor(p)), k = p - i;
+    const p = travel(team) * (path.length - 1), i = Math.min(path.length - 2, Math.floor(p)), k = p - i;
     const a = path[i], b = path[i + 1];
     return { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k };
   }
@@ -978,7 +983,7 @@ function queda(r, c) {
     const total = pairs.reduce((sum, p) => sum + weight(p), 0);
     let pick;
     if (total > 0) { let roll = Math.random() * total; pick = pairs.find(p => (roll -= weight(p)) < 0) || pairs[0]; }
-    else if (travel() < 1) { ev.push({ t: "move" }); continue; } // ninguém perto: os times andam (sem tiro de longe)
+    else if (alive.some(x => travel(x) < 1)) { ev.push({ t: "move" }); continue; } // ninguém perto: os times andam (sem tiro de longe)
     else { const close = pairs.reduce((m, p) => p.d < m.d ? p : m); pick = pw(close.v) <= pw(close.a) ? close : { v: close.a, a: close.v, d: close.d }; }
     knock(pick.v, pick.a, pick.d);
   }
@@ -1486,6 +1491,12 @@ io.on("connection", s => {
     if (!t || !["auction", "squad", "champ"].includes(r.st) || (r.st == "champ" && (r.ch.busy || r.ch.si >= r.ch.S.length))) return;
     if (!FORMS_ON || (f != null && !FORMS[f])) return;
     t.f = f || null; push(r);
+  });
+  s.on("style", v => { // estilo de jogo do seu time (null = misto)
+    const x = ctx(); if (!x) return; const { r, m } = x, t = r.teams[m.tid];
+    if (!t || !["auction", "squad", "champ"].includes(r.st) || (r.st == "champ" && r.ch.si >= r.ch.S.length)) return;
+    if (v != null && !STYLES[v]) return;
+    t.sty = v || null; push(r);
   });
   s.on("postAuctionVote", choice => {
     const x = ctx();
