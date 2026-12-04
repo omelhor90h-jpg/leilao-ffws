@@ -51,7 +51,8 @@
 .ms-side{flex:1 1 110px;min-width:100px;padding:10px;border-right:1px solid rgba(255,255,255,.08);color:#fff;display:flex;flex-direction:column;gap:6px}
 .ms-side .k{font-size:10px;font-weight:800;color:#38bdf8}.ms-side .v{font-size:22px;font-weight:900;font-variant-numeric:tabular-nums}.ms-side small{color:rgba(255,255,255,.5);font-size:10px}
 .ms-map{flex:3 1 300px;min-width:260px;align-self:flex-start;position:relative;container-type:inline-size;aspect-ratio:1/1;overflow:hidden;background:#05060a;user-select:none}
-.ms-map>img.bg{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:fill;opacity:.88;pointer-events:none}
+.ms-world{position:absolute;inset:0;transform-origin:0 0;transition:transform 1s linear}.ms-world .ms-p,.ms-world .ms-store,.ms-world .ms-drop{scale:var(--inv,1);transform-origin:0 0}.ms-world .ms-coin{scale:var(--inv,1);transform-origin:3.5px 3.5px}
+.ms-world>img.bg,.ms-map>img.bg{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:fill;opacity:.88;pointer-events:none}
 .ms-map.pick{cursor:crosshair}
 .ms-stores{position:absolute;inset:0;pointer-events:none;z-index:1}
 .ms-store{position:absolute;transform:translate(-50%,-50%);font-size:11px;line-height:1;width:17px;height:17px;display:grid;place-items:center;border-radius:50%;background:rgba(10,14,24,.72);border:1px solid rgba(255,255,255,.35);opacity:.8;transition:transform .3s,box-shadow .3s,opacity .3s}
@@ -128,12 +129,12 @@
       <div class="ms-head"><span>MAPSTREAM 2D · Leilão FFWS · ${esc(MAP_LABEL[mapId] || mapId)}</span><span class="${newMode === "live" ? "live" : "plan"}">${newMode === "live" ? "● " + esc(t_("PARTIDA SIMULADA")) + " · " + SPEED + "x" : "● " + esc(t_("ESCOLHA DE QUEDA"))}</span></div>
       <div class="ms-row">
         <div class="ms-side"></div>
-        <div class="ms-map"><img class="bg" alt="" src="${MAP_IMAGES[mapId] || MAP_IMAGES.bermuda}"><div class="ms-coins"></div><div class="ms-stores"></div><div class="ms-zone" hidden></div><svg class="ms-svg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg><div class="ms-layer"></div><div class="ms-ticker"></div><div class="ms-banner" hidden></div><div class="ms-elim" hidden></div></div>
+        <div class="ms-map"><div class="ms-world"><img class="bg" alt="" src="${MAP_IMAGES[mapId] || MAP_IMAGES.bermuda}"><div class="ms-coins"></div><div class="ms-stores"></div><div class="ms-zone" hidden></div><svg class="ms-svg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg><div class="ms-layer"></div></div><div class="ms-ticker"></div><div class="ms-banner" hidden></div><div class="ms-elim" hidden></div></div>
         <div class="ms-teams"></div>
       </div>
       <div class="ms-help" hidden></div>`;
     view = {
-      side: section.querySelector(".ms-side"), map: section.querySelector(".ms-map"), zone: section.querySelector(".ms-zone"),
+      side: section.querySelector(".ms-side"), map: section.querySelector(".ms-map"), world: section.querySelector(".ms-world"), zone: section.querySelector(".ms-zone"),
       svg: section.querySelector(".ms-svg"), layer: section.querySelector(".ms-layer"), ticker: section.querySelector(".ms-ticker"),
       banner: section.querySelector(".ms-banner"), stores: section.querySelector(".ms-stores"), coins: section.querySelector(".ms-coins"), elim: section.querySelector(".ms-elim"), teams: section.querySelector(".ms-teams"), help: section.querySelector(".ms-help")
     };
@@ -200,7 +201,7 @@
     if (!c.pick) pickMode = "drop"; else if (myDrop && pickMode === "drop") pickMode = "rot";
     view.map.classList.toggle("pick", picking);
     view.map.classList.toggle("rot", picking && pickMode === "rot");
-    view.ticker.innerHTML = "";
+    view.ticker.innerHTML = ""; view.world.style.transform = ""; view.world.style.setProperty("--inv", "1");
     // fase 1 da safe já aparece na escolha de queda (tracejada)
     view.zone.hidden = !c.nextZone; view.zone.classList.toggle("plan", !!c.nextZone);
     if (c.nextZone) { const dia = zoneDiameter(.2); Object.assign(view.zone.style, { left: c.nextZone.x + "%", top: c.nextZone.y + "%", width: dia + "cqw", height: dia + "cqw" }); }
@@ -335,6 +336,10 @@
     view.zone.hidden = false; view.zone.classList.remove("plan");
     const zp = clamp(elapsed / live.ms / Math.max(1, teams.length * 5), 0, 1), dia = zoneDiameter(zp); // mesma conta do servidor
     Object.assign(view.zone.style, { left: z.x + "%", top: z.y + "%", width: dia + "cqw", height: dia + "cqw" });
+    // zoom na safe quando ela fecha (depois da fase 1), sem mostrar borda fora do mapa
+    const zs = clamp(70 / dia, 1, 2.5), zx = clamp(50 - z.x * zs, 100 - 100 * zs, 0), zy = clamp(50 - z.y * zs, 100 - 100 * zs, 0);
+    view.world.style.transform = zs > 1 ? `translate(${zx}%, ${zy}%) scale(${zs})` : "";
+    view.world.style.setProperty("--inv", String(1 / zs));
 
     // lojas e revive na loja
     drawStores(live.stores);
@@ -419,7 +424,7 @@
     view.elim.hidden = !elim || ended;
     if (elim && !ended) {
       const t = teams[elim.team];
-      setHTML(view.elim, "elim", `<span class="lg">${logo(t)}</span><span><b>${esc(t?.name || "")}</b> ${esc(t_("foi eliminado"))}</span><span class="pl">#${elim.place}${elim.points != null ? " · +" + elim.points + " pts" : ""}</span>`);
+      setHTML(view.elim, "elim", `<span class="lg">${logo(t)}</span><span><b>${esc(t?.name || "")}</b> ${esc(t_("foi eliminado"))}</span><span class="pl">#${elim.place}${elim.kills != null ? " · 🎯 " + elim.kills : ""}${elim.points != null ? " · +" + ((elim.points || 0) + (elim.kills || 0)) + " pts" : ""}</span>`);
     }
     const win = ended ? live.ev.find(e => e.t === "b") : null;
     view.banner.hidden = !win;
