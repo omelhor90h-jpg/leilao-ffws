@@ -165,7 +165,8 @@
       "role": "SNIPER",
       "r": 66,
       "fl": "south-africa",
-      "igl": 1
+      "igl": 1,
+      "alt": "BOMBER"
     },
     {
       "n": "WINDY",
