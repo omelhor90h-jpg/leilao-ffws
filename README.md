@@ -86,7 +86,7 @@ O servidor grava avisos, enquetes, feedbacks e ajustes de OVR em `var/site.json`
 ## Salas em andamento
 
 - Com o código ou link da sala, **Entrar** assume uma equipe disponível controlada por bot e mantém seu elenco e saldo. **Assistir** abre o modo espectador. Se todas as equipes já tiverem técnico, o site oferece a opção de assistir.
-- A reconexão automática conserva a vaga por cinco minutos após a desconexão, inclusive ao fechar e reabrir o site no mesmo navegador. **Sair da sala** libera a vaga na hora. Se o líder sair ou perder a conexão, a liderança passa ao próximo técnico conectado, quando houver.
+- A reconexão automática conserva a vaga por cinco minutos após a desconexão, inclusive ao fechar e reabrir o site no mesmo navegador. **Sair da sala** libera a vaga na hora. Se o líder sair ou perder a conexão, a liderança passa ao próximo técnico conectado, quando houver. No lobby, o líder também pode **Passar líder** para outro técnico conectado (espectadores não podem ser líder).
 - Ao completar o elenco, o jogo usa as cartas restantes e preenche as vagas que sobrarem com integrantes fictícios. O OVR fictício é a média arredondada das cartas já presentes (ou a média dos jogadores da região, se a equipe não recebeu cartas).
 
 ## Trocas

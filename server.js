@@ -1188,6 +1188,11 @@ io.on("connection", s => {
     const target=io.sockets.sockets.get(id); if(target){target.leave(r.code);target.data.room=null;target.emit("kicked");}
     chatAdd(r,{system:true,name: m.name, text: "{0} foi removido pelo líder."});push(r);
   });
+  s.on("lead", id => { // o líder passa a liderança para outro técnico conectado da sala
+    const r=host(); if(!r || typeof id!=="string" || id===s.id) return;
+    const m=participants(r).find(x=>x.sid===id); if(!m || !io.sockets.sockets.has(id)) return;
+    r.host=id; chatAdd(r,{system:true,name:m.name,text:"{0} agora é o líder da sala."}); push(r);
+  });
   s.on("chat", value => {
     const x=ctx();if(!x || typeof value!=="string")return;
     const {r,m}=x, msg=value.trim().slice(0,300);if(!msg || Date.now()-(m.lastChat||0)<800)return;
