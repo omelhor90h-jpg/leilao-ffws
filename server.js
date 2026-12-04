@@ -183,7 +183,7 @@ function formFit(t, f) {
   return { f, fit, off, alt, noIgl, k: 1 - FORM_OFF * off - FORM_ALT * alt - (noIgl ? FORM_NOIGL : 0) };
 }
 const bestForm = t => Object.keys(FORMS).map(f => formFit(t, f)).sort((a, b) => b.k - a.k)[0].f; // automática: a que encaixa melhor
-const FORMS_ON = false; // formação desligada por enquanto (sem efeito na força e escondida na tela)
+const FORMS_ON = true; // formação ligada: escolhida pelo técnico, pesa na força do time
 const teamForm = t => FORMS_ON ? formFit(t, FORMS[t.f] ? t.f : bestForm(t)) : { k: 1 };
 const str = t => { const members=[...t.p,t.c,t.a].filter(Boolean); return members.reduce((sum,p)=>sum+er(t,p),0)/Math.max(1,members.length) * teamForm(t).k; };
 const val = (b, i) => Math.round(Math.pow(Math.max(i.r - 62, 0) / 34, 1.5) * 26 * b.greed * (i.k == "p" ? 1 : .55)) + 1;
