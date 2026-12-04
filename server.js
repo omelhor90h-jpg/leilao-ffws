@@ -513,7 +513,7 @@ const LOOT_PHASE = .1; // começo da queda em que os times ficam lootando onde c
 const LOOT_RINGS = [4, 7, 11], LOOT_BONUS = .07; // até 4% da loja = nível 3, até 7% = 2, até 11% = 1; +7% de força por nível
 const lootLevel = (stores, p) => { const d = Math.min(Infinity, ...stores.map(([x, y]) => Math.hypot(x - p.x, y - p.y))); return d <= LOOT_RINGS[0] ? 3 : d <= LOOT_RINGS[1] ? 2 : d <= LOOT_RINGS[2] ? 1 : 0; };
 const KILL_COINS = 2; // cada abate (confirmado quando o time derrubado é eliminado) dá moedas a quem derrubou
-const REVIVE_COST = 4; // moedas para reviver; só dá para reviver perto de uma loja que esteja dentro da safe
+const REVIVE_COST = 4; // moedas para reviver; só dá para reviver perto de uma loja (na última safe, só loja dentro dela)
 const REVIVE_COST_LATE = 6; // a partir da 2ª safe
 const STORE_REACH = 16; // distância máxima (% do mapa) que o time anda até uma loja para reviver
 const mapFor = n => BR_MAPS[(n - 1) % BR_MAPS.length];
@@ -594,7 +594,7 @@ function queda(r, c) {
   function storeNear(team) {
     const at = posAt(team);
     let best = null, dist = Infinity;
-    for (const [x, y] of stores) { if (Math.hypot(x - zone.x, y - zone.y) > zoneR()) continue; /* loja no gás não serve */ const dd = Math.hypot(x - at.x, y - at.y); if (dd < dist) { dist = dd; best = { x, y }; } }
+    for (const [x, y] of stores) { if (zoneP() >= .8 && Math.hypot(x - zone.x, y - zone.y) > zoneR()) continue; /* na última safe, loja no gás não serve */ const dd = Math.hypot(x - at.x, y - at.y); if (dd < dist) { dist = dd; best = { x, y }; } }
     return dist <= STORE_REACH ? best : null;
   }
   const coinSpots = COINS[map] || [], taken = new Set(), pickups = [];
