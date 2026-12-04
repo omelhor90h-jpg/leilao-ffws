@@ -13,8 +13,8 @@
   const MAP_LABEL = { Bermuda: "Bermuda", Kalahari: "Kalahari", Nexterra: "Nova Terra", Solara: "Solara" };
   const SIDE_COLOR = ["#38bdf8", "#f87171"]; // time A azul, time B vermelho
   const BUY_END = .18;  // parte do round que é a compra
-  const ZOOM = 2.4;     // zoom na área do round
-  const SAFE_START = 30, SAFE_END = 7, SAFE_DPS = 50; // diâmetro da safe em % do mapa; dano por segundo fora dela
+  const ZOOM = 3;     // zoom na área do round
+  const SAFE_START = 20, SAFE_END = 5, SAFE_DPS = 50; // diâmetro da safe em % do mapa; dano por segundo fora dela
 
   const state = () => (typeof S !== "undefined" ? S : null);
   const t_ = (text, ...args) => (typeof ui === "function" ? ui(text, ...args) : text);
@@ -95,8 +95,8 @@
   function spot(map, rd, ti, k, f) {
     const [px, py] = rd.poi, ang = (seed(map, rd.n, "ang") % 360) * Math.PI / 180, dx = Math.cos(ang), dy = Math.sin(ang);
     const side = ti === 0 ? rd.side : 1 - rd.side, sg = side === 0 ? 1 : -1, off = k - 1.5;
-    const a = { x: px + dx * sg * 10 - dy * off * 3, y: py + dy * sg * 10 + dx * off * 3 };
-    const h = seed(map, rd.n, ti, k), b = { x: px + dx * sg * (1.2 + (h % 10) / 10) - dy * off * 2.2, y: py + dy * sg * (1.2 + (h % 7) / 10) + dx * off * 2.2 };
+    const a = { x: px + dx * sg * 7.5 - dy * off * 2.2, y: py + dy * sg * 7.5 + dx * off * 2.2 };
+    const h = seed(map, rd.n, ti, k), b = { x: px + dx * sg * (1.2 + (h % 10) / 10) - dy * off * 1.6, y: py + dy * sg * (1.2 + (h % 7) / 10) + dx * off * 1.6 };
     const go = smooth(clamp((f - BUY_END) / .45, 0, 1)), wob = Math.sin(f * 20 + h) * .35 * go;
     return { x: a.x + (b.x - a.x) * go + wob, y: a.y + (b.y - a.y) * go - wob };
   }
