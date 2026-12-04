@@ -28,7 +28,7 @@ pode "dormir" sem uso e demorar alguns segundos para acordar. Importante: as sal
 
 
 ## Recursos
-- Temas **FFWS-BR** e **FFWS-LATAM**, claro/escuro, idiomas PT/EN/ES e bandeiras dos jogadores.
+- Temas **FFWS-BR** e **FFWS-LATAM**, claro/escuro, idiomas PT/EN/ES e bandeiras dos jogadores. No **FFWS Global Finals** (mundial) a bandeira é a do país do time (Blue Cheese, xProjekt e ParadoX Gaming ficam sem, porque só têm região: LATAM, MEA e África).
 - Lobby com sala **aberta** (aparece na lista da tela inicial) ou **privada**, e botão **Pronto** (com início forçado disponível quando a maioria confirma).
 - Leilão com atalhos: `1` = +1, `2` = +5, `3` = +10, `T` = tudo (reserva R$ 1 por vaga que falta), `P` = pular, além de campo para outro valor.
 - Opção de **esconder o over**. Coach ou analista do mesmo time dá **+2** no over do jogador.
