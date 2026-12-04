@@ -719,7 +719,7 @@ const FLEE_CHANCE = .4;  // ...a não ser o time com 1 só jogador de pé, que p
 const SAFE_DMG = [0, .08, .15, .25, .4]; // chance, a cada lance, de um time fora da safe perder um jogador: cresce a cada fase (fase 1 não dá dano)
 const FLEE_REVIVE = .7;  // chance de revive de quem fugiu (o normal é .33), se tiver loja perto e 4 moedas
 const FIGHT_RANGE = 4; // % do mapa: quanto maior, mais longe os times brigam
-const KILL_RANGE = 8; // % do mapa: distância máxima de uma kill (se ninguém estiver perto, os times andam até se encontrar)
+const KILL_RANGE = 6; // % do mapa: distância máxima de uma kill (se ninguém estiver perto, os times andam até se encontrar)
 const TRAVEL_END = .8; // ...e chegam na safe com 80% da queda (mapa usa a mesma conta)
 const LOOT_PHASE = .1; // começo da queda em que os times ficam lootando onde caíram (mapa usa a mesma conta)
 // Loot: cair dentro de uma cidade (perto da loja dela) deixa o time mais forte na queda.

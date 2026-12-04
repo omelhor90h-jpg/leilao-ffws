@@ -418,12 +418,13 @@
     }));
     drawMarks(live.barr, live.hearts, new Set((live.barrPicks || []).filter(([i]) => i <= due).map(([, , k]) => k)),
       new Set(live.ev.slice(0, due).filter(e => e.t === "hs").map(e => e.h)), new Set([...holds.values()].map(h => h.x + "," + h.y)), zp >= .4);
-    // Na hora do tiro, quem atira chega um pouco mais perto do time da vítima.
+    // Na hora do tiro, quem atira vai até perto da vítima (o jogador, não o centro do time) e a vítima vira um pouco para ele:
+    // assim a linha do tiro fica curta e ninguém morre "do outro lado do mapa".
     const fight = new Map();
-    for (let i = Math.max(0, Math.floor(tNow) - 2); i < Math.min(live.ev.length, Math.floor(tNow) + 2); i++) {
+    for (let i = Math.max(0, Math.floor(tNow) - 2); i < Math.min(live.ev.length, Math.floor(tNow) + 3); i++) {
       const e = live.ev[i]; if (e.t !== "k") continue;
-      const w = clamp(1 - Math.abs(tNow - (i + 1)) / 1.3, 0, 1), to = spots.get(e.vt);
-      if (w > 0 && to && !(fight.get(e.kt + "|" + e.kp)?.w > w)) fight.set(e.kt + "|" + e.kp, { ...to, w: smooth(w) * .35 });
+      const w = clamp(1 - Math.abs(tNow - (i + 1)) / 1.6, 0, 1), k = e.kt + "|" + e.kp;
+      if (w > 0 && !(fight.get(k)?.w > w)) fight.set(k, { v: e.vt + "|" + e.vp, w: smooth(w) });
     }
     const want0 = [];
     teams.forEach(t => {
@@ -431,13 +432,19 @@
       starters(t).forEach((p, i) => {
         const key = t.id + "|" + p.n;
         let own = playerSpot(spot, live, s, t, p, i, progress, elapsed);
-        const hit = fight.get(key);
-        if (hit) own = { x: own.x + (hit.x - own.x) * hit.w, y: own.y + (hit.y - own.y) * hit.w };
         const go = atStore.get(key);
         if (go) own = { x: own.x + (go.x + go.dx - own.x) * go.w, y: own.y + (go.y - own.y) * go.w };
         want0.push({ key, x: own.x, y: own.y, live: players.get(key)?.st !== "dead" });
       });
     });
+    const base = new Map(want0.map(w => [w.key, { x: w.x, y: w.y }]));
+    for (const w of want0) {
+      const hit = fight.get(w.key), v = hit && base.get(hit.v); if (!v) continue;
+      const dx = w.x - v.x, dy = w.y - v.y, d = Math.hypot(dx, dy) || 1, near = Math.min(d, 2.2); // para a ~2% da vítima
+      const tx = v.x + dx / d * near, ty = v.y + dy / d * near, k = hit.w * .85;
+      w.x += (tx - w.x) * k; w.y += (ty - w.y) * k;
+      const vw = want0.find(o => o.key === hit.v); if (vw) { vw.x += (w.x - vw.x) * hit.w * .15; vw.y += (w.y - vw.y) * hit.w * .15; }
+    }
     spreadOut(want0, zc, dia, zp, view.map.clientWidth * (view.cam?.zs || 1));
     const placed = new Map(want0.map(w => [w.key, w]));
     teams.forEach(t => {
