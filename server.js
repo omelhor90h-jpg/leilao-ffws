@@ -469,30 +469,30 @@ function csBuy(map, pl, budget, role, sniperTaken) {
 }
 // Personagens com habilidade ativa (habilidade única ativada, como no FFCM). b = força a mais para quem usa.
 const CS_CHARS = [
-  { id: "alok", n: "Alok", h: "Drop the Beat", d: "Cura e velocidade em área", b: .06 },
+  { id: "alok", n: "Alok", h: "Som na Caixa", d: "Aura que cura e acelera", b: .06 },
   { id: "skyler", n: "Skyler", h: "Riptide Rhythm", d: "Quebra paredes de gel", b: .06 },
-  { id: "chrono", n: "Chrono", h: "Time Turner", d: "Escudo que bloqueia dano", b: .05 },
+  { id: "chrono", n: "Chrono", h: "Escudo Tunado", d: "Campo que bloqueia 800 de dano", b: .05 },
   { id: "wukong", n: "Wukong", h: "Ilusão", d: "Vira arbusto por 15 s", b: .04 },
   { id: "tatsuya", n: "Tatsuya", h: "Disparo Rebelde", d: "Arrancada rápida (2 cargas)", b: .05 },
-  { id: "dimitri", n: "Dimitri", h: "Healing Heartbeat", d: "Zona de cura; levanta sozinho", b: .05 },
+  { id: "dimitri", n: "Dimitri", h: "Batida da Cura", d: "Zona de cura; derrubado levanta sozinho", b: .05 },
   { id: "xayne", n: "Xtrema", h: "Dano Radical", d: "Escudo extra temporário", b: .05 },
   { id: "steffie", n: "Steffie", h: "Abrigo de Tinta", d: "Área anti-granada que restaura colete", b: .04 },
-  { id: "homer", n: "Homero", h: "Olho de Argos", d: "Drone que explode e deixa lento", b: .05 },
+  { id: "homer", n: "Homero", h: "Olho de Argos", d: "Drone que causa dano e deixa lento", b: .05 },
   { id: "kenta", n: "Kenta", h: "Proteção do Samurai", d: "Escudo frontal que reduz dano", b: .05 },
   { id: "a124", n: "A124", h: "Emoção da Batalha", d: "Onda que trava habilidades inimigas", b: .04 },
   { id: "iris", n: "Íris", h: "RaStReAdOrAh", d: "Tiro no gel marca inimigos", b: .05 },
   { id: "orion", n: "Órion", h: "Onda Escarlate", d: "Fica imune e suga vida", b: .05 },
-  { id: "santino", n: "Santino", h: "Shape Splitter", d: "Clone e teleporte", b: .04 },
-  { id: "ray", n: "Ray", h: "Bond of Eclipse", d: "Investida para entrar na troca", b: .05 },
-  { id: "morse", n: "Morse", h: "Stealth Bytes", d: "Some do radar para flanquear", b: .04 },
+  { id: "santino", n: "Santino", h: "", d: "Manequim que troca de lugar com você", b: .04 },
+  { id: "ray", n: "Ray", h: "Vínculo do Eclipse", d: "Marca o inimigo e derruba com pouca vida", b: .05 },
+  { id: "morse", n: "Morse", h: "Código Furtivo", d: "Modo furtivo com velocidade e escudo", b: .04 },
   { id: "kassie", n: "Kassie", h: "Eletroterapia", d: "Vínculo que cura um aliado", b: .05 },
-  { id: "koda", n: "Koda", h: "Aurora Vision", d: "Revela inimigos", b: .04 },
+  { id: "koda", n: "Koda", h: "Visão Boreal", d: "Revela inimigos e acelera", b: .04 },
   { id: "ryden", n: "Ryden", h: "Na Teia da Aranha", d: "Aranha explosiva que prende", b: .04 },
   { id: "ignis", n: "Ignis", h: "Paredão de Fogo", d: "Cortina de fogo que queima e derrete gel", b: .04 },
-  { id: "evelyn", n: "Evelyn", h: "", d: "Habilidade ativa", b: .04 },
-  { id: "kamir", n: "Kamir", h: "", d: "Habilidade ativa", b: .04 },
-  { id: "nero", n: "Nero", h: "", d: "Habilidade ativa", b: .04 },
-  { id: "oscar", n: "Oscar", h: "", d: "Habilidade ativa", b: .04 }
+  { id: "evelyn", n: "Evelyn", h: "Entregando o Ouro", d: "Localiza inimigos em 80 m", b: .04 },
+  { id: "kamir", n: "Kamir", h: "Lição do Professor", d: "Mais PE e cura em equipe", b: .04 },
+  { id: "nero", n: "Nero", h: "Mente Gélida", d: "Zona que impede gel e causa dano", b: .04 },
+  { id: "oscar", n: "Oscar", h: "Impacto Insano", d: "Avanço que quebra gel e empurra", b: .04 }
 ];
 // p = tem foto em public/img/chars/<id>.webp (sem foto o cliente mostra a inicial)
 for (const x of CS_CHARS) x.p = fs.existsSync(path.join(__dirname, "public/img/chars", x.id + ".webp")) ? 1 : 0;
