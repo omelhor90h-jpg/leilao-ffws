@@ -51,6 +51,10 @@ O líder pode simular fase por fase ou clicar em **Simular até o fim**. A tela 
 3. No leilão, use +1, +2, +5, +10 ou **Pular**. Se todos os outros pularem, o jogador é vendido na hora.
 4. No esquadrão, troque titular e reserva. O líder escolhe o formato e simula as fases.
 
+## Dinheiro por vaga
+
+- No leilão, ao lado do saldo de cada técnico aparece a média de dinheiro por vaga que falta (saldo ÷ jogadores, coach e analista que ainda faltam; `perSlot` no index.html). Passando o mouse, mostra quais vagas faltam.
+
 ## Formações e IGL
 
 - Cada técnico escolhe a formação dos 4 titulares (`FORMS` no servidor): 3 rushs e 1 bomba, 3 rushs e 1 suporte, 2 rushs + 1 suporte + 1 bomba, 2 rushs e 2 suportes, ou 1 rush + 1 bomba + 2 suportes. Suporte é SUPPORT ou SNIPER. Na **Automática** (padrão, e a dos bots) vale a que encaixa melhor.
