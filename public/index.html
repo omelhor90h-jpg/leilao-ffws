@@ -1595,7 +1595,7 @@ ftCreateForm.oninput=()=>{
  const nick=ftCreateForm.elements.nick.value.trim(),tag=ftCreateForm.elements.tag.value.trim();
   $("#ftRoleLabel").textContent=tag?"Cargo no time":"Identificação do perfil";
  ftCreateForm.elements.role.placeholder=tag?"Ex.: Analista":"Ex.: Amigo do CEO";
- $("#ftInitialPassword").textContent=ftCreateForm.elements.role.value.trim();$("#ftInitialRow").hidden=!ftCreateForm.elements.role.value.trim();
+ $("#ftInitialPassword").textContent=nick?nick+"-"+(tag||"FT"):"";$("#ftInitialRow").hidden=!nick; // igual ao temporary() do futury-auth.js
 };
 ftCreateForm.onsubmit=async e=>{
  e.preventDefault();

@@ -4,7 +4,7 @@ const {randomBytes,createHash}=require("node:crypto");
 const hash=value=>createHash("sha256").update(value).digest("hex");
 const token=()=>randomBytes(32).toString("hex");
 const key=name=>name.normalize("NFC").toLowerCase();
-const temporary=a=>key(a.nick)==="pedrow"&&a.profileTeams?.length?"CEO":key(a.nick)==="dav"?"Colaborador":key(a.nick)==="lucas9"?"Idealizador":a.custom?a.role:a.nick+"-FT";
+const temporary=a=>key(a.nick)==="pedrow"&&a.profileTeams?.length?"CEO":key(a.nick)==="dav"?"Colaborador":key(a.nick)==="lucas9"?"Idealizador":a.custom?a.nick+"-"+(a.tag||"FT"):a.nick+"-FT"; // conta criada no painel: NICK-TAG (ex.: WF9-INF); sem tag, NICK-FT
 // nick = nome que aparece no site (display, se a conta especial trocou); login = nick de entrar, que nunca muda
 const canRename=a=>!!a.custom||["dav","lucas9","pedrow"].includes(key(a.nick));
 const publicAccount=a=>({nick:a.display||a.nick,login:a.nick,rename:canRename(a),role:a.role,photo:a.photo,active:a.active,first:!a.password,last:a.last||null,badge:!a.custom&&a.badge!==false,profileTeams:a.profileTeams||[],ownerRole:key(a.nick)==="pedrow"&&a.profileTeams?.length?"CEO":null,special:a.badge!==false&&["dav","lucas9"].includes(key(a.nick))?{role:key(a.nick)==="dav"?"Colaborador":"Idealizador",tag:""}:null});
@@ -42,7 +42,7 @@ module.exports=function install(socket,read,save,members,limited,onIdentity){
     const all=accounts(),id=key(nick);
     if(Object.hasOwn(all,id)||["__proto__","constructor","prototype"].includes(id))throw Error();
     const code=token();
-    const account={nick,tag,role,custom:true,badge:true,active:true,activation:hash(code)};
+    const account={nick,tag,role,custom:true,badge:true,active:true,activation:hash(code),tagPw:true};
     all[id]=account;persist(all);
     return {account:publicAccount(account),code};
   },true);
@@ -51,7 +51,7 @@ module.exports=function install(socket,read,save,members,limited,onIdentity){
     const all=accounts(),a=all[key(nick)];
     if(!a)throw Error();
     let code;
-    if(action==="reset"){code=token();a.activation=hash(code);a.active=true;delete a.password;a.sessions={};}
+    if(action==="reset"){a.tagPw=true;code=token();a.activation=hash(code);a.active=true;delete a.password;a.sessions={};}
     else if(action==="disable"){a.active=false;delete a.activation;a.sessions={};}
     else if(action==="revoke"){a.sessions={};}
     else if(action==="badge"){a.badge=badge===true;}
@@ -67,7 +67,7 @@ module.exports=function install(socket,read,save,members,limited,onIdentity){
       if(!bcrypt.compareSync(password,a.password))throw Error();
       return session(a,all);
     }
-    if(password!==temporary(a))throw Error();
+    if(password!==temporary(a)&&!(a.custom&&!a.tagPw&&password===a.role))throw Error(); // contas do painel criadas antes do NICK-TAG ainda entram com o cargo
     if(typeof code!=="string"||hash(code)!==a.activation)throw Error();
     if(next==null)return {change:true,account:publicAccount(a)};
     validate(a,next,confirmation);a.password=bcrypt.hashSync(next,10);delete a.activation;a.sessions={};
