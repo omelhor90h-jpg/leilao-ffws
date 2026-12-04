@@ -482,7 +482,7 @@ const CS_CHARS = [
   { id: "a124", n: "A124", h: "Emoção da Batalha", d: "Onda que trava habilidades inimigas", b: .04 },
   { id: "iris", n: "Íris", h: "RaStReAdOrAh", d: "Tiro no gel marca inimigos", b: .05 },
   { id: "orion", n: "Órion", h: "Onda Escarlate", d: "Fica imune e suga vida", b: .05 },
-  { id: "santino", n: "Santino", h: "", d: "Manequim que troca de lugar com você", b: .04 },
+  { id: "santino", n: "Santino", h: "Manequim de Transporte", d: "Manequim que troca de lugar com você", b: .04 },
   { id: "ray", n: "Ray", h: "Vínculo do Eclipse", d: "Marca o inimigo e derruba com pouca vida", b: .05 },
   { id: "morse", n: "Morse", h: "Código Furtivo", d: "Modo furtivo com velocidade e escudo", b: .04 },
   { id: "kassie", n: "Kassie", h: "Eletroterapia", d: "Vínculo que cura um aliado", b: .05 },
