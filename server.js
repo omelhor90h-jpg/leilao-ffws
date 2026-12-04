@@ -503,7 +503,7 @@ const COINS = {
 const COIN_REACH = 4;    // % do mapa: distância para pegar uma moeda
 const FORCE_RANGE = 6;   // % do mapa: dois times assim tão perto trocam tiro (ninguém passa direto)...
 const FLEE_CHANCE = .4;  // ...a não ser o time com 1 só jogador de pé, que pode fugir e depois tentar salvar na loja
-const SAFE_DMG = .15;    // chance, a cada lance, de um time fora da safe perder um jogador para ela
+const SAFE_DMG = [0, .08, .15, .25, .4]; // chance, a cada lance, de um time fora da safe perder um jogador: cresce a cada fase (fase 1 não dá dano)
 const FLEE_REVIVE = .7;  // chance de revive de quem fugiu (o normal é .33), se tiver loja perto e 4 moedas
 const FIGHT_RANGE = 4; // % do mapa: quanto maior, mais longe os times brigam
 const KILL_RANGE = 8; // % do mapa: distância máxima de uma kill (se ninguém estiver perto, os times andam até se encontrar)
@@ -613,7 +613,7 @@ function queda(r, c) {
     for (const team of alive.slice()) {
       if (alive.length < 2 || !team.up.length || zoneP() < .2) continue; // na fase 1 a safe ainda não dá dano
       const at = posAt(team);
-      if (Math.hypot(at.x - zone.x, at.y - zone.y) <= zoneR() + 1 || Math.random() >= SAFE_DMG) continue;
+      if (Math.hypot(at.x - zone.x, at.y - zone.y) <= zoneR() + 1 || Math.random() >= SAFE_DMG[Math.min(4, Math.floor(zoneP() * 5))]) continue;
       const player = team.up.splice(Math.floor(Math.random() * team.up.length), 1)[0];
       team.down.push({ player, attacker: null });
       ev.push({ t: "z", vt: team.t.id, vLogo: team.t.logo, vp: player.n, vpFictional: player.fictional });

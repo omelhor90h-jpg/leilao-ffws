@@ -433,7 +433,7 @@
     // lateral: relógio 6x e safe
     const phase = Math.min(5, Math.floor(zp * 5) + 1), phaseLeft = ((phase / 5) - zp) * teams.length * 5 * live.ms * SPEED;
     const aliveTeams = teams.filter(t => [...players.values()].some(p => p.team === t.id && p.st !== "dead")).length;
-    setHTML(view.side, "side", `<span class="k">${ended ? esc(t_("PARTIDA ENCERRADA")) : "SAFE " + phase + "/5"}</span><span class="v">${clock(elapsed * SPEED)}</span><small>${ended ? "" : esc(t_("Safe fecha em {0}", clock(Math.max(0, phaseLeft))))}</small><small>${SPEED}x · ${aliveTeams} ${esc(t_("equipes vivas"))}</small>`);
+    setHTML(view.side, "side", `<span class="k">${ended ? esc(t_("PARTIDA ENCERRADA")) : "SAFE " + phase + "/5"}</span><span class="v">${clock(elapsed * SPEED)}</span><small>${ended ? "" : esc(t_("Safe fecha em {0}", clock(Math.max(0, phaseLeft))))}</small>${ended ? "" : `<small>🌀 ${esc(t_("Dano da safe"))}: ${esc(t_(["nenhum", "baixo", "médio", "alto", "máximo"][phase - 1]))}</small>`}<small>${SPEED}x · ${aliveTeams} ${esc(t_("equipes vivas"))}</small>`);
 
     // equipes com a vida de cada jogador
     const rows = teams.map(t => {
