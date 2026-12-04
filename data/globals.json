@@ -384,10 +384,11 @@
     {
       "n": "LINS7",
       "team": "Stellar Esport",
-      "role": "SNIPER",
+      "role": "BOMBER",
       "r": 70,
       "fl": "brazil",
-      "igl": 1
+      "igl": 1,
+      "alt": "RUSHER"
     },
     {
       "n": "LOTEXBAU",
