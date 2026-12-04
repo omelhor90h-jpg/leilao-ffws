@@ -221,7 +221,7 @@ function view(r, m) {
     };
     o.offers = r.offers.map(f => ({ id: f.id, from: f.from, to: f.to, give: find(f.from, f.gid), want: find(f.to, f.wid) })).filter(f => (f.from == m.tid || f.to == m.tid) && f.give && f.want);
   }
-  if (r.st == "champ") { const c = r.ch; o.ch = { mode: c.mode || "4v4", q: c.q, auto: c.auto, speed: c.speed || 4, fmt: c.fmt, gr: c.gr, T: c.live && c.liveT ? c.liveT : c.T, hist: c.hist, last: c.last, S: c.S.map(s => s.n), si: c.si, champ: c.si >= c.S.length ? champion(r) : null, busy: c.busy, live:c.live?{...c.live,elapsed:Date.now()-c.live.start}:null, drops: c.drops || {}, rots: m.tid != null && c.rots?.[m.tid] ? { [m.tid]: c.rots[m.tid] } : {}, rotCount: Object.fromEntries(Object.entries(c.rots || {}).map(([id, l]) => [id, l?.length || 0])), /* rota: só o técnico do time vê a dele; os outros veem só quantos pontos */ ready: c.ready || {}, pick: c.pick ? { left: Math.max(0, c.pick.until - Date.now()) } : null, nextMap: c.mode === "br" && c.si < c.S.length ? mapFor(c.si + 1) : null, nextZone: c.mode === "br" && c.si < c.S.length && !c.live ? zoneFor(c) : null, nextStores: c.mode === "br" && c.si < c.S.length ? STORES[mapFor(c.si + 1)] || [] : [], nextCoins: c.mode === "br" && c.si < c.S.length ? COINS[mapFor(c.si + 1)] || [] : [], nextBarr: c.mode === "br" && c.si < c.S.length ? BARRACKS[mapFor(c.si + 1)] || [] : [], nextHearts: c.mode === "br" && c.si < c.S.length ? HEARTS[mapFor(c.si + 1)] || [] : [] }; if (o.ch.champ != null) o.ch.mvp = mvpRanking(c); }
+  if (r.st == "champ") { const c = r.ch; o.ch = { mode: c.mode || "4v4", q: c.q, auto: c.auto, speed: c.speed || 4, fmt: c.fmt, gr: c.gr, T: c.live && c.liveT ? c.liveT : c.T, hist: c.hist, last: c.last, S: c.S.map(s => s.n), si: c.si, champ: c.si >= c.S.length ? champion(r) : null, busy: c.busy, live:c.live?{...c.live,elapsed:Date.now()-c.live.start}:null, drops: c.drops || {}, rots: m.tid != null && c.rots?.[m.tid] ? { [m.tid]: c.rots[m.tid] } : {}, rotCount: Object.fromEntries(Object.entries(c.rots || {}).map(([id, l]) => [id, l?.length || 0])), /* rota: só o técnico do time vê a dele; os outros veem só quantos pontos */ ready: c.ready || {}, pick: c.pick ? { left: Math.max(0, c.pick.until - Date.now()) } : null, nextMap: c.mode === "br" && c.si < c.S.length ? mapFor(c.si + 1) : null, nextZone: c.mode === "br" && c.si < c.S.length && !c.live ? zoneFor(c) : null, nextStores: c.mode === "br" && c.si < c.S.length ? STORES[mapFor(c.si + 1)] || [] : [], nextCoins: c.mode === "br" && c.si < c.S.length ? COINS[mapFor(c.si + 1)] || [] : [], nextLoot: c.mode === "br" && c.si < c.S.length && !c.live ? groundLootFor(c, mapFor(c.si + 1)) : [], nextBarr: c.mode === "br" && c.si < c.S.length ? BARRACKS[mapFor(c.si + 1)] || [] : [], nextHearts: c.mode === "br" && c.si < c.S.length ? HEARTS[mapFor(c.si + 1)] || [] : [] }; if (o.ch.champ != null) o.ch.mvp = mvpRanking(c); }
   return o;
 }
 function chatAdd(r, entry) { r.chat = [...(r.chat || []), {...entry, time: Date.now()}].slice(-80); }
@@ -610,7 +610,7 @@ const KILL_RANGE = 8; // % do mapa: distância máxima de uma kill (se ninguém 
 const TRAVEL_END = .8; // ...e chegam na safe com 80% da queda (mapa usa a mesma conta)
 const LOOT_PHASE = .1; // começo da queda em que os times ficam lootando onde caíram (mapa usa a mesma conta)
 // Loot: cair dentro de uma cidade (perto da loja dela) deixa o time mais forte na queda.
-const LOOT_RINGS = [3, 5, 7, 9.5, 12.5], LOOT_BONUS = .05; // até 3% da loja = nível 5, até 5% = 4, 7% = 3, 9,5% = 2, 12,5% = 1; +5% de força por nível
+const LOOT_RINGS = [3, 5, 7, 9.5, 12.5], LOOT_BONUS = .04, LOOT_MAX = 10; // pouso: até 3% da loja = nível 5, até 5% = 4, 7% = 3, 9,5% = 2, 12,5% = 1; o resto vem durante a queda, até LOOT_MAX; +4% de força por nível
 const lootLevel = (stores, p) => { const d = Math.min(Infinity, ...stores.map(([x, y]) => Math.hypot(x - p.x, y - p.y))); const i = LOOT_RINGS.findIndex(r => d <= r); return i < 0 ? 0 : LOOT_RINGS.length - i; };
 const KILL_COINS = 2; // cada abate (confirmado quando o time derrubado é eliminado) dá moedas a quem derrubou
 const REVIVE_COST = 4; // moedas para reviver; só dá para reviver perto de uma loja (na última safe, só loja dentro dela)
@@ -642,6 +642,17 @@ function zoneFor(c) {
     const sx = r + Math.random() * (100 - d), sy = r + Math.random() * (100 - d);
     if (Math.hypot(x - sx, y - sy) <= r - 6) return c.nextZone = { x, y, sx, sy, d };
   }
+}
+// Loot no chão: a cada queda, GROUND_LOOT caixas sorteadas perto das moedas do mapa (lugar que é chão, não água).
+// O time pega as que entram na bolinha dele (mesmo raio das moedas) e cada uma sobe +1 o nível de loot.
+const GROUND_LOOT = 22;
+function groundLootFor(c, map) {
+  if (c.nextLoot?.map === map) return c.nextLoot.spots;
+  const base = COINS[map] || [], spots = [];
+  for (const [x, y] of [...base].sort(() => Math.random() - .5).slice(0, GROUND_LOOT))
+    spots.push([Math.round(Math.min(97, Math.max(3, x + (Math.random() - .5) * 4)) * 10) / 10, Math.round(Math.min(97, Math.max(3, y + (Math.random() - .5) * 4)) * 10) / 10]);
+  c.nextLoot = { map, spots };
+  return spots;
 }
 const zoneAt = (z, p) => { const d1 = z.d || 86, k = (d1 - SAFE_DIA(p, d1)) / (d1 - 12), sx = z.sx ?? z.x, sy = z.sy ?? z.y; return { x: sx + (z.x - sx) * k, y: sy + (z.y - sy) * k }; };
 function rotsFor(r, c, drops) {
@@ -686,6 +697,7 @@ function queda(r, c) {
     return dist <= STORE_REACH ? best : null;
   }
   const coinSpots = COINS[map] || [], taken = new Set(), pickups = [];
+  const lootSpots = groundLootFor(c, map), lootTaken = new Set(), lootPicks = []; c.nextLoot = null;
   // pega as moedas do chão dentro da bolinha do time, onde ele estiver; se outro time vivo está mais perto da moeda, fica com ele
   function collect(team) {
     const at = posAt(team);
@@ -693,6 +705,13 @@ function queda(r, c) {
       const d = Math.hypot(x - at.x, y - at.y);
       if (taken.has(i) || d > COIN_REACH || alive.some(o => o !== team && Math.hypot(x - posAt(o).x, y - posAt(o).y) < d)) return;
       taken.add(i); team.coins++; pickups.push([ev.length, team.t.id, i]);
+    });
+    // caixas de loot no chão: mesma regra das moedas; cada uma dá +1 nível (até o máximo)
+    lootSpots.forEach(([x, y], i) => {
+      const d = Math.hypot(x - at.x, y - at.y);
+      if (lootTaken.has(i) || d > COIN_REACH || alive.some(o => o !== team && Math.hypot(x - posAt(o).x, y - posAt(o).y) < d)) return;
+      lootTaken.add(i); lootPicks.push([ev.length, team.t.id, i]);
+      if (team.loot < LOOT_MAX) { team.loot++; lootUps.push([ev.length, team.t.id, team.loot]); }
     });
   }
   // barracões: o primeiro time que passa perto com 8 moedas abre e pega o loot
@@ -731,16 +750,16 @@ function queda(r, c) {
     t, power: str(t) * (.8 + Math.random() * .4), loot: loot[t.id], lootPh: 1,
     up: [...t.p.slice(0, 4)], down: [], coins: 0
   }));
-  // Loot cresce durante a queda: cada call nova que o time visita na rotação (perto da loja) dá +1, e na fase 4
-  // da safe o time vivo acha mais loot (+1). Vai até o nível máximo. lootUps = [lance, time, nível] para o mapa mostrar.
+  // Loot cresce durante a queda: cada call nova que o time visita na rotação (perto da loja) dá +1, e cada mochila do
+  // chão que entra na bolinha dá +1 (em collect). Vai até o nível máximo. lootUps = [lance, time, nível] para o mapa mostrar.
   const lootUps = [], pw = team => team.power * (1 + LOOT_BONUS * team.loot);
   function lootGrow(team) {
     const ph = Math.floor(zoneP() * 5) + 1, at = posAt(team);
     team.seen ??= new Set(stores.filter(([x, y]) => Math.hypot(x - drops[team.t.id].x, y - drops[team.t.id].y) <= LOOT_RINGS[2]).map(String));
     let lv = team.loot;
     for (const st of stores) if (!team.seen.has(String(st)) && Math.hypot(st[0] - at.x, st[1] - at.y) <= LOOT_RINGS[2]) { team.seen.add(String(st)); lv++; }
-    for (; team.lootPh < ph; team.lootPh++) if (team.lootPh + 1 === 4) lv++;
-    lv = Math.min(LOOT_RINGS.length, lv);
+    team.lootPh = ph;
+    lv = Math.min(LOOT_MAX, lv);
     if (lv > team.loot) { team.loot = lv; lootUps.push([ev.length, team.t.id, lv]); }
   }
   // No pouso, o time pega todas as moedas dentro da bolinha de escolha de call (raio CALL_RADIUS);
@@ -851,7 +870,7 @@ function queda(r, c) {
     return { id, rank, placement, kills: kills[id], revives: ev.filter(e => e.t === "revive" && e.team === id).length, points: placement + kills[id] };
   }).sort((a, b) => a.rank - b.rank);
   ev.forEach(e => { if (e.t === "out") e.kills = kills[e.team]; }); // abate ainda conta depois de sair (quando o time derrubado é eliminado)
-  return { ev, stats, map, drops, rots, zone, stores, loot, lootUps, coins: coinSpots, pickups, barr: barrSpots, barrPicks, hearts: heartSpots };
+  return { ev, stats, map, drops, rots, zone, stores, loot, lootUps, ground: lootSpots, lootPicks, coins: coinSpots, pickups, barr: barrSpots, barrPicks, hearts: heartSpots };
 }
 function champion(r) { const c = r.ch; if (c.mode == "br") return c.fmt == "cr" ? c.win : brRank(c)[0]; const l = c.S[c.S.length - 1].gs; return c.fmt == "liga" ? rank(c, c.gr[0])[0] : c.W[l[l.length - 1].id]; }
 function roundHighlights(events) {
@@ -981,7 +1000,7 @@ function runPlay(r) {
   });
   if (!br) { ev.forEach(e => e.at ??= 0); ev.sort((x, y) => x.at - y.at); }
   const ms = br ? brMs(c) : 650; // mapa: 4x ou 6x no relógio da partida (o anfitrião escolhe)
-  c.live={n:s.n,map:result.map,drops:result.drops,rots:result.rots,zone:result.zone,stores:result.stores,loot:result.loot,lootUps:result.lootUps,coins:result.coins,pickups:result.pickups,barr:result.barr,barrPicks:result.barrPicks,hearts:result.hearts,cs:br?undefined:cs,roundMs:CS_ROUND_MS,gapMs:CS_GAP_MS,ev,ms,start:Date.now()}; push(r);
+  c.live={n:s.n,map:result.map,drops:result.drops,rots:result.rots,zone:result.zone,stores:result.stores,loot:result.loot,lootUps:result.lootUps,coins:result.coins,pickups:result.pickups,ground:result.ground,lootPicks:result.lootPicks,barr:result.barr,barrPicks:result.barrPicks,hearts:result.hearts,cs:br?undefined:cs,roundMs:CS_ROUND_MS,gapMs:CS_GAP_MS,ev,ms,start:Date.now()}; push(r);
   io.to(r.code).emit("feed", { n: s.n, ev, ms });
   const finish = () => {
     if (!rooms[r.code] || r.ch != c) return;

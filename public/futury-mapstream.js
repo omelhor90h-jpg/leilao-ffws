@@ -74,10 +74,10 @@
 @keyframes msElim{from{opacity:0;transform:translate(-50%,-12px) scale(.92)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
 .ms-p.fk .ball{box-shadow:0 0 0 2px #fde047,0 0 10px #fde047}.ms-p.fv .ball{box-shadow:0 0 0 2px #f87171,0 0 10px #f87171}.ms-p.fk,.ms-p.fv{z-index:5}.ms-p.picked .nick{background:#fde047;color:#111}
 #fd [data-ev]{cursor:pointer;border-radius:6px}#fd [data-ev]:hover{background:#ffffff14}
-.ms-team .loot{font-size:10px;font-weight:900;margin-left:auto;margin-right:6px;white-space:nowrap;opacity:.75}.ms-team .loot.l2{opacity:.9}.ms-team .loot.l3{opacity:.9;color:#fef08a}.ms-team .loot.l4{opacity:1;color:#fde047}.ms-team .loot.l5{opacity:1;color:#f59e0b;text-shadow:0 0 6px rgba(245,158,11,.6)}.ms-team .loot+.tk{margin-left:0}
+.ms-team .loot{font-size:10px;font-weight:900;margin-left:auto;margin-right:6px;white-space:nowrap;opacity:.75}.ms-team .loot.l2{opacity:.9}.ms-team .loot.l3{opacity:.9;color:#fef08a}.ms-team .loot.l4{opacity:1;color:#fde047}.ms-team .loot.max{color:#fb923c;text-shadow:0 0 8px rgba(251,146,60,.9)}.ms-team .loot.l5{opacity:1;color:#f59e0b;text-shadow:0 0 6px rgba(245,158,11,.6)}.ms-team .loot+.tk{margin-left:0}
 .ms-team .co{font-size:11px;font-weight:900;color:#facc15;margin-right:6px;white-space:nowrap}#ftMapstream .ms-team .top .nm{flex:1;min-width:0}#ftMapstream .ms-team .top .loot,#ftMapstream .ms-team .top .tk{margin-left:0}
 .ms-marks{position:absolute;inset:0;pointer-events:none;z-index:1}.ms-mark{position:absolute;transform:translate(-50%,-50%);width:16px;height:16px;display:grid;place-items:center;font-size:10px;line-height:1;border-radius:5px;transition:opacity .4s,box-shadow .4s}.ms-mark.h{background:rgba(15,118,110,.9);border:1px solid #5eead4}.ms-mark.b{background:rgba(28,25,23,.92);border:1px solid #fbbf24}.ars{width:12px;height:12px;display:inline-block;vertical-align:-2px}.ms-mark.used{opacity:.28;filter:grayscale(1)}.ms-mark.hot{opacity:1;box-shadow:0 0 0 4px rgba(45,212,191,.4),0 0 14px #2dd4bf}
-.ms-coins{position:absolute;inset:0;pointer-events:none}.ms-coin{position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff7c2,#facc15 55%,#a16207);box-shadow:0 0 4px #facc15aa}
+.ms-coins,.ms-ground{position:absolute;inset:0;pointer-events:none}.ms-loot{position:absolute;transform:translate(-50%,-50%);font-size:11px;line-height:1;filter:drop-shadow(0 0 3px rgba(250,204,21,.9));scale:var(--inv,1)}.ms-coin{position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff7c2,#facc15 55%,#a16207);box-shadow:0 0 4px #facc15aa}
 .ms-tabs{display:inline-flex;gap:4px;margin-right:6px;vertical-align:middle}.ms-tabs button{padding:3px 9px;font-size:11px;font-weight:800;border-radius:6px;background:#1a2233;color:#cbd5e1;border:1px solid #334155;cursor:pointer}.ms-tabs button[aria-pressed=true]{background:#0ea5e9;color:#04121f;border-color:#38bdf8}.ms-tabs button:disabled{opacity:.6;cursor:default}.ms-tabs button.ready{background:#16a34a;color:#fff;border-color:#4ade80}.ms-map.rot{cursor:alias}.pick-clock{color:#facc15}
 .ms-drop{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none;z-index:2}
 .ms-drop .ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;border:1px dashed var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
@@ -131,14 +131,14 @@
       <div class="ms-head"><span>MAPSTREAM 2D · Leilão FFWS · ${esc(MAP_LABEL[mapId] || mapId)}</span><span class="ms-speed"></span><span class="${newMode === "live" ? "live" : "plan"}">${newMode === "live" ? "● " + esc(t_("PARTIDA SIMULADA")) : "● " + esc(t_("ESCOLHA DE QUEDA"))}</span></div>
       <div class="ms-row">
         <div class="ms-side"></div>
-        <div class="ms-map"><div class="ms-world"><img class="bg" alt="" src="${MAP_IMAGES[mapId] || MAP_IMAGES.bermuda}"><div class="ms-coins"></div><div class="ms-marks"></div><div class="ms-stores"></div><div class="ms-zone" hidden></div><svg class="ms-svg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg><div class="ms-layer"></div></div><div class="ms-ticker"></div><div class="ms-banner" hidden></div><div class="ms-elim" hidden></div></div>
+        <div class="ms-map"><div class="ms-world"><img class="bg" alt="" src="${MAP_IMAGES[mapId] || MAP_IMAGES.bermuda}"><div class="ms-coins"></div><div class="ms-ground"></div><div class="ms-marks"></div><div class="ms-stores"></div><div class="ms-zone" hidden></div><svg class="ms-svg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg><div class="ms-layer"></div></div><div class="ms-ticker"></div><div class="ms-banner" hidden></div><div class="ms-elim" hidden></div></div>
         <div class="ms-teams"></div>
       </div>
       <div class="ms-help" hidden></div>`;
     view = {
       side: section.querySelector(".ms-side"), map: section.querySelector(".ms-map"), world: section.querySelector(".ms-world"), zone: section.querySelector(".ms-zone"),
       svg: section.querySelector(".ms-svg"), layer: section.querySelector(".ms-layer"), ticker: section.querySelector(".ms-ticker"),
-      banner: section.querySelector(".ms-banner"), stores: section.querySelector(".ms-stores"), speed: section.querySelector(".ms-speed"), marks: section.querySelector(".ms-marks"), coins: section.querySelector(".ms-coins"), elim: section.querySelector(".ms-elim"), teams: section.querySelector(".ms-teams"), help: section.querySelector(".ms-help")
+      banner: section.querySelector(".ms-banner"), stores: section.querySelector(".ms-stores"), speed: section.querySelector(".ms-speed"), marks: section.querySelector(".ms-marks"), coins: section.querySelector(".ms-coins"), ground: section.querySelector(".ms-ground"), elim: section.querySelector(".ms-elim"), teams: section.querySelector(".ms-teams"), help: section.querySelector(".ms-help")
     };
     view.map.addEventListener("click", onMapClick);
     view.help.addEventListener("click", e => {
@@ -214,7 +214,7 @@
     view.zone.hidden = !c.nextZone; view.zone.classList.toggle("plan", !!c.nextZone);
     if (c.nextZone) { const dia = zoneDiameter(.1, c.nextZone.d); Object.assign(view.zone.style, { left: (c.nextZone.sx ?? c.nextZone.x) + "%", top: (c.nextZone.sy ?? c.nextZone.y) + "%", width: dia + "%", height: dia + "%" }); }
     drawStores(c.nextStores);
-    drawCoins(c.nextCoins, null);
+    drawCoins(c.nextCoins, null); drawGround(c.nextLoot, null);
     drawMarks(c.nextBarr, c.nextHearts, null, null, null);
     view.svg.innerHTML = `<defs>${teams.map(t => `<marker id="msArr${t.id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${color(t.id)}"/></marker>`).join("")}</defs>` +
       teams.filter(t => drops[t.id] && rots[t.id]?.length).map(t => { const path = [drops[t.id], ...rots[t.id]];
@@ -247,7 +247,8 @@
   const lootLevel = (stores, p) => { if (!p) return 0; const d = Math.min(Infinity, ...(stores || []).map(([x, y]) => Math.hypot(x - p.x, y - p.y))); const i = LOOT_RINGS.findIndex(r => d <= r); return i < 0 ? 0 : LOOT_RINGS.length - i; };
   // nível de loot do time agora: o da queda e o que ele foi pegando no caminho (live.lootUps = [lance, time, nível])
   const lootNow = (live, id, due) => (live.lootUps || []).reduce((lv, [i, t, l]) => t === id && i <= due && l > lv ? l : lv, live.loot?.[id] || 0);
-  const lootTag = lv => lv ? `<span class="loot l${lv}" title="${esc(t_("Loot"))}: ${esc(t_(LOOT_NAMES[lv]))}">💰${lv}</span>` : "";
+  // etiqueta do nível de loot (1 a 10); a cor esquenta a cada 2 níveis
+  const lootTag = lv => lv ? `<span class="loot l${Math.min(5, Math.ceil(lv / 2))}${lv >= 9 ? " max" : ""}" title="${esc(t_("Loot"))}: ${esc(t_("nível {0} de {1}", lv, 10))}">💰${lv}</span>` : "";
   function drawStores(list) {
     const key = JSON.stringify(list || []);
     if (view.stores.dataset.key === key) return;
@@ -369,6 +370,7 @@
 
     // lojas e revive na loja
     drawStores(live.stores);
+    drawGround(live.ground, new Set((live.lootPicks || []).filter(([i]) => i <= due).map(([, , k]) => k)));
     drawCoins(live.coins, new Set((live.pickups || []).filter(([i]) => i <= due).map(([, , k]) => k)));
     const { out: atStore, hot } = storeOverrides(live, elapsed / live.ms);
     view.stores.querySelectorAll(".ms-store").forEach((el, i) => { const st = live.stores[i]; el.classList.toggle("hot", hot.has(st[0] + "," + st[1])); });
@@ -507,6 +509,13 @@
     view.marks.dataset.key = key;
     view.marks.innerHTML = (barr || []).map(([x, y], i) => `<span class="ms-mark b${usedB?.has(i) ? " used" : ""}" style="left:${x}%;top:${y}%" title="${esc(t_("Barracão"))}">${ARSENAL}</span>`).join("")
       + (hearts || []).map(([x, y], i) => `<span class="ms-mark h${hot?.has(x + "," + y) ? " hot" : usedH?.has(i) || heartsOff ? " used" : ""}" style="left:${x}%;top:${y}%" title="${esc(t_("Coração"))}">💚</span>`).join("");
+  }
+  // caixas de loot no chão (🎒): somem quando um time pega
+  function drawGround(list, gone) {
+    const key = JSON.stringify(list || []) + "|" + [...(gone || [])].join(",");
+    if (view.ground.dataset.key === key) return;
+    view.ground.dataset.key = key;
+    view.ground.innerHTML = (list || []).map(([x, y], i) => gone?.has(i) ? "" : `<span class="ms-loot" style="left:${x}%;top:${y}%" title="${esc(t_("Loot no chão"))}">🎒</span>`).join("");
   }
   function drawCoins(list, gone) {
     const key = JSON.stringify(list || []) + "|" + [...(gone || [])].join(",");
