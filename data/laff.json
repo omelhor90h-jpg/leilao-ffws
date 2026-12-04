@@ -350,8 +350,7 @@
       "team": "LOOPS",
       "role": "BOMBER",
       "r": 80,
-      "photo": "/laff/photos/LOOPS-BROTA10-2.png",
-      "igl": 1
+      "photo": "/laff/photos/LOOPS-BROTA10-2.png"
     },
     {
       "n": "VTEGA",
@@ -365,7 +364,8 @@
       "team": "LOOPS",
       "role": "RUSHER",
       "r": 80,
-      "photo": "/laff/photos/LOOPS-LOST-2.png"
+      "photo": "/laff/photos/LOOPS-LOST-2.png",
+      "igl": 1
     },
     {
       "n": "NESQUIK7",
