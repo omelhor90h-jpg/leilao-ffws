@@ -69,8 +69,8 @@
 /* logo da K9 é escura: no mapa fica branca */
 #ftMapstream img[src$="/laff/logos/K9.png"]{filter:brightness(0) invert(1)}
 .ms-p.heal .hp{box-shadow:0 0 0 1px #4ade80,0 0 6px #4ade80}.ms-p.heal .ball::after{content:"+";position:absolute;top:-7px;right:-7px;font:900 11px/1 sans-serif;color:#4ade80;text-shadow:0 0 3px #000}
-.ms-elim{position:absolute;left:50%;top:14%;transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:10px;padding:9px 16px;border-radius:12px;background:linear-gradient(90deg,#7f1d1d,#450a0a);border:1px solid #f87171;box-shadow:0 8px 30px #000a,0 0 18px #ef444466;color:#fff;font-size:14px;white-space:nowrap;animation:msElim .35s ease-out;pointer-events:none}
-.ms-elim[hidden]{display:none}.ms-elim .lg{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:#111;overflow:hidden}.ms-elim .lg img{width:100%;height:100%;object-fit:contain}.ms-elim .pl{font-weight:900;color:#fca5a5}.ms-elim b::before{content:"💀 "}
+.ms-elim{position:absolute;left:50%;top:14%;transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:10px;padding:9px 16px;border-radius:12px;background:linear-gradient(90deg,#7f1d1d,#450a0a);border:1px solid #f87171;box-shadow:0 8px 30px #000a,0 0 18px #ef444466;color:#fff;font-size:14px;white-space:nowrap;flex-wrap:wrap;justify-content:center;row-gap:5px;max-width:94%;width:max-content;box-sizing:border-box;animation:msElim .35s ease-out;pointer-events:none}
+.ms-elim[hidden]{display:none}.ms-elim .lg{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:#111;overflow:hidden}.ms-elim .lg img{width:100%;height:100%;object-fit:contain}.ms-elim .tot{padding:3px 9px;border-radius:8px;background:rgba(0,0,0,.35);color:#fde68a;font-size:12px;white-space:nowrap}.ms-elim .tot b{color:#fff}.ms-elim .pl{font-weight:900;color:#fca5a5}.ms-elim b::before{content:"💀 "}
 @keyframes msElim{from{opacity:0;transform:translate(-50%,-12px) scale(.92)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
 .ms-p.fk .ball{box-shadow:0 0 0 2px #fde047,0 0 10px #fde047}.ms-p.fv .ball{box-shadow:0 0 0 2px #f87171,0 0 10px #f87171}.ms-p.fk,.ms-p.fv{z-index:5}.ms-p.picked .nick{background:#fde047;color:#111}
 #fd [data-ev]{cursor:pointer;border-radius:6px}#fd [data-ev]:hover{background:#ffffff14}
@@ -457,7 +457,7 @@
     view.elim.hidden = !elim || ended;
     if (elim && !ended) {
       const t = teams[elim.team];
-      setHTML(view.elim, "elim", `<span class="lg">${logo(t)}</span><span><b>${esc(t?.name || "")}</b> ${esc(t_("foi eliminado"))}</span><span class="pl">#${elim.place}${elim.kills != null ? " · 🎯 " + elim.kills : ""}${elim.points != null ? " · +" + ((elim.points || 0) + (elim.kills || 0)) + " pts" : ""}</span>`);
+      setHTML(view.elim, "elim", `<span class="lg">${logo(t)}</span><span><b>${esc(t?.name || "")}</b> ${esc(t_("foi eliminado"))}</span><span class="pl">#${elim.place}${elim.kills != null ? " · 🎯 " + elim.kills : ""}${elim.points != null ? " · +" + ((elim.points || 0) + (elim.kills || 0)) + " pts" : ""}</span>${s.ch?.T?.[elim.team]?.p != null ? `<span class="tot">${esc(t_("Geral"))}: <b>${s.ch.T[elim.team].p} pts</b></span>` : ""}`); // geral: o placar já conta a queda inteira, e a de quem caiu já está fechada
     }
     const win = ended ? live.ev.find(e => e.t === "b") : null;
     view.banner.hidden = !win;
