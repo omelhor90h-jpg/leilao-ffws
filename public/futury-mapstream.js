@@ -212,7 +212,7 @@
     view.ticker.innerHTML = ""; Object.assign(view.world.style, { left: "0%", top: "0%", width: "100%", height: "100%" });
     // fase 1 da safe já aparece na escolha de queda (tracejada)
     view.zone.hidden = !c.nextZone; view.zone.classList.toggle("plan", !!c.nextZone);
-    if (c.nextZone) { const dia = zoneDiameter(.2); Object.assign(view.zone.style, { left: (c.nextZone.sx ?? c.nextZone.x) + "%", top: (c.nextZone.sy ?? c.nextZone.y) + "%", width: dia + "%", height: dia + "%" }); }
+    if (c.nextZone) { const dia = zoneDiameter(.1, c.nextZone.d); Object.assign(view.zone.style, { left: (c.nextZone.sx ?? c.nextZone.x) + "%", top: (c.nextZone.sy ?? c.nextZone.y) + "%", width: dia + "%", height: dia + "%" }); }
     drawStores(c.nextStores);
     drawCoins(c.nextCoins, null);
     drawMarks(c.nextBarr, c.nextHearts, null, null, null);
@@ -328,9 +328,9 @@
     });
     return best;
   }
-  const zoneDiameter = p => p < .2 ? 86 : 86 - 74 * clamp((p - .2) / .8, 0, 1); // igual ao SAFE_DIA do servidor
+  const zoneDiameter = (p, d1 = 86) => p < .2 ? d1 : d1 - (d1 - 12) * clamp((p - .2) / .8, 0, 1); // igual ao SAFE_DIA do servidor (d1 = tamanho da fase 1 desta queda)
   // centro da safe agora: ela anda de (sx, sy) até (x, y) enquanto fecha (igual ao zoneAt do servidor)
-  const zoneAt = (z, p) => { const k = (86 - zoneDiameter(p)) / 74, sx = z.sx ?? z.x, sy = z.sy ?? z.y; return { x: sx + (z.x - sx) * k, y: sy + (z.y - sy) * k }; };
+  const zoneAt = (z, p) => { const d1 = z.d || 86, k = (d1 - zoneDiameter(p, d1)) / (d1 - 12), sx = z.sx ?? z.x, sy = z.sy ?? z.y; return { x: sx + (z.x - sx) * k, y: sy + (z.y - sy) * k }; };
   // Cada jogador anda por conta própria: tem um lado preferido em volta do time, que muda
   // com o tempo, e um ritmo próprio para chegar na safe (uns vão na frente, outros atrás).
   function playerSpot(spot, live, s, t, p, i, progress, elapsed) {
@@ -363,7 +363,7 @@
 
     // safe
     view.zone.hidden = false; view.zone.classList.remove("plan");
-    const zp = clamp(elapsed / live.ms / Math.max(1, teams.length * 5), 0, 1), dia = zoneDiameter(zp); // mesma conta do servidor
+    const zp = clamp(elapsed / live.ms / Math.max(1, teams.length * 5), 0, 1), dia = zoneDiameter(zp, z.d); // mesma conta do servidor
     const zc = zoneAt(z, zp);
     Object.assign(view.zone.style, { left: zc.x + "%", top: zc.y + "%", width: dia + "%", height: dia + "%" }); // % do mundo (quadrado)
 

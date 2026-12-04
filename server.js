@@ -631,17 +631,19 @@ function dropsFor(r, c) {
 }
 // Centro da safe da próxima queda: sorteado antes, para mostrar a fase 1 na escolha de queda.
 // Safe (% do mapa): fase 1 parada com 86 de diâmetro, depois fecha até 12. O centro fica entre 43 e 57 para a fase 1 caber no mapa.
-const SAFE_DIA = p => p < .2 ? 86 : 86 - 74 * Math.min(1, (p - .2) / .8); // fase 1 grande; o centro fica entre 43 e 57 para ela não sair do mapa
-// A safe anda enquanto fecha: começa centrada em (sx, sy), entre 43 e 57 para a fase 1 não sair do mapa, e termina
-// em (x, y), sorteado no mapa todo. O centro anda junto com o raio, então cada fase fica dentro da anterior
-// (por isso o fim fica a no máximo 37% do começo: 43 do raio da fase 1 menos 6 do raio da última).
+const SAFE_DIA = (p, d1 = 86) => p < .2 ? d1 : d1 - (d1 - 12) * Math.min(1, (p - .2) / .8); // fase 1 grande (d1, sorteado por queda), sempre dentro do mapa; a última tem 12
+// A safe muda a cada queda: a fase 1 tem um tamanho sorteado (70% a 86% do mapa) e fica inteira dentro do mapa,
+// então quanto menor, mais longe do meio ela pode começar (sx, sy). Ela anda enquanto fecha até (x, y), sorteado no mapa
+// todo; o centro anda junto com o raio, então cada fase fica dentro da anterior (fim a no máximo d/2 - 6 do começo).
 function zoneFor(c) {
-  if (c.nextZone?.sx != null) return c.nextZone;
-  const sx = 43 + Math.random() * 14, sy = 43 + Math.random() * 14;
-  let x, y; do { x = 8 + Math.random() * 84; y = 8 + Math.random() * 84; } while (Math.hypot(x - sx, y - sy) > 37);
-  return c.nextZone = { x, y, sx, sy };
+  if (c.nextZone?.d != null) return c.nextZone;
+  for (;;) {
+    const d = 70 + Math.random() * 16, r = d / 2, x = 8 + Math.random() * 84, y = 8 + Math.random() * 84;
+    const sx = r + Math.random() * (100 - d), sy = r + Math.random() * (100 - d);
+    if (Math.hypot(x - sx, y - sy) <= r - 6) return c.nextZone = { x, y, sx, sy, d };
+  }
 }
-const zoneAt = (z, p) => { const k = (86 - SAFE_DIA(p)) / 74, sx = z.sx ?? z.x, sy = z.sy ?? z.y; return { x: sx + (z.x - sx) * k, y: sy + (z.y - sy) * k }; };
+const zoneAt = (z, p) => { const d1 = z.d || 86, k = (d1 - SAFE_DIA(p, d1)) / (d1 - 12), sx = z.sx ?? z.x, sy = z.sy ?? z.y; return { x: sx + (z.x - sx) * k, y: sy + (z.y - sy) * k }; };
 function rotsFor(r, c, drops) {
   const rots = {};
   for (const t of r.teams) {
@@ -770,7 +772,7 @@ function queda(r, c) {
     ev.push({ t: "out", team: victim.t.id, place: pl[victim.t.id], points:PTS[pl[victim.t.id]-1]||0, kills: kills[victim.t.id], credits:shot.map(d=>d.attacker) });
   }
   // Safe: fecha junto com o mapa (mesma conta) e derruba quem está fora dela.
-  const zoneP = () => Math.min(1, ev.length / expected), zoneR = () => SAFE_DIA(zoneP()) / 2;
+  const zoneP = () => Math.min(1, ev.length / expected), zoneR = () => SAFE_DIA(zoneP(), zone.d) / 2;
   function safeDamage() {
     for (const team of alive.slice()) {
       if (alive.length < 2 || !team.up.length || zoneP() < .2) continue; // na fase 1 a safe ainda não dá dano
