@@ -526,7 +526,7 @@
     const recent = [];
     for (let i = due - 1; i >= 0 && recent.length < 4; i--) {
       const e = live.ev[i];
-      if (e.t === "k") recent.push(`<div>🔫 ${esc(e.kp)} → ${esc(e.vp)}</div>`);
+      if (e.t === "k") recent.push(`<div>🔫 ${esc(e.kp)} → ${esc(e.vp)}${e.weapon ? ` <small style="opacity:.75;font-weight:600">· ${esc(e.weapon)}</small>` : ""}</div>`);
       else if (e.t === "z") recent.push(`<div>🌀 ${esc(e.vp)} ${esc(t_("caiu para a safe"))}</div>`);
       else if (e.t === "call") recent.push(`<div class="call">⚔️ ${esc(t_("Quebra de call"))}: ${e.teams.map(id => esc(teams[id]?.name)).join(" x ")}</div>`);
       else if (e.t === "hs") recent.push(`<div class="rev">💚 ${esc(teams[e.team]?.name)} ${esc(t_("foi para o coração"))}</div>`);
