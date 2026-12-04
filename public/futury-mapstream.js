@@ -7,7 +7,7 @@
  *   eles trocarem tiro antes do resto da queda (evento "call").
  * - Durante a queda: segue o mesmo relógio do killfeed (S.ch.live.ms por evento) e mostra
  *   cada jogador com a logo do time e o nick, a vida de 0 a 200 e a safe fechando.
- *   O relógio da partida corre em 6x.
+ *   O relógio da partida corre em 4x. Na escolha de queda a fase 1 da safe já aparece (tracejada).
  *
  * A vida é ilustrativa, mas sai sempre igual para todos na sala: é calculada a partir dos
  * eventos da queda (derrubado = 0, revivido volta com parte da vida, quem atira perde um pouco).
@@ -56,7 +56,7 @@
 .ms-stores{position:absolute;inset:0;pointer-events:none;z-index:1}
 .ms-store{position:absolute;transform:translate(-50%,-50%);font-size:11px;line-height:1;width:17px;height:17px;display:grid;place-items:center;border-radius:50%;background:rgba(10,14,24,.72);border:1px solid rgba(255,255,255,.35);opacity:.8;transition:transform .3s,box-shadow .3s,opacity .3s}
 .ms-store.hot{opacity:1;transform:translate(-50%,-50%) scale(1.45);border-color:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.35),0 0 14px #4ade80}
-.ms-zone{position:absolute;border-radius:50%;border:2px solid #38bdf8;box-shadow:0 0 0 9999px rgba(3,7,18,.45);transform:translate(-50%,-50%);pointer-events:none;transition:width .6s linear,height .6s linear}
+.ms-zone.plan{border-style:dashed;transition:none}.ms-zone{position:absolute;border-radius:50%;border:2px solid #38bdf8;box-shadow:0 0 0 9999px rgba(3,7,18,.45);transform:translate(-50%,-50%);pointer-events:none;transition:width .6s linear,height .6s linear}
 .ms-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .ms-p{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:1px;transition:left .45s linear,top .45s linear,opacity .5s;pointer-events:none;z-index:2}
 .ms-p .ball{width:22px;height:22px;border-radius:50%;border:2px solid var(--c);background:#111;box-shadow:0 0 7px var(--c);display:grid;place-items:center;overflow:hidden}
@@ -200,7 +200,10 @@
     if (!c.pick) pickMode = "drop"; else if (myDrop && pickMode === "drop") pickMode = "rot";
     view.map.classList.toggle("pick", picking);
     view.map.classList.toggle("rot", picking && pickMode === "rot");
-    view.zone.hidden = true; view.ticker.innerHTML = "";
+    view.ticker.innerHTML = "";
+    // fase 1 da safe já aparece na escolha de queda (tracejada)
+    view.zone.hidden = !c.nextZone; view.zone.classList.toggle("plan", !!c.nextZone);
+    if (c.nextZone) { const dia = zoneDiameter(.2); Object.assign(view.zone.style, { left: c.nextZone.x + "%", top: c.nextZone.y + "%", width: dia + "cqw", height: dia + "cqw" }); }
     drawStores(c.nextStores);
     drawCoins(c.nextCoins, null);
     view.svg.innerHTML = `<defs>${teams.map(t => `<marker id="msArr${t.id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${color(t.id)}"/></marker>`).join("")}</defs>` +
@@ -327,7 +330,7 @@
     view.help.hidden = true;
 
     // safe
-    view.zone.hidden = false;
+    view.zone.hidden = false; view.zone.classList.remove("plan");
     const dia = zoneDiameter(progress);
     Object.assign(view.zone.style, { left: z.x + "%", top: z.y + "%", width: dia + "cqw", height: dia + "cqw" });
 
