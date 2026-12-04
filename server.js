@@ -716,9 +716,28 @@ function queda(r, c) {
   c.drops = {}; c.rots = {}; c.ready = {};
   const loot = Object.fromEntries(r.teams.map(t => [t.id, lootLevel(stores, drops[t.id])]));
   const alive = r.teams.map(t => ({
-    t, power: str(t) * (.8 + Math.random() * .4) * (1 + LOOT_BONUS * loot[t.id]),
+    t, power: str(t) * (.8 + Math.random() * .4), loot: loot[t.id], lootPh: 1,
     up: [...t.p.slice(0, 4)], down: [], coins: 0
   }));
+  // Loot cresce durante a queda: cada call nova que o time visita na rotação (perto da loja) dá +1, e na fase 4
+  // da safe o time vivo acha mais loot (+1). Vai até o nível máximo. lootUps = [lance, time, nível] para o mapa mostrar.
+  const lootUps = [], pw = team => team.power * (1 + LOOT_BONUS * team.loot);
+  function lootGrow(team) {
+    const ph = Math.floor(zoneP() * 5) + 1, at = posAt(team);
+    team.seen ??= new Set(stores.filter(([x, y]) => Math.hypot(x - drops[team.t.id].x, y - drops[team.t.id].y) <= LOOT_RINGS[2]).map(String));
+    let lv = team.loot;
+    for (const st of stores) if (!team.seen.has(String(st)) && Math.hypot(st[0] - at.x, st[1] - at.y) <= LOOT_RINGS[2]) { team.seen.add(String(st)); lv++; }
+    for (; team.lootPh < ph; team.lootPh++) if (team.lootPh + 1 === 4) lv++;
+    lv = Math.min(LOOT_RINGS.length, lv);
+    if (lv > team.loot) { team.loot = lv; lootUps.push([ev.length, team.t.id, lv]); }
+  }
+  // No pouso, o time pega todas as moedas dentro da bolinha de escolha de call (raio CALL_RADIUS);
+  // se duas bolinhas cobrem a mesma moeda, fica com quem caiu mais perto dela.
+  coinSpots.forEach(([x, y], i) => {
+    let best = null, bd = CALL_RADIUS;
+    for (const team of alive) { const d = drops[team.t.id], dd = Math.hypot(x - d.x, y - d.y); if (dd <= bd) { bd = dd; best = team; } }
+    if (best) { taken.add(i); best.coins++; pickups.push([0, best.t.id, i]); }
+  });
   for (const team of alive) { collect(team); lootBarracks(team); } // o que está no lugar da queda
   for (const team of alive) {
     kills[team.t.id] = 0;
@@ -760,15 +779,15 @@ function queda(r, c) {
     for (let i = 0; i < fights && alive.length > 1; i++) {
       const here = alive.filter(x => group.includes(x.t.id));
       if (here.length < 2) break;
-      const weakest = here.slice().sort((a, b) => a.power - b.power);
+      const weakest = here.slice().sort((a, b) => pw(a) - pw(b));
       const victim = Math.random() < .65 ? weakest[0] : R(here);
       const others = here.filter(x => x !== victim);
-      let roll = Math.random() * others.reduce((sum, x) => sum + x.power * x.up.length, 0);
-      knock(victim, others.find(x => (roll -= x.power * x.up.length) < 0) || others[0]);
+      let roll = Math.random() * others.reduce((sum, x) => sum + pw(x) * x.up.length, 0);
+      knock(victim, others.find(x => (roll -= pw(x) * x.up.length) < 0) || others[0]);
     }
   }
   while (alive.length > 1) {
-    for (const team of alive) { collect(team); lootBarracks(team); }
+    for (const team of alive) { collect(team); lootBarracks(team); lootGrow(team); }
     safeDamage(); if (alive.length < 2) break;
     hearts();
     const canSave = alive.filter(x => !x.heart && x.coins >= reviveCost() && x.down.length && x.up.length);
@@ -786,10 +805,10 @@ function queda(r, c) {
     }
     // Escolhe quem derruba quem entre os pares que estão perto (até KILL_RANGE).
     // O time mais fraco ainda tende a cair primeiro, e o mais forte/mais perto tende a atirar.
-    const byPower = alive.slice().sort((a, b) => a.power - b.power), frailty = x => [1, .4][byPower.indexOf(x)] ?? .08;
+    const byPower = alive.slice().sort((a, b) => pw(a) - pw(b)), frailty = x => [1, .4][byPower.indexOf(x)] ?? .08;
     const pairs = [];
     for (const v of alive) for (const a of alive) if (a !== v) pairs.push({ v, a, d: dist(v, a) });
-    const weight = p => p.d > KILL_RANGE ? 0 : frailty(p.v) * (p.v.heart ? 1.3 : 1) * p.a.power * p.a.up.length * Math.exp(-p.d / FIGHT_RANGE);
+    const weight = p => p.d > KILL_RANGE ? 0 : frailty(p.v) * (p.v.heart ? 1.3 : 1) * pw(p.a) * p.a.up.length * Math.exp(-p.d / FIGHT_RANGE);
     // dois times muito perto sempre trocam tiro: se houver algum par assim, a próxima derrubada sai dele
     // quem está sozinho pode fugir desta troca (não cai agora) e ganha chance maior de salvar na loja
     const fled = new Set(alive.filter(x => !x.heart && x.up.length === 1 && x.down.length && Math.random() < FLEE_CHANCE));
@@ -800,7 +819,7 @@ function queda(r, c) {
     let pick;
     if (total > 0) { let roll = Math.random() * total; pick = pairs.find(p => (roll -= weight(p)) < 0) || pairs[0]; }
     else if (travel() < 1) { ev.push({ t: "move" }); continue; } // ninguém perto: os times andam (sem tiro de longe)
-    else { const close = pairs.reduce((m, p) => p.d < m.d ? p : m); pick = close.v.power <= close.a.power ? close : { v: close.a, a: close.v, d: close.d }; }
+    else { const close = pairs.reduce((m, p) => p.d < m.d ? p : m); pick = pw(close.v) <= pw(close.a) ? close : { v: close.a, a: close.v, d: close.d }; }
     knock(pick.v, pick.a, pick.d);
   }
   const w = alive[0].t; pl[w.id] = 1;
@@ -820,7 +839,7 @@ function queda(r, c) {
     return { id, rank, placement, kills: kills[id], revives: ev.filter(e => e.t === "revive" && e.team === id).length, points: placement + kills[id] };
   }).sort((a, b) => a.rank - b.rank);
   ev.forEach(e => { if (e.t === "out") e.kills = kills[e.team]; }); // abate ainda conta depois de sair (quando o time derrubado é eliminado)
-  return { ev, stats, map, drops, rots, zone, stores, loot, coins: coinSpots, pickups, barr: barrSpots, barrPicks, hearts: heartSpots };
+  return { ev, stats, map, drops, rots, zone, stores, loot, lootUps, coins: coinSpots, pickups, barr: barrSpots, barrPicks, hearts: heartSpots };
 }
 function champion(r) { const c = r.ch; if (c.mode == "br") return c.fmt == "cr" ? c.win : brRank(c)[0]; const l = c.S[c.S.length - 1].gs; return c.fmt == "liga" ? rank(c, c.gr[0])[0] : c.W[l[l.length - 1].id]; }
 function roundHighlights(events) {
@@ -949,7 +968,7 @@ function runPlay(r) {
   });
   if (!br) { ev.forEach(e => e.at ??= 0); ev.sort((x, y) => x.at - y.at); }
   const ms = br ? brMs(c) : 650; // mapa: 4x ou 6x no relógio da partida (o anfitrião escolhe)
-  c.live={n:s.n,map:result.map,drops:result.drops,rots:result.rots,zone:result.zone,stores:result.stores,loot:result.loot,coins:result.coins,pickups:result.pickups,barr:result.barr,barrPicks:result.barrPicks,hearts:result.hearts,cs:br?undefined:cs,roundMs:CS_ROUND_MS,gapMs:CS_GAP_MS,ev,ms,start:Date.now()}; push(r);
+  c.live={n:s.n,map:result.map,drops:result.drops,rots:result.rots,zone:result.zone,stores:result.stores,loot:result.loot,lootUps:result.lootUps,coins:result.coins,pickups:result.pickups,barr:result.barr,barrPicks:result.barrPicks,hearts:result.hearts,cs:br?undefined:cs,roundMs:CS_ROUND_MS,gapMs:CS_GAP_MS,ev,ms,start:Date.now()}; push(r);
   io.to(r.code).emit("feed", { n: s.n, ev, ms });
   const finish = () => {
     if (!rooms[r.code] || r.ch != c) return;
