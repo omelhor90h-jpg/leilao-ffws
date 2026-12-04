@@ -74,7 +74,9 @@
 @keyframes msElim{from{opacity:0;transform:translate(-50%,-12px) scale(.92)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
 .ms-p.fk .ball{box-shadow:0 0 0 2px #fde047,0 0 10px #fde047}.ms-p.fv .ball{box-shadow:0 0 0 2px #f87171,0 0 10px #f87171}.ms-p.fk,.ms-p.fv{z-index:5}.ms-p.picked .nick{background:#fde047;color:#111}
 #fd [data-ev]{cursor:pointer;border-radius:6px}#fd [data-ev]:hover{background:#ffffff14}
-.ms-team .loot{font-size:10px;font-weight:900;margin-left:auto;margin-right:6px;white-space:nowrap;opacity:.75}.ms-team .loot.l2{opacity:.9}.ms-team .loot.l3{opacity:1;color:#fde047}.ms-team .loot+.tk{margin-left:0}
+.ms-team .loot{font-size:10px;font-weight:900;margin-left:auto;margin-right:6px;white-space:nowrap;opacity:.75}.ms-team .loot.l2{opacity:.9}.ms-team .loot.l3{opacity:.9;color:#fef08a}
+.loot.l4{opacity:1;color:#fde047}
+.loot.l5{opacity:1;color:#f59e0b;text-shadow:0 0 6px rgba(245,158,11,.6)}.ms-team .loot+.tk{margin-left:0}
 .ms-team .co{font-size:11px;font-weight:900;color:#facc15;margin-right:6px;white-space:nowrap}#ftMapstream .ms-team .top .nm{flex:1;min-width:0}#ftMapstream .ms-team .top .loot,#ftMapstream .ms-team .top .tk{margin-left:0}
 .ms-marks{position:absolute;inset:0;pointer-events:none;z-index:1}.ms-mark{position:absolute;transform:translate(-50%,-50%);width:16px;height:16px;display:grid;place-items:center;font-size:10px;line-height:1;border-radius:5px;transition:opacity .4s,box-shadow .4s}.ms-mark.h{background:rgba(15,118,110,.9);border:1px solid #5eead4}.ms-mark.b{background:rgba(28,25,23,.92);border:1px solid #fbbf24}.ars{width:12px;height:12px;display:inline-block;vertical-align:-2px}.ms-mark.used{opacity:.28;filter:grayscale(1)}.ms-mark.hot{opacity:1;box-shadow:0 0 0 4px rgba(45,212,191,.4),0 0 14px #2dd4bf}
 .ms-coins{position:absolute;inset:0;pointer-events:none}.ms-coin{position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff7c2,#facc15 55%,#a16207);box-shadow:0 0 4px #facc15aa}
@@ -226,7 +228,7 @@
     }).join(""));
     const chosen = teams.filter(t => drops[t.id]).length;
     const rc = t => (c.rotCount || {})[t.id] ?? rots[t.id]?.length ?? 0, rotated = teams.filter(t => rc(t)).length, ready = c.ready || {}, myRot = rots[s.me] || [];
-    setHTML(view.side, "side", `<span class="k">${esc(t_("PRÓXIMA QUEDA"))}</span><span class="v">${esc(MAP_LABEL[c.nextMap] || c.nextMap)}</span>${c.pick ? `<span class="k">${esc(t_("ESCOLHA"))}</span><span class="v pick-clock">${Math.ceil(left / 1000)}s</span>` : ""}<small>📍 ${esc(t_("{0} de {1} times escolheram", chosen, teams.length))}</small><small>🧭 ${esc(t_("{0} de {1} rotações", rotated, teams.length))}</small><small>${esc(t_("Quem não escolher cai em um lugar aleatório."))}</small><small>💰 ${esc(t_("Cair dentro de uma cidade (perto da loja) dá loot melhor e deixa o time mais forte."))}</small><small>🪙 ${esc(t_("Passe perto das moedas para pegar; cada abate dá 2 moedas. Reviver custa 4 moedas (6 a partir da 2ª safe) e só dá perto de uma loja (na última safe, só dentro dela)."))}</small><small>${ARSENAL} ${esc(t_("Barracão: abrir custa 8 moedas; o loot deixa o time mais forte."))} 💚 ${esc(t_("Coração: o time fica parado um tempo e levanta todos os derrubados de graça (só até a fase 3)."))}</small>${myDrop ? `<small>${esc(t_("Seu loot"))}: <b>${esc(t_(["Nenhum", "Baixo", "Médio", "Alto"][lootLevel(c.nextStores, myDrop)]))}</b></small>` : ""}`);
+    setHTML(view.side, "side", `<span class="k">${esc(t_("PRÓXIMA QUEDA"))}</span><span class="v">${esc(MAP_LABEL[c.nextMap] || c.nextMap)}</span>${c.pick ? `<span class="k">${esc(t_("ESCOLHA"))}</span><span class="v pick-clock">${Math.ceil(left / 1000)}s</span>` : ""}<small>📍 ${esc(t_("{0} de {1} times escolheram", chosen, teams.length))}</small><small>🧭 ${esc(t_("{0} de {1} rotações", rotated, teams.length))}</small><small>${esc(t_("Quem não escolher cai em um lugar aleatório."))}</small><small>💰 ${esc(t_("Cair dentro de uma cidade (perto da loja) dá loot melhor e deixa o time mais forte."))}</small><small>🪙 ${esc(t_("Passe perto das moedas para pegar; cada abate dá 2 moedas. Reviver custa 4 moedas (6 a partir da 2ª safe) e só dá perto de uma loja (na última safe, só dentro dela)."))}</small><small>${ARSENAL} ${esc(t_("Barracão: abrir custa 8 moedas; o loot deixa o time mais forte."))} 💚 ${esc(t_("Coração: o time fica parado um tempo e levanta todos os derrubados de graça (só até a fase 3)."))}</small>${myDrop ? `<small>${esc(t_("Seu loot"))}: <b>${esc(t_(LOOT_NAMES[lootLevel(c.nextStores, myDrop)]))}</b></small>` : ""}`);
     setHTML(view.teams, "teams", `<div class="hd"><span>${esc(t_("Equipes"))}</span><span>${teams.length}</span></div>` + teams.map(t =>
       `<div class="ms-team" style="--c:${color(t.id)}"><div class="top"><span class="lg">${logo(t)}</span><span class="nm">${esc(t.name)}</span>${lootTag(lootLevel(c.nextStores, drops[t.id]))}<span class="ct">${drops[t.id] ? (hot.has(t.id) ? "⚔️" : "📍") : "—"}${rc(t) ? "🧭" + rc(t) : ""}${ready[t.id] ? " ✅" : ""}</span></div></div>`).join(""));
     view.help.hidden = false;
@@ -242,9 +244,10 @@
   }
 
   // mesmo cálculo do servidor: quanto mais perto da loja da cidade, melhor o loot
-  const LOOT_RINGS = [4, 7, 11];
-  const lootLevel = (stores, p) => { if (!p) return 0; const d = Math.min(Infinity, ...(stores || []).map(([x, y]) => Math.hypot(x - p.x, y - p.y))); return d <= LOOT_RINGS[0] ? 3 : d <= LOOT_RINGS[1] ? 2 : d <= LOOT_RINGS[2] ? 1 : 0; };
-  const lootTag = lv => lv ? `<span class="loot l${lv}" title="${esc(t_("Loot"))}: ${esc(t_(["", "Baixo", "Médio", "Alto"][lv]))}">💰${lv}</span>` : "";
+  const LOOT_RINGS = [3, 5, 7, 9.5, 12.5]; // mesma conta do servidor
+  const LOOT_NAMES = ["Nenhum", "Muito baixo", "Baixo", "Médio", "Alto", "Muito alto"];
+  const lootLevel = (stores, p) => { if (!p) return 0; const d = Math.min(Infinity, ...(stores || []).map(([x, y]) => Math.hypot(x - p.x, y - p.y))); const i = LOOT_RINGS.findIndex(r => d <= r); return i < 0 ? 0 : LOOT_RINGS.length - i; };
+  const lootTag = lv => lv ? `<span class="loot l${lv}" title="${esc(t_("Loot"))}: ${esc(t_(LOOT_NAMES[lv]))}">💰${lv}</span>` : "";
   function drawStores(list) {
     const key = JSON.stringify(list || []);
     if (view.stores.dataset.key === key) return;

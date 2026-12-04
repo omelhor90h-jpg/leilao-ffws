@@ -610,8 +610,8 @@ const KILL_RANGE = 8; // % do mapa: distância máxima de uma kill (se ninguém 
 const TRAVEL_END = .8; // ...e chegam na safe com 80% da queda (mapa usa a mesma conta)
 const LOOT_PHASE = .1; // começo da queda em que os times ficam lootando onde caíram (mapa usa a mesma conta)
 // Loot: cair dentro de uma cidade (perto da loja dela) deixa o time mais forte na queda.
-const LOOT_RINGS = [4, 7, 11], LOOT_BONUS = .07; // até 4% da loja = nível 3, até 7% = 2, até 11% = 1; +7% de força por nível
-const lootLevel = (stores, p) => { const d = Math.min(Infinity, ...stores.map(([x, y]) => Math.hypot(x - p.x, y - p.y))); return d <= LOOT_RINGS[0] ? 3 : d <= LOOT_RINGS[1] ? 2 : d <= LOOT_RINGS[2] ? 1 : 0; };
+const LOOT_RINGS = [3, 5, 7, 9.5, 12.5], LOOT_BONUS = .05; // até 3% da loja = nível 5, até 5% = 4, 7% = 3, 9,5% = 2, 12,5% = 1; +5% de força por nível
+const lootLevel = (stores, p) => { const d = Math.min(Infinity, ...stores.map(([x, y]) => Math.hypot(x - p.x, y - p.y))); const i = LOOT_RINGS.findIndex(r => d <= r); return i < 0 ? 0 : LOOT_RINGS.length - i; };
 const KILL_COINS = 2; // cada abate (confirmado quando o time derrubado é eliminado) dá moedas a quem derrubou
 const REVIVE_COST = 4; // moedas para reviver; só dá para reviver perto de uma loja (na última safe, só loja dentro dela)
 const REVIVE_COST_LATE = 6; // a partir da 2ª safe
