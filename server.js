@@ -597,7 +597,7 @@ function queda(r, c) {
       }
       pl[victim.t.id] = alive.length;
       alive.splice(alive.indexOf(victim), 1);
-      ev.push({ t: "out", team: victim.t.id, place: pl[victim.t.id], points:PTS[pl[victim.t.id]-1]||0, credits:victim.down.map(d=>d.attacker) });
+      ev.push({ t: "out", team: victim.t.id, place: pl[victim.t.id], points:PTS[pl[victim.t.id]-1]||0, kills: kills[victim.t.id], credits:victim.down.map(d=>d.attacker) });
     }
   }
   // Quebra de call: quem caiu no mesmo lugar troca tiro antes do resto da queda.
@@ -663,6 +663,7 @@ function queda(r, c) {
     const rank = pl[id], placement = PTS[rank - 1] || 0;
     return { id, rank, placement, kills: kills[id], revives: ev.filter(e => e.t === "revive" && e.team === id).length, points: placement + kills[id] };
   }).sort((a, b) => a.rank - b.rank);
+  ev.forEach(e => { if (e.t === "out") e.kills = kills[e.team]; }); // abate ainda conta depois de sair (quando o time derrubado é eliminado)
   return { ev, stats, map, drops, rots, zone, stores, loot, coins: coinSpots, pickups };
 }
 function champion(r) { const c = r.ch; if (c.mode == "br") return c.fmt == "cr" ? c.win : brRank(c)[0]; const l = c.S[c.S.length - 1].gs; return c.fmt == "liga" ? rank(c, c.gr[0])[0] : c.W[l[l.length - 1].id]; }
