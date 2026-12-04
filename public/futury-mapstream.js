@@ -51,7 +51,7 @@
 .ms-side{flex:1 1 110px;min-width:100px;padding:10px;border-right:1px solid rgba(255,255,255,.08);color:#fff;display:flex;flex-direction:column;gap:6px}
 .ms-side .k{font-size:10px;font-weight:800;color:#38bdf8}.ms-side .v{font-size:22px;font-weight:900;font-variant-numeric:tabular-nums}.ms-side small{color:rgba(255,255,255,.5);font-size:10px}
 .ms-map{flex:3 1 300px;min-width:260px;align-self:flex-start;position:relative;container-type:inline-size;aspect-ratio:1/1;overflow:hidden;background:#05060a;user-select:none}
-.ms-world{position:absolute;inset:0;transform-origin:0 0;transition:transform 1s linear}.ms-world .ms-p,.ms-world .ms-store,.ms-world .ms-drop{scale:var(--inv,1);transform-origin:0 0}.ms-world .ms-coin{scale:var(--inv,1);transform-origin:3.5px 3.5px}
+.ms-world{position:absolute;inset:0;transform-origin:0 0;transition:transform 1s linear}.ms-world .ms-p,.ms-world .ms-store,.ms-world .ms-drop{scale:var(--inv,1);transform-origin:0 0}.ms-world .ms-coin{scale:var(--inv,1);transform-origin:3.5px 3.5px}.ms-world .ms-mark{scale:var(--inv,1);transform-origin:0 0}
 .ms-world>img.bg,.ms-map>img.bg{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:fill;opacity:.88;pointer-events:none}
 .ms-map.pick{cursor:crosshair}
 .ms-stores{position:absolute;inset:0;pointer-events:none;z-index:1}
@@ -76,6 +76,7 @@
 #fd [data-ev]{cursor:pointer;border-radius:6px}#fd [data-ev]:hover{background:#ffffff14}
 .ms-team .loot{font-size:10px;font-weight:900;margin-left:auto;margin-right:6px;white-space:nowrap;opacity:.75}.ms-team .loot.l2{opacity:.9}.ms-team .loot.l3{opacity:1;color:#fde047}.ms-team .loot+.tk{margin-left:0}
 .ms-team .co{font-size:11px;font-weight:900;color:#facc15;margin-right:6px;white-space:nowrap}#ftMapstream .ms-team .top .nm{flex:1;min-width:0}#ftMapstream .ms-team .top .loot,#ftMapstream .ms-team .top .tk{margin-left:0}
+.ms-marks{position:absolute;inset:0;pointer-events:none;z-index:1}.ms-mark{position:absolute;transform:translate(-50%,-50%);width:16px;height:16px;display:grid;place-items:center;font-size:10px;line-height:1;border-radius:5px;transition:opacity .4s,box-shadow .4s}.ms-mark.h{background:rgba(15,118,110,.9);border:1px solid #5eead4}.ms-mark.b{background:rgba(51,65,85,.9);border:1px solid #cbd5e1}.ms-mark.used{opacity:.28;filter:grayscale(1)}.ms-mark.hot{opacity:1;box-shadow:0 0 0 4px rgba(45,212,191,.4),0 0 14px #2dd4bf}
 .ms-coins{position:absolute;inset:0;pointer-events:none}.ms-coin{position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff7c2,#facc15 55%,#a16207);box-shadow:0 0 4px #facc15aa}
 .ms-tabs{display:inline-flex;gap:4px;margin-right:6px;vertical-align:middle}.ms-tabs button{padding:3px 9px;font-size:11px;font-weight:800;border-radius:6px;background:#1a2233;color:#cbd5e1;border:1px solid #334155;cursor:pointer}.ms-tabs button[aria-pressed=true]{background:#0ea5e9;color:#04121f;border-color:#38bdf8}.ms-tabs button:disabled{opacity:.6;cursor:default}.ms-tabs button.ready{background:#16a34a;color:#fff;border-color:#4ade80}.ms-map.rot{cursor:alias}.pick-clock{color:#facc15}
 .ms-drop{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none;z-index:2}
@@ -130,14 +131,14 @@
       <div class="ms-head"><span>MAPSTREAM 2D · Leilão FFWS · ${esc(MAP_LABEL[mapId] || mapId)}</span><span class="${newMode === "live" ? "live" : "plan"}">${newMode === "live" ? "● " + esc(t_("PARTIDA SIMULADA")) + " · " + SPEED + "x" : "● " + esc(t_("ESCOLHA DE QUEDA"))}</span></div>
       <div class="ms-row">
         <div class="ms-side"></div>
-        <div class="ms-map"><div class="ms-world"><img class="bg" alt="" src="${MAP_IMAGES[mapId] || MAP_IMAGES.bermuda}"><div class="ms-coins"></div><div class="ms-stores"></div><div class="ms-zone" hidden></div><svg class="ms-svg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg><div class="ms-layer"></div></div><div class="ms-ticker"></div><div class="ms-banner" hidden></div><div class="ms-elim" hidden></div></div>
+        <div class="ms-map"><div class="ms-world"><img class="bg" alt="" src="${MAP_IMAGES[mapId] || MAP_IMAGES.bermuda}"><div class="ms-coins"></div><div class="ms-marks"></div><div class="ms-stores"></div><div class="ms-zone" hidden></div><svg class="ms-svg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg><div class="ms-layer"></div></div><div class="ms-ticker"></div><div class="ms-banner" hidden></div><div class="ms-elim" hidden></div></div>
         <div class="ms-teams"></div>
       </div>
       <div class="ms-help" hidden></div>`;
     view = {
       side: section.querySelector(".ms-side"), map: section.querySelector(".ms-map"), world: section.querySelector(".ms-world"), zone: section.querySelector(".ms-zone"),
       svg: section.querySelector(".ms-svg"), layer: section.querySelector(".ms-layer"), ticker: section.querySelector(".ms-ticker"),
-      banner: section.querySelector(".ms-banner"), stores: section.querySelector(".ms-stores"), coins: section.querySelector(".ms-coins"), elim: section.querySelector(".ms-elim"), teams: section.querySelector(".ms-teams"), help: section.querySelector(".ms-help")
+      banner: section.querySelector(".ms-banner"), stores: section.querySelector(".ms-stores"), marks: section.querySelector(".ms-marks"), coins: section.querySelector(".ms-coins"), elim: section.querySelector(".ms-elim"), teams: section.querySelector(".ms-teams"), help: section.querySelector(".ms-help")
     };
     view.map.addEventListener("click", onMapClick);
     view.help.addEventListener("click", e => {
@@ -208,6 +209,7 @@
     if (c.nextZone) { const dia = zoneDiameter(.2); Object.assign(view.zone.style, { left: c.nextZone.x + "%", top: c.nextZone.y + "%", width: dia + "cqw", height: dia + "cqw" }); }
     drawStores(c.nextStores);
     drawCoins(c.nextCoins, null);
+    drawMarks(c.nextBarr, c.nextHearts, null, null, null);
     view.svg.innerHTML = `<defs>${teams.map(t => `<marker id="msArr${t.id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${color(t.id)}"/></marker>`).join("")}</defs>` +
       teams.filter(t => drops[t.id] && rots[t.id]?.length).map(t => { const path = [drops[t.id], ...rots[t.id]];
         return path.slice(1).map((b, i) => `<line x1="${path[i].x}" y1="${path[i].y}" x2="${b.x}" y2="${b.y}" stroke="${color(t.id)}" stroke-width=".55" stroke-dasharray="1.6 1" marker-end="url(#msArr${t.id})"/>`).join(""); }).join("") +
@@ -218,7 +220,7 @@
     }).join(""));
     const chosen = teams.filter(t => drops[t.id]).length;
     const rc = t => (c.rotCount || {})[t.id] ?? rots[t.id]?.length ?? 0, rotated = teams.filter(t => rc(t)).length, ready = c.ready || {}, myRot = rots[s.me] || [];
-    setHTML(view.side, "side", `<span class="k">${esc(t_("PRÓXIMA QUEDA"))}</span><span class="v">${esc(MAP_LABEL[c.nextMap] || c.nextMap)}</span>${c.pick ? `<span class="k">${esc(t_("ESCOLHA"))}</span><span class="v pick-clock">${Math.ceil(left / 1000)}s</span>` : ""}<small>📍 ${esc(t_("{0} de {1} times escolheram", chosen, teams.length))}</small><small>🧭 ${esc(t_("{0} de {1} rotações", rotated, teams.length))}</small><small>${esc(t_("Quem não escolher cai em um lugar aleatório."))}</small><small>💰 ${esc(t_("Cair dentro de uma cidade (perto da loja) dá loot melhor e deixa o time mais forte."))}</small><small>🪙 ${esc(t_("Passe perto das moedas para pegar; cada abate dá 2 moedas. Reviver custa 4 moedas (6 a partir da 2ª safe) e só dá perto de uma loja (na última safe, só dentro dela)."))}</small>${myDrop ? `<small>${esc(t_("Seu loot"))}: <b>${esc(t_(["Nenhum", "Baixo", "Médio", "Alto"][lootLevel(c.nextStores, myDrop)]))}</b></small>` : ""}`);
+    setHTML(view.side, "side", `<span class="k">${esc(t_("PRÓXIMA QUEDA"))}</span><span class="v">${esc(MAP_LABEL[c.nextMap] || c.nextMap)}</span>${c.pick ? `<span class="k">${esc(t_("ESCOLHA"))}</span><span class="v pick-clock">${Math.ceil(left / 1000)}s</span>` : ""}<small>📍 ${esc(t_("{0} de {1} times escolheram", chosen, teams.length))}</small><small>🧭 ${esc(t_("{0} de {1} rotações", rotated, teams.length))}</small><small>${esc(t_("Quem não escolher cai em um lugar aleatório."))}</small><small>💰 ${esc(t_("Cair dentro de uma cidade (perto da loja) dá loot melhor e deixa o time mais forte."))}</small><small>🪙 ${esc(t_("Passe perto das moedas para pegar; cada abate dá 2 moedas. Reviver custa 4 moedas (6 a partir da 2ª safe) e só dá perto de uma loja (na última safe, só dentro dela)."))}</small><small>🏚️ ${esc(t_("Barracão: abrir custa 8 moedas; o loot deixa o time mais forte."))} 💚 ${esc(t_("Coração: o time fica parado um tempo e levanta todos os derrubados de graça (só até a fase 3)."))}</small>${myDrop ? `<small>${esc(t_("Seu loot"))}: <b>${esc(t_(["Nenhum", "Baixo", "Médio", "Alto"][lootLevel(c.nextStores, myDrop)]))}</b></small>` : ""}`);
     setHTML(view.teams, "teams", `<div class="hd"><span>${esc(t_("Equipes"))}</span><span>${teams.length}</span></div>` + teams.map(t =>
       `<div class="ms-team" style="--c:${color(t.id)}"><div class="top"><span class="lg">${logo(t)}</span><span class="nm">${esc(t.name)}</span>${lootTag(lootLevel(c.nextStores, drops[t.id]))}<span class="ct">${drops[t.id] ? (hot.has(t.id) ? "⚔️" : "📍") : "—"}${rc(t) ? "🧭" + rc(t) : ""}${ready[t.id] ? " ✅" : ""}</span></div></div>`).join(""));
     view.help.hidden = false;
@@ -283,6 +285,8 @@
         if (k && k.st === "alive") { k.hp = Math.max(1, k.hp - (12 + r % 70)); k.hit = i; }
       } else if (e.t === "revive") {
         const p = P(e.team, e.player); if (p) { p.st = "alive"; p.hp = 50 + r % 60; p.hit = i; }
+      } else if (e.t === "hr") {
+        (e.players || []).forEach((n, j) => { const p = P(e.team, n); if (p) { p.st = "alive"; p.hp = 60 + (r + j * 37) % 60; p.hit = i; } });
       } else if (e.t === "out") {
         for (const p of players.values()) if (p.team === e.team) { p.st = "dead"; p.hp = 0; }
       } else if (e.t === "call") e.teams.forEach(id => callTeams.add(id));
@@ -294,7 +298,7 @@
 
   // Mesma conta do servidor (posAt): o time anda pelo caminho conforme os eventos da queda,
   // assim quem briga no servidor está perto no mapa também.
-  const LOOT_PHASE = .1, TRAVEL_END = .8;
+  const LOOT_PHASE = .1, TRAVEL_END = .8, BARR_COST = 8;
   function teamSpot(t, idx, live, tNow, total) {
     const d = live.drops?.[t.id] || { x: 50, y: 50 }, z = live.zone || { x: 50, y: 50 }, o = live.rots?.[t.id];
     const go = clamp((tNow / Math.max(1, total * 5) - LOOT_PHASE) / (TRAVEL_END - LOOT_PHASE), 0, 1);
@@ -302,6 +306,18 @@
     const p = go * (path.length - 1), i = Math.min(path.length - 2, Math.floor(p)), k = p - i;
     const ang = (idx / Math.max(1, total)) * Math.PI * 2, off = 2.5 * go; // na safe cada time fica num cantinho
     return { x: path[i].x + (path[i + 1].x - path[i].x) * k + Math.cos(ang) * off, y: path[i].y + (path[i + 1].y - path[i].y) * k + Math.sin(ang) * off };
+  }
+  // Coração: do "hs" até o "hr" (ou até o time cair) o time fica parado nele, igual ao servidor.
+  function heartHold(live, team, tNow) {
+    let best = null;
+    live.ev.forEach((e, i) => {
+      if (e.t !== "hs" || e.team !== team || i + 1 > tNow + 1.5) return;
+      const j = live.ev.findIndex((x, k) => k > i && x.team === team && (x.t === "hr" || x.t === "out"));
+      const w = smooth(clamp((tNow - i) / 1.5, 0, 1)) * (j < 0 ? 1 : smooth(clamp(1 - (tNow - (j + 1)) / 1.5, 0, 1)));
+      const h = live.hearts?.[e.h];
+      if (h && w > 0) best = { x: h[0], y: h[1], w, on: j < 0 || tNow < j + 1 };
+    });
+    return best;
   }
   const zoneDiameter = p => p < .2 ? 86 : 86 - 74 * clamp((p - .2) / .8, 0, 1); // igual ao SAFE_DIA do servidor
   // Cada jogador anda por conta própria: tem um lado preferido em volta do time, que muda
@@ -349,7 +365,14 @@
     view.stores.querySelectorAll(".ms-store").forEach((el, i) => { const st = live.stores[i]; el.classList.toggle("hot", hot.has(st[0] + "," + st[1])); });
 
     // jogadores no mapa
-    const tNow = elapsed / live.ms, pos = new Map(), spots = new Map(teams.map((t, idx) => [t.id, teamSpot(t, idx, live, tNow, teams.length)]));
+    const tNow = elapsed / live.ms, pos = new Map(), holds = new Map(), spots = new Map(teams.map((t, idx) => {
+      const sp = teamSpot(t, idx, live, tNow, teams.length), h = heartHold(live, t.id, tNow);
+      if (!h) return [t.id, sp];
+      if (h.on) holds.set(t.id, h);
+      return [t.id, { x: sp.x + (h.x - sp.x) * h.w, y: sp.y + (h.y - sp.y) * h.w }];
+    }));
+    drawMarks(live.barr, live.hearts, new Set((live.barrPicks || []).filter(([i]) => i <= due).map(([, , k]) => k)),
+      new Set(live.ev.slice(0, due).filter(e => e.t === "hs").map(e => e.h)), new Set([...holds.values()].map(h => h.x + "," + h.y)), zp >= .4);
     // Na hora do tiro, quem atira chega um pouco mais perto do time da vítima.
     const fight = new Map();
     for (let i = Math.max(0, Math.floor(tNow) - 2); i < Math.min(live.ev.length, Math.floor(tNow) + 2); i++) {
@@ -412,6 +435,8 @@
       if (e.t === "k") recent.push(`<div>🔫 ${esc(e.kp)} → ${esc(e.vp)}</div>`);
       else if (e.t === "z") recent.push(`<div>🌀 ${esc(e.vp)} ${esc(t_("caiu para a safe"))}</div>`);
       else if (e.t === "call") recent.push(`<div class="call">⚔️ ${esc(t_("Quebra de call"))}: ${e.teams.map(id => esc(teams[id]?.name)).join(" x ")}</div>`);
+      else if (e.t === "hs") recent.push(`<div class="rev">💚 ${esc(teams[e.team]?.name)} ${esc(t_("foi para o coração"))}</div>`);
+      else if (e.t === "hr") recent.push(`<div class="rev">💚 ${esc(teams[e.team]?.name)} ${esc(t_("levantou todos no coração"))} (${(e.players || []).length})</div>`);
       else if (e.t === "revive") recent.push(`<div class="rev">🛒 ${esc(e.helper)} ${esc(t_("reviveu"))} ${esc(e.player)} ${esc(t_("na loja"))}</div>`);
       else if (e.t === "out") recent.push(`<div>💀 ${esc(teams[e.team]?.name)} · #${e.place}</div>`);
     }
@@ -451,9 +476,17 @@
   // moedas pegas no chão até agora, menos 4 por revive (mesma conta do servidor)
   // Habilidades: 1 ativa (foto do personagem) e 1 passiva (ícone) por titular; escolha na escolha de queda.
   function coinsAt(live, team, due) {
-    let n = (live.pickups || []).filter(([i, t]) => t === team && i <= due).length;
+    let n = (live.pickups || []).filter(([i, t]) => t === team && i <= due).length - BARR_COST * (live.barrPicks || []).filter(([i, t]) => t === team && i <= due).length;
     for (let i = 0; i < due; i++) { const e = live.ev[i]; if (e.t === "revive" && e.team === team) n -= e.cost ?? REVIVE_COST; if (e.t === "out" && e.team !== team) n += KILL_COINS * (e.credits || []).filter(id => id === team).length; }
     return Math.max(0, n);
+  }
+  // barracões (🏚️) e corações (💚); usados ficam apagados, e os corações apagam todos na fase 3
+  function drawMarks(barr, hearts, usedB, usedH, hot, heartsOff) {
+    const key = JSON.stringify([barr, hearts, [...(usedB || [])], [...(usedH || [])], [...(hot || [])], !!heartsOff]);
+    if (view.marks.dataset.key === key) return;
+    view.marks.dataset.key = key;
+    view.marks.innerHTML = (barr || []).map(([x, y], i) => `<span class="ms-mark b${usedB?.has(i) ? " used" : ""}" style="left:${x}%;top:${y}%" title="${esc(t_("Barracão"))}">🏚️</span>`).join("")
+      + (hearts || []).map(([x, y], i) => `<span class="ms-mark h${hot?.has(x + "," + y) ? " hot" : usedH?.has(i) || heartsOff ? " used" : ""}" style="left:${x}%;top:${y}%" title="${esc(t_("Coração"))}">💚</span>`).join("");
   }
   function drawCoins(list, gone) {
     const key = JSON.stringify(list || []) + "|" + [...(gone || [])].join(",");

@@ -221,7 +221,7 @@ function view(r, m) {
     };
     o.offers = r.offers.map(f => ({ id: f.id, from: f.from, to: f.to, give: find(f.from, f.gid), want: find(f.to, f.wid) })).filter(f => (f.from == m.tid || f.to == m.tid) && f.give && f.want);
   }
-  if (r.st == "champ") { const c = r.ch; o.ch = { mode: c.mode || "4v4", q: c.q, auto: c.auto, fmt: c.fmt, gr: c.gr, T: c.T, hist: c.hist, last: c.last, S: c.S.map(s => s.n), si: c.si, champ: c.si >= c.S.length ? champion(r) : null, busy: c.busy, live:c.live?{...c.live,elapsed:Date.now()-c.live.start}:null, drops: c.drops || {}, rots: m.tid != null && c.rots?.[m.tid] ? { [m.tid]: c.rots[m.tid] } : {}, rotCount: Object.fromEntries(Object.entries(c.rots || {}).map(([id, l]) => [id, l?.length || 0])), /* rota: só o técnico do time vê a dele; os outros veem só quantos pontos */ ready: c.ready || {}, pick: c.pick ? { left: Math.max(0, c.pick.until - Date.now()) } : null, nextMap: c.mode === "br" && c.si < c.S.length ? mapFor(c.si + 1) : null, nextZone: c.mode === "br" && c.si < c.S.length && !c.live ? zoneFor(c) : null, nextStores: c.mode === "br" && c.si < c.S.length ? STORES[mapFor(c.si + 1)] || [] : [], nextCoins: c.mode === "br" && c.si < c.S.length ? COINS[mapFor(c.si + 1)] || [] : [] }; if (o.ch.champ != null) o.ch.mvp = mvpRanking(c); }
+  if (r.st == "champ") { const c = r.ch; o.ch = { mode: c.mode || "4v4", q: c.q, auto: c.auto, fmt: c.fmt, gr: c.gr, T: c.T, hist: c.hist, last: c.last, S: c.S.map(s => s.n), si: c.si, champ: c.si >= c.S.length ? champion(r) : null, busy: c.busy, live:c.live?{...c.live,elapsed:Date.now()-c.live.start}:null, drops: c.drops || {}, rots: m.tid != null && c.rots?.[m.tid] ? { [m.tid]: c.rots[m.tid] } : {}, rotCount: Object.fromEntries(Object.entries(c.rots || {}).map(([id, l]) => [id, l?.length || 0])), /* rota: só o técnico do time vê a dele; os outros veem só quantos pontos */ ready: c.ready || {}, pick: c.pick ? { left: Math.max(0, c.pick.until - Date.now()) } : null, nextMap: c.mode === "br" && c.si < c.S.length ? mapFor(c.si + 1) : null, nextZone: c.mode === "br" && c.si < c.S.length && !c.live ? zoneFor(c) : null, nextStores: c.mode === "br" && c.si < c.S.length ? STORES[mapFor(c.si + 1)] || [] : [], nextCoins: c.mode === "br" && c.si < c.S.length ? COINS[mapFor(c.si + 1)] || [] : [], nextBarr: c.mode === "br" && c.si < c.S.length ? BARRACKS[mapFor(c.si + 1)] || [] : [], nextHearts: c.mode === "br" && c.si < c.S.length ? HEARTS[mapFor(c.si + 1)] || [] : [] }; if (o.ch.champ != null) o.ch.mvp = mvpRanking(c); }
   return o;
 }
 function chatAdd(r, entry) { r.chat = [...(r.chat || []), {...entry, time: Date.now()}].slice(-80); }
@@ -500,6 +500,25 @@ const COINS = {
   kalahari: [[35.2,13.4],[50,17.4],[47.3,18],[22.7,18.6],[77.9,19],[66.9,19.8],[71.1,19.9],[46,20.4],[73.6,20.5],[25.4,20.9],[50.2,21.4],[30.9,26.9],[56.9,28.9],[83.8,34.7],[61.3,36],[28.2,36.6],[80.1,36.9],[86.7,37.5],[31.7,38.2],[25.2,38.7],[44.7,38.8],[59.4,39.9],[82.4,40],[55.9,40.2],[28.2,41.8],[35.4,43.3],[64.6,43.5],[47.7,50.4],[44.1,51.7],[84.5,52.2],[47.8,53],[79.8,53.6],[34.4,53.8],[13.9,54.5],[81.7,55],[15.4,56.5],[12.8,57.5],[24.1,58.3],[80,59.7],[14.5,60.2],[59.3,60.2],[37.3,60.5],[58.6,62.4],[61.4,62.7],[58.1,64.6],[9.8,72.8],[80.2,74.1],[44.2,75.2],[26.9,75.6],[82.7,75.6],[61,76.8],[77,77.4],[24,77.8],[20,78.9],[79.7,78.9],[44.4,79.2],[26.7,81],[43.6,82],[43.8,84.5]],
   nexterra: [[41.5,16.3],[45.3,17],[70.4,17.1],[46.2,22],[69.4,22],[65.6,22.5],[35.6,22.9],[41.6,22.9],[19.9,23.3],[51.1,25],[71.3,25.1],[88.4,29.2],[45.3,29.3],[13.8,29.9],[61.3,31],[10.6,34.2],[16.9,35.2],[73.5,37.5],[27.5,38.2],[10.8,38.6],[84.5,40.2],[53.5,40.6],[42.1,42.7],[65.9,42.9],[37.2,44],[63.6,44.7],[77.2,46.5],[51.7,46.8],[90.8,47.2],[38.1,47.7],[34.3,47.9],[60.5,48.3],[67.1,49],[24.1,49.2],[72.9,49.2],[81.1,49.2],[36.8,50.5],[9.8,52.7],[46.3,53.4],[16.8,53.5],[74,53.6],[53.6,54.8],[39.4,56.9],[60,57.7],[89.3,59.3],[32.7,60.7],[48.5,61.2],[19.5,63.4],[56.1,64],[12.2,66.8],[36.8,69.1],[28.3,69.5],[69.4,69.9],[18.2,70.1],[82.2,70.5],[42.4,71.4],[74.9,72.1],[37.8,72.2],[62.1,73],[72.3,73.3],[75.9,73.6],[17.1,76.1],[56.3,77.4],[25.3,77.7],[39.6,78],[17.1,78.2],[59.1,78.4],[67.1,78.6],[76,80.8],[58.6,82.2],[31.2,82.8],[54.6,83],[72.8,84.9],[47.8,87.4],[37.3,89],[63.4,89.8]]
 };
+// Barracões (marcados nos mapas, em % da imagem): abrir um custa 8 moedas; o primeiro time que passa com as moedas pega o loot e fica mais forte.
+const BARRACKS = {
+  bermuda: [[35.2,28.4],[60.1,43.4],[22.6,61.6],[44.9,59.3],[50.5,73.6],[81.3,54.9]],
+  purgatorio: [[58.6,26.1],[39.5,29.9],[42.5,45.2],[71.9,58.7],[27.6,60.7],[55.2,80]],
+  kalahari: [[50.3,29.1],[36.7,38.9],[67.4,46.9],[26.1,66.8],[66.3,65.4]],
+  solara: [[42.7,34.6],[68.8,33.7],[72,55.6],[17,63.3],[57.3,77]],
+  nexterra: [[45.4,37.4],[72.9,41.4],[17,54.3],[44.2,63.5],[64.7,70.7]]
+};
+const BARR_REACH = 4, BARR_BONUS = .1, BARR_COST = 8; // % do mapa para abrir; +10% de força por barracão; moedas para abrir
+// Corações (pontos de revive): o time fica parado um tempo no coração e levanta todos os derrubados de uma vez, sem moedas.
+// Só funcionam nas fases 1 e 2 da safe (acabam quando começa a fase 3); cada coração serve uma vez.
+const HEARTS = {
+  bermuda: [[37.4,19.6],[22.8,31.2],[54.6,28.9],[73.5,26.1],[38.5,43.2],[62.4,49.6],[22.3,51.9],[28.6,60.7],[14,68.5],[50.5,67.1],[54.1,82.8],[90.1,54.2],[82,78.2]],
+  purgatorio: [[61.1,13.2],[30.1,21.9],[42,30.2],[60.2,37.5],[23.2,38.3],[79.7,41.2],[49.8,53.6],[80.6,56.8],[65.5,63.5],[27.6,64.6],[44.3,76.4],[70.3,81]],
+  kalahari: [[29.3,24.1],[71.6,31.7],[27,38.1],[44.9,37.2],[60.1,37.2],[44,54.3],[15.6,58.5],[78.9,57.5],[59.2,61.1],[47.2,74.2],[62.4,76.8],[32.6,82]],
+  solara: [[36.6,12.3],[81.5,20.7],[36.6,27.8],[55,32.6],[74.9,42.5],[11.4,45.6],[39.3,51.3],[20,65.3],[40,70.5],[70.9,68.5],[86.2,79.3],[48.5,87.7]],
+  nexterra: [[42.9,25],[30.3,41.4],[70.8,34],[51.4,51.1],[41.7,63.6],[16.5,66.3],[67.9,66],[56.9,80.5]]
+};
+const HEART_REACH = 12, HEART_TIME = 8, HEART_END = .4; // % do mapa que o time anda até o coração; lances parado nele; zoneP em que a fase 3 começa
 const COIN_REACH = 4;    // % do mapa: distância para pegar uma moeda
 const FORCE_RANGE = 6;   // % do mapa: dois times assim tão perto trocam tiro (ninguém passa direto)...
 const FLEE_CHANCE = .4;  // ...a não ser o time com 1 só jogador de pé, que pode fugir e depois tentar salvar na loja
@@ -560,6 +579,7 @@ function queda(r, c) {
   // Onde o time está agora: queda -> pontos da rotação -> safe, conforme a partida anda.
   const travel = () => Math.min(1, Math.max(0, (ev.length / expected - LOOT_PHASE) / (TRAVEL_END - LOOT_PHASE)));
   function posAt(team) {
+    if (team.heart) return team.heart.at; // parado no coração
     const d = drops[team.t.id] || { x: 50, y: 50 }, path = [d, ...(rots[team.t.id] || []), zone];
     const p = travel() * (path.length - 1), i = Math.min(path.length - 2, Math.floor(p)), k = p - i;
     const a = path[i], b = path[i + 1];
@@ -582,6 +602,35 @@ function queda(r, c) {
       taken.add(i); team.coins++; pickups.push([ev.length, team.t.id, i]);
     });
   }
+  // barracões: o primeiro time que passa perto com 8 moedas abre e pega o loot
+  const barrSpots = BARRACKS[map] || [], barrTaken = new Set(), barrPicks = [];
+  function lootBarracks(team) {
+    const at = posAt(team);
+    barrSpots.forEach(([x, y], i) => {
+      if (barrTaken.has(i) || team.coins < BARR_COST || Math.hypot(x - at.x, y - at.y) > BARR_REACH) return;
+      barrTaken.add(i); team.coins -= BARR_COST; team.power *= 1 + BARR_BONUS; barrPicks.push([ev.length, team.t.id, i]);
+    });
+  }
+  // corações: revive todo mundo de uma vez, mas o time fica HEART_TIME lances parado nele
+  const heartSpots = HEARTS[map] || [], heartUsed = new Set();
+  function hearts() {
+    for (const team of alive) {
+      if (!team.heart || ev.length < team.heart.until) continue;
+      const back = team.down.splice(0).map(d => d.player), h = team.heart.h; team.heart = null;
+      team.up.push(...back);
+      for (const p of back) playerStats(c, team.t, p).revives++;
+      ev.push({ t: "hr", team: team.t.id, h, players: back.map(p => p.n), playersFictional: back.map(p => !!p.fictional) });
+    }
+    if (zoneP() >= HEART_END) return;
+    for (const team of alive) {
+      if (team.heart || !team.down.length || !team.up.length || zoneP() >= HEART_END || Math.random() >= .5) continue;
+      const at = posAt(team); let best = -1, bd = Infinity;
+      heartSpots.forEach(([x, y], i) => { const dd = Math.hypot(x - at.x, y - at.y); if (!heartUsed.has(i) && dd < bd) { bd = dd; best = i; } });
+      if (best < 0 || bd > HEART_REACH) continue;
+      heartUsed.add(best); team.heart = { h: best, at: { x: heartSpots[best][0], y: heartSpots[best][1] }, until: ev.length + 1 + HEART_TIME };
+      ev.push({ t: "hs", team: team.t.id, h: best });
+    }
+  }
   const reviveCost = () => zoneP() >= .2 ? REVIVE_COST_LATE : REVIVE_COST;
   c.drops = {}; c.rots = {}; c.ready = {};
   const loot = Object.fromEntries(r.teams.map(t => [t.id, lootLevel(stores, drops[t.id])]));
@@ -589,7 +638,7 @@ function queda(r, c) {
     t, power: str(t) * (.8 + Math.random() * .4) * (1 + LOOT_BONUS * loot[t.id]),
     up: [...t.p.slice(0, 4)], down: [], coins: 0
   }));
-  for (const team of alive) collect(team); // o que está no lugar da queda
+  for (const team of alive) { collect(team); lootBarracks(team); } // o que está no lugar da queda
   for (const team of alive) {
     kills[team.t.id] = 0;
     for (const player of team.up) playerStats(c, team.t, player);
@@ -638,9 +687,10 @@ function queda(r, c) {
     }
   }
   while (alive.length > 1) {
-    for (const team of alive) collect(team);
+    for (const team of alive) { collect(team); lootBarracks(team); }
     safeDamage(); if (alive.length < 2) break;
-    const canSave = alive.filter(x => x.coins >= reviveCost() && x.down.length && x.up.length);
+    hearts();
+    const canSave = alive.filter(x => !x.heart && x.coins >= reviveCost() && x.down.length && x.up.length);
     const rescue = R(canSave.filter(x => x.fled).length ? canSave.filter(x => x.fled) : canSave);
     const store = rescue && storeNear(rescue), cost = reviveCost();
     if (rescue) rescue.fled = false;
@@ -658,10 +708,10 @@ function queda(r, c) {
     const byPower = alive.slice().sort((a, b) => a.power - b.power), frailty = x => [1, .4][byPower.indexOf(x)] ?? .08;
     const pairs = [];
     for (const v of alive) for (const a of alive) if (a !== v) pairs.push({ v, a, d: dist(v, a) });
-    const weight = p => p.d > KILL_RANGE ? 0 : frailty(p.v) * p.a.power * p.a.up.length * Math.exp(-p.d / FIGHT_RANGE);
+    const weight = p => p.d > KILL_RANGE ? 0 : frailty(p.v) * (p.v.heart ? 1.3 : 1) * p.a.power * p.a.up.length * Math.exp(-p.d / FIGHT_RANGE);
     // dois times muito perto sempre trocam tiro: se houver algum par assim, a próxima derrubada sai dele
     // quem está sozinho pode fugir desta troca (não cai agora) e ganha chance maior de salvar na loja
-    const fled = new Set(alive.filter(x => x.up.length === 1 && x.down.length && Math.random() < FLEE_CHANCE));
+    const fled = new Set(alive.filter(x => !x.heart && x.up.length === 1 && x.down.length && Math.random() < FLEE_CHANCE));
     if (fled.size && pairs.some(p => !fled.has(p.v))) { for (let i = pairs.length - 1; i >= 0; i--) if (fled.has(pairs[i].v)) pairs.splice(i, 1); fled.forEach(x => { x.fled = true; x.fledOnce = true; }); }
     const close = pairs.filter(p => p.d <= FORCE_RANGE);
     if (close.length) { const keep = new Set(close); for (let i = pairs.length - 1; i >= 0; i--) if (!keep.has(pairs[i])) pairs.splice(i, 1); }
@@ -689,7 +739,7 @@ function queda(r, c) {
     return { id, rank, placement, kills: kills[id], revives: ev.filter(e => e.t === "revive" && e.team === id).length, points: placement + kills[id] };
   }).sort((a, b) => a.rank - b.rank);
   ev.forEach(e => { if (e.t === "out") e.kills = kills[e.team]; }); // abate ainda conta depois de sair (quando o time derrubado é eliminado)
-  return { ev, stats, map, drops, rots, zone, stores, loot, coins: coinSpots, pickups };
+  return { ev, stats, map, drops, rots, zone, stores, loot, coins: coinSpots, pickups, barr: barrSpots, barrPicks, hearts: heartSpots };
 }
 function champion(r) { const c = r.ch; if (c.mode == "br") return c.fmt == "cr" ? c.win : brRank(c)[0]; const l = c.S[c.S.length - 1].gs; return c.fmt == "liga" ? rank(c, c.gr[0])[0] : c.W[l[l.length - 1].id]; }
 function roundHighlights(events) {
@@ -800,7 +850,7 @@ function runPlay(r) {
     ev.push({ t: "s", a, b, wa: q.wa, wb: q.wb, gs: q.gs, bo: x.bo });
   });
   const ms = br ? 975 : 650; // mapa um pouco mais lento (4x no relógio da partida)
-  c.live={n:s.n,map:result.map,drops:result.drops,rots:result.rots,zone:result.zone,stores:result.stores,loot:result.loot,coins:result.coins,pickups:result.pickups,ev,ms,start:Date.now()}; push(r);
+  c.live={n:s.n,map:result.map,drops:result.drops,rots:result.rots,zone:result.zone,stores:result.stores,loot:result.loot,coins:result.coins,pickups:result.pickups,barr:result.barr,barrPicks:result.barrPicks,hearts:result.hearts,ev,ms,start:Date.now()}; push(r);
   io.to(r.code).emit("feed", { n: s.n, ev, ms });
   setTimeout(() => {
     if (!rooms[r.code] || r.ch != c) return;
