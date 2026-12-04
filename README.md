@@ -63,7 +63,7 @@ O líder pode simular fase por fase ou clicar em **Simular até o fim**. A tela 
 
 ## Fotos e dados
 - Fotos: ficam em `public/photos/<tema>/{jogadores,coaches,analistas}`. Use `NOME.webp` ou `NOME.png` na pasta certa (veja `public/photos/LEIA-ME.txt`).
-- Jogadores, times, coaches e analistas ficam em `data/br.json` e `data/latam.json` (campo `r` = over). As notas do BR vêm do desempenho do Split 2; **as do LATAM são provisórias** (sem estatísticas). A LAFF fica em `data/laff.json`: as funções seguem a listagem oficial da LAFF (support vira SNIPER) e os capitães têm `igl: 1`, que aparece como o selo **IGL** nas cartas. O campo `alt` é a função que o jogador improvisa (aparece como `BOMBER/RUSHER`), e o `s` de cada time é a tag oficial (VST, FT, SANA, BLG...).
+- Jogadores, times, coaches e analistas ficam em `data/br.json` e `data/latam.json` (campo `r` = over). As notas do BR vêm do desempenho do Split 2; **as do LATAM são provisórias** (sem estatísticas). A LAFF fica em `data/laff.json`; os overs dos grupos A e B vêm da planilha oficial da LAFF (abates por queda de cada jogador + pontos por queda do time; coach e analista seguem o time; quem ainda não jogou fica um pouco abaixo do time), e os grupos C e D seguem em 80 até jogarem: as funções seguem a listagem oficial da LAFF (support vira SNIPER) e os capitães têm `igl: 1`, que aparece como o selo **IGL** nas cartas. O campo `alt` é a função que o jogador improvisa (aparece como `BOMBER/RUSHER`), e o `s` de cada time é a tag oficial (VST, FT, SANA, BLG...).
 - Novo tema: crie `data/<id>.json`, registre em `data/themes.json` e coloque as imagens em `public/img/themes/<id>` (bg.jpg, white.webp, black.webp) e `public/img/logos/<id>`. Times sem logo aparecem com um escudo de iniciais.
 
 
