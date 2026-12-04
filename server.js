@@ -668,6 +668,20 @@ const BR_WEAPONS = [
   "AC80", "Bisão", "Arma Laser de Tratamento", "Carga Extra", "M24", "G36", "Fuzil de tratamento", "Bomba Congelante",
   "Lança-chamas", "MiniUZI", "Faca FF", "Granada de Fumaça", "Atiradeira", "Woodpecker", "Kingfisher"
 ];
+// Armas por função: sniper = sniper e rifle de longe; rusher = rifle e armas de perto; bomber = arremessáveis e de tudo.
+const W_SNIPER = ["AWM", "Kar98k", "M82B", "M24", "SVD", "SKS", "M14", "VSS", "Woodpecker", "AC80", "M1917"];
+const W_RIFLE = ["AK", "M4A1", "SCAR", "XM8", "AN94", "FAMAS", "Groza", "PARAFAL", "AUG", "G36", "Kingfisher", "M60", "M249", "Kord"];
+const W_CLOSE = ["M1887", "M1014", "SPAS12", "MAG-7", "Trogon", "MP40", "UMP", "MP5", "P90", "Thompson", "Vector", "MAC10", "MiniUZI", "Bisão", "CG15", "DESERT EAGLE", "M500", "Katana"];
+const W_THROW = ["Granada", "Granada", "Granada", "MGL140", "M79", "RGS50"];
+const roleOf = p => { const r = String(p.role || "").toUpperCase(); return r === "SUPPORT" ? "SNIPER" : r; };
+const loadout = p => { const r = roleOf(p); return r === "SNIPER" ? { a: R(W_SNIPER), b: R(W_RIFLE) } : r === "BOMBER" ? { a: R([...W_RIFLE, ...W_SNIPER]), b: R(W_CLOSE), t: 1 } : { a: R(W_RIFLE), b: R(W_CLOSE) }; };
+// arma da kill: escolhe da mochila do jogador pela distância (d em % do mapa; longe >= 3)
+function killWeapon(p, l, d) {
+  const far = d != null && d >= 3, r = roleOf(p), x = Math.random();
+  if (r === "SNIPER") return far ? (x < .8 ? l.a : l.b) : (x < .35 ? l.a : l.b);
+  if (r === "BOMBER") { if (x < .4) return R(W_THROW); const longe = W_SNIPER.includes(l.a); return far ? (longe || x < .8 ? l.a : l.b) : (longe ? (x < .7 ? l.b : l.a) : (x < .55 ? l.a : l.b)); }
+  return far ? (x < .8 ? l.a : l.b) : (x < .35 ? l.a : l.b);
+}
 const PTS = [12, 9, 8, 7, 6, 5, 4, 3, 2, 1]; // 11º e 12º valem 0; cada abate vale 1
 const brRank = c => Object.keys(c.T).map(Number).sort((x, y) => c.T[y].p - c.T[x].p || c.T[y].w - c.T[x].w || c.T[y].k - c.T[x].k);
 function mkBR(r, fmt, q) { // "pc" = pontos corridos (q quedas) | "cr" = Champion Rush (quedas infinitas)
@@ -892,9 +906,10 @@ function queda(r, c) {
   function knock(victim, attacker, d) {
     const player = victim.up.splice(Math.floor(Math.random() * victim.up.length), 1)[0];
     const shooter = R(attacker.up);
-    if (!weapons.has(shooter)) weapons.set(shooter, R(BR_WEAPONS));
+    if (!weapons.has(shooter)) weapons.set(shooter, loadout(shooter));
+    const weapon = killWeapon(shooter, weapons.get(shooter), d);
     victim.down.push({ player, attacker: attacker.t.id, stats: playerStats(c, attacker.t, shooter) });
-    ev.push({ t: "k", kLogo:attacker.t.logo, vLogo:victim.t.logo, kt: attacker.t.id, kp: shooter.n, kpFictional: shooter.fictional, vt: victim.t.id, vp: player.n, vpFictional: player.fictional, weapon: weapons.get(shooter), d: d == null ? undefined : Math.round(d * 10) / 10 });
+    ev.push({ t: "k", kLogo:attacker.t.logo, vLogo:victim.t.logo, kt: attacker.t.id, kp: shooter.n, kpFictional: shooter.fictional, vt: victim.t.id, vp: player.n, vpFictional: player.fictional, weapon, d: d == null ? undefined : Math.round(d * 10) / 10 });
     if (!victim.up.length) eliminate(victim);
   }
   function eliminate(victim) {
