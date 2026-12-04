@@ -503,10 +503,11 @@ const COINS = {
 const COIN_REACH = 4;    // % do mapa: distância para pegar uma moeda
 const FORCE_RANGE = 6;   // % do mapa: dois times assim tão perto trocam tiro (ninguém passa direto)...
 const FLEE_CHANCE = .4;  // ...a não ser o time com 1 só jogador de pé, que pode fugir e depois tentar salvar na loja
-const SAFE_DMG = .3;     // chance, a cada lance, de um time fora da safe perder um jogador para ela
+const SAFE_DMG = .15;    // chance, a cada lance, de um time fora da safe perder um jogador para ela
 const FLEE_REVIVE = .7;  // chance de revive de quem fugiu (o normal é .33), se tiver loja perto e 4 moedas
 const FIGHT_RANGE = 4; // % do mapa: quanto maior, mais longe os times brigam
 const KILL_RANGE = 8; // % do mapa: distância máxima de uma kill (se ninguém estiver perto, os times andam até se encontrar)
+const TRAVEL_END = .8; // ...e chegam na safe com 80% da queda (mapa usa a mesma conta)
 const LOOT_PHASE = .1; // começo da queda em que os times ficam lootando onde caíram (mapa usa a mesma conta)
 // Loot: cair dentro de uma cidade (perto da loja dela) deixa o time mais forte na queda.
 const LOOT_RINGS = [4, 7, 11], LOOT_BONUS = .07; // até 4% da loja = nível 3, até 7% = 2, até 11% = 1; +7% de força por nível
@@ -527,7 +528,9 @@ function dropsFor(r, c) {
   return drops;
 }
 // Centro da safe da próxima queda: sorteado antes, para mostrar a fase 1 na escolha de queda.
-function zoneFor(c) { return c.nextZone ||= { x: 30 + Math.random() * 40, y: 30 + Math.random() * 40 }; }
+// Safe (% do mapa): fase 1 parada com 70 de diâmetro, depois fecha até 12. O centro fica entre 35 e 65 para a fase 1 caber no mapa.
+const SAFE_DIA = p => p < .2 ? 70 : 70 - 58 * Math.min(1, (p - .2) / .8);
+function zoneFor(c) { return c.nextZone ||= { x: 35 + Math.random() * 30, y: 35 + Math.random() * 30 }; }
 function rotsFor(r, c, drops) {
   const rots = {};
   for (const t of r.teams) {
@@ -553,7 +556,7 @@ function queda(r, c) {
   const map = mapFor(n), stores = STORES[map] || [], expected = Math.max(1, r.teams.length * 5);
   // Loja mais próxima de onde o time está agora (queda -> rotação -> safe).
   // Onde o time está agora: queda -> pontos da rotação -> safe, conforme a partida anda.
-  const travel = () => Math.min(1, Math.max(0, (ev.length / expected - LOOT_PHASE) / (1 - LOOT_PHASE)));
+  const travel = () => Math.min(1, Math.max(0, (ev.length / expected - LOOT_PHASE) / (TRAVEL_END - LOOT_PHASE)));
   function posAt(team) {
     const d = drops[team.t.id] || { x: 50, y: 50 }, path = [d, ...(rots[team.t.id] || []), zone];
     const p = travel() * (path.length - 1), i = Math.min(path.length - 2, Math.floor(p)), k = p - i;
@@ -605,10 +608,10 @@ function queda(r, c) {
     ev.push({ t: "out", team: victim.t.id, place: pl[victim.t.id], points:PTS[pl[victim.t.id]-1]||0, kills: kills[victim.t.id], credits:shot.map(d=>d.attacker) });
   }
   // Safe: fecha junto com o mapa (mesma conta) e derruba quem está fora dela.
-  const zoneR = () => (150 - 138 * Math.min(1, ev.length / expected)) / 2;
+  const zoneP = () => Math.min(1, ev.length / expected), zoneR = () => SAFE_DIA(zoneP()) / 2;
   function safeDamage() {
     for (const team of alive.slice()) {
-      if (alive.length < 2 || !team.up.length) continue;
+      if (alive.length < 2 || !team.up.length || zoneP() < .2) continue; // na fase 1 a safe ainda não dá dano
       const at = posAt(team);
       if (Math.hypot(at.x - zone.x, at.y - zone.y) <= zoneR() + 1 || Math.random() >= SAFE_DMG) continue;
       const player = team.up.splice(Math.floor(Math.random() * team.up.length), 1)[0];
