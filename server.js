@@ -1012,7 +1012,7 @@ app.get("/api/futury",(req,res)=>{
 const inRoster=p=>DATA[p.theme]?.players.some(x=>x.n===p.name&&x.team===p.club);
 app.get("/api/player-ranking",(req,res)=>res.set("Cache-Control","no-store").json(Object.values(site.playerRanking||{}).filter(inRoster)));
 // Selo FUTURY no ranking segue a conta (pelo nick), não só quem estava logado quando a partida acabou.
-const ftNickBadge=name=>{const k=String(name||"").normalize("NFC").toLowerCase(),a={...Object.fromEntries(futuryMembers.map(m=>[m.nick.normalize("NFC").toLowerCase(),m])),...(site.futuryAccounts||{})}[k];return k==="pedrow"||!!a&&!a.custom&&a.badge!==false}; // pedroW (CEO) sempre com selo no ranking
+const ftNickBadge=name=>{const k=String(name||"").normalize("NFC").toLowerCase(),all={...Object.fromEntries(futuryMembers.map(m=>[m.nick.normalize("NFC").toLowerCase(),m])),...(site.futuryAccounts||{})},a=all[k]||Object.values(all).find(x=>x.display&&x.display.normalize("NFC").toLowerCase()===k);return k==="pedrow"||!!a&&!a.custom&&a.badge!==false}; // pedroW (CEO) sempre com selo no ranking
 app.get("/api/coach-ranking",(req,res)=>res.set("Cache-Control","no-store").json(Object.values(site.coachRanking||{}).map(p=>({...p,futury:ftNickBadge(p.name)}))));
 function play(r) {
   const c = r.ch; if (c.busy || c.si >= c.S.length) return;
@@ -1146,7 +1146,7 @@ io.on("connection", s => {
     const x=ctx();if(x){x.m.ftToken=raw;push(x.r)}
   });
   const enter = (r, name, spectator = false, team) => {
-    const m = { token: randomBytes(32).toString("hex"), sid: s.id, name: clean(futuryAuth.identity(site,s.data.ftToken)?.nick||name) || "Técnico", ftToken:s.data.ftToken, ready: false, spectator };
+    const m = { token: randomBytes(32).toString("hex"), sid: s.id, name: clean((a=>a&&(a.display||a.nick))(futuryAuth.identity(site,s.data.ftToken))||name) || "Técnico", ftToken:s.data.ftToken, ready: false, spectator };
     if (team) claimTeam(r, m, team);
     else if (!spectator) m.logo = freeLogo(r, m);
     r.members.push(m);

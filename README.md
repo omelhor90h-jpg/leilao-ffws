@@ -104,6 +104,8 @@ Na fase de trocas, o menu de cartas inclui jogadores, coach e analista. A carta 
 pedroW · [Instagram @pedro.analyst](https://www.instagram.com/pedro.analyst/) · [X @pedroo7w](https://x.com/pedroo7w)
 ## FUTURY no Railway
 
+- Contas especiais (Colaborador, Idealizador, CEO e as criadas no painel) podem trocar no perfil o **nome que aparece no site** (`ftRename`). O login continua o nick original; o painel mostra `nome (login)`.
+
 Instale com npm ci e inicie com npm start. Use uma única réplica para preservar o estado das salas em memória.
 Monte um volume persistente no Railway e configure FFWS_DATA_DIR para o caminho de montagem.
 Se houver um site.json existente, preserve esse arquivo e configure FFWS_DATA_DIR para o volume

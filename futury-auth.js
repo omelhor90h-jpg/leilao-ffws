@@ -5,7 +5,9 @@ const hash=value=>createHash("sha256").update(value).digest("hex");
 const token=()=>randomBytes(32).toString("hex");
 const key=name=>name.normalize("NFC").toLowerCase();
 const temporary=a=>key(a.nick)==="pedrow"&&a.profileTeams?.length?"CEO":key(a.nick)==="dav"?"Colaborador":key(a.nick)==="lucas9"?"Idealizador":a.custom?a.role:a.nick+"-FT";
-const publicAccount=a=>({nick:a.nick,role:a.role,photo:a.photo,active:a.active,first:!a.password,last:a.last||null,badge:!a.custom&&a.badge!==false,profileTeams:a.profileTeams||[],ownerRole:key(a.nick)==="pedrow"&&a.profileTeams?.length?"CEO":null,special:a.badge!==false&&["dav","lucas9"].includes(key(a.nick))?{role:key(a.nick)==="dav"?"Colaborador":"Idealizador",tag:""}:null});
+// nick = nome que aparece no site (display, se a conta especial trocou); login = nick de entrar, que nunca muda
+const canRename=a=>!!a.custom||["dav","lucas9","pedrow"].includes(key(a.nick));
+const publicAccount=a=>({nick:a.display||a.nick,login:a.nick,rename:canRename(a),role:a.role,photo:a.photo,active:a.active,first:!a.password,last:a.last||null,badge:!a.custom&&a.badge!==false,profileTeams:a.profileTeams||[],ownerRole:key(a.nick)==="pedrow"&&a.profileTeams?.length?"CEO":null,special:a.badge!==false&&["dav","lucas9"].includes(key(a.nick))?{role:key(a.nick)==="dav"?"Colaborador":"Idealizador",tag:""}:null});
 module.exports=function install(socket,read,save,members,limited,onIdentity){
   function accounts(){
     return {...Object.fromEntries(members.map(m=>[key(m.nick),{...m,active:false}])),...read().futuryAccounts};
@@ -76,6 +78,17 @@ module.exports=function install(socket,read,save,members,limited,onIdentity){
     const all=accounts(),[a]=authenticated(raw,all);
     if(typeof password!=="string"||Buffer.byteLength(password)>72||!bcrypt.compareSync(password,a.password))throw Error();
     validate(a,next,confirmation);a.password=bcrypt.hashSync(next,10);a.sessions={};return session(a,all);
+  });
+  // contas especiais (Colaborador, Idealizador, CEO e as criadas no painel) podem trocar o nome que aparece no site
+  reply("ftRename",({token:raw,name})=>{
+    const all=accounts(),[a]=authenticated(raw,all);
+    if(!canRename(a)||typeof name!=="string")throw Error();
+    name=name.normalize("NFC").trim().replace(/\s+/g," ");
+    if(!name||[...name].length>18)throw Error();
+    const taken=Object.entries(all).some(([id,b])=>b!==a&&(id===key(name)||key(b.display||"")===key(name)));
+    if(taken)throw Error();
+    if(key(name)===key(a.nick))delete a.display;else a.display=name;
+    persist(all);return {account:publicAccount(a)};
   });
   reply("ftLogout",({token:raw})=>{
     const all=accounts(),[a,digest]=authenticated(raw,all);delete a.sessions[digest];persist(all);onIdentity(null);return {};
