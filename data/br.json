@@ -105,7 +105,8 @@
       "team": "CIVIS",
       "r": 66,
       "fl": "brazil",
-      "role": "BOMBER"
+      "role": "BOMBER",
+      "igl": 1
     },
     {
       "n": "IGOR7",
@@ -140,7 +141,8 @@
       "team": "INFLUENCE RAGE",
       "r": 81,
       "fl": "brazil",
-      "role": "BOMBER"
+      "role": "BOMBER",
+      "igl": 1
     },
     {
       "n": "JOÃO7",
@@ -168,7 +170,8 @@
       "team": "INTZ",
       "r": 88,
       "fl": "brazil",
-      "role": "BOMBER"
+      "role": "BOMBER",
+      "igl": 1
     },
     {
       "n": "DRAXX7",
@@ -189,7 +192,8 @@
       "team": "LOOPS",
       "r": 68,
       "fl": "brazil",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "igl": 1
     },
     {
       "n": "LUAN7",
@@ -210,7 +214,8 @@
       "team": "LOOPS",
       "r": 72,
       "fl": "brazil",
-      "role": "BOMBER"
+      "role": "BOMBER",
+      "igl": 1
     },
     {
       "n": "BUTZIN",
@@ -245,14 +250,16 @@
       "team": "FLUXO W7M",
       "r": 90,
       "fl": "brazil",
-      "role": "BOMBER"
+      "role": "BOMBER",
+      "igl": 1
     },
     {
       "n": "PETER",
       "team": "AFROGAMES",
       "r": 75,
       "fl": "brazil",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "igl": 1
     },
     {
       "n": "DNSETZZ",
@@ -322,7 +329,8 @@
       "team": "ALPHA7",
       "r": 85,
       "fl": "brazil",
-      "role": "BOMBER"
+      "role": "BOMBER",
+      "igl": 1
     },
     {
       "n": "ÂNGELO7",
@@ -336,7 +344,8 @@
       "team": "CPT VOX",
       "r": 75,
       "fl": "brazil",
-      "role": "SNIPER"
+      "role": "SNIPER",
+      "igl": 1
     },
     {
       "n": "BAD9",
@@ -357,7 +366,8 @@
       "team": "LOS",
       "r": 81,
       "fl": "brazil",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "igl": 1
     },
     {
       "n": "YAGO",
@@ -399,7 +409,8 @@
       "team": "LOUD SNICKERS",
       "r": 96,
       "fl": "brazil",
-      "role": "BOMBER"
+      "role": "BOMBER",
+      "igl": 1
     },
     {
       "n": "BZP",
@@ -434,7 +445,8 @@
       "team": "RISE GAMING",
       "r": 76,
       "fl": "brazil",
-      "role": "BOMBER"
+      "role": "BOMBER",
+      "igl": 1
     },
     {
       "n": "KAKAZK",
@@ -497,7 +509,8 @@
       "team": "SX TET",
       "r": 72,
       "fl": "brazil",
-      "role": "BOMBER"
+      "role": "BOMBER",
+      "igl": 1
     },
     {
       "n": "FURIAZZ7",
@@ -525,7 +538,8 @@
       "team": "SX TET",
       "r": 73,
       "fl": "brazil",
-      "role": "BOMBER"
+      "role": "BOMBER",
+      "igl": 1
     },
     {
       "n": "VITINXP",
@@ -546,7 +560,8 @@
       "team": "TEAM SOLID",
       "r": 91,
       "fl": "brazil",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "igl": 1
     },
     {
       "n": "MOTOVEA",
