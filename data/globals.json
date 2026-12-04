@@ -161,31 +161,36 @@
       "n": "SNEAKY",
       "team": "ParadoX Gaming",
       "role": "SNIPER",
-      "r": 66
+      "r": 66,
+      "fl": "south-africa"
     },
     {
       "n": "WINDY",
       "team": "ParadoX Gaming",
       "role": "RUSHER",
-      "r": 75
+      "r": 75,
+      "fl": "south-africa"
     },
     {
       "n": "DENRIQUE",
       "team": "ParadoX Gaming",
       "role": "SUPPORT",
-      "r": 69
+      "r": 69,
+      "fl": "south-africa"
     },
     {
       "n": "LEDX",
       "team": "ParadoX Gaming",
       "role": "SNIPER",
-      "r": 67
+      "r": 67,
+      "fl": "south-africa"
     },
     {
       "n": "L2K",
       "team": "ParadoX Gaming",
       "role": "SUPPORT",
-      "r": 80
+      "r": 80,
+      "fl": "south-africa"
     },
     {
       "n": "MIKEY09",
@@ -332,35 +337,40 @@
       "team": "xProjekt",
       "role": "BOMBER",
       "r": 73,
-      "photo": "/globals/players/Z4CK.webp"
+      "photo": "/globals/players/Z4CK.webp",
+      "fl": "morocco"
     },
     {
       "n": "SKYITOO",
       "team": "xProjekt",
       "role": "RUSHER",
       "r": 88,
-      "photo": "/globals/players/SKYITOO.webp"
+      "photo": "/globals/players/SKYITOO.webp",
+      "fl": "morocco"
     },
     {
       "n": "LBEHJAAA",
       "team": "xProjekt",
       "role": "RUSHER",
       "r": 83,
-      "photo": "/globals/players/LBEHJAAA.webp"
+      "photo": "/globals/players/LBEHJAAA.webp",
+      "fl": "morocco"
     },
     {
       "n": "POOKIX",
       "team": "xProjekt",
       "role": "SNIPER",
       "r": 82,
-      "photo": "/globals/players/POOKIX.webp"
+      "photo": "/globals/players/POOKIX.webp",
+      "fl": "morocco"
     },
     {
       "n": "PERUU",
       "team": "xProjekt",
       "role": "RIFLER",
       "r": 79,
-      "photo": "/globals/players/PERUU.webp"
+      "photo": "/globals/players/PERUU.webp",
+      "fl": "morocco"
     },
     {
       "n": "LINS7",
@@ -887,7 +897,8 @@
       "n": "JOSTIN",
       "team": "Blue Cheese",
       "role": "RUSHER",
-      "r": 77
+      "r": 77,
+      "fl": "ecuador"
     },
     {
       "n": "ESTEBAN",
