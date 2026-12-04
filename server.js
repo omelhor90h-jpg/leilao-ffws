@@ -589,7 +589,7 @@ const BARRACKS = {
   solara: [[42.7,34.6],[68.8,33.7],[72,55.6],[17,63.3],[57.3,77]],
   nexterra: [[45.4,37.4],[72.9,41.4],[17,54.3],[44.2,63.5],[64.7,70.7]]
 };
-const BARR_REACH = 4, BARR_BONUS = .1, BARR_COST = 8; // % do mapa para abrir; +10% de força por barracão; moedas para abrir
+const BARR_REACH = 9, BARR_BONUS = .1, BARR_COST = 8; // % do mapa para abrir (a bolinha do time, igual às moedas); +10% de força por barracão; moedas para abrir
 // Corações (pontos de revive): o time fica parado um tempo no coração e levanta todos os derrubados de uma vez, sem moedas.
 // Só funcionam nas fases 1 e 2 da safe (acabam quando começa a fase 3); cada coração serve uma vez.
 const HEARTS = {
@@ -719,7 +719,8 @@ function queda(r, c) {
   function lootBarracks(team) {
     const at = posAt(team);
     barrSpots.forEach(([x, y], i) => {
-      if (barrTaken.has(i) || team.coins < BARR_COST || Math.hypot(x - at.x, y - at.y) > BARR_REACH) return;
+      const d = Math.hypot(x - at.x, y - at.y);
+      if (barrTaken.has(i) || team.coins < BARR_COST || d > BARR_REACH || alive.some(o => o !== team && o.coins >= BARR_COST && Math.hypot(x - posAt(o).x, y - posAt(o).y) < d)) return; // se outro time com moedas está mais perto, ele abre
       barrTaken.add(i); team.coins -= BARR_COST; team.power *= 1 + BARR_BONUS; barrPicks.push([ev.length, team.t.id, i]);
     });
   }
