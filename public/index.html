@@ -1542,7 +1542,8 @@ function roomBadges(person){
  const badge=person?.badges;
  const roles=[];
  if(badge?.ownerRole==="CEO")roles.push("✦ CEO");
- if(badge?.special?.role)roles.push("✦ "+[badge.special.role,badge.special.tag].filter(Boolean).join(" · "));
+ const esc=v=>String(v).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+ if(badge?.special?.role)roles.push((badge.special.logo?`<img src="${esc(badge.special.logo)}" alt="">`:"")+"✦ "+esc([badge.special.role,badge.special.tag].filter(Boolean).join(" · ")));
  const crests={"Influence Rage":"/img/logos/br/influence-rage.webp","DUX Invictus":"/laff/logos/DUX%20INVICTUS.png"};
  const teams=Object.entries(crests).filter(([team])=>badge?.profileTeams?.includes(team));
  const label=document.createElement("span");
@@ -1574,7 +1575,7 @@ function ftApply(data){
  if(ftUser?.special){
   const label=[ftUser.special.role,ftUser.special.tag].filter(Boolean).join(" · ");
   const badge=document.createElement("span");
-  badge.className="ft-special-badge";badge.textContent="✦ "+label;badge.title="Selo especial";
+  badge.className="ft-special-badge";badge.textContent="✦ "+label;badge.title="Selo especial";if(ftUser.special.logo){const crest=document.createElement("img");crest.className="ft-badge";crest.src=ftUser.special.logo;crest.alt="";badge.prepend(crest)}
   badges.append(badge);$("#ftProfile").append(badge.cloneNode(true));
  }
  if(ftUser?.badge&&!ftUser.special)$("#ftProfile").insertAdjacentHTML("beforeend",roomBadges({futury:true,badges:{futuryRole:ftUser.role}}));

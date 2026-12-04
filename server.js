@@ -1160,6 +1160,17 @@ function runPlay(r) {
 
 // ---------- conexões ----------
 const futuryAuth=require("./futury-auth");
+futuryAuth.setTeamLookup((tag, ...names) => {
+  const T = String(tag || "").trim().toUpperCase(); if (!T) return null;
+  const want = new Set(names.filter(Boolean).map(n => String(n).trim().toUpperCase())), sets = [["coaches", "Coach"], ["analysts", "Analista"], ["players", "Jogador"]];
+  let first = null;
+  for (const d of Object.values(DATA)) for (const team of d.teams || []) {
+    if (String(team.s || "").toUpperCase() !== T) continue;
+    first ??= { logo: team.logo };
+    for (const [k, role] of sets) if ((d[k] || []).some(p => p.team === team.n && want.has(String(p.n).toUpperCase()))) return { role, logo: team.logo };
+  }
+  return first;
+});
 const futuryMembers=[
  {nick:"DAV",role:"Colaborador",custom:true},
  {nick:"LUCAS9",role:"Idealizador",custom:true},
