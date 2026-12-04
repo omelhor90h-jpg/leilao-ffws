@@ -503,9 +503,11 @@ const COINS = {
 const COIN_REACH = 4;    // % do mapa: distância para pegar uma moeda
 const FORCE_RANGE = 6;   // % do mapa: dois times assim tão perto trocam tiro (ninguém passa direto)...
 const FLEE_CHANCE = .4;  // ...a não ser o time com 1 só jogador de pé, que pode fugir e depois tentar salvar na loja
+const SAFE_DMG = .3;     // chance, a cada lance, de um time fora da safe perder um jogador para ela
 const FLEE_REVIVE = .7;  // chance de revive de quem fugiu (o normal é .33), se tiver loja perto e 4 moedas
 const FIGHT_RANGE = 4; // % do mapa: quanto maior, mais longe os times brigam
-const KILL_RANGE = 12; // % do mapa: distância máxima de uma kill (se ninguém estiver perto, briga o par mais próximo)
+const KILL_RANGE = 8; // % do mapa: distância máxima de uma kill (se ninguém estiver perto, os times andam até se encontrar)
+const LOOT_PHASE = .1; // começo da queda em que os times ficam lootando onde caíram (mapa usa a mesma conta)
 // Loot: cair dentro de uma cidade (perto da loja dela) deixa o time mais forte na queda.
 const LOOT_RINGS = [4, 7, 11], LOOT_BONUS = .07; // até 4% da loja = nível 3, até 7% = 2, até 11% = 1; +7% de força por nível
 const lootLevel = (stores, p) => { const d = Math.min(Infinity, ...stores.map(([x, y]) => Math.hypot(x - p.x, y - p.y))); return d <= LOOT_RINGS[0] ? 3 : d <= LOOT_RINGS[1] ? 2 : d <= LOOT_RINGS[2] ? 1 : 0; };
@@ -551,9 +553,10 @@ function queda(r, c) {
   const map = mapFor(n), stores = STORES[map] || [], expected = Math.max(1, r.teams.length * 5);
   // Loja mais próxima de onde o time está agora (queda -> rotação -> safe).
   // Onde o time está agora: queda -> pontos da rotação -> safe, conforme a partida anda.
+  const travel = () => Math.min(1, Math.max(0, (ev.length / expected - LOOT_PHASE) / (1 - LOOT_PHASE)));
   function posAt(team) {
     const d = drops[team.t.id] || { x: 50, y: 50 }, path = [d, ...(rots[team.t.id] || []), zone];
-    const p = Math.min(1, ev.length / expected) * (path.length - 1), i = Math.min(path.length - 2, Math.floor(p)), k = p - i;
+    const p = travel() * (path.length - 1), i = Math.min(path.length - 2, Math.floor(p)), k = p - i;
     const a = path[i], b = path[i + 1];
     return { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k };
   }
@@ -592,14 +595,26 @@ function queda(r, c) {
     if (!weapons.has(shooter)) weapons.set(shooter, R(BR_WEAPONS));
     victim.down.push({ player, attacker: attacker.t.id, stats: playerStats(c, attacker.t, shooter) });
     ev.push({ t: "k", kLogo:attacker.t.logo, vLogo:victim.t.logo, kt: attacker.t.id, kp: shooter.n, kpFictional: shooter.fictional, vt: victim.t.id, vp: player.n, vpFictional: player.fictional, weapon: weapons.get(shooter), d: d == null ? undefined : Math.round(d * 10) / 10 });
-    if (!victim.up.length) {
-      for (const down of victim.down) {
-        kills[down.attacker]++;
-        down.stats.kills++;
-      }
-      pl[victim.t.id] = alive.length;
-      alive.splice(alive.indexOf(victim), 1);
-      ev.push({ t: "out", team: victim.t.id, place: pl[victim.t.id], points:PTS[pl[victim.t.id]-1]||0, kills: kills[victim.t.id], credits:victim.down.map(d=>d.attacker) });
+    if (!victim.up.length) eliminate(victim);
+  }
+  function eliminate(victim) {
+    const shot = victim.down.filter(d => d.attacker != null); // quem caiu para a safe não dá abate a ninguém
+    for (const down of shot) { kills[down.attacker]++; down.stats.kills++; }
+    pl[victim.t.id] = alive.length;
+    alive.splice(alive.indexOf(victim), 1);
+    ev.push({ t: "out", team: victim.t.id, place: pl[victim.t.id], points:PTS[pl[victim.t.id]-1]||0, kills: kills[victim.t.id], credits:shot.map(d=>d.attacker) });
+  }
+  // Safe: fecha junto com o mapa (mesma conta) e derruba quem está fora dela.
+  const zoneR = () => (150 - 138 * Math.min(1, ev.length / expected)) / 2;
+  function safeDamage() {
+    for (const team of alive.slice()) {
+      if (alive.length < 2 || !team.up.length) continue;
+      const at = posAt(team);
+      if (Math.hypot(at.x - zone.x, at.y - zone.y) <= zoneR() + 1 || Math.random() >= SAFE_DMG) continue;
+      const player = team.up.splice(Math.floor(Math.random() * team.up.length), 1)[0];
+      team.down.push({ player, attacker: null });
+      ev.push({ t: "z", vt: team.t.id, vLogo: team.t.logo, vp: player.n, vpFictional: player.fictional });
+      if (!team.up.length) eliminate(team);
     }
   }
   // Quebra de call: quem caiu no mesmo lugar troca tiro antes do resto da queda.
@@ -618,6 +633,7 @@ function queda(r, c) {
   }
   while (alive.length > 1) {
     for (const team of alive) collect(team);
+    safeDamage(); if (alive.length < 2) break;
     const canSave = alive.filter(x => x.coins >= REVIVE_COST && x.down.length && x.up.length);
     const rescue = R(canSave.filter(x => x.fled).length ? canSave.filter(x => x.fled) : canSave);
     const store = rescue && storeNear(rescue);
@@ -646,6 +662,7 @@ function queda(r, c) {
     const total = pairs.reduce((sum, p) => sum + weight(p), 0);
     let pick;
     if (total > 0) { let roll = Math.random() * total; pick = pairs.find(p => (roll -= weight(p)) < 0) || pairs[0]; }
+    else if (travel() < 1) { ev.push({ t: "move" }); continue; } // ninguém perto: os times andam (sem tiro de longe)
     else { const close = pairs.reduce((m, p) => p.d < m.d ? p : m); pick = close.v.power <= close.a.power ? close : { v: close.a, a: close.v, d: close.d }; }
     knock(pick.v, pick.a, pick.d);
   }
@@ -670,7 +687,7 @@ function queda(r, c) {
 }
 function champion(r) { const c = r.ch; if (c.mode == "br") return c.fmt == "cr" ? c.win : brRank(c)[0]; const l = c.S[c.S.length - 1].gs; return c.fmt == "liga" ? rank(c, c.gr[0])[0] : c.W[l[l.length - 1].id]; }
 function roundHighlights(events) {
-  return events.filter((event, index) => event.t !== "k" ||
+  return events.filter((event, index) => event.t !== "move") .filter((event, index, events) => event.t !== "k" ||
     (events[index + 1]?.t === "out" && events[index + 1].place === 2));
 }
 function awardNextAuctionBonus(r) {

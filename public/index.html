@@ -251,6 +251,7 @@ const UI_TEXT = {
   "Elencos após a troca":{"en":"Rosters after the trade","es":"Plantillas tras el intercambio"},
 "Jogador fictício":{"en":"Fictional player","es":"Jugador ficticio"},"Após distribuir as cartas que sobraram, o jogo preenche as vagas com integrantes fictícios até completar quatro titulares, um reserva, um coach e um analista. O OVR de cada fictício é a média arredondada dos OVRs base dos integrantes reais da equipe, incluindo a comissão técnica. Se as únicas cartas reais têm OVR 80 e 85, cada fictício recebe 83. Se o elenco estiver vazio, vale a média dos jogadores da região.":{"en":"After distributing the remaining cards, the game fills open slots with fictional members until each team has four starters, one substitute, a coach and an analyst. Each fictional member gets the rounded average base OVR of the real team members, including staff. If the only real cards have OVRs of 80 and 85, each fictional member gets 83. An empty team uses the regional player average.","es":"Tras repartir las cartas restantes, el juego cubre las vacantes con integrantes ficticios hasta completar cuatro titulares, un suplente, un entrenador y un analista. Cada integrante ficticio recibe el promedio redondeado de los OVR base de los integrantes reales, incluido el cuerpo técnico. Si las únicas cartas reales tienen OVR de 80 y 85, cada integrante ficticio recibe 83. Si el equipo está vacío, se usa el promedio de los jugadores de la región."},
   "Equipe eliminada":{"en":"Team eliminated","es":"Equipo eliminado"},
+  "caiu para a safe":{"en":"went down to the zone","es":"cayó por la zona"},
   "Em breve": {"en":"Coming soon","es":"Próximamente"},
   "O LAFF será liberado em breve.": {"en":"LAFF will unlock soon.","es":"LAFF estará disponible pronto."},
   "Multileilão concluído. As cartas restantes foram distribuídas.": {"en":"Extra auction complete. Remaining cards were assigned.","es":"Terminó la subasta adicional. Se repartieron las cartas restantes."},
@@ -992,7 +993,7 @@ function restoreFeed(){
   }
   const paint=()=>{if(liveTable)liveTable.innerHTML=roundStats({n:c.live.n,stats:[...stats].sort((a,b)=>(Number(a.rank)||0)-(Number(b.rank)||0)||b.points-a.points)})};
   paint();
-  function draw(){const due=Math.min(c.live.ev.length,Math.max(0,Math.floor((Date.now()-c.live.start)/c.live.ms)));const changed=i<due;while(i<due){const e=c.live.ev[i++];updateRound(e);f.insertAdjacentHTML("beforeend",evH(e).replace("<p",`<p data-ev="${i-1}"`));dim(e);f.scrollTop=f.scrollHeight}if(changed)paint();if(i===c.live.ev.length)clearInterval(playbackTimer)}
+  function draw(){const due=Math.min(c.live.ev.length,Math.max(0,Math.floor((Date.now()-c.live.start)/c.live.ms)));const changed=i<due;while(i<due){const e=c.live.ev[i++];if(e.t==="move")continue;updateRound(e);f.insertAdjacentHTML("beforeend",evH(e).replace("<p",`<p data-ev="${i-1}"`));dim(e);f.scrollTop=f.scrollHeight}if(changed)paint();if(i===c.live.ev.length)clearInterval(playbackTimer)}
   draw();if(i===c.live.ev.length)return;playbackTimer=setInterval(()=>{if(!f.isConnected)return clearInterval(playbackTimer);draw()},160)
 }
 socket.on("feed",()=>{if(S?.ch?.live)restoreFeed()});
@@ -1101,7 +1102,7 @@ socket.on("joinAsSpectator",()=>{
 });
 const tn=id=>S.teams[id].name;
 const feedName=(n,fictional,logo)=>{const tag=TEAM(logo)?.s;return (tag?tag+".":"")+playerName({n,fictional})};
-function evH(e){const k=e.t;return k=="revive"?`<p class="revive"><b>${feedName(e.helper,e.helperFictional,S.teams[e.team]?.logo)}</b> ${tr("ev_revive")} <b>${feedName(e.player,e.playerFictional,S.teams[e.team]?.logo)}</b> (${tn(e.team)})</p>`:k=="out"?`<p class="squad-out"><span class="tl">${lg(S.teams[e.team].logo)}</span><span><small>${ui("Equipe eliminada")}</small><br>${tn(e.team)}</span><span class="out-place">${e.place?"#"+e.place:""}${e.kills!=null?` · 🎯 ${e.kills} · ${(e.points||0)+e.kills} pts`:""}</span></p>`:k=="k"?`<p>${tr("ev_kill",`<b>${feedName(e.kp,e.kpFictional,e.kLogo||S.teams[e.kt]?.logo)}</b>`,tn(e.kt),feedName(e.vp,e.vpFictional,e.vLogo||S.teams[e.vt]?.logo),tn(e.vt))}${e.weapon?`<span class="weapon-name">${e.weapon}</span>`:""}</p>`:k=="call"?`<p class="call-break">⚔️ <b>${ui("Quebra de call")}</b>: ${e.teams.map(tn).join(" x ")}</p>`:k=="b"?`<p class="win">${tr("ev_b",tn(e.team))}</p>`:k=="a"?`<p class="win">${tr("ev_a",tn(e.team),e.q,e.pts,e.q+1)}</p>`:k=="w"?`<p class="win">${tr("ev_w",tn(e.team),e.q)}</p>`:k=="bye"?`<p>${tr("ev_bye",tn(e.team))}</p>`:`<p><b>${tn(e.a)}</b> ${e.wa} x ${e.wb} <b>${tn(e.b)}</b><br><small>${e.gs.join(" · ")} (BO${e.bo})</small></p>`}
+function evH(e){const k=e.t;return k=="move"?"":k=="z"?`<p>🌀 <b>${feedName(e.vp,e.vpFictional,S.teams[e.vt]?.logo)}</b> (${tn(e.vt)}) ${ui("caiu para a safe")}</p>`:k=="revive"?`<p class="revive"><b>${feedName(e.helper,e.helperFictional,S.teams[e.team]?.logo)}</b> ${tr("ev_revive")} <b>${feedName(e.player,e.playerFictional,S.teams[e.team]?.logo)}</b> (${tn(e.team)})</p>`:k=="out"?`<p class="squad-out"><span class="tl">${lg(S.teams[e.team].logo)}</span><span><small>${ui("Equipe eliminada")}</small><br>${tn(e.team)}</span><span class="out-place">${e.place?"#"+e.place:""}${e.kills!=null?` · 🎯 ${e.kills} · ${(e.points||0)+e.kills} pts`:""}</span></p>`:k=="k"?`<p>${tr("ev_kill",`<b>${feedName(e.kp,e.kpFictional,e.kLogo||S.teams[e.kt]?.logo)}</b>`,tn(e.kt),feedName(e.vp,e.vpFictional,e.vLogo||S.teams[e.vt]?.logo),tn(e.vt))}${e.weapon?`<span class="weapon-name">${e.weapon}</span>`:""}</p>`:k=="call"?`<p class="call-break">⚔️ <b>${ui("Quebra de call")}</b>: ${e.teams.map(tn).join(" x ")}</p>`:k=="b"?`<p class="win">${tr("ev_b",tn(e.team))}</p>`:k=="a"?`<p class="win">${tr("ev_a",tn(e.team),e.q,e.pts,e.q+1)}</p>`:k=="w"?`<p class="win">${tr("ev_w",tn(e.team),e.q)}</p>`:k=="bye"?`<p>${tr("ev_bye",tn(e.team))}</p>`:`<p><b>${tn(e.a)}</b> ${e.wa} x ${e.wb} <b>${tn(e.b)}</b><br><small>${e.gs.join(" · ")} (BO${e.bo})</small></p>`}
 // ---------- home ----------
 const orHTML=()=>ROOMS.length?ROOMS.map(r=>{
   const title=r.roomName||tr("host_of",r.host||"?");
@@ -1516,4 +1517,4 @@ $("#ftLoad").onclick=async()=>{
  }
 };
 renderFutury();home();
-</script><script src="/futury-mapstream.js?v=20261203h"></script></body></html>
+</script><script src="/futury-mapstream.js?v=20261203j"></script></body></html>

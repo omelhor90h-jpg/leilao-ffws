@@ -274,6 +274,7 @@
       findKits(i);
       heal(i, HEAL_RATE);
       const e = live.ev[i], r = seed(s.code, live.n, i);
+      if (e.t === "z") { const v = P(e.vt, e.vp); if (v) { v.hp = 0; v.st = "down"; v.hit = i; } }
       if (e.t === "k") {
         const v = P(e.vt, e.vp); if (v) { v.hp = 0; v.st = "down"; v.hit = i; }
         const k = P(e.kt, e.kp); if (k) k.kills++;
@@ -289,25 +290,26 @@
     return { players, callTeams };
   }
 
-  function teamSpot(t, idx, live, progress, total) {
+  // Mesma conta do servidor (posAt): o time anda pelo caminho conforme os eventos da queda,
+  // assim quem briga no servidor está perto no mapa também.
+  const LOOT_PHASE = .1;
+  function teamSpot(t, idx, live, tNow, total) {
     const d = live.drops?.[t.id] || { x: 50, y: 50 }, z = live.zone || { x: 50, y: 50 }, o = live.rots?.[t.id];
-    const ease = clamp(progress * 1.25, 0, 1);
-    const zoneR = zoneDiameter(progress) / 2 * .55, ang = (idx / Math.max(1, total)) * Math.PI * 2;
-    const tx = z.x + Math.cos(ang) * Math.min(zoneR, 30), ty = z.y + Math.sin(ang) * Math.min(zoneR, 30);
-    const lerp = (a, b, k) => { k = k * k * (3 - 2 * k); return { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k }; };
-    const path = [d, ...(Array.isArray(o) ? o : o ? [o] : []), { x: tx, y: ty }]; // queda -> pontos da rotação -> safe
-    const p = ease * (path.length - 1), i = Math.min(path.length - 2, Math.floor(p));
-    return lerp(path[i], path[i + 1], p - i);
+    const go = clamp((tNow / Math.max(1, total * 5) - LOOT_PHASE) / (1 - LOOT_PHASE), 0, 1);
+    const path = [d, ...(Array.isArray(o) ? o : o ? [o] : []), z]; // queda -> pontos da rotação -> safe
+    const p = go * (path.length - 1), i = Math.min(path.length - 2, Math.floor(p)), k = p - i;
+    const ang = (idx / Math.max(1, total)) * Math.PI * 2, off = 2.5 * go; // na safe cada time fica num cantinho
+    return { x: path[i].x + (path[i + 1].x - path[i].x) * k + Math.cos(ang) * off, y: path[i].y + (path[i + 1].y - path[i].y) * k + Math.sin(ang) * off };
   }
   const zoneDiameter = p => 150 - 138 * clamp(p, 0, 1);
   // Cada jogador anda por conta própria: tem um lado preferido em volta do time, que muda
   // com o tempo, e um ritmo próprio para chegar na safe (uns vão na frente, outros atrás).
   function playerSpot(spot, live, s, t, p, i, progress, elapsed) {
     const h = seed(s.code, live.n, t.id, p.n);
-    const ang = (h % 360) * Math.PI / 180 + i * 1.7 + Math.sin(elapsed / (2600 + h % 1900) + h) * 1.1;
-    const spread = 3.5 + (h % 50) / 10 * (1 - progress * .5) + Math.sin(elapsed / (3100 + h % 2300) + i) * 2.2;
+    const ang = (h % 360) * Math.PI / 180 + i * 1.7 + Math.sin(elapsed / (8000 + h % 4000) + h) * .6;
+    const spread = 2 + (h % 20) / 10 * (1 - progress * .5) + Math.sin(elapsed / (9000 + h % 5000) + i) * .8;
     const lag = ((h >> 8) % 100) / 100 - .5; // -0.5..0.5: ritmo próprio
-    return { x: spot.x + Math.cos(ang) * spread + lag * 6 * (1 - progress), y: spot.y + Math.sin(ang) * spread * .9 + lag * 4 * (1 - progress) };
+    return { x: spot.x + Math.cos(ang) * spread + lag * 3 * (1 - progress), y: spot.y + Math.sin(ang) * spread * .9 + lag * 2 * (1 - progress) };
   }
 
   // Kill feed ligado ao mapa: passar o mouse ou clicar numa linha do feed destaca os jogadores no mapa.
@@ -331,7 +333,7 @@
 
     // safe
     view.zone.hidden = false; view.zone.classList.remove("plan");
-    const dia = zoneDiameter(progress);
+    const zp = clamp(elapsed / live.ms / Math.max(1, teams.length * 5), 0, 1), dia = zoneDiameter(zp); // mesma conta do servidor
     Object.assign(view.zone.style, { left: z.x + "%", top: z.y + "%", width: dia + "cqw", height: dia + "cqw" });
 
     // lojas e revive na loja
@@ -341,13 +343,13 @@
     view.stores.querySelectorAll(".ms-store").forEach((el, i) => { const st = live.stores[i]; el.classList.toggle("hot", hot.has(st[0] + "," + st[1])); });
 
     // jogadores no mapa
-    const pos = new Map(), spots = new Map(teams.map((t, idx) => [t.id, teamSpot(t, idx, live, progress, teams.length)]));
-    // Na hora do tiro, quem atira avança em direção ao time da vítima (ninguém mata do outro lado do mapa).
-    const fight = new Map(), tNow = elapsed / live.ms;
+    const tNow = elapsed / live.ms, pos = new Map(), spots = new Map(teams.map((t, idx) => [t.id, teamSpot(t, idx, live, tNow, teams.length)]));
+    // Na hora do tiro, quem atira chega um pouco mais perto do time da vítima.
+    const fight = new Map();
     for (let i = Math.max(0, Math.floor(tNow) - 2); i < Math.min(live.ev.length, Math.floor(tNow) + 2); i++) {
       const e = live.ev[i]; if (e.t !== "k") continue;
       const w = clamp(1 - Math.abs(tNow - (i + 1)) / 1.3, 0, 1), to = spots.get(e.vt);
-      if (w > 0 && to && !(fight.get(e.kt + "|" + e.kp)?.w > w)) fight.set(e.kt + "|" + e.kp, { ...to, w: smooth(w) * .7 });
+      if (w > 0 && to && !(fight.get(e.kt + "|" + e.kp)?.w > w)) fight.set(e.kt + "|" + e.kp, { ...to, w: smooth(w) * .35 });
     }
     teams.forEach((t, idx) => {
       const spot = spots.get(t.id);
@@ -402,6 +404,7 @@
     for (let i = due - 1; i >= 0 && recent.length < 4; i--) {
       const e = live.ev[i];
       if (e.t === "k") recent.push(`<div>🔫 ${esc(e.kp)} → ${esc(e.vp)}</div>`);
+      else if (e.t === "z") recent.push(`<div>🌀 ${esc(e.vp)} ${esc(t_("caiu para a safe"))}</div>`);
       else if (e.t === "call") recent.push(`<div class="call">⚔️ ${esc(t_("Quebra de call"))}: ${e.teams.map(id => esc(teams[id]?.name)).join(" x ")}</div>`);
       else if (e.t === "revive") recent.push(`<div class="rev">🛒 ${esc(e.helper)} ${esc(t_("reviveu"))} ${esc(e.player)} ${esc(t_("na loja"))}</div>`);
       else if (e.t === "out") recent.push(`<div>💀 ${esc(teams[e.team]?.name)} · #${e.place}</div>`);
@@ -423,7 +426,7 @@
     if (win) setHTML(view.banner, "banner", `🏆 ${esc(teams[win.team]?.name)} — BOOYAH!`);
 
     // lateral: relógio 6x e safe
-    const phase = Math.min(5, Math.floor(progress * 5) + 1), phaseLeft = ((phase / 5) - progress) * total * SPEED;
+    const phase = Math.min(5, Math.floor(zp * 5) + 1), phaseLeft = ((phase / 5) - zp) * teams.length * 5 * live.ms * SPEED;
     const aliveTeams = teams.filter(t => [...players.values()].some(p => p.team === t.id && p.st !== "dead")).length;
     setHTML(view.side, "side", `<span class="k">${ended ? esc(t_("PARTIDA ENCERRADA")) : "SAFE " + phase + "/5"}</span><span class="v">${clock(elapsed * SPEED)}</span><small>${ended ? "" : esc(t_("Safe fecha em {0}", clock(Math.max(0, phaseLeft))))}</small><small>${SPEED}x · ${aliveTeams} ${esc(t_("equipes vivas"))}</small>`);
 
