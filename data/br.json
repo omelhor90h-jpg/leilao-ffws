@@ -127,7 +127,9 @@
       "team": "INFLUENCE RAGE",
       "r": 90,
       "fl": "brazil",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "igl": 1,
+      "iglAlt": 1
     },
     {
       "n": "SASKITO!",
