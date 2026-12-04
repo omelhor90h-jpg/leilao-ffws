@@ -51,6 +51,12 @@ O líder pode simular fase por fase ou clicar em **Simular até o fim**. A tela 
 3. No leilão, use +1, +2, +5, +10 ou **Pular**. Se todos os outros pularem, o jogador é vendido na hora.
 4. No esquadrão, troque titular e reserva. O líder escolhe o formato e simula as fases.
 
+## Formações e IGL
+
+- Cada técnico escolhe a formação dos 4 titulares (`FORMS` no servidor): 3 rushs e 1 bomba, 3 rushs e 1 suporte, 2 rushs + 1 suporte + 1 bomba, 2 rushs e 2 suportes, ou 1 rush + 1 bomba + 2 suportes. Suporte é SUPPORT ou SNIPER. Na **Automática** (padrão, e a dos bots) vale a que encaixa melhor.
+- Titular fora da função tira 4% da força do time (`FORM_OFF`); se ele improvisa naquela função (campo `alt`), só 1,5% (`FORM_ALT`). Vale no BR (força do time) e no 4v4 (força de cada jogador na rodada).
+- **IGL obrigatório** nos temas que marcam IGL (hoje a LAFF): se o time chega a 4 jogadores sem IGL, a última vaga só aceita IGL; o baralho sempre leva IGLs de sobra, bots sem IGL pagam mais por um, e nas sobras o time sem IGL recebe um IGL. Sem nenhum IGL sobrando, o fictício vira IGL. Se o IGL ficar no banco, o time perde 5% (`FORM_NOIGL`); os bots sempre escalam o IGL.
+
 ## Fotos e dados
 - Fotos: ficam em `public/photos/<tema>/{jogadores,coaches,analistas}`. Use `NOME.webp` ou `NOME.png` na pasta certa (veja `public/photos/LEIA-ME.txt`).
 - Jogadores, times, coaches e analistas ficam em `data/br.json` e `data/latam.json` (campo `r` = over). As notas do BR vêm do desempenho do Split 2; **as do LATAM são provisórias** (sem estatísticas). A LAFF fica em `data/laff.json`: as funções seguem a listagem oficial da LAFF (support vira SNIPER) e os capitães têm `igl: 1`, que aparece como o selo **IGL** nas cartas. O campo `alt` é a função que o jogador improvisa (aparece como `BOMBER/RUSHER`), e o `s` de cada time é a tag oficial (VST, FT, SANA, BLG...).

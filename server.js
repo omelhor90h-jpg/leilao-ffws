@@ -158,7 +158,9 @@ const mkCode = () => { let c; do c = Array.from({ length: 4 }, () => R(CODE_LETT
 const cap = d => Math.min(MAXT,d.teams.length);
 const filled = t => t.p.length + (t.c ? 1 : 0) + (t.a ? 1 : 0);
 const maxBid = t => t.budget - (t.sob ? 0 : 6 - filled(t)); // reserva R$ 1 por vaga que falta
-const elig = (t, i) => i.k == "p" ? t.p.length < 5 : i.k == "c" ? !t.c : !t.a;
+// IGL obrigatório (só nos temas que marcam IGL, t.iglReq): sem IGL até o 4º jogador, a última vaga só aceita IGL
+const needIgl = t => !!t.iglReq && t.p.length === 4 && !t.p.some(p => p.igl);
+const elig = (t, i) => i.k == "p" ? t.p.length < 5 && (!!i.igl || !needIgl(t)) : i.k == "c" ? !t.c : !t.a;
 // Carta do time marcada para troca serve para a carta em leilão (jogador por jogador, coach por coach, analista por analista).
 const swapFits = (t, i) => !!t.sob && t.out != null && (i.k == "p" ? Number.isInteger(t.out) && t.out < t.p.length : t.out === i.k && !!t[i.k]);
 const canBid = (t, i) => elig(t, i) || swapFits(t, i);
@@ -166,7 +168,22 @@ const canBid = (t, i) => elig(t, i) || swapFits(t, i);
 const mayBid = (r, t, i) => canBid(t, i) || (!!r.sob && !!t.sid && (i.k == "p" ? t.p.length > 0 : !!t[i.k]));
 const bonus = (t, p) => p.k == "p" && p.team && ((t.c && t.c.team == p.team) || (t.a && t.a.team == p.team)) ? 2 : 0; // coach/analista do mesmo time: +2
 const er = (t, p) => p.r + bonus(t, p);
-const str = t => { const members=[...t.p,t.c,t.a].filter(Boolean); return members.reduce((sum,p)=>sum+er(t,p),0)/Math.max(1,members.length); };
+// ---------- formações (os 4 titulares) ----------
+// R = rush, B = bomba, S = suporte (SUPPORT ou SNIPER). RIFLER (só carta fictícia) conta como rush.
+// Titular fora da função tira FORM_OFF da força do time; se ele improvisa naquela função (campo alt), só FORM_ALT.
+const FORMS = { "3r1b": { R: 3, B: 1 }, "3r1s": { R: 3, S: 1 }, "2r1s1b": { R: 2, S: 1, B: 1 }, "2r2s": { R: 2, S: 2 }, "1r1b2s": { R: 1, B: 1, S: 2 } };
+const FORM_OFF = .04, FORM_ALT = .015, FORM_NOIGL = .05; // sem IGL entre os titulares (temas com IGL)
+const roleGroup = role => role === "BOMBER" ? "B" : role === "SUPPORT" || role === "SNIPER" ? "S" : role ? "R" : null;
+function formFit(t, f) {
+  const need = { ...FORMS[f] }, st = t.p.slice(0, 4), fit = st.map(() => "off");
+  st.forEach((p, k) => { const g = roleGroup(p.role); if (need[g] > 0) { need[g]--; fit[k] = "ok"; } });
+  st.forEach((p, k) => { const g = roleGroup(p.alt); if (fit[k] === "off" && need[g] > 0) { need[g]--; fit[k] = "alt"; } });
+  const off = fit.filter(x => x === "off").length, alt = fit.filter(x => x === "alt").length, noIgl = !!t.iglReq && !st.some(p => p.igl);
+  return { f, fit, off, alt, noIgl, k: 1 - FORM_OFF * off - FORM_ALT * alt - (noIgl ? FORM_NOIGL : 0) };
+}
+const bestForm = t => Object.keys(FORMS).map(f => formFit(t, f)).sort((a, b) => b.k - a.k)[0].f; // automática: a que encaixa melhor
+const teamForm = t => formFit(t, FORMS[t.f] ? t.f : bestForm(t));
+const str = t => { const members=[...t.p,t.c,t.a].filter(Boolean); return members.reduce((sum,p)=>sum+er(t,p),0)/Math.max(1,members.length) * teamForm(t).k; };
 const val = (b, i) => Math.round(Math.pow(Math.max(i.r - 62, 0) / 34, 1.5) * 26 * b.greed * (i.k == "p" ? 1 : .55)) + 1;
 const nm = (r, id) => r.teams[id].name;
 const dat = r => DATA[r.cfg.theme];
@@ -202,7 +219,7 @@ function view(r, m) {
   const o = { futuryTheme, mi: r.members.indexOf(m), code: r.code, st: r.st, host: m.sid == r.host, cfg: r.cfg, spectator: !!m.spectator, nextBudgetBonus: m.nextBudgetBonus || 0, me: m.tid ?? -1, members: r.members.map(x => ({ id: x.sid, name: x.name, hideMoney: !!x.hideMoney, futury:memberBadge(x), badges:roomBadges(x), logo: x.logo, host: x.sid == r.host, ready: !!x.ready, spectator: !!x.spectator, connected: io.sockets.sockets.has(x.sid) })) };
   if (r.st == "lobby") { o.chat = r.chat || []; return o; }
   o.chat = (r.chat || []).slice(-40);
-  o.teams = r.teams.map(t => ({ id: t.id, name: t.name, out: t.out ?? null, futury:memberBadge(r.members.find(x=>x.sid===t.sid)), badges:roomBadges(r.members.find(x=>x.sid===t.sid)), logo: t.logo, budget: hid(t) ? null : t.budget, n: filled(t), bot: !t.sid, mb: hid(t) ? null : maxBid(t), p: t.p.map(p => pd(t, hp(t, p))), c: pd(t, hs(t.c)), a: pd(t, hs(t.a)), s: r.st == "auction" || hide ? null : +str(t).toFixed(1) }));
+  o.teams = r.teams.map(t => ({ id: t.id, name: t.name, out: t.out ?? null, futury:memberBadge(r.members.find(x=>x.sid===t.sid)), badges:roomBadges(r.members.find(x=>x.sid===t.sid)), logo: t.logo, budget: hid(t) ? null : t.budget, n: filled(t), bot: !t.sid, mb: hid(t) ? null : maxBid(t), f: t.f || null, ig: t.iglReq ? 1 : 0, form: (({ f, fit, off, alt, noIgl }) => ({ f, fit, off, alt, noIgl }))(teamForm(t)), p: t.p.map(p => pd(t, hp(t, p))), c: pd(t, hs(t.c)), a: pd(t, hs(t.a)), s: r.st == "auction" || hide ? null : +str(t).toFixed(1) }));
   if (r.st == "auction") {
     const c = r.cur;
     o.cur = c && { it: blind(c.it), bids:r.bidFeed, bid: c.bid, by: c.by ? c.by.id : null, left: Math.max(0, c.end - Date.now()), pass: [...c.pass] };
@@ -251,15 +268,17 @@ function startAuction(r) {
   const bots = sh(D.teams.map(t => t.n).filter(n => !used.has(n)));
   r.teams = [...people.map((m, i) => (m.tid = i, { id: i, name: m.name, logo: m.logo, sid: m.sid, bonusBudget: m.nextBudgetBonus || 0 })),
     ...Array.from({ length: N - hum }, (_, i) => ({ id: hum + i, name: bots[i], logo: bots[i], greed: .65 + Math.random() * .7 }))]
-    .map(t => ({ ...t, budget: 100 + (t.bonusBudget || 0), p: [], c: null, a: null }));
+    .map(t => ({ ...t, budget: 100 + (t.bonusBudget || 0), p: [], c: null, a: null, iglReq: D.players.some(p => p.igl) ? 1 : 0 }));
   for (const member of people) delete member.nextBudgetBonus;
   // Cartas que não entram no leilão ficam em r.pool: elas voltam no Multileilão, se ele vencer a votação.
   const pool = [];
   const card = (k, x) => ({ ...x, r: Math.min(Math.max(98,x.r), x.r + (k==="p"?(r.ovrProgress?.[JSON.stringify([r.cfg.theme,x.team,x.n])]||0):0)), k, id: k + x.n + x.team, role: k == "p" ? x.role : k == "c" ? "COACH" : "ANALISTA" });
   const pl = (k, a, n) => { const all = sh(a).map(x => card(k, x)); pool.push(...all.slice(n)); return all.slice(0, n); };
+  // IGL obrigatório: o baralho sempre leva IGLs de sobra (1,5 por técnico, se houver), o resto dos jogadores é sorteado
+  const plIgl = n => { const all = sh(D.players).map(x => card("p", x)), want = Math.min(n, Math.ceil(N * 1.5)), igl = all.filter(x => x.igl).slice(0, want), rest = all.filter(x => !igl.includes(x)); pool.push(...rest.slice(n - igl.length)); return [...igl, ...rest.slice(0, n - igl.length)]; };
   // 11 cartas por técnico no leilão (o time continua com 7): 1,5 coach e 1,5 analista por técnico, o resto jogadores.
   const CARDS_PER_TEAM = 11, nc = Math.min(D.coaches.length, Math.ceil(N * 1.5)), na = Math.min(D.analysts.length, Math.ceil(N * 1.5));
-  r.queue = sh([...pl("p", D.players, Math.max(N * 5, N * CARDS_PER_TEAM - nc - na)), ...pl("c", D.coaches, nc), ...pl("a", D.analysts, na)]);
+  r.queue = sh([...(D.players.some(p => p.igl) ? plIgl : n => pl("p", D.players, n))(Math.max(N * 5, N * CARDS_PER_TEAM - nc - na)), ...pl("c", D.coaches, nc), ...pl("a", D.analysts, na)]);
   Object.assign(r, { st: "auction", bidFeed: [], postMode: null, postResult: null, poll: null, left: [], pool, idx: 0, cur: null, tk: 0, sob: 0, sale: null, offers: [], oid: 0, sid: 0 });
   runAuction(r);
 }
@@ -328,7 +347,7 @@ function tick(r) {
 
   if (Math.random() < .09) {
     const b = R(r.teams.filter(t => !t.sid && elig(t, c.it) && t != c.by && !c.pass.has(t.id)));
-    if (b) { const m = Math.min(val(b, c.it), maxBid(b)); if (c.bid + 1 <= m) bid(r, b, c.bid + (c.bid + 2 <= m && Math.random() < .3 ? 2 : 1)); else { c.pass.add(b.id); pushBid(r); } }
+    if (b) { const m = Math.min(Math.round(val(b, c.it) * (c.it.igl && b.iglReq ? (b.p.some(p => p.igl) ? .7 : 1.5) : 1)), maxBid(b)); if (c.bid + 1 <= m) bid(r, b, c.bid + (c.bid + 2 <= m && Math.random() < .3 ? 2 : 1)); else { c.pass.add(b.id); pushBid(r); } }
   }
   if (c.end - Date.now() <= 0 || done(r, c)) {
     const { it, bid: p, by } = c; r.cur = null;
@@ -353,8 +372,10 @@ function fill(r) { // quem não fechou o time recebe as sobras
     for (let slot = 0; slot < slots && cards.length; slot++) {
       for (const t of order) {
         if (!cards.length) break;
-        if (!elig(t, { k })) continue;
-        const it = cards.shift();
+        if (!elig(t, { k, igl: 1 })) continue;
+        const at = k === "p" && needIgl(t) ? cards.findIndex(x => x.igl) : 0; // sem IGL: a última vaga recebe um IGL das sobras
+        if (at < 0) continue;
+        const it = cards.splice(at, 1)[0];
         if (k === "p") t.p.push(it);
         else t[k] = it;
       }
@@ -375,7 +396,9 @@ function fill(r) { // quem não fechou o time recebe as sobras
     while (t.p.length < 5) t.p.push(fictional("p", t.p.length + 1, roles[t.p.length]));
     if (!t.c) t.c = fictional("c", 6, "COACH");
     if (!t.a) t.a = fictional("a", 7, "ANALISTA");
+    if (t.iglReq && !t.p.some(p => p.igl)) { const f = t.p.findLast(p => p.fictional); if (f) f.igl = 1; } // faltou IGL: o fictício vira IGL
     if (!t.arr) t.p.sort((a, b) => er(t, b) - er(t, a));
+    const ig = t.p.findIndex(p => p.igl); if (t.iglReq && ig >= 4) [t.p[3], t.p[ig]] = [t.p[ig], t.p[3]]; // o IGL sempre joga
   });
 }
 
@@ -524,7 +547,7 @@ function csRound(map, n, teams, kit, coins, streak) {
   });
   // drop evolutivo: cai no meio da área e fica mais forte com os rounds; quem pega ganha força e moedas
   const tier = n <= 3 ? 1 : n <= 7 ? 2 : 3;
-  const pw = teams.map((team, ti) => team.p.slice(0, 4).map((p, k) => { const pl = kit[ti][k]; return Math.max(5, er(team, p) - 45) * (1 + (CS_CHAR[pl.ch]?.b || 0)) * csPower(map, pl.w) * (pl.colete ? 1.08 : 1) * (pl.capacete ? 1.04 : 1) * (pl.gel ? 1.02 : 1) * (pl.granada ? 1.02 : 1); }));
+  const pw = teams.map((team, ti) => team.p.slice(0, 4).map((p, k) => { const pl = kit[ti][k]; return Math.max(5, er(team, p) - 45) * teamForm(team).k * (1 + (CS_CHAR[pl.ch]?.b || 0)) * csPower(map, pl.w) * (pl.colete ? 1.08 : 1) * (pl.capacete ? 1.04 : 1) * (pl.gel ? 1.02 : 1) * (pl.granada ? 1.02 : 1); }));
   const sum = x => x.reduce((a, b) => a + b, 0);
   const dropTeam = Math.random() < .8 ? (Math.random() < sum(pw[0]) / (sum(pw[0]) + sum(pw[1])) ? 0 : 1) : null;
   if (dropTeam != null) pw[dropTeam] = pw[dropTeam].map(v => v * (1 + .05 * tier));
@@ -1375,6 +1398,12 @@ io.on("connection", s => {
     if (!t || !["auction", "squad", "champ"].includes(r.st) || (r.st == "champ" && (r.ch.busy || r.ch.si >= r.ch.S.length))) return;
     if (!(Number.isInteger(i) && Number.isInteger(j) && i >= 0 && j >= 0 && i < t.p.length && j < t.p.length && i != j)) return;
     [t.p[i], t.p[j]] = [t.p[j], t.p[i]]; t.arr = 1; t.out = null; push(r);
+  });
+  s.on("formation", f => { // escolhe a formação do seu time (null = automática); mesmas regras de quando pode trocar a posição
+    const x = ctx(); if (!x) return; const { r, m } = x, t = r.teams[m.tid];
+    if (!t || !["auction", "squad", "champ"].includes(r.st) || (r.st == "champ" && (r.ch.busy || r.ch.si >= r.ch.S.length))) return;
+    if (f != null && !FORMS[f]) return;
+    t.f = f || null; push(r);
   });
   s.on("postAuctionVote", choice => {
     const x = ctx();
