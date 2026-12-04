@@ -178,7 +178,7 @@ const roleGroup = role => role === "BOMBER" ? "B" : role === "SUPPORT" || role =
 function formFit(t, f) {
   const need = { ...FORMS[f] }, st = t.p.slice(0, 4), fit = st.map(() => "off");
   st.forEach((p, k) => { const g = roleGroup(p.role); if (need[g] > 0) { need[g]--; fit[k] = "ok"; } });
-  st.forEach((p, k) => { const g = roleGroup(p.alt); if (fit[k] === "off" && need[g] > 0) { need[g]--; fit[k] = "alt"; } });
+  st.forEach((p, k) => { const g = String(p.alt || "").split("/").map(roleGroup).find(x => need[x] > 0); if (fit[k] === "off" && g) { need[g]--; fit[k] = "alt"; } }); // alt pode ter mais de uma função (ex.: BOMBER/RUSHER)
   const off = fit.filter(x => x === "off").length, alt = fit.filter(x => x === "alt").length, noIgl = !!t.iglReq && !st.some(p => p.igl);
   return { f, fit, off, alt, noIgl, k: 1 - FORM_OFF * off - FORM_ALT * alt - (noIgl ? FORM_NOIGL : 0) };
 }

@@ -192,10 +192,9 @@
     {
       "n": "L2K",
       "team": "ParadoX Gaming",
-      "role": "SNIPER",
+      "role": "RUSHER",
       "r": 80,
-      "fl": "south-africa",
-      "alt": "RUSHER"
+      "fl": "south-africa"
     },
     {
       "n": "MIKEY09",
@@ -385,11 +384,11 @@
     {
       "n": "LINS7",
       "team": "Stellar Esport",
-      "role": "BOMBER",
+      "role": "SNIPER",
       "r": 70,
       "fl": "brazil",
       "igl": 1,
-      "alt": "RUSHER"
+      "alt": "BOMBER/RUSHER"
     },
     {
       "n": "LOTEXBAU",
