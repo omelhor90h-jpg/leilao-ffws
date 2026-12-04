@@ -431,34 +431,106 @@ function mkChamp(r, fmt) {
   }
   c.S = S; return c;
 }
+// ---------- 4v4 (Clash Squad, regras do FFCM) ----------
+// Cada mapa vai a 6 rounds (máx. 11). Cada round acontece numa área (POI) do mapa, na ordem do FFCM,
+// e os times trocam de lado a cada 3 rounds. Economia "Estilo Esports": cada jogador recebe por round
+// a renda do número do round + bônus de vitória/derrota (+300 por abate, +300 se o time pega o drop),
+// compra na loja do mapa e guarda o que sobra. Quem sobrevive mantém arma e colete/capacete.
+const CS_POIS = { // em % da imagem do mapa (posição da loja de cada área)
+  Bermuda: [["Sentosa", 86.7, 78], ["Clock Tower", 33.1, 61.6], ["Observatory", 12.6, 33.9], ["Peak", 57.7, 51.9], ["Mill", 70.4, 27.9], ["Hangar", 19.8, 52.4], ["Shipyard", 39, 13.6]],
+  Nexterra: [["Galeria Deca", 57, 80.2], ["Museu", 15.6, 33.2], ["Fazendinha", 36.6, 48], ["Tirolesa", 64.4, 46.8], ["Planetário", 19.4, 77.7], ["Cidade Velha", 79, 49.1], ["Universidade", 44.7, 22.5]],
+  Kalahari: [["Labirinto", 12.2, 58.9], ["Posto de Comando", 61, 65], ["Porto Seguro", 80.6, 54.6], ["Refinaria", 47.7, 51.1], ["Playground", 60.4, 38.4], ["Prisão", 83.1, 35.5], ["Câmara", 72.8, 21.6]],
+  Solara: [["Aquário", 89, 65], ["Arco", 36.1, 42.2], ["Piscinão", 51.5, 91.2], ["Enseada", 83.9, 84.9], ["Floresópolis", 42, 63.2], ["Moinho de Vento", 79.6, 21.4], ["Roliúde", 23.8, 77.6]]
+};
+// Armas de cada loja (prints do jogo, na ordem da loja). M500/USP-2/etc. custam 400/500; as outras são estimadas pela ordem.
+const CS_SHOP = {
+  Bermuda: ["M500", "USP-2", "Mini UZI", "Águia do Deserto", "G36", "MP5", "AK", "Skorp", "Thompson", "Parafal", "M7", "M1014-III", "MP40", "SCAR-II", "AC80", "M1887", "M590", "M1887-X", "Groza-X", "AWM"],
+  Nexterra: ["M500", "G18", "Mini UZI", "Águia do Deserto", "Atiradeira", "MP5", "AUG", "AK", "Skorp", "VSS", "RPK", "M1887", "M1014-III", "SCAR-II", "Winchester-III", "MP40", "Trogon", "Thompson-X", "M1887-X", "Groza-X"],
+  Kalahari: ["M500", "USP-2", "Águia do Deserto", "M1917", "G36", "MAC10", "XM8", "UMP", "VSS", "RPK", "M4A1-X", "MAG-7", "M7", "SCAR-II", "M1887", "AC80", "Trogon", "M1887-X", "Harpia", "AWM"],
+  Solara: ["M500", "M1873", "M1917", "Mini UZI", "AN94", "MAC10", "XM8", "UMP", "Skorp", "MAG-7", "M14-II", "M7", "MP40", "M1887", "M1014-III", "SKS", "Thompson-X", "M590", "M1887-X", "AWM"]
+};
+const CS_PRICES = [400, 500, 700, 900, 1200, 1300, 1400, 1500, 1600, 1700, 1800, 1900, 2000, 2200, 2400, 2600, 2800, 3000, 3200, 3500];
+const CS_INCOME = [500, 800, 1100, 1400, 1900, 2500, 2700, 2900, 3300, 3600, 9999]; // renda de cada round (1º ao 11º)
+const CS_WIN = 600, CS_LOSS = [300, 1000, 2300], CS_KILL = 300, CS_DROP = 300, CS_MAX = 9999;
+const CS_ITEMS = { colete: 400, capacete: 200, gel: 200, granada: 100 }; // colete nv.2, capacete nv.2, parede de gel, utilitário
+const CS_SHOTGUN = /M1887|M1014|MAG-7|M590|Trogon|M1873|Winchester/, CS_SNIPER = /AWM|M1917|SKS|M14|AC80|VSS|Harpia/;
+const CS_ROUND_MS = 12000, CS_GAP_MS = 5000; // duração de cada round no mapa ao vivo; pausa na troca de mapa
+const csWeapon = (map, w) => { const k = (CS_SHOP[map] || CS_SHOP.Bermuda).indexOf(w); return { w, price: CS_PRICES[Math.max(0, k)] }; };
+const csPower = (map, w) => w ? 1 + .4 * (csWeapon(map, w).price - 400) / 3100 : .85; // arma melhor = mais força (sem arma comprada: pistola de spawn)
+// compra de um jogador: arma pela função (rusher prefere escopeta; só o support usa sniper, um por time) e depois proteção/utilitários
+const csKind = w => CS_SNIPER.test(w) ? "sniper" : CS_SHOTGUN.test(w) ? "shotgun" : "rifle";
+function csBuy(map, pl, budget, role, sniperTaken) {
+  const shop = (CS_SHOP[map] || CS_SHOP.Bermuda).map(w => csWeapon(map, w));
+  const fits = shop.filter(x => x.price <= budget && x.price > (pl.w ? csWeapon(map, pl.w).price : 0));
+  const want = role === "SUPPORT" && !sniperTaken ? "sniper" : role === "RUSHER" && Math.random() < .6 ? "shotgun" : "rifle";
+  const pick = fits.filter(x => csKind(x.w) === want).at(-1) || fits.filter(x => csKind(x.w) !== "sniper").at(-1);
+  if (pick) { pl.w = pick.w; pl.coins -= pick.price; }
+}
+function csRound(map, n, teams, kit, coins, streak) {
+  const sideA = Math.floor((n - 1) / 3) % 2; // troca de lado a cada 3 rounds
+  const [pn, px, py] = (CS_POIS[map] || CS_POIS.Bermuda)[(n - 1) % 7];
+  // compra
+  const buy = teams.map((team, ti) => {
+    const avg = coins[ti].reduce((a, b) => a + b, 0) / 4, full = n === 1 || n === 11 || avg >= 2000 || streak[ti] <= -2;
+    return team.p.slice(0, 4).map((p, k) => {
+      const pl = kit[ti][k]; pl.coins = coins[ti][k];
+      const sniperTaken = kit[ti].some((x, j) => j !== k && x.w && csKind(x.w) === "sniper");
+      if (full || !pl.w) csBuy(map, pl, !full ? Math.min(pl.coins, 700) : pl.coins >= 2200 && !pl.colete ? pl.coins - 400 : pl.coins, p.role, sniperTaken);
+      for (const [it, price] of Object.entries(CS_ITEMS)) if (!pl[it] && pl.coins >= price && (full || it === "capacete")) { pl[it] = 1; pl.coins -= price; }
+      coins[ti][k] = pl.coins;
+      return { n: p.n, w: pl.w || "", c: pl.colete ? 1 : 0, h: pl.capacete ? 1 : 0, g: pl.gel ? 1 : 0, $: pl.coins };
+    });
+  });
+  // drop evolutivo: cai no meio da área e fica mais forte com os rounds; quem pega ganha força e moedas
+  const tier = n <= 3 ? 1 : n <= 7 ? 2 : 3;
+  const pw = teams.map((team, ti) => team.p.slice(0, 4).map((p, k) => { const pl = kit[ti][k]; return Math.max(5, er(team, p) - 45) * csPower(map, pl.w) * (pl.colete ? 1.08 : 1) * (pl.capacete ? 1.04 : 1) * (pl.gel ? 1.02 : 1) * (pl.granada ? 1.02 : 1); }));
+  const sum = x => x.reduce((a, b) => a + b, 0);
+  const dropTeam = Math.random() < .8 ? (Math.random() < sum(pw[0]) / (sum(pw[0]) + sum(pw[1])) ? 0 : 1) : null;
+  if (dropTeam != null) pw[dropTeam] = pw[dropTeam].map(v => v * (1 + .05 * tier));
+  // troca de tiro até um time ficar sem ninguém
+  const alive = [[0, 1, 2, 3], [0, 1, 2, 3]], kills = [], times = Array.from({ length: 7 }, () => .3 + Math.random() * .62).sort((a, b) => a - b);
+  while (alive[0].length && alive[1].length) {
+    const pick = ti => { let roll = Math.random() * sum(alive[ti].map(k => pw[ti][k])); return alive[ti].find(k => (roll -= pw[ti][k]) < 0) ?? alive[ti][0]; };
+    const a = pick(0), b = pick(1), pa = pw[0][a] ** 2, pb = pw[1][b] ** 2;
+    const ks = Math.random() < pa / (pa + pb) ? 0 : 1, kk = ks ? b : a, vk = ks ? a : b;
+    alive[1 - ks].splice(alive[1 - ks].indexOf(vk), 1);
+    kills.push({ t: +times[kills.length].toFixed(3), ks, k: kk, v: vk, w: kit[ks][kk].w || "Pistola" });
+  }
+  const win = alive[0].length ? 0 : 1;
+  return { n, pn, poi: [px, py], side: sideA, buy, drop: dropTeam == null ? null : { ti: dropTeam, tier, t: +(.22 + Math.random() * .1).toFixed(3) }, kills, win, alive };
+}
+function csGame(r, map, teams, lineups) {
+  const kit = [0, 1].map(() => [0, 1, 2, 3].map(() => ({}))), coins = [0, 1].map(() => [0, 0, 0, 0]), streak = [0, 0], sc = [0, 0], rounds = [];
+  for (let n = 1; sc[0] < 6 && sc[1] < 6; n++) {
+    coins.forEach(list => list.forEach((v, k) => list[k] = Math.min(CS_MAX, v + CS_INCOME[Math.min(10, n - 1)])));
+    const rd = csRound(map, n, teams, kit, coins, streak);
+    sc[rd.win]++; rd.sc = [...sc]; rounds.push(rd);
+    for (const kl of rd.kills) lineups[kl.ks][kl.k].stats.kills++;
+    // fim do round: quem morreu perde a arma e a proteção; utilitários são gastos; moedas por resultado, abates e drop
+    for (const ti of [0, 1]) {
+      const won = rd.win === ti; streak[ti] = won ? Math.max(1, streak[ti] + 1) : Math.min(-1, streak[ti] - 1);
+      const bonus = won ? CS_WIN : CS_LOSS[Math.min(2, -streak[ti] - 1)];
+      kit[ti].forEach((pl, k) => {
+        if (!rd.alive[ti].includes(k)) { pl.w = ""; pl.colete = 0; pl.capacete = 0; }
+        pl.gel = 0; pl.granada = 0;
+        const myKills = rd.kills.filter(x => x.ks === ti && x.k === k).length;
+        coins[ti][k] = Math.min(CS_MAX, coins[ti][k] + bonus + CS_KILL * myKills + (rd.drop?.ti === ti ? CS_DROP : 0));
+      });
+    }
+    delete rd.alive;
+  }
+  return { map, rounds, ra: sc[0], rb: sc[1] };
+}
 function series(r, a, b, bo) {
   const need = (bo + 1) / 2, m = sh(MAPS), mp = bo == 5 ? [...m.slice(0, 3), ...sh(MAPS).slice(0, 2)] : m;
   const teams = [r.teams[a], r.teams[b]];
-  const lineups = teams.map(team => team.p.slice(0, 4).map(player => ({
-    stats: playerStats(r.ch, team, player), weight: Math.max(1, er(team, player) - 45)
-  })));
-  const giveKills = (lineup, count) => {
-    const weight = lineup.reduce((sum, entry) => sum + entry.weight, 0);
-    for (let i = 0; i < count; i++) {
-      let roll = Math.random() * weight;
-      const entry = lineup.find(p => (roll -= p.weight) < 0) || lineup[0];
-      entry.stats.kills++;
-    }
-  };
-  let wa = 0, wb = 0, ta = 0, tb = 0; const gs = [];
+  const lineups = teams.map(team => team.p.slice(0, 4).map(player => ({ stats: playerStats(r.ch, team, player) })));
+  let wa = 0, wb = 0, ta = 0, tb = 0; const gs = [], games = [];
   while (wa < need && wb < need) {
-    const x = (str(r.teams[a]) - str(r.teams[b])) / 10 + (Math.random() - .5) * .8, p = 1 / (1 + Math.exp(-x));
-    let ra = 0, rb = 0;
-    while (ra < 6 && rb < 6) {
-      const winner = Math.random() < p ? 0 : 1;
-      if (winner === 0) ra++;
-      else rb++;
-      giveKills(lineups[winner], 4);
-      giveKills(lineups[1 - winner], Math.floor(Math.random() * 4));
-    }
-    ra > rb ? wa++ : wb++; ta += ra; tb += rb; gs.push(`${mp[gs.length]} ${ra}-${rb}`);
+    const g = csGame(r, mp[games.length], teams, lineups);
+    games.push(g); g.ra > g.rb ? wa++ : wb++; ta += g.ra; tb += g.rb; gs.push(`${g.map} ${g.ra}-${g.rb}`);
   }
-  return { wa, wb, ta, tb, gs };
+  return { wa, wb, ta, tb, gs, games };
 }
 
 // ---------- mapa aberto (battle royale) ----------
@@ -855,17 +927,20 @@ function setSpeed(r, v) {
 function runPlay(r) {
   const c = r.ch; if (c.busy || c.si >= c.S.length) return; c.busy = 1;
   const priorKills=new Map([...c.mvp].map(([id,p])=>[id,p.kills]));
-  const s = c.S[c.si], br = c.mode == "br", result = br ? queda(r, c) : { ev: [] }, ev = result.ev;
+  const s = c.S[c.si], br = c.mode == "br", result = br ? queda(r, c) : { ev: [] }, ev = result.ev, cs = [];
   (s.gs || []).forEach(x => {
     const a = res(c, x.a), b = res(c, x.b);
     if (a == null || b == null) { const w = a ?? b; c.W[x.id] = w; ev.push({ t: "bye", team: w }); return; }
     const q = series(r, a, b, x.bo), w = q.wa > q.wb ? a : b, l = w == a ? b : a;
+    let at = 0; q.games.forEach((g, k) => { at += g.rounds.length * CS_ROUND_MS; ev.push({ t: "g", a, b, map: g.map, ra: g.ra, rb: g.rb, k: k + 1, at }); at += CS_GAP_MS; });
+    cs.push({ a, b, bo: x.bo, games: q.games });
     c.W[x.id] = w; c.L[x.id] = l;
     if (x.t) { c.T[a].mw+=q.wa; c.T[a].ml+=q.wb; c.T[b].mw+=q.wb; c.T[b].ml+=q.wa; c.T[a].rw += q.ta; c.T[a].rl += q.tb; c.T[b].rw += q.tb; c.T[b].rl += q.ta; c.T[w].p += 3; c.T[w].sw++; c.T[l].sl++; }
-    ev.push({ t: "s", a, b, wa: q.wa, wb: q.wb, gs: q.gs, bo: x.bo });
+    ev.push({ t: "s", a, b, wa: q.wa, wb: q.wb, gs: q.gs, bo: x.bo, at: br ? undefined : at - CS_GAP_MS + 1 });
   });
+  if (!br) { ev.forEach(e => e.at ??= 0); ev.sort((x, y) => x.at - y.at); }
   const ms = br ? brMs(c) : 650; // mapa: 4x ou 6x no relógio da partida (o anfitrião escolhe)
-  c.live={n:s.n,map:result.map,drops:result.drops,rots:result.rots,zone:result.zone,stores:result.stores,loot:result.loot,coins:result.coins,pickups:result.pickups,barr:result.barr,barrPicks:result.barrPicks,hearts:result.hearts,ev,ms,start:Date.now()}; push(r);
+  c.live={n:s.n,map:result.map,drops:result.drops,rots:result.rots,zone:result.zone,stores:result.stores,loot:result.loot,coins:result.coins,pickups:result.pickups,barr:result.barr,barrPicks:result.barrPicks,hearts:result.hearts,cs:br?undefined:cs,roundMs:CS_ROUND_MS,gapMs:CS_GAP_MS,ev,ms,start:Date.now()}; push(r);
   io.to(r.code).emit("feed", { n: s.n, ev, ms });
   const finish = () => {
     if (!rooms[r.code] || r.ch != c) return;
@@ -876,7 +951,7 @@ function runPlay(r) {
     push(r);
     if (c.auto && c.si < c.S.length) c.nextTimer = setTimeout(() => { if (r.ch === c && c.auto) play(r); }, 15000);
   };
-  c.liveDone = finish; c.liveTimer = setTimeout(finish, ev.length * ms + 3000);
+  c.liveDone = finish; c.liveTimer = setTimeout(finish, (br ? ev.length * ms : Math.max(0, ...ev.map(e => e.at || 0))) + 3000);
 }
 
 // ---------- conexões ----------

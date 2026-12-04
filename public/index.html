@@ -269,6 +269,22 @@ const UI_TEXT = {
   "Abrir custa 8 moedas. O primeiro time que passa perto com as moedas pega o loot e fica 10% mais forte.":{"en":"Opening one costs 8 coins. The first team to pass by with the coins takes the loot and gets 10% stronger.","es":"Abrirlo cuesta 8 monedas. El primer equipo que pasa cerca con las monedas toma el botín y queda 10% más fuerte."},
   "Safe":{"en":"Zone","es":"Zona"},
   "Fecha em 5 fases. A fase 1 não dá dano; a partir da 2ª, quem está fora pode cair, e o dano aumenta a cada fase.":{"en":"Closes in 5 phases. Phase 1 deals no damage; from the 2nd on, teams outside can go down, and the damage grows each phase.","es":"Se cierra en 5 fases. La fase 1 no hace daño; desde la 2ª, quien está fuera puede caer, y el daño aumenta en cada fase."},
+  "Mapa {0}":{"en":"Map {0}","es":"Mapa {0}"},
+  "Compra":{"en":"Buy","es":"Compra"},
+  "Round {0}":{"en":"Round {0}","es":"Ronda {0}"},
+  "Drop evolutivo":{"en":"Evolving drop","es":"Drop evolutivo"},
+  "venceu a série":{"en":"won the series","es":"ganó la serie"},
+  "venceu o mapa":{"en":"won the map","es":"ganó el mapa"},
+  "venceu o round {0}":{"en":"won round {0}","es":"ganó la ronda {0}"},
+  "COMPRA":{"en":"BUY","es":"COMPRA"},
+  "COMBATE":{"en":"FIGHT","es":"COMBATE"},
+  "SÉRIE ENCERRADA":{"en":"SERIES OVER","es":"SERIE TERMINADA"},
+  "FIM DO ROUND":{"en":"ROUND OVER","es":"FIN DE LA RONDA"},
+  "MAPA {0}/{1}":{"en":"MAP {0}/{1}","es":"MAPA {0}/{1}"},
+  "ROUND {0}":{"en":"ROUND {0}","es":"RONDA {0}"},
+  "Série":{"en":"Series","es":"Serie"},
+  "Pistola":{"en":"Pistol","es":"Pistola"},
+  "Fora da safe: {0} de dano por segundo":{"en":"Outside the zone: {0} damage per second","es":"Fuera de la zona: {0} de daño por segundo"},
   "Velocidade do mapa":{"en":"Map speed","es":"Velocidad del mapa"},
   "Coração":{"en":"Revival point","es":"Punto de reanimación"},
   "Barracão: abrir custa 8 moedas; o loot deixa o time mais forte.":{"en":"Warehouse: opening one costs 8 coins; its loot makes the team stronger.","es":"Almacén: abrirlo cuesta 8 monedas; su botín hace más fuerte al equipo."},
@@ -1021,7 +1037,7 @@ function restoreFeed(){
   }
   const paint=()=>{if(liveTable)liveTable.innerHTML=roundStats({n:c.live.n,stats:[...stats].sort((a,b)=>(Number(a.rank)||0)-(Number(b.rank)||0)||b.points-a.points)})};
   paint();
-  function draw(){const due=Math.min(c.live.ev.length,Math.max(0,Math.floor((Date.now()-c.live.start)/c.live.ms)));const changed=i<due;while(i<due){const e=c.live.ev[i++];if(e.t==="move")continue;updateRound(e);f.insertAdjacentHTML("beforeend",evH(e).replace("<p",`<p data-ev="${i-1}"`));dim(e);f.scrollTop=f.scrollHeight}if(changed)paint();if(i===c.live.ev.length)clearInterval(playbackTimer)}
+  function draw(){const el=Date.now()-c.live.start,due=c.live.ev[0]?.at!=null?c.live.ev.filter(e=>e.at<=el).length:Math.min(c.live.ev.length,Math.max(0,Math.floor(el/c.live.ms)));const changed=i<due;while(i<due){const e=c.live.ev[i++];if(e.t==="move")continue;updateRound(e);f.insertAdjacentHTML("beforeend",evH(e).replace("<p",`<p data-ev="${i-1}"`));dim(e);f.scrollTop=f.scrollHeight}if(changed)paint();if(i===c.live.ev.length)clearInterval(playbackTimer)}
   draw();if(i===c.live.ev.length)return;playbackTimer=setInterval(()=>{if(!f.isConnected)return clearInterval(playbackTimer);draw()},160)
 }
 socket.on("feed",()=>{if(S?.ch?.live)restoreFeed()});
@@ -1130,7 +1146,7 @@ socket.on("joinAsSpectator",()=>{
 });
 const tn=id=>S.teams[id].name;
 const feedName=(n,fictional,logo)=>{const tag=TEAM(logo)?.s;return (tag?tag+".":"")+playerName({n,fictional})};
-function evH(e){const k=e.t;return k=="move"?"":k=="hs"?`<p class="revive">💚 <b>${tn(e.team)}</b> ${ui("foi para o coração")}</p>`:k=="hr"?`<p class="revive">💚 <b>${tn(e.team)}</b> ${ui("levantou todos no coração")}: ${(e.players||[]).map((n,j)=>feedName(n,e.playersFictional?.[j],S.teams[e.team]?.logo)).join(", ")}</p>`:k=="z"?`<p>🌀 <b>${feedName(e.vp,e.vpFictional,S.teams[e.vt]?.logo)}</b> (${tn(e.vt)}) ${ui("caiu para a safe")}</p>`:k=="revive"?`<p class="revive"><b>${feedName(e.helper,e.helperFictional,S.teams[e.team]?.logo)}</b> ${tr("ev_revive")} <b>${feedName(e.player,e.playerFictional,S.teams[e.team]?.logo)}</b> (${tn(e.team)})</p>`:k=="out"?`<p class="squad-out"><span class="tl">${lg(S.teams[e.team].logo)}</span><span><small>${ui("Equipe eliminada")}</small><br>${tn(e.team)}</span><span class="out-place">${e.place?"#"+e.place:""}${e.kills!=null?` · 🎯 ${e.kills} · ${(e.points||0)+e.kills} pts`:""}</span></p>`:k=="k"?`<p>${tr("ev_kill",`<b>${feedName(e.kp,e.kpFictional,e.kLogo||S.teams[e.kt]?.logo)}</b>`,tn(e.kt),feedName(e.vp,e.vpFictional,e.vLogo||S.teams[e.vt]?.logo),tn(e.vt))}${e.weapon?`<span class="weapon-name">${e.weapon}</span>`:""}</p>`:k=="call"?`<p class="call-break">⚔️ <b>${ui("Quebra de call")}</b>: ${e.teams.map(tn).join(" x ")}</p>`:k=="b"?`<p class="win">${tr("ev_b",tn(e.team))}</p>`:k=="a"?`<p class="win">${tr("ev_a",tn(e.team),e.q,e.pts,e.q+1)}</p>`:k=="w"?`<p class="win">${tr("ev_w",tn(e.team),e.q)}</p>`:k=="bye"?`<p>${tr("ev_bye",tn(e.team))}</p>`:`<p><b>${tn(e.a)}</b> ${e.wa} x ${e.wb} <b>${tn(e.b)}</b><br><small>${e.gs.join(" · ")} (BO${e.bo})</small></p>`}
+function evH(e){const k=e.t;return k=="move"?"":k=="hs"?`<p class="revive">💚 <b>${tn(e.team)}</b> ${ui("foi para o coração")}</p>`:k=="hr"?`<p class="revive">💚 <b>${tn(e.team)}</b> ${ui("levantou todos no coração")}: ${(e.players||[]).map((n,j)=>feedName(n,e.playersFictional?.[j],S.teams[e.team]?.logo)).join(", ")}</p>`:k=="z"?`<p>🌀 <b>${feedName(e.vp,e.vpFictional,S.teams[e.vt]?.logo)}</b> (${tn(e.vt)}) ${ui("caiu para a safe")}</p>`:k=="revive"?`<p class="revive"><b>${feedName(e.helper,e.helperFictional,S.teams[e.team]?.logo)}</b> ${tr("ev_revive")} <b>${feedName(e.player,e.playerFictional,S.teams[e.team]?.logo)}</b> (${tn(e.team)})</p>`:k=="out"?`<p class="squad-out"><span class="tl">${lg(S.teams[e.team].logo)}</span><span><small>${ui("Equipe eliminada")}</small><br>${tn(e.team)}</span><span class="out-place">${e.place?"#"+e.place:""}${e.kills!=null?` · 🎯 ${e.kills} · ${(e.points||0)+e.kills} pts`:""}</span></p>`:k=="k"?`<p>${tr("ev_kill",`<b>${feedName(e.kp,e.kpFictional,e.kLogo||S.teams[e.kt]?.logo)}</b>`,tn(e.kt),feedName(e.vp,e.vpFictional,e.vLogo||S.teams[e.vt]?.logo),tn(e.vt))}${e.weapon?`<span class="weapon-name">${e.weapon}</span>`:""}</p>`:k=="call"?`<p class="call-break">⚔️ <b>${ui("Quebra de call")}</b>: ${e.teams.map(tn).join(" x ")}</p>`:k=="b"?`<p class="win">${tr("ev_b",tn(e.team))}</p>`:k=="a"?`<p class="win">${tr("ev_a",tn(e.team),e.q,e.pts,e.q+1)}</p>`:k=="w"?`<p class="win">${tr("ev_w",tn(e.team),e.q)}</p>`:k=="bye"?`<p>${tr("ev_bye",tn(e.team))}</p>`:k=="g"?`<p class="map-res"><small>${ui("Mapa {0}",e.k)} · ${e.map}</small><br><b>${tn(e.a)}</b> ${e.ra} x ${e.rb} <b>${tn(e.b)}</b></p>`:`<p><b>${tn(e.a)}</b> ${e.wa} x ${e.wb} <b>${tn(e.b)}</b><br><small>${e.gs.join(" · ")} (BO${e.bo})</small></p>`}
 // ---------- home ----------
 const orHTML=()=>ROOMS.length?ROOMS.map(r=>{
   const title=r.roomName||tr("host_of",r.host||"?");
@@ -1548,4 +1564,4 @@ $("#ftLoad").onclick=async()=>{
  }
 };
 renderFutury();home();
-</script><script src="/futury-mapstream.js?v=20261203v"></script></body></html>
+</script><script src="/futury-mapstream.js?v=20261204a"></script><script src="/futury-cs.js?v=20261204a"></script></body></html>

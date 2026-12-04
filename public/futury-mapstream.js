@@ -360,10 +360,6 @@
     view.zone.hidden = false; view.zone.classList.remove("plan");
     const zp = clamp(elapsed / live.ms / Math.max(1, teams.length * 5), 0, 1), dia = zoneDiameter(zp); // mesma conta do servidor
     Object.assign(view.zone.style, { left: z.x + "%", top: z.y + "%", width: dia + "%", height: dia + "%" }); // % do mundo (quadrado)
-    // zoom na safe quando ela fecha (depois da fase 1), sem mostrar borda fora do mapa.
-    // O zoom muda o tamanho do mundo (não usa transform: scale), assim o mapa usa a imagem original e fica nítido.
-    const zs = clamp(86 / dia, 1, 2.5), zx = clamp(50 - z.x * zs, 100 - 100 * zs, 0), zy = clamp(50 - z.y * zs, 100 - 100 * zs, 0);
-    Object.assign(view.world.style, { left: zx + "%", top: zy + "%", width: zs * 100 + "%", height: zs * 100 + "%" });
 
     // lojas e revive na loja
     drawStores(live.stores);
@@ -416,6 +412,16 @@
         bar.style.background = hpColor(st?.hp ?? 0);
       });
     });
+
+    // zoom na safe quando ela fecha, mas sem cortar quem ainda está vivo fora da safe; sem mostrar borda fora do mapa.
+    // O zoom muda o tamanho do mundo (não usa transform: scale), assim o mapa usa a imagem original e fica nítido.
+    let x0 = z.x - dia / 2, x1 = z.x + dia / 2, y0 = z.y - dia / 2, y1 = z.y + dia / 2;
+    for (const [key, p] of pos) if (players.get(key)?.st !== "dead") { x0 = Math.min(x0, p.x - 5); x1 = Math.max(x1, p.x + 5); y0 = Math.min(y0, p.y - 5); y1 = Math.max(y1, p.y + 5); }
+    const want = clamp(Math.min(86 / dia, 94 / Math.max(x1 - x0, y1 - y0)), 1, 2.5), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+    const cam = view.cam = view.cam && !ended ? view.cam : { zs: want, cx, cy }, ease = .12;
+    cam.zs += (want - cam.zs) * ease; cam.cx += (cx - cam.cx) * ease; cam.cy += (cy - cam.cy) * ease;
+    const zs = cam.zs, zx = clamp(50 - cam.cx * zs, 100 - 100 * zs, 0), zy = clamp(50 - cam.cy * zs, 100 - 100 * zs, 0);
+    Object.assign(view.world.style, { left: zx + "%", top: zy + "%", width: zs * 100 + "%", height: zs * 100 + "%" });
 
     // destaque: evento escolhido no feed ou, sem escolha, o último abate
     const fe = focus && focus.until > Date.now() ? live.ev[focus.i] : null;
