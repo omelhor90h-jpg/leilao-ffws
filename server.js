@@ -600,7 +600,7 @@ const HEARTS = {
   nexterra: [[42.9,25],[30.3,41.4],[70.8,34],[51.4,51.1],[41.7,63.6],[16.5,66.3],[67.9,66],[56.9,80.5]]
 };
 const HEART_REACH = 12, HEART_TIME = 8, HEART_END = .4; // % do mapa que o time anda até o coração; lances parado nele; zoneP em que a fase 3 começa
-const COIN_REACH = 4;    // % do mapa: distância para pegar uma moeda
+const COIN_REACH = 9;    // % do mapa: o time pega as moedas dentro da bolinha dele (mesmo raio da bolinha de call), a queda toda
 const FORCE_RANGE = 6;   // % do mapa: dois times assim tão perto trocam tiro (ninguém passa direto)...
 const FLEE_CHANCE = .4;  // ...a não ser o time com 1 só jogador de pé, que pode fugir e depois tentar salvar na loja
 const SAFE_DMG = [0, .08, .15, .25, .4]; // chance, a cada lance, de um time fora da safe perder um jogador: cresce a cada fase (fase 1 não dá dano)
@@ -684,11 +684,12 @@ function queda(r, c) {
     return dist <= STORE_REACH ? best : null;
   }
   const coinSpots = COINS[map] || [], taken = new Set(), pickups = [];
-  // pega as moedas do chão perto de onde o time está agora
+  // pega as moedas do chão dentro da bolinha do time, onde ele estiver; se outro time vivo está mais perto da moeda, fica com ele
   function collect(team) {
     const at = posAt(team);
     coinSpots.forEach(([x, y], i) => {
-      if (taken.has(i) || Math.hypot(x - at.x, y - at.y) > COIN_REACH) return;
+      const d = Math.hypot(x - at.x, y - at.y);
+      if (taken.has(i) || d > COIN_REACH || alive.some(o => o !== team && Math.hypot(x - posAt(o).x, y - posAt(o).y) < d)) return;
       taken.add(i); team.coins++; pickups.push([ev.length, team.t.id, i]);
     });
   }
