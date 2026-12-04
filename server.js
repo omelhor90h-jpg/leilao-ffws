@@ -439,7 +439,7 @@ function fill(r) { // quem não fechou o time recebe as sobras
       id: "fictional:" + t.id + ":" + k + ":" + slot, k, n: "Fictício " + slot,
       team: "", role, r: rating, fictional: true
     });
-    const roles = ["RUSHER", "RIFLER", "SUPPORT", "SNIPER", "BOMBER"];
+    const roles = ["RUSHER", "RIFLER", "SNIPER", "RUSHER", "BOMBER"];
     while (t.p.length < 5) t.p.push(fictional("p", t.p.length + 1, roles[t.p.length]));
     if (!t.c) t.c = fictional("c", 6, "COACH");
     if (!t.a) t.a = fictional("a", 7, "ANALISTA");

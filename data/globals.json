@@ -132,7 +132,7 @@
     {
       "n": "JOKER",
       "team": "LYON",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "r": 87,
       "fl": "chile"
     },
@@ -146,7 +146,7 @@
     {
       "n": "JOACOZD",
       "team": "LYON",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "r": 87,
       "fl": "chile"
     },
@@ -174,7 +174,7 @@
     {
       "n": "DENRIQUE",
       "team": "ParadoX Gaming",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "r": 69,
       "fl": "south-africa"
     },
@@ -188,7 +188,7 @@
     {
       "n": "L2K",
       "team": "ParadoX Gaming",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "r": 80,
       "fl": "south-africa"
     },
@@ -223,7 +223,7 @@
     {
       "n": "MATRIX",
       "team": "Team INF",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "r": 75,
       "fl": "bangladesh"
     },
@@ -251,7 +251,7 @@
     {
       "n": "FLAMEX77",
       "team": "PIRATE ESPORTS",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "r": 72,
       "fl": "bangladesh"
     },
@@ -424,7 +424,7 @@
     {
       "n": "MINKCUOG",
       "team": "Team Flash",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "r": 92,
       "fl": "vietnam"
     },
@@ -452,7 +452,7 @@
     {
       "n": "PICIUU",
       "team": "GOW",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "r": 85,
       "fl": "vietnam"
     },
@@ -466,7 +466,7 @@
     {
       "n": "MTAI",
       "team": "GOW",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "r": 85,
       "fl": "vietnam"
     },
@@ -488,7 +488,7 @@
     {
       "n": "BEDEP",
       "team": "P Esports",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "r": 89,
       "photo": "/globals/players/BEDEP.webp",
       "fl": "vietnam"
@@ -544,7 +544,7 @@
     {
       "n": "GETNA777",
       "team": "Buriram United Esports",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "r": 85,
       "photo": "/globals/players/GETNA777.webp",
       "fl": "thailand"
@@ -552,7 +552,7 @@
     {
       "n": "TERNA",
       "team": "Buriram United Esports",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "r": 89,
       "photo": "/globals/players/TERNA.webp",
       "fl": "thailand"
@@ -592,7 +592,7 @@
     {
       "n": "NAMELESS",
       "team": "All Gamers Global",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "r": 82,
       "photo": "/globals/players/NAMELESS.webp",
       "fl": "thailand"
@@ -698,7 +698,7 @@
     {
       "n": "CRIME",
       "team": "ONIC",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "r": 86,
       "fl": "indonesia"
     },
@@ -729,7 +729,7 @@
     {
       "n": "WOLVIN",
       "team": "Team Apex Gaming",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "r": 74,
       "photo": "/globals/players/WOLVIN.webp",
       "fl": "india"
@@ -769,7 +769,7 @@
     {
       "n": "UJJWAL",
       "team": "Resurrection Esports",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "r": 80,
       "photo": "/globals/players/UJJWAL.webp",
       "fl": "india"
@@ -834,7 +834,7 @@
     {
       "n": "BZP",
       "team": "LOUD",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "r": 92,
       "fl": "brazil"
     },
@@ -848,7 +848,7 @@
     {
       "n": "HAK",
       "team": "LOUD",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "r": 82,
       "fl": "brazil"
     },
@@ -911,7 +911,7 @@
     {
       "n": "STU",
       "team": "Blue Cheese",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "r": 78,
       "fl": "peru"
     },
@@ -925,7 +925,7 @@
     {
       "n": "BNLXXY",
       "team": "GunDynasty",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "r": 88,
       "fl": "argentina"
     },
