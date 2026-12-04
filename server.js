@@ -513,7 +513,8 @@ const LOOT_PHASE = .1; // começo da queda em que os times ficam lootando onde c
 const LOOT_RINGS = [4, 7, 11], LOOT_BONUS = .07; // até 4% da loja = nível 3, até 7% = 2, até 11% = 1; +7% de força por nível
 const lootLevel = (stores, p) => { const d = Math.min(Infinity, ...stores.map(([x, y]) => Math.hypot(x - p.x, y - p.y))); return d <= LOOT_RINGS[0] ? 3 : d <= LOOT_RINGS[1] ? 2 : d <= LOOT_RINGS[2] ? 1 : 0; };
 const KILL_COINS = 2; // cada abate (confirmado quando o time derrubado é eliminado) dá moedas a quem derrubou
-const REVIVE_COST = 4; // moedas para reviver; só dá para reviver perto de uma loja
+const REVIVE_COST = 4; // moedas para reviver; só dá para reviver perto de uma loja que esteja dentro da safe
+const REVIVE_COST_LATE = 6; // a partir da 2ª safe
 const STORE_REACH = 16; // distância máxima (% do mapa) que o time anda até uma loja para reviver
 const mapFor = n => BR_MAPS[(n - 1) % BR_MAPS.length];
 const CALL_RADIUS = 9; // em % do mapa: times que caem mais perto que isso brigam logo no pouso
@@ -593,7 +594,7 @@ function queda(r, c) {
   function storeNear(team) {
     const at = posAt(team);
     let best = null, dist = Infinity;
-    for (const [x, y] of stores) { const dd = Math.hypot(x - at.x, y - at.y); if (dd < dist) { dist = dd; best = { x, y }; } }
+    for (const [x, y] of stores) { if (Math.hypot(x - zone.x, y - zone.y) > zoneR()) continue; /* loja no gás não serve */ const dd = Math.hypot(x - at.x, y - at.y); if (dd < dist) { dist = dd; best = { x, y }; } }
     return dist <= STORE_REACH ? best : null;
   }
   const coinSpots = COINS[map] || [], taken = new Set(), pickups = [];
@@ -680,7 +681,8 @@ function queda(r, c) {
       team.dimitri = true; const { player } = team.down.splice(i, 1)[0]; team.up.push(player);
       ev.push({ t: "revive", team: team.t.id, helper: player.n, helperFictional: player.fictional, player: player.n, playerFictional: player.fictional, skill: "dimitri" });
     }
-    const canSave = alive.filter(x => x.coins >= REVIVE_COST && x.down.length && x.up.length);
+    const cost = zoneP() >= .2 ? REVIVE_COST_LATE : REVIVE_COST;
+    const canSave = alive.filter(x => x.coins >= cost && x.down.length && x.up.length);
     const rescue = R(canSave.filter(x => x.fled).length ? canSave.filter(x => x.fled) : canSave);
     const store = rescue && storeNear(rescue);
     if (rescue) rescue.fled = false;
@@ -690,9 +692,9 @@ function queda(r, c) {
       const { player } = rescue.down.pop();
       const helper = R(rescue.up);
       rescue.up.push(player);
-      rescue.coins -= REVIVE_COST;
+      rescue.coins -= cost;
       playerStats(c, rescue.t, helper).revives++;
-      ev.push({ t: "revive", team: rescue.t.id, helper: helper.n, helperFictional: helper.fictional, player: player.n, playerFictional: player.fictional, store });
+      ev.push({ t: "revive", team: rescue.t.id, helper: helper.n, helperFictional: helper.fictional, player: player.n, playerFictional: player.fictional, store, cost });
     }
     // Escolhe quem derruba quem entre os pares que estão perto (até KILL_RANGE).
     // O time mais fraco ainda tende a cair primeiro, e o mais forte/mais perto tende a atirar.
