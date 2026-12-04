@@ -342,6 +342,34 @@
     return { x: spot.x + Math.cos(ang) * spread + lag * 3 * (1 - progress), y: spot.y + Math.sin(ang) * spread * .9 + lag * 2 * (1 - progress) };
   }
 
+  // End game: com a safe pequena todo mundo vai pro mesmo lugar e os bonecos ficam um em cima do outro.
+  // Empurra quem está perto demais (o boneco tem tamanho fixo na tela, então a distância mínima
+  // no mapa depende do zoom) e segura dentro da safe quem já estava dentro.
+  function spreadOut(list, zc, dia, zp, worldPx) {
+    const alive = list.filter(w => w.live);
+    if (alive.length < 2 || !worldPx) return;
+    const nx = 46 / worldPx * 100, ny = 40 / worldPx * 100, r = dia / 2;
+    const inside = alive.map(w => zp >= .4 && Math.hypot(w.x - zc.x, w.y - zc.y) < r);
+    for (let it = 0; it < 10; it++) {
+      let moved = false;
+      for (let a = 0; a < alive.length; a++) for (let b = a + 1; b < alive.length; b++) {
+        const A = alive[a], B = alive[b];
+        let dx = (B.x - A.x) / nx, dy = (B.y - A.y) / ny, d = Math.hypot(dx, dy);
+        if (d >= 1) continue;
+        let ux = dx / d, uy = dy / d;
+        if (d < 1e-4) { const g = (a * 7 + b * 13) % 360 * Math.PI / 180; ux = Math.cos(g); uy = Math.sin(g); } // mesmo ponto: sai por um lado fixo
+        const push = (1 - d) / 2;
+        A.x -= ux * push * nx; A.y -= uy * push * ny; B.x += ux * push * nx; B.y += uy * push * ny; moved = true;
+      }
+      alive.forEach((w, i) => {
+        if (!inside[i]) return;
+        const ox = w.x - zc.x, oy = w.y - zc.y, d = Math.hypot(ox, oy), m = Math.max(.5, r - 1);
+        if (d > m) { w.x = zc.x + ox / d * m; w.y = zc.y + oy / d * m; }
+      });
+      if (!moved) break;
+    }
+  }
+
   // Kill feed ligado ao mapa: passar o mouse ou clicar numa linha do feed destaca os jogadores no mapa.
   let focus = null;
   const focusEvent = (i, ms) => { focus = { i: +i, until: Date.now() + ms }; };
@@ -391,15 +419,24 @@
       const w = clamp(1 - Math.abs(tNow - (i + 1)) / 1.3, 0, 1), to = spots.get(e.vt);
       if (w > 0 && to && !(fight.get(e.kt + "|" + e.kp)?.w > w)) fight.set(e.kt + "|" + e.kp, { ...to, w: smooth(w) * .35 });
     }
-    teams.forEach((t, idx) => {
+    const want0 = [];
+    teams.forEach(t => {
       const spot = spots.get(t.id);
       starters(t).forEach((p, i) => {
-        const key = t.id + "|" + p.n, st = players.get(key);
+        const key = t.id + "|" + p.n;
         let own = playerSpot(spot, live, s, t, p, i, progress, elapsed);
         const hit = fight.get(key);
         if (hit) own = { x: own.x + (hit.x - own.x) * hit.w, y: own.y + (hit.y - own.y) * hit.w };
         const go = atStore.get(key);
         if (go) own = { x: own.x + (go.x + go.dx - own.x) * go.w, y: own.y + (go.y - own.y) * go.w };
+        want0.push({ key, x: own.x, y: own.y, live: players.get(key)?.st !== "dead" });
+      });
+    });
+    spreadOut(want0, zc, dia, zp, view.map.clientWidth * (view.cam?.zs || 1));
+    const placed = new Map(want0.map(w => [w.key, w]));
+    teams.forEach(t => {
+      starters(t).forEach(p => {
+        const key = t.id + "|" + p.n, st = players.get(key), own = placed.get(key);
         const x = clamp(own.x, 2, 98), y = clamp(own.y, 2, 98);
         pos.set(key, { x, y });
         let el = dots.get(key);
