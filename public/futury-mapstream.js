@@ -469,7 +469,7 @@
     view.elim.hidden = !elim || ended;
     if (elim && !ended) {
       const t = teams[elim.team];
-      setHTML(view.elim, "elim", `<span class="lg">${logo(t)}</span><span><b>${esc(t?.name || "")}</b> ${esc(t_("foi eliminado"))}</span><span class="pl">#${elim.place}${elim.kills != null ? " · 🎯 " + elim.kills : ""}${elim.points != null ? " · +" + ((elim.points || 0) + (elim.kills || 0)) + " pts" : ""}</span>${s.ch?.T?.[elim.team]?.p != null ? `<span class="tot">${esc(t_("Geral"))}: <b>${s.ch.T[elim.team].p} pts</b></span>` : ""}`); // geral: o placar já conta a queda inteira, e a de quem caiu já está fechada
+      setHTML(view.elim, "elim", `<span class="lg">${logo(t)}</span><span><b>${esc(t?.name || "")}</b> ${esc(t_("foi eliminado"))}</span><span class="pl">#${elim.place}${elim.kills != null ? " · 🎯 " + elim.kills : ""}${elim.points != null ? " · +" + ((elim.points || 0) + (elim.kills || 0)) + " pts" : ""}</span>${s.ch?.T?.[elim.team]?.p != null ? `<span class="tot">${esc(t_("Geral"))}: <b>${s.ch.T[elim.team].p + (elim.points || 0) + (elim.kills || 0)} pts</b></span>` : ""}`); // geral: durante o mapa a tabela ainda é a de antes; soma o que o time fez nesta queda (a de quem caiu já está fechada)
     }
     const win = ended ? live.ev.find(e => e.t === "b") : null;
     view.banner.hidden = !win;
