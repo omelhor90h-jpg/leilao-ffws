@@ -347,8 +347,10 @@
   // no mapa depende do zoom) e segura dentro da safe quem já estava dentro.
   function spreadOut(list, zc, dia, zp, worldPx) {
     const alive = list.filter(w => w.live);
-    if (alive.length < 2 || !worldPx) return;
-    const nx = 46 / worldPx * 100, ny = 40 / worldPx * 100, r = dia / 2;
+    // só no fim (safe 60% fechada em diante), e vai ligando aos poucos para ninguém dar pulo
+    const ramp = clamp((zp - .6) / .25, 0, 1);
+    if (alive.length < 2 || !worldPx || !ramp) return;
+    const nx = 40 / worldPx * 100 * ramp, ny = 34 / worldPx * 100 * ramp, r = dia / 2;
     const inside = alive.map(w => zp >= .4 && Math.hypot(w.x - zc.x, w.y - zc.y) < r);
     for (let it = 0; it < 10; it++) {
       let moved = false;
