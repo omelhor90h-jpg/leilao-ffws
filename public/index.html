@@ -1542,8 +1542,7 @@ function roomBadges(person){
  const badge=person?.badges;
  const roles=[];
  if(badge?.ownerRole==="CEO")roles.push("✦ CEO");
- if(badge?.special?.role==="Colaborador")roles.push("✦ Colaborador");
- if(badge?.special?.role==="Idealizador")roles.push("✦ Idealizador");
+ if(badge?.special?.role)roles.push("✦ "+[badge.special.role,badge.special.tag].filter(Boolean).join(" · "));
  const crests={"Influence Rage":"/img/logos/br/influence-rage.webp","DUX Invictus":"/laff/logos/DUX%20INVICTUS.png"};
  const teams=Object.entries(crests).filter(([team])=>badge?.profileTeams?.includes(team));
  const label=document.createElement("span");

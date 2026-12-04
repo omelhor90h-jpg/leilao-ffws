@@ -7,7 +7,7 @@ const key=name=>name.normalize("NFC").toLowerCase();
 const temporary=a=>key(a.nick)==="pedrow"&&a.profileTeams?.length?"CEO":key(a.nick)==="dav"?"Colaborador":key(a.nick)==="lucas9"?"Idealizador":a.custom?a.nick+"-"+(a.tag||"FT"):a.nick+"-FT"; // conta criada no painel: NICK-TAG (ex.: WF9-INF); sem tag, NICK-FT
 // nick = nome que aparece no site (display, se a conta especial trocou); login = nick de entrar, que nunca muda
 const canRename=a=>!!a.custom||["dav","lucas9","pedrow"].includes(key(a.nick));
-const publicAccount=a=>({nick:a.display||a.nick,login:a.nick,rename:canRename(a),role:a.role,photo:a.photo,active:a.active,first:!a.password,last:a.last||null,badge:!a.custom&&a.badge!==false,profileTeams:a.profileTeams||[],ownerRole:key(a.nick)==="pedrow"&&a.profileTeams?.length?"CEO":null,special:a.badge!==false&&["dav","lucas9"].includes(key(a.nick))?{role:key(a.nick)==="dav"?"Colaborador":"Idealizador",tag:""}:null});
+const publicAccount=a=>({nick:a.display||a.nick,login:a.nick,rename:canRename(a),role:a.role,photo:a.photo,active:a.active,first:!a.password,last:a.last||null,badge:!a.custom&&a.badge!==false,profileTeams:a.profileTeams||[],ownerRole:key(a.nick)==="pedrow"&&a.profileTeams?.length?"CEO":null,special:a.badge!==false&&(a.custom||["dav","lucas9"].includes(key(a.nick)))?{role:key(a.nick)==="dav"?"Colaborador":key(a.nick)==="lucas9"?"Idealizador":a.role||"Membro",tag:key(a.nick)==="dav"||key(a.nick)==="lucas9"?"":(a.tag||"").toUpperCase()}:null});
 module.exports=function install(socket,read,save,members,limited,onIdentity){
   function accounts(){
     return {...Object.fromEntries(members.map(m=>[key(m.nick),{...m,active:false}])),...read().futuryAccounts};
