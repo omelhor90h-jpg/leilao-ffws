@@ -891,7 +891,8 @@
       "n": "KROWA",
       "team": "Blue Cheese",
       "role": "BOMBER",
-      "r": 72
+      "r": 72,
+      "fl": "argentina"
     },
     {
       "n": "JOSTIN",
@@ -904,19 +905,22 @@
       "n": "ESTEBAN",
       "team": "Blue Cheese",
       "role": "RUSHER",
-      "r": 80
+      "r": 80,
+      "fl": "chile"
     },
     {
       "n": "STU",
       "team": "Blue Cheese",
       "role": "SUPPORT",
-      "r": 78
+      "r": 78,
+      "fl": "peru"
     },
     {
       "n": "NARANJO",
       "team": "Blue Cheese",
       "role": "RUSHER",
-      "r": 80
+      "r": 80,
+      "fl": "colombia"
     },
     {
       "n": "BNLXXY",
@@ -1021,7 +1025,8 @@
       "n": "MRALI",
       "team": "xProjekt",
       "r": 75,
-      "photo": "/globals/coaches/MRALI.webp"
+      "photo": "/globals/coaches/MRALI.webp",
+      "fl": "morocco"
     },
     {
       "n": "BRN",
@@ -1118,7 +1123,8 @@
       "n": "KIRA",
       "team": "Blue Cheese",
       "r": 75,
-      "photo": "/globals/coaches/KIRA.webp"
+      "photo": "/globals/coaches/KIRA.webp",
+      "fl": "colombia"
     },
     {
       "n": "SULLIVAN",
@@ -1156,7 +1162,8 @@
     {
       "n": "VAIBHAV",
       "team": "ParadoX Gaming",
-      "r": 72
+      "r": 72,
+      "fl": "india"
     }
   ]
 }
