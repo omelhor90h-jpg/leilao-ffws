@@ -128,6 +128,9 @@ No modo **Battle Royale**, a tela do campeonato mostra um mapa 2D próprio, no v
 
 ### MapStream do 4v4 (`public/futury-cs.js`)
 
+- **Picks e bans:** antes de cada rodada, toda série que tem técnico de verdade faz o draft de personagens com habilidade ativa (`CS_CHARS`, 16 personagens): A bane, B bane, A escolhe 1, B escolhe 2, A escolhe 2, B escolhe 2, A escolhe 1 (`DRAFT_ORDER`). Cada escolha tem 20 s; quem não escolhe a tempo e os bots ficam com um dos melhores livres. A 1ª escolha do time vai para o 1º titular, e assim por diante; cada personagem dá um pouco de força a quem usa e aparece no card do jogador. Séries só de bots escolhem na hora.
+- O mapa usa imagens próprias sem ícones (`public/maps/cs/`). O último abate do round cai perto do fim do tempo, para o round não ficar parado com um time só.
+
 - As séries da rodada correm juntas. Cada técnico vê a do próprio time e pode trocar de confronto pelas abas.
 - Regras do FFCM: 11 rounds (vence quem fizer 6), mapas Bermuda, Kalahari, Nova Terra e Solara sem repetir no BO3, ordem de POIs de cada mapa e troca de lado a cada 3 rounds.
 - Cada round dura ~12 s: compra, os times andam do lado deles até o POI, trocam tiro e a safe fecha no POI (fora dela: 50 de dano por segundo; em round demorado, a partir de 60% do tempo, a safe pode matar alguém, sem abate para ninguém). 5 s entre mapas.

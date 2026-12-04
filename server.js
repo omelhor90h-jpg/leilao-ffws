@@ -221,7 +221,7 @@ function view(r, m) {
     };
     o.offers = r.offers.map(f => ({ id: f.id, from: f.from, to: f.to, give: find(f.from, f.gid), want: find(f.to, f.wid) })).filter(f => (f.from == m.tid || f.to == m.tid) && f.give && f.want);
   }
-  if (r.st == "champ") { const c = r.ch; o.ch = { mode: c.mode || "4v4", q: c.q, auto: c.auto, speed: c.speed || 4, fmt: c.fmt, gr: c.gr, T: c.live && c.liveT ? c.liveT : c.T, hist: c.hist, last: c.last, S: c.S.map(s => s.n), si: c.si, champ: c.si >= c.S.length ? champion(r) : null, busy: c.busy, live:c.live?{...c.live,elapsed:Date.now()-c.live.start}:null, drops: c.drops || {}, rots: m.tid != null && c.rots?.[m.tid] ? { [m.tid]: c.rots[m.tid] } : {}, rotCount: Object.fromEntries(Object.entries(c.rots || {}).map(([id, l]) => [id, l?.length || 0])), /* rota: só o técnico do time vê a dele; os outros veem só quantos pontos */ ready: c.ready || {}, pick: c.pick ? { left: Math.max(0, c.pick.until - Date.now()) } : null, nextMap: c.mode === "br" && c.si < c.S.length ? mapFor(c.si + 1) : null, nextZone: c.mode === "br" && c.si < c.S.length && !c.live ? zoneFor(c) : null, nextStores: c.mode === "br" && c.si < c.S.length ? STORES[mapFor(c.si + 1)] || [] : [], nextCoins: c.mode === "br" && c.si < c.S.length ? COINS[mapFor(c.si + 1)] || [] : [], nextLoot: c.mode === "br" && c.si < c.S.length && !c.live ? groundLootFor(c, mapFor(c.si + 1)) : [], nextBarr: c.mode === "br" && c.si < c.S.length ? BARRACKS[mapFor(c.si + 1)] || [] : [], nextHearts: c.mode === "br" && c.si < c.S.length ? HEARTS[mapFor(c.si + 1)] || [] : [] }; if (o.ch.champ != null) o.ch.mvp = mvpRanking(c); }
+  if (r.st == "champ") { const c = r.ch; o.ch = { mode: c.mode || "4v4", q: c.q, auto: c.auto, speed: c.speed || 4, fmt: c.fmt, gr: c.gr, T: c.live && c.liveT ? c.liveT : c.T, hist: c.hist, last: c.last, S: c.S.map(s => s.n), si: c.si, champ: c.si >= c.S.length ? champion(r) : null, busy: c.busy, live:c.live?{...c.live,elapsed:Date.now()-c.live.start}:null, drops: c.drops || {}, rots: m.tid != null && c.rots?.[m.tid] ? { [m.tid]: c.rots[m.tid] } : {}, rotCount: Object.fromEntries(Object.entries(c.rots || {}).map(([id, l]) => [id, l?.length || 0])), /* rota: só o técnico do time vê a dele; os outros veem só quantos pontos */ ready: c.ready || {}, pick: c.pick ? { left: Math.max(0, c.pick.until - Date.now()) } : null, nextMap: c.mode === "br" && c.si < c.S.length ? mapFor(c.si + 1) : null, nextZone: c.mode === "br" && c.si < c.S.length && !c.live ? zoneFor(c) : null, nextStores: c.mode === "br" && c.si < c.S.length ? STORES[mapFor(c.si + 1)] || [] : [], nextCoins: c.mode === "br" && c.si < c.S.length ? COINS[mapFor(c.si + 1)] || [] : [], nextLoot: c.mode === "br" && c.si < c.S.length && !c.live ? groundLootFor(c, mapFor(c.si + 1)) : [], nextBarr: c.mode === "br" && c.si < c.S.length ? BARRACKS[mapFor(c.si + 1)] || [] : [], nextHearts: c.mode === "br" && c.si < c.S.length ? HEARTS[mapFor(c.si + 1)] || [] : [], draft: c.draft ? { done: !!c.draft.doneAt, order: DRAFT_ORDER, chars: CS_CHARS, list: c.draft.list.map(d => ({ a: d.a, b: d.b, step: d.step, bans: d.bans, picks: d.picks, left: Math.max(0, d.t0 + DRAFT_MS - Date.now()) })) } : null }; if (o.ch.champ != null) o.ch.mvp = mvpRanking(c); }
   return o;
 }
 function chatAdd(r, entry) { r.chat = [...(r.chat || []), {...entry, time: Date.now()}].slice(-80); }
@@ -467,6 +467,36 @@ function csBuy(map, pl, budget, role, sniperTaken) {
   const pick = fits.filter(x => csKind(x.w) === want).at(-1) || fits.filter(x => csKind(x.w) !== "sniper").at(-1);
   if (pick) { pl.w = pick.w; pl.coins -= pick.price; }
 }
+// Personagens com habilidade ativa (habilidade única ativada, como no FFCM). b = força a mais para quem usa.
+const CS_CHARS = [
+  { id: "alok", n: "Alok", h: "Drop the Beat", d: "Cura e velocidade em área", b: .06 },
+  { id: "k", n: "K", h: "Master of All", d: "Converte EP em HP", b: .05 },
+  { id: "skyler", n: "Skyler", h: "Riptide Rhythm", d: "Quebra paredes de gel", b: .06 },
+  { id: "chrono", n: "Chrono", h: "Time Turner", d: "Escudo que bloqueia dano", b: .05 },
+  { id: "wukong", n: "Wukong", h: "Camouflage", d: "Vira arbusto", b: .04 },
+  { id: "tatsuya", n: "Tatsuya", h: "Rebel Rush", d: "Avanço rápido", b: .05 },
+  { id: "dimitri", n: "Dimitri", h: "Healing Heartbeat", d: "Zona de cura; levanta sozinho", b: .05 },
+  { id: "xayne", n: "Xayne", h: "Xtreme Encounter", d: "HP extra e dano em gel", b: .05 },
+  { id: "steffie", n: "Steffie", h: "Painted Refuge", d: "Área que protege a armadura", b: .04 },
+  { id: "clu", n: "Clu", h: "Tracing Steps", d: "Mostra inimigos", b: .04 },
+  { id: "homer", n: "Homer", h: "Senses Shockwave", d: "Drone que causa dano e lentidão", b: .05 },
+  { id: "kenta", n: "Kenta", h: "Swordsman's Wrath", d: "Escudo de espadas", b: .05 },
+  { id: "a124", n: "A124", h: "Thrill of Battle", d: "Desliga habilidades inimigas", b: .04 },
+  { id: "iris", n: "Iris", h: "Wall Brawl", d: "Atira através de gel", b: .05 },
+  { id: "orion", n: "Orion", h: "Crimson Crush", d: "Escudo que suga HP", b: .05 },
+  { id: "santino", n: "Santino", h: "Shape Splitter", d: "Clone e teleporte", b: .04 }
+];
+const CS_CHAR = Object.fromEntries(CS_CHARS.map(x => [x.id, x]));
+// Picks e bans de cada série (FFCM): A bane, B bane, A escolhe 1, B escolhe 2, A escolhe 2, B escolhe 2, A escolhe 1.
+const DRAFT_ORDER = [[0, "ban"], [1, "ban"], [0, "pick"], [1, "pick"], [1, "pick"], [0, "pick"], [0, "pick"], [1, "pick"], [1, "pick"], [0, "pick"]];
+const DRAFT_MS = 20000, DRAFT_BOT_MS = 1200; // tempo de cada escolha; bot escolhe em ~1s
+const draftFree = d => CS_CHARS.filter(x => !d.bans.flat().includes(x.id) && !d.picks.flat().includes(x.id));
+const draftBot = d => { const free = draftFree(d).sort((x, y) => y.b - x.b); return free[Math.floor(Math.random() * Math.min(3, free.length))].id; }; // um dos 3 melhores livres
+function draftApply(d, id) {
+  const [side, kind] = DRAFT_ORDER[d.step]; if (!draftFree(d).some(x => x.id === id)) return false;
+  (kind === "ban" ? d.bans : d.picks)[side].push(id); d.step++; d.t0 = Date.now(); return true;
+}
+const draftAuto = () => { const d = { bans: [[], []], picks: [[], []], step: 0 }; while (d.step < DRAFT_ORDER.length) draftApply(d, draftBot(d)); return d; };
 function csRound(map, n, teams, kit, coins, streak) {
   const sideA = Math.floor((n - 1) / 3) % 2; // troca de lado a cada 3 rounds
   const [pn, px, py] = (CS_POIS[map] || CS_POIS.Bermuda)[(n - 1) % 7];
@@ -479,12 +509,12 @@ function csRound(map, n, teams, kit, coins, streak) {
       if (full || !pl.w) csBuy(map, pl, !full ? Math.min(pl.coins, 700) : pl.coins >= 2200 && !pl.colete ? pl.coins - 400 : pl.coins, p.role, sniperTaken);
       for (const [it, price] of Object.entries(CS_ITEMS)) if (!pl[it] && pl.coins >= price && (full || it === "capacete")) { pl[it] = 1; pl.coins -= price; }
       coins[ti][k] = pl.coins;
-      return { n: p.n, w: pl.w || "", c: pl.colete ? 1 : 0, h: pl.capacete ? 1 : 0, g: pl.gel ? 1 : 0, $: pl.coins };
+      return { n: p.n, w: pl.w || "", c: pl.colete ? 1 : 0, h: pl.capacete ? 1 : 0, g: pl.gel ? 1 : 0, $: pl.coins, ch: pl.ch || "" };
     });
   });
   // drop evolutivo: cai no meio da área e fica mais forte com os rounds; quem pega ganha força e moedas
   const tier = n <= 3 ? 1 : n <= 7 ? 2 : 3;
-  const pw = teams.map((team, ti) => team.p.slice(0, 4).map((p, k) => { const pl = kit[ti][k]; return Math.max(5, er(team, p) - 45) * csPower(map, pl.w) * (pl.colete ? 1.08 : 1) * (pl.capacete ? 1.04 : 1) * (pl.gel ? 1.02 : 1) * (pl.granada ? 1.02 : 1); }));
+  const pw = teams.map((team, ti) => team.p.slice(0, 4).map((p, k) => { const pl = kit[ti][k]; return Math.max(5, er(team, p) - 45) * (1 + (CS_CHAR[pl.ch]?.b || 0)) * csPower(map, pl.w) * (pl.colete ? 1.08 : 1) * (pl.capacete ? 1.04 : 1) * (pl.gel ? 1.02 : 1) * (pl.granada ? 1.02 : 1); }));
   const sum = x => x.reduce((a, b) => a + b, 0);
   const dropTeam = Math.random() < .8 ? (Math.random() < sum(pw[0]) / (sum(pw[0]) + sum(pw[1])) ? 0 : 1) : null;
   if (dropTeam != null) pw[dropTeam] = pw[dropTeam].map(v => v * (1 + .05 * tier));
@@ -505,11 +535,14 @@ function csRound(map, n, teams, kit, coins, streak) {
     alive[1 - ks].splice(alive[1 - ks].indexOf(vk), 1);
     kills.push({ t: +times[kills.length].toFixed(3), ks, k: kk, v: vk, w: kit[ks][kk].w || "Pistola" });
   }
+  // o round acaba logo depois do último abate: estica os horários para o último cair em ~88% do round (sem ficar parado com um time só)
+  const lastT = kills.at(-1)?.t || .88; if (lastT < .88) for (const k of kills) k.t = +(.3 + (k.t - .3) * (.58 / Math.max(.05, lastT - .3))).toFixed(3);
   const win = alive[0].length ? 0 : 1;
   return { n, pn, poi: [px, py], side: sideA, buy, drop: dropTeam == null ? null : { ti: dropTeam, tier, t: +(.22 + Math.random() * .1).toFixed(3) }, kills, win, alive };
 }
-function csGame(r, map, teams, lineups) {
-  const kit = [0, 1].map(() => [0, 1, 2, 3].map(() => ({}))), coins = [0, 1].map(() => [0, 0, 0, 0]), streak = [0, 0], sc = [0, 0], rounds = [];
+// chars: personagem de cada titular (k-ésima escolha do time vai para o k-ésimo titular)
+function csGame(r, map, teams, lineups, chars) {
+  const kit = [0, 1].map(ti => [0, 1, 2, 3].map(k => ({ ch: chars?.[ti]?.[k] || "" }))), coins = [0, 1].map(() => [0, 0, 0, 0]), streak = [0, 0], sc = [0, 0], rounds = [];
   for (let n = 1; sc[0] < 6 && sc[1] < 6; n++) {
     coins.forEach(list => list.forEach((v, k) => list[k] = Math.min(CS_MAX, v + CS_INCOME[Math.min(10, n - 1)])));
     const rd = csRound(map, n, teams, kit, coins, streak);
@@ -530,13 +563,13 @@ function csGame(r, map, teams, lineups) {
   }
   return { map, rounds, ra: sc[0], rb: sc[1] };
 }
-function series(r, a, b, bo) {
+function series(r, a, b, bo, chars) {
   const need = (bo + 1) / 2, m = sh(MAPS), mp = bo == 5 ? [...m.slice(0, 3), ...sh(MAPS).slice(0, 2)] : m;
   const teams = [r.teams[a], r.teams[b]];
   const lineups = teams.map(team => team.p.slice(0, 4).map(player => ({ stats: playerStats(r.ch, team, player) })));
   let wa = 0, wb = 0, ta = 0, tb = 0; const gs = [], games = [];
   while (wa < need && wb < need) {
-    const g = csGame(r, mp[games.length], teams, lineups);
+    const g = csGame(r, mp[games.length], teams, lineups, chars);
     games.push(g); g.ra > g.rb ? wa++ : wb++; ta += g.ra; tb += g.rb; gs.push(`${g.map} ${g.ra}-${g.rb}`);
   }
   return { wa, wb, ta, tb, gs, games };
@@ -951,7 +984,33 @@ app.get("/api/coach-ranking",(req,res)=>res.set("Cache-Control","no-store").json
 function play(r) {
   const c = r.ch; if (c.busy || c.si >= c.S.length) return;
   if (c.mode === "br") return startPick(r);
+  if (startDraft(r)) return;
   runPlay(r);
+}
+// Picks e bans do 4v4: antes da rodada, cada série que tem um técnico de verdade faz o draft de personagens
+// (as outras séries são de bots e escolhem na hora). Todas correm juntas; cada escolha tem DRAFT_MS.
+function startDraft(r) {
+  const c = r.ch, s = c.S[c.si], list = [];
+  (s.gs || []).forEach((x, i) => { const a = res(c, x.a), b = res(c, x.b); if (a != null && b != null && (r.teams[a].sid || r.teams[b].sid)) list.push({ i, a, b, step: 0, bans: [[], []], picks: [[], []], t0: Date.now() }); });
+  if (!list.length) return false;
+  c.busy = 1; c.draft = { list, doneAt: 0 };
+  clearInterval(c.draftIv); c.draftIv = setInterval(() => draftTick(r, c), 400);
+  push(r); return true;
+}
+function draftTick(r, c) {
+  if (!rooms[r.code] || r.ch !== c || !c.draft) return clearInterval(c.draftIv);
+  const now = Date.now(); let changed = false;
+  for (const d of c.draft.list) {
+    if (d.step >= DRAFT_ORDER.length) continue;
+    const team = r.teams[DRAFT_ORDER[d.step][0] ? d.b : d.a], human = team.sid && io.sockets.sockets.has(team.sid);
+    if (now - d.t0 >= (human ? DRAFT_MS : DRAFT_BOT_MS)) changed = draftApply(d, draftBot(d)) || changed; // bot, ou técnico que não escolheu a tempo
+  }
+  if (!c.draft.doneAt && c.draft.list.every(d => d.step >= DRAFT_ORDER.length)) { c.draft.doneAt = now; changed = true; }
+  if (changed) push(r);
+  if (c.draft.doneAt && now - c.draft.doneAt > 4000) { // mostra o resultado um pouco e começa a rodada
+    clearInterval(c.draftIv); c.drafted = Object.fromEntries(c.draft.list.map(d => [d.i, d.picks])); c.draft = null; c.busy = 0;
+    runPlay(r);
+  }
 }
 // 30s para cada técnico escolher onde cai (uma vez só) e por onde rota. Acaba antes se todos escolherem.
 function startPick(r) {
@@ -989,12 +1048,13 @@ function runPlay(r) {
   c.liveT = JSON.parse(JSON.stringify(c.T)); // a tabela mostra o placar de antes até o mapa acabar (a simulação já soma tudo agora)
   const priorKills=new Map([...c.mvp].map(([id,p])=>[id,p.kills]));
   const s = c.S[c.si], br = c.mode == "br", result = br ? queda(r, c) : { ev: [] }, ev = result.ev, cs = [];
-  (s.gs || []).forEach(x => {
+  const drafted = c.drafted || {}; c.drafted = null;
+  (s.gs || []).forEach((x, gi) => {
     const a = res(c, x.a), b = res(c, x.b);
     if (a == null || b == null) { const w = a ?? b; c.W[x.id] = w; ev.push({ t: "bye", team: w }); return; }
-    const q = series(r, a, b, x.bo), w = q.wa > q.wb ? a : b, l = w == a ? b : a;
+    const chars = br ? null : drafted[gi] || draftAuto().picks, q = series(r, a, b, x.bo, chars), w = q.wa > q.wb ? a : b, l = w == a ? b : a;
     let at = 0; q.games.forEach((g, k) => { at += g.rounds.length * CS_ROUND_MS; ev.push({ t: "g", a, b, map: g.map, ra: g.ra, rb: g.rb, k: k + 1, at }); at += CS_GAP_MS; });
-    cs.push({ a, b, bo: x.bo, games: q.games });
+    cs.push({ a, b, bo: x.bo, games: q.games, chars });
     c.W[x.id] = w; c.L[x.id] = l;
     if (x.t) { c.T[a].mw+=q.wa; c.T[a].ml+=q.wb; c.T[b].mw+=q.wb; c.T[b].ml+=q.wa; c.T[a].rw += q.ta; c.T[a].rl += q.tb; c.T[b].rw += q.tb; c.T[b].rl += q.ta; c.T[w].p += 3; c.T[w].sw++; c.T[l].sl++; }
     ev.push({ t: "s", a, b, wa: q.wa, wb: q.wb, gs: q.gs, bo: x.bo, at: br ? undefined : at - CS_GAP_MS + 1 });
@@ -1353,6 +1413,12 @@ io.on("connection", s => {
   });
   s.on("play", () => { const r = host(); if (r && r.st == "champ") play(r); });
   s.on("speed", v => { const r = host(); if (r && setSpeed(r, v)) push(r); }); // anfitrião muda a velocidade do mapa
+  s.on("draft", id => { // picks e bans: o técnico escolhe na vez do time dele
+    const x = ctx(); if (!x || typeof id !== "string") return;
+    const { r, m } = x, c = r.ch; if (r.st !== "champ" || !c?.draft || m.spectator || !(m.tid >= 0)) return;
+    const d = c.draft.list.find(d => d.step < DRAFT_ORDER.length && (DRAFT_ORDER[d.step][0] ? d.b : d.a) === m.tid);
+    if (d && draftApply(d, id)) push(r);
+  });
   s.on("drop", spot => {
     const x = ctx(); if (!x || !spot || typeof spot !== "object") return;
     const { r, m } = x, c = r.ch;
@@ -1372,7 +1438,7 @@ io.on("connection", s => {
   });
   s.on("auto", () => { const r = host(); if (r && r.st == "champ") { r.ch.auto = 1; play(r); } });
   s.on("pauseAuto", () => { const r = host(); if (r && r.st == "champ") { r.ch.auto = 0; clearTimeout(r.ch.nextTimer); push(r); } });
-  s.on("again", () => { const r = host(); if (!r) return; clearInterval(r.iv); clearTimeout(r.to); clearTimeout(r.poll?.timer); r.poll = null; clearTimeout(r.ch?.nextTimer); clearTimeout(r.ch?.pickTimer); r.st = "lobby"; r.teams = []; r.ch = null; r.offers = []; r.members.forEach(m => { delete m.tid; m.ready = false; }); push(r); });
+  s.on("again", () => { const r = host(); if (!r) return; clearInterval(r.iv); clearTimeout(r.to); clearTimeout(r.poll?.timer); r.poll = null; clearTimeout(r.ch?.nextTimer); clearTimeout(r.ch?.pickTimer); clearInterval(r.ch?.draftIv); r.st = "lobby"; r.teams = []; r.ch = null; r.offers = []; r.members.forEach(m => { delete m.tid; m.ready = false; }); push(r); });
   s.on("disconnect", () => {
     const x = ctx(); if (!x) return; const { r, m } = x;
     const old = s.id;
