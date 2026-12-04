@@ -489,9 +489,10 @@
     {
       "n": "DYAN",
       "team": "GOW",
-      "role": "RUSHER",
+      "role": "BOMBER",
       "r": 83,
-      "fl": "vietnam"
+      "fl": "vietnam",
+      "igl": 1
     },
     {
       "n": "NERO",
