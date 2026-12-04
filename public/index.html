@@ -25,7 +25,7 @@ button.go{background:var(--y);color:#14110d;border-color:var(--y);font-weight:90
 .av{display:grid;place-items:center;width:100%;height:100%;background:var(--c);color:#14110d;font:900 24px GFF}
 .card b,.tile b{display:flex;align-items:center;gap:6px;font:900 18px/1.1 GFF}.card small,.tile small{color:var(--mut)}.fl{width:18px;height:18px;border-radius:50%;flex:none}
 .ri{height:20px;vertical-align:middle}.rt{margin-left:auto;font:900 24px GFF;color:var(--yt)}.rt sup{font-size:11px;color:#35d07f}
-.stage{text-align:center;display:grid;gap:10px;align-self:flex-start;align-content:start}@media(min-width:700px){.row>.stage{position:sticky;top:10px}}.stage .card{font-size:1.25em;justify-content:center}.stage .ph{width:140px;height:140px}.stage b{font-size:26px;justify-content:center}
+.stage{text-align:center;display:grid;gap:10px;align-self:flex-start;align-content:start}@media(min-width:700px){.row>.stage{position:sticky;top:10px}.row>.stage.lots-stage{position:static}}.stage .card{font-size:1.25em;justify-content:center}.stage .ph{width:140px;height:140px}.stage b{font-size:26px;justify-content:center}
 .price{font:900 70px/1 GFF;color:var(--yt)}.price.bump{animation:bump .3s}.bar{height:8px;background:var(--k);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--p)}
 .bids{display:flex;gap:12px 14px;justify-content:center;flex-wrap:wrap;margin-top:6px}
 .bids button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;white-space:nowrap}
@@ -284,7 +284,7 @@ const UI_TEXT = {
   "Falta um IGL: a última vaga só aceita IGL":{"en":"No IGL yet: the last slot only takes an IGL","es":"Falta un IGL: el último lugar solo acepta IGL"},
   "Sem IGL entre os titulares (−5% de força)":{"en":"No IGL among the starters (−5% strength)","es":"Sin IGL entre los titulares (−5% de fuerza)"},
   "Formação":{"en":"Formation","es":"Formación"},
-  "Automática":{"en":"Automatic","es":"Automática"},
+  "vale a partir da próxima queda":{"en":"applies from the next match","es":"vale desde la próxima partida"},"Próxima cidade":{"en":"Next map","es":"Próximo mapa"},"Automática":{"en":"Automatic","es":"Automática"},
   "3 rushs e 1 bomba":{"en":"3 rushers and 1 bomber","es":"3 rushers y 1 bomber"},
   "3 rushs e 1 sniper":{"en":"3 rushers and 1 sniper","es":"3 rushers y 1 sniper"},
   "2 rushs, 1 sniper e 1 bomba":{"en":"2 rushers, 1 sniper and 1 bomber","es":"2 rushers, 1 sniper y 1 bomber"},
@@ -1337,11 +1337,11 @@ if(s.host){$("#lm").onchange=e=>socket.emit("cfg",{mode:e.target.value});$("#lf"
 const canSwap=()=>S&&S.me>=0&&(S.st=="auction"||S.st=="squad"||(S.st=="champ"&&!S.ch.busy&&S.ch.si<S.ch.S.length));
 // formações (iguais às FORMS do servidor): o técnico escolhe uma ou deixa na automática (a que encaixa melhor)
 const FORM_NAMES={"3r1b":"3 rushs e 1 bomba","3r1s":"3 rushs e 1 sniper","2r1s1b":"2 rushs, 1 sniper e 1 bomba","2r2s":"2 rushs e 2 snipers","1r1b2s":"1 rush, 1 bomba e 2 snipers"};
-function formRow(t,sw){const fm=t.form;if(!fm)return"";const mineT=S&&t.id===S.me&&sw;
+function formRow(t,sw){const fm=t.form;if(!fm)return"";const later=S&&S.st=="champ"&&S.ch.busy&&S.ch.si<S.ch.S.length,mineT=S&&t.id===S.me&&(sw||later);
  const note=fm.off||fm.alt?[fm.off?ui("{0} fora da função",fm.off):"",fm.alt?ui("{0} improvisando",fm.alt):""].filter(Boolean).join(", ")+" (−"+(+(fm.off*4+fm.alt*1.5).toFixed(1))+"% "+ui("de força")+")":"✓ "+ui("Todos os titulares na função");
  const pick=mineT?`<select data-form aria-label="${ui("Formação")}"><option value="" ${t.f?"":"selected"}>${ui("Automática")} (${ui(FORM_NAMES[fm.f])})</option>${Object.keys(FORM_NAMES).map(k=>`<option value="${k}" ${t.f===k?"selected":""}>${ui(FORM_NAMES[k])}</option>`).join("")}</select>`:`<b>${ui(FORM_NAMES[fm.f])}</b>${t.f?"":" · "+ui("Automática")}`;
  const igl=t.ig?(fm.noIgl?`<small class="bad">⚠ ${ui(t.p.length<4||(t.p.length===4&&!t.p.some(p=>p&&p.igl))?"Falta um IGL: a última vaga só aceita IGL":"Sem IGL entre os titulares (−5% de força)")}</small>`:""):"";
- return `<div class="form-row"><span>${ui("Formação")}:</span> ${pick} <small class="${fm.off?"bad":fm.alt?"mid":"good"}">${note}</small>${igl}</div>`}
+ return `<div class="form-row"><span>${ui("Formação")}:</span> ${pick}${mineT&&later?` <small class="small">${ui("vale a partir da próxima queda")}</small>`:""} <small class="${fm.off?"bad":fm.alt?"mid":"good"}">${note}</small>${igl}</div>`}
 function mine(t,staff){const sw=canSwap();const fit=i=>i<4&&t.form?.fit?.[i];const slot=(p,i)=>`<div class="tile ${sel==i?"sel":""} ${p?"":"empty"} ${p&&fit(i)&&fit(i)!=="ok"?"fit-"+fit(i):""}" ${p&&sw?`data-i="${i}"`:""}><div class="ph">${p?photo(p):""}</div><div><small>${i<4?tr("starter"):tr("reserve")}</small>${p?`<b>${fl(p)}${playerName(p)}</b><small>${p.role}${alt(p)}${igl(p)}${paid(p)}</small>${p&&fit(i)==="off"?`<small class="fit-tag">${ui("fora da função")}</small>`:p&&fit(i)==="alt"?`<small class="fit-tag">${ui("improvisando")}</small>`:""}`:""}</div>${p?`<span class="rt">${ov(p)}</span>`:""}</div>`;
 return`${formRow(t,sw)}<div class="tiles">${Array.from({length:5},(_,i)=>slot(t.p[i],i)).join("")}${staff?[t.c,t.a].map(x=>x?`<div class="tile"><div class="ph">${photo(x)}</div><div><small>${tr(x.k=="c"?"coach":"analyst")}${paid(x)}</small><b>${fl(x)}${playerName(x)}</b></div><span class="rt">${ov(x)}</span></div>`:"").join(""):""}</div>`}
 function bindSwap(){$$("[data-form]").forEach(x=>x.onchange=()=>socket.emit("formation",x.value||null));$$("[data-i]").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(sel<0)sel=i;else if(sel==i)sel=-1;else{socket.emit("swap",{i:sel,j:i});sel=-1}render()})}

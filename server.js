@@ -1477,11 +1477,11 @@ io.on("connection", s => {
   s.on("swap", payload => {
     let { i, j } = payload || {}; // troca a posição de dois jogadores do seu time (titulares 0-3, reserva 4)
     const x = ctx(); if (!x) return; const { r, m } = x, t = r.teams[m.tid]; i = +i; j = +j;
-    if (!t || !["auction", "squad", "champ"].includes(r.st) || (r.st == "champ" && (r.ch.busy || r.ch.si >= r.ch.S.length))) return;
+    if (!t || !["auction", "squad", "champ"].includes(r.st) || (r.st == "champ" && r.ch.si >= r.ch.S.length)) return; // no campeonato pode trocar até durante a queda (vale na próxima)
     if (!(Number.isInteger(i) && Number.isInteger(j) && i >= 0 && j >= 0 && i < t.p.length && j < t.p.length && i != j)) return;
     [t.p[i], t.p[j]] = [t.p[j], t.p[i]]; t.arr = 1; t.out = null; push(r);
   });
-  s.on("formation", f => { // escolhe a formação do seu time (null = automática); mesmas regras de quando pode trocar a posição
+  s.on("formation", f => { // escolhe a formação do seu time (null = automática)
     const x = ctx(); if (!x) return; const { r, m } = x, t = r.teams[m.tid];
     if (!t || !["auction", "squad", "champ"].includes(r.st) || (r.st == "champ" && (r.ch.busy || r.ch.si >= r.ch.S.length))) return;
     if (!FORMS_ON || (f != null && !FORMS[f])) return;

@@ -124,7 +124,19 @@
     mode = null;
   }
 
+  let lastMap = null;
+  // Troca de cidade: tela preta com o nome da próxima cidade e o mapa novo aparece aos poucos.
+  function cityFade(mapId) {
+    const box = section.querySelector(".ms-map"); if (!box) return;
+    const el = document.createElement("div");
+    el.style.cssText = "position:absolute;inset:0;z-index:50;background:#000;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;color:#fff;font-weight:900;letter-spacing:.08em;text-transform:uppercase;pointer-events:none";
+    el.innerHTML = `<small style="opacity:.6;font-size:.75rem">${esc(t_("Próxima cidade"))}</small><span style="font-size:1.6rem">${esc(MAP_LABEL[mapId] || mapId)}</span>`;
+    if (getComputedStyle(box).position === "static") box.style.position = "relative";
+    box.appendChild(el);
+    el.animate([{ opacity: 1 }, { opacity: 1, offset: .65 }, { opacity: 0 }], { duration: 2200, easing: "ease-in", fill: "forwards" }).onfinish = () => el.remove();
+  }
   function build(newMode, mapId) {
+    lastMap = mapId;
     mode = newMode + "|" + mapId;
     dots = new Map(); drawn = {};
     section.innerHTML = `
@@ -332,14 +344,25 @@
   const zoneDiameter = (p, d1 = 86) => p < .2 ? d1 : d1 - (d1 - 12) * clamp((p - .2) / .8, 0, 1); // igual ao SAFE_DIA do servidor (d1 = tamanho da fase 1 desta queda)
   // centro da safe agora: ela anda de (sx, sy) até (x, y) enquanto fecha (igual ao zoneAt do servidor)
   const zoneAt = (z, p) => { const d1 = z.d || 86, k = (d1 - zoneDiameter(p, d1)) / (d1 - 12), sx = z.sx ?? z.x, sy = z.sy ?? z.y; return { x: sx + (z.x - sx) * k, y: sy + (z.y - sy) * k }; };
-  // Cada jogador anda por conta própria: tem um lado preferido em volta do time, que muda
-  // com o tempo, e um ritmo próprio para chegar na safe (uns vão na frente, outros atrás).
-  function playerSpot(spot, live, s, t, p, i, progress, elapsed) {
-    const h = seed(s.code, live.n, t.id, p.n);
-    const ang = (h % 360) * Math.PI / 180 + i * 1.7 + Math.sin(elapsed / (8000 + h % 4000) + h) * .6;
-    const spread = 2 + (h % 20) / 10 * (1 - progress * .5) + Math.sin(elapsed / (9000 + h % 5000) + i) * .8;
-    const lag = ((h >> 8) % 100) / 100 - .5; // -0.5..0.5: ritmo próprio
-    return { x: spot.x + Math.cos(ang) * spread + lag * 3 * (1 - progress), y: spot.y + Math.sin(ang) * spread * .9 + lag * 2 * (1 - progress) };
+  // Formação no mapa: o time anda virado para a safe; rushs na frente, bomba no meio e sniper atrás.
+  // Cada um balança um pouco no lugar, mas o time fica junto.
+  const mapRole = p => { const r = String(p.role || "").toUpperCase(); return r === "BOMBER" ? "B" : r === "SNIPER" || r === "SUPPORT" ? "S" : "R"; };
+  function teamDir(spot, zc, s, live, t, elapsed, idx, tNow, total) {
+    const h = seed(s.code, live.n, t.id), a = (h % 360) * Math.PI / 180 + Math.sin(elapsed / 15000 + h) * .5;
+    let fx = Math.cos(a), fy = Math.sin(a);
+    const dx = zc.x - spot.x, dy = zc.y - spot.y, d = Math.hypot(dx, dy), k = clamp((d - 1) / 4, 0, 1);
+    if (d > 0) { fx += (dx / d - fx) * k; fy += (dy / d - fy) * k; }
+    // andando (rotação para outra cidade): vira para onde o time está indo, rush abrindo caminho
+    const p0 = teamSpot(t, idx, live, tNow, total), p1 = teamSpot(t, idx, live, tNow + .8, total), mx = p1.x - p0.x, my = p1.y - p0.y, md = Math.hypot(mx, my), km = clamp((md - .2) / .8, 0, 1);
+    if (md > 0) { fx += (mx / md - fx) * km; fy += (my / md - fy) * km; }
+    const n = Math.hypot(fx, fy) || 1; return { x: fx / n, y: fy / n };
+  }
+  function playerSpot(spot, dir, live, s, t, p, list, elapsed) {
+    const g = mapRole(p), same = list.filter(q => mapRole(q) === g), k = same.indexOf(p), n = same.length;
+    const depth = g === "R" ? 1.5 : g === "B" ? 0 : -1.6, side = (k - (n - 1) / 2) * 1.5 + (g === "B" && n === 1 ? .4 : 0);
+    const h = seed(s.code, live.n, t.id, p.n), wob = .3;
+    const wx = Math.sin(elapsed / (2600 + h % 1500) + h) * wob, wy = Math.cos(elapsed / (3100 + h % 1700) + h) * wob;
+    return { x: spot.x + dir.x * depth - dir.y * side + wx, y: spot.y + (dir.y * depth + dir.x * side) * .9 + wy };
   }
 
   // End game: com a safe pequena todo mundo vai pro mesmo lugar e os bonecos ficam um em cima do outro.
@@ -428,10 +451,10 @@
     }
     const want0 = [];
     teams.forEach(t => {
-      const spot = spots.get(t.id);
-      starters(t).forEach((p, i) => {
+      const spot = spots.get(t.id), list = starters(t), dir = teamDir(spot, zc, s, live, t, elapsed, teams.indexOf(t), tNow, teams.length);
+      list.forEach(p => {
         const key = t.id + "|" + p.n;
-        let own = playerSpot(spot, live, s, t, p, i, progress, elapsed);
+        let own = playerSpot(spot, dir, live, s, t, p, list, elapsed);
         const go = atStore.get(key);
         if (go) own = { x: own.x + (go.x + go.dx - own.x) * go.w, y: own.y + (go.y - own.y) * go.w };
         want0.push({ key, x: own.x, y: own.y, live: players.get(key)?.st !== "dead" });
@@ -584,7 +607,7 @@
     ensureSection();
     section.hidden = false;
     const key = live ? "live|" + live.map + "|" + live.n + "|" + live.start : "plan|" + c.nextMap + "|" + c.si;
-    if (section.dataset.key !== key) { build(live ? "live" : "plan", live ? live.map || "bermuda" : c.nextMap); section.dataset.key = key; }
+    if (section.dataset.key !== key) { const id = live ? live.map || "bermuda" : c.nextMap, changed = lastMap && lastMap !== id; build(live ? "live" : "plan", id); section.dataset.key = key; if (changed) cityFade(id); }
     if (live) renderLive(s, live); else renderPlan(s);
   }
   setInterval(tick, 200);
