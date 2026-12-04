@@ -130,7 +130,7 @@ No modo **Battle Royale**, a tela do campeonato mostra um mapa 2D próprio, no v
 
 - As séries da rodada correm juntas. Cada técnico vê a do próprio time e pode trocar de confronto pelas abas.
 - Regras do FFCM: 11 rounds (vence quem fizer 6), mapas Bermuda, Kalahari, Nova Terra e Solara sem repetir no BO3, ordem de POIs de cada mapa e troca de lado a cada 3 rounds.
-- Cada round dura ~12 s: compra, os times andam do lado deles até o POI, trocam tiro e a safe fecha no POI (fora dela: 50 de dano por segundo). 5 s entre mapas.
+- Cada round dura ~12 s: compra, os times andam do lado deles até o POI, trocam tiro e a safe fecha no POI (fora dela: 50 de dano por segundo; em round demorado, a partir de 60% do tempo, a safe pode matar alguém, sem abate para ninguém). 5 s entre mapas.
 - Economia (coins guardados entre rounds): 500/800/1100/1400/1900/2500/2700/2900/3300/3600/9999 por round; +600 por vitória; derrota +300, +1000 na 2ª seguida, +2300 da 3ª em diante; +300 por abate; +300 para quem pega o drop. Quem morre perde arma e colete.
 - Loja completa por mapa (armas dos prints; preços acima de 500 estimados), colete 400, capacete 200, gel 200, granada 100. Um sniper por time (suporte); rusher prefere escopeta.
 - Drop evolutivo (Nv. 1 a 3 conforme o round) cai no POI e deixa o time que pega mais forte.

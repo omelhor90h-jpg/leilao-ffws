@@ -454,6 +454,7 @@ const CS_INCOME = [500, 800, 1100, 1400, 1900, 2500, 2700, 2900, 3300, 3600, 999
 const CS_WIN = 600, CS_LOSS = [300, 1000, 2300], CS_KILL = 300, CS_DROP = 300, CS_MAX = 9999;
 const CS_ITEMS = { colete: 400, capacete: 200, gel: 200, granada: 100 }; // colete nv.2, capacete nv.2, parede de gel, utilitário
 const CS_SHOTGUN = /M1887|M1014|MAG-7|M590|Trogon|M1873|Winchester/, CS_SNIPER = /AWM|M1917|SKS|M14|AC80|VSS|Harpia/;
+const CS_SAFE_AT = .6, CS_SAFE_RISK = .35; // a partir de 60% do round a safe pode matar quem está fora; chance cresce até o fim
 const CS_ROUND_MS = 12000, CS_GAP_MS = 5000; // duração de cada round no mapa ao vivo; pausa na troca de mapa
 const csWeapon = (map, w) => { const k = (CS_SHOP[map] || CS_SHOP.Bermuda).indexOf(w); return { w, price: CS_PRICES[Math.max(0, k)] }; };
 const csPower = (map, w) => w ? 1 + .4 * (csWeapon(map, w).price - 400) / 3100 : .85; // arma melhor = mais força (sem arma comprada: pistola de spawn)
@@ -490,6 +491,14 @@ function csRound(map, n, teams, kit, coins, streak) {
   // troca de tiro até um time ficar sem ninguém
   const alive = [[0, 1, 2, 3], [0, 1, 2, 3]], kills = [], times = Array.from({ length: 7 }, () => .3 + Math.random() * .62).sort((a, b) => a - b);
   while (alive[0].length && alive[1].length) {
+    // round que demora: a safe já fechou no POI e dá 50 de dano por segundo; quem fica fora pode morrer para ela (sem abate)
+    const t = times[kills.length];
+    if (t > CS_SAFE_AT && Math.random() < CS_SAFE_RISK * (t - CS_SAFE_AT) / (1 - CS_SAFE_AT)) {
+      const vs = Math.random() < .5 ? 0 : 1, v = alive[vs][Math.floor(Math.random() * alive[vs].length)];
+      alive[vs].splice(alive[vs].indexOf(v), 1);
+      kills.push({ t: +t.toFixed(3), ks: 1 - vs, k: -1, v, w: "Safe", z: 1 });
+      continue;
+    }
     const pick = ti => { let roll = Math.random() * sum(alive[ti].map(k => pw[ti][k])); return alive[ti].find(k => (roll -= pw[ti][k]) < 0) ?? alive[ti][0]; };
     const a = pick(0), b = pick(1), pa = pw[0][a] ** 2, pb = pw[1][b] ** 2;
     const ks = Math.random() < pa / (pa + pb) ? 0 : 1, kk = ks ? b : a, vk = ks ? a : b;
@@ -505,7 +514,7 @@ function csGame(r, map, teams, lineups) {
     coins.forEach(list => list.forEach((v, k) => list[k] = Math.min(CS_MAX, v + CS_INCOME[Math.min(10, n - 1)])));
     const rd = csRound(map, n, teams, kit, coins, streak);
     sc[rd.win]++; rd.sc = [...sc]; rounds.push(rd);
-    for (const kl of rd.kills) lineups[kl.ks][kl.k].stats.kills++;
+    for (const kl of rd.kills) if (!kl.z) lineups[kl.ks][kl.k].stats.kills++;
     // fim do round: quem morreu perde a arma e a proteção; utilitários são gastos; moedas por resultado, abates e drop
     for (const ti of [0, 1]) {
       const won = rd.win === ti; streak[ti] = won ? Math.max(1, streak[ti] + 1) : Math.min(-1, streak[ti] - 1);

@@ -161,7 +161,7 @@
     const lines = [];
     if (phase === "buy") lines.push(`<div>🛒 ${esc(t_("Compra"))} · ${esc(t_("Round {0}", rd.n))}</div>`);
     if (dr && f >= dr.t) lines.push(`<div class="rev">📦 ${esc(t_("Drop evolutivo"))} Nv.${dr.tier}: ${esc(teams[dr.ti]?.name || "")}</div>`);
-    shown.slice(-4).forEach(k => lines.push(`<div>🔫 <b style="color:${SIDE_COLOR[k.ks]}">${esc(rd.buy[k.ks][k.k].n)}</b> → <span style="color:${SIDE_COLOR[1 - k.ks]}">${esc(rd.buy[1 - k.ks][k.v].n)}</span> <small>${esc(k.w)}</small></div>`));
+    shown.slice(-4).forEach(k => lines.push(k.z ? `<div>☠️ <span style="color:${SIDE_COLOR[1 - k.ks]}">${esc(rd.buy[1 - k.ks][k.v].n)}</span> ${esc(t_("morreu para a safe"))}</div>` : `<div>🔫 <b style="color:${SIDE_COLOR[k.ks]}">${esc(rd.buy[k.ks][k.k].n)}</b> → <span style="color:${SIDE_COLOR[1 - k.ks]}">${esc(rd.buy[1 - k.ks][k.v].n)}</span> <small>${esc(k.w)}</small></div>`));
     setHTML(view.ticker, "ticker", lines.slice(-5).join(""));
 
     // fim do round / da série
