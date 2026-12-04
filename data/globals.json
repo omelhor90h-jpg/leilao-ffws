@@ -177,7 +177,7 @@
     {
       "n": "DENRIQUE",
       "team": "ParadoX Gaming",
-      "role": "SNIPER",
+      "role": "RUSHER",
       "r": 69,
       "fl": "south-africa"
     },
@@ -186,7 +186,8 @@
       "team": "ParadoX Gaming",
       "role": "SNIPER",
       "r": 67,
-      "fl": "south-africa"
+      "fl": "south-africa",
+      "alt": "RUSHER"
     },
     {
       "n": "L2K",
@@ -391,9 +392,10 @@
     {
       "n": "LOTEXBAU",
       "team": "Stellar Esport",
-      "role": "RUSHER",
+      "role": "SNIPER",
       "r": 74,
-      "fl": "nicaragua"
+      "fl": "nicaragua",
+      "alt": "RUSHER"
     },
     {
       "n": "ERICKA",
