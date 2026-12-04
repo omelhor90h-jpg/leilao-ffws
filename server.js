@@ -470,7 +470,6 @@ function csBuy(map, pl, budget, role, sniperTaken) {
 // Personagens com habilidade ativa (habilidade única ativada, como no FFCM). b = força a mais para quem usa.
 const CS_CHARS = [
   { id: "alok", n: "Alok", h: "Drop the Beat", d: "Cura e velocidade em área", b: .06 },
-  { id: "k", n: "K", h: "Master of All", d: "Converte EP em HP", b: .05 },
   { id: "skyler", n: "Skyler", h: "Riptide Rhythm", d: "Quebra paredes de gel", b: .06 },
   { id: "chrono", n: "Chrono", h: "Time Turner", d: "Escudo que bloqueia dano", b: .05 },
   { id: "wukong", n: "Wukong", h: "Ilusão", d: "Vira arbusto por 15 s", b: .04 },
@@ -478,7 +477,6 @@ const CS_CHARS = [
   { id: "dimitri", n: "Dimitri", h: "Healing Heartbeat", d: "Zona de cura; levanta sozinho", b: .05 },
   { id: "xayne", n: "Xtrema", h: "Dano Radical", d: "Escudo extra temporário", b: .05 },
   { id: "steffie", n: "Steffie", h: "Abrigo de Tinta", d: "Área anti-granada que restaura colete", b: .04 },
-  { id: "clu", n: "Clu", h: "Tracing Steps", d: "Mostra inimigos", b: .04 },
   { id: "homer", n: "Homero", h: "Olho de Argos", d: "Drone que explode e deixa lento", b: .05 },
   { id: "kenta", n: "Kenta", h: "Proteção do Samurai", d: "Escudo frontal que reduz dano", b: .05 },
   { id: "a124", n: "A124", h: "Emoção da Batalha", d: "Onda que trava habilidades inimigas", b: .04 },
