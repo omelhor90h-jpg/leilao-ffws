@@ -286,10 +286,10 @@ const UI_TEXT = {
   "Formação":{"en":"Formation","es":"Formación"},
   "Automática":{"en":"Automatic","es":"Automática"},
   "3 rushs e 1 bomba":{"en":"3 rushers and 1 bomber","es":"3 rushers y 1 bomber"},
-  "3 rushs e 1 suporte":{"en":"3 rushers and 1 support","es":"3 rushers y 1 soporte"},
-  "2 rushs, 1 suporte e 1 bomba":{"en":"2 rushers, 1 support and 1 bomber","es":"2 rushers, 1 soporte y 1 bomber"},
-  "2 rushs e 2 suportes":{"en":"2 rushers and 2 supports","es":"2 rushers y 2 soportes"},
-  "1 rush, 1 bomba e 2 suportes":{"en":"1 rusher, 1 bomber and 2 supports","es":"1 rusher, 1 bomber y 2 soportes"},
+  "3 rushs e 1 sniper":{"en":"3 rushers and 1 sniper","es":"3 rushers y 1 sniper"},
+  "2 rushs, 1 sniper e 1 bomba":{"en":"2 rushers, 1 sniper and 1 bomber","es":"2 rushers, 1 sniper y 1 bomber"},
+  "2 rushs e 2 snipers":{"en":"2 rushers and 2 snipers","es":"2 rushers y 2 snipers"},
+  "1 rush, 1 bomba e 2 snipers":{"en":"1 rusher, 1 bomber and 2 snipers","es":"1 rusher, 1 bomber y 2 snipers"},
   "{0} fora da função":{"en":"{0} out of position","es":"{0} fuera de función"},
   "{0} improvisando":{"en":"{0} improvising","es":"{0} improvisando"},
   "de força":{"en":"strength","es":"de fuerza"},
@@ -1336,7 +1336,7 @@ if(s.host){$("#lm").onchange=e=>socket.emit("cfg",{mode:e.target.value});$("#lf"
 // ---------- meu time (clique na foto para trocar posições) ----------
 const canSwap=()=>S&&S.me>=0&&(S.st=="auction"||S.st=="squad"||(S.st=="champ"&&!S.ch.busy&&S.ch.si<S.ch.S.length));
 // formações (iguais às FORMS do servidor): o técnico escolhe uma ou deixa na automática (a que encaixa melhor)
-const FORM_NAMES={"3r1b":"3 rushs e 1 bomba","3r1s":"3 rushs e 1 suporte","2r1s1b":"2 rushs, 1 suporte e 1 bomba","2r2s":"2 rushs e 2 suportes","1r1b2s":"1 rush, 1 bomba e 2 suportes"};
+const FORM_NAMES={"3r1b":"3 rushs e 1 bomba","3r1s":"3 rushs e 1 sniper","2r1s1b":"2 rushs, 1 sniper e 1 bomba","2r2s":"2 rushs e 2 snipers","1r1b2s":"1 rush, 1 bomba e 2 snipers"};
 function formRow(t,sw){const fm=t.form;if(!fm)return"";const mineT=S&&t.id===S.me&&sw;
  const note=fm.off||fm.alt?[fm.off?ui("{0} fora da função",fm.off):"",fm.alt?ui("{0} improvisando",fm.alt):""].filter(Boolean).join(", ")+" (−"+(+(fm.off*4+fm.alt*1.5).toFixed(1))+"% "+ui("de força")+")":"✓ "+ui("Todos os titulares na função");
  const pick=mineT?`<select data-form aria-label="${ui("Formação")}"><option value="" ${t.f?"":"selected"}>${ui("Automática")} (${ui(FORM_NAMES[fm.f])})</option>${Object.keys(FORM_NAMES).map(k=>`<option value="${k}" ${t.f===k?"selected":""}>${ui(FORM_NAMES[k])}</option>`).join("")}</select>`:`<b>${ui(FORM_NAMES[fm.f])}</b>${t.f?"":" · "+ui("Automática")}`;
