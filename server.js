@@ -529,26 +529,35 @@ function dropsFor(r, c) {
   }
   return drops;
 }
-// Habilidades (personagens): o técnico escolhe uma por jogador antes da queda, sem repetir no time.
+// Habilidades (personagens): cada titular tem 1 ativa e 1 passiva, escolhidas pelo técnico antes da queda, sem repetir no time.
 const SKILLS = [
-  { id: "alok", n: "Alok", i: "🎵", d: "Cura o time: esquadrão 6% mais forte enquanto ele estiver de pé" },
-  { id: "chrono", n: "Chrono", i: "🛡️", d: "Escudo: bloqueia a primeira derrubada nele em cada queda" },
-  { id: "dimitri", n: "Dimitri", i: "💗", d: "Se levanta sozinho uma vez por queda (sem loja e sem moedas)" },
-  { id: "kelly", n: "Kelly", i: "👟", d: "Corrida: time foge mais e toma metade do dano da safe" },
-  { id: "hayato", n: "Hayato", i: "⚔️", d: "Bushido: time 15% mais forte com 2 ou menos de pé" },
-  { id: "wukong", n: "Wukong", i: "🌿", d: "Camuflagem: bem menos chance de ser ele o derrubado" },
-  { id: "skyler", n: "Skyler", i: "🧱", d: "Quebra gel: time 8% mais forte atacando" },
-  { id: "moco", n: "Moco", i: "👁️", d: "Marca: quem o time derruba tem metade da chance de ser salvo na loja" }
+  { id: "alok", k: "a", n: "Alok", img: "/img/skills/alok.webp", d: "Cura o time: esquadrão 6% mais forte enquanto ele estiver de pé" },
+  { id: "chrono", k: "a", n: "Chrono", img: "/img/skills/chrono.webp", d: "Escudo: bloqueia a primeira derrubada nele em cada queda" },
+  { id: "dimitri", k: "a", n: "Dimitri", img: "/img/skills/dimitri.webp", d: "Se levanta sozinho uma vez por queda (sem loja e sem moedas)" },
+  { id: "wukong", k: "a", n: "Wukong", img: "/img/skills/wukong.webp", d: "Camuflagem: bem menos chance de ser ele o derrubado" },
+  { id: "skyler", k: "a", n: "Skyler", img: "/img/skills/skyler.webp", d: "Quebra gel: time 8% mais forte atacando" },
+  { id: "kenta", k: "a", n: "Kenta", img: "/img/skills/kenta.webp", d: "Muralha: time 12% mais difícil de derrubar" },
+  { id: "tatsuya", k: "a", n: "Tatsuya", img: "/img/skills/tatsuya.webp", d: "Investida: time com 1 de pé foge muito mais" },
+  { id: "orion", k: "a", n: "Orion", img: "/img/skills/orion.webp", d: "Esmagamento: time 10% mais forte em briga de perto" },
+  { id: "kelly", k: "p", n: "Kelly", i: "👟", d: "Corrida: metade do dano da safe" },
+  { id: "hayato", k: "p", n: "Hayato", i: "⚔️", d: "Bushido: time 15% mais forte com 2 ou menos de pé" },
+  { id: "moco", k: "p", n: "Moco", i: "👁️", d: "Marca: quem o time derruba tem metade da chance de ser salvo na loja" },
+  { id: "maxim", k: "p", n: "Maxim", i: "🍖", d: "Come rápido: 25% mais chance de salvar na loja" },
+  { id: "luqueta", k: "p", n: "Luqueta", i: "❤️", d: "Vida extra: time 6% mais difícil de derrubar" },
+  { id: "jota", k: "p", n: "Jota", i: "🎯", d: "Caçador: +1 moeda por abate" }
 ];
-const SKILL_IDS = new Set(SKILLS.map(x => x.id));
-// Garante uma habilidade diferente para cada titular (mantém as escolhidas, sorteia o resto).
+const SKILL_KIND = Object.fromEntries(SKILLS.map(x => [x.id, x.k]));
+// Garante 1 ativa e 1 passiva para cada titular, sem repetir no time (mantém as escolhidas, sorteia o resto).
 function ensureSkills(r, c) {
   c.skills ||= {};
   for (const t of r.teams) {
-    const cur = c.skills[t.id] || {}, next = {}, used = new Set();
-    for (const p of t.p.slice(0, 4)) { const k = cur[p.n]; if (SKILL_IDS.has(k) && !used.has(k)) { next[p.n] = k; used.add(k); } }
-    const free = sh(SKILLS.map(x => x.id).filter(k => !used.has(k)));
-    for (const p of t.p.slice(0, 4)) if (!next[p.n]) next[p.n] = free.shift();
+    const cur = c.skills[t.id] || {}, next = {}, starters = t.p.slice(0, 4);
+    for (const k of ["a", "p"]) {
+      const used = new Set();
+      for (const p of starters) { const v = cur[p.n]?.[k]; if (SKILL_KIND[v] === k && !used.has(v)) { (next[p.n] ||= {})[k] = v; used.add(v); } }
+      const free = sh(SKILLS.filter(x => x.k === k && !used.has(x.id)).map(x => x.id));
+      for (const p of starters) if (!next[p.n]?.[k]) (next[p.n] ||= {})[k] = free.shift();
+    }
     c.skills[t.id] = next;
   }
   return c.skills;
@@ -606,8 +615,8 @@ function queda(r, c) {
       taken.add(i); team.coins++; pickups.push([ev.length, team.t.id, i]);
     });
   }
-  const skills = ensureSkills(r, c), skillOf = (team, p) => skills[team.t.id]?.[p.n];
-  const has = (team, id) => team.up.some(p => skillOf(team, p) === id);
+  const skills = ensureSkills(r, c), sk = (team, p) => skills[team.t.id]?.[p.n] || {}, skillOf = (team, p) => sk(team, p).a;
+  const has = (team, id) => team.up.some(p => sk(team, p).a === id || sk(team, p).p === id);
   // força de ataque com as habilidades de quem está de pé
   const atk = team => team.power * (has(team, "alok") ? 1.06 : 1) * (has(team, "skyler") ? 1.08 : 1) * (has(team, "hayato") && team.up.length <= 2 ? 1.15 : 1);
   c.drops = {}; c.rots = {}; c.ready = {};
@@ -640,7 +649,7 @@ function queda(r, c) {
   }
   function eliminate(victim) {
     const shot = victim.down.filter(d => d.attacker != null); // quem caiu para a safe não dá abate a ninguém
-    for (const down of shot) { kills[down.attacker]++; down.stats.kills++; const k = alive.find(x => x.t.id === down.attacker); if (k) k.coins += KILL_COINS; }
+    for (const down of shot) { kills[down.attacker]++; down.stats.kills++; const k = alive.find(x => x.t.id === down.attacker); if (k) k.coins += KILL_COINS + (has(k, "jota") ? 1 : 0); }
     pl[victim.t.id] = alive.length;
     alive.splice(alive.indexOf(victim), 1);
     ev.push({ t: "out", team: victim.t.id, place: pl[victim.t.id], points:PTS[pl[victim.t.id]-1]||0, kills: kills[victim.t.id], credits:shot.map(d=>d.attacker) });
@@ -687,7 +696,7 @@ function queda(r, c) {
     const store = rescue && storeNear(rescue);
     if (rescue) rescue.fled = false;
     const marked = rescue && rescue.down.length && alive.some(x => x.t.id === rescue.down.at(-1).attacker && has(x, "moco")); // Moco: marcado é mais difícil de salvar
-    if (store && Math.random() < (rescue.fledOnce ? FLEE_REVIVE : .33) * (marked ? .5 : 1)) {
+    if (store && Math.random() < (rescue.fledOnce ? FLEE_REVIVE : .33) * (marked ? .5 : 1) * (has(rescue, "maxim") ? 1.25 : 1)) {
       rescue.fledOnce = false;
       const { player } = rescue.down.pop();
       const helper = R(rescue.up);
@@ -701,10 +710,11 @@ function queda(r, c) {
     const byPower = alive.slice().sort((a, b) => a.power - b.power), frailty = x => [1, .4][byPower.indexOf(x)] ?? .08;
     const pairs = [];
     for (const v of alive) for (const a of alive) if (a !== v) pairs.push({ v, a, d: dist(v, a) });
-    const weight = p => p.d > KILL_RANGE ? 0 : frailty(p.v) * atk(p.a) * p.a.up.length * Math.exp(-p.d / FIGHT_RANGE);
+    const tough = v => (has(v, "kenta") ? .88 : 1) * (has(v, "luqueta") ? .94 : 1);
+    const weight = p => p.d > KILL_RANGE ? 0 : frailty(p.v) * tough(p.v) * atk(p.a) * (has(p.a, "orion") && p.d <= FORCE_RANGE ? 1.1 : 1) * p.a.up.length * Math.exp(-p.d / FIGHT_RANGE);
     // dois times muito perto sempre trocam tiro: se houver algum par assim, a próxima derrubada sai dele
     // quem está sozinho pode fugir desta troca (não cai agora) e ganha chance maior de salvar na loja
-    const fled = new Set(alive.filter(x => x.up.length === 1 && x.down.length && Math.random() < FLEE_CHANCE + (has(x, "kelly") ? .25 : 0)));
+    const fled = new Set(alive.filter(x => x.up.length === 1 && x.down.length && Math.random() < FLEE_CHANCE + (has(x, "tatsuya") ? .3 : 0)));
     if (fled.size && pairs.some(p => !fled.has(p.v))) { for (let i = pairs.length - 1; i >= 0; i--) if (fled.has(pairs[i].v)) pairs.splice(i, 1); fled.forEach(x => { x.fled = true; x.fledOnce = true; }); }
     const close = pairs.filter(p => p.d <= FORCE_RANGE);
     if (close.length) { const keep = new Set(close); for (let i = pairs.length - 1; i >= 0; i--) if (!keep.has(pairs[i])) pairs.splice(i, 1); }
@@ -1191,11 +1201,12 @@ io.on("connection", s => {
   s.on("skill", o => { // técnico escolhe a habilidade de um titular (troca com quem já tinha)
     const x = ctx(); if (!x || !o || typeof o !== "object") return;
     const { r, m } = x, c = r.ch;
-    if (r.st !== "champ" || c?.mode !== "br" || !c.pick || m.spectator || !(m.tid >= 0) || !SKILL_IDS.has(o.skill)) return;
+    const k = SKILL_KIND[o.skill];
+    if (r.st !== "champ" || c?.mode !== "br" || !c.pick || m.spectator || !(m.tid >= 0) || !k) return;
     const map = ensureSkills(r, c)[m.tid]; if (typeof o.player !== "string" || !(o.player in map)) return;
-    const other = Object.keys(map).find(n => map[n] === o.skill);
-    if (other) map[other] = map[o.player];
-    map[o.player] = o.skill; push(r);
+    const other = Object.keys(map).find(n => map[n][k] === o.skill);
+    if (other) map[other][k] = map[o.player][k];
+    map[o.player][k] = o.skill; push(r);
   });
   s.on("drop", spot => {
     const x = ctx(); if (!x || !spot || typeof spot !== "object") return;

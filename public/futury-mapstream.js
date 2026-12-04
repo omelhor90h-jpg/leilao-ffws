@@ -92,7 +92,7 @@
 .ms-banner{position:absolute;left:8px;right:8px;bottom:8px;z-index:3;font-size:12px;font-weight:700;color:#fff;background:rgba(0,0,0,.7);padding:6px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.15);pointer-events:none}
 .ms-teams{flex:2 1 220px;min-width:200px;padding:10px;border-left:1px solid rgba(255,255,255,.08);max-height:min(70vh,640px);overflow:auto;color:#fff;display:flex;flex-direction:column;gap:8px}
 .ms-teams .hd{display:flex;justify-content:space-between;font-size:10px;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.04em}
-.ms-skills{display:grid;gap:4px;margin-top:6px}.ms-skills label{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:6px;align-items:center;font-size:11px}.ms-skills select{font-size:11px;padding:2px 4px;background:#0f172a;color:#fff;border:1px solid #334155;border-radius:5px}.ms-skills small{color:#94a3b8;font-size:10px}.sk{font-style:normal;margin-right:3px}
+.ms-skills{display:grid;gap:4px;margin-top:6px}.ms-skills label,.ms-skills .hd{display:grid;grid-template-columns:minmax(0,1fr) 110px 110px;gap:6px;align-items:center;font-size:11px}.ms-skills .hd{color:#94a3b8;font-size:10px;font-weight:800}.ms-skills select{font-size:11px;padding:2px 4px;background:#0f172a;color:#fff;border:1px solid #334155;border-radius:5px}.ms-skills small{color:#94a3b8;font-size:10px}.sk{font-style:normal;margin-right:3px}img.sk{width:16px;height:16px;border-radius:50%;vertical-align:-3px;object-fit:cover}
 .ms-team{border:1px solid rgba(255,255,255,.08);border-left:3px solid var(--c);border-radius:6px;padding:6px 8px;background:rgba(255,255,255,.02)}
 .ms-team.out{opacity:.38}
 .ms-team .top{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800}
@@ -446,20 +446,22 @@
     }).sort((a, b) => a.out - b.out);
     setHTML(view.teams, "teams", `<div class="hd"><span>${esc(t_("Equipes"))}</span><span>${aliveTeams} ${esc(t_("vivas"))} · ${teams.length}</span></div>` + rows.map(({ t, list, up, out, kills, coins }) =>
       `<div class="ms-team${out ? " out" : ""}" style="--c:${color(t.id)}"><div class="top"><span class="lg">${logo(t)}</span><span class="nm">${esc(t.name)}${callTeams.has(t.id) ? " ⚔️" : ""}</span>${lootTag(live.loot?.[t.id])}<span class="co" title="${esc(t_("Moedas (4 para reviver na loja)"))}">🪙 ${coins}</span><span class="tk" title="${esc(t_("Abates"))}">🎯 ${kills}</span><span class="ct">${up}/${list.length}</span></div>` +
-      list.map(p => `<div class="ms-pl ${p.st}"><span>${skillIcon(s, live.skills?.[t.id]?.[p.n])}${esc(p.n)}</span><span class="pk" title="${esc(t_("Abates"))} · ${esc(t_("Kits"))}: ${p.kits}">${p.kills ? "🎯" + p.kills : ""}${p.kits && p.st !== "dead" ? " 🩹" + p.kits : ""}</span><span class="bar"><i style="width:${p.hp / MAX_HP * 100}%;background:${hpColor(p.hp)}"></i></span><b>${p.st === "down" ? "↓" : p.hp}</b></div>`).join("") + `</div>`).join(""));
+      list.map(p => `<div class="ms-pl ${p.st}"><span>${skillIcons(s, live.skills?.[t.id]?.[p.n])}${esc(p.n)}</span><span class="pk" title="${esc(t_("Abates"))} · ${esc(t_("Kits"))}: ${p.kits}">${p.kills ? "🎯" + p.kills : ""}${p.kits && p.st !== "dead" ? " 🩹" + p.kits : ""}</span><span class="bar"><i style="width:${p.hp / MAX_HP * 100}%;background:${hpColor(p.hp)}"></i></span><b>${p.st === "down" ? "↓" : p.hp}</b></div>`).join("") + `</div>`).join(""));
   }
   // moedas: começa com o nível do loot, +1 por derrubada, -4 por revive (mesma conta do servidor)
   const REVIVE_COST = 4; const KILL_COINS = 2; // cada abate confirmado dá 2 moedas (igual ao servidor)
   // moedas pegas no chão até agora, menos 4 por revive (mesma conta do servidor)
-  // Habilidades: ícone na lista e escolha (uma por titular, sem repetir) na escolha de queda.
+  // Habilidades: 1 ativa (foto do personagem) e 1 passiva (ícone) por titular; escolha na escolha de queda.
   const skillDef = (s, id) => (s.ch?.skillDefs || []).find(x => x.id === id);
-  const skillIcon = (s, id) => { const d = skillDef(s, id); return d ? `<i class="sk" title="${esc(d.n + ": " + t_(d.d))}">${d.i}</i>` : ""; };
+  const skillIcon = (s, id) => { const d = skillDef(s, id); if (!d) return ""; const tip = esc(d.n + ": " + t_(d.d)); return d.img ? `<img class="sk" src="${d.img}" alt="${esc(d.n)}" title="${tip}">` : `<i class="sk" title="${tip}">${d.i}</i>`; };
+  const skillIcons = (s, x) => x ? skillIcon(s, x.a) + skillIcon(s, x.p) : "";
   function skillPicker(s, t, picking) {
     const mine = s.ch?.skills, defs = s.ch?.skillDefs; if (!mine || !defs) return "";
-    return `<div class="ms-skills">${starters(t).map(p => { const cur = mine[p.n]; return `<label><span>${skillIcon(s, cur)}${esc(p.n)}</span><select data-skill-player="${esc(p.n)}" ${picking ? "" : "disabled"}>${defs.map(d => `<option value="${d.id}" ${d.id === cur ? "selected" : ""}>${d.i} ${esc(d.n)}</option>`).join("")}</select></label>`; }).join("")}<small>${esc(t_(skillDef(s, mine[starters(t)[0]?.n])?.d || ""))}</small></div>`;
+    const sel = (p, k) => `<select data-skill-player="${esc(p.n)}" data-kind="${k}" ${picking ? "" : "disabled"} aria-label="${esc(t_(k === "a" ? "Habilidade ativa" : "Habilidade passiva"))} · ${esc(p.n)}">${defs.filter(d => d.k === k).map(d => `<option value="${d.id}" ${d.id === mine[p.n]?.[k] ? "selected" : ""}>${d.i ? d.i + " " : ""}${esc(d.n)}</option>`).join("")}</select>`;
+    return `<div class="ms-skills"><div class="hd"><span></span><span>${esc(t_("Ativa"))}</span><span>${esc(t_("Passiva"))}</span></div>${starters(t).map(p => `<label><span>${skillIcons(s, mine[p.n])}${esc(p.n)}</span>${sel(p, "a")}${sel(p, "p")}</label>`).join("")}<small></small></div>`;
   }
   document.addEventListener("change", e => { const sel = e.target.closest?.("select[data-skill-player]"); if (sel) socket.emit("skill", { player: sel.dataset.skillPlayer, skill: sel.value }); });
-  document.addEventListener("focusin", e => { const sel = e.target.closest?.("select[data-skill-player]"); const box = sel?.closest(".ms-skills"); if (box) box.querySelector("small").textContent = t_(skillDef(state(), sel.value)?.d || ""); });
+  document.addEventListener("focusin", e => { const sel = e.target.closest?.("select[data-skill-player]"); const box = sel?.closest(".ms-skills"); const d = sel && skillDef(state(), sel.value); if (box && d) box.querySelector("small").textContent = d.n + ": " + t_(d.d); });
   function coinsAt(live, team, due) {
     let n = (live.pickups || []).filter(([i, t]) => t === team && i <= due).length;
     for (let i = 0; i < due; i++) { const e = live.ev[i]; if (e.t === "revive" && e.team === team && !e.skill) n -= e.cost ?? REVIVE_COST; if (e.t === "out" && e.team !== team) n += KILL_COINS * (e.credits || []).filter(id => id === team).length; }
