@@ -221,7 +221,7 @@ function view(r, m) {
     };
     o.offers = r.offers.map(f => ({ id: f.id, from: f.from, to: f.to, give: find(f.from, f.gid), want: find(f.to, f.wid) })).filter(f => (f.from == m.tid || f.to == m.tid) && f.give && f.want);
   }
-  if (r.st == "champ") { const c = r.ch; o.ch = { mode: c.mode || "4v4", q: c.q, auto: c.auto, fmt: c.fmt, gr: c.gr, T: c.T, hist: c.hist, last: c.last, S: c.S.map(s => s.n), si: c.si, champ: c.si >= c.S.length ? champion(r) : null, busy: c.busy, live:c.live?{...c.live,elapsed:Date.now()-c.live.start}:null, drops: c.drops || {}, rots: m.tid != null && c.rots?.[m.tid] ? { [m.tid]: c.rots[m.tid] } : {}, rotCount: Object.fromEntries(Object.entries(c.rots || {}).map(([id, l]) => [id, l?.length || 0])), /* rota: só o técnico do time vê a dele; os outros veem só quantos pontos */ ready: c.ready || {}, pick: c.pick ? { left: Math.max(0, c.pick.until - Date.now()) } : null, nextMap: c.mode === "br" && c.si < c.S.length ? mapFor(c.si + 1) : null, nextZone: c.mode === "br" && c.si < c.S.length && !c.live ? zoneFor(c) : null, nextStores: c.mode === "br" && c.si < c.S.length ? STORES[mapFor(c.si + 1)] || [] : [], nextCoins: c.mode === "br" && c.si < c.S.length ? COINS[mapFor(c.si + 1)] || [] : [], nextBarr: c.mode === "br" && c.si < c.S.length ? BARRACKS[mapFor(c.si + 1)] || [] : [], nextHearts: c.mode === "br" && c.si < c.S.length ? HEARTS[mapFor(c.si + 1)] || [] : [] }; if (o.ch.champ != null) o.ch.mvp = mvpRanking(c); }
+  if (r.st == "champ") { const c = r.ch; o.ch = { mode: c.mode || "4v4", q: c.q, auto: c.auto, speed: c.speed || 4, fmt: c.fmt, gr: c.gr, T: c.T, hist: c.hist, last: c.last, S: c.S.map(s => s.n), si: c.si, champ: c.si >= c.S.length ? champion(r) : null, busy: c.busy, live:c.live?{...c.live,elapsed:Date.now()-c.live.start}:null, drops: c.drops || {}, rots: m.tid != null && c.rots?.[m.tid] ? { [m.tid]: c.rots[m.tid] } : {}, rotCount: Object.fromEntries(Object.entries(c.rots || {}).map(([id, l]) => [id, l?.length || 0])), /* rota: só o técnico do time vê a dele; os outros veem só quantos pontos */ ready: c.ready || {}, pick: c.pick ? { left: Math.max(0, c.pick.until - Date.now()) } : null, nextMap: c.mode === "br" && c.si < c.S.length ? mapFor(c.si + 1) : null, nextZone: c.mode === "br" && c.si < c.S.length && !c.live ? zoneFor(c) : null, nextStores: c.mode === "br" && c.si < c.S.length ? STORES[mapFor(c.si + 1)] || [] : [], nextCoins: c.mode === "br" && c.si < c.S.length ? COINS[mapFor(c.si + 1)] || [] : [], nextBarr: c.mode === "br" && c.si < c.S.length ? BARRACKS[mapFor(c.si + 1)] || [] : [], nextHearts: c.mode === "br" && c.si < c.S.length ? HEARTS[mapFor(c.si + 1)] || [] : [] }; if (o.ch.champ != null) o.ch.mvp = mvpRanking(c); }
   return o;
 }
 function chatAdd(r, entry) { r.chat = [...(r.chat || []), {...entry, time: Date.now()}].slice(-80); }
@@ -837,6 +837,21 @@ function pickDone(r, c) {
   const humans = r.teams.filter(t => t.sid);
   if (humans.length && humans.every(t => c.drops?.[t.id] && c.ready?.[t.id])) endPick(r, c);
 }
+// Velocidade do mapa da queda: 4x (975 ms por lance) ou 6x (650 ms), mesmo tempo de jogo por lance.
+const brMs = c => c.speed === 6 ? 650 : 975;
+// Muda a velocidade (4x ou 6x); vale na hora, até no meio da queda: mantém os lances já mostrados e reagenda o fim.
+function setSpeed(r, v) {
+  if (r.st != "champ" || (v !== 4 && v !== 6)) return false;
+  const c = r.ch; if (c.mode !== "br" || (c.speed || 4) === v) return false;
+  c.speed = v;
+  const live = c.live;
+  if (live && c.liveDone) {
+    const now = Date.now(), ms = brMs(c), done = (now - live.start) / live.ms; // lances já mostrados
+    live.start = now - done * ms; live.ms = ms;
+    clearTimeout(c.liveTimer); c.liveTimer = setTimeout(c.liveDone, Math.max(0, live.ev.length * ms + 3000 - (now - live.start)));
+  }
+  return true;
+}
 function runPlay(r) {
   const c = r.ch; if (c.busy || c.si >= c.S.length) return; c.busy = 1;
   const priorKills=new Map([...c.mvp].map(([id,p])=>[id,p.kills]));
@@ -849,10 +864,10 @@ function runPlay(r) {
     if (x.t) { c.T[a].mw+=q.wa; c.T[a].ml+=q.wb; c.T[b].mw+=q.wb; c.T[b].ml+=q.wa; c.T[a].rw += q.ta; c.T[a].rl += q.tb; c.T[b].rw += q.tb; c.T[b].rl += q.ta; c.T[w].p += 3; c.T[w].sw++; c.T[l].sl++; }
     ev.push({ t: "s", a, b, wa: q.wa, wb: q.wb, gs: q.gs, bo: x.bo });
   });
-  const ms = br ? 975 : 650; // mapa um pouco mais lento (4x no relógio da partida)
+  const ms = br ? brMs(c) : 650; // mapa: 4x ou 6x no relógio da partida (o anfitrião escolhe)
   c.live={n:s.n,map:result.map,drops:result.drops,rots:result.rots,zone:result.zone,stores:result.stores,loot:result.loot,coins:result.coins,pickups:result.pickups,barr:result.barr,barrPicks:result.barrPicks,hearts:result.hearts,ev,ms,start:Date.now()}; push(r);
   io.to(r.code).emit("feed", { n: s.n, ev, ms });
-  setTimeout(() => {
+  const finish = () => {
     if (!rooms[r.code] || r.ch != c) return;
     if (c.last) c.hist.unshift({ ...c.last, ev: br ? roundHighlights(c.last.ev) : c.last.ev });
     c.live=null; c.last = { n: s.n, ...result }; c.si++; c.busy = 0;
@@ -860,7 +875,8 @@ function runPlay(r) {
     try { recordResults(r,priorKills,result); } catch(error){console.error("Falha ao salvar ranking",error.message)}
     push(r);
     if (c.auto && c.si < c.S.length) c.nextTimer = setTimeout(() => { if (r.ch === c && c.auto) play(r); }, 15000);
-  }, ev.length * ms + 3000);
+  };
+  c.liveDone = finish; c.liveTimer = setTimeout(finish, ev.length * ms + 3000);
 }
 
 // ---------- conexões ----------
@@ -1195,6 +1211,7 @@ io.on("connection", s => {
     r.ch = mode == "br" ? mkBR(r, fmt, Number.isInteger(+q) && +q>=1 && +q<=24 ? +q : 6) : mkChamp(r, fmt); r.st = "champ"; push(r);
   });
   s.on("play", () => { const r = host(); if (r && r.st == "champ") play(r); });
+  s.on("speed", v => { const r = host(); if (r && setSpeed(r, v)) push(r); }); // anfitrião muda a velocidade do mapa
   s.on("drop", spot => {
     const x = ctx(); if (!x || !spot || typeof spot !== "object") return;
     const { r, m } = x, c = r.ch;

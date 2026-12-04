@@ -15,7 +15,7 @@
 (function () {
   "use strict";
 
-  const SPEED = 4;          // relógio da partida em 4x
+  const speedOf = s => s?.ch?.speed === 6 ? 6 : 4; // relógio da partida em 4x ou 6x (o anfitrião escolhe)
   const MAX_HP = 200;
   const CALL_RADIUS = 9;    // igual ao servidor
   const MAX_TEAMS = 12;
@@ -46,12 +46,12 @@
   style.textContent = `
 #ftMapstream{padding:0;overflow:hidden;background:#0a0c14;border-color:rgba(255,255,255,.1)}
 .ms-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid rgba(255,255,255,.08);font-size:11px;font-weight:800;color:rgba(255,255,255,.8);letter-spacing:.04em}
-.ms-head .live{color:#34d399}.ms-head .plan{color:#fbbf24}
+.ms-head .live{color:#34d399}.ms-speed{display:inline-flex;gap:3px;margin-left:auto;align-items:center}.ms-speed button{padding:2px 8px;font-size:11px;font-weight:800;border-radius:6px;background:#1a2233;color:#cbd5e1;border:1px solid #334155;cursor:pointer}.ms-speed button[aria-pressed="true"]{background:#34d399;color:#04130c;border-color:#34d399}.ms-speed b{color:#34d399}.ms-head .plan{color:#fbbf24}
 .ms-row{display:flex;flex-wrap:wrap}
 .ms-side{flex:1 1 110px;min-width:100px;padding:10px;border-right:1px solid rgba(255,255,255,.08);color:#fff;display:flex;flex-direction:column;gap:6px}
 .ms-side .k{font-size:10px;font-weight:800;color:#38bdf8}.ms-side .v{font-size:22px;font-weight:900;font-variant-numeric:tabular-nums}.ms-side small{color:rgba(255,255,255,.5);font-size:10px}
 .ms-map{flex:3 1 300px;min-width:260px;align-self:flex-start;position:relative;container-type:inline-size;aspect-ratio:1/1;overflow:hidden;background:#05060a;user-select:none}
-.ms-world{position:absolute;inset:0;transform-origin:0 0;transition:transform 1s linear}.ms-world .ms-p,.ms-world .ms-store,.ms-world .ms-drop{scale:var(--inv,1);transform-origin:0 0}.ms-world .ms-coin{scale:var(--inv,1);transform-origin:3.5px 3.5px}.ms-world .ms-mark{scale:var(--inv,1);transform-origin:0 0}
+.ms-world{position:absolute;left:0;top:0;width:100%;height:100%;transition:left 1s linear,top 1s linear,width 1s linear,height 1s linear}.ms-world .ms-p,.ms-world .ms-store,.ms-world .ms-drop{scale:var(--inv,1);transform-origin:0 0}.ms-world .ms-coin{scale:var(--inv,1);transform-origin:3.5px 3.5px}.ms-world .ms-mark{scale:var(--inv,1);transform-origin:0 0}
 .ms-world>img.bg,.ms-map>img.bg{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:fill;opacity:.88;pointer-events:none}
 .ms-map.pick{cursor:crosshair}
 .ms-stores{position:absolute;inset:0;pointer-events:none;z-index:1}
@@ -128,7 +128,7 @@
     mode = newMode + "|" + mapId;
     dots = new Map(); drawn = {};
     section.innerHTML = `
-      <div class="ms-head"><span>MAPSTREAM 2D · Leilão FFWS · ${esc(MAP_LABEL[mapId] || mapId)}</span><span class="${newMode === "live" ? "live" : "plan"}">${newMode === "live" ? "● " + esc(t_("PARTIDA SIMULADA")) + " · " + SPEED + "x" : "● " + esc(t_("ESCOLHA DE QUEDA"))}</span></div>
+      <div class="ms-head"><span>MAPSTREAM 2D · Leilão FFWS · ${esc(MAP_LABEL[mapId] || mapId)}</span><span class="ms-speed"></span><span class="${newMode === "live" ? "live" : "plan"}">${newMode === "live" ? "● " + esc(t_("PARTIDA SIMULADA")) : "● " + esc(t_("ESCOLHA DE QUEDA"))}</span></div>
       <div class="ms-row">
         <div class="ms-side"></div>
         <div class="ms-map"><div class="ms-world"><img class="bg" alt="" src="${MAP_IMAGES[mapId] || MAP_IMAGES.bermuda}"><div class="ms-coins"></div><div class="ms-marks"></div><div class="ms-stores"></div><div class="ms-zone" hidden></div><svg class="ms-svg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg><div class="ms-layer"></div></div><div class="ms-ticker"></div><div class="ms-banner" hidden></div><div class="ms-elim" hidden></div></div>
@@ -138,7 +138,7 @@
     view = {
       side: section.querySelector(".ms-side"), map: section.querySelector(".ms-map"), world: section.querySelector(".ms-world"), zone: section.querySelector(".ms-zone"),
       svg: section.querySelector(".ms-svg"), layer: section.querySelector(".ms-layer"), ticker: section.querySelector(".ms-ticker"),
-      banner: section.querySelector(".ms-banner"), stores: section.querySelector(".ms-stores"), marks: section.querySelector(".ms-marks"), coins: section.querySelector(".ms-coins"), elim: section.querySelector(".ms-elim"), teams: section.querySelector(".ms-teams"), help: section.querySelector(".ms-help")
+      banner: section.querySelector(".ms-banner"), stores: section.querySelector(".ms-stores"), speed: section.querySelector(".ms-speed"), marks: section.querySelector(".ms-marks"), coins: section.querySelector(".ms-coins"), elim: section.querySelector(".ms-elim"), teams: section.querySelector(".ms-teams"), help: section.querySelector(".ms-help")
     };
     view.map.addEventListener("click", onMapClick);
     view.help.addEventListener("click", e => {
@@ -196,17 +196,23 @@
     }));
     return out;
   }
+  function drawSpeed(s) {
+    const v = speedOf(s), html = s.host ? `<span>⏩</span>${[4, 6].map(x => `<button type="button" data-speed="${x}" aria-pressed="${x === v}" title="${esc(t_("Velocidade do mapa"))}">${x}x</button>`).join("")}` : `<b>⏩ ${v}x</b>`;
+    setHTML(view.speed, "speed", html);
+  }
+  document.addEventListener("click", e => { const b = e.target.closest?.(".ms-speed [data-speed]"); if (b) socket.emit("speed", +b.dataset.speed); });
   function renderPlan(s) {
+    drawSpeed(s);
     const c = s.ch, teams = s.teams || [], drops = c.drops || {}, rots = c.rots || {};
     const pairs = clashes(teams, drops), hot = new Set(pairs.flat().map(t => t.id));
     const picking = canPick(s), left = pickRemaining(c), myDrop = drops[s.me];
     if (!c.pick) pickMode = "drop"; else if (myDrop && pickMode === "drop") pickMode = "rot";
     view.map.classList.toggle("pick", picking);
     view.map.classList.toggle("rot", picking && pickMode === "rot");
-    view.ticker.innerHTML = ""; view.world.style.transform = ""; view.world.style.setProperty("--inv", "1");
+    view.ticker.innerHTML = ""; Object.assign(view.world.style, { left: "0%", top: "0%", width: "100%", height: "100%" });
     // fase 1 da safe já aparece na escolha de queda (tracejada)
     view.zone.hidden = !c.nextZone; view.zone.classList.toggle("plan", !!c.nextZone);
-    if (c.nextZone) { const dia = zoneDiameter(.2); Object.assign(view.zone.style, { left: c.nextZone.x + "%", top: c.nextZone.y + "%", width: dia + "cqw", height: dia + "cqw" }); }
+    if (c.nextZone) { const dia = zoneDiameter(.2); Object.assign(view.zone.style, { left: c.nextZone.x + "%", top: c.nextZone.y + "%", width: dia + "%", height: dia + "%" }); }
     drawStores(c.nextStores);
     drawCoins(c.nextCoins, null);
     drawMarks(c.nextBarr, c.nextHearts, null, null, null);
@@ -341,6 +347,7 @@
   });
 
   function renderLive(s, live) {
+    drawSpeed(s);
     const total = live.ev.length * live.ms, elapsed = clamp(Date.now() - live.start, 0, total);
     const due = Math.min(live.ev.length, Math.floor(elapsed / live.ms));
     const progress = total ? elapsed / total : 1, ended = due >= live.ev.length;
@@ -352,11 +359,11 @@
     // safe
     view.zone.hidden = false; view.zone.classList.remove("plan");
     const zp = clamp(elapsed / live.ms / Math.max(1, teams.length * 5), 0, 1), dia = zoneDiameter(zp); // mesma conta do servidor
-    Object.assign(view.zone.style, { left: z.x + "%", top: z.y + "%", width: dia + "cqw", height: dia + "cqw" });
-    // zoom na safe quando ela fecha (depois da fase 1), sem mostrar borda fora do mapa
+    Object.assign(view.zone.style, { left: z.x + "%", top: z.y + "%", width: dia + "%", height: dia + "%" }); // % do mundo (quadrado)
+    // zoom na safe quando ela fecha (depois da fase 1), sem mostrar borda fora do mapa.
+    // O zoom muda o tamanho do mundo (não usa transform: scale), assim o mapa usa a imagem original e fica nítido.
     const zs = clamp(86 / dia, 1, 2.5), zx = clamp(50 - z.x * zs, 100 - 100 * zs, 0), zy = clamp(50 - z.y * zs, 100 - 100 * zs, 0);
-    view.world.style.transform = zs > 1 ? `translate(${zx}%, ${zy}%) scale(${zs})` : "";
-    view.world.style.setProperty("--inv", String(1 / zs));
+    Object.assign(view.world.style, { left: zx + "%", top: zy + "%", width: zs * 100 + "%", height: zs * 100 + "%" });
 
     // lojas e revive na loja
     drawStores(live.stores);
@@ -457,9 +464,9 @@
     if (win) setHTML(view.banner, "banner", `🏆 ${esc(teams[win.team]?.name)} — BOOYAH!`);
 
     // lateral: relógio 6x e safe
-    const phase = Math.min(5, Math.floor(zp * 5) + 1), phaseLeft = ((phase / 5) - zp) * teams.length * 5 * live.ms * SPEED;
+    const phase = Math.min(5, Math.floor(zp * 5) + 1), phaseLeft = ((phase / 5) - zp) * teams.length * 5 * live.ms * speedOf(s);
     const aliveTeams = teams.filter(t => [...players.values()].some(p => p.team === t.id && p.st !== "dead")).length;
-    setHTML(view.side, "side", `<span class="k">${ended ? esc(t_("PARTIDA ENCERRADA")) : "SAFE " + phase + "/5"}</span><span class="v">${clock(elapsed * SPEED)}</span><small>${ended ? "" : esc(t_("Safe fecha em {0}", clock(Math.max(0, phaseLeft))))}</small>${ended ? "" : `<small>🌀 ${esc(t_("Dano da safe"))}: ${esc(t_(["nenhum", "baixo", "médio", "alto", "máximo"][phase - 1]))}</small>`}<small>${SPEED}x · ${aliveTeams} ${esc(t_("equipes vivas"))}</small>`);
+    setHTML(view.side, "side", `<span class="k">${ended ? esc(t_("PARTIDA ENCERRADA")) : "SAFE " + phase + "/5"}</span><span class="v">${clock(elapsed * speedOf(s))}</span><small>${ended ? "" : esc(t_("Safe fecha em {0}", clock(Math.max(0, phaseLeft))))}</small>${ended ? "" : `<small>🌀 ${esc(t_("Dano da safe"))}: ${esc(t_(["nenhum", "baixo", "médio", "alto", "máximo"][phase - 1]))}</small>`}<small>${SPEED}x · ${aliveTeams} ${esc(t_("equipes vivas"))}</small>`);
 
     // equipes com a vida de cada jogador
     const rows = teams.map(t => {
