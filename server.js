@@ -41,7 +41,7 @@ app.get("/api/data", (q, r) => { // fotos: public/photos/<tema>/{jogadores,coach
   r.send(catalogJson);
 });
 
-const SOB_ROUNDS = 3, SOB_PER_ROUND = 4; // Multileilão: 3 rodadas de 4 cartas
+const SOB_ROUNDS = 3, SOB_PER_ROUND = 4, SOB_MS = 15000; // Multileilão: 3 rodadas de 4 cartas ao mesmo tempo, 15 s fixos por rodada
 const MAPS = ["Bermuda", "Kalahari", "Nexterra", "Solara"], rooms = Object.create(null), MAXT = 12;
 const storeDir = process.env.FFWS_DATA_DIR || path.join(__dirname, "var");
 const storeFile = path.join(storeDir, "site.json");
@@ -115,6 +115,7 @@ function claimTeam(r, m, t) {
   t.sid = m.sid;
   t.name = m.name;
   r.cur?.pass.delete(t.id);
+  r.lots?.forEach(l => l.pass.delete(t.id));
 }
 function removeMember(r, m) {
   clearTimeout(m.grace);
@@ -223,7 +224,9 @@ function view(r, m) {
   if (r.st == "auction") {
     const c = r.cur;
     o.cur = c && { it: blind(c.it), bids:r.bidFeed, bid: c.bid, by: c.by ? c.by.id : null, left: Math.max(0, c.end - Date.now()), pass: [...c.pass] };
-    o.idx = r.idx; o.n = r.queue.length; o.sale = r.sale; o.sob = !!r.sob; if (r.sob) Object.assign(o, { sobRound: Math.max(1, Math.ceil(r.idx / SOB_PER_ROUND)), sobRounds: SOB_ROUNDS, sobPer: SOB_PER_ROUND });
+    o.idx = r.idx; o.n = r.queue.length; o.sale = r.sale; o.sob = !!r.sob; if (r.sob) Object.assign(o, { sobRound: r.round || 1, sobRounds: SOB_ROUNDS, sobPer: SOB_PER_ROUND, sales: r.sales || [] });
+    const me = r.teams[m.tid];
+    if (r.lots) Object.assign(o, { lots: r.lots.map(l => ({ i: l.i, it: blind(l.it), bid: l.bid, by: l.by ? l.by.id : null, pass: [...l.pass], room: me ? lotRoom(r, me, l) : 0 })), lotLeft: Math.max(0, r.lotEnd - Date.now()), bids: r.bidFeed });
   }
   if (r.st == "sobras") {
     o.left = r.left.map(blind);
@@ -284,6 +287,7 @@ function startAuction(r) {
 }
 function runAuction(r) { clearInterval(r.iv); r.iv = setInterval(() => tick(r), 100); next(r); }
 function next(r) {
+  if (r.sob) return nextLots(r);
   while (r.idx < r.queue.length) {
     const it = r.queue[r.idx++];
     if (r.teams.some(t => mayBid(r, t, it) && maxBid(t) >= 1)) { r.cur = { it, bid: 0, by: null, pass: new Set(), end: Date.now() + 10000 }; r.bidFeed = []; return push(r); }
@@ -326,7 +330,7 @@ function updatePoll(r, expired = false) {
   const picked = sh(queue).slice(0, SOB_ROUNDS * SOB_PER_ROUND);
   const queued = new Set(picked);
   Object.assign(r, { queue: picked, left: cards.filter(it => !queued.has(it)), pool: [],
-    idx: 0, cur: null, sale: null, tk: 0, st: "auction" });
+    idx: 0, cur: null, sale: null, tk: 0, st: "auction", round: 0, lots: null, sales: null });
   if (!queue.length) return finishRoster(r, r.teams.every(t => filled(t) === 7) ? "full" : "cards");
   return runAuction(r);
 }
@@ -342,7 +346,59 @@ function bid(r, t, a) { const c = r.cur; c.bid = a; c.by = t; c.end = Math.max(c
   if(r.bidFeed.length>50)r.bidFeed.shift();
   pushBid(r,entry); }
 const done = (r, c) => !r.teams.some(t => t != c.by && mayBid(r, t, c.it) && maxBid(t) > c.bid && !c.pass.has(t.id));
+// ---------- Multileilão: 4 cartas ao mesmo tempo, cada técnico dá lance na que quiser, 15 s fixos ----------
+function nextLots(r) {
+  const lots = [];
+  while (r.idx < r.queue.length && lots.length < SOB_PER_ROUND) {
+    const it = r.queue[r.idx++];
+    if (r.teams.some(t => mayBid(r, t, it) && maxBid(t) >= 1)) lots.push({ i: lots.length, it, bid: 0, by: null, pass: new Set() });
+    else r.left.push(it);
+  }
+  if (!lots.length) { clearInterval(r.iv); r.lots = null; return finishRoster(r, "auction"); }
+  Object.assign(r, { round: (r.round || 0) + 1, lots, lotEnd: Date.now() + SOB_MS, cur: null, bidFeed: [] });
+  push(r);
+}
+// quanto o técnico pode dar neste lote, contando o que ele já lidera nos outros (vaga e dinheiro)
+function lotRoom(r, t, l) {
+  const other = (r.lots || []).filter(x => x.by === t && x !== l), kind = l.it.k;
+  const free = kind === "p" ? 5 - t.p.length : t[kind] ? 0 : 1;
+  const swap = t.out != null && (kind === "p" ? Number.isInteger(t.out) : t.out === kind) ? 1 : 0;
+  if (other.filter(x => x.it.k === kind).length >= free + swap) return 0;
+  const missing = 7 - filled(t) - other.length;
+  return Math.max(0, t.budget - other.reduce((s, x) => s + x.bid, 0) - Math.max(0, missing - 1));
+}
+function lotBid(r, t, l, a) {
+  l.bid = a; l.by = t;
+  (r.bidFeed ||= []).push({ name: t.name, amount: a, card: l.it.n, fictional: !!l.it.fictional });
+  if (r.bidFeed.length > 50) r.bidFeed.shift();
+  push(r);
+}
+function tickLots(r) {
+  if (Math.random() < .25) { // bots: escolhem um lote e cobrem, ou passam
+    const l = R(r.lots), b = l && R(r.teams.filter(t => !t.sid && l.by !== t && !l.pass.has(t.id) && canBid(t, l.it)));
+    if (b) { const m = Math.min(Math.round(val(b, l.it) * (l.it.igl && b.iglReq ? (b.p.some(p => p.igl) ? .7 : 1.5) : 1)), lotRoom(r, b, l)); if (l.bid + 1 <= m) lotBid(r, b, l, l.bid + (l.bid + 2 <= m && Math.random() < .3 ? 2 : 1)); else l.pass.add(b.id); }
+  }
+  if (Date.now() < r.lotEnd) return;
+  const lots = r.lots; r.lots = null; r.sales = [];
+  for (const l of lots) r.sales.push(award(r, l));
+  r.sale = r.sales.at(-1);
+  push(r); r.to = setTimeout(() => next(r), 2500);
+}
+// entrega a carta ao vencedor (ou manda para as sobras); no Multileilão confere de novo vaga e dinheiro
+function award(r, c) {
+  const { it, bid: p } = c; let by = c.by;
+  if (by && (by.budget < p || !canBid(by, it))) by = null;
+  if (!by) { r.left.push(it); return { id: ++r.sid, n: it.n, to: null, p: 0 }; }
+  by.budget -= p; it.paid = p; // quanto o técnico pagou pela carta
+  let gone = null;
+  if (!elig(by, it) && swapFits(by, it)) { // troca: a carta marcada sai e volta para o leilão
+    if (it.k == "p") { gone = by.p[by.out]; by.p[by.out] = it; } else { gone = by[it.k]; by[it.k] = it; }
+    by.out = null; r.left.push(gone); // a carta trocada vai para as sobras
+  } else it.k == "p" ? by.p.push(it) : by[it.k] = it;
+  return { id: ++r.sid, n: it.n, to: by.name, p, out: gone ? gone.n : null };
+}
 function tick(r) {
+  if (r.lots) return tickLots(r);
   const c = r.cur; if (!c) return;
 
   if (Math.random() < .09) {
@@ -350,17 +406,7 @@ function tick(r) {
     if (b) { const m = Math.min(Math.round(val(b, c.it) * (c.it.igl && b.iglReq ? (b.p.some(p => p.igl) ? .7 : 1.5) : 1)), maxBid(b)); if (c.bid + 1 <= m) bid(r, b, c.bid + (c.bid + 2 <= m && Math.random() < .3 ? 2 : 1)); else { c.pass.add(b.id); pushBid(r); } }
   }
   if (c.end - Date.now() <= 0 || done(r, c)) {
-    const { it, bid: p, by } = c; r.cur = null;
-    if (by) {
-      by.budget -= p; it.paid = p; // quanto o técnico pagou pela carta
-      let gone = null;
-      if (!elig(by, it) && swapFits(by, it)) { // troca: a carta marcada sai e volta para o leilão
-        if (it.k == "p") { gone = by.p[by.out]; by.p[by.out] = it; } else { gone = by[it.k]; by[it.k] = it; }
-        by.out = null; r.left.push(gone); // a carta trocada vai para as sobras
-      } else it.k == "p" ? by.p.push(it) : by[it.k] = it;
-      r.sale = { id: ++r.sid, n: it.n, to: by.name, p, out: gone ? gone.n : null };
-    }
-    else { r.left.push(it); r.sale = { id: ++r.sid, n: it.n, to: null, p: 0 }; }
+    r.cur = null; r.sale = award(r, c);
     push(r); r.to = setTimeout(() => next(r), 1000);
   }
 }
@@ -1371,6 +1417,11 @@ io.on("connection", s => {
   const matchesCard = (r, payload) => payload?.idx === r.idx && payload?.extra === !!r.sob;
   s.on("bid", payload => {
     const x = ctx(); if (!x) return; const { r, m } = x, c = r.cur, t = r.teams[m.tid];
+    if (r.lots && payload?.lot != null) { // Multileilão: lance num dos 4 lotes da rodada
+      const l = r.lots[payload.lot], amount = Math.floor(+payload.amount);
+      if (r.st != "auction" || !l || !t || payload.round !== r.round || Date.now() >= r.lotEnd || !(amount > l.bid) || amount > lotRoom(r, t, l) || !canBid(t, l.it) || l.by == t || l.pass.has(t.id)) return;
+      return lotBid(r, t, l, amount);
+    }
     const request = payload && typeof payload === "object";
     if (request && !matchesCard(r, payload)) return;
     const amount = Math.floor(+(request ? payload.amount : payload));
@@ -1379,6 +1430,7 @@ io.on("connection", s => {
   });
   s.on("pass", payload => {
     const x = ctx(); if (!x) return; const { r, m } = x, c = r.cur, t = r.teams[m.tid];
+    if (r.lots && payload?.lot != null) { const l = r.lots[payload.lot]; if (l && t && payload.round === r.round && l.by != t && !l.pass.has(t.id)) { l.pass.add(t.id); push(r); } return; }
     if (r.st != "auction" || !c || !t || c.by == t || !mayBid(r, t, c.it) || (payload && !matchesCard(r, payload))) return;
     if (c.pass.has(t.id)) return;
     c.pass.add(t.id); pushBid(r);
