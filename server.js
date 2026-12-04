@@ -1109,6 +1109,9 @@ function pickDone(r, c) {
 }
 // Velocidade do mapa da queda: 4x (975 ms por lance) ou 6x (650 ms), mesmo tempo de jogo por lance.
 const brMs = c => c.speed === 6 ? 650 : 975;
+// End game mais lento: com poucos times vivos cada lance dura mais (mesmos pesos no mapa e no killfeed).
+const slowW = ev => { let alive = new Set(ev.filter(e => e.t === "out").map(e => e.team)).size + 1; return ev.map(e => { const w = alive <= 2 ? 2.4 : alive === 3 ? 1.8 : alive === 4 ? 1.35 : 1; if (e.t === "out") alive--; return w; }); };
+const liveUnits = live => live.w ? live.w.reduce((a, b) => a + b, 0) : live.ev.length;
 // Muda a velocidade (4x ou 6x); vale na hora, até no meio da queda: mantém os lances já mostrados e reagenda o fim.
 function setSpeed(r, v) {
   if (r.st != "champ" || (v !== 4 && v !== 6)) return false;
@@ -1118,7 +1121,7 @@ function setSpeed(r, v) {
   if (live && c.liveDone) {
     const now = Date.now(), ms = brMs(c), done = (now - live.start) / live.ms; // lances já mostrados
     live.start = now - done * ms; live.ms = ms;
-    clearTimeout(c.liveTimer); c.liveTimer = setTimeout(c.liveDone, Math.max(0, live.ev.length * ms + 3000 - (now - live.start)));
+    clearTimeout(c.liveTimer); c.liveTimer = setTimeout(c.liveDone, Math.max(0, liveUnits(live) * ms + 3000 - (now - live.start)));
   }
   return true;
 }
@@ -1140,7 +1143,7 @@ function runPlay(r) {
   });
   if (!br) { ev.forEach(e => e.at ??= 0); ev.sort((x, y) => x.at - y.at); }
   const ms = br ? brMs(c) : 650; // mapa: 4x ou 6x no relógio da partida (o anfitrião escolhe)
-  c.live={n:s.n,map:result.map,drops:result.drops,rots:result.rots,zone:result.zone,stores:result.stores,loot:result.loot,lootUps:result.lootUps,coins:result.coins,pickups:result.pickups,ground:result.ground,lootPicks:result.lootPicks,barr:result.barr,barrPicks:result.barrPicks,hearts:result.hearts,cs:br?undefined:cs,roundMs:CS_ROUND_MS,gapMs:CS_GAP_MS,ev,ms,start:Date.now()}; push(r);
+  c.live={n:s.n,map:result.map,drops:result.drops,rots:result.rots,zone:result.zone,stores:result.stores,loot:result.loot,lootUps:result.lootUps,coins:result.coins,pickups:result.pickups,ground:result.ground,lootPicks:result.lootPicks,barr:result.barr,barrPicks:result.barrPicks,hearts:result.hearts,cs:br?undefined:cs,roundMs:CS_ROUND_MS,gapMs:CS_GAP_MS,ev,ms,w:br?slowW(ev):undefined,start:Date.now()}; push(r);
   io.to(r.code).emit("feed", { n: s.n, ev, ms });
   const finish = () => {
     if (!rooms[r.code] || r.ch != c) return;
@@ -1151,7 +1154,7 @@ function runPlay(r) {
     push(r);
     if (c.auto && c.si < c.S.length) c.nextTimer = setTimeout(() => { if (r.ch === c && c.auto) play(r); }, 15000);
   };
-  c.liveDone = finish; c.liveTimer = setTimeout(finish, (br ? ev.length * ms : Math.max(0, ...ev.map(e => e.at || 0))) + 3000);
+  c.liveDone = finish; c.liveTimer = setTimeout(finish, (br ? liveUnits(c.live) * ms : Math.max(0, ...ev.map(e => e.at || 0))) + 3000);
 }
 
 // ---------- conexões ----------

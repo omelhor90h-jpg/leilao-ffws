@@ -1107,7 +1107,7 @@ function restoreFeed(){
   }
   const paint=()=>{if(liveTable)liveTable.innerHTML=roundStats({n:c.live.n,stats:[...stats].sort((a,b)=>(Number(a.rank)||0)-(Number(b.rank)||0)||b.points-a.points)})};
   paint();
-  function draw(){const el=Date.now()-c.live.start,due=c.live.ev[0]?.at!=null?c.live.ev.filter(e=>e.at<=el).length:Math.min(c.live.ev.length,Math.max(0,Math.floor(el/c.live.ms)));const changed=i<due;while(i<due){const e=c.live.ev[i++];if(e.t==="move")continue;updateRound(e);f.insertAdjacentHTML("beforeend",evH(e).replace("<p",`<p data-ev="${i-1}"`));dim(e);f.scrollTop=f.scrollHeight}if(changed)paint();if(i===c.live.ev.length)clearInterval(playbackTimer)}
+  function draw(){const el=Date.now()-c.live.start,due=c.live.ev[0]?.at!=null?c.live.ev.filter(e=>e.at<=el).length:Math.min(c.live.ev.length,Math.max(0,Math.floor(window.ffwsEvClock?ffwsEvClock(c.live,el):el/c.live.ms)));const changed=i<due;while(i<due){const e=c.live.ev[i++];if(e.t==="move")continue;updateRound(e);f.insertAdjacentHTML("beforeend",evH(e).replace("<p",`<p data-ev="${i-1}"`));dim(e);f.scrollTop=f.scrollHeight}if(changed)paint();if(i===c.live.ev.length)clearInterval(playbackTimer)}
   draw();if(i===c.live.ev.length)return;playbackTimer=setInterval(()=>{if(!f.isConnected)return clearInterval(playbackTimer);draw()},160)
 }
 socket.on("feed",()=>{if(S?.ch?.live)restoreFeed()});

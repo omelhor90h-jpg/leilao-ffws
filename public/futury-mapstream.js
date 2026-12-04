@@ -380,19 +380,23 @@
     if (section && !section.hidden) section.scrollIntoView({ behavior: "smooth", block: "nearest" });
   });
 
+  // Relógio dos lances: live.w dá o peso de cada lance (end game mais lento). Converte ms reais <-> lances.
+  const evClock = (live, el) => { const w = live.w, u = el / live.ms; if (!w) return u; let a = 0; for (let i = 0; i < w.length; i++) { if (u < a + w[i]) return i + (u - a) / w[i]; a += w[i]; } return w.length + (u - a); };
+  const evReal = (live, t) => { const w = live.w; if (!w) return t * live.ms; let a = 0, i = 0; for (; i < w.length && i + 1 <= t; i++) a += w[i]; return (a + (t - i) * (w[i] || 1)) * live.ms; };
+  window.ffwsEvClock = evClock;
   function renderLive(s, live) {
     drawSpeed(s);
-    const total = live.ev.length * live.ms, elapsed = clamp(Date.now() - live.start, 0, total);
-    const due = Math.min(live.ev.length, Math.floor(elapsed / live.ms));
-    const progress = total ? elapsed / total : 1, ended = due >= live.ev.length;
-    const { players, callTeams } = simulate(s, live, due, elapsed / live.ms);
+    const total = evReal(live, live.ev.length), elapsed = clamp(Date.now() - live.start, 0, total), tN = evClock(live, elapsed);
+    const due = Math.min(live.ev.length, Math.floor(tN));
+    const progress = live.ev.length ? tN / live.ev.length : 1, ended = due >= live.ev.length;
+    const { players, callTeams } = simulate(s, live, due, tN);
     const teams = s.teams || [], z = live.zone || { x: 50, y: 50 };
     view.map.classList.remove("pick");
     view.help.hidden = true;
 
     // safe
     view.zone.hidden = false; view.zone.classList.remove("plan");
-    const zp = clamp(elapsed / live.ms / Math.max(1, teams.length * 5), 0, 1), dia = zoneDiameter(zp, z.d); // mesma conta do servidor
+    const zp = clamp(tN / Math.max(1, teams.length * 5), 0, 1), dia = zoneDiameter(zp, z.d); // mesma conta do servidor
     const zc = zoneAt(z, zp);
     Object.assign(view.zone.style, { left: zc.x + "%", top: zc.y + "%", width: dia + "%", height: dia + "%" }); // % do mundo (quadrado)
 
@@ -400,11 +404,11 @@
     drawStores(live.stores);
     drawGround(live.ground, new Set((live.lootPicks || []).filter(([i]) => i <= due).map(([, , k]) => k)));
     drawCoins(live.coins, new Set((live.pickups || []).filter(([i]) => i <= due).map(([, , k]) => k)));
-    const { out: atStore, hot } = storeOverrides(live, elapsed / live.ms);
+    const { out: atStore, hot } = storeOverrides(live, tN);
     view.stores.querySelectorAll(".ms-store").forEach((el, i) => { const st = live.stores[i]; el.classList.toggle("hot", hot.has(st[0] + "," + st[1])); });
 
     // jogadores no mapa
-    const tNow = elapsed / live.ms, pos = new Map(), holds = new Map(), spots = new Map(teams.map((t, idx) => {
+    const tNow = tN, pos = new Map(), holds = new Map(), spots = new Map(teams.map((t, idx) => {
       const sp = teamSpot(t, idx, live, tNow, teams.length), h = heartHold(live, t.id, tNow);
       if (!h) return [t.id, sp];
       if (h.on) holds.set(t.id, h);
@@ -503,7 +507,7 @@
     let elim = null;
     for (let i = due - 1; i >= 0 && i >= due - 4; i--) {
       const e = live.ev[i];
-      if (e.t === "out" && elapsed / live.ms - (i + 1) < 3) { elim = e; break; }
+      if (e.t === "out" && tN - (i + 1) < 3) { elim = e; break; }
     }
     view.elim.hidden = !elim || ended;
     if (elim && !ended) {
@@ -515,7 +519,7 @@
     if (win) setHTML(view.banner, "banner", `🏆 ${esc(teams[win.team]?.name)} — BOOYAH!`);
 
     // lateral: relógio 6x e safe
-    const phase = Math.min(5, Math.floor(zp * 5) + 1), phaseLeft = ((phase / 5) - zp) * teams.length * 5 * live.ms * speedOf(s);
+    const phase = Math.min(5, Math.floor(zp * 5) + 1), phaseLeft = (evReal(live, phase / 5 * teams.length * 5) - elapsed) * speedOf(s);
     const aliveTeams = teams.filter(t => [...players.values()].some(p => p.team === t.id && p.st !== "dead")).length;
     setHTML(view.side, "side", `<span class="k">${ended ? esc(t_("PARTIDA ENCERRADA")) : "SAFE " + phase + "/5"}</span><span class="v">${clock(elapsed * speedOf(s))}</span><small>${ended ? "" : esc(t_("Safe fecha em {0}", clock(Math.max(0, phaseLeft))))}</small>${ended ? "" : `<small>🌀 ${esc(t_("Dano da safe"))}: ${esc(t_(["nenhum", "baixo", "médio", "alto", "máximo"][phase - 1]))}</small>`}<small>${speedOf(s)}x · ${aliveTeams} ${esc(t_("equipes vivas"))}</small>`);
 
