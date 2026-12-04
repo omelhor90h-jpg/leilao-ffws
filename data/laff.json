@@ -328,7 +328,7 @@
       "n": "LHKING",
       "team": "OUTPLAY",
       "role": "RUSHER",
-      "r": 40,
+      "r": 80,
       "photo": "/laff/photos/OUTPLAY-LHKING.png"
     },
     {
@@ -371,7 +371,7 @@
       "n": "NESQUIK7",
       "team": "LOOPS",
       "role": "RUSHER",
-      "r": 40,
+      "r": 80,
       "photo": "/laff/photos/LOOPS-NESQUIK7-2.png"
     },
     {
@@ -449,7 +449,7 @@
       "n": "MANDELAWP",
       "team": "CPT VOX ACADEMY",
       "role": "SNIPER",
-      "r": 40,
+      "r": 80,
       "photo": "/laff/photos/CPT%20VOX%20ACADEMY-MANDELAWP.png"
     },
     {
@@ -507,7 +507,7 @@
       "n": "HENRY",
       "team": "CIVIS",
       "role": "RUSHER",
-      "r": 40,
+      "r": 80,
       "photo": "/laff/photos/LAFF-HENRY.png"
     },
     {
@@ -521,7 +521,7 @@
       "n": "RYAN10!",
       "team": "CIVIS",
       "role": "RUSHER",
-      "r": 40,
+      "r": 80,
       "photo": "/laff/photos/CIVIS-RYAN10.png"
     },
     {
@@ -571,7 +571,7 @@
       "n": "MG7WP",
       "team": "VISION STCZ",
       "role": "SNIPER",
-      "r": 40,
+      "r": 80,
       "photo": "/laff/photos/VISION%20STCZ-MG7WP.png"
     },
     {
@@ -637,7 +637,7 @@
       "n": "VTR7ZZ",
       "team": "FUTURY",
       "role": "SNIPER",
-      "r": 40,
+      "r": 80,
       "photo": "/futury/VTR7ZZ.jpg"
     },
     {
@@ -768,7 +768,7 @@
       "n": "EASY",
       "team": "DUX INVICTUS",
       "role": "SNIPER",
-      "r": 40,
+      "r": 80,
       "photo": "/laff/photos/DUX%20INVICTUS-EASY.png"
     },
     {
@@ -825,7 +825,7 @@
       "n": "ACEMVP",
       "team": "TL RISE",
       "role": "RUSHER",
-      "r": 40,
+      "r": 80,
       "photo": "/laff/photos/TL%20RISE-ACEMVP.png",
       "igl": 1
     },
@@ -934,14 +934,14 @@
       "n": "LZGOD",
       "team": "ALT F4",
       "role": "SNIPER",
-      "r": 40,
+      "r": 80,
       "photo": "/laff/silhueta.png"
     },
     {
       "n": "PEDRINW",
       "team": "ALT F4",
       "role": "RUSHER",
-      "r": 40,
+      "r": 80,
       "photo": "/laff/silhueta.png"
     },
     {
