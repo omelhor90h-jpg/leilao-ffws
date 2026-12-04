@@ -2,77 +2,77 @@
   "teams": [
     {
       "n": "ANTISOCIAL TEAM",
-      "s": "ANTISOCIAL TEAM",
+      "s": "ANTI",
       "logo": "/laff/logos/ANTISOCIAL%20TEAM.png"
     },
     {
       "n": "FURY UNITED",
-      "s": "FURY UNITED",
+      "s": "FURY",
       "logo": "/laff/logos/FURY%20UNITED.png"
     },
     {
       "n": "SIX EIGHT",
-      "s": "SIX EIGHT",
+      "s": "SIX",
       "logo": "/laff/logos/SIX%20EIGHT.png"
     },
     {
       "n": "PHOENIX HAWK",
-      "s": "PHOENIX HAWK",
+      "s": "X",
       "logo": "/laff/logos/PHOENIX%20HAWK.png"
     },
     {
       "n": "KBM! FDS",
-      "s": "KBM! FDS",
+      "s": "KBM",
       "logo": "/laff/logos/KBM!%20FDS.png"
     },
     {
       "n": "OUTPLAY",
-      "s": "OUTPLAY",
+      "s": "OUT",
       "logo": "/laff/logos/OUTPLAY.png"
     },
     {
       "n": "LOOPS",
-      "s": "LOOPS",
+      "s": "LPS",
       "logo": "/laff/logos/LOOPS.png"
     },
     {
       "n": "RUSH LEOPARDOS ACADEMY",
-      "s": "RUSH LEOPARDOS ACADEMY",
+      "s": "RUSH",
       "logo": "/laff/logos/RUSH%20LEOPARDOS%20ACADEMY.png"
     },
     {
       "n": "VASCO ESPORTS",
-      "s": "VASCO ESPORTS",
+      "s": "VG",
       "logo": "/laff/logos/VASCO%20ESPORTS.png"
     },
     {
       "n": "CPT VOX ACADEMY",
-      "s": "CPT VOX ACADEMY",
+      "s": "CPT",
       "logo": "/laff/logos/CPT%20VOX%20ACADEMY.png"
     },
     {
       "n": "CIVIS",
-      "s": "CIVIS",
+      "s": "CTZ",
       "logo": "/laff/logos/CIVIS.png"
     },
     {
       "n": "A NOVA ORDEM",
-      "s": "A NOVA ORDEM",
+      "s": "NVO",
       "logo": "/laff/logos/A%20NOVA%20ORDEM.png"
     },
     {
       "n": "VISION STCZ",
-      "s": "VISION STCZ",
+      "s": "VST",
       "logo": "/laff/logos/VISION%20STCZ.png"
     },
     {
       "n": "FUTURY",
-      "s": "FUTURY",
+      "s": "FT",
       "logo": "/laff/logos/FUTURY.png"
     },
     {
       "n": "SANA ESPORTS",
-      "s": "SANA ESPORTS",
+      "s": "SANA",
       "logo": "/laff/logos/SANA%20ESPORTS.png"
     },
     {
@@ -82,32 +82,32 @@
     },
     {
       "n": "BELLIGOL",
-      "s": "BELLIGOL",
+      "s": "BL",
       "logo": "/laff/logos/BELLIGOL.png"
     },
     {
       "n": "DUX INVICTUS",
-      "s": "DUX INVICTUS",
+      "s": "DUX",
       "logo": "/laff/logos/DUX%20INVICTUS.png"
     },
     {
       "n": "TL RISE",
-      "s": "TL RISE",
+      "s": "TL",
       "logo": "/laff/logos/TL%20RISE.png"
     },
     {
       "n": "RS GAMING",
-      "s": "RS GAMING",
+      "s": "RS",
       "logo": "/laff/logos/RS%20GAMING.png"
     },
     {
       "n": "REAL SD6",
-      "s": "REAL SD6",
+      "s": "REAL",
       "logo": "/laff/logos/REAL%20SD6.png"
     },
     {
       "n": "ALT F4",
-      "s": "ALT F4",
+      "s": "AF4",
       "logo": "/laff/logos/ALT%20F4.png"
     },
     {
@@ -616,7 +616,8 @@
       "role": "RUSHER",
       "r": 80,
       "photo": "/futury/SEVEN7ZK.jpg",
-      "igl": 1
+      "igl": 1,
+      "alt": "BOMBER"
     },
     {
       "n": "PEZEFFX",
@@ -638,7 +639,8 @@
       "role": "BOMBER",
       "r": 80,
       "photo": "/futury/SANTSX11.jpg",
-      "igl": 1
+      "igl": 1,
+      "alt": "RUSHER"
     },
     {
       "n": "FXIS7",
@@ -954,7 +956,8 @@
       "team": "K9",
       "role": "RUSHER",
       "r": 80,
-      "photo": "/laff/photos/LAFF-VTN.png"
+      "photo": "/laff/photos/LAFF-VTN.png",
+      "igl": 1
     },
     {
       "n": "LUAN7",
@@ -1133,6 +1136,12 @@
       "team": "CIVIS",
       "r": 80,
       "photo": "/laff/staff/WILL.png"
+    },
+    {
+      "n": "HENRIQUE",
+      "team": "BELLIGOL",
+      "r": 80,
+      "photo": "/laff/silhueta.png"
     }
   ],
   "analysts": [
