@@ -37,7 +37,7 @@ app.get("/api/data", (q, r) => { // fotos: public/photos/<tema>/{jogadores,coach
       try { fs.readdirSync(path.join(PUB, "photos", id, dir)).forEach(f => { if (/\.(png|jpe?g|webp)$/i.test(f)) photos[id][k][nz(path.parse(f).name)] = `/photos/${id}/${dir}/${encodeURIComponent(f)}`; }); } catch {}
     }
   }
-  catalogJson = JSON.stringify({ themes: THEMES, teams: Object.fromEntries(Object.entries(DATA).map(([id, d]) => [id, d.teams])), photos, catalog: Object.fromEntries(Object.entries(DATA).map(([id,d])=>[id, [["p",d.players],["c",d.coaches],["a",d.analysts]].flatMap(([k,items])=>items.map(({n,team,role,fl,photo})=>({n,team,k,photo,role:role||(k==="c"?"COACH":"ANALISTA"),fl}))) ])) });
+  catalogJson = JSON.stringify({ themes: THEMES, teams: Object.fromEntries(Object.entries(DATA).map(([id, d]) => [id, d.teams])), photos, catalog: Object.fromEntries(Object.entries(DATA).map(([id,d])=>[id, [["p",d.players],["c",d.coaches],["a",d.analysts]].flatMap(([k,items])=>items.map(({n,team,role,fl,photo,igl})=>({n,team,k,photo,role:role||(k==="c"?"COACH":"ANALISTA"),fl,igl}))) ])) });
   r.send(catalogJson);
 });
 
@@ -463,7 +463,7 @@ const csKind = w => CS_SNIPER.test(w) ? "sniper" : CS_SHOTGUN.test(w) ? "shotgun
 function csBuy(map, pl, budget, role, sniperTaken) {
   const shop = (CS_SHOP[map] || CS_SHOP.Bermuda).map(w => csWeapon(map, w));
   const fits = shop.filter(x => x.price <= budget && x.price > (pl.w ? csWeapon(map, pl.w).price : 0));
-  const want = role === "SUPPORT" && !sniperTaken ? "sniper" : role === "RUSHER" && Math.random() < .6 ? "shotgun" : "rifle";
+  const want = (role === "SUPPORT" || role === "SNIPER") && !sniperTaken ? "sniper" : role === "RUSHER" && Math.random() < .6 ? "shotgun" : "rifle";
   const pick = fits.filter(x => csKind(x.w) === want).at(-1) || fits.filter(x => csKind(x.w) !== "sniper").at(-1);
   if (pick) { pl.w = pick.w; pl.coins -= pick.price; }
 }

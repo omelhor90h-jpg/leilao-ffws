@@ -125,7 +125,7 @@
     {
       "n": "POLLUX",
       "team": "ANTISOCIAL TEAM",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "r": 80,
       "photo": "/laff/photos/ANTISOCIAL%20TEAM-POLLUX.png"
     },
@@ -141,7 +141,8 @@
       "team": "ANTISOCIAL TEAM",
       "role": "RUSHER",
       "r": 80,
-      "photo": "/laff/photos/ANTISOCIAL%20TEAM-FNX.png"
+      "photo": "/laff/photos/ANTISOCIAL%20TEAM-FNX.png",
+      "igl": 1
     },
     {
       "n": "BAHIA",
@@ -160,7 +161,7 @@
     {
       "n": "WPALAN",
       "team": "FURY UNITED",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "r": 80,
       "photo": "/laff/photos/FURY%20UNITED-WPALAN.png"
     },
@@ -169,7 +170,8 @@
       "team": "FURY UNITED",
       "role": "BOMBER",
       "r": 80,
-      "photo": "/laff/photos/FURY%20UNITED-ROCHA.png"
+      "photo": "/laff/photos/FURY%20UNITED-ROCHA.png",
+      "igl": 1
     },
     {
       "n": "ALINE2K",
@@ -188,21 +190,22 @@
     {
       "n": "LUCASAWP",
       "team": "FURY UNITED",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "r": 80,
       "photo": "/laff/photos/FURY%20UNITED-LUCASAWP.png"
     },
     {
       "n": "HOG.XL",
       "team": "SIX EIGHT",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "r": 80,
-      "photo": "/laff/photos/SIX%20EIGHT-HOG.XL.png"
+      "photo": "/laff/photos/SIX%20EIGHT-HOG.XL.png",
+      "igl": 1
     },
     {
       "n": "ADDY7",
       "team": "SIX EIGHT",
-      "role": "BOMBER",
+      "role": "RUSHER",
       "r": 80,
       "photo": "/laff/photos/SIX%20EIGHT-ADDY7.png"
     },
@@ -223,7 +226,7 @@
     {
       "n": "DREY22",
       "team": "SIX EIGHT",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "r": 80,
       "photo": "/laff/photos/SIX%20EIGHT-DREY22.png"
     },
@@ -237,14 +240,15 @@
     {
       "n": "CARLINWP",
       "team": "PHOENIX HAWK",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "r": 80,
-      "photo": "/laff/photos/PHOENIX%20HAWK-CARLINWP.png"
+      "photo": "/laff/photos/PHOENIX%20HAWK-CARLINWP.png",
+      "igl": 1
     },
     {
       "n": "CACHORIN7",
       "team": "PHOENIX HAWK",
-      "role": "BOMBER",
+      "role": "SNIPER",
       "r": 80,
       "photo": "/laff/photos/LAFF-CACHORIN7.png"
     },
@@ -265,9 +269,10 @@
     {
       "n": "YANN7AWP",
       "team": "KBM! FDS",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "r": 80,
-      "photo": "/laff/photos/KBM!%20FDS-YANN7AWP.png"
+      "photo": "/laff/photos/KBM!%20FDS-YANN7AWP.png",
+      "igl": 1
     },
     {
       "n": "JUCA10XL",
@@ -293,14 +298,14 @@
     {
       "n": "THEUS7AWP",
       "team": "OUTPLAY",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "r": 80,
       "photo": "/laff/photos/OUTPLAY-THEUS7AWP.png"
     },
     {
       "n": "JPX7",
       "team": "OUTPLAY",
-      "role": "BOMBER",
+      "role": "RUSHER",
       "r": 80,
       "photo": "/laff/photos/OUTPLAY-JPX7.png"
     },
@@ -309,7 +314,8 @@
       "team": "OUTPLAY",
       "role": "RUSHER",
       "r": 80,
-      "photo": "/laff/photos/OUTPLAY-AZY.png"
+      "photo": "/laff/photos/OUTPLAY-AZY.png",
+      "igl": 1
     },
     {
       "n": "LHKING",
@@ -328,7 +334,7 @@
     {
       "n": "PÃO7",
       "team": "LOOPS",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "r": 80,
       "photo": "/laff/photos/LOOPS-PAO7-2.png"
     },
@@ -337,7 +343,8 @@
       "team": "LOOPS",
       "role": "BOMBER",
       "r": 80,
-      "photo": "/laff/photos/LOOPS-BROTA10-2.png"
+      "photo": "/laff/photos/LOOPS-BROTA10-2.png",
+      "igl": 1
     },
     {
       "n": "VTEGA",
@@ -363,7 +370,7 @@
     {
       "n": "PTERBOT",
       "team": "RUSH LEOPARDOS ACADEMY",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "r": 80,
       "photo": "/laff/photos/LAFF-PTERBOT.png"
     },
@@ -379,7 +386,8 @@
       "team": "RUSH LEOPARDOS ACADEMY",
       "role": "RUSHER",
       "r": 80,
-      "photo": "/laff/photos/RUSH%20LEOPARDOS%20ACADEMY-JAPA.png"
+      "photo": "/laff/photos/RUSH%20LEOPARDOS%20ACADEMY-JAPA.png",
+      "igl": 1
     },
     {
       "n": "BALLA7",
@@ -391,14 +399,14 @@
     {
       "n": "NEYWP",
       "team": "VASCO ESPORTS",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "r": 80,
       "photo": "/laff/photos/LAFF-NEYWP.png"
     },
     {
       "n": "NICE69",
       "team": "VASCO ESPORTS",
-      "role": "BOMBER",
+      "role": "SNIPER",
       "r": 80,
       "photo": "/laff/photos/VASCO%20ESPORTS-NICE69.png"
     },
@@ -433,14 +441,14 @@
     {
       "n": "MANDELAWP",
       "team": "CPT VOX ACADEMY",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "r": 80,
       "photo": "/laff/photos/CPT%20VOX%20ACADEMY-MANDELAWP.png"
     },
     {
       "n": "DUVOLT",
       "team": "CPT VOX ACADEMY",
-      "role": "BOMBER",
+      "role": "RUSHER",
       "r": 80,
       "photo": "/laff/photos/LAFF-DUVOLT.png"
     },
@@ -463,12 +471,13 @@
       "team": "CPT VOX ACADEMY",
       "role": "RUSHER",
       "r": 80,
-      "photo": "/laff/photos/CPT%20VOX%20ACADEMY-2N.png"
+      "photo": "/laff/photos/CPT%20VOX%20ACADEMY-2N.png",
+      "igl": 1
     },
     {
       "n": "ZETSU",
       "team": "CIVIS",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "r": 80,
       "photo": "/laff/photos/CIVIS-ZETSU.png"
     },
@@ -477,7 +486,8 @@
       "team": "CIVIS",
       "role": "BOMBER",
       "r": 80,
-      "photo": "/laff/photos/CIVIS-GOABE.png"
+      "photo": "/laff/photos/CIVIS-GOABE.png",
+      "igl": 1
     },
     {
       "n": "MENOR7",
@@ -510,14 +520,14 @@
     {
       "n": "PROZIN",
       "team": "A NOVA ORDEM",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "r": 80,
       "photo": "/laff/photos/NVO-PROZIN-2.png"
     },
     {
       "n": "MR",
       "team": "A NOVA ORDEM",
-      "role": "BOMBER",
+      "role": "RUSHER",
       "r": 80,
       "photo": "/laff/photos/NVO-MR-2.png"
     },
@@ -538,28 +548,29 @@
     {
       "n": "FPZETE",
       "team": "A NOVA ORDEM",
-      "role": "RUSHER",
+      "role": "BOMBER",
       "r": 80,
-      "photo": "/laff/photos/NVO-FPZETE-2.png"
+      "photo": "/laff/photos/NVO-FPZETE-2.png",
+      "igl": 1
     },
     {
       "n": "SEUPAI",
       "team": "A NOVA ORDEM",
-      "role": "RUSHER",
+      "role": "SNIPER",
       "r": 80,
       "photo": "/laff/silhueta.png"
     },
     {
       "n": "MG7WP",
       "team": "VISION STCZ",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "r": 80,
       "photo": "/laff/photos/VISION%20STCZ-MG7WP.png"
     },
     {
       "n": "JVR",
       "team": "VISION STCZ",
-      "role": "BOMBER",
+      "role": "SNIPER",
       "r": 80,
       "photo": "/laff/silhueta.png"
     },
@@ -568,7 +579,8 @@
       "team": "VISION STCZ",
       "role": "RUSHER",
       "r": 80,
-      "photo": "/laff/photos/VISION%20STCZ-WILLPRODIGY.png"
+      "photo": "/laff/photos/VISION%20STCZ-WILLPRODIGY.png",
+      "igl": 1
     },
     {
       "n": "KINGZJ",
@@ -580,14 +592,14 @@
     {
       "n": "KAIO7",
       "team": "VISION STCZ",
-      "role": "RUSHER",
+      "role": "BOMBER",
       "r": 80,
       "photo": "/laff/photos/LAFF-KAIO7.png"
     },
     {
       "n": "NEXTWP7",
       "team": "FUTURY",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "r": 80,
       "photo": "/futury/NEXTWP7.png"
     },
@@ -603,7 +615,8 @@
       "team": "FUTURY",
       "role": "RUSHER",
       "r": 80,
-      "photo": "/futury/SEVEN7ZK.jpg"
+      "photo": "/futury/SEVEN7ZK.jpg",
+      "igl": 1
     },
     {
       "n": "PEZEFFX",
@@ -615,7 +628,7 @@
     {
       "n": "VTR7ZZ",
       "team": "FUTURY",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "r": 80,
       "photo": "/futury/VTR7ZZ.jpg"
     },
@@ -624,12 +637,13 @@
       "team": "FUTURY",
       "role": "BOMBER",
       "r": 80,
-      "photo": "/futury/SANTSX11.jpg"
+      "photo": "/futury/SANTSX11.jpg",
+      "igl": 1
     },
     {
       "n": "FXIS7",
       "team": "SANA ESPORTS",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "r": 80,
       "photo": "/laff/photos/SANA-FXIS7.png"
     },
@@ -638,7 +652,8 @@
       "team": "SANA ESPORTS",
       "role": "BOMBER",
       "r": 80,
-      "photo": "/laff/photos/SANA-GUIFOX.png"
+      "photo": "/laff/photos/SANA-GUIFOX.png",
+      "igl": 1
     },
     {
       "n": "DRK10",
@@ -671,14 +686,14 @@
     {
       "n": "STROX",
       "team": "TET",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "r": 80,
       "photo": "/laff/photos/TET-STROX.png"
     },
     {
       "n": "KEVEN",
       "team": "TET",
-      "role": "BOMBER",
+      "role": "RUSHER",
       "r": 80,
       "photo": "/laff/photos/TET-KEVEN.png"
     },
@@ -694,19 +709,20 @@
       "team": "TET",
       "role": "RUSHER",
       "r": 80,
-      "photo": "/laff/photos/TET-ITALO7.png"
+      "photo": "/laff/photos/TET-ITALO7.png",
+      "igl": 1
     },
     {
       "n": "GN7",
       "team": "TET",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "r": 80,
       "photo": "/laff/photos/TET-GN7.png"
     },
     {
       "n": "WZK",
       "team": "BELLIGOL",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "r": 80,
       "photo": "/laff/silhueta.png"
     },
@@ -729,19 +745,20 @@
       "team": "BELLIGOL",
       "role": "RUSHER",
       "r": 80,
-      "photo": "/laff/silhueta.png"
+      "photo": "/laff/silhueta.png",
+      "igl": 1
     },
     {
       "n": "EASY",
       "team": "DUX INVICTUS",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "r": 80,
       "photo": "/laff/photos/DUX%20INVICTUS-EASY.png"
     },
     {
       "n": "JOKER7",
       "team": "DUX INVICTUS",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "r": 80,
       "photo": "/laff/photos/DUX%20INVICTUS-JOKER7.png"
     },
@@ -757,7 +774,8 @@
       "team": "DUX INVICTUS",
       "role": "RUSHER",
       "r": 80,
-      "photo": "/laff/photos/DUX%20INVICTUS-GUIFOX.png"
+      "photo": "/laff/photos/DUX%20INVICTUS-GUIFOX.png",
+      "igl": 1
     },
     {
       "n": "LOBATO",
@@ -769,14 +787,14 @@
     {
       "n": "RDZKING",
       "team": "TL RISE",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "r": 80,
       "photo": "/laff/photos/TL%20RISE-RDZKING.png"
     },
     {
       "n": "RONIZIN",
       "team": "TL RISE",
-      "role": "BOMBER",
+      "role": "RUSHER",
       "r": 80,
       "photo": "/laff/photos/TL%20RISE-RONIZIN.png"
     },
@@ -792,7 +810,8 @@
       "team": "TL RISE",
       "role": "RUSHER",
       "r": 80,
-      "photo": "/laff/photos/TL%20RISE-ACEMVP.png"
+      "photo": "/laff/photos/TL%20RISE-ACEMVP.png",
+      "igl": 1
     },
     {
       "n": "DVZIN",
@@ -804,7 +823,7 @@
     {
       "n": "DX7",
       "team": "RS GAMING",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "r": 80,
       "photo": "/laff/silhueta.png"
     },
@@ -813,7 +832,8 @@
       "team": "RS GAMING",
       "role": "BOMBER",
       "r": 80,
-      "photo": "/laff/silhueta.png"
+      "photo": "/laff/silhueta.png",
+      "igl": 1
     },
     {
       "n": "MEQTREFF",
@@ -839,7 +859,7 @@
     {
       "n": "YOKO7",
       "team": "REAL SD6",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "r": 80,
       "photo": "/laff/photos/REAL%20SD6-YOKO7.png"
     },
@@ -848,7 +868,8 @@
       "team": "REAL SD6",
       "role": "BOMBER",
       "r": 80,
-      "photo": "/laff/photos/REAL%20SD6-CHICO9.png"
+      "photo": "/laff/photos/REAL%20SD6-CHICO9.png",
+      "igl": 1
     },
     {
       "n": "BATATA",
@@ -874,28 +895,29 @@
     {
       "n": "LUAN22",
       "team": "REAL SD6",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "r": 80,
       "photo": "/laff/photos/REAL%20SD6-LUAN22.png"
     },
     {
       "n": "THEUS29",
       "team": "ALT F4",
-      "role": "SUPPORT",
+      "role": "RUSHER",
       "r": 80,
-      "photo": "/laff/silhueta.png"
+      "photo": "/laff/silhueta.png",
+      "igl": 1
     },
     {
       "n": "SILVA",
       "team": "ALT F4",
-      "role": "BOMBER",
+      "role": "RUSHER",
       "r": 80,
       "photo": "/laff/silhueta.png"
     },
     {
       "n": "LZGOD",
       "team": "ALT F4",
-      "role": "RUSHER",
+      "role": "SNIPER",
       "r": 80,
       "photo": "/laff/silhueta.png"
     },
@@ -909,7 +931,7 @@
     {
       "n": "DAV1CRX",
       "team": "ALT F4",
-      "role": "RUSHER",
+      "role": "BOMBER",
       "r": 80,
       "photo": "/laff/silhueta.png"
     },
@@ -923,14 +945,14 @@
     {
       "n": "JV7AWP",
       "team": "K9",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "r": 80,
       "photo": "/laff/photos/K9-JV7AWP.png"
     },
     {
       "n": "VTN",
       "team": "K9",
-      "role": "BOMBER",
+      "role": "RUSHER",
       "r": 80,
       "photo": "/laff/photos/LAFF-VTN.png"
     },
@@ -965,7 +987,7 @@
     {
       "n": "KAZUMA",
       "team": "MAZE",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "r": 80,
       "photo": "/laff/photos/MAZE-KAZUMA.png"
     },
@@ -974,7 +996,8 @@
       "team": "MAZE",
       "role": "BOMBER",
       "r": 80,
-      "photo": "/laff/photos/MAZE-ISOPOR21.png"
+      "photo": "/laff/photos/MAZE-ISOPOR21.png",
+      "igl": 1
     },
     {
       "n": "DENE10!",
