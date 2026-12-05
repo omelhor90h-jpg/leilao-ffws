@@ -213,12 +213,14 @@
     {
       "n": "TEAM SOLID",
       "s": "TS",
-      "logo": "/img/logos/br/team-solid.webp"
+      "logo": "/img/logos/br/team-solid.webp",
+      "logoLight": "/img/logos/br/team-solid-light.png"
     },
     {
       "n": "ALPHA7",
       "s": "A7",
-      "logo": "/img/logos/br/alpha7.webp"
+      "logo": "/img/logos/br/alpha7.webp",
+      "logoLight": "/img/logos/br/alpha7-light.png"
     },
     {
       "n": "INTZ",
@@ -1522,29 +1524,11 @@
       "photo": "/globals/coaches/LIPAO.webp"
     },
     {
-      "n": "RASHID",
-      "team": "INFINITY",
-      "r": 92,
-      "fl": "brazil"
-    },
-    {
-      "n": "MAVERICK",
-      "team": "CACM ESPORTS",
-      "r": 91,
-      "fl": "ecuador"
-    },
-    {
       "n": "SHIN",
       "team": "Team Flash",
       "r": 91,
       "photo": "/globals/coaches/SHIN.webp",
       "fl": "vietnam"
-    },
-    {
-      "n": "ALCA",
-      "team": "ESTORM DRK",
-      "r": 89,
-      "fl": "ecuador"
     },
     {
       "n": "AVG",

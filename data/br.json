@@ -58,12 +58,14 @@
     {
       "n": "TEAM SOLID",
       "s": "TS",
-      "logo": "/img/logos/br/team-solid.webp"
+      "logo": "/img/logos/br/team-solid.webp",
+      "logoLight": "/img/logos/br/team-solid-light.png"
     },
     {
       "n": "ALPHA7",
       "s": "A7",
-      "logo": "/img/logos/br/alpha7.webp"
+      "logo": "/img/logos/br/alpha7.webp",
+      "logoLight": "/img/logos/br/alpha7-light.png"
     },
     {
       "n": "INTZ",
