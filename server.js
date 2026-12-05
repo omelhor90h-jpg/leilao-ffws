@@ -1029,8 +1029,8 @@ function queda(r, c) {
       playerStats(c, rescue.t, helper).revives++;
       ev.push({ t: "revive", team: rescue.t.id, helper: helper.n, helperFictional: helper.fictional, player: player.n, playerFictional: player.fictional, store, cost, paid });
     };
-    // colado na loja com moedas: revive quase sempre (todo time que estiver na loja, não só um por lance)
-    for (const x of canSave()) { const st = storeNear(x), at = posAt(x); if (st && Math.hypot(st.x - at.x, st.y - at.y) <= STORE_CLOSE && Math.random() < STORE_CLOSE_REVIVE) revive(x, st); }
+    // colado na loja com moedas: revive quase sempre, e salva quantos der para pagar (todo time que estiver na loja, não só um por lance)
+    for (const x of canSave()) { const st = storeNear(x), at = posAt(x); if (st && Math.hypot(st.x - at.x, st.y - at.y) <= STORE_CLOSE && Math.random() < STORE_CLOSE_REVIVE) do revive(x, st); while (x.down.length && upCoins(x) >= cost); } // na loja salva todo mundo que der para pagar
     // mais longe (até STORE_REACH): um time por lance anda até a loja, com chance menor
     const far = canSave(), rescue = R(far.filter(x => x.fled).length ? far.filter(x => x.fled) : far);
     const store = rescue && storeNear(rescue);
