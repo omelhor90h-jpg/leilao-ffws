@@ -12,6 +12,7 @@ button.on{background:#f7c61a;color:#14110d;border-color:#f7c61a}
 #rec{background:#e11d48;border-color:#e11d48}
 canvas{max-height:78vh;max-width:94vw;border-radius:14px;box-shadow:0 10px 40px #000a}
 #st{opacity:.8;min-height:1.2em}
+body.embed{padding:0;height:100vh;justify-content:center;background:#0b0612;overflow:hidden}body.embed .bar,body.embed #st{display:none}body.embed canvas{max-height:100vh;max-width:100vw;border-radius:0;box-shadow:none}
 </style></head><body>
 <div class="bar">
   <button data-f="reels" class="on">Reels / Stories 9:16</button>
@@ -465,6 +466,12 @@ function loop() {
 document.fonts.load("900 40px GFF").finally(() => requestAnimationFrame(loop));
 
 const st = document.getElementById("st");
+const QS = new URLSearchParams(location.search), EMBED = QS.has("embed");
+if (EMBED) {
+  document.body.classList.add("embed"); SUB = ["en", "es", "both"].includes(QS.get("sub")) ? QS.get("sub") : "";
+  size(innerWidth > innerHeight * .9 ? "feed" : "reels"); t0 = performance.now();
+  let told = false; setInterval(() => { if (!told && (performance.now() - t0) / 1000 > DUR) { told = true; parent.postMessage({ leilaoVideo: "fim" }, "*"); } }, 500);
+}
 document.querySelectorAll("[data-f]").forEach(b => b.onclick = () => {
   if (rec) return; document.querySelectorAll("[data-f]").forEach(q => q.classList.toggle("on", q == b)); size(b.dataset.f); t0 = performance.now();
 });
@@ -477,7 +484,7 @@ document.getElementById("rec").onclick = () => {
   const types = ["video/mp4;codecs=avc1.640028", "video/mp4;codecs=avc1", "video/mp4", "video/webm;codecs=vp9", "video/webm"];
   const mime = types.find(m => MediaRecorder.isTypeSupported(m));
   const fmt = H == 1920 ? "reels" : "feed", ext = mime.startsWith("video/mp4") ? "mp4" : "webm";
-  const chunks = []; rec = new MediaRecorder(c.captureStream(30), { mimeType: mime, videoBitsPerSecond: 8e6 });
+  const chunks = []; rec = new MediaRecorder(c.captureStream(30), { mimeType: mime, videoBitsPerSecond: 16e6 });
   rec.ondataavailable = e => e.data.size && chunks.push(e.data);
   rec.onstop = () => {
     const blob = new Blob(chunks, { type: mime }); window.__lastVideo = blob;
