@@ -79,6 +79,361 @@
       "n": "P Esports",
       "s": "PE",
       "logo": "/img/logos/globals/902000044.png"
+    },
+    {
+      "n": "LOOPS",
+      "s": "LPS",
+      "logo": "/img/logos/br/loops.webp"
+    },
+    {
+      "n": "LEVIATÁN",
+      "s": "LEV",
+      "logo": "/img/logos/latam/leviatan.webp"
+    },
+    {
+      "n": "DUX INVICTUS",
+      "s": "DUX",
+      "logo": "/laff/logos/DUX%20INVICTUS.png"
+    },
+    {
+      "n": "QUISQUEYA FD",
+      "s": "QFD",
+      "logo": "/img/logos/latam/quisqueyafd.webp"
+    },
+    {
+      "n": "NOVA LEGIÓN",
+      "s": "NVL",
+      "logo": "/img/logos/latam/novalegion.webp"
+    },
+    {
+      "n": "LMG ESPORT",
+      "s": "LMG",
+      "logo": "/img/logos/latam/lmgesport.webp"
+    },
+    {
+      "n": "Bigetron by Vitality",
+      "s": "BTR",
+      "logo": "/img/logos/globals/902000047.png"
+    },
+    {
+      "n": "GOW",
+      "s": "GOW",
+      "logo": "/img/logos/globals/902000043.png"
+    },
+    {
+      "n": "Team Flash",
+      "s": "FL",
+      "logo": "/img/logos/globals/902000042.png"
+    },
+    {
+      "n": "Blue Cheese",
+      "s": "BC",
+      "logo": "/img/logos/globals/902000056.png"
+    },
+    {
+      "n": "GunDynasty",
+      "s": "GD",
+      "logo": "/img/logos/globals/902000057.png"
+    },
+    {
+      "n": "Stellar Esport",
+      "s": "STG",
+      "logo": "/img/logos/globals/902000041.png"
+    },
+    {
+      "n": "Team INF",
+      "s": "INF",
+      "logo": "/img/logos/globals/902000036.png"
+    },
+    {
+      "n": "PIRATE ESPORTS",
+      "s": "PRT",
+      "logo": "/img/logos/globals/902000037.png"
+    },
+    {
+      "n": "Total Winner Esports",
+      "s": "TW",
+      "logo": "/img/logos/globals/902000038.png"
+    },
+    {
+      "n": "Horaa Esports",
+      "s": "HORA",
+      "logo": "/img/logos/globals/902000039.png"
+    },
+    {
+      "n": "xProjekt",
+      "s": "XP",
+      "logo": "/img/logos/globals/902000040.png"
+    },
+    {
+      "n": "ParadoX Gaming",
+      "s": "PDX",
+      "logo": "/img/logos/globals/902000035.png"
+    },
+    {
+      "n": "Team Apex Gaming",
+      "s": "TAG",
+      "logo": "/img/logos/globals/902000050.png"
+    },
+    {
+      "n": "Resurrection Esports",
+      "s": "RES",
+      "logo": "/img/logos/globals/902000051.png"
+    },
+    {
+      "n": "TSG Pros",
+      "s": "TSG",
+      "logo": "/img/logos/globals/902000052.png"
+    },
+    {
+      "n": "LOUD SNICKERS",
+      "s": "LOUD",
+      "logo": "/img/logos/br/loud-snickers.webp"
+    },
+    {
+      "n": "INFLUENCE RAGE",
+      "s": "INF",
+      "logo": "/img/logos/br/influence-rage.webp"
+    },
+    {
+      "n": "CIVIS",
+      "s": "CTZ",
+      "logo": "/img/logos/br/civis.webp"
+    },
+    {
+      "n": "RISE GAMING",
+      "s": "RISE",
+      "logo": "/img/logos/br/rise-gaming.webp"
+    },
+    {
+      "n": "RUSH GAMING",
+      "s": "RUSH",
+      "logo": "/img/logos/br/rush-gaming.webp"
+    },
+    {
+      "n": "CPT VOX",
+      "s": "CPX",
+      "logo": "/img/logos/br/cpt-vox.webp"
+    },
+    {
+      "n": "SX TET",
+      "s": "SX",
+      "logo": "/img/logos/br/sx-tet-2.webp"
+    },
+    {
+      "n": "TEAM SOLID",
+      "s": "TS",
+      "logo": "/img/logos/br/team-solid.webp"
+    },
+    {
+      "n": "ALPHA7",
+      "s": "A7",
+      "logo": "/img/logos/br/alpha7.webp"
+    },
+    {
+      "n": "INTZ",
+      "s": "INTZ",
+      "logo": "/img/logos/br/intz.webp"
+    },
+    {
+      "n": "HNS ESPORT",
+      "s": "HNS",
+      "logo": "/img/logos/latam/hns.webp"
+    },
+    {
+      "n": "ROW ESPORTS",
+      "s": "ROW",
+      "logo": "/img/logos/latam/rowesports.webp"
+    },
+    {
+      "n": "ALL GLORY GAMERHOOD",
+      "s": "AGG",
+      "logo": "/img/logos/latam/allglorygamerhood.webp"
+    },
+    {
+      "n": "9Z TEAM",
+      "s": "9Z",
+      "logo": "/img/logos/latam/9zteam.webp"
+    },
+    {
+      "n": "MÍA CORP",
+      "s": "MIA",
+      "logo": "/img/logos/latam/miacorp.webp"
+    },
+    {
+      "n": "CACM ESPORTS",
+      "s": "CACM",
+      "logo": "/img/logos/latam/cacmesports.webp"
+    },
+    {
+      "n": "BLUE CHEESE",
+      "s": "BC",
+      "logo": "/img/logos/latam/bluecheese.webp"
+    },
+    {
+      "n": "ESTORM DRK",
+      "s": "ESG",
+      "logo": "/img/logos/latam/estormdrk.webp"
+    },
+    {
+      "n": "GUNDYNASTY",
+      "s": "GD",
+      "logo": "/img/logos/latam/gundynasty.webp"
+    },
+    {
+      "n": "INFINITY",
+      "s": "INF",
+      "logo": "/img/logos/latam/infinity.webp"
+    },
+    {
+      "n": "BLOODY BROTHERS",
+      "s": "BS",
+      "logo": "/img/logos/latam/bloodybrothers.webp"
+    },
+    {
+      "n": "FUEGO",
+      "s": "FUEGO",
+      "logo": "/img/logos/latam/fuego.webp"
+    },
+    {
+      "n": "CHILL ESPORTS",
+      "s": "CHL",
+      "logo": "/img/logos/latam/chillesports.webp"
+    },
+    {
+      "n": "DOCELUNAS",
+      "s": "DL",
+      "logo": "/img/logos/latam/docelunas.webp"
+    },
+    {
+      "n": "NF E-SPORT",
+      "s": "NF",
+      "logo": "/img/logos/latam/nfesport.webp"
+    },
+    {
+      "n": "LUCK SQUAD",
+      "s": "LK",
+      "logo": "/img/logos/latam/lucksquad.webp"
+    },
+    {
+      "n": "LOL ESPORTS",
+      "s": "LOL",
+      "logo": "/img/logos/latam/lolesports.webp"
+    },
+    {
+      "n": "BVS",
+      "s": "BVS",
+      "logo": "/img/logos/latam/bvs.webp"
+    },
+    {
+      "n": "NYRAX STE",
+      "s": "NX",
+      "logo": "/img/logos/latam/nyraxste.webp"
+    },
+    {
+      "n": "ANTISOCIAL TEAM",
+      "s": "ANTI",
+      "logo": "/laff/logos/ANTISOCIAL%20TEAM.png"
+    },
+    {
+      "n": "FURY UNITED",
+      "s": "FURY",
+      "logo": "/laff/logos/FURY%20UNITED.png"
+    },
+    {
+      "n": "SIX EIGHT",
+      "s": "SIX",
+      "logo": "/laff/logos/SIX%20EIGHT.png"
+    },
+    {
+      "n": "PHOENIX HAWK",
+      "s": "X",
+      "logo": "/laff/logos/PHOENIX%20HAWK.png"
+    },
+    {
+      "n": "KBM! FDS",
+      "s": "KBM",
+      "logo": "/laff/logos/KBM!%20FDS.png"
+    },
+    {
+      "n": "OUTPLAY",
+      "s": "OUT",
+      "logo": "/laff/logos/OUTPLAY.png"
+    },
+    {
+      "n": "RUSH LEOPARDOS ACADEMY",
+      "s": "RUSH",
+      "logo": "/laff/logos/RUSH%20LEOPARDOS%20ACADEMY.png"
+    },
+    {
+      "n": "VASCO ESPORTS",
+      "s": "VG",
+      "logo": "/laff/logos/VASCO%20ESPORTS.png"
+    },
+    {
+      "n": "CPT VOX ACADEMY",
+      "s": "CPT",
+      "logo": "/laff/logos/CPT%20VOX%20ACADEMY.png"
+    },
+    {
+      "n": "A NOVA ORDEM",
+      "s": "NVO",
+      "logo": "/laff/logos/A%20NOVA%20ORDEM.png"
+    },
+    {
+      "n": "VISION STCZ",
+      "s": "VST",
+      "logo": "/laff/logos/VISION%20STCZ.png"
+    },
+    {
+      "n": "FUTURY",
+      "s": "FT",
+      "logo": "/laff/logos/FUTURY.png"
+    },
+    {
+      "n": "SANA ESPORTS",
+      "s": "SANA",
+      "logo": "/laff/logos/SANA%20ESPORTS.png"
+    },
+    {
+      "n": "TET",
+      "s": "TET",
+      "logo": "/laff/logos/TET.png"
+    },
+    {
+      "n": "BELLIGOL",
+      "s": "BLG",
+      "logo": "/laff/logos/BELLIGOL.png"
+    },
+    {
+      "n": "TL RISE",
+      "s": "TL",
+      "logo": "/laff/logos/TL%20RISE.png"
+    },
+    {
+      "n": "RS GAMING",
+      "s": "RS",
+      "logo": "/laff/logos/RS%20GAMING.png"
+    },
+    {
+      "n": "REAL SD6",
+      "s": "REAL",
+      "logo": "/laff/logos/REAL%20SD6.png"
+    },
+    {
+      "n": "ALT F4",
+      "s": "AF4",
+      "logo": "/laff/logos/ALT%20F4.png"
+    },
+    {
+      "n": "K9",
+      "s": "K9",
+      "logo": "/laff/logos/K9.png"
+    },
+    {
+      "n": "MAZE",
+      "s": "MAZE",
+      "logo": "/laff/logos/MAZE.png"
     }
   ],
   "players": [
@@ -131,11 +486,12 @@
       "photo": "/photos/globals/jogadores/GIUH.png"
     },
     {
-      "n": "BUT",
+      "n": "BUTZIN",
       "team": "FLUXO W7M",
       "role": "RUSHER",
       "r": 96,
-      "fl": "brazil"
+      "fl": "brazil",
+      "photo": "/photos/globals/jogadores/BUTZIN.png"
     },
     {
       "n": "MT7",

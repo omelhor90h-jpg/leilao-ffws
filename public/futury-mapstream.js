@@ -94,6 +94,8 @@
 .ms-teams{flex:2 1 220px;min-width:200px;padding:10px;border-left:1px solid rgba(255,255,255,.08);max-height:min(70vh,640px);overflow:auto;color:#fff;display:flex;flex-direction:column;gap:8px}
 .ms-teams .hd{display:flex;justify-content:space-between;font-size:10px;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.04em}
 
+.ms-team{cursor:pointer}.ms-team:hover{background:rgba(255,255,255,.05)}.ms-team.fol{box-shadow:0 0 0 2px var(--c);background:rgba(255,255,255,.06)}.ms-team .eye{font-size:11px;opacity:0}.ms-team:hover .eye{opacity:.6}.ms-team.fol .eye{opacity:1}
+.ms-p.fol .ball{box-shadow:0 0 0 2px #fff,0 0 10px #fff}.ms-follow{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800}.ms-follow button{padding:1px 6px;font-size:11px;border-radius:5px;background:#1a2233;color:#cbd5e1;border:1px solid #334155;cursor:pointer}
 .ms-team{border:1px solid rgba(255,255,255,.08);border-left:3px solid var(--c);border-radius:6px;padding:6px 8px;background:rgba(255,255,255,.02)}
 .ms-team.out{opacity:.38}
 .ms-team .top{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800}
@@ -399,6 +401,13 @@
 
   // Kill feed ligado ao mapa: passar o mouse ou clicar numa linha do feed destaca os jogadores no mapa.
   let focus = null;
+  // Seguir um time: clique no time da lista; a câmera acompanha os vivos dele (clique de novo para parar).
+  let follow = null;
+  document.addEventListener("click", e => {
+    if (e.target.closest?.("[data-unfollow]")) { follow = null; return; }
+    const row = e.target.closest?.(".ms-team[data-follow]"); if (!row) return;
+    const id = +row.dataset.follow; follow = follow === id ? null : id;
+  });
   const focusEvent = (i, ms) => { focus = { i: +i, until: Date.now() + ms }; };
   document.addEventListener("mouseover", e => { const p = e.target.closest?.("#fd [data-ev]"); if (p) focusEvent(p.dataset.ev, 2500); });
   document.addEventListener("click", e => {
@@ -500,7 +509,13 @@
     // O zoom muda o tamanho do mundo (não usa transform: scale), assim o mapa usa a imagem original e fica nítido.
     let x0 = zc.x - dia / 2, x1 = zc.x + dia / 2, y0 = zc.y - dia / 2, y1 = zc.y + dia / 2;
     for (const [key, p] of pos) if (players.get(key)?.st !== "dead") { x0 = Math.min(x0, p.x - 5); x1 = Math.max(x1, p.x + 5); y0 = Math.min(y0, p.y - 5); y1 = Math.max(y1, p.y + 5); }
-    const want = clamp(Math.min(86 / dia, 94 / Math.max(x1 - x0, y1 - y0)), 1, 2.5), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+    let want = clamp(Math.min(86 / dia, 94 / Math.max(x1 - x0, y1 - y0)), 1, 2.5), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+    const fol = follow == null || ended ? [] : [...pos].filter(([k]) => k.startsWith(follow + "|") && players.get(k)?.st !== "dead").map(([, p]) => p);
+    if (fol.length) { // seguindo um time: centraliza nele, com zoom
+      const xs = fol.map(p => p.x), ys = fol.map(p => p.y);
+      want = clamp(70 / Math.max(26, Math.max(...xs) - Math.min(...xs) + 10, Math.max(...ys) - Math.min(...ys) + 10), 1, 2.4);
+      cx = (Math.min(...xs) + Math.max(...xs)) / 2; cy = (Math.min(...ys) + Math.max(...ys)) / 2;
+    }
     const cam = view.cam = view.cam && !ended ? view.cam : { zs: want, cx, cy }, ease = .12;
     cam.zs += (want - cam.zs) * ease; cam.cx += (cx - cam.cx) * ease; cam.cy += (cy - cam.cy) * ease;
     const zs = cam.zs, zx = clamp(50 - cam.cx * zs, 100 - 100 * zs, 0), zy = clamp(50 - cam.cy * zs, 100 - 100 * zs, 0);
@@ -512,7 +527,7 @@
     const hl = fe || lastK, hlKeys = new Map();
     if (hl?.t === "k") { hlKeys.set(hl.kt + "|" + hl.kp, "killer"); hlKeys.set(hl.vt + "|" + hl.vp, "victim"); }
     else if (hl?.t === "revive") { hlKeys.set(hl.team + "|" + hl.helper, "killer"); hlKeys.set(hl.team + "|" + hl.player, "victim"); }
-    for (const [key, el] of dots) { const k = hlKeys.get(key); el.classList.toggle("fk", k === "killer"); el.classList.toggle("fv", k === "victim"); el.classList.toggle("picked", !!fe && !!k); }
+    for (const [key, el] of dots) { el.classList.toggle("fol", follow != null && key.startsWith(follow + "|")); const k = hlKeys.get(key); el.classList.toggle("fk", k === "killer"); el.classList.toggle("fv", k === "victim"); el.classList.toggle("picked", !!fe && !!k); }
     // tiros recentes
     const shots = [];
     if (fe?.t === "k") { const a = pos.get(fe.kt + "|" + fe.kp), b = pos.get(fe.vt + "|" + fe.vp); if (a && b) shots.push(`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="#fde047" stroke-width=".9"/>`); }
@@ -563,8 +578,9 @@
       const up = list.filter(p => p.st === "alive").length, out = list.every(p => p.st === "dead");
       return { t, list, up, out, kills: list.reduce((n, p) => n + p.kills, 0), coins: coinsAt(live, t.id, due) };
     }).sort((a, b) => a.out - b.out);
-    setHTML(view.teams, "teams", `<div class="hd"><span>${esc(t_("Equipes"))}</span><span>${aliveTeams} ${esc(t_("vivas"))} · ${teams.length}</span></div>` + rows.map(({ t, list, up, out, kills, coins }) =>
-      `<div class="ms-team${out ? " out" : ""}" style="--c:${color(t.id)}"><div class="top"><span class="lg">${logo(t)}</span><span class="nm">${esc(t.name)}${callTeams.has(t.id) ? " ⚔️" : ""}</span>${lootTag(lootNow(live, t.id, due))}<span class="co" title="${esc(t_("Moedas (4 para reviver na loja)"))}">🪙 ${coins}</span><span class="tk" title="${esc(t_("Abates"))}">🎯 ${kills}</span><span class="ct">${up}/${list.length}</span></div>` +
+    const folT = follow != null ? teams.find(t => t.id === follow) : null;
+    setHTML(view.teams, "teams", `<div class="hd"><span>${esc(t_("Equipes"))}</span><span>${aliveTeams} ${esc(t_("vivas"))} · ${teams.length}</span></div>` + (folT ? `<div class="ms-follow">👁 ${esc(t_("Seguindo"))}: ${esc(folT.name)} <button type="button" data-unfollow>✕ ${esc(t_("Parar"))}</button></div>` : `<div class="ms-follow" style="opacity:.6">👁 ${esc(t_("Clique num time para seguir no mapa"))}</div>`) + rows.map(({ t, list, up, out, kills, coins }) =>
+      `<div class="ms-team${out ? " out" : ""}${t.id === follow ? " fol" : ""}" data-follow="${t.id}" title="${esc(t_(t.id === follow ? "Parar de seguir" : "Seguir este time"))}" style="--c:${color(t.id)}"><div class="top"><span class="lg">${logo(t)}</span><span class="nm">${esc(t.name)}${callTeams.has(t.id) ? " ⚔️" : ""} <span class="eye">👁</span></span>${lootTag(lootNow(live, t.id, due))}<span class="co" title="${esc(t_("Moedas (4 para reviver na loja)"))}">🪙 ${coins}</span><span class="tk" title="${esc(t_("Abates"))}">🎯 ${kills}</span><span class="ct">${up}/${list.length}</span></div>` +
       list.map(p => `<div class="ms-pl ${p.st}"><span>${esc(p.n)}</span><span class="pk" title="${esc(t_("Abates"))} · ${esc(t_("Kits"))}: ${p.kits}">${p.kills ? "🎯" + p.kills : ""}${p.kits && p.st !== "dead" ? " 🩹" + p.kits : ""}</span><span class="bar"><i style="width:${p.hp / MAX_HP * 100}%;background:${hpColor(p.hp)}"></i></span><b>${p.st === "down" ? "↓" : p.hp}</b></div>`).join("") + `</div>`).join(""));
   }
   // moedas: começa com o nível do loot, +1 por derrubada, -4 por revive (mesma conta do servidor)
