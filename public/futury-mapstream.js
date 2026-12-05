@@ -675,6 +675,8 @@
     for (const [key, el] of dots) { el.classList.toggle("fol", follow != null && key.startsWith(follow + "|")); const k = hlKeys.get(key); el.classList.toggle("fk", k === "killer"); el.classList.toggle("fv", k === "victim"); el.classList.toggle("picked", !!fe && !!k); }
     // tiros recentes
     const shots = [];
+    // borda da próxima safe (para todo mundo) enquanto a safe fecha: onde ela vai estar no fim desta fase
+    if (!ended && zp >= .2 && zp < 1.6) { const np = phaseEnd(safePhase(zp)), nc = zoneAt(z, np), nd = zoneDiameter(np, z.d); shots.push(`<circle cx="${nc.x}" cy="${nc.y}" r="${nd / 2}" fill="none" stroke="#fff" stroke-width=".4" opacity=".9"/>`); }
     if (fe?.t === "k") { const a = pos.get(fe.kt + "|" + fe.kp), b = pos.get(fe.vt + "|" + fe.vp); if (a && b) shots.push(`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="#fde047" stroke-width=".9"/>`); }
     for (let i = Math.max(0, due - 3); i < due; i++) {
       const e = live.ev[i];
@@ -693,7 +695,7 @@
       const msg = liveMsg && liveMsg.until > Date.now() ? liveMsg.text : "";
       view.help.hidden = !(ph <= RADIO_LAST || msg); // sem botão para mostrar, some
       setHTML(view.help, "help", `<span class="ms-tabs">` +
-        (ph <= RADIO_LAST ? `<button type="button" data-live="radio" ${radioNow || coins < RADIO_COST ? "disabled" : ""} title="${esc(t_("Mostra a próxima safe só para o seu time (até a 2ª safe)"))}">📻 ${esc(t_("Rádio"))} (${RADIO_COST}🪙)${radioNow ? " ✓" : ""}</button>` : "") +
+        (ph <= RADIO_LAST ? `<button type="button" data-live="radio" ${radioNow || coins < RADIO_COST ? "disabled" : ""} title="${esc(t_("Mostra a safe seguinte só para o seu time e deixa ele 20% mais forte até o fim da queda (até a 2ª safe)"))}">📻 ${esc(t_("Rádio"))} (${RADIO_COST}🪙)${radioNow ? " ✓" : ""}</button>` : "") +
         `</span> ${msg ? esc(t_(msg)) : ""}`);
     }
     view.svg.innerHTML = shots.join("");
