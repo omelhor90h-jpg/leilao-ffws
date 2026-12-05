@@ -24,7 +24,7 @@
   const KIT_HP = 75;        // cada kit cura até 75 de vida
   const KIT_CHANCE = 12;    // % de chance, a cada evento, de um jogador vivo achar um kit no chão
   const KIT_MAX = 3;        // kits que cada jogador consegue carregar
-  const MAX_ROT = 5;        // igual ao servidor: pontos de rotação por time
+  const MAX_ROT = 10;       // igual ao servidor: pontos de rotação por time
   // Imagens enviadas pelo usuário (com as lojas 🛒). As coordenadas das lojas vêm do servidor, em % da imagem.
   const MAP_IMAGES = { bermuda: "/maps/bermuda.webp?v=2", kalahari: "/maps/kalahari.webp?v=2", purgatorio: "/maps/purgatorio.webp?v=2", nexterra: "/maps/nexterra.webp?v=2", solara: "/maps/solara.webp?v=2" };
   const MAP_LABEL = { bermuda: "Bermuda", kalahari: "Kalahari", purgatorio: "Purgatório", nexterra: "Nexterra", solara: "Solara" };
@@ -248,7 +248,7 @@
     }).join(""));
     const chosen = teams.filter(t => drops[t.id]).length;
     const rc = t => (c.rotCount || {})[t.id] ?? rots[t.id]?.length ?? 0, rotated = teams.filter(t => rc(t)).length, ready = c.ready || {}, myRot = rots[s.me] || [];
-    setHTML(view.side, "side", `<span class="k">${esc(t_("PRÓXIMA QUEDA"))}</span><span class="v">${esc(MAP_LABEL[c.nextMap] || c.nextMap)}</span>${c.pick ? `<span class="k">${esc(t_("ESCOLHA"))}</span><span class="v pick-clock">${Math.ceil(left / 1000)}s</span>` : ""}<small>📍 ${esc(t_("{0} de {1} times escolheram", chosen, teams.length))}</small><small>🧭 ${esc(t_("{0} de {1} rotações", rotated, teams.length))}</small><small>${esc(t_("Quem não escolher cai em um lugar aleatório."))}</small><small>💰 ${esc(t_("Cair dentro de uma cidade (perto da loja) dá loot melhor e deixa o time mais forte."))}</small><small>🪙 ${esc(t_("Passe perto das moedas para pegar; cada abate dá 2 moedas. Reviver custa 4 moedas (6 a partir da 2ª safe) e só dá perto de uma loja (na última safe, só dentro dela)."))}</small><small>${ARSENAL} ${esc(t_("Barracão: abrir custa 8 moedas; o loot deixa o time mais forte."))} 💚 ${esc(t_("Coração: o time fica parado um tempo e levanta todos os derrubados de graça (só até a fase 3)."))}</small>${myDrop ? `<small>${esc(t_("Seu loot"))}: <b>${esc(t_(LOOT_NAMES[lootLevel(c.nextStores, myDrop)]))}</b> · 🪙 ${esc(t_("{0} moedas na bolinha", (c.nextCoins || []).filter(([x, y]) => Math.hypot(x - myDrop.x, y - myDrop.y) <= CALL_RADIUS).length))}</small>` : ""}`);
+    setHTML(view.side, "side", `<span class="k">${esc(t_("PRÓXIMA QUEDA"))}</span><span class="v">${esc(MAP_LABEL[c.nextMap] || c.nextMap)}</span>${c.pick ? `<span class="k">${esc(t_("ESCOLHA"))}</span><span class="v pick-clock">${Math.ceil(left / 1000)}s</span>` : ""}<small>📍 ${esc(t_("{0} de {1} times escolheram", chosen, teams.length))}</small><small>🧭 ${esc(t_("{0} de {1} rotações", rotated, teams.length))}</small><small>${esc(t_("Quem não escolher cai em um lugar aleatório."))}</small><small>💰 ${esc(t_("Cair dentro de uma cidade (perto da loja) dá loot melhor e deixa o time mais forte."))}</small><small>🪙 ${esc(t_("Quem pega moeda pega para o time: +2 para cada jogador. Cada abate dá 2 moedas para quem derrubou. Cada um gasta as suas; se ninguém sozinho tem o bastante, o time junta. Reviver custa 4 moedas (6 a partir da 2ª safe) e só dá perto de uma loja (na última safe, só dentro dela)."))}</small><small>${ARSENAL} ${esc(t_("Barracão: abrir custa 8 moedas; o loot deixa o time mais forte."))} 💚 ${esc(t_("Coração: o time fica parado um tempo e levanta todos os derrubados de graça (só até a fase 3)."))}</small>${myDrop ? `<small>${esc(t_("Seu loot"))}: <b>${esc(t_(LOOT_NAMES[lootLevel(c.nextStores, myDrop)]))}</b> · 🪙 ${esc(t_("{0} moedas na bolinha", (c.nextCoins || []).filter(([x, y]) => Math.hypot(x - myDrop.x, y - myDrop.y) <= CALL_RADIUS).length))}</small>` : ""}`);
     setHTML(view.teams, "teams", `<div class="hd"><span>${esc(t_("Equipes"))}</span><span>${teams.length}</span></div>` + teams.map(t =>
       `<div class="ms-team" style="--c:${color(t.id)}"><div class="top"><span class="lg">${logo(t)}</span><span class="nm">${esc(t.name)}</span>${lootTag(lootLevel(c.nextStores, drops[t.id]))}<span class="ct">${drops[t.id] ? (hot.has(t.id) ? "⚔️" : "📍") : "—"}${rc(t) ? "🧭" + rc(t) : ""}${ready[t.id] ? " ✅" : ""}</span></div></div>`).join(""));
     view.help.hidden = false;
@@ -663,21 +663,31 @@
     const rows = teams.map(t => {
       const list = starters(t).map(p => players.get(t.id + "|" + p.n)).filter(Boolean);
       const up = list.filter(p => p.st === "alive").length, out = list.every(p => p.st === "dead");
-      return { t, list, up, out, kills: list.reduce((n, p) => n + p.kills, 0), coins: coinsAt(live, t.id, due) };
+      return { t, list, up, out, kills: list.reduce((n, p) => n + p.kills, 0), ...(c => ({ coins: c.total, pc: c.per }))(coinsAt(live, t.id, due)) };
     }).sort((a, b) => a.out - b.out);
     const folT = follow != null ? teams.find(t => t.id === follow) : null;
-    setHTML(view.teams, "teams", `<div class="hd"><span>${esc(t_("Equipes"))}</span><span>${aliveTeams} ${esc(t_("vivas"))} · ${teams.length}</span></div>` + (folT ? `<div class="ms-follow">👁 ${esc(t_("Seguindo"))}: ${esc(folT.name)} <button type="button" data-unfollow>✕ ${esc(t_("Parar"))}</button></div>` : `<div class="ms-follow" style="opacity:.6">👁 ${esc(t_("Clique num time para seguir no mapa"))}</div>`) + rows.map(({ t, list, up, out, kills, coins }) =>
-      `<div class="ms-team${out ? " out" : ""}${t.id === follow ? " fol" : ""}" data-follow="${t.id}" title="${esc(t_(t.id === follow ? "Parar de seguir" : "Seguir este time"))}" style="--c:${color(t.id)}"><div class="top"><span class="lg">${logo(t)}</span><span class="nm">${esc(t.name)}${callTeams.has(t.id) ? " ⚔️" : ""} <span class="eye">👁</span></span>${lootTag(lootNow(live, t.id, due))}<span class="co" title="${esc(t_("Moedas (4 para reviver na loja)"))}">🪙 ${coins}</span><span class="tk" title="${esc(t_("Abates"))}">🎯 ${kills}</span><span class="ct">${up}/${list.length}</span></div>` +
-      list.map(p => `<div class="ms-pl ${p.st}"><span>${esc(p.n)}</span><span class="pk" title="${esc(t_("Abates"))} · ${esc(t_("Kits"))}: ${p.kits}">${p.kills ? "🎯" + p.kills : ""}${p.kits && p.st !== "dead" ? " 🩹" + p.kits : ""}</span><span class="bar"><i style="width:${p.hp / MAX_HP * 100}%;background:${hpColor(p.hp)}"></i></span><b>${p.st === "down" ? "↓" : p.hp}</b></div>`).join("") + `</div>`).join(""));
+    setHTML(view.teams, "teams", `<div class="hd"><span>${esc(t_("Equipes"))}</span><span>${aliveTeams} ${esc(t_("vivas"))} · ${teams.length}</span></div>` + (folT ? `<div class="ms-follow">👁 ${esc(t_("Seguindo"))}: ${esc(folT.name)} <button type="button" data-unfollow>✕ ${esc(t_("Parar"))}</button></div>` : `<div class="ms-follow" style="opacity:.6">👁 ${esc(t_("Clique num time para seguir no mapa"))}</div>`) + rows.map(({ t, list, up, out, kills, coins, pc }) =>
+      `<div class="ms-team${out ? " out" : ""}${t.id === follow ? " fol" : ""}" data-follow="${t.id}" title="${esc(t_(t.id === follow ? "Parar de seguir" : "Seguir este time"))}" style="--c:${color(t.id)}"><div class="top"><span class="lg">${logo(t)}</span><span class="nm">${esc(t.name)}${callTeams.has(t.id) ? " ⚔️" : ""} <span class="eye">👁</span></span>${lootTag(lootNow(live, t.id, due))}<span class="co" title="${esc(t_("Moedas do time (cada um tem as suas; juntam quando falta)"))}">🪙 ${coins}</span><span class="tk" title="${esc(t_("Abates"))}">🎯 ${kills}</span><span class="ct">${up}/${list.length}</span></div>` +
+      list.map(p => `<div class="ms-pl ${p.st}"><span>${esc(p.n)}</span><span class="pk" title="${esc(t_("Abates"))} · ${esc(t_("Kits"))}: ${p.kits}">${p.kills ? "🎯" + p.kills : ""}${p.kits && p.st !== "dead" ? " 🩹" + p.kits : ""}${pc[p.n] && p.st !== "dead" ? " 🪙" + pc[p.n] : ""}</span><span class="bar"><i style="width:${p.hp / MAX_HP * 100}%;background:${hpColor(p.hp)}"></i></span><b>${p.st === "down" ? "↓" : p.hp}</b></div>`).join("") + `</div>`).join(""));
   }
   // moedas: começa com o nível do loot, +1 por derrubada, -4 por revive (mesma conta do servidor)
   const REVIVE_COST = 4; const KILL_COINS = 2; // cada abate confirmado dá 2 moedas (igual ao servidor)
   // moedas pegas no chão até agora, menos 4 por revive (mesma conta do servidor)
   // Habilidades: 1 ativa (foto do personagem) e 1 passiva (ícone) por titular; escolha na escolha de queda.
+  // moedas de cada jogador (igual ao servidor): moeda do chão dá 2 para cada um do time, abate dá para quem derrubou,
+  // e quem gasta é quem pagou (sozinho, ou o time junto quando ninguém tinha o bastante)
   function coinsAt(live, team, due) {
-    let n = (live.pickups || []).filter(([i, t]) => t === team && i <= due).length - BARR_COST * (live.barrPicks || []).filter(([i, t]) => t === team && i <= due).length;
-    for (let i = 0; i < due; i++) { const e = live.ev[i]; if (e.t === "revive" && e.team === team) n -= e.cost ?? REVIVE_COST; if (e.t === "out" && e.team !== team) n += KILL_COINS * (e.credits || []).filter(id => id === team).length; }
-    return Math.max(0, n);
+    const per = {}, add = (k, v) => { if (k) per[k] = (per[k] || 0) + v; };
+    let n = 0; // partidas antigas (sem o nome de quem pegou): só o total do time
+    for (const [i, t, , who] of live.pickups || []) if (t === team && i <= due) { if (who) who.forEach(k => add(k, 2)); else n++; }
+    for (const [i, t, , paid] of live.barrPicks || []) if (t === team && i <= due) { if (paid) paid.forEach(([k, v]) => add(k, -v)); else n -= BARR_COST; }
+    for (let i = 0; i < due; i++) {
+      const e = live.ev[i];
+      if (e.t === "revive" && e.team === team) { if (e.paid) e.paid.forEach(([k, v]) => add(k, -v)); else n -= e.cost ?? REVIVE_COST; }
+      if (e.t === "out" && e.team !== team) (e.credits || []).forEach((id, j) => { if (id !== team) return; if (e.creditsP?.[j]) add(e.creditsP[j], KILL_COINS); else n += KILL_COINS; });
+    }
+    for (const k in per) per[k] = Math.max(0, per[k]);
+    return { total: Math.max(0, n + Object.values(per).reduce((a, b) => a + b, 0)), per };
   }
   // barracões (arsenal: 3 munições) e corações (💚); usados ficam apagados, e os corações apagam todos na fase 3
   const ARSENAL = '<svg class="ars" viewBox="0 0 24 24" aria-hidden="true">' + [6.5, 12, 17.5].map(x => `<path d="M${x - 2.1} 20V11Q${x - 2.1} 7 ${x} 4Q${x + 2.1} 7 ${x + 2.1} 11V20Z" fill="#fbbf24" stroke="#78350f" stroke-width=".7"/><rect x="${x - 2.1}" y="16.5" width="4.2" height="3.5" fill="#b45309"/>`).join("") + '</svg>';

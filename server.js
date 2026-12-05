@@ -788,6 +788,7 @@ const LOOT_PHASE = .1; // começo da queda em que os times ficam lootando onde c
 // Loot: cair dentro de uma cidade (perto da loja dela) deixa o time mais forte na queda.
 const LOOT_RINGS = [3, 5, 7, 9.5, 12.5], LOOT_BONUS = .04, LOOT_MAX = 10; // pouso: até 3% da loja = nível 5, até 5% = 4, 7% = 3, 9,5% = 2, 12,5% = 1; o resto vem durante a queda, até LOOT_MAX; +4% de força por nível
 const lootLevel = (stores, p) => { const d = Math.min(Infinity, ...stores.map(([x, y]) => Math.hypot(x - p.x, y - p.y))); const i = LOOT_RINGS.findIndex(r => d <= r); return i < 0 ? 0 : LOOT_RINGS.length - i; };
+const COIN_EACH = 2; // moeda do chão: quem pega, pega para o time todo (+2 para cada jogador vivo)
 const KILL_COINS = 2; // cada abate (confirmado quando o time derrubado é eliminado) dá moedas a quem derrubou
 const REVIVE_COST = 4; // moedas para reviver; só dá para reviver perto de uma loja (na última safe, só loja dentro dela)
 const REVIVE_COST_LATE = 6; // a partir da 2ª safe
@@ -796,7 +797,7 @@ const mapFor = n => BR_MAPS[(n - 1) % BR_MAPS.length];
 const CALL_RADIUS = 9; // em % do mapa: times que caem mais perto que isso brigam logo no pouso
 const clampPct = v => Math.min(95, Math.max(5, +v));
 const PICK_MS = 30000; // tempo para escolher queda e rotação antes de cada queda
-const MAX_ROT = 5;      // pontos de rotação por time
+const MAX_ROT = 10;     // pontos de rotação por time
 function dropsFor(r, c) {
   const drops = {}, map = mapFor(c.si + 1);
   for (const t of r.teams) {
@@ -885,7 +886,7 @@ function queda(r, c) {
     coinSpots.forEach(([x, y], i) => {
       const d = Math.hypot(x - at.x, y - at.y);
       if (taken.has(i) || d > COIN_REACH || alive.some(o => o !== team && Math.hypot(x - posAt(o).x, y - posAt(o).y) < d)) return;
-      taken.add(i); team.coins++; pickups.push([ev.length, team.t.id, i]);
+      taken.add(i); pickups.push([ev.length, team.t.id, i, gain(team, COIN_EACH)]);
     });
     // caixas de loot no chão: mesma regra das moedas; cada uma dá +1 nível (até o máximo)
     lootSpots.forEach(([x, y], i) => {
@@ -901,8 +902,8 @@ function queda(r, c) {
     const at = posAt(team);
     barrSpots.forEach(([x, y], i) => {
       const d = Math.hypot(x - at.x, y - at.y);
-      if (barrTaken.has(i) || team.coins < BARR_COST || d > BARR_REACH || alive.some(o => o !== team && o.coins >= BARR_COST && Math.hypot(x - posAt(o).x, y - posAt(o).y) < d)) return; // se outro time com moedas está mais perto, ele abre
-      barrTaken.add(i); team.coins -= BARR_COST; team.power *= 1 + BARR_BONUS; barrPicks.push([ev.length, team.t.id, i]);
+      if (barrTaken.has(i) || upCoins(team) < BARR_COST || d > BARR_REACH || alive.some(o => o !== team && upCoins(o) >= BARR_COST && Math.hypot(x - posAt(o).x, y - posAt(o).y) < d)) return; // se outro time com moedas está mais perto, ele abre
+      barrTaken.add(i); const paid = pay(team, BARR_COST); team.power *= 1 + BARR_BONUS; barrPicks.push([ev.length, team.t.id, i, paid]);
     });
   }
   // corações: revive todo mundo de uma vez, mas o time fica HEART_TIME lances parado nele
@@ -930,8 +931,20 @@ function queda(r, c) {
   const loot = Object.fromEntries(r.teams.map(t => [t.id, lootLevel(stores, drops[t.id])]));
   const alive = r.teams.map(t => ({
     t, power: str(t) * (.8 + Math.random() * .4), loot: loot[t.id], lootPh: 1,
-    up: [...t.p.slice(0, 4)], down: [], coins: 0
+    up: [...t.p.slice(0, 4)], down: [], pc: {}
   }));
+  // Moedas são de cada jogador (pc[nick]). Pegar no chão dá COIN_EACH para cada um do time (derrubado também);
+  // abate dá para quem derrubou. Para gastar, só quem está de pé: um paga sozinho se tiver o bastante,
+  // senão o time junta (o mais rico paga primeiro). Devolve quem pagou quanto, para o mapa mostrar igual.
+  function gain(team, n) { const who = [...team.up, ...team.down.map(d => d.player)].map(p => p.n); for (const k of who) team.pc[k] = (team.pc[k] || 0) + n; return who; }
+  function upCoins(team) { return team.up.reduce((n, p) => n + (team.pc[p.n] || 0), 0); }
+  function pay(team, cost, first) {
+    const has = p => team.pc[p.n] || 0, up = team.up.slice().sort((a, b) => has(b) - has(a));
+    const solo = first && has(first) >= cost ? first : up.find(p => has(p) >= cost);
+    const paid = [];
+    for (const p of solo ? [solo] : up) { if (cost <= 0) break; const v = Math.min(has(p), cost); if (!v) continue; team.pc[p.n] -= v; cost -= v; paid.push([p.n, v]); }
+    return paid;
+  }
   // Loot cresce durante a queda: cada call nova que o time visita na rotação (perto da loja) dá +1, e cada mochila do
   // chão que entra na bolinha dá +1 (em collect). Vai até o nível máximo. lootUps = [lance, time, nível] para o mapa mostrar.
   const lootUps = [], pw = team => team.power * (1 + LOOT_BONUS * team.loot);
@@ -949,7 +962,7 @@ function queda(r, c) {
   coinSpots.forEach(([x, y], i) => {
     let best = null, bd = CALL_RADIUS;
     for (const team of alive) { const d = drops[team.t.id], dd = Math.hypot(x - d.x, y - d.y); if (dd <= bd) { bd = dd; best = team; } }
-    if (best) { taken.add(i); best.coins++; pickups.push([0, best.t.id, i]); }
+    if (best) { taken.add(i); pickups.push([0, best.t.id, i, gain(best, COIN_EACH)]); }
   });
   for (const team of alive) { collect(team); lootBarracks(team); } // o que está no lugar da queda
   for (const team of alive) {
@@ -962,16 +975,16 @@ function queda(r, c) {
     const shooter = R(attacker.up);
     if (!weapons.has(shooter)) weapons.set(shooter, loadout(shooter));
     const weapon = killWeapon(shooter, weapons.get(shooter), d);
-    victim.down.push({ player, attacker: attacker.t.id, stats: playerStats(c, attacker.t, shooter) });
+    victim.down.push({ player, attacker: attacker.t.id, shooter: shooter.n, stats: playerStats(c, attacker.t, shooter) });
     ev.push({ t: "k", kLogo:attacker.t.logo, vLogo:victim.t.logo, kt: attacker.t.id, kp: shooter.n, kpFictional: shooter.fictional, vt: victim.t.id, vp: player.n, vpFictional: player.fictional, weapon, d: d == null ? undefined : Math.round(d * 10) / 10 });
     if (!victim.up.length) eliminate(victim);
   }
   function eliminate(victim) {
     const shot = victim.down.filter(d => d.attacker != null); // quem caiu para a safe não dá abate a ninguém
-    for (const down of shot) { kills[down.attacker]++; down.stats.kills++; const k = alive.find(x => x.t.id === down.attacker); if (k) k.coins += KILL_COINS; }
+    for (const down of shot) { kills[down.attacker]++; down.stats.kills++; const k = alive.find(x => x.t.id === down.attacker); if (k) k.pc[down.shooter] = (k.pc[down.shooter] || 0) + KILL_COINS; }
     pl[victim.t.id] = alive.length;
     alive.splice(alive.indexOf(victim), 1);
-    ev.push({ t: "out", team: victim.t.id, place: pl[victim.t.id], points:PTS[pl[victim.t.id]-1]||0, kills: kills[victim.t.id], credits:shot.map(d=>d.attacker) });
+    ev.push({ t: "out", team: victim.t.id, place: pl[victim.t.id], points:PTS[pl[victim.t.id]-1]||0, kills: kills[victim.t.id], credits:shot.map(d=>d.attacker), creditsP: shot.map(d => d.shooter) });
   }
   // Safe: fecha junto com o mapa (mesma conta) e derruba quem está fora dela.
   const zoneP = () => Math.min(1, ev.length / expected), zoneR = () => SAFE_DIA(zoneP(), zone.d) / 2;
@@ -1004,7 +1017,7 @@ function queda(r, c) {
     for (const team of alive) { collect(team); lootBarracks(team); lootGrow(team); }
     safeDamage(); if (alive.length < 2) break;
     hearts();
-    const canSave = alive.filter(x => !x.heart && x.coins >= reviveCost() && x.down.length && x.up.length);
+    const canSave = alive.filter(x => !x.heart && upCoins(x) >= reviveCost() && x.down.length && x.up.length);
     const rescue = R(canSave.filter(x => x.fled).length ? canSave.filter(x => x.fled) : canSave);
     const store = rescue && storeNear(rescue), cost = reviveCost();
     if (rescue) rescue.fled = false;
@@ -1013,9 +1026,9 @@ function queda(r, c) {
       const { player } = rescue.down.pop();
       const helper = R(rescue.up);
       rescue.up.push(player);
-      rescue.coins -= cost;
+      const paid = pay(rescue, cost, helper);
       playerStats(c, rescue.t, helper).revives++;
-      ev.push({ t: "revive", team: rescue.t.id, helper: helper.n, helperFictional: helper.fictional, player: player.n, playerFictional: player.fictional, store, cost });
+      ev.push({ t: "revive", team: rescue.t.id, helper: helper.n, helperFictional: helper.fictional, player: player.n, playerFictional: player.fictional, store, cost, paid });
     }
     // Escolhe quem derruba quem entre os pares que estão perto (até KILL_RANGE).
     // O time mais fraco ainda tende a cair primeiro, e o mais forte/mais perto tende a atirar.
