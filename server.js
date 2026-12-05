@@ -219,14 +219,15 @@ function swapTrade(r, a, i, b, j) {
 // ---------- o que cada pessoa enxerga ----------
 function view(r, m) {
   const hid = t => t.id !== m.tid && !!r.members.find(x => x.sid === t.sid)?.hideMoney; // cada técnico escolhe esconder o próprio saldo
-  const hide = r.cfg.hideOver, hp = (t, p) => p && { ...p, r: hide ? null : er(t, p), b: hide ? 0 : bonus(t, p) }, hs = s => s && { ...s, r: hide ? null : s.r }, blind = s => s && { ...s, r: null }, pd = (t, x) => x && (hid(t) ? { ...x, paid: undefined, ...(r.st == "auction" || r.st == "sobras" ? { r: null, b: 0 } : {}) } : x); // pd: quem esconde o saldo esconde o valor pago e, durante o leilão, o over das cartas dele; carta à venda: over só aparece depois de comprada
+  const hide = t => r.cfg.hideOver && t?.id !== m.tid; // over escondido: cada técnico ainda vê o do próprio time
+  const hp = (t, p) => p && { ...p, r: hide(t) ? null : er(t, p), b: hide(t) ? 0 : bonus(t, p) }, hs = (t, s) => s && { ...s, r: hide(t) ? null : s.r }, blind = s => s && { ...s, r: null }, pd = (t, x) => x && (hid(t) ? { ...x, paid: undefined, ...(r.st == "auction" || r.st == "sobras" ? { r: null, b: 0 } : {}) } : x); // pd: quem esconde o saldo esconde o valor pago e, durante o leilão, o over das cartas dele; carta à venda: over só aparece depois de comprada
   const leader = r.members.find(member => member.sid === r.host);
   const account = futuryAuth.identity(site, leader?.ftToken);
   const futuryTheme = !!account && (account.custom ? account.tag?.toUpperCase() === "FUTURY" : !account.profileTeams?.length);
   const o = { futuryTheme, mi: r.members.indexOf(m), code: r.code, st: r.st, host: m.sid == r.host, cfg: r.cfg, spectator: !!m.spectator, nextBudgetBonus: m.nextBudgetBonus || 0, me: m.tid ?? -1, members: r.members.map(x => ({ id: x.sid, name: x.name, hideMoney: !!x.hideMoney, futury:memberBadge(x), badges:roomBadges(x), logo: x.logo, host: x.sid == r.host, ready: !!x.ready, spectator: !!x.spectator, connected: io.sockets.sockets.has(x.sid) })) };
   if (r.st == "lobby") { o.chat = r.chat || []; return o; }
   o.chat = (r.chat || []).slice(-40);
-  o.teams = r.teams.map(t => ({ id: t.id, name: t.name, out: t.out ?? null, futury:memberBadge(r.members.find(x=>x.sid===t.sid)), badges:roomBadges(r.members.find(x=>x.sid===t.sid)), logo: t.logo, budget: hid(t) ? null : t.budget, n: filled(t), bot: !t.sid, mb: hid(t) ? null : maxBid(t), f: t.f || null, sty: styleOf(t), styPick: t.sty || null, ig: t.iglReq ? 1 : 0, form: FORMS_ON ? (({ f, fit, off, alt, noIgl }) => ({ f, fit, off, alt, noIgl }))(teamForm(t)) : null, p: t.p.map(p => pd(t, hp(t, p))), c: pd(t, hs(t.c)), a: pd(t, hs(t.a)), s: r.st == "auction" || hide ? null : +str(t).toFixed(1) }));
+  o.teams = r.teams.map(t => ({ id: t.id, name: t.name, out: t.out ?? null, futury:memberBadge(r.members.find(x=>x.sid===t.sid)), badges:roomBadges(r.members.find(x=>x.sid===t.sid)), logo: t.logo, budget: hid(t) ? null : t.budget, n: filled(t), bot: !t.sid, mb: hid(t) ? null : maxBid(t), f: t.f || null, sty: styleOf(t), styPick: t.sty || null, ig: t.iglReq ? 1 : 0, form: FORMS_ON ? (({ f, fit, off, alt, noIgl }) => ({ f, fit, off, alt, noIgl }))(teamForm(t)) : null, p: t.p.map(p => pd(t, hp(t, p))), c: pd(t, hs(t, t.c)), a: pd(t, hs(t, t.a)), s: r.st == "auction" || hide(t) ? null : +str(t).toFixed(1) }));
   if (r.st == "auction") {
     const c = r.cur;
     o.cur = c && { it: blind(c.it), bids:r.bidFeed, bid: c.bid, by: c.by ? c.by.id : null, left: Math.max(0, c.end - Date.now()), pass: [...c.pass] };
@@ -243,7 +244,7 @@ function view(r, m) {
   if (r.st == "squad") {
     const find = (id, cardId) => {
       const t = r.teams[id], item = tradeCard(t, tradeSlot(t, cardId));
-      return item?.k === "p" ? hp(t, item) : hs(item);
+      return item?.k === "p" ? hp(t, item) : hs(t, item);
     };
     o.offers = r.offers.map(f => ({ id: f.id, from: f.from, to: f.to, give: find(f.from, f.gid), want: find(f.to, f.wid) })).filter(f => (f.from == m.tid || f.to == m.tid) && f.give && f.want);
   }
