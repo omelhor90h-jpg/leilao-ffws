@@ -16,7 +16,7 @@ canvas{max-height:78vh;max-width:94vw;border-radius:14px;box-shadow:0 10px 40px 
 <div class="bar">
   <button data-f="reels" class="on">Reels / Stories 9:16</button>
   <button data-f="feed">Feed 4:5</button>
-  <button data-l="pt" class="on">PT</button><button data-l="en">EN</button><button data-l="es">ES</button>
+  <span style="opacity:.75">Legenda:</span><button data-s="" class="on">Sem</button><button data-s="en">EN</button><button data-s="es">ES</button><button data-s="both">EN + ES</button>
   <button id="play">▶ Ver de novo</button>
   <button id="rec">● Gravar e baixar MP4</button>
 </div>
@@ -327,8 +327,33 @@ function sCta(t) { // 30.5–34
   x.restore();
 }
 
+
+// legendas (o vídeo fica em PT; a legenda traduz)
+let SUB = "";
+const SUBS = [[0,3.6,"Build your dream team from competitive Free Fire. R$ 100 for each coach.","Arma tu equipo de ensueño del Free Fire competitivo. R$ 100 para cada técnico."],[3.6,8,"Step 1: create a room and share the link. Up to 12 coaches, empty spots become bots.","Paso 1: crea una sala y comparte el link. Hasta 12 técnicos, los lugares vacíos son bots."],[8,12,"Step 2: pick the tournament. Real players, each with a rating.","Paso 2: elige el torneo. Jugadores reales, cada uno con su over."],[12,18,"Step 3: bid live or skip. The highest bid wins. Sold!","Paso 3: puja en vivo o pasa. Gana quien más ofrece. ¡Vendido!"],[18,22.5,"Step 4: build your squad: 4 starters, a sub, a coach and an analyst. Pick the formation and the IGL.","Paso 4: arma tu plantel: 4 titulares, suplente, coach y analista. Elige la formación y el IGL."],[22.5,27.5,"Step 5: drop time! A live map, just like a broadcast. Coins, warehouse and radio change the game.","Paso 5: ¡hora de la caída! Mapa en vivo, como una transmisión. Monedas, galpón y radio cambian el juego."],[27.5,30.5,"Booyah! Your team takes the title.","¡Booyah! Tu equipo campeón."],[30.5,99,"Play for free with your friends. Official sponsor: FUTURY.","Juega gratis con tus amigos. Patrocinador oficial: FUTURY."]];
+function wrap(str, maxW) { const out = []; let line = ""; for (const w of str.split(" ")) { const tst = line ? line + " " + w : w; if (x.measureText(tst).width > maxW && line) { out.push(line); line = w; } else line = tst; } if (line) out.push(line); return out; }
+function subtitles(t) {
+  if (!SUB) return; const sc = SUBS.find(([a, b]) => t >= a && t < b); if (!sc) return;
+  const langs = SUB == "both" ? [2, 3] : [SUB == "en" ? 2 : 3];
+  const fz = SUB == "both" ? 32 : 38, lh = fz * 1.3, maxW = W - 160;
+  x.save(); x.font = `700 ${fz}px GFF, sans-serif`;
+  const blocks = langs.map(i => wrap(sc[i], maxW)); const nl = blocks.reduce((s, b) => s + b.length, 0) + (blocks.length - 1) * .4;
+  const bottom = H > 1500 ? H - 130 : H - 34, top = bottom - nl * lh - 28;
+  const al = clamp((t - sc[0]) / .25) * clamp((sc[1] - t) / .25); x.globalAlpha = al;
+  const bw = Math.max(...blocks.flat().map(l => x.measureText(l).width)) + 56;
+  rr(W / 2 - bw / 2, top, bw, bottom - top, 18, "rgba(0,0,0,.72)");
+  x.textAlign = "center"; x.textBaseline = "middle"; let yy = top + 14 + lh / 2;
+  blocks.forEach((b, k) => { x.fillStyle = k ? "#f7c61a" : "#ffffff"; b.forEach(l => { x.fillText(l, W / 2, yy); yy += lh; }); yy += lh * .4; });
+  x.restore();
+}
+
 function frame(t) {
-  bgLayer(t); sHook(t); sRoom(t); sTheme(t); sBid(t); sSquad(t); sDrop(t); sWin(t); sCta(t);
+  bgLayer(t);
+  // com legenda, o conteúdo encolhe um pouco para abrir espaço embaixo
+  const k = SUB ? (H > 1500 ? .9 : .8) : 1;
+  x.save(); x.translate(W / 2, H > 1500 ? 40 * (1 - k) / .1 : 0); x.scale(k, k); x.translate(-W / 2, 0);
+  sHook(t); sRoom(t); sTheme(t); sBid(t); sSquad(t); sDrop(t); sWin(t); sCta(t);
+  x.restore(); subtitles(t);
   // barra de progresso discreta
   x.fillStyle = "rgba(247,198,26,.8)"; x.fillRect(0, H - 8, W * clamp(t / DUR), 8);
 }
@@ -345,8 +370,8 @@ const st = document.getElementById("st");
 document.querySelectorAll("[data-f]").forEach(b => b.onclick = () => {
   if (rec) return; document.querySelectorAll("[data-f]").forEach(q => q.classList.toggle("on", q == b)); size(b.dataset.f); t0 = performance.now();
 });
-document.querySelectorAll("[data-l]").forEach(b => b.onclick = () => {
-  if (rec) return; document.querySelectorAll("[data-l]").forEach(q => q.classList.toggle("on", q == b)); LANG = b.dataset.l; t0 = performance.now();
+document.querySelectorAll("[data-s]").forEach(b => b.onclick = () => {
+  if (rec) return; document.querySelectorAll("[data-s]").forEach(q => q.classList.toggle("on", q == b)); SUB = b.dataset.s; t0 = performance.now();
 });
 document.getElementById("play").onclick = () => { if (!rec) t0 = performance.now(); };
 document.getElementById("rec").onclick = () => {
@@ -358,7 +383,7 @@ document.getElementById("rec").onclick = () => {
   rec.ondataavailable = e => e.data.size && chunks.push(e.data);
   rec.onstop = () => {
     const blob = new Blob(chunks, { type: mime }); window.__lastVideo = blob;
-    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `leilao-ffws-como-jogar-${fmt}-${LANG}.${ext}`; a.click();
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `leilao-ffws-como-jogar-${fmt}${SUB ? "-legenda-" + SUB : ""}.${ext}`; a.click();
     st.textContent = `Pronto: ${a.download} (${(blob.size / 1e6).toFixed(1)} MB)` + (ext == "webm" ? " — este navegador não grava MP4; use o Chrome atualizado." : "");
   };
   t0 = performance.now(); rec.start(500); st.textContent = `Gravando ${fmt} (${DUR}s)… deixe esta aba aberta e visível.`;
