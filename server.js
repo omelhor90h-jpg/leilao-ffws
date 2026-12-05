@@ -172,7 +172,7 @@ const er = (t, p) => p.r + bonus(t, p);
 // ---------- formações (os 4 titulares) ----------
 // R = rush, B = bomba, S = suporte (SUPPORT ou SNIPER). RIFLER (só carta fictícia) conta como rush.
 // Titular fora da função tira FORM_OFF da força do time; se ele improvisa naquela função (campo alt), só FORM_ALT.
-const FORMS = { "3r1b": { R: 3, B: 1 }, "3r1s": { R: 3, S: 1 }, "2r1s1b": { R: 2, S: 1, B: 1 }, "2r2s": { R: 2, S: 2 }, "1r1b2s": { R: 1, B: 1, S: 2 } };
+const FORMS = { "4r": { R: 4 }, "3r1b": { R: 3, B: 1 }, "3r1s": { R: 3, S: 1 }, "2r1s1b": { R: 2, S: 1, B: 1 }, "2r2s": { R: 2, S: 2 }, "1r1b2s": { R: 1, B: 1, S: 2 } };
 const FORM_OFF = .04, FORM_ALT = .015, FORM_NOIGL = .05; // sem IGL entre os titulares (temas com IGL)
 const roleGroup = role => role === "BOMBER" ? "B" : role === "SUPPORT" || role === "SNIPER" ? "S" : role ? "R" : null;
 function formFit(t, f) {
