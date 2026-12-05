@@ -224,7 +224,7 @@ function view(r, m) {
   const leader = r.members.find(member => member.sid === r.host);
   const account = futuryAuth.identity(site, leader?.ftToken);
   const futuryTheme = !!account && (account.custom ? account.tag?.toUpperCase() === "FUTURY" : !account.profileTeams?.length);
-  const o = { futuryTheme, mi: r.members.indexOf(m), code: r.code, st: r.st, host: m.sid == r.host, cfg: r.cfg, spectator: !!m.spectator, nextBudgetBonus: m.nextBudgetBonus || 0, me: m.tid ?? -1, members: r.members.map(x => ({ id: x.sid, name: x.name, hideMoney: !!x.hideMoney, futury:memberBadge(x), badges:roomBadges(x), logo: x.logo, host: x.sid == r.host, ready: !!x.ready, spectator: !!x.spectator, connected: io.sockets.sockets.has(x.sid) })) };
+  const o = { futuryTheme, mi: r.members.indexOf(m), code: r.code, st: r.st, host: m.sid == r.host, cfg: r.cfg, spectator: !!m.spectator, seat: !!m.spectator && (r.st === "lobby" ? participants(r).length < Math.min(r.cfg.total, cap(dat(r))) : !!availableTeam(r)), nextBudgetBonus: m.nextBudgetBonus || 0, me: m.tid ?? -1, members: r.members.map(x => ({ id: x.sid, name: x.name, hideMoney: !!x.hideMoney, futury:memberBadge(x), badges:roomBadges(x), logo: x.logo, host: x.sid == r.host, ready: !!x.ready, spectator: !!x.spectator, connected: io.sockets.sockets.has(x.sid) })) };
   if (r.st == "lobby") { o.chat = r.chat || []; return o; }
   o.chat = (r.chat || []).slice(-40);
   o.teams = r.teams.map(t => ({ id: t.id, name: t.name, out: t.out ?? null, futury:memberBadge(r.members.find(x=>x.sid===t.sid)), badges:roomBadges(r.members.find(x=>x.sid===t.sid)), logo: t.logo, budget: hid(t) ? null : t.budget, n: filled(t), bot: !t.sid, mb: hid(t) ? null : maxBid(t), f: t.f || null, sty: styleOf(t), styPick: t.sty || null, ig: t.iglReq ? 1 : 0, form: FORMS_ON ? (({ f, fit, off, alt, noIgl }) => ({ f, fit, off, alt, noIgl }))(teamForm(t)) : null, p: t.p.map(p => pd(t, hp(t, p))), c: pd(t, hs(t, t.c)), a: pd(t, hs(t, t.a)), s: r.st == "auction" || hide(t) ? null : +str(t).toFixed(1) }));
@@ -1566,6 +1566,20 @@ io.on("connection", s => {
     }
     if (participants(r).length >= Math.min(r.cfg.total, cap(dat(r)))) return s.emit("err", "full"); // limite fixo: quem cria a sala escolhe
     enter(r, name);
+  });
+  // espectador vira técnico: na sala de espera, se ainda tem lugar; depois de começar, assume um time que ficou sem técnico (está com o computador)
+  s.on("takeSeat", () => {
+    const x = ctx(); if (!x || !x.m.spectator) return;
+    const { r, m } = x;
+    if (r.st === "lobby") {
+      if (participants(r).length >= Math.min(r.cfg.total, cap(dat(r)))) return s.emit("err", "full");
+      m.spectator = false; m.logo = freeLogo(r, m);
+    } else {
+      const t = availableTeam(r); if (!t) return s.emit("err", "full");
+      m.spectator = false; claimTeam(r, m, t);
+    }
+    chatAdd(r, { system: true, name: m.name, text: "{0} saiu do modo espectador e virou técnico." });
+    push(r);
   });
   s.on("kick", id => {
     const r=host(); if(!r || r.st!=="lobby" || typeof id!=="string" || id===s.id) return;
