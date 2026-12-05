@@ -386,15 +386,15 @@
       "team": "RUSH LEOPARDOS ACADEMY",
       "role": "BOMBER",
       "r": 80,
-      "photo": "/laff/photos/RUSH%20LEOPARDOS%20ACADEMY-BNK.png"
+      "photo": "/laff/photos/RUSH%20LEOPARDOS%20ACADEMY-BNK.png",
+      "igl": 1
     },
     {
       "n": "JAPA",
       "team": "RUSH LEOPARDOS ACADEMY",
       "role": "RUSHER",
       "r": 80,
-      "photo": "/laff/photos/RUSH%20LEOPARDOS%20ACADEMY-JAPA.png",
-      "igl": 1
+      "photo": "/laff/photos/RUSH%20LEOPARDOS%20ACADEMY-JAPA.png"
     },
     {
       "n": "BALLA7",
