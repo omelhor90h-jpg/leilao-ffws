@@ -28,7 +28,7 @@ let LANG = "pt";
 const I18N = {"MONTE SEU TIME":["BUILD YOUR","ARMA TU EQUIPO"],"DOS SONHOS":["DREAM TEAM","DE ENSUEÑO"],"do Free Fire competitivo":["from competitive Free Fire","del Free Fire competitivo"],"R$ 100 pra cada técnico":["R$ 100 for each coach","R$ 100 para cada técnico"],"CRIE UMA SALA":["CREATE A ROOM","CREA UNA SALA"],"SALA":["ROOM","SALA"],"Você":["You","Tú"],"Amigo 1":["Friend 1","Amigo 1"],"Amigo 2":["Friend 2","Amigo 2"],"Amigo 3":["Friend 3","Amigo 3"],"Mande o link no grupo · até 12 técnicos":["Share the link · up to 12 coaches","Comparte el link · hasta 12 técnicos"],"Quem faltar vira bot":["Empty spots become bots","Los lugares vacíos son bots"],"ESCOLHA O CAMPEONATO":["PICK THE TOURNAMENT","ELIGE EL TORNEO"],"Jogadores reais, com over de cada um":["Real players, each with a rating","Jugadores reales, cada uno con su over"],"DÊ SEUS LANCES":["PLACE YOUR BIDS","HAZ TUS PUJAS"],"LOUD · RUSHER · OVER 90":["LOUD · RUSHER · OVR 90","LOUD · RUSHER · OVER 90"],"PULAR":["SKIP","PASAR"],"VENDIDO!":["SOLD!","¡VENDIDO!"],"Lance ao vivo ou pule · vence quem der mais":["Bid live or skip · highest bid wins","Puja en vivo o pasa · gana quien más ofrece"],"MONTE SEU ELENCO":["BUILD YOUR SQUAD","ARMA TU PLANTEL"],"RESERVA":["SUB","SUPLENTE"],"ANALISTA":["ANALYST","ANALISTA"],"4 titulares + reserva + coach + analista":["4 starters + sub + coach + analyst","4 titulares + suplente + coach + analista"],"Escolha a formação e o IGL do time":["Pick the formation and the team's IGL","Elige la formación y el IGL del equipo"],"HORA DA QUEDA":["DROP TIME","HORA DE LA CAÍDA"],"derrubou":["knocked","derribó a"],"pegou":["grabbed","recogió"],"2 moedas":["2 coins","2 monedas"],"abriu o":["opened the","abrió el"],"barracão":["warehouse","galpón"],"RÁDIO":["RADIO","RADIO"],"mostrou a":["revealed the","mostró la"],"próxima safe":["next safe zone","próxima zona segura"],"Mapa ao vivo, igual a uma transmissão":["Live map, just like a broadcast","Mapa en vivo, como una transmisión"],"Moedas, barracão e rádio mudam o jogo":["Coins, warehouse and radio change the game","Monedas, galpón y radio cambian el juego"],"VIVOS":["ALIVE","VIVOS"],"Seu time campeão":["Your team takes the title","Tu equipo campeón"],"Seu time":["Your team","Tu equipo"],"JOGUE GRÁTIS":["PLAY FOR FREE","JUEGA GRATIS"],"COM OS AMIGOS":["WITH YOUR FRIENDS","CON TUS AMIGOS"],"PATROCINADORA OFICIAL":["OFFICIAL SPONSOR","PATROCINADOR OFICIAL"]};
 const T = k => LANG == "pt" ? k : (I18N[k]?.[LANG == "en" ? 0 : 1] ?? k);
 const DUR = 47.5; // segundos
-const c = document.getElementById("c"), x = c.getContext("2d");
+const c = document.getElementById("c"), x = c.getContext("2d", { alpha: false });
 let W = 1080, H = 1920, t0 = performance.now(), rec = null;
 const IMG = {}, SRC = {
   bg: "/futury/mobile.jpg", ffws: "/img/themes/inicio/white.webp", br: "/img/themes/br/white.webp", latam: "/img/themes/latam/white.webp",
@@ -39,7 +39,7 @@ const IMG = {}, SRC = {
 for (const k in SRC) { const i = new Image(); i.src = SRC[k]; IMG[k] = i; }
 const ok = i => i && i.complete && i.naturalWidth;
 
-function size(f) { W = 1080; H = f == "feed" ? 1350 : 1920; c.width = W; c.height = H; }
+function size(f) { W = 1080; H = f == "feed" ? 1350 : 1920; c.width = W; c.height = H; x.imageSmoothingEnabled = true; x.imageSmoothingQuality = "high"; }
 size("reels");
 
 // ---------- helpers ----------
@@ -145,15 +145,15 @@ function sTheme(t) { // 8–12
   const a = 8, b = 12; if (t < a || t > b) return; step(2, T("ESCOLHA O CAMPEONATO"), t, a, b);
   x.save(); x.globalAlpha = life(t, a, b);
   const L = [["br", "FFWS-BR"], ["latam", "FFWS-LATAM"], ["ffws", "GLOBAL FINALS"], ["laff", "LAFF"], ["legends", "FFWS LEGENDS"]];
-  const cy = H / 2 - (H > 1500 ? 40 : 10), gap = H > 1500 ? 250 : 190;
+  const cy = H / 2 - (H > 1500 ? 40 : 10), gap = H > 1500 ? 250 : 215, ch = H > 1500 ? 100 : 90;
   L.forEach(([k, n], i) => {
     const s = back((t - a - .3 - i * .25) / .45); if (s <= 0) return;
     const row = i < 2 ? 0 : i < 4 ? 1 : 2, inRow = i < 2 ? i : i < 4 ? i - 2 : 0, cnt = row == 2 ? 1 : 2;
     const X = cnt == 1 ? W / 2 : W / 2 + (inRow ? 1 : -1) * 230, Yp = cy - gap + row * gap;
     x.save(); x.translate(X, Yp); x.scale(s, s);
     const hot = Math.floor((t - a - 1.6) / .45) % 5 == i && t > a + 1.6;
-    rr(-200, -100, 400, 200, 28, hot ? "rgba(247,198,26,.2)" : "rgba(32,27,20,.9)", hot ? Y : "#3a3226", hot ? 6 : 3);
-    img(IMG[k], 0, -18, 300, 110); txt(n, 0, 70, 30, { w: 700, sh: false, c: hot ? Y : CREAM });
+    rr(-200, -ch, 400, ch * 2, 28, hot ? "rgba(247,198,26,.2)" : "rgba(32,27,20,.9)", hot ? Y : "#3a3226", hot ? 6 : 3);
+    img(IMG[k], 0, -ch * .18, 300, ch * 1.1); txt(n, 0, ch * .7, 30, { w: 700, sh: false, c: hot ? Y : CREAM });
     x.restore();
   });
   x.restore();
@@ -329,10 +329,13 @@ function sDrop(t) { // 22.5–27.5
   const teamAt = (i, tt) => { const uu = clamp((tt - a) / 5), ang = i * 1.05 + .4, d = sz * .36 * (1 - .75 * ease(uu)) + 14 * Math.sin(tt * 2.2 + i); return { x: scx + Math.cos(ang) * d, y: scy + Math.sin(ang) * d, i }; };
   // simulação determinística: só cai quem leva tiro de inimigo perto
   const RANGE = sz * .06, DT = .05, HP = 4;
-  const st = TM.map(() => [0, 1, 2, 3].map(() => ({ hp: HP, deadAt: null, dx: 0, dy: 0 })));
+  // estado guardado entre quadros: só simula o pedaço novo (volta do zero se o tempo voltar ou mudar o formato)
+  if (!window.__sim || window.__sim.t > t || window.__sim.H != H) window.__sim = { t: a + .6, H, st: TM.map(() => [0, 1, 2, 3].map(() => ({ hp: HP, deadAt: null, dx: 0, dy: 0 }))), shots: [] };
+  const SIM = window.__sim, st = SIM.st;
   const at = (i, j, tt) => { const s = st[i][j]; if (s.deadAt != null && tt >= s.deadAt) return [s.dx, s.dy]; return plAt(teamAt(i, tt), j, tt); };
-  let shots = [];
-  for (let tt = a + .6; tt <= t + 1e-6; tt += DT) {
+  let shots = SIM.shots, tt0 = SIM.t;
+  for (let tt = tt0; tt <= t + 1e-6; tt += DT) {
+    SIM.t = tt + DT;
     const now = [];
     for (let i = 0; i < TM.length; i++) for (let j = 0; j < 4; j++) if (st[i][j].deadAt == null) now.push({ i, j, p: plAt(teamAt(i, tt), j, tt) });
     const fired = [];
@@ -345,6 +348,7 @@ function sDrop(t) { // 22.5–27.5
       if (s.hp <= 0 && s.deadAt == null) { s.deadAt = tt; s.dx = best.p[0]; s.dy = best.p[1]; }
     }
     if (t - tt < DT) shots = fired;
+    SIM.shots = shots;
   }
   pos.forEach((p, i) => { p.i = i; p.pl = [0, 1, 2, 3].map(j => { const dead = st[i][j].deadAt != null; const [px, py] = at(i, j, t), [qx, qy] = dead ? [px, py] : plAt(teamAt(i, t - .08), j, t - .08);
     return { x: px, y: py, dx: px - qx, dy: py - qy, dead }; });
