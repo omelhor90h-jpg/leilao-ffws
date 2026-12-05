@@ -322,6 +322,42 @@
 
   // Mesma conta do servidor (posAt): o time anda pelo caminho conforme os eventos da queda,
   // assim quem briga no servidor está perto no mapa também.
+  let TERRAIN = null; fetch("/maps/terrain.json?v=1").then(r => r.json()).then(j => { TERRAIN = j; for (const k in terrainNear) delete terrainNear[k]; }).catch(() => {});
+  // Terreno (public/maps/terrain.json, grade 100x100 = 1% do mapa cada): "~" = zona morta (água, lago, fora do mapa:
+  // evitada: ninguém cai, marca rotação nem termina a safe nela, mas dá para atravessar), "h" = casa (cobertura), "." = chão. Quem cai numa zona morta vai para o chão mais perto.
+  const TERRAIN_N = 100, terrainNear = {};
+  function terrainGrid(map) {
+    if (terrainNear[map] !== undefined) return terrainNear[map];
+    const rows = TERRAIN && TERRAIN[map]; if (!rows) return terrainNear[map] = null;
+    const N = TERRAIN_N, near = new Int32Array(N * N).fill(-1), q = [];
+    for (let i = 0; i < N * N; i++) if (rows[(i / N) | 0][i % N] !== "~") { near[i] = i; q.push(i); }
+    for (let h = 0; h < q.length; h++) { const i = q[h], x = i % N, y = (i / N) | 0; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= N || ny >= N) continue; const j = ny * N + nx; if (near[j] < 0) { near[j] = near[i]; q.push(j); } } }
+    return terrainNear[map] = { rows, near };
+  }
+  const terrainCell = v => Math.min(TERRAIN_N - 1, Math.max(0, Math.floor(v)));
+  // ponto no chão: se estiver numa zona morta, vai para a beira do chão mais perto
+  function onLand(map, p) {
+    const g = terrainGrid(map); if (!g || !p) return p;
+    const i = terrainCell(p.y) * TERRAIN_N + terrainCell(p.x), j = g.near[i];
+    if (j === i || j < 0) return p;
+    const lx = j % TERRAIN_N, ly = (j / TERRAIN_N) | 0;
+    return { ...p, x: Math.min(lx + .95, Math.max(lx + .05, p.x)), y: Math.min(ly + .95, Math.max(ly + .05, p.y)) };
+  }
+  const isDead = (map, p) => { const g = terrainGrid(map); return !!g && g.rows[terrainCell(p.y)][terrainCell(p.x)] === "~"; };
+  // cobertura: quanto de casa tem em volta (0 a 1)
+  function coverAt(map, p) {
+    const g = terrainGrid(map); if (!g || !p) return 0;
+    const cx = terrainCell(p.x), cy = terrainCell(p.y); let n = 0;
+    for (let y = cy - 1; y <= cy + 1; y++) for (let x = cx - 1; x <= cx + 1; x++) if (g.rows[y] && g.rows[y][x] === "h") n++;
+    return Math.min(1, n / 3);
+  }
+  // casa mais perto (até r células), para o jogador se abrigar nela
+  function houseNear(map, p, r) {
+    const g = terrainGrid(map); if (!g || !p) return null;
+    const cx = terrainCell(p.x), cy = terrainCell(p.y); let best = null, bd = Infinity;
+    for (let y = cy - r; y <= cy + r; y++) for (let x = cx - r; x <= cx + r; x++) if (g.rows[y] && g.rows[y][x] === "h") { const d = Math.hypot(x + .5 - p.x, y + .5 - p.y); if (d < bd) { bd = d; best = { x: x + .5, y: y + .5, d }; } }
+    return best;
+  }
   const LOOT_PHASE = .1, TRAVEL_END = .8, BARR_COST = 8;
   const STYLE_GO = { misto: [.1, .8], adiantado: [.05, .6], atrasado: [.2, .92], agressivo: [.06, .7] };
   function teamSpot(t, idx, live, tNow, total) {
@@ -460,12 +496,15 @@
       const w = clamp(1 - Math.abs(tNow - (i + 1)) / 1.6, 0, 1), k = e.kt + "|" + e.kp;
       if (w > 0 && !(fight.get(k)?.w > w)) fight.set(k, { v: e.vt + "|" + e.vp, w: smooth(w) });
     }
-    const want0 = [];
+    const want0 = [], w0spot = new Map();
     teams.forEach(t => {
       const spot = spots.get(t.id), list = starters(t), dir = teamDir(spot, zc, s, live, t, elapsed, teams.indexOf(t), tNow, teams.length);
       list.forEach(p => {
         const key = t.id + "|" + p.n;
         let own = playerSpot(spot, dir, live, s, t, p, list, elapsed);
+        const hs = houseNear(live.map || "bermuda", own, 2); if (hs) { const k = .55 * clamp(1 - hs.d / 2.5, 0, 1); own = { x: own.x + (hs.x - own.x) * k, y: own.y + (hs.y - own.y) * k }; }
+        if (!isDead(live.map || "bermuda", spot)) own = onLand(live.map || "bermuda", own); // time no chão: ninguém fica parado na água (atravessando, pode)
+        w0spot.set(key, spot);
         const go = atStore.get(key);
         if (go) own = { x: own.x + (go.x + go.dx - own.x) * go.w, y: own.y + (go.y - own.y) * go.w };
         want0.push({ key, x: own.x, y: own.y, live: players.get(key)?.st !== "dead" });
@@ -484,7 +523,7 @@
     teams.forEach(t => {
       starters(t).forEach(p => {
         const key = t.id + "|" + p.n, st = players.get(key), own = placed.get(key);
-        const x = clamp(own.x, 2, 98), y = clamp(own.y, 2, 98);
+        const sp0 = w0spot.get(key), { x, y } = sp0 && isDead(live.map || "bermuda", sp0) ? { x: clamp(own.x, 2, 98), y: clamp(own.y, 2, 98) } : onLand(live.map || "bermuda", { x: clamp(own.x, 2, 98), y: clamp(own.y, 2, 98) }); // depois de afastar/brigar: no chão, a não ser que o time esteja atravessando
         pos.set(key, { x, y });
         let el = dots.get(key);
         if (!el) {

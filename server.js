@@ -696,6 +696,43 @@ function mkBR(r, fmt, q) { // "pc" = pontos corridos (q quedas) | "cr" = Champio
   return c;
 }
 // ---------- mapa da queda: ponto de queda e quebra de call ----------
+let TERRAIN = {}; try { TERRAIN = JSON.parse(fs.readFileSync(path.join(PUB, "maps/terrain.json"), "utf8")); } catch {}
+// Terreno (public/maps/terrain.json, grade 100x100 = 1% do mapa cada): "~" = zona morta (água, lago, fora do mapa:
+// evitada: ninguém cai, marca rotação nem termina a safe nela, mas dá para atravessar), "h" = casa (cobertura), "." = chão. Quem cai numa zona morta vai para o chão mais perto.
+const TERRAIN_N = 100, terrainNear = {};
+function terrainGrid(map) {
+  if (terrainNear[map] !== undefined) return terrainNear[map];
+  const rows = TERRAIN && TERRAIN[map]; if (!rows) return terrainNear[map] = null;
+  const N = TERRAIN_N, near = new Int32Array(N * N).fill(-1), q = [];
+  for (let i = 0; i < N * N; i++) if (rows[(i / N) | 0][i % N] !== "~") { near[i] = i; q.push(i); }
+  for (let h = 0; h < q.length; h++) { const i = q[h], x = i % N, y = (i / N) | 0; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= N || ny >= N) continue; const j = ny * N + nx; if (near[j] < 0) { near[j] = near[i]; q.push(j); } } }
+  return terrainNear[map] = { rows, near };
+}
+const terrainCell = v => Math.min(TERRAIN_N - 1, Math.max(0, Math.floor(v)));
+// ponto no chão: se estiver numa zona morta, vai para a beira do chão mais perto
+function onLand(map, p) {
+  const g = terrainGrid(map); if (!g || !p) return p;
+  const i = terrainCell(p.y) * TERRAIN_N + terrainCell(p.x), j = g.near[i];
+  if (j === i || j < 0) return p;
+  const lx = j % TERRAIN_N, ly = (j / TERRAIN_N) | 0;
+  return { ...p, x: Math.min(lx + .95, Math.max(lx + .05, p.x)), y: Math.min(ly + .95, Math.max(ly + .05, p.y)) };
+}
+const isDead = (map, p) => { const g = terrainGrid(map); return !!g && g.rows[terrainCell(p.y)][terrainCell(p.x)] === "~"; };
+// cobertura: quanto de casa tem em volta (0 a 1)
+function coverAt(map, p) {
+  const g = terrainGrid(map); if (!g || !p) return 0;
+  const cx = terrainCell(p.x), cy = terrainCell(p.y); let n = 0;
+  for (let y = cy - 1; y <= cy + 1; y++) for (let x = cx - 1; x <= cx + 1; x++) if (g.rows[y] && g.rows[y][x] === "h") n++;
+  return Math.min(1, n / 3);
+}
+// casa mais perto (até r células), para o jogador se abrigar nela
+function houseNear(map, p, r) {
+  const g = terrainGrid(map); if (!g || !p) return null;
+  const cx = terrainCell(p.x), cy = terrainCell(p.y); let best = null, bd = Infinity;
+  for (let y = cy - r; y <= cy + r; y++) for (let x = cx - r; x <= cx + r; x++) if (g.rows[y] && g.rows[y][x] === "h") { const d = Math.hypot(x + .5 - p.x, y + .5 - p.y); if (d < bd) { bd = d; best = { x: x + .5, y: y + .5, d }; } }
+  return best;
+}
+const COVER = .4; // time dentro de casa: até 40% menos chance de ser derrubado
 const BR_MAPS = ["bermuda", "kalahari", "nexterra", "purgatorio", "solara"];
 // Lojas (🛒) de cada mapa, em % da imagem (public/maps/*.webp). Revive só acontece numa loja.
 const STORES = {
@@ -754,10 +791,12 @@ const clampPct = v => Math.min(95, Math.max(5, +v));
 const PICK_MS = 30000; // tempo para escolher queda e rotação antes de cada queda
 const MAX_ROT = 5;      // pontos de rotação por time
 function dropsFor(r, c) {
-  const drops = {};
+  const drops = {}, map = mapFor(c.si + 1);
   for (const t of r.teams) {
     const d = c.drops?.[t.id];
-    drops[t.id] = d ? { x: d.x, y: d.y, chosen: true } : { x: 12 + Math.random() * 76, y: 12 + Math.random() * 76, chosen: false };
+    if (d) { drops[t.id] = onLand(map, { x: d.x, y: d.y, chosen: true }); continue; }
+    let p; for (let k = 0; k < 40; k++) { p = { x: 12 + Math.random() * 76, y: 12 + Math.random() * 76, chosen: false }; if (!isDead(map, p)) break; }
+    drops[t.id] = onLand(map, p);
   }
   return drops;
 }
@@ -769,9 +808,11 @@ const SAFE_DIA = (p, d1 = 86) => p < .2 ? d1 : d1 - (d1 - 12) * Math.min(1, (p -
 // todo; o centro anda junto com o raio, então cada fase fica dentro da anterior (fim a no máximo d/2 - 6 do começo).
 function zoneFor(c) {
   if (c.nextZone?.d != null) return c.nextZone;
-  for (;;) {
+  const map = mapFor(c.si + 1);
+  for (let k = 0; ; k++) {
     const d = 70 + Math.random() * 16, r = d / 2, x = 8 + Math.random() * 84, y = 8 + Math.random() * 84;
     const sx = r + Math.random() * (100 - d), sy = r + Math.random() * (100 - d);
+    if (k < 400 && isDead(map, { x, y })) continue; // a última safe fecha no chão, nunca na água
     if (Math.hypot(x - sx, y - sy) <= r - 6) return c.nextZone = { x, y, sx, sy, d };
   }
 }
@@ -791,8 +832,8 @@ function rotsFor(r, c, drops) {
   const rots = {};
   for (const t of r.teams) {
     const list = c.rots?.[t.id], d = drops[t.id];
-    rots[t.id] = list?.length ? list.map(p => ({ x: p.x, y: p.y, chosen: true }))
-      : [{ x: clampPct(d.x + (50 - d.x) * .5 + (Math.random() - .5) * 30), y: clampPct(d.y + (50 - d.y) * .5 + (Math.random() - .5) * 30), chosen: false }];
+    rots[t.id] = (list?.length ? list.map(p => ({ x: p.x, y: p.y, chosen: true }))
+      : [{ x: clampPct(d.x + (50 - d.x) * .5 + (Math.random() - .5) * 30), y: clampPct(d.y + (50 - d.y) * .5 + (Math.random() - .5) * 30), chosen: false }]).map(p => onLand(mapFor(c.si + 1), p));
   }
   return rots;
 }
@@ -818,7 +859,7 @@ function queda(r, c) {
     const d = drops[team.t.id] || { x: 50, y: 50 }, path = [d, ...(rots[team.t.id] || []), zone];
     const p = travel(team) * (path.length - 1), i = Math.min(path.length - 2, Math.floor(p)), k = p - i;
     const a = path[i], b = path[i + 1];
-    return { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k };
+    return { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k }; // no caminho pode atravessar água (queda, rotação e safe ficam no chão)
   }
   // Peso de briga: times perto se enfrentam muito mais (quem está do outro lado do mapa quase nunca).
   const dist = (a, b) => { const p = posAt(a), q = posAt(b); return Math.hypot(p.x - q.x, p.y - q.y); };
@@ -973,7 +1014,8 @@ function queda(r, c) {
     const byPower = alive.slice().sort((a, b) => pw(a) - pw(b)), frailty = x => [1, .4][byPower.indexOf(x)] ?? .08;
     const pairs = [];
     for (const v of alive) for (const a of alive) if (a !== v) pairs.push({ v, a, d: dist(v, a) });
-    const weight = p => p.d > KILL_RANGE ? 0 : frailty(p.v) * (p.v.heart ? 1.3 : 1) * pw(p.a) * p.a.up.length * Math.exp(-p.d / FIGHT_RANGE);
+    const cov = new Map(alive.map(x => [x, coverAt(map, posAt(x))]));
+    const weight = p => p.d > KILL_RANGE ? 0 : frailty(p.v) * (p.v.heart ? 1.3 : 1) * (1 - COVER * cov.get(p.v)) * pw(p.a) * p.a.up.length * Math.exp(-p.d / FIGHT_RANGE);
     // dois times muito perto sempre trocam tiro: se houver algum par assim, a próxima derrubada sai dele
     // quem está sozinho pode fugir desta troca (não cai agora) e ganha chance maior de salvar na loja
     const fled = new Set(alive.filter(x => !x.heart && x.up.length === 1 && x.down.length && Math.random() < FLEE_CHANCE));
@@ -1560,7 +1602,7 @@ io.on("connection", s => {
     else if (spot.kind === "ready") { if (!c.drops?.[m.tid]) return; c.ready = { ...(c.ready || {}), [m.tid]: true }; }
     else {
       if (!Number.isFinite(spot.x) || !Number.isFinite(spot.y)) return;
-      const p = { x: clampPct(spot.x), y: clampPct(spot.y) };
+      const p = onLand(mapFor(c.si + 1), { x: clampPct(spot.x), y: clampPct(spot.y) });
       if (spot.kind === "rot") { if (list.length >= MAX_ROT) return; list.push(p); c.rots = { ...(c.rots || {}), [m.tid]: list }; }
       else if (!c.drops?.[m.tid]) c.drops = { ...(c.drops || {}), [m.tid]: p }; // a call só pode ser escolhida uma vez
       else return;
