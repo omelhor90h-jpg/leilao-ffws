@@ -918,8 +918,8 @@ function queda(r, c, want = {}) {
   }
   // barracões: o primeiro time que passa perto com 8 moedas abre e pega o loot
   const barrSpots = BARRACKS[map] || [], barrTaken = new Set(), barrPicks = [];
-  // time com técnico só abre quando ele aperta o botão (vale por BARR_WINDOW lances); time do computador abre sozinho
-  const wants = (team, i) => { if (!team.t.sid) return true; const k = want.barr?.[team.t.id]?.[i]; return k != null && ev.length >= k && ev.length <= k + BARR_WINDOW; };
+  // abre sozinho quando o time passa por cima (todo time, com ou sem técnico; não tem mais botão)
+  const wants = () => true;
   function lootBarracks(team) {
     const at = posAt(team);
     barrSpots.forEach(([x, y], i) => {
@@ -1295,11 +1295,8 @@ function runPlay(r) {
     const live = c.live; if (!live || live.n !== s.n) return false;
     const at = Math.floor(liveClock(live, Date.now() - live.start)) + 1, ph = Math.min(4, Math.floor(Math.min(1, at / exp) * 5));
     if (at >= live.ev.length || live.ev.some((e, k) => k < at && e.t === "out" && e.team === tid)) return false; // acabou ou o time já saiu
-    if (kind === "barr") {
-      if ((live.barrPicks || []).some(([k, , j]) => j === o && k < at)) return false; // já aberto
-      if (want.barr[tid]?.[o] != null && at <= want.barr[tid][o] + BARR_WINDOW) return false;
-      want.barr[tid] = { ...(want.barr[tid] || {}), [o]: at };
-    } else if (kind === "radio") {
+    if (kind === "barr") return false; // barracão abre sozinho quando o time passa por cima
+    if (kind === "radio") {
       if (ph > RADIO_LAST || (live.radioPicks || []).some(x => x[1] === tid && x[2] === ph) || (want.radio[tid] || []).some(a => a.ph === ph)) return false;
       (want.radio[tid] ||= []).push({ at, ph });
     } else return false;

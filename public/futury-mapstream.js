@@ -27,7 +27,7 @@
   const KIT_CHANCE = 12;    // % de chance, a cada evento, de um jogador vivo achar um kit no chão
   const KIT_MAX = 3;        // kits que cada jogador consegue carregar
   const MAX_ROT = 10;       // igual ao servidor: pontos de rotação por time
-  const RADIO_COST = 2, RADIO_LAST = 1, BARR_REACH = 9; // rádio: 2 moedas, só na safe 1 e 2; barracão: distância para abrir
+  const RADIO_COST = 2, RADIO_LAST = 1; // rádio: 2 moedas, só na safe 1 e 2 (barracão abre sozinho quando o time passa por cima)
   let liveMsg = null; // aviso curto dos botões da queda
   // Imagens enviadas pelo usuário (com as lojas 🛒). As coordenadas das lojas vêm do servidor, em % da imagem.
   const MAP_IMAGES = { bermuda: "/maps/bermuda.webp?v=2", kalahari: "/maps/kalahari.webp?v=2", purgatorio: "/maps/purgatorio.webp?v=2", nexterra: "/maps/nexterra.webp?v=2", solara: "/maps/solara.webp?v=2" };
@@ -704,13 +704,11 @@
       const sp = spots.get(s.me);
       const radioNow = (live.radioPicks || []).some(r => r[1] === s.me && r[2] === ph), radio = (live.radioPicks || []).filter(r => r[1] === s.me && r[0] <= due && ph <= r[2] + 1).pop(); // a safe que o rádio mostra fica até ela chegar
       if (radio) { const np = Math.min(1, (radio[2] + 2) / 5), nc = zoneAt(z, np), nd = zoneDiameter(np, z.d); shots.push(`<circle cx="${nc.x}" cy="${nc.y}" r="${nd / 2}" fill="none" stroke="#fde047" stroke-width=".5" stroke-dasharray="1.6 1"/>`); }
-      const coins = coinsAt(live, s.me, due).total, opened = new Set((live.barrPicks || []).filter(([i]) => i <= due).map(([, , k]) => k));
-      let bi = -1, bd = Infinity; if (sp) (live.barr || []).forEach(([x, y], i) => { if (opened.has(i)) return; const d = Math.hypot(x - sp.x, y - sp.y); if (d < bd) { bd = d; bi = i; } });
+      const coins = coinsAt(live, s.me, due).total;
       const msg = liveMsg && liveMsg.until > Date.now() ? liveMsg.text : "";
-      view.help.hidden = !(ph <= RADIO_LAST || (bi >= 0 && bd <= BARR_REACH) || msg); // sem botão para mostrar, some
+      view.help.hidden = !(ph <= RADIO_LAST || msg); // sem botão para mostrar, some
       setHTML(view.help, "help", `<span class="ms-tabs">` +
         (ph <= RADIO_LAST ? `<button type="button" data-live="radio" ${radioNow || coins < RADIO_COST ? "disabled" : ""} title="${esc(t_("Mostra a próxima safe só para o seu time (até a 2ª safe)"))}">📻 ${esc(t_("Rádio"))} (${RADIO_COST}🪙)${radioNow ? " ✓" : ""}</button>` : "") +
-        (bi >= 0 && bd <= BARR_REACH ? `<button type="button" data-live="barr" data-i="${bi}" ${coins < BARR_COST ? "disabled" : ""}>🏚 ${esc(t_("Abrir barracão"))} (${BARR_COST}🪙)</button>` : "") +
         `</span> ${msg ? esc(t_(msg)) : ""}`);
     }
     view.svg.innerHTML = shots.join("");
