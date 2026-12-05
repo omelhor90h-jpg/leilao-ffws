@@ -20,7 +20,8 @@
   const CALL_RADIUS = 9;    // igual ao servidor
   const MAX_TEAMS = 12;
   const HEAL_WAIT = 2;      // eventos sem tomar dano antes de começar a curar
-  const HEAL_RATE = 25;     // HP curado por evento enquanto usa um kit
+  const HEAL_RATE = 25;
+  const GAS_DMG = [0, 5, 8, 12, 16];  // HP por evento de quem está fora da safe, por fase (fase 1 não dá dano; quem derruba de vez é o servidor)     // HP curado por evento enquanto usa um kit
   const KIT_HP = 75;        // cada kit cura até 75 de vida
   const KIT_CHANCE = 12;    // % de chance, a cada evento, de um jogador vivo achar um kit no chão
   const KIT_MAX = 3;        // kits que cada jogador consegue carregar
@@ -305,9 +306,22 @@
       if (!p.kit) continue;
       const add = Math.min(p.kit, rate, MAX_HP - p.hp); p.hp += add; p.kit -= add; p.healing = add > 0;
     } };
+    // gás: quem está fora da safe vai perdendo vida aos poucos (mesma posição e mesma safe do servidor) e não cura enquanto isso
+    const gas = (i, frac) => {
+      if (frac <= 0) return;
+      const zp = clamp(i / Math.max(1, teams.length * 5), 0, 1), dmg = GAS_DMG[Math.min(4, Math.floor(zp * 5))];
+      if (!dmg || !live.zone) return;
+      const zc = zoneAt(live.zone, zp), r = zoneDiameter(zp, live.zone.d || 86) / 2 + 1;
+      teams.forEach((t, idx) => {
+        const h = heartHold(live, t.id, i), at = h?.on ? h : teamSpot(t, idx, live, i, teams.length);
+        if (Math.hypot(at.x - zc.x, at.y - zc.y) <= r) return;
+        for (const p of starters(t)) { const v = P(t.id, p.n); if (v && v.st === "alive") { v.hp = Math.max(10, v.hp - dmg * frac); v.hit = i; v.gas = true; } }
+      });
+    };
     const findKits = i => { for (const p of players.values()) if (p.st === "alive" && p.kits < KIT_MAX && seed(s.code, live.n, i, p.team, p.n, "kit") % 100 < KIT_CHANCE) p.kits++; };
     for (let i = 0; i < due; i++) {
       findKits(i);
+      gas(i, 1);
       heal(i, HEAL_RATE);
       const e = live.ev[i], r = seed(s.code, live.n, i);
       if (e.t === "z") { const v = P(e.vt, e.vp); if (v) { v.hp = 0; v.st = "down"; v.hit = i; } }
@@ -323,6 +337,8 @@
         for (const p of players.values()) if (p.team === e.team) { p.st = "dead"; p.hp = 0; }
       } else if (e.t === "call") e.teams.forEach(id => callTeams.add(id));
     }
+    for (const p of players.values()) p.gas = false;
+    if (due < live.ev.length) gas(due, clamp(tNow - due, 0, 1)); // o gás vai tirando vida entre um evento e outro
     if (due < live.ev.length) heal(due, Math.round(HEAL_RATE * clamp(tNow - due, 0, 1))); // cura contínua entre um evento e outro (só com kit)
     for (const p of players.values()) p.hp = Math.round(p.hp);
     return { players, callTeams };
