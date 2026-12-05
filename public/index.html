@@ -1673,7 +1673,7 @@ $("#ftLoad").onclick=async()=>{
  for(const a of result.accounts||[]){
   const row=document.createElement("article"),header=document.createElement("header"),identity=document.createElement("div"),nick=document.createElement("strong"),meta=document.createElement("small"),status=document.createElement("span"),actions=document.createElement("div");
   row.className="ft-account";actions.className="ft-account-actions";
-  nick.textContent=a.nick+(a.login&&a.login!==a.nick?" ("+a.login+")":"");meta.textContent=a.role+(a.last?" · Último acesso "+new Date(a.last).toLocaleString():"");
+  nick.textContent=a.nick+(a.login&&a.login!==a.nick?" ("+a.login+")":"");meta.textContent=a.role+(a.special?.tag?" - "+a.special.tag:"")+(a.last?" · Último acesso "+new Date(a.last).toLocaleString():"");
   status.className="ft-account-status "+(!a.active?"off":a.first?"pending":"active");
   status.textContent=!a.active?"Desativada":a.first?"Aguardando primeiro acesso":"Ativa";
   identity.append(nick,meta);header.append(identity,status);row.append(header,actions);

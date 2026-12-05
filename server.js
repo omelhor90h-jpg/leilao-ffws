@@ -1313,9 +1313,14 @@ function runPlay(r) {
 // ---------- conexões ----------
 const futuryAuth=require("./futury-auth");
 futuryAuth.setTeamLookup((tag, ...names) => {
-  const T = String(tag || "").trim().toUpperCase(); if (!T) return null;
+  const T = String(tag || "").trim().toUpperCase();
   const nk = n => String(n).normalize("NFD").replace(/[̀-ͯ]/g, "").toUpperCase().replace(/[^A-Z0-9]/g, ""); // SASKITO = SASKITO! (pontuação e acento não contam)
   const want = new Set(names.filter(Boolean).map(nk)), sets = [["coaches", "Coach"], ["analysts", "Analista"], ["players", "Jogador"]];
+  if (!T) { // conta sem tag: acha o time pelo nick, se ele estiver em um time só (ex.: YAGO = Jogador da LOS)
+    const hits = new Map();
+    for (const d of [DATA.br, ...Object.values(DATA)].filter(Boolean)) for (const [k, role] of sets) for (const p of d[k] || []) if (want.has(nk(p.n))) { const team = (d.teams || []).find(t => t.n === p.team), key = String(team?.s || "").toUpperCase() + "|" + role; if (team?.s && !hits.has(key)) hits.set(key, { role, logo: team.logo, tag: String(team.s).toUpperCase() }); }
+    return hits.size === 1 ? [...hits.values()][0] : null;
+  }
   let first = null;
   for (const d of Object.values(DATA)) for (const team of d.teams || []) {
     if (String(team.s || "").toUpperCase() !== T) continue;
