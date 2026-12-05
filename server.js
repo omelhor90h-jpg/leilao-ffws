@@ -732,6 +732,13 @@ function houseNear(map, p, r) {
   for (let y = cy - r; y <= cy + r; y++) for (let x = cx - r; x <= cx + r; x++) if (g.rows[y] && g.rows[y][x] === "h") { const d = Math.hypot(x + .5 - p.x, y + .5 - p.y); if (d < bd) { bd = d; best = { x: x + .5, y: y + .5, d }; } }
   return best;
 }
+// Depois da rotação o time não corre para o meio da safe: fica do lado onde terminou a rotação, só entra o bastante
+// para ficar dentro (até uma fração do raio da safe atual, pelo estilo). Como a safe fecha, todo mundo vai se juntando no fim.
+const SAFE_SPOT = { misto: .55, adiantado: .45, atrasado: .8, agressivo: .35 };
+function safeSpot(zone, p, from, sty) {
+  const c = zoneAt(zone, p), m = SAFE_DIA(p, zone.d) / 2 * (SAFE_SPOT[sty] ?? .55) * (p > .8 ? Math.max(.35, 1 - (p - .8) / .2 * .65) : 1), vx = from.x - c.x, vy = from.y - c.y, d = Math.hypot(vx, vy);
+  return d <= m ? { x: from.x, y: from.y } : { x: c.x + vx / d * m, y: c.y + vy / d * m };
+}
 const COVER = .4; // time dentro de casa: até 40% menos chance de ser derrubado
 const BR_MAPS = ["bermuda", "kalahari", "nexterra", "purgatorio", "solara"];
 // Lojas (🛒) de cada mapa, em % da imagem (public/maps/*.webp). Revive só acontece numa loja.
@@ -856,7 +863,8 @@ function queda(r, c) {
   const travel = team => { const [a, b] = team ? STYLES[styleOf(team.t)] : [LOOT_PHASE, TRAVEL_END]; return Math.min(1, Math.max(0, (ev.length / expected - a) / (b - a))); };
   function posAt(team) {
     if (team.heart) return team.heart.at; // parado no coração
-    const d = drops[team.t.id] || { x: 50, y: 50 }, path = [d, ...(rots[team.t.id] || []), zone];
+    const d = drops[team.t.id] || { x: 50, y: 50 }, rs = rots[team.t.id] || [];
+    const path = [d, ...rs, safeSpot(zone, Math.min(1, ev.length / expected), rs.length ? rs[rs.length - 1] : d, styleOf(team.t))];
     const p = travel(team) * (path.length - 1), i = Math.min(path.length - 2, Math.floor(p)), k = p - i;
     const a = path[i], b = path[i + 1];
     return { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k }; // no caminho pode atravessar água (queda, rotação e safe ficam no chão)

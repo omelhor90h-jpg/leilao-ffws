@@ -367,14 +367,21 @@
     return best;
   }
   const LOOT_PHASE = .1, TRAVEL_END = .8, BARR_COST = 8;
+  // igual ao servidor: depois da rotação o time fica do lado dele, só entra o bastante para ficar dentro da safe
+  const SAFE_SPOT = { misto: .55, adiantado: .45, atrasado: .8, agressivo: .35 };
+  function safeSpot(z, p, from, sty) {
+    const c = zoneAt(z, p), m = zoneDiameter(p, z.d || 86) / 2 * (SAFE_SPOT[sty] ?? .55) * (p > .8 ? Math.max(.35, 1 - (p - .8) / .2 * .65) : 1), vx = from.x - c.x, vy = from.y - c.y, d = Math.hypot(vx, vy);
+    return d <= m ? { x: from.x, y: from.y } : { x: c.x + vx / d * m, y: c.y + vy / d * m };
+  }
   const STYLE_GO = { misto: [.1, .8], adiantado: [.05, .6], atrasado: [.2, .92], agressivo: [.06, .7] };
   function teamSpot(t, idx, live, tNow, total) {
     const d = live.drops?.[t.id] || { x: 50, y: 50 }, z = live.zone || { x: 50, y: 50 }, o = live.rots?.[t.id];
     const [ga, gb] = STYLE_GO[t.sty] || [LOOT_PHASE, TRAVEL_END]; // estilo de jogo: quando sai e quando chega (igual ao servidor)
     const go = clamp((tNow / Math.max(1, total * 5) - ga) / (gb - ga), 0, 1);
-    const path = [d, ...(Array.isArray(o) ? o : o ? [o] : []), z]; // queda -> pontos da rotação -> safe
+    const rs = Array.isArray(o) ? o : o ? [o] : [], zp = clamp(tNow / Math.max(1, total * 5), 0, 1);
+    const path = [d, ...rs, safeSpot(z, zp, rs.length ? rs[rs.length - 1] : d, t.sty)]; // queda -> pontos da rotação -> lugar na safe (igual ao servidor)
     const p = go * (path.length - 1), i = Math.min(path.length - 2, Math.floor(p)), k = p - i;
-    const ang = (idx / Math.max(1, total)) * Math.PI * 2, off = (t.sty === "atrasado" ? 4 : t.sty === "agressivo" ? 1.2 : 2.5) * go; // atrasado fica mais na borda // na safe cada time fica num cantinho
+    const ang = (idx / Math.max(1, total)) * Math.PI * 2, off = (t.sty === "atrasado" ? 1.5 : t.sty === "agressivo" ? .5 : 1) * go; // atrasado fica mais na borda // na safe cada time fica num cantinho
     return { x: path[i].x + (path[i + 1].x - path[i].x) * k + Math.cos(ang) * off, y: path[i].y + (path[i + 1].y - path[i].y) * k + Math.sin(ang) * off };
   }
   // Coração: do "hs" até o "hr" (ou até o time cair) o time fica parado nele, igual ao servidor.
@@ -416,6 +423,38 @@
   // End game: com a safe pequena todo mundo vai pro mesmo lugar e os bonecos ficam um em cima do outro.
   // Empurra quem está perto demais (o boneco tem tamanho fixo na tela, então a distância mínima
   // no mapa depende do zoom) e segura dentro da safe quem já estava dentro.
+  // Times inimigos não passam um por cima do outro: se dois times chegam perto sem estar trocando tiro,
+  // os dois se afastam juntos (o time inteiro anda, a formação não quebra). Quem está brigando pode chegar perto.
+  function keepApart(list, fight, dia) {
+    const teamOf = k => k.slice(0, k.indexOf("|")), groups = new Map(), fighting = new Set();
+    for (const w of list) if (w.live) { const t = teamOf(w.key); if (!groups.has(t)) groups.set(t, []); groups.get(t).push(w); }
+    for (const [k, h] of fight) if (h?.v && h.w > .05) { const a = teamOf(k), b = teamOf(h.v); fighting.add(a + ">" + b); fighting.add(b + ">" + a); }
+    const ids = [...groups.keys()], MIN = Math.max(2.5, Math.min(5, dia * .3));
+    const ctr = t => { const g = groups.get(t); return { x: g.reduce((n, w) => n + w.x, 0) / g.length, y: g.reduce((n, w) => n + w.y, 0) / g.length }; };
+    for (let it = 0; it < 6; it++) {
+      let moved = false;
+      for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) {
+        if (fighting.has(ids[i] + ">" + ids[j])) continue;
+        const A = ctr(ids[i]), B = ctr(ids[j]); let dx = B.x - A.x, dy = B.y - A.y, d = Math.hypot(dx, dy);
+        if (d >= MIN) continue;
+        if (d < 1e-3) { const g = (i * 7 + j * 13) % 360 * Math.PI / 180; dx = Math.cos(g); dy = Math.sin(g); d = 1; } else { dx /= d; dy /= d; }
+        const push = (MIN - d) / 2;
+        groups.get(ids[i]).forEach(w => { w.x -= dx * push; w.y -= dy * push; });
+        groups.get(ids[j]).forEach(w => { w.x += dx * push; w.y += dy * push; });
+        moved = true;
+      }
+      if (!moved) break;
+    }
+    // e jogador por jogador: de times diferentes (sem estar brigando) ninguém fica em cima do outro
+    const live = list.filter(w => w.live), P = 1.8;
+    for (let it = 0; it < 4; it++) for (let a = 0; a < live.length; a++) for (let b = a + 1; b < live.length; b++) {
+      const A = live[a], B = live[b], ta = teamOf(A.key), tb = teamOf(B.key);
+      if (ta === tb || fighting.has(ta + ">" + tb)) continue;
+      let dx = B.x - A.x, dy = B.y - A.y, d = Math.hypot(dx, dy); if (d >= P) continue;
+      if (d < 1e-3) { dx = 1; dy = 0; d = 1; } else { dx /= d; dy /= d; }
+      const push = (P - d) / 2; A.x -= dx * push; A.y -= dy * push; B.x += dx * push; B.y += dy * push;
+    }
+  }
   function spreadOut(list, zc, dia, zp, worldPx) {
     const alive = list.filter(w => w.live);
     // só no fim (safe 60% fechada em diante), e vai ligando aos poucos para ninguém dar pulo
@@ -526,6 +565,7 @@
       w.x += (tx - w.x) * k; w.y += (ty - w.y) * k;
       const vw = want0.find(o => o.key === hit.v); if (vw) { vw.x += (w.x - vw.x) * hit.w * .15; vw.y += (w.y - vw.y) * hit.w * .15; }
     }
+    keepApart(want0, fight, dia);
     spreadOut(want0, zc, dia, zp, view.map.clientWidth * (view.cam?.zs || 1));
     const placed = new Map(want0.map(w => [w.key, w]));
     teams.forEach(t => {
