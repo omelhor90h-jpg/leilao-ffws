@@ -2,33 +2,33 @@
   "teams": [
     {
       "n": "Corinthians",
-      "s": "C",
-      "logo": ""
+      "s": "COR",
+      "logo": "/img/logos/legends/corinthians.webp"
     },
     {
       "n": "Phoenix Force",
       "s": "PF",
-      "logo": ""
+      "logo": "/img/logos/legends/phoenix-force.webp"
     },
     {
       "n": "Attack All Around",
       "s": "AAA",
-      "logo": ""
+      "logo": "/img/logos/legends/attack-all-around.webp"
     },
     {
       "n": "EVOS Phoenix",
-      "s": "EP",
-      "logo": ""
+      "s": "EVOS",
+      "logo": "/img/logos/legends/evos.webp"
     },
     {
       "n": "Magic Squad",
       "s": "MS",
-      "logo": ""
+      "logo": "/img/logos/legends/magic-squad.webp"
     },
     {
       "n": "EVOS Capital",
-      "s": "EC",
-      "logo": ""
+      "s": "EVOS",
+      "logo": "/img/logos/legends/evos.webp"
     },
     {
       "n": "Buriram United Esports",
