@@ -805,7 +805,7 @@ const CALL_RADIUS = 9; // em % do mapa: times que caem mais perto que isso briga
 const clampPct = v => Math.min(95, Math.max(5, +v));
 const PICK_MS = 30000; // tempo para escolher queda e rotação antes de cada queda
 const MAX_ROT = 10;     // pontos de rotação por time
-const RADIO_COST = 2, RADIO_LAST = 1, RADIO_BONUS = 1.2; // rádio: 2 moedas, mostra a safe seguinte e deixa o time 20% mais forte no tiro até o fim da queda; dá para comprar na safe 1 e na 2 (acaba na 3ª)
+const RADIO_COST = 2, RADIO_BONUS = 1.2; // rádio: 2 moedas, mostra a safe seguinte e deixa o time 20% mais forte no tiro até o fim da queda; compra a qualquer momento, 1 por queda
 function dropsFor(r, c) {
   const drops = {}, map = mapFor(c.si + 1);
   for (const t of r.teams) {
@@ -1045,7 +1045,7 @@ function queda(r, c, want = {}) {
       const id = team.t.id;
       (want.radio?.[id] || []).forEach(({ at, ph }, j) => {
         if (at > ev.length || doneReq.has("a" + id + ":" + j)) return; doneReq.add("a" + id + ":" + j);
-        if (ph > RADIO_LAST || !team.up.length || upCoins(team) < RADIO_COST || radioPicks.some(x => x[1] === id && x[2] === ph)) return;
+        if (!team.up.length || upCoins(team) < RADIO_COST || radioPicks.some(x => x[1] === id)) return;
         radioPicks.push([ev.length, id, ph, pay(team, RADIO_COST)]); team.radio = true;
       });
     }
@@ -1322,7 +1322,7 @@ function runPlay(r) {
     if (at >= live.ev.length || live.ev.some((e, k) => k < at && e.t === "out" && e.team === tid)) return false; // acabou ou o time já saiu
     if (kind === "barr") return false; // barracão abre sozinho quando o time passa por cima
     if (kind === "radio") {
-      if (ph > RADIO_LAST || (live.radioPicks || []).some(x => x[1] === tid && x[2] === ph) || (want.radio[tid] || []).some(a => a.ph === ph)) return false;
+      if ((live.radioPicks || []).some(x => x[1] === tid) || (want.radio[tid] || []).some(a => a.at >= at)) return false; // 1 rádio por queda
       (want.radio[tid] ||= []).push({ at, ph });
     } else return false;
     Object.assign(c, structuredClone(snap));
