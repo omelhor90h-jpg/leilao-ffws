@@ -778,7 +778,7 @@ const HEARTS = {
   nexterra: [[42.9,25],[30.3,41.4],[70.8,34],[51.4,51.1],[41.7,63.6],[16.5,66.3],[67.9,66],[56.9,80.5]]
 };
 const HEART_REACH = 12, HEART_TIME = 8, HEART_END = .4; // % do mapa que o time anda até o coração; lances parado nele; zoneP em que a fase 3 começa
-const COIN_REACH = 2;    // % do mapa: o time só pega a moeda que fica a até 2% dele (no pouso e a queda toda)
+const COIN_REACH = 5;    // % do mapa: o time só pega a moeda que fica a até 5% dele (no pouso e a queda toda)
 const LOOT_REACH = 9;    // % do mapa: mochilas do chão (🎒) dentro da bolinha do time
 const FORCE_RANGE = 6;   // % do mapa: dois times assim tão perto trocam tiro (ninguém passa direto)...
 const FLEE_CHANCE = .4;  // ...a não ser o time com 1 só jogador de pé, que pode fugir e depois tentar salvar na loja
