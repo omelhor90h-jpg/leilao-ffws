@@ -434,9 +434,10 @@
     {
       "n": "GETNA",
       "team": "EVOS Phoenix",
-      "role": "BOMBER",
+      "role": "RUSHER",
       "r": 97,
-      "fl": "thailand"
+      "fl": "thailand",
+      "photo": "/globals/players/GETNA777.webp"
     },
     {
       "n": "THECRUZ",
@@ -598,7 +599,8 @@
       "team": "Lendas Argentina",
       "role": "RUSHER",
       "r": 95,
-      "fl": "argentina"
+      "fl": "argentina",
+      "photo": "/photos/latam/jogadores/DELLA.webp"
     },
     {
       "n": "ONFIRE",
@@ -634,7 +636,8 @@
       "team": "Lendas Indonésia",
       "role": "SNIPER",
       "r": 94,
-      "fl": "indonesia"
+      "fl": "indonesia",
+      "photo": "/photos/globals/jogadores/MAAL77.png"
     },
     {
       "n": "18DEER",
@@ -1005,9 +1008,10 @@
     {
       "n": "GUAXA7",
       "team": "Lendas Brasil",
-      "role": "RUSHER",
+      "role": "SNIPER",
       "r": 90,
-      "fl": "brazil"
+      "fl": "brazil",
+      "photo": "/photos/br/jogadores/GUAXA.webp"
     },
     {
       "n": "VINIZX",
@@ -1054,7 +1058,8 @@
       "team": "Lendas Brasil",
       "role": "RUSHER",
       "r": 89,
-      "fl": "brazil"
+      "fl": "brazil",
+      "photo": "/photos/br/jogadores/NICKZ.webp"
     },
     {
       "n": "AZRIEL",
@@ -1153,9 +1158,10 @@
     {
       "n": "BZP10",
       "team": "Lendas Brasil",
-      "role": "SNIPER",
+      "role": "RUSHER",
       "r": 88,
-      "fl": "brazil"
+      "fl": "brazil",
+      "photo": "/photos/br/jogadores/BZP.webp"
     },
     {
       "n": "DHIKZ",
@@ -1528,23 +1534,9 @@
       "photo": "/globals/coaches/LIPAO.webp"
     },
     {
-      "n": "SHIN",
-      "team": "Team Flash",
-      "r": 91,
-      "photo": "/globals/coaches/SHIN.webp",
-      "fl": "vietnam"
-    },
-    {
       "n": "AVG",
       "team": "KBM! FDS",
       "r": 89
-    },
-    {
-      "n": "DLONG",
-      "team": "Buriram United Esports",
-      "r": 89,
-      "photo": "/globals/coaches/DLONG.webp",
-      "fl": "thailand"
     },
     {
       "n": "PUTSGRILO",
@@ -1665,12 +1657,6 @@
       "team": "CIVIS",
       "r": 79,
       "photo": "/laff/staff/LZZ.png"
-    },
-    {
-      "n": "WILL",
-      "team": "CIVIS",
-      "r": 79,
-      "photo": "/laff/staff/WILL.png"
     },
     {
       "n": "AFM",
