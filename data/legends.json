@@ -1,0 +1,1312 @@
+{
+  "teams": [
+    {
+      "n": "Corinthians",
+      "s": "C",
+      "logo": ""
+    },
+    {
+      "n": "Phoenix Force",
+      "s": "PF",
+      "logo": ""
+    },
+    {
+      "n": "Attack All Around",
+      "s": "AAA",
+      "logo": ""
+    },
+    {
+      "n": "EVOS Phoenix",
+      "s": "EP",
+      "logo": ""
+    },
+    {
+      "n": "Magic Squad",
+      "s": "MS",
+      "logo": ""
+    },
+    {
+      "n": "EVOS Capital",
+      "s": "EC",
+      "logo": ""
+    },
+    {
+      "n": "Buriram United Esports",
+      "s": "BRU",
+      "logo": "/img/logos/globals/902000045.png"
+    },
+    {
+      "n": "FLUXO W7M",
+      "s": "FX",
+      "logo": "/img/logos/globals/902000053.png"
+    },
+    {
+      "n": "LOUD",
+      "s": "LOUD",
+      "logo": "/img/logos/globals/902000054.png"
+    },
+    {
+      "n": "All Gamers Global",
+      "s": "AG",
+      "logo": "/img/logos/globals/902000046.png"
+    },
+    {
+      "n": "LOS",
+      "s": "LOS",
+      "logo": "/img/logos/globals/902000055.png"
+    },
+    {
+      "n": "RRQ",
+      "s": "RRQ",
+      "logo": "/img/logos/globals/902000048.png"
+    },
+    {
+      "n": "LYON",
+      "s": "LYON",
+      "logo": "/img/logos/globals/902000034.png"
+    },
+    {
+      "n": "ONIC",
+      "s": "ONIC",
+      "logo": "/img/logos/globals/902000049.png"
+    },
+    {
+      "n": "AFROGAMES",
+      "s": "AFG",
+      "logo": "/img/logos/br/afrogames.webp"
+    },
+    {
+      "n": "P Esports",
+      "s": "PE",
+      "logo": "/img/logos/globals/902000044.png"
+    }
+  ],
+  "players": [
+    {
+      "n": "JOENA",
+      "team": "EVOS Phoenix",
+      "role": "BOMBER",
+      "r": 97,
+      "fl": "thailand",
+      "igl": 1,
+      "photo": "/globals/players/JOENA.webp"
+    },
+    {
+      "n": "MOSHI",
+      "team": "Buriram United Esports",
+      "role": "SNIPER",
+      "r": 97,
+      "fl": "thailand",
+      "photo": "/globals/players/MOSHI.webp"
+    },
+    {
+      "n": "GETHIGH",
+      "team": "EVOS Phoenix",
+      "role": "BOMBER",
+      "r": 97,
+      "fl": "thailand"
+    },
+    {
+      "n": "THECRUZ",
+      "team": "Phoenix Force",
+      "role": "SNIPER",
+      "r": 97,
+      "fl": "thailand"
+    },
+    {
+      "n": "BOPS",
+      "team": "FLUXO W7M",
+      "role": "BOMBER",
+      "r": 97,
+      "fl": "brazil",
+      "igl": 1,
+      "photo": "/photos/globals/jogadores/BOPS.png"
+    },
+    {
+      "n": "GIUH",
+      "team": "FLUXO W7M",
+      "role": "RUSHER",
+      "r": 96,
+      "fl": "brazil",
+      "photo": "/photos/globals/jogadores/GIUH.png"
+    },
+    {
+      "n": "BUT",
+      "team": "FLUXO W7M",
+      "role": "RUSHER",
+      "r": 96,
+      "fl": "brazil"
+    },
+    {
+      "n": "MT7",
+      "team": "FLUXO W7M",
+      "role": "SNIPER",
+      "r": 96,
+      "fl": "brazil",
+      "photo": "/photos/globals/jogadores/MT7.png"
+    },
+    {
+      "n": "D_LONG",
+      "team": "EVOS Phoenix",
+      "role": "RUSHER",
+      "r": 96,
+      "fl": "thailand"
+    },
+    {
+      "n": "WASSANA",
+      "team": "Buriram United Esports",
+      "role": "RUSHER",
+      "r": 96,
+      "fl": "thailand",
+      "photo": "/globals/players/WASSANA.webp"
+    },
+    {
+      "n": "REYYY",
+      "team": "Lendas Indonésia",
+      "role": "RUSHER",
+      "r": 96,
+      "fl": "indonesia"
+    },
+    {
+      "n": "KERORO",
+      "team": "Lendas Tailândia",
+      "role": "RUSHER",
+      "r": 96,
+      "fl": "thailand"
+    },
+    {
+      "n": "DEW",
+      "team": "All Gamers Global",
+      "role": "SNIPER",
+      "r": 96,
+      "fl": "thailand",
+      "igl": 1,
+      "photo": "/globals/players/DEW.webp"
+    },
+    {
+      "n": "HOYSANG",
+      "team": "Attack All Around",
+      "role": "RUSHER",
+      "r": 96,
+      "fl": "thailand"
+    },
+    {
+      "n": "GENERAL",
+      "team": "LOS",
+      "role": "RUSHER",
+      "r": 96,
+      "fl": "brazil",
+      "igl": 1,
+      "photo": "/photos/globals/jogadores/GENERAL.png"
+    },
+    {
+      "n": "NANDO9",
+      "team": "Lendas Brasil",
+      "role": "SNIPER",
+      "r": 96,
+      "fl": "brazil"
+    },
+    {
+      "n": "RAMBO",
+      "team": "Phoenix Force",
+      "role": "RUSHER",
+      "r": 95,
+      "fl": "thailand"
+    },
+    {
+      "n": "JLX",
+      "team": "Attack All Around",
+      "role": "RUSHER",
+      "r": 95,
+      "fl": "thailand"
+    },
+    {
+      "n": "PROXX7",
+      "team": "FLUXO W7M",
+      "role": "RUSHER",
+      "r": 95,
+      "fl": "brazil",
+      "photo": "/photos/globals/jogadores/PROXX7.png"
+    },
+    {
+      "n": "DUTZZ",
+      "team": "RRQ",
+      "role": "BOMBER",
+      "r": 95,
+      "fl": "indonesia",
+      "igl": 1,
+      "photo": "/photos/globals/jogadores/DUTZZ.png"
+    },
+    {
+      "n": "AIMGOD",
+      "team": "Lendas Indonésia",
+      "role": "RUSHER",
+      "r": 95,
+      "fl": "indonesia"
+    },
+    {
+      "n": "ABAY",
+      "team": "RRQ",
+      "role": "RUSHER",
+      "r": 95,
+      "fl": "indonesia",
+      "photo": "/photos/globals/jogadores/ABAY.png"
+    },
+    {
+      "n": "FOLKYY",
+      "team": "Attack All Around",
+      "role": "RUSHER",
+      "r": 95,
+      "fl": "thailand"
+    },
+    {
+      "n": "SOYDELLA",
+      "team": "Lendas Argentina",
+      "role": "RUSHER",
+      "r": 95,
+      "fl": "argentina"
+    },
+    {
+      "n": "ONFIRE",
+      "team": "Lendas Tailândia",
+      "role": "RUSHER",
+      "r": 95,
+      "fl": "thailand"
+    },
+    {
+      "n": "MR05",
+      "team": "Lendas Indonésia",
+      "role": "RUSHER",
+      "r": 95,
+      "fl": "indonesia"
+    },
+    {
+      "n": "SAM13",
+      "team": "Lendas Indonésia",
+      "role": "RUSHER",
+      "r": 95,
+      "fl": "indonesia"
+    },
+    {
+      "n": "JOKER",
+      "team": "LYON",
+      "role": "SNIPER",
+      "r": 94,
+      "fl": "chile",
+      "photo": "/photos/globals/jogadores/JOKER.png"
+    },
+    {
+      "n": "MAAL",
+      "team": "Lendas Indonésia",
+      "role": "SNIPER",
+      "r": 94,
+      "fl": "indonesia"
+    },
+    {
+      "n": "18DEER",
+      "team": "Lendas Indonésia",
+      "role": "RUSHER",
+      "r": 94,
+      "fl": "indonesia"
+    },
+    {
+      "n": "ONEMORE",
+      "team": "Lendas Tailândia",
+      "role": "SNIPER",
+      "r": 94,
+      "fl": "thailand"
+    },
+    {
+      "n": "HAAX",
+      "team": "Lendas Brasil",
+      "role": "BOMBER",
+      "r": 94,
+      "fl": "brazil"
+    },
+    {
+      "n": "CAUAN7",
+      "team": "LOUD",
+      "role": "RUSHER",
+      "r": 94,
+      "fl": "brazil"
+    },
+    {
+      "n": "DEADGOD",
+      "team": "Lendas Brasil",
+      "role": "BOMBER",
+      "r": 94,
+      "fl": "brazil"
+    },
+    {
+      "n": "MODESTIA",
+      "team": "Lendas Brasil",
+      "role": "BOMBER",
+      "r": 94,
+      "fl": "brazil"
+    },
+    {
+      "n": "GAMEZKING",
+      "team": "LYON",
+      "role": "RUSHER",
+      "r": 94,
+      "fl": "chile",
+      "igl": 1,
+      "photo": "/photos/globals/jogadores/GAMEZKING.png"
+    },
+    {
+      "n": "BARA",
+      "team": "Lendas Indonésia",
+      "role": "RUSHER",
+      "r": 94,
+      "fl": "indonesia"
+    },
+    {
+      "n": "NODA",
+      "team": "Lendas Brasil",
+      "role": "RUSHER",
+      "r": 94,
+      "fl": "brazil"
+    },
+    {
+      "n": "CARAMEL",
+      "team": "Attack All Around",
+      "role": "SNIPER",
+      "r": 93,
+      "fl": "thailand"
+    },
+    {
+      "n": "COUGAR",
+      "team": "Lendas Tailândia",
+      "role": "RUSHER",
+      "r": 93,
+      "fl": "thailand"
+    },
+    {
+      "n": "RASYAH",
+      "team": "Lendas Indonésia",
+      "role": "RUSHER",
+      "r": 93,
+      "fl": "indonesia"
+    },
+    {
+      "n": "KOCEEL",
+      "team": "Lendas Indonésia",
+      "role": "SNIPER",
+      "r": 93,
+      "fl": "indonesia"
+    },
+    {
+      "n": "GEDAY",
+      "team": "ONIC",
+      "role": "BOMBER",
+      "r": 93,
+      "fl": "indonesia",
+      "photo": "/photos/globals/jogadores/GEDAY.png"
+    },
+    {
+      "n": "COZQ",
+      "team": "Lendas Tailândia",
+      "role": "SNIPER",
+      "r": 93,
+      "fl": "thailand"
+    },
+    {
+      "n": "ABAAAX",
+      "team": "Lendas Indonésia",
+      "role": "RUSHER",
+      "r": 93,
+      "fl": "indonesia"
+    },
+    {
+      "n": "BAROS",
+      "team": "All Gamers Global",
+      "role": "BOMBER",
+      "r": 93,
+      "fl": "thailand",
+      "photo": "/globals/players/BAROS.webp"
+    },
+    {
+      "n": "PETER",
+      "team": "AFROGAMES",
+      "role": "RUSHER",
+      "r": 93,
+      "fl": "brazil",
+      "igl": 1,
+      "photo": "/photos/br/jogadores/PETER.webp"
+    },
+    {
+      "n": "YAGO",
+      "team": "LOS",
+      "role": "SNIPER",
+      "r": 93,
+      "fl": "brazil",
+      "photo": "/photos/globals/jogadores/YAGO.png"
+    },
+    {
+      "n": "RAZOR",
+      "team": "Lendas Indonésia",
+      "role": "BOMBER",
+      "r": 93,
+      "fl": "indonesia"
+    },
+    {
+      "n": "SHIN",
+      "team": "Lendas Vietnã",
+      "role": "RUSHER",
+      "r": 93,
+      "fl": "vietnam"
+    },
+    {
+      "n": "NOBRU",
+      "team": "Corinthians",
+      "role": "RUSHER",
+      "r": 92,
+      "fl": "brazil"
+    },
+    {
+      "n": "BEO",
+      "team": "Lendas Vietnã",
+      "role": "RUSHER",
+      "r": 92,
+      "fl": "vietnam"
+    },
+    {
+      "n": "LEGAELOTH",
+      "team": "Lendas Indonésia",
+      "role": "RUSHER",
+      "r": 92,
+      "fl": "indonesia"
+    },
+    {
+      "n": "KRONOS",
+      "team": "EVOS Capital",
+      "role": "BOMBER",
+      "r": 92,
+      "fl": "brazil"
+    },
+    {
+      "n": "SAIFA",
+      "team": "All Gamers Global",
+      "role": "RUSHER",
+      "r": 92,
+      "fl": "thailand",
+      "photo": "/globals/players/SAIFA.webp"
+    },
+    {
+      "n": "JOACOZD",
+      "team": "LYON",
+      "role": "SNIPER",
+      "r": 92,
+      "fl": "chile",
+      "photo": "/photos/globals/jogadores/JOACOZD.png"
+    },
+    {
+      "n": "NAMELESS",
+      "team": "All Gamers Global",
+      "role": "RUSHER",
+      "r": 92,
+      "fl": "thailand",
+      "photo": "/globals/players/NAMELESS.webp"
+    },
+    {
+      "n": "KOJAAAA",
+      "team": "Lendas Indonésia",
+      "role": "BOMBER",
+      "r": 92,
+      "fl": "indonesia"
+    },
+    {
+      "n": "STREET",
+      "team": "Lendas Indonésia",
+      "role": "SNIPER",
+      "r": 92,
+      "fl": "indonesia"
+    },
+    {
+      "n": "NEO",
+      "team": "Lendas Vietnã",
+      "role": "RUSHER",
+      "r": 92,
+      "fl": "vietnam"
+    },
+    {
+      "n": "DZARMARO",
+      "team": "Lendas Rússia",
+      "role": "RUSHER",
+      "r": 92,
+      "fl": "russia"
+    },
+    {
+      "n": "BION",
+      "team": "Lendas Indonésia",
+      "role": "RUSHER",
+      "r": 91,
+      "fl": "indonesia"
+    },
+    {
+      "n": "BLOODY",
+      "team": "Lendas Vietnã",
+      "role": "SNIPER",
+      "r": 91,
+      "fl": "vietnam"
+    },
+    {
+      "n": "ARTEMIS",
+      "team": "Lendas Vietnã",
+      "role": "RUSHER",
+      "r": 91,
+      "fl": "vietnam"
+    },
+    {
+      "n": "THAISON",
+      "team": "Lendas Vietnã",
+      "role": "RUSHER",
+      "r": 91,
+      "fl": "vietnam"
+    },
+    {
+      "n": "ALRAEDY",
+      "team": "EVOS Phoenix",
+      "role": "BOMBER",
+      "r": 91,
+      "fl": "thailand"
+    },
+    {
+      "n": "STOP",
+      "team": "Lendas Tailândia",
+      "role": "RUSHER",
+      "r": 91,
+      "fl": "thailand"
+    },
+    {
+      "n": "LIMIT",
+      "team": "Lendas Tailândia",
+      "role": "RUSHER",
+      "r": 91,
+      "fl": "thailand"
+    },
+    {
+      "n": "CARLOS",
+      "team": "Lendas Equador",
+      "role": "RUSHER",
+      "r": 91,
+      "fl": "ecuador"
+    },
+    {
+      "n": "TEAMSR",
+      "team": "All Gamers Global",
+      "role": "RUSHER",
+      "r": 91,
+      "fl": "thailand",
+      "photo": "/globals/players/TEAMSR.webp"
+    },
+    {
+      "n": "NERO",
+      "team": "P Esports",
+      "role": "BOMBER",
+      "r": 91,
+      "fl": "vietnam",
+      "igl": 1,
+      "photo": "/globals/players/NERO.webp"
+    },
+    {
+      "n": "JOJOOO",
+      "team": "Lendas Indonésia",
+      "role": "BOMBER",
+      "r": 91,
+      "fl": "indonesia"
+    },
+    {
+      "n": "WILL",
+      "team": "Lendas Brasil",
+      "role": "RUSHER",
+      "r": 90,
+      "fl": "brazil"
+    },
+    {
+      "n": "RAONE7",
+      "team": "LOS",
+      "role": "BOMBER",
+      "r": 90,
+      "fl": "brazil",
+      "photo": "/photos/globals/jogadores/RAONE7.png"
+    },
+    {
+      "n": "ABU",
+      "team": "Lendas Indonésia",
+      "role": "RUSHER",
+      "r": 90,
+      "fl": "indonesia"
+    },
+    {
+      "n": "KADYROV",
+      "team": "Lendas Rússia",
+      "role": "RUSHER",
+      "r": 90,
+      "fl": "russia"
+    },
+    {
+      "n": "MERS1",
+      "team": "Lendas Rússia",
+      "role": "BOMBER",
+      "r": 90,
+      "fl": "russia"
+    },
+    {
+      "n": "ERICK11",
+      "team": "Magic Squad",
+      "role": "RUSHER",
+      "r": 90,
+      "fl": "brazil",
+      "photo": "/photos/br/jogadores/ERICK11.webp"
+    },
+    {
+      "n": "DRAXX7",
+      "team": "LOOPS",
+      "role": "RUSHER",
+      "r": 90,
+      "fl": "brazil",
+      "photo": "/photos/br/jogadores/DRAXX7.webp"
+    },
+    {
+      "n": "GUAXA7",
+      "team": "Lendas Brasil",
+      "role": "RUSHER",
+      "r": 90,
+      "fl": "brazil"
+    },
+    {
+      "n": "VINIZX",
+      "team": "Lendas Brasil",
+      "role": "BOMBER",
+      "r": 90,
+      "fl": "brazil"
+    },
+    {
+      "n": "TRAP",
+      "team": "LOUD",
+      "role": "BOMBER",
+      "r": 90,
+      "fl": "brazil",
+      "igl": 1,
+      "photo": "/photos/globals/jogadores/TRAP.png"
+    },
+    {
+      "n": "FUNKYM",
+      "team": "Lendas Vietnã",
+      "role": "RUSHER",
+      "r": 90,
+      "fl": "vietnam"
+    },
+    {
+      "n": "LOST",
+      "team": "LOOPS",
+      "role": "RUSHER",
+      "r": 89,
+      "fl": "brazil",
+      "igl": 1,
+      "photo": "/laff/photos/LOOPS-LOST-2.png"
+    },
+    {
+      "n": "HAK",
+      "team": "LOUD",
+      "role": "RUSHER",
+      "r": 89,
+      "fl": "brazil",
+      "photo": "/photos/globals/jogadores/HAK.png"
+    },
+    {
+      "n": "NICKZ7",
+      "team": "Lendas Brasil",
+      "role": "RUSHER",
+      "r": 89,
+      "fl": "brazil"
+    },
+    {
+      "n": "AZRIEL",
+      "team": "Lendas Indonésia",
+      "role": "SNIPER",
+      "r": 89,
+      "fl": "indonesia"
+    },
+    {
+      "n": "OMBAAC",
+      "team": "Lendas Indonésia",
+      "role": "RUSHER",
+      "r": 89,
+      "fl": "indonesia"
+    },
+    {
+      "n": "LBT",
+      "team": "P Esports",
+      "role": "RUSHER",
+      "r": 89,
+      "fl": "vietnam",
+      "photo": "/globals/players/LBT.webp"
+    },
+    {
+      "n": "SMING",
+      "team": "Lendas Tailândia",
+      "role": "BOMBER",
+      "r": 89,
+      "fl": "thailand"
+    },
+    {
+      "n": "NUNES",
+      "team": "Lendas Brasil",
+      "role": "SNIPER",
+      "r": 89,
+      "fl": "brazil"
+    },
+    {
+      "n": "JOTA",
+      "team": "LEVIATÁN",
+      "role": "RUSHER",
+      "r": 89,
+      "fl": "chile",
+      "photo": "/photos/latam/jogadores/JOTA.webp"
+    },
+    {
+      "n": "XPOZY",
+      "team": "Lendas Tailândia",
+      "role": "BOMBER",
+      "r": 89,
+      "fl": "thailand"
+    },
+    {
+      "n": "DIAMOND",
+      "team": "Lendas Tailândia",
+      "role": "BOMBER",
+      "r": 89,
+      "fl": "thailand"
+    },
+    {
+      "n": "ALAN",
+      "team": "P Esports",
+      "role": "BOMBER",
+      "r": 88,
+      "fl": "vietnam",
+      "photo": "/globals/players/ALAN.webp"
+    },
+    {
+      "n": "JEISSON",
+      "team": "Lendas Equador",
+      "role": "RUSHER",
+      "r": 88,
+      "fl": "ecuador"
+    },
+    {
+      "n": "DARKOL",
+      "team": "Lendas Indonésia",
+      "role": "SNIPER",
+      "r": 88,
+      "fl": "indonesia"
+    },
+    {
+      "n": "PACMAN",
+      "team": "Lendas Indonésia",
+      "role": "RUSHER",
+      "r": 88,
+      "fl": "indonesia"
+    },
+    {
+      "n": "CANO",
+      "team": "Lendas Colômbia",
+      "role": "SNIPER",
+      "r": 88,
+      "fl": "colombia"
+    },
+    {
+      "n": "BZP10",
+      "team": "Lendas Brasil",
+      "role": "SNIPER",
+      "r": 88,
+      "fl": "brazil"
+    },
+    {
+      "n": "DHIKZ",
+      "team": "Lendas Indonésia",
+      "role": "RUSHER",
+      "r": 88,
+      "fl": "indonesia"
+    },
+    {
+      "n": "EASY",
+      "team": "DUX INVICTUS",
+      "role": "SNIPER",
+      "r": 88,
+      "fl": "brazil",
+      "photo": "/laff/photos/DUX%20INVICTUS-EASY.png"
+    },
+    {
+      "n": "HENDER",
+      "team": "Lendas Brasil",
+      "role": "BOMBER",
+      "r": 88,
+      "fl": "brazil"
+    },
+    {
+      "n": "LENNO",
+      "team": "Lendas Brasil",
+      "role": "BOMBER",
+      "r": 88,
+      "fl": "brazil"
+    },
+    {
+      "n": "LOIRORJ",
+      "team": "Lendas Brasil",
+      "role": "RUSHER",
+      "r": 88,
+      "fl": "brazil"
+    },
+    {
+      "n": "ERICKK",
+      "team": "Lendas México",
+      "role": "RUSHER",
+      "r": 87,
+      "fl": "mexico"
+    },
+    {
+      "n": "QLUSO",
+      "team": "QUISQUEYA FD",
+      "role": "BOMBER",
+      "r": 87,
+      "fl": "argentina",
+      "igl": 1,
+      "photo": "/photos/latam/jogadores/QLUSO.webp"
+    },
+    {
+      "n": "BRIAN",
+      "team": "Lendas Vietnã",
+      "role": "BOMBER",
+      "r": 87,
+      "fl": "vietnam"
+    },
+    {
+      "n": "DOLPHIN",
+      "team": "Lendas Vietnã",
+      "role": "BOMBER",
+      "r": 87,
+      "fl": "vietnam"
+    },
+    {
+      "n": "FIWGOD",
+      "team": "Lendas Tailândia",
+      "role": "RUSHER",
+      "r": 87,
+      "fl": "thailand"
+    },
+    {
+      "n": "DACLOP",
+      "team": "Lendas Vietnã",
+      "role": "SNIPER",
+      "r": 87,
+      "fl": "vietnam"
+    },
+    {
+      "n": "BINXU",
+      "team": "Lendas Vietnã",
+      "role": "RUSHER",
+      "r": 87,
+      "fl": "vietnam"
+    },
+    {
+      "n": "KENZOO",
+      "team": "Lendas Indonésia",
+      "role": "BOMBER",
+      "r": 87,
+      "fl": "indonesia"
+    },
+    {
+      "n": "VAJNIY",
+      "team": "Lendas Rússia",
+      "role": "SNIPER",
+      "r": 87,
+      "fl": "russia"
+    },
+    {
+      "n": "FIXA",
+      "team": "Corinthians",
+      "role": "BOMBER",
+      "r": 87,
+      "fl": "brazil"
+    },
+    {
+      "n": "IAMSOUZA",
+      "team": "Lendas Indonésia",
+      "role": "SNIPER",
+      "r": 87,
+      "fl": "indonesia"
+    },
+    {
+      "n": "TURBO",
+      "team": "LYON",
+      "role": "RUSHER",
+      "r": 86,
+      "fl": "chile",
+      "photo": "/photos/latam/jogadores/TURBO.webp"
+    },
+    {
+      "n": "JAPA",
+      "team": "Corinthians",
+      "role": "RUSHER",
+      "r": 86,
+      "fl": "brazil",
+      "igl": 1,
+      "photo": "/laff/photos/RUSH%20LEOPARDOS%20ACADEMY-JAPA.png"
+    },
+    {
+      "n": "WINGS",
+      "team": "Lendas Indonésia",
+      "role": "BOMBER",
+      "r": 86,
+      "fl": "indonesia"
+    },
+    {
+      "n": "DARK",
+      "team": "Lendas Vietnã",
+      "role": "RUSHER",
+      "r": 86,
+      "fl": "vietnam"
+    },
+    {
+      "n": "PIRES",
+      "team": "Corinthians",
+      "role": "RUSHER",
+      "r": 86,
+      "fl": "brazil"
+    },
+    {
+      "n": "BAD",
+      "team": "Lendas Chile",
+      "role": "RUSHER",
+      "r": 86,
+      "fl": "chile"
+    },
+    {
+      "n": "JOKERR",
+      "team": "Lendas Indonésia",
+      "role": "SNIPER",
+      "r": 86,
+      "fl": "indonesia"
+    },
+    {
+      "n": "LEVELUP",
+      "team": "Corinthians",
+      "role": "RUSHER",
+      "r": 86,
+      "fl": "brazil"
+    },
+    {
+      "n": "MAYBEE",
+      "team": "Lendas Indonésia",
+      "role": "SNIPER",
+      "r": 86,
+      "fl": "indonesia"
+    },
+    {
+      "n": "THEGHOST",
+      "team": "Lendas Vietnã",
+      "role": "BOMBER",
+      "r": 86,
+      "fl": "vietnam"
+    },
+    {
+      "n": "ITALO",
+      "team": "Lendas Brasil",
+      "role": "SNIPER",
+      "r": 86,
+      "fl": "brazil"
+    },
+    {
+      "n": "PROTETAE",
+      "team": "Lendas Tailândia",
+      "role": "BOMBER",
+      "r": 85,
+      "fl": "thailand"
+    },
+    {
+      "n": "OSAKA77",
+      "team": "Lendas Tailândia",
+      "role": "RUSHER",
+      "r": 85,
+      "fl": "thailand"
+    },
+    {
+      "n": "IKAL",
+      "team": "Lendas Indonésia",
+      "role": "RUSHER",
+      "r": 85,
+      "fl": "indonesia"
+    },
+    {
+      "n": "KIBA",
+      "team": "Lendas Indonésia",
+      "role": "RUSHER",
+      "r": 85,
+      "fl": "indonesia"
+    },
+    {
+      "n": "POOKGOD",
+      "team": "Attack All Around",
+      "role": "RUSHER",
+      "r": 85,
+      "fl": "thailand"
+    },
+    {
+      "n": "BANH",
+      "team": "Lendas Vietnã",
+      "role": "SNIPER",
+      "r": 85,
+      "fl": "vietnam"
+    },
+    {
+      "n": "CHINOY",
+      "team": "Lendas Tailândia",
+      "role": "RUSHER",
+      "r": 85,
+      "fl": "thailand"
+    },
+    {
+      "n": "FAQ7",
+      "team": "LEVIATÁN",
+      "role": "RUSHER",
+      "r": 85,
+      "fl": "argentina",
+      "photo": "/photos/latam/jogadores/FAQ7.webp"
+    },
+    {
+      "n": "XPENSION",
+      "team": "Lendas Tailândia",
+      "role": "BOMBER",
+      "r": 85,
+      "fl": "thailand"
+    },
+    {
+      "n": "PÃO7",
+      "team": "LOOPS",
+      "role": "SNIPER",
+      "r": 85,
+      "fl": "brazil",
+      "photo": "/laff/photos/LOOPS-PAO7-2.png"
+    },
+    {
+      "n": "RIGBY",
+      "team": "Lendas Brasil",
+      "role": "RUSHER",
+      "r": 85,
+      "fl": "brazil"
+    },
+    {
+      "n": "SEBAS",
+      "team": "NOVA LEGIÓN",
+      "role": "RUSHER",
+      "r": 84,
+      "fl": "colombia",
+      "photo": "/photos/latam/jogadores/SEBAS.webp"
+    },
+    {
+      "n": "NICKO",
+      "team": "LMG ESPORT",
+      "role": "BOMBER",
+      "r": 84,
+      "fl": "chile",
+      "photo": "/photos/latam/jogadores/NICKO.webp"
+    },
+    {
+      "n": "POONGOD",
+      "team": "Lendas Tailândia",
+      "role": "RUSHER",
+      "r": 84,
+      "fl": "thailand"
+    },
+    {
+      "n": "KAPOM",
+      "team": "Lendas Tailândia",
+      "role": "BOMBER",
+      "r": 84,
+      "fl": "thailand"
+    },
+    {
+      "n": "R7",
+      "team": "DUX INVICTUS",
+      "role": "RUSHER",
+      "r": 86,
+      "fl": "brazil",
+      "photo": "/laff/photos/DUX%20INVICTUS-R7.png"
+    }
+  ],
+  "coaches": [
+    {
+      "n": "Benja",
+      "team": "LYON",
+      "r": 82,
+      "photo": "/globals/coaches/BENJA.webp",
+      "fl": "argentina"
+    },
+    {
+      "n": "ATIQUR RAHMAN",
+      "team": "PIRATE ESPORTS",
+      "r": 65,
+      "fl": "bangladesh"
+    },
+    {
+      "n": "NAIN",
+      "team": "Total Winner Esports",
+      "r": 66,
+      "photo": "/globals/coaches/NAIN.webp",
+      "fl": "pakistan"
+    },
+    {
+      "n": "R3NZY",
+      "team": "Horaa Esports",
+      "r": 69,
+      "photo": "/globals/coaches/R3NZY.webp",
+      "fl": "nepal"
+    },
+    {
+      "n": "MRALI",
+      "team": "xProjekt",
+      "r": 75,
+      "photo": "/globals/coaches/MRALI.webp",
+      "fl": "morocco"
+    },
+    {
+      "n": "BRN",
+      "team": "Stellar Esport",
+      "r": 68,
+      "photo": "/globals/coaches/BRN.webp",
+      "fl": "united-states"
+    },
+    {
+      "n": "SHIN",
+      "team": "Team Flash",
+      "r": 91,
+      "photo": "/globals/coaches/SHIN.webp",
+      "fl": "vietnam"
+    },
+    {
+      "n": "4SURE",
+      "team": "GOW",
+      "r": 80,
+      "photo": "/globals/coaches/4SURE.webp",
+      "fl": "vietnam"
+    },
+    {
+      "n": "HOANGANH",
+      "team": "P Esports",
+      "r": 94,
+      "photo": "/globals/coaches/HOANGANH.webp",
+      "fl": "vietnam"
+    },
+    {
+      "n": "DLONG",
+      "team": "Buriram United Esports",
+      "r": 89,
+      "photo": "/globals/coaches/DLONG.webp",
+      "fl": "thailand"
+    },
+    {
+      "n": "PEPONLY",
+      "team": "All Gamers Global",
+      "r": 87,
+      "photo": "/globals/coaches/PEPONLY.webp",
+      "fl": "thailand"
+    },
+    {
+      "n": "CHRISJO",
+      "team": "Bigetron by Vitality",
+      "r": 80,
+      "photo": "/globals/coaches/CHRISJO.webp",
+      "fl": "indonesia"
+    },
+    {
+      "n": "ADY",
+      "team": "RRQ",
+      "r": 80,
+      "photo": "/globals/coaches/ADY.webp",
+      "fl": "indonesia"
+    },
+    {
+      "n": "AFM",
+      "team": "ONIC",
+      "r": 77,
+      "photo": "/globals/coaches/AFM.webp",
+      "fl": "indonesia"
+    },
+    {
+      "n": "FROIS",
+      "team": "Team Apex Gaming",
+      "r": 70,
+      "photo": "/globals/coaches/FROIS.webp",
+      "fl": "india"
+    },
+    {
+      "n": "LUUKING",
+      "team": "FLUXO W7M",
+      "r": 96,
+      "photo": "/globals/coaches/LUUKING.webp",
+      "fl": "brazil"
+    },
+    {
+      "n": "JOKER",
+      "team": "LOUD",
+      "r": 91,
+      "photo": "/globals/coaches/JOKER.webp",
+      "fl": "brazil"
+    },
+    {
+      "n": "LIPAO",
+      "team": "LOS",
+      "r": 84,
+      "photo": "/globals/coaches/LIPAO.webp",
+      "fl": "brazil"
+    },
+    {
+      "n": "KIRA",
+      "team": "Blue Cheese",
+      "r": 75,
+      "photo": "/globals/coaches/KIRA.webp",
+      "fl": "colombia"
+    },
+    {
+      "n": "SULLIVAN",
+      "team": "GunDynasty",
+      "r": 80,
+      "photo": "/globals/coaches/SULLIVAN.webp",
+      "fl": "ecuador"
+    }
+  ],
+  "analysts": [
+    {
+      "n": "LORENZ",
+      "team": "RRQ",
+      "r": 78,
+      "fl": "indonesia"
+    },
+    {
+      "n": "JAYA",
+      "team": "LOS",
+      "r": 82,
+      "fl": "brazil"
+    },
+    {
+      "n": "RENAN",
+      "team": "FLUXO W7M",
+      "r": 94,
+      "fl": "brazil"
+    },
+    {
+      "n": "VT",
+      "team": "Stellar Esport",
+      "r": 66,
+      "fl": "brazil"
+    },
+    {
+      "n": "VAIBHAV",
+      "team": "ParadoX Gaming",
+      "r": 72,
+      "fl": "india"
+    }
+  ]
+}
