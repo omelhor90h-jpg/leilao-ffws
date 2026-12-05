@@ -71,11 +71,6 @@
       "logo": "/img/logos/globals/902000049.png"
     },
     {
-      "n": "AFROGAMES",
-      "s": "AFG",
-      "logo": "/img/logos/br/afrogames.webp"
-    },
-    {
       "n": "P Esports",
       "s": "PE",
       "logo": "/img/logos/globals/902000044.png"
@@ -189,6 +184,11 @@
       "n": "LOUD SNICKERS",
       "s": "LOUD",
       "logo": "/img/logos/br/loud-snickers.webp"
+    },
+    {
+      "n": "AFROGAMES",
+      "s": "AFG",
+      "logo": "/img/logos/br/afrogames.webp"
     },
     {
       "n": "INFLUENCE RAGE",
@@ -783,12 +783,10 @@
     },
     {
       "n": "PETER",
-      "team": "AFROGAMES",
+      "team": "Lendas Tailândia",
       "role": "RUSHER",
       "r": 93,
-      "fl": "brazil",
-      "igl": 1,
-      "photo": "/photos/br/jogadores/PETER.webp"
+      "fl": "thailand"
     },
     {
       "n": "YAGO",
@@ -1305,11 +1303,9 @@
     {
       "n": "JAPA",
       "team": "Corinthians",
-      "role": "RUSHER",
+      "role": "BOMBER",
       "r": 86,
-      "fl": "brazil",
-      "igl": 1,
-      "photo": "/laff/photos/RUSH%20LEOPARDOS%20ACADEMY-JAPA.png"
+      "fl": "brazil"
     },
     {
       "n": "WINGS",
