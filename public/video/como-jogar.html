@@ -316,7 +316,7 @@ function sDrop(t) { // 22.5–27.5
   // times (4 jogadores cada, com logo)
   const TM = [["los", "#fb923c"], ["intz", "#38bdf8"], ["fluxo", "#e879f9"], ["solid", "#a3e635"], ["alpha", "#f97316"], ["loud", "#22c55e"]];
   const pos = TM.map(([k, col], i) => {
-    const ang = i * 1.05 + .4, d0 = sz * .36, d = d0 * (1 - .62 * ease(u)) + 14 * Math.sin(t * 2.2 + i);
+    const ang = i * 1.05 + .4, d0 = sz * .36, d = d0 * (1 - .75 * ease(u)) + 14 * Math.sin(t * 2.2 + i);
     return { k, col, x: scx + Math.cos(ang) * d, y: scy + Math.sin(ang) * d };
   });
   // cada jogador anda solto em volta do time
@@ -325,9 +325,9 @@ function sDrop(t) { // 22.5–27.5
     const rad = 36 + 22 * Math.sin(tt * (.8 + j * .23) + p.i * j + 1);
     return [p.x + Math.cos(ang) * rad, p.y + Math.sin(ang) * rad];
   };
-  const teamAt = (i, tt) => { const uu = clamp((tt - a) / 5), ang = i * 1.05 + .4, d = sz * .36 * (1 - .62 * ease(uu)) + 14 * Math.sin(tt * 2.2 + i); return { x: scx + Math.cos(ang) * d, y: scy + Math.sin(ang) * d, i }; };
+  const teamAt = (i, tt) => { const uu = clamp((tt - a) / 5), ang = i * 1.05 + .4, d = sz * .36 * (1 - .75 * ease(uu)) + 14 * Math.sin(tt * 2.2 + i); return { x: scx + Math.cos(ang) * d, y: scy + Math.sin(ang) * d, i }; };
   // simulação determinística: só cai quem leva tiro de inimigo perto
-  const RANGE = sz * .14, DT = .05, HP = 5;
+  const RANGE = sz * .06, DT = .05, HP = 4;
   const st = TM.map(() => [0, 1, 2, 3].map(() => ({ hp: HP, deadAt: null, dx: 0, dy: 0 })));
   const at = (i, j, tt) => { const s = st[i][j]; if (s.deadAt != null && tt >= s.deadAt) return [s.dx, s.dy]; return plAt(teamAt(i, tt), j, tt); };
   let shots = [];
@@ -336,7 +336,7 @@ function sDrop(t) { // 22.5–27.5
     for (let i = 0; i < TM.length; i++) for (let j = 0; j < 4; j++) if (st[i][j].deadAt == null) now.push({ i, j, p: plAt(teamAt(i, tt), j, tt) });
     const fired = [];
     for (const o of now) {
-      if (Math.sin(tt * (9 + o.j * 2.3 + o.i) + o.i * 2 + o.j * 1.7) < .8) continue;
+      if (Math.sin(tt * (9 + o.j * 2.3 + o.i) + o.i * 2 + o.j * 1.7) < .6) continue;
       let best = null, bd = RANGE; for (const e of now) { if (e.i == o.i) continue; const d = Math.hypot(e.p[0] - o.p[0], e.p[1] - o.p[1]); if (d < bd) { bd = d; best = e; } }
       if (!best) continue; fired.push([o.p, best.p]);
       // os 3 primeiros times levam vantagem (são os "nossos" no vídeo)
