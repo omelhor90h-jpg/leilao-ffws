@@ -1466,108 +1466,25 @@
   ],
   "coaches": [
     {
-      "n": "Benja",
+      "n": "BENJA",
       "team": "LYON",
-      "r": 82,
-      "photo": "/globals/coaches/BENJA.webp",
-      "fl": "argentina"
+      "r": 98,
+      "fl": "argentina",
+      "photo": "/globals/coaches/BENJA.webp"
     },
     {
-      "n": "ATIQUR RAHMAN",
-      "team": "PIRATE ESPORTS",
-      "r": 65,
-      "fl": "bangladesh"
+      "n": "JOKER",
+      "team": "LOUD",
+      "r": 97,
+      "fl": "brazil",
+      "photo": "/globals/coaches/JOKER.webp"
     },
     {
-      "n": "NAIN",
-      "team": "Total Winner Esports",
-      "r": 66,
-      "photo": "/globals/coaches/NAIN.webp",
-      "fl": "pakistan"
-    },
-    {
-      "n": "R3NZY",
-      "team": "Horaa Esports",
-      "r": 69,
-      "photo": "/globals/coaches/R3NZY.webp",
-      "fl": "nepal"
-    },
-    {
-      "n": "MRALI",
-      "team": "xProjekt",
-      "r": 75,
-      "photo": "/globals/coaches/MRALI.webp",
-      "fl": "morocco"
-    },
-    {
-      "n": "BRN",
-      "team": "Stellar Esport",
-      "r": 68,
-      "photo": "/globals/coaches/BRN.webp",
-      "fl": "united-states"
-    },
-    {
-      "n": "SHIN",
-      "team": "Team Flash",
-      "r": 91,
-      "photo": "/globals/coaches/SHIN.webp",
-      "fl": "vietnam"
-    },
-    {
-      "n": "4SURE",
-      "team": "GOW",
-      "r": 80,
-      "photo": "/globals/coaches/4SURE.webp",
-      "fl": "vietnam"
-    },
-    {
-      "n": "HOANGANH",
-      "team": "P Esports",
-      "r": 94,
-      "photo": "/globals/coaches/HOANGANH.webp",
-      "fl": "vietnam"
-    },
-    {
-      "n": "DLONG",
-      "team": "Buriram United Esports",
-      "r": 89,
-      "photo": "/globals/coaches/DLONG.webp",
-      "fl": "thailand"
-    },
-    {
-      "n": "PEPONLY",
-      "team": "All Gamers Global",
-      "r": 87,
-      "photo": "/globals/coaches/PEPONLY.webp",
-      "fl": "thailand"
-    },
-    {
-      "n": "CHRISJO",
-      "team": "Bigetron by Vitality",
-      "r": 80,
-      "photo": "/globals/coaches/CHRISJO.webp",
-      "fl": "indonesia"
-    },
-    {
-      "n": "ADY",
-      "team": "RRQ",
-      "r": 80,
-      "photo": "/globals/coaches/ADY.webp",
-      "fl": "indonesia"
-    },
-    {
-      "n": "AFM",
-      "team": "ONIC",
-      "r": 77,
-      "photo": "/globals/coaches/AFM.webp",
-      "fl": "indonesia"
-    },
-    {
-      "n": "FROIS",
-      "team": "Team Apex Gaming",
-      "r": 70,
-      "photo": "/globals/coaches/FROIS.webp",
-      "fl": "india"
+      "n": "SULLIVAN",
+      "team": "GunDynasty",
+      "r": 97,
+      "fl": "ecuador",
+      "photo": "/globals/coaches/SULLIVAN.webp"
     },
     {
       "n": "LUUKING",
@@ -1577,35 +1494,590 @@
       "fl": "brazil"
     },
     {
-      "n": "JOKER",
-      "team": "LOUD",
-      "r": 91,
-      "photo": "/globals/coaches/JOKER.webp",
-      "fl": "brazil"
-    },
-    {
-      "n": "LIPAO",
-      "team": "LOS",
-      "r": 84,
-      "photo": "/globals/coaches/LIPAO.webp",
-      "fl": "brazil"
-    },
-    {
       "n": "KIRA",
+      "team": "NOVA LEGIÓN",
+      "r": 95,
+      "fl": "colombia",
+      "photo": "/globals/coaches/KIRA.webp"
+    },
+    {
+      "n": "VIANA",
+      "team": "TL RISE",
+      "r": 95,
+      "photo": "/laff/staff/TL-RISE-VIANA.png"
+    },
+    {
+      "n": "HOANGANH",
+      "team": "P Esports",
+      "r": 94,
+      "photo": "/globals/coaches/HOANGANH.webp",
+      "fl": "vietnam"
+    },
+    {
+      "n": "LUKAS",
+      "team": "LEVIATÁN",
+      "r": 93,
+      "fl": "argentina"
+    },
+    {
+      "n": "LIPÃO",
+      "team": "LOS",
+      "r": 92,
+      "fl": "brazil",
+      "photo": "/globals/coaches/LIPAO.webp"
+    },
+    {
+      "n": "RASHID",
+      "team": "INFINITY",
+      "r": 92,
+      "fl": "brazil"
+    },
+    {
+      "n": "MAVERICK",
+      "team": "CACM ESPORTS",
+      "r": 91,
+      "fl": "ecuador"
+    },
+    {
+      "n": "SHIN",
+      "team": "Team Flash",
+      "r": 91,
+      "photo": "/globals/coaches/SHIN.webp",
+      "fl": "vietnam"
+    },
+    {
+      "n": "ALCA",
+      "team": "ESTORM DRK",
+      "r": 89,
+      "fl": "ecuador"
+    },
+    {
+      "n": "AVG",
+      "team": "KBM! FDS",
+      "r": 89
+    },
+    {
+      "n": "DLONG",
+      "team": "Buriram United Esports",
+      "r": 89,
+      "photo": "/globals/coaches/DLONG.webp",
+      "fl": "thailand"
+    },
+    {
+      "n": "PUTSGRILO",
+      "team": "TEAM SOLID",
+      "r": 89,
+      "fl": "brazil"
+    },
+    {
+      "n": "MUFASA",
+      "team": "BLOODY BROTHERS",
+      "r": 88,
+      "fl": "venezuela"
+    },
+    {
+      "n": "MARIANO",
+      "team": "9Z TEAM",
+      "r": 87,
+      "fl": "argentina"
+    },
+    {
+      "n": "PEPONLY",
+      "team": "All Gamers Global",
+      "r": 87,
+      "photo": "/globals/coaches/PEPONLY.webp",
+      "fl": "thailand"
+    },
+    {
+      "n": "SDZIN",
+      "team": "DUX INVICTUS",
+      "r": 87,
+      "photo": "/laff/staff/SDZIN.png"
+    },
+    {
+      "n": "WF9",
+      "team": "INFLUENCE RAGE",
+      "r": 87,
+      "fl": "brazil"
+    },
+    {
+      "n": "HIDE",
+      "team": "HNS ESPORT",
+      "r": 85,
+      "fl": "mexico"
+    },
+    {
+      "n": "RIBAS",
+      "team": "RUSH GAMING",
+      "r": 84,
+      "fl": "brazil"
+    },
+    {
+      "n": "NINJA",
+      "team": "LOOPS",
+      "r": 83,
+      "photo": "/laff/staff/LOOPS-NINJA.png"
+    },
+    {
+      "n": "SOFIA",
+      "team": "QUISQUEYA FD",
+      "r": 83,
+      "fl": "mexico"
+    },
+    {
+      "n": "CAPGUI",
+      "team": "INTZ",
+      "r": 82,
+      "fl": "brazil"
+    },
+    {
+      "n": "NINJA7",
+      "team": "CPT VOX",
+      "r": 82,
+      "photo": "/laff/staff/CPTVOX-NINJA7.png"
+    },
+    {
+      "n": "ZAZA",
       "team": "Blue Cheese",
-      "r": 75,
-      "photo": "/globals/coaches/KIRA.webp",
+      "r": 82,
       "fl": "colombia"
     },
     {
-      "n": "SULLIVAN",
-      "team": "GunDynasty",
+      "n": "FROIS",
+      "team": "PHOENIX HAWK",
+      "r": 81,
+      "photo": "/globals/coaches/FROIS.webp"
+    },
+    {
+      "n": "QUEIROZ",
+      "team": "ALPHA7",
+      "r": 81,
+      "fl": "brazil"
+    },
+    {
+      "n": "4SURE",
+      "team": "GOW",
       "r": 80,
-      "photo": "/globals/coaches/SULLIVAN.webp",
-      "fl": "ecuador"
+      "photo": "/globals/coaches/4SURE.webp",
+      "fl": "vietnam"
+    },
+    {
+      "n": "ABREU",
+      "team": "RISE GAMING",
+      "r": 80,
+      "fl": "brazil"
+    },
+    {
+      "n": "ADY",
+      "team": "RRQ",
+      "r": 80,
+      "photo": "/globals/coaches/ADY.webp",
+      "fl": "indonesia"
+    },
+    {
+      "n": "BRYANK1NG",
+      "team": "VISION STCZ",
+      "r": 80,
+      "photo": "/laff/staff/BRYANK1NG.png"
+    },
+    {
+      "n": "CHRISJO",
+      "team": "Bigetron by Vitality",
+      "r": 80,
+      "photo": "/globals/coaches/CHRISJO.webp",
+      "fl": "indonesia"
+    },
+    {
+      "n": "CL7",
+      "team": "TET",
+      "r": 80,
+      "photo": "/laff/staff/CL7.png"
+    },
+    {
+      "n": "FRANK7",
+      "team": "VASCO ESPORTS",
+      "r": 80,
+      "photo": "/laff/staff/VASCO-FRANK7.png"
+    },
+    {
+      "n": "JOHN79",
+      "team": "ANTISOCIAL TEAM",
+      "r": 80,
+      "photo": "/laff/staff/JOHN79.png"
+    },
+    {
+      "n": "KING9",
+      "team": "FURY UNITED",
+      "r": 80,
+      "photo": "/laff/staff/KING9.png"
+    },
+    {
+      "n": "LHZZ47",
+      "team": "SANA ESPORTS",
+      "r": 80
+    },
+    {
+      "n": "LIPEE",
+      "team": "K9",
+      "r": 80,
+      "photo": "/laff/staff/K9-LIPEE.png"
+    },
+    {
+      "n": "MARVZ",
+      "team": "RS GAMING",
+      "r": 80
+    },
+    {
+      "n": "NITE",
+      "team": "RUSH LEOPARDOS ACADEMY",
+      "r": 80
+    },
+    {
+      "n": "REVOADA",
+      "team": "SIX EIGHT",
+      "r": 80,
+      "photo": "/laff/staff/REVOADA.jpg"
+    },
+    {
+      "n": "WANHEDA",
+      "team": "MAZE",
+      "r": 80
+    },
+    {
+      "n": "HENRIQUE",
+      "team": "BELLIGOL",
+      "r": 79,
+      "photo": "/laff/silhueta.png"
+    },
+    {
+      "n": "JOÃO",
+      "team": "FUTURY",
+      "r": 79,
+      "photo": "/futury/JOAO.png"
+    },
+    {
+      "n": "LZZ",
+      "team": "CIVIS",
+      "r": 79,
+      "photo": "/laff/staff/LZZ.png"
+    },
+    {
+      "n": "WILL",
+      "team": "CIVIS",
+      "r": 79,
+      "photo": "/laff/staff/WILL.png"
+    },
+    {
+      "n": "AFM",
+      "team": "ONIC",
+      "r": 77,
+      "photo": "/globals/coaches/AFM.webp",
+      "fl": "indonesia"
+    },
+    {
+      "n": "LUBILU",
+      "team": "OUTPLAY",
+      "r": 77
+    },
+    {
+      "n": "MILBRA",
+      "team": "ALL GLORY GAMERHOOD",
+      "r": 76,
+      "fl": "colombia"
+    },
+    {
+      "n": "JOÃO PEDRO",
+      "team": "SX TET",
+      "r": 75,
+      "fl": "brazil"
+    },
+    {
+      "n": "LUIS",
+      "team": "LMG ESPORT",
+      "r": 75,
+      "fl": "venezuela"
+    },
+    {
+      "n": "MRALI",
+      "team": "xProjekt",
+      "r": 75,
+      "photo": "/globals/coaches/MRALI.webp",
+      "fl": "morocco"
+    },
+    {
+      "n": "ANDY",
+      "team": "MÍA CORP",
+      "r": 72,
+      "fl": "costa-rica"
+    },
+    {
+      "n": "AZAY",
+      "team": "AFROGAMES",
+      "r": 71,
+      "fl": "brazil"
+    },
+    {
+      "n": "TATO",
+      "team": "ROW ESPORTS",
+      "r": 71,
+      "fl": "costa-rica"
+    },
+    {
+      "n": "R3NZY",
+      "team": "Horaa Esports",
+      "r": 69,
+      "photo": "/globals/coaches/R3NZY.webp",
+      "fl": "nepal"
+    },
+    {
+      "n": "BRN",
+      "team": "Stellar Esport",
+      "r": 68,
+      "photo": "/globals/coaches/BRN.webp",
+      "fl": "united-states"
+    },
+    {
+      "n": "KYM",
+      "team": "CIVIS",
+      "r": 66,
+      "fl": "brazil"
+    },
+    {
+      "n": "NAIN",
+      "team": "Total Winner Esports",
+      "r": 66,
+      "photo": "/globals/coaches/NAIN.webp",
+      "fl": "pakistan"
+    },
+    {
+      "n": "ATIQUR RAHMAN",
+      "team": "PIRATE ESPORTS",
+      "r": 65,
+      "fl": "bangladesh"
     }
   ],
   "analysts": [
+    {
+      "n": "ANDRW",
+      "team": "GunDynasty",
+      "r": 97,
+      "fl": "colombia"
+    },
+    {
+      "n": "JHAN",
+      "team": "LOUD",
+      "r": 97,
+      "fl": "brazil"
+    },
+    {
+      "n": "RENAN",
+      "team": "FLUXO W7M",
+      "r": 96,
+      "fl": "brazil"
+    },
+    {
+      "n": "BRUNIN",
+      "team": "TL RISE",
+      "r": 95,
+      "photo": "/laff/staff/BRUNIN.jpg"
+    },
+    {
+      "n": "MISTER",
+      "team": "TL RISE",
+      "r": 95
+    },
+    {
+      "n": "JAYA",
+      "team": "LOS",
+      "r": 92,
+      "fl": "brazil"
+    },
+    {
+      "n": "MCFLY",
+      "team": "CACM ESPORTS",
+      "r": 91,
+      "fl": "mexico"
+    },
+    {
+      "n": "CORREIA",
+      "team": "TEAM SOLID",
+      "r": 89,
+      "fl": "brazil"
+    },
+    {
+      "n": "VT",
+      "team": "KBM! FDS",
+      "r": 89,
+      "photo": "/laff/staff/VT.png"
+    },
+    {
+      "n": "SEBAS",
+      "team": "BLOODY BROTHERS",
+      "r": 88,
+      "fl": "colombia"
+    },
+    {
+      "n": "JN10",
+      "team": "DUX INVICTUS",
+      "r": 87,
+      "photo": "/laff/staff/JN10.png"
+    },
+    {
+      "n": "PEDRO",
+      "team": "INFLUENCE RAGE",
+      "r": 87,
+      "fl": "brazil"
+    },
+    {
+      "n": "STUNX",
+      "team": "HNS ESPORT",
+      "r": 85,
+      "fl": "ecuador"
+    },
+    {
+      "n": "C9",
+      "team": "RUSH GAMING",
+      "r": 84,
+      "fl": "brazil"
+    },
+    {
+      "n": "PAN",
+      "team": "QUISQUEYA FD",
+      "r": 83,
+      "fl": "mexico"
+    },
+    {
+      "n": "GM",
+      "team": "Blue Cheese",
+      "r": 82,
+      "fl": "peru"
+    },
+    {
+      "n": "PEREIRA",
+      "team": "INTZ",
+      "r": 82,
+      "fl": "brazil"
+    },
+    {
+      "n": "RK",
+      "team": "CPT VOX",
+      "r": 82,
+      "photo": "/laff/staff/RK.png"
+    },
+    {
+      "n": "FRANK7",
+      "team": "ALPHA7",
+      "r": 81,
+      "fl": "brazil"
+    },
+    {
+      "n": "VT7",
+      "team": "PHOENIX HAWK",
+      "r": 81,
+      "photo": "/laff/staff/PHOENIX-VT7.png"
+    },
+    {
+      "n": "ALEMÃO",
+      "team": "SIX EIGHT",
+      "r": 80,
+      "photo": "/laff/staff/ALEMAO.png"
+    },
+    {
+      "n": "ANGELO",
+      "team": "ANTISOCIAL TEAM",
+      "r": 80
+    },
+    {
+      "n": "CEARA",
+      "team": "VISION STCZ",
+      "r": 80,
+      "photo": "/laff/staff/CEARA.png"
+    },
+    {
+      "n": "DACRUZ",
+      "team": "REAL SD6",
+      "r": 80
+    },
+    {
+      "n": "DRAKEN",
+      "team": "TET",
+      "r": 80,
+      "photo": "/laff/staff/DRAKEN.png"
+    },
+    {
+      "n": "GABRIEL",
+      "team": "TET",
+      "r": 80,
+      "photo": "/laff/staff/TET-GABRIEL.png"
+    },
+    {
+      "n": "GREGUI",
+      "team": "MAZE",
+      "r": 80
+    },
+    {
+      "n": "GUINHO",
+      "team": "FURY UNITED",
+      "r": 80,
+      "photo": "/laff/staff/GUINHO.png"
+    },
+    {
+      "n": "JOTAPE",
+      "team": "FURY UNITED",
+      "r": 80,
+      "photo": "/laff/staff/JOTAPE.png"
+    },
+    {
+      "n": "KING9",
+      "team": "RISE GAMING",
+      "r": 80,
+      "fl": "brazil"
+    },
+    {
+      "n": "MESSI",
+      "team": "REAL SD6",
+      "r": 80
+    },
+    {
+      "n": "MT",
+      "team": "ANTISOCIAL TEAM",
+      "r": 80
+    },
+    {
+      "n": "PH",
+      "team": "A NOVA ORDEM",
+      "r": 80
+    },
+    {
+      "n": "SANTOSS",
+      "team": "K9",
+      "r": 80,
+      "photo": "/laff/staff/SANTOSS.png"
+    },
+    {
+      "n": "BAN",
+      "team": "FUTURY",
+      "r": 79,
+      "photo": "/futury/BAN.jpg"
+    },
+    {
+      "n": "GUI7",
+      "team": "CIVIS",
+      "r": 79,
+      "photo": "/laff/staff/GUI7.png"
+    },
+    {
+      "n": "TN",
+      "team": "FUTURY",
+      "r": 79,
+      "photo": "/futury/TN.png"
+    },
+    {
+      "n": "URSO",
+      "team": "CIVIS",
+      "r": 79,
+      "photo": "/laff/staff/URSO.png"
+    },
     {
       "n": "LORENZ",
       "team": "RRQ",
@@ -1613,28 +2085,39 @@
       "fl": "indonesia"
     },
     {
-      "n": "JAYA",
-      "team": "LOS",
-      "r": 82,
+      "n": "GALLARDO",
+      "team": "ALL GLORY GAMERHOOD",
+      "r": 76,
+      "fl": "mexico"
+    },
+    {
+      "n": "ANDY",
+      "team": "LMG ESPORT",
+      "r": 75,
+      "fl": "colombia"
+    },
+    {
+      "n": "SANTOS",
+      "team": "SX TET",
+      "r": 75,
       "fl": "brazil"
     },
     {
-      "n": "RENAN",
-      "team": "FLUXO W7M",
-      "r": 94,
-      "fl": "brazil"
-    },
-    {
-      "n": "VT",
-      "team": "Stellar Esport",
-      "r": 66,
-      "fl": "brazil"
+      "n": "ELJOX",
+      "team": "ALT F4",
+      "r": 74
     },
     {
       "n": "VAIBHAV",
       "team": "ParadoX Gaming",
       "r": 72,
       "fl": "india"
+    },
+    {
+      "n": "NINJA7",
+      "team": "AFROGAMES",
+      "r": 71,
+      "fl": "brazil"
     }
   ]
 }
