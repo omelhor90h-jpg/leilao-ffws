@@ -736,6 +736,8 @@ function houseNear(map, p, r) {
 // Depois da rotação o time não corre para o meio da safe: fica do lado onde terminou a rotação, só entra o bastante
 // para ficar dentro (até uma fração do raio da safe atual, pelo estilo). Como a safe fecha, todo mundo vai se juntando no fim.
 const SAFE_SPOT = { misto: .55, adiantado: .45, atrasado: .8, agressivo: .35 };
+// Estilo na troca de tiro: o agressivo vai atrás da briga (atira bem mais, mas fica mais exposto); o atrasado evita (atira e apanha menos).
+const STYLE_ATK = { misto: 1, adiantado: 1, atrasado: .95, agressivo: 1.6 }, STYLE_EXP = { misto: 1, adiantado: 1, atrasado: .78, agressivo: 1.15 };
 function safeSpot(zone, p, from, sty) {
   const c = zoneAt(zone, p), m = SAFE_DIA(p, zone.d) / 2 * (SAFE_SPOT[sty] ?? .55) * (p > .75 ? Math.max(.5, 1 - (p - .75) / .2 * .5) : 1), vx = from.x - c.x, vy = from.y - c.y, d = Math.hypot(vx, vy);
   return d <= m ? { x: from.x, y: from.y } : { x: c.x + vx / d * m, y: c.y + vy / d * m };
@@ -1074,7 +1076,7 @@ function queda(r, c, want = {}) {
     const pairs = [];
     for (const v of alive) for (const a of alive) if (a !== v) pairs.push({ v, a, d: dist(v, a) });
     const cov = new Map(alive.map(x => [x, coverAt(map, posAt(x))]));
-    const weight = p => p.d > KILL_RANGE ? 0 : frailty(p.v) * (p.v.heart ? 1.3 : 1) * (1 - COVER * cov.get(p.v)) * pw(p.a) * p.a.up.length * Math.exp(-p.d / FIGHT_RANGE);
+    const weight = p => p.d > KILL_RANGE ? 0 : frailty(p.v) * (p.v.heart ? 1.3 : 1) * (1 - COVER * cov.get(p.v)) * pw(p.a) * p.a.up.length * Math.exp(-p.d / FIGHT_RANGE) * STYLE_ATK[styleOf(p.a.t)] * STYLE_EXP[styleOf(p.v.t)];
     // dois times muito perto sempre trocam tiro: se houver algum par assim, a próxima derrubada sai dele
     // quem está sozinho pode fugir desta troca (não cai agora) e ganha chance maior de salvar na loja
     const fled = new Set(alive.filter(x => !x.heart && x.up.length === 1 && x.down.length && Math.random() < FLEE_CHANCE));
