@@ -1166,7 +1166,13 @@ $$("[data-rank]").forEach(button=>button.onclick=()=>{rankMode=button.dataset.ra
 $$("[data-sort]").forEach(button=>button.onclick=()=>{rankKey=button.dataset.sort;$$("[data-sort]").forEach(x=>x.setAttribute("aria-pressed",String(x===button)));loadRanking()});
 $("#rankBox").ontoggle=loadRanking;$("#rankChamp").onchange=loadRanking;
 
+// menu de formação/estilo aberto: espera fechar para redesenhar (senão a atualização da sala fecha o menu sozinho)
+let renderLater=false;const keepOpen=()=>document.activeElement?.matches?.("select[data-form],select[data-style]");
+document.addEventListener("change",e=>{if(e.target.matches?.("select[data-form],select[data-style]"))setTimeout(()=>e.target.blur(),0)}); // escolheu: solta o menu e redesenha
+document.addEventListener("focusout",e=>{if(renderLater&&e.target.matches?.("select[data-form],select[data-style]"))setTimeout(()=>{if(renderLater&&!keepOpen()){renderLater=false;render()}},0)});
 const render=()=>{
+  if(keepOpen()){renderLater=true;return}
+  renderLater=false;
   renderFutury();
   renderExtras(); renderSitePoll();
   $("#roomToolbar").style.display=S?"flex":"none";
