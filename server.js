@@ -220,7 +220,7 @@ function swapTrade(r, a, i, b, j) {
 function view(r, m) {
   const hid = t => t.id !== m.tid && !!r.members.find(x => x.sid === t.sid)?.hideMoney; // cada técnico escolhe esconder o próprio saldo
   const hide = t => r.cfg.hideOver && t?.id !== m.tid; // over escondido: cada técnico ainda vê o do próprio time
-  const hp = (t, p) => p && { ...p, r: hide(t) ? null : er(t, p), b: hide(t) ? 0 : bonus(t, p) }, hs = (t, s) => s && { ...s, r: hide(t) ? null : s.r }, blind = s => s && { ...s, r: null }, pd = (t, x) => x && (hid(t) ? { ...x, paid: undefined, ...(r.st == "auction" || r.st == "sobras" ? { r: null, b: 0 } : {}) } : x); // pd: quem esconde o saldo esconde o valor pago e, durante o leilão, o over das cartas dele; carta à venda: over só aparece depois de comprada
+  const hp = (t, p) => p && { ...p, r: hide(t) ? null : er(t, p), b: hide(t) ? 0 : bonus(t, p) }, hs = (t, s) => s && { ...s, r: hide(t) ? null : s.r }, blind = s => s && (r.cfg.hideOver ? { ...s, r: null } : s), pd = (t, x) => x && (hid(t) ? { ...x, paid: undefined, ...(r.st == "auction" || r.st == "sobras" ? { r: null, b: 0 } : {}) } : x); // pd: quem esconde o saldo esconde o valor pago e, durante o leilão, o over das cartas dele; carta à venda: over só aparece depois de comprada
   const leader = r.members.find(member => member.sid === r.host);
   const account = futuryAuth.identity(site, leader?.ftToken);
   const futuryTheme = !!account && (account.custom ? account.tag?.toUpperCase() === "FUTURY" : !account.profileTeams?.length);
