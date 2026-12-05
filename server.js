@@ -736,7 +736,7 @@ function houseNear(map, p, r) {
 // para ficar dentro (até uma fração do raio da safe atual, pelo estilo). Como a safe fecha, todo mundo vai se juntando no fim.
 const SAFE_SPOT = { misto: .55, adiantado: .45, atrasado: .8, agressivo: .35 };
 function safeSpot(zone, p, from, sty) {
-  const c = zoneAt(zone, p), m = SAFE_DIA(p, zone.d) / 2 * (SAFE_SPOT[sty] ?? .55) * (p > .8 ? Math.max(.35, 1 - (p - .8) / .2 * .65) : 1), vx = from.x - c.x, vy = from.y - c.y, d = Math.hypot(vx, vy);
+  const c = zoneAt(zone, p), m = SAFE_DIA(p, zone.d) / 2 * (SAFE_SPOT[sty] ?? .55) * (p > .75 ? Math.max(.15, 1 - (p - .75) / .2 * .85) : 1), vx = from.x - c.x, vy = from.y - c.y, d = Math.hypot(vx, vy);
   return d <= m ? { x: from.x, y: from.y } : { x: c.x + vx / d * m, y: c.y + vy / d * m };
 }
 const COVER = .4; // time dentro de casa: até 40% menos chance de ser derrubado

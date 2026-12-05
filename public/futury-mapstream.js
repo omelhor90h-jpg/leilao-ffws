@@ -386,7 +386,7 @@
   // igual ao servidor: depois da rotação o time fica do lado dele, só entra o bastante para ficar dentro da safe
   const SAFE_SPOT = { misto: .55, adiantado: .45, atrasado: .8, agressivo: .35 };
   function safeSpot(z, p, from, sty) {
-    const c = zoneAt(z, p), m = zoneDiameter(p, z.d || 86) / 2 * (SAFE_SPOT[sty] ?? .55) * (p > .8 ? Math.max(.35, 1 - (p - .8) / .2 * .65) : 1), vx = from.x - c.x, vy = from.y - c.y, d = Math.hypot(vx, vy);
+    const c = zoneAt(z, p), m = zoneDiameter(p, z.d || 86) / 2 * (SAFE_SPOT[sty] ?? .55) * (p > .75 ? Math.max(.15, 1 - (p - .75) / .2 * .85) : 1), vx = from.x - c.x, vy = from.y - c.y, d = Math.hypot(vx, vy);
     return d <= m ? { x: from.x, y: from.y } : { x: c.x + vx / d * m, y: c.y + vy / d * m };
   }
   const STYLE_GO = { misto: [.1, .8], adiantado: [.05, .6], atrasado: [.2, .92], agressivo: [.06, .7] };
@@ -446,7 +446,7 @@
     for (const w of list) if (w.live) { const t = teamOf(w.key); if (!groups.has(t)) groups.set(t, []); groups.get(t).push(w); }
     for (const [k, h] of fight) if (h?.v && h.w > .05) { const a = teamOf(k), b = teamOf(h.v); fighting.add(a + ">" + b); fighting.add(b + ">" + a); }
     // no fim (safe fechando) os times têm que ficar juntos na safe pequena: a distância mínima vai diminuindo
-    const late = clamp((zp - .7) / .2, 0, 1), ids = [...groups.keys()], MIN = Math.max(2.5, Math.min(5, dia * .3)) * (1 - late) + 1.2 * late;
+    const late = clamp((zp - .7) / .2, 0, 1), ids = [...groups.keys()], MIN = Math.max(2.5, Math.min(5, dia * .3)) * (1 - late) + .7 * late;
     const r = dia / 2, inside = new Map(list.map(w => [w, Math.hypot(w.x - zc.x, w.y - zc.y) < r]));
     const ctr = t => { const g = groups.get(t); return { x: g.reduce((n, w) => n + w.x, 0) / g.length, y: g.reduce((n, w) => n + w.y, 0) / g.length }; };
     for (let it = 0; it < 6; it++) {
@@ -464,7 +464,7 @@
       if (!moved) break;
     }
     // e jogador por jogador: de times diferentes (sem estar brigando) ninguém fica em cima do outro
-    const live = list.filter(w => w.live), P = 1.8 * (1 - late) + .9 * late;
+    const live = list.filter(w => w.live), P = 1.8 * (1 - late) + .6 * late;
     for (let it = 0; it < 4; it++) for (let a = 0; a < live.length; a++) for (let b = a + 1; b < live.length; b++) {
       const A = live[a], B = live[b], ta = teamOf(A.key), tb = teamOf(B.key);
       if (ta === tb || fighting.has(ta + ">" + tb)) continue;
@@ -480,7 +480,8 @@
     // só no fim (safe 60% fechada em diante), e vai ligando aos poucos para ninguém dar pulo
     const ramp = clamp((zp - .6) / .25, 0, 1);
     if (alive.length < 2 || !worldPx || !ramp) return;
-    const nx = 40 / worldPx * 100 * ramp, ny = 34 / worldPx * 100 * ramp, r = dia / 2;
+    const fit = Math.min(1, dia * .16 / (40 / worldPx * 100)); // na safe pequena o espaço entre os nomes encolhe junto (senão todo mundo vai parar na borda)
+    const nx = 40 / worldPx * 100 * ramp * fit, ny = 34 / worldPx * 100 * ramp * fit, r = dia / 2;
     const inside = alive.map(w => zp >= .4 && Math.hypot(w.x - zc.x, w.y - zc.y) < r);
     for (let it = 0; it < 10; it++) {
       let moved = false;
