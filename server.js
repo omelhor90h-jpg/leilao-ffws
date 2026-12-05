@@ -41,7 +41,7 @@ app.get("/api/data", (q, r) => { // fotos: public/photos/<tema>/{jogadores,coach
   r.send(catalogJson);
 });
 
-const SOB_ROUNDS = 3, SOB_PER_ROUND = 4, SOB_MS = 15000; // Multileilão: 3 rodadas de 4 cartas ao mesmo tempo, 15 s fixos por rodada
+const SOB_ROUNDS = 5, SOB_PER_ROUND = 4, SOB_MS = 15000; // Multileilão: 5 rodadas de 4 cartas ao mesmo tempo, 15 s fixos por rodada
 const MAPS = ["Bermuda", "Kalahari", "Nexterra", "Solara"], rooms = Object.create(null), MAXT = 12;
 const storeDir = process.env.FFWS_DATA_DIR || path.join(__dirname, "var");
 const storeFile = path.join(storeDir, "site.json");
@@ -333,7 +333,7 @@ function updatePoll(r, expired = false) {
   r.teams.forEach(t => t.sob = 1);
   const cards = [...r.left, ...(r.pool || [])];
   const queue = cards.filter(it => r.teams.some(t => (elig(t, it) || t.sid) && t.budget >= 1));
-  // só 12 cartas entram (3 rodadas de 4); o resto fica nas sobras
+  // só 20 cartas entram (5 rodadas de 4); o resto fica nas sobras
   const picked = sh(queue).slice(0, SOB_ROUNDS * SOB_PER_ROUND);
   const queued = new Set(picked);
   Object.assign(r, { queue: picked, left: cards.filter(it => !queued.has(it)), pool: [],
