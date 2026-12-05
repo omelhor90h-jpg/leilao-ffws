@@ -447,7 +447,7 @@
     for (const w of list) if (w.live) { const t = teamOf(w.key); if (!groups.has(t)) groups.set(t, []); groups.get(t).push(w); }
     for (const [k, h] of fight) if (h?.v && h.w > .05) { const a = teamOf(k), b = teamOf(h.v); fighting.add(a + ">" + b); fighting.add(b + ">" + a); }
     // no fim (safe fechando) os times têm que ficar juntos na safe pequena: a distância mínima vai diminuindo
-    const late = clamp((zp - .7) / .2, 0, 1), ids = [...groups.keys()], MIN = Math.max(2.5, Math.min(5, dia * .3)) * (1 - late) + 2.4 * late; // no fim: cada time no seu cantinho, mas todos dentro da safe pequena
+    const late = clamp((zp - .7) / .2, 0, 1), ids = [...groups.keys()], MIN = Math.max(3.2, Math.min(5, dia * .3)) * (1 - late) + 2.4 * late; // no fim: cada time no seu cantinho, mas todos dentro da safe pequena
     const r = dia / 2, inside = new Map(list.map(w => [w, Math.hypot(w.x - zc.x, w.y - zc.y) < r]));
     const ctr = t => { const g = groups.get(t); return { x: g.reduce((n, w) => n + w.x, 0) / g.length, y: g.reduce((n, w) => n + w.y, 0) / g.length }; };
     for (let it = 0; it < 6; it++) {
@@ -541,7 +541,7 @@
     view.zone.hidden = false; view.zone.classList.remove("plan");
     const zp = clamp(tN / Math.max(1, teams.length * 5), 0, 1), dia = zoneDiameter(zp, z.d); // mesma conta do servidor
     const zc = zoneAt(z, zp);
-    formScale = clamp(dia / 30, .4, 1);
+    formScale = clamp(dia / 30, .4, 1) * .8;
     Object.assign(view.zone.style, { left: zc.x + "%", top: zc.y + "%", width: dia + "%", height: dia + "%" }); // % do mundo (quadrado)
 
     // lojas e revive na loja
@@ -621,7 +621,7 @@
     // O zoom muda o tamanho do mundo (não usa transform: scale), assim o mapa usa a imagem original e fica nítido.
     let x0 = zc.x - dia / 2, x1 = zc.x + dia / 2, y0 = zc.y - dia / 2, y1 = zc.y + dia / 2;
     for (const [key, p] of pos) if (players.get(key)?.st !== "dead") { x0 = Math.min(x0, p.x - 5); x1 = Math.max(x1, p.x + 5); y0 = Math.min(y0, p.y - 5); y1 = Math.max(y1, p.y + 5); }
-    let want = clamp(Math.min(86 / dia, 94 / Math.max(x1 - x0, y1 - y0)), 1, 2.5), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+    let want = clamp(Math.min(86 / dia, 94 / Math.max(x1 - x0, y1 - y0)), 1, 3.5), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2; // na última safe chega mais perto (com muito time vivo fica mais legível)
     const fol = follow == null || ended ? [] : [...pos].filter(([k]) => k.startsWith(follow + "|") && players.get(k)?.st !== "dead").map(([, p]) => p);
     if (fol.length) { // seguindo um time: centraliza nele, com zoom
       const xs = fol.map(p => p.x), ys = fol.map(p => p.y);
