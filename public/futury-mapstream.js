@@ -20,8 +20,8 @@
   const CALL_RADIUS = 9;    // igual ao servidor
   const MAX_TEAMS = 12;
   const HEAL_WAIT = 2;      // eventos sem tomar dano antes de começar a curar
-  const HEAL_RATE = 25;
-  const GAS_DMG = [0, 5, 8, 12, 16];  // HP por evento de quem está fora da safe, por fase (fase 1 não dá dano; quem derruba de vez é o servidor)     // HP curado por evento enquanto usa um kit
+  const HEAL_RATE = 25;     // HP curado por evento enquanto usa um kit
+  const GAS_DMG = [1, 2, 4, 8, 30]; // gás: HP por evento de quem está fora da safe, da 1ª à 5ª safe (quem derruba de vez é o servidor)
   const KIT_HP = 75;        // cada kit cura até 75 de vida
   const KIT_CHANCE = 12;    // % de chance, a cada evento, de um jogador vivo achar um kit no chão
   const KIT_MAX = 3;        // kits que cada jogador consegue carregar
@@ -673,7 +673,7 @@
     // lateral: relógio 6x e safe
     const phase = Math.min(5, Math.floor(zp * 5) + 1), phaseLeft = (evReal(live, phase / 5 * teams.length * 5) - elapsed) * speedOf(s);
     const aliveTeams = teams.filter(t => [...players.values()].some(p => p.team === t.id && p.st !== "dead")).length;
-    setHTML(view.side, "side", `<span class="k">${ended ? esc(t_("PARTIDA ENCERRADA")) : "SAFE " + phase + "/5"}</span><span class="v">${clock(elapsed * speedOf(s))}</span><small>${ended ? "" : esc(t_("Safe fecha em {0}", clock(Math.max(0, phaseLeft))))}</small>${ended ? "" : `<small>🌀 ${esc(t_("Dano da safe"))}: ${esc(t_(["nenhum", "baixo", "médio", "alto", "máximo"][phase - 1]))}</small>`}<small>${speedOf(s)}x · ${aliveTeams} ${esc(t_("equipes vivas"))}</small>`);
+    setHTML(view.side, "side", `<span class="k">${ended ? esc(t_("PARTIDA ENCERRADA")) : "SAFE " + phase + "/5"}</span><span class="v">${clock(elapsed * speedOf(s))}</span><small>${ended ? "" : esc(t_("Safe fecha em {0}", clock(Math.max(0, phaseLeft))))}</small>${ended ? "" : `<small>🌀 ${esc(t_("Dano da safe"))}: ${GAS_DMG[phase - 1]} ${esc(t_("de vida"))}</small>`}<small>${speedOf(s)}x · ${aliveTeams} ${esc(t_("equipes vivas"))}</small>`);
 
     // equipes com a vida de cada jogador
     const rows = teams.map(t => {
