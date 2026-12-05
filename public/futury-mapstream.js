@@ -166,6 +166,8 @@
       svg: section.querySelector(".ms-svg"), layer: section.querySelector(".ms-layer"), ticker: section.querySelector(".ms-ticker"),
       banner: section.querySelector(".ms-banner"), stores: section.querySelector(".ms-stores"), speed: section.querySelector(".ms-speed"), marks: section.querySelector(".ms-marks"), coins: section.querySelector(".ms-coins"), ground: section.querySelector(".ms-ground"), elim: section.querySelector(".ms-elim"), teams: section.querySelector(".ms-teams"), help: section.querySelector(".ms-help")
     };
+    // lista de times do lado do mapa: mesma altura do mapa (senão sobra uma faixa escura embaixo dele)
+    view.fitTeams = () => { const { map, teams } = view, h = Math.abs(teams.offsetTop - map.offsetTop) < 4 ? map.offsetHeight + "px" : ""; if (teams.style.maxHeight !== h) teams.style.maxHeight = h; };
     view.map.addEventListener("click", onMapClick);
     view.map.addEventListener("mousemove", e => { const s = state(); const p = mapPoint(e); view.map.style.cursor = mode?.startsWith("plan") && canPick(s) && isDead(s.ch.nextMap, p) ? "not-allowed" : ""; });
     view.help.addEventListener("click", e => { // no meio da queda: rádio, barracão
@@ -801,6 +803,7 @@
     const key = live ? "live|" + live.map + "|" + live.n + "|" + live.start : "plan|" + c.nextMap + "|" + c.si;
     if (section.dataset.key !== key) { const id = live ? live.map || "bermuda" : c.nextMap, changed = lastMap && lastMap !== id; build(live ? "live" : "plan", id); section.dataset.key = key; if (changed) cityFade(id); }
     if (live) renderLive(s, live); else renderPlan(s);
+    view.fitTeams();
   }
   setInterval(tick, 200);
 })();
