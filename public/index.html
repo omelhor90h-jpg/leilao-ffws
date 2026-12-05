@@ -1677,9 +1677,9 @@ $("#ftLoad").onclick=async()=>{
   status.className="ft-account-status "+(!a.active?"off":a.first?"pending":"active");
   status.textContent=!a.active?"Desativada":a.first?"Aguardando primeiro acesso":"Ativa";
   identity.append(nick,meta);header.append(identity,status);row.append(header,actions);
-  for(const [action,label] of [["reset",a.active?"Redefinir acesso":"Gerar ativação"],["disable","Desativar"],["revoke","Revogar sessões"],["badge",a.badge?"Remover selo":"Conceder selo"]]){
+  for(const [action,label] of [["reset",a.active?"Redefinir acesso":"Gerar ativação"],["disable","Desativar"],["revoke","Revogar sessões"],["badge",a.badge||a.special?"Remover selo":"Conceder selo"]]){
    const b=document.createElement("button");b.type="button";b.textContent=label;b.dataset.action=action;b.disabled=!a.active&&(action==="disable"||action==="revoke");b.onclick=async()=>{
-    const r=await ftCall("ftAdmin",{nick:a.login||a.nick,action,badge:!a.badge});
+    const r=await ftCall("ftAdmin",{nick:a.login||a.nick,action,badge:!(a.badge||a.special)});
     $("#ftCode").textContent=r.code?"Código para envio privado a "+a.nick+": "+r.code:r.ok?"Conta atualizada.":"Falha ao atualizar.";
     $("#ftLoad").click();
    };actions.append(b);
