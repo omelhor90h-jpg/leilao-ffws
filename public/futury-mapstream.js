@@ -386,7 +386,7 @@
   // igual ao servidor: depois da rotação o time fica do lado dele, só entra o bastante para ficar dentro da safe
   const SAFE_SPOT = { misto: .55, adiantado: .45, atrasado: .8, agressivo: .35 };
   function safeSpot(z, p, from, sty) {
-    const c = zoneAt(z, p), m = zoneDiameter(p, z.d || 86) / 2 * (SAFE_SPOT[sty] ?? .55) * (p > .75 ? Math.max(.15, 1 - (p - .75) / .2 * .85) : 1), vx = from.x - c.x, vy = from.y - c.y, d = Math.hypot(vx, vy);
+    const c = zoneAt(z, p), m = zoneDiameter(p, z.d || 86) / 2 * (SAFE_SPOT[sty] ?? .55) * (p > .75 ? Math.max(.5, 1 - (p - .75) / .2 * .5) : 1), vx = from.x - c.x, vy = from.y - c.y, d = Math.hypot(vx, vy);
     return d <= m ? { x: from.x, y: from.y } : { x: c.x + vx / d * m, y: c.y + vy / d * m };
   }
   const STYLE_GO = { misto: [.1, .8], adiantado: [.05, .6], atrasado: [.2, .92], agressivo: [.06, .7] };
@@ -428,9 +428,10 @@
     if (md > 0) { fx += (mx / md - fx) * km; fy += (my / md - fy) * km; }
     const n = Math.hypot(fx, fy) || 1; return { x: fx / n, y: fy / n };
   }
+  let formScale = 1; // a formação do time encolhe quando a safe fica pequena (o time fica junto)
   function playerSpot(spot, dir, live, s, t, p, list, elapsed) {
     const g = mapRole(p), same = list.filter(q => mapRole(q) === g), k = same.indexOf(p), n = same.length;
-    const depth = g === "R" ? 1.5 : g === "B" ? 0 : -1.6, side = (k - (n - 1) / 2) * 1.5 + (g === "B" && n === 1 ? .4 : 0);
+    const depth = (g === "R" ? 1.5 : g === "B" ? 0 : -1.6) * formScale, side = ((k - (n - 1) / 2) * 1.5 + (g === "B" && n === 1 ? .4 : 0)) * formScale;
     const h = seed(s.code, live.n, t.id, p.n), wob = .3;
     const wx = Math.sin(elapsed / (2600 + h % 1500) + h) * wob, wy = Math.cos(elapsed / (3100 + h % 1700) + h) * wob;
     return { x: spot.x + dir.x * depth - dir.y * side + wx, y: spot.y + (dir.y * depth + dir.x * side) * .9 + wy };
@@ -446,7 +447,7 @@
     for (const w of list) if (w.live) { const t = teamOf(w.key); if (!groups.has(t)) groups.set(t, []); groups.get(t).push(w); }
     for (const [k, h] of fight) if (h?.v && h.w > .05) { const a = teamOf(k), b = teamOf(h.v); fighting.add(a + ">" + b); fighting.add(b + ">" + a); }
     // no fim (safe fechando) os times têm que ficar juntos na safe pequena: a distância mínima vai diminuindo
-    const late = clamp((zp - .7) / .2, 0, 1), ids = [...groups.keys()], MIN = Math.max(2.5, Math.min(5, dia * .3)) * (1 - late) + .7 * late;
+    const late = clamp((zp - .7) / .2, 0, 1), ids = [...groups.keys()], MIN = Math.max(2.5, Math.min(5, dia * .3)) * (1 - late) + 2.4 * late; // no fim: cada time no seu cantinho, mas todos dentro da safe pequena
     const r = dia / 2, inside = new Map(list.map(w => [w, Math.hypot(w.x - zc.x, w.y - zc.y) < r]));
     const ctr = t => { const g = groups.get(t); return { x: g.reduce((n, w) => n + w.x, 0) / g.length, y: g.reduce((n, w) => n + w.y, 0) / g.length }; };
     for (let it = 0; it < 6; it++) {
@@ -470,7 +471,7 @@
       if (ta === tb || fighting.has(ta + ">" + tb)) continue;
       let dx = B.x - A.x, dy = B.y - A.y, d = Math.hypot(dx, dy); if (d >= P) continue;
       if (d < 1e-3) { dx = 1; dy = 0; d = 1; } else { dx /= d; dy /= d; }
-      const push = (P - d) / 2; A.x -= dx * push; A.y -= dy * push; B.x += dx * push; B.y += dy * push;
+      const push = (P - d) / 2; groups.get(ta).forEach(w => { w.x -= dx * push; w.y -= dy * push; }); groups.get(tb).forEach(w => { w.x += dx * push; w.y += dy * push; }); // o time anda junto
     }
     // quem estava dentro da safe continua dentro (o afastamento não joga ninguém para o gás)
     for (const w of live) { if (!inside.get(w)) continue; const ox = w.x - zc.x, oy = w.y - zc.y, d = Math.hypot(ox, oy), m = Math.max(.5, r - .8); if (d > m) { w.x = zc.x + ox / d * m; w.y = zc.y + oy / d * m; } }
@@ -482,17 +483,19 @@
     if (alive.length < 2 || !worldPx || !ramp) return;
     const fit = Math.min(1, dia * .16 / (40 / worldPx * 100)); // na safe pequena o espaço entre os nomes encolhe junto (senão todo mundo vai parar na borda)
     const nx = 40 / worldPx * 100 * ramp * fit, ny = 34 / worldPx * 100 * ramp * fit, r = dia / 2;
-    const inside = alive.map(w => zp >= .4 && Math.hypot(w.x - zc.x, w.y - zc.y) < r);
+    const inside = alive.map(w => zp >= .4 && Math.hypot(w.x - zc.x, w.y - zc.y) < r), team = new Map();
+    for (const w of alive) { const k = w.key.slice(0, w.key.indexOf("|")); if (!team.has(k)) team.set(k, []); team.get(k).push(w); }
     for (let it = 0; it < 10; it++) {
       let moved = false;
       for (let a = 0; a < alive.length; a++) for (let b = a + 1; b < alive.length; b++) {
-        const A = alive[a], B = alive[b];
+        const A = alive[a], B = alive[b], ta = A.key.slice(0, A.key.indexOf("|")), tb = B.key.slice(0, B.key.indexOf("|"));
+        if (ta === tb) continue; // do mesmo time quem cuida é a formação
         let dx = (B.x - A.x) / nx, dy = (B.y - A.y) / ny, d = Math.hypot(dx, dy);
         if (d >= 1) continue;
         let ux = dx / d, uy = dy / d;
         if (d < 1e-4) { const g = (a * 7 + b * 13) % 360 * Math.PI / 180; ux = Math.cos(g); uy = Math.sin(g); } // mesmo ponto: sai por um lado fixo
         const push = (1 - d) / 2;
-        A.x -= ux * push * nx; A.y -= uy * push * ny; B.x += ux * push * nx; B.y += uy * push * ny; moved = true;
+        team.get(ta).forEach(w => { w.x -= ux * push * nx; w.y -= uy * push * ny; }); team.get(tb).forEach(w => { w.x += ux * push * nx; w.y += uy * push * ny; }); moved = true; // o time anda junto
       }
       alive.forEach((w, i) => {
         if (!inside[i]) return;
@@ -538,6 +541,7 @@
     view.zone.hidden = false; view.zone.classList.remove("plan");
     const zp = clamp(tN / Math.max(1, teams.length * 5), 0, 1), dia = zoneDiameter(zp, z.d); // mesma conta do servidor
     const zc = zoneAt(z, zp);
+    formScale = clamp(dia / 30, .4, 1);
     Object.assign(view.zone.style, { left: zc.x + "%", top: zc.y + "%", width: dia + "%", height: dia + "%" }); // % do mundo (quadrado)
 
     // lojas e revive na loja
