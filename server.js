@@ -863,7 +863,8 @@ function queda(r, c) {
   const map = mapFor(n), stores = STORES[map] || [], expected = Math.max(1, r.teams.length * 5);
   // Loja mais próxima de onde o time está agora (queda -> rotação -> safe).
   // Onde o time está agora: queda -> pontos da rotação -> safe, conforme a partida anda.
-  const travel = team => { const [a, b] = team ? STYLES[styleOf(team.t)] : [LOOT_PHASE, TRAVEL_END]; return Math.min(1, Math.max(0, (ev.length / expected - a) / (b - a))); };
+  const travel = team => { const [a, b] = team ? STYLES[styleOf(team.t)] : [LOOT_PHASE, TRAVEL_END]; return Math.min(1, Math.max(0, ((ev.length - (team?.hold || 0)) / expected - a) / (b - a))); }; // hold: lances parado trocando tiro
+  const holds = [], engPairs = []; // [de, até, time] parado brigando; [de, até, timeA, timeB] quem está trocando tiro (o mapa usa os dois)
   function posAt(team) {
     if (team.heart) return team.heart.at; // parado no coração
     const d = drops[team.t.id] || { x: 50, y: 50 }, rs = rots[team.t.id] || [];
@@ -1016,6 +1017,7 @@ function queda(r, c) {
     }
   }
   while (alive.length > 1) {
+    const ev0 = ev.length; let engaged = [];
     for (const team of alive) { collect(team); lootBarracks(team); lootGrow(team); }
     safeDamage(); if (alive.length < 2) break;
     hearts();
@@ -1055,6 +1057,12 @@ function queda(r, c) {
     else if (alive.some(x => travel(x) < 1)) { ev.push({ t: "move" }); continue; } // ninguém perto: os times andam (sem tiro de longe)
     else { const close = pairs.reduce((m, p) => p.d < m.d ? p : m); pick = pw(close.v) <= pw(close.a) ? close : { v: close.a, a: close.v, d: close.d }; }
     knock(pick.v, pick.a, pick.d);
+    if (pick.d <= FORCE_RANGE) engaged = [pick]; // os dois que trocaram tiro colados param de andar neste lance (ninguém passa direto)
+    if (engaged.length && ev.length > ev0) {
+      const ts = new Set(); for (const p of engaged) { ts.add(p.v); ts.add(p.a); const lo = Math.min(p.v.t.id, p.a.t.id), hi = Math.max(p.v.t.id, p.a.t.id), last = engPairs.findLast(e => e[2] === lo && e[3] === hi); if (last && last[1] === ev0) last[1] = ev.length; else engPairs.push([ev0, ev.length, lo, hi]); }
+      const zc = zoneAt(zone, zoneP()), inSafe = x => zoneP() < .2 || Math.hypot(posAt(x).x - zc.x, posAt(x).y - zc.y) <= zoneR(); // fora da safe troca tiro mas continua rotacionando
+      for (const x of ts) { if (!inSafe(x)) continue; x.hold = (x.hold || 0) + (ev.length - ev0); const h = holds.findLast(h => h[2] === x.t.id); if (h && h[1] === ev0) h[1] = ev.length; else holds.push([ev0, ev.length, x.t.id]); }
+    }
   }
   const w = alive[0].t; pl[w.id] = 1;
   const rush = c.fmt == "cr" && c.T[w.id].act > 0; // só vence quem ativou em uma queda anterior
@@ -1073,7 +1081,7 @@ function queda(r, c) {
     return { id, rank, placement, kills: kills[id], revives: ev.filter(e => e.t === "revive" && e.team === id).length, points: placement + kills[id] };
   }).sort((a, b) => a.rank - b.rank);
   ev.forEach(e => { if (e.t === "out") e.kills = kills[e.team]; }); // abate ainda conta depois de sair (quando o time derrubado é eliminado)
-  return { ev, stats, map, drops, rots, zone, stores, loot, lootUps, ground: lootSpots, lootPicks, coins: coinSpots, pickups, barr: barrSpots, barrPicks, hearts: heartSpots };
+  return { ev, stats, map, drops, rots, zone, stores, loot, lootUps, ground: lootSpots, lootPicks, coins: coinSpots, pickups, barr: barrSpots, barrPicks, hearts: heartSpots, holds, engPairs };
 }
 function champion(r) { const c = r.ch; if (c.mode == "br") return c.fmt == "cr" ? c.win : brRank(c)[0]; const l = c.S[c.S.length - 1].gs; return c.fmt == "liga" ? rank(c, c.gr[0])[0] : c.W[l[l.length - 1].id]; }
 function roundHighlights(events) {
@@ -1233,7 +1241,7 @@ function runPlay(r) {
   });
   if (!br) { ev.forEach(e => e.at ??= 0); ev.sort((x, y) => x.at - y.at); }
   const ms = br ? brMs(c) : 650; // mapa: 4x ou 6x no relógio da partida (o anfitrião escolhe)
-  c.live={n:s.n,map:result.map,drops:result.drops,rots:result.rots,zone:result.zone,stores:result.stores,loot:result.loot,lootUps:result.lootUps,coins:result.coins,pickups:result.pickups,ground:result.ground,lootPicks:result.lootPicks,barr:result.barr,barrPicks:result.barrPicks,hearts:result.hearts,cs:br?undefined:cs,roundMs:CS_ROUND_MS,gapMs:CS_GAP_MS,ev,ms,w:br?slowW(ev):undefined,start:Date.now()}; push(r);
+  c.live={n:s.n,map:result.map,drops:result.drops,rots:result.rots,zone:result.zone,stores:result.stores,loot:result.loot,lootUps:result.lootUps,coins:result.coins,pickups:result.pickups,ground:result.ground,lootPicks:result.lootPicks,barr:result.barr,barrPicks:result.barrPicks,hearts:result.hearts,holds:result.holds,engPairs:result.engPairs,cs:br?undefined:cs,roundMs:CS_ROUND_MS,gapMs:CS_GAP_MS,ev,ms,w:br?slowW(ev):undefined,start:Date.now()}; push(r);
   io.to(r.code).emit("feed", { n: s.n, ev, ms });
   const finish = () => {
     if (!rooms[r.code] || r.ch != c) return;

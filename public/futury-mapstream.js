@@ -390,10 +390,12 @@
     return d <= m ? { x: from.x, y: from.y } : { x: c.x + vx / d * m, y: c.y + vy / d * m };
   }
   const STYLE_GO = { misto: [.1, .8], adiantado: [.05, .6], atrasado: [.2, .92], agressivo: [.06, .7] };
+  // lances em que o time ficou parado trocando tiro até agora (o servidor manda os intervalos)
+  const holdAt = (live, team, tNow) => (live.holds || []).reduce((n, h) => h[2] === team ? n + clamp(tNow - h[0], 0, h[1] - h[0]) : n, 0);
   function teamSpot(t, idx, live, tNow, total) {
     const d = live.drops?.[t.id] || { x: 50, y: 50 }, z = live.zone || { x: 50, y: 50 }, o = live.rots?.[t.id];
     const [ga, gb] = STYLE_GO[t.sty] || [LOOT_PHASE, TRAVEL_END]; // estilo de jogo: quando sai e quando chega (igual ao servidor)
-    const go = clamp((tNow / Math.max(1, total * 5) - ga) / (gb - ga), 0, 1);
+    const go = clamp(((tNow - holdAt(live, t.id, tNow)) / Math.max(1, total * 5) - ga) / (gb - ga), 0, 1); // parado enquanto troca tiro (igual ao servidor)
     const rs = Array.isArray(o) ? o : o ? [o] : [], zp = clamp(tNow / Math.max(1, total * 5), 0, 1);
     const path = [d, ...rs, safeSpot(z, zp, rs.length ? rs[rs.length - 1] : d, t.sty)]; // queda -> pontos da rotação -> lugar na safe (igual ao servidor)
     const p = go * (path.length - 1), i = Math.min(path.length - 2, Math.floor(p)), k = p - i;
@@ -442,10 +444,11 @@
   // no mapa depende do zoom) e segura dentro da safe quem já estava dentro.
   // Times inimigos não passam um por cima do outro: se dois times chegam perto sem estar trocando tiro,
   // os dois se afastam juntos (o time inteiro anda, a formação não quebra). Quem está brigando pode chegar perto.
-  function keepApart(list, fight, dia, zc, zp) {
+  function keepApart(list, fight, dia, zc, zp, eng) {
     const teamOf = k => k.slice(0, k.indexOf("|")), groups = new Map(), fighting = new Set();
     for (const w of list) if (w.live) { const t = teamOf(w.key); if (!groups.has(t)) groups.set(t, []); groups.get(t).push(w); }
     for (const [k, h] of fight) if (h?.v && h.w > .05) { const a = teamOf(k), b = teamOf(h.v); fighting.add(a + ">" + b); fighting.add(b + ">" + a); }
+    for (const p of eng || []) fighting.add(p); // trocando tiro agora: podem ficar perto
     // no fim (safe fechando) os times têm que ficar juntos na safe pequena: a distância mínima vai diminuindo
     const late = clamp((zp - .7) / .2, 0, 1), ids = [...groups.keys()], MIN = Math.max(3.2, Math.min(5, dia * .3)) * (1 - late) + 2.4 * late; // no fim: cada time no seu cantinho, mas todos dentro da safe pequena
     const r = dia / 2, inside = new Map(list.map(w => [w, Math.hypot(w.x - zc.x, w.y - zc.y) < r]));
@@ -590,7 +593,7 @@
       w.x += (tx - w.x) * k; w.y += (ty - w.y) * k;
       const vw = want0.find(o => o.key === hit.v); if (vw) { vw.x += (w.x - vw.x) * hit.w * .15; vw.y += (w.y - vw.y) * hit.w * .15; }
     }
-    keepApart(want0, fight, dia, zc, zp);
+    keepApart(want0, fight, dia, zc, zp, (live.engPairs || []).filter(e => e[0] <= tNow && tNow <= e[1] + .5).flatMap(e => [e[2] + ">" + e[3], e[3] + ">" + e[2]]));
     spreadOut(want0, zc, dia, zp, view.map.clientWidth * (view.cam?.zs || 1));
     const placed = new Map(want0.map(w => [w.key, w]));
     teams.forEach(t => {
