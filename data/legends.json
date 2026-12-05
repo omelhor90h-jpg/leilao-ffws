@@ -26,11 +26,6 @@
       "logo": "/img/logos/legends/magic-squad.webp?v=2"
     },
     {
-      "n": "EVOS Capital",
-      "s": "EVOS",
-      "logo": "/img/logos/legends/evos.webp?v=2"
-    },
-    {
       "n": "Buriram United Esports",
       "s": "BRU",
       "logo": "/img/logos/globals/902000045.png"
@@ -88,7 +83,7 @@
     {
       "n": "DUX INVICTUS",
       "s": "DUX",
-      "logo": "/laff/logos/DUX%20INVICTUS.png"
+      "logo": "/img/logos/legends/laff/dux-invictus.webp"
     },
     {
       "n": "QUISQUEYA FD",
@@ -181,11 +176,6 @@
       "logo": "/img/logos/globals/902000052.png"
     },
     {
-      "n": "LOUD SNICKERS",
-      "s": "LOUD",
-      "logo": "/img/logos/br/loud-snickers.webp"
-    },
-    {
       "n": "AFROGAMES",
       "s": "AFG",
       "logo": "/img/logos/br/afrogames.webp"
@@ -266,19 +256,9 @@
       "logo": "/img/logos/latam/cacmesports.webp"
     },
     {
-      "n": "BLUE CHEESE",
-      "s": "BC",
-      "logo": "/img/logos/latam/bluecheese.webp"
-    },
-    {
       "n": "ESTORM DRK",
       "s": "ESG",
       "logo": "/img/logos/latam/estormdrk.webp"
-    },
-    {
-      "n": "GUNDYNASTY",
-      "s": "GD",
-      "logo": "/img/logos/latam/gundynasty.webp"
     },
     {
       "n": "INFINITY",
@@ -333,107 +313,102 @@
     {
       "n": "ANTISOCIAL TEAM",
       "s": "ANTI",
-      "logo": "/laff/logos/ANTISOCIAL%20TEAM.png"
+      "logo": "/img/logos/legends/laff/antisocial-team.webp"
     },
     {
       "n": "FURY UNITED",
       "s": "FURY",
-      "logo": "/laff/logos/FURY%20UNITED.png"
+      "logo": "/img/logos/legends/laff/fury-united.webp"
     },
     {
       "n": "SIX EIGHT",
       "s": "SIX",
-      "logo": "/laff/logos/SIX%20EIGHT.png"
+      "logo": "/img/logos/legends/laff/six-eight.webp"
     },
     {
       "n": "PHOENIX HAWK",
       "s": "X",
-      "logo": "/laff/logos/PHOENIX%20HAWK.png"
+      "logo": "/img/logos/legends/laff/phoenix-hawk.webp"
     },
     {
       "n": "KBM! FDS",
       "s": "KBM",
-      "logo": "/laff/logos/KBM!%20FDS.png"
+      "logo": "/img/logos/legends/laff/kbm-fds.webp"
     },
     {
       "n": "OUTPLAY",
       "s": "OUT",
-      "logo": "/laff/logos/OUTPLAY.png"
+      "logo": "/img/logos/legends/laff/outplay.webp"
     },
     {
       "n": "RUSH LEOPARDOS ACADEMY",
       "s": "RUSH",
-      "logo": "/laff/logos/RUSH%20LEOPARDOS%20ACADEMY.png"
+      "logo": "/img/logos/legends/laff/rush-leopardos-academy.webp"
     },
     {
       "n": "VASCO ESPORTS",
       "s": "VG",
-      "logo": "/laff/logos/VASCO%20ESPORTS.png"
-    },
-    {
-      "n": "CPT VOX ACADEMY",
-      "s": "CPT",
-      "logo": "/laff/logos/CPT%20VOX%20ACADEMY.png"
+      "logo": "/img/logos/legends/laff/vasco-esports.webp"
     },
     {
       "n": "A NOVA ORDEM",
       "s": "NVO",
-      "logo": "/laff/logos/A%20NOVA%20ORDEM.png"
+      "logo": "/img/logos/legends/laff/a-nova-ordem.webp"
     },
     {
       "n": "VISION STCZ",
       "s": "VST",
-      "logo": "/laff/logos/VISION%20STCZ.png"
+      "logo": "/img/logos/legends/laff/vision-stcz.webp"
     },
     {
       "n": "FUTURY",
       "s": "FT",
-      "logo": "/laff/logos/FUTURY.png"
+      "logo": "/img/logos/legends/laff/futury.webp"
     },
     {
       "n": "SANA ESPORTS",
       "s": "SANA",
-      "logo": "/laff/logos/SANA%20ESPORTS.png"
+      "logo": "/img/logos/legends/laff/sana-esports.webp"
     },
     {
       "n": "TET",
       "s": "TET",
-      "logo": "/laff/logos/TET.png"
+      "logo": "/img/logos/legends/laff/tet.webp"
     },
     {
       "n": "BELLIGOL",
       "s": "BLG",
-      "logo": "/laff/logos/BELLIGOL.png"
+      "logo": "/img/logos/legends/laff/belligol.webp"
     },
     {
       "n": "TL RISE",
       "s": "TL",
-      "logo": "/laff/logos/TL%20RISE.png"
+      "logo": "/img/logos/legends/laff/tl-rise.webp"
     },
     {
       "n": "RS GAMING",
       "s": "RS",
-      "logo": "/laff/logos/RS%20GAMING.png"
+      "logo": "/img/logos/legends/laff/rs-gaming.webp"
     },
     {
       "n": "REAL SD6",
       "s": "REAL",
-      "logo": "/laff/logos/REAL%20SD6.png"
+      "logo": "/img/logos/legends/laff/real-sd6.webp"
     },
     {
       "n": "ALT F4",
       "s": "AF4",
-      "logo": "/laff/logos/ALT%20F4.png"
+      "logo": "/img/logos/legends/laff/alt-f4.webp"
     },
     {
       "n": "K9",
       "s": "K9",
-      "logo": "/laff/logos/K9.png"
+      "logo": "/img/logos/legends/laff/k9.webp"
     },
     {
       "n": "MAZE",
       "s": "MAZE",
-      "logo": "/laff/logos/MAZE.png"
+      "logo": "/img/logos/legends/laff/maze.webp"
     }
   ],
   "players": [
@@ -833,7 +808,7 @@
     },
     {
       "n": "KRONOS",
-      "team": "EVOS Capital",
+      "team": "EVOS Phoenix",
       "role": "BOMBER",
       "r": 92,
       "fl": "brazil"
