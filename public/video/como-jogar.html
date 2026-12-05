@@ -26,7 +26,7 @@ const DUR = 34; // segundos
 const c = document.getElementById("c"), x = c.getContext("2d");
 let W = 1080, H = 1920, t0 = performance.now(), rec = null;
 const IMG = {}, SRC = {
-  bg: "/img/themes/inicio/bg.jpg", ffws: "/img/themes/inicio/white.webp", br: "/img/themes/br/white.webp", latam: "/img/themes/latam/white.webp",
+  bg: "/futury/mobile.jpg", ffws: "/img/themes/inicio/white.webp", br: "/img/themes/br/white.webp", latam: "/img/themes/latam/white.webp",
   laff: "/laff/logo.png", legends: "/img/themes/legends/white.webp", futury: "/futury/logo.png", masc: "/futury/mascote-natal.png",
   map: "/maps/bermuda.webp", p1: "/photos/br/jogadores/NICKZ.webp", p2: "/photos/br/jogadores/BZP.webp", p3: "/photos/br/jogadores/GUAXA.webp",
   p4: "/photos/br/jogadores/RAONE7.webp", p5: "/photos/br/jogadores/GENERAL.webp", loud: "/img/logos/br/loud-snickers.webp", los: "/img/logos/br/los.webp", intz: "/img/logos/br/intz.webp", fluxo: "/img/logos/br/fluxo-w7m.webp", solid: "/img/logos/br/team-solid.webp", alpha: "/img/logos/br/alpha7.webp"
@@ -69,9 +69,9 @@ function sub(s, t, a, b, yy) { x.save(); x.globalAlpha = life(t, a + .3, b); txt
 // ---------- cenas ----------
 function bgLayer(t) {
   x.fillStyle = "#0e0b08"; x.fillRect(0, 0, W, H);
-  if (ok(IMG.bg)) { x.save(); x.globalAlpha = .35; const z = 1.08 + .04 * Math.sin(t / 4); x.translate(W / 2, H / 2); x.scale(z, z); x.translate(-W / 2, -H / 2); cover(IMG.bg, 0, 0, W, H); x.restore(); x.fillStyle = "rgba(10,8,6,.45)"; x.fillRect(0, 0, W, H); }
+  if (ok(IMG.bg)) { x.save(); x.globalAlpha = 1; const z = 1.04 + .04 * Math.sin(t / 4); x.translate(W / 2, H / 2); x.scale(z, z); x.translate(-W / 2, -H / 2); cover(IMG.bg, 0, 0, W, H); x.restore(); x.fillStyle = "rgba(10,8,6,.12)"; x.fillRect(0, 0, W, H); }
   const g = x.createRadialGradient(W * .85, -H * .05, 50, W * .85, -H * .05, H * .8); g.addColorStop(0, "rgba(162,77,255,.35)"); g.addColorStop(1, "rgba(162,77,255,0)"); x.fillStyle = g; x.fillRect(0, 0, W, H);
-  const g2 = x.createRadialGradient(0, H, 50, 0, H, H * .7); g2.addColorStop(0, "rgba(247,198,26,.22)"); g2.addColorStop(1, "rgba(247,198,26,0)"); x.fillStyle = g2; x.fillRect(0, 0, W, H);
+  const g2 = x.createRadialGradient(0, H, 50, 0, H, H * .7); g2.addColorStop(0, "rgba(162,77,255,.18)"); g2.addColorStop(1, "rgba(247,198,26,0)"); x.fillStyle = g2; x.fillRect(0, 0, W, H);
   x.save(); x.globalAlpha = .05; x.strokeStyle = "#fff"; x.lineWidth = 2; for (let i = -H; i < W; i += 46) { x.beginPath(); x.moveTo(i + (t * 20 % 46), 0); x.lineTo(i + H + (t * 20 % 46), H); x.stroke(); } x.restore();
 }
 
@@ -101,7 +101,7 @@ function sRoom(t) { // 3.6–8
     txt(n, X + 92, Yp + 46, 36, { a: "left", w: 700, sh: false }); txt("✓", X + 300, Yp + 46, 36, { c: "#4ade80", sh: false }); x.restore();
   });
   x.restore();
-  sub("Mande o link no grupo · até 14 técnicos", t, a, b, cy + 380);
+  sub("Mande o link no grupo · até 12 técnicos", t, a, b, cy + 380);
   sub("Quem faltar vira bot", t, a + .6, b, cy + 445);
 }
 

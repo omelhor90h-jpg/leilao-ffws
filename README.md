@@ -2,7 +2,7 @@
 
 Jogo de leilão de jogadores da FFWS-BR e FFWS-LATAM para jogar com amigos: cada técnico tem R$ 100, dá lances ao vivo
 (com opção de **pular**), monta 4 titulares + 1 reserva + 1 analista + 1 coach e disputa um campeonato **4v4 (Clash Squad)**
-em pontos corridos, mata-mata ou pontos corridos + mata-mata (estilo FFCM). Até 14 técnicos por sala; quem faltar vira bot.
+em pontos corridos, mata-mata ou pontos corridos + mata-mata (estilo FFCM). Até 12 técnicos por sala; quem faltar vira bot.
 
 ## Rodar no seu computador
 1. Instale o Node.js (versão LTS) em https://nodejs.org
