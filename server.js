@@ -231,7 +231,7 @@ function view(r, m) {
   if (r.st == "auction") {
     const c = r.cur;
     o.cur = c && { it: blind(c.it), bids:r.bidFeed, bid: c.bid, by: c.by ? c.by.id : null, left: Math.max(0, c.end - Date.now()), pass: [...c.pass] };
-    o.idx = r.idx; o.n = r.queue.length; o.sale = r.sale; o.sob = !!r.sob; if (r.sob) Object.assign(o, { sobRound: r.round || 1, sobRounds: SOB_ROUNDS, sobPer: SOB_PER_ROUND, sales: r.sales || [] });
+    o.idx = r.idx; o.n = r.queue.length; o.sale = r.sale; o.sob = !!r.sob; if (r.sob) Object.assign(o, { sobRound: r.round || 1, sobRounds: Math.max(1, Math.ceil(r.queue.length / SOB_PER_ROUND)), sobPer: SOB_PER_ROUND, sales: r.sales || [] });
     const me = r.teams[m.tid];
     if (r.lots) Object.assign(o, { lots: r.lots.map(l => ({ i: l.i, it: blind(l.it), bid: l.bid, by: l.by ? l.by.id : null, pass: [...l.pass], room: me ? lotRoom(r, me, l) : 0 })), lotLeft: Math.max(0, r.lotEnd - Date.now()), bids: r.bidFeed });
   }
