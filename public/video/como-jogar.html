@@ -234,7 +234,7 @@ function sDrop(t) { // 22.5–27.5
   // cada jogador anda solto em volta do time
   const plAt = (p, j, tt) => {
     const ang = j * 1.57 + p.i * .7 + Math.sin(tt * (.55 + j * .17) + p.i * 1.3 + j) * 1.1;
-    const rad = 46 + 34 * Math.sin(tt * (.8 + j * .23) + p.i * j + 1);
+    const rad = 78 + 52 * Math.sin(tt * (.8 + j * .23) + p.i * j + 1);
     return [p.x + Math.cos(ang) * rad, p.y + Math.sin(ang) * rad];
   };
   pos.forEach((p, i) => { p.i = i; p.pl = [0, 1, 2, 3].map(j => { const [px, py] = plAt(p, j, t), [qx, qy] = plAt(p, j, t - .08);
