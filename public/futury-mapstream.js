@@ -155,6 +155,7 @@
       banner: section.querySelector(".ms-banner"), stores: section.querySelector(".ms-stores"), speed: section.querySelector(".ms-speed"), marks: section.querySelector(".ms-marks"), coins: section.querySelector(".ms-coins"), ground: section.querySelector(".ms-ground"), elim: section.querySelector(".ms-elim"), teams: section.querySelector(".ms-teams"), help: section.querySelector(".ms-help")
     };
     view.map.addEventListener("click", onMapClick);
+    view.map.addEventListener("mousemove", e => { const s = state(); const p = mapPoint(e); view.map.style.cursor = mode?.startsWith("plan") && canPick(s) && isDead(s.ch.nextMap, p) ? "not-allowed" : ""; });
     view.help.addEventListener("click", e => {
       const b = e.target.closest("[data-pick]"); if (!b || b.disabled) return;
       const s = state(); if (!s) return;
@@ -182,12 +183,19 @@
     if (c.pick.left !== pickLeft) { pickLeft = c.pick.left; pickT0 = Date.now(); }
     return Math.max(0, pickLeft - (Date.now() - pickT0));
   }
+  const mapPoint = event => { const box = view.map.getBoundingClientRect(); return { x: clamp((event.clientX - box.left) / box.width * 100, 5, 95), y: clamp((event.clientY - box.top) / box.height * 100, 5, 95) }; };
+  // zona morta (água, lago, fora do mapa): não dá para cair nem marcar rotação lá
+  function deadWarn(p) {
+    const el = document.createElement("div");
+    el.style.cssText = `position:absolute;left:${p.x}%;top:${p.y}%;transform:translate(-50%,-120%);z-index:40;pointer-events:none;background:rgba(127,29,29,.92);color:#fff;border:1px solid #f87171;border-radius:6px;padding:3px 8px;font-size:11px;font-weight:800;white-space:nowrap`;
+    el.textContent = "🚫 " + t_("Zona morta: escolha um lugar no chão");
+    view.map.appendChild(el); el.animate([{ opacity: 1 }, { opacity: 1, offset: .7 }, { opacity: 0 }], { duration: 1600, fill: "forwards" }).onfinish = () => el.remove();
+  }
   function onMapClick(event) {
     const s = state();
     if (!mode?.startsWith("plan") || !canPick(s)) return;
-    const box = view.map.getBoundingClientRect();
-    const x = clamp((event.clientX - box.left) / box.width * 100, 5, 95);
-    const y = clamp((event.clientY - box.top) / box.height * 100, 5, 95);
+    const { x, y } = mapPoint(event);
+    if (isDead(s.ch.nextMap, { x, y })) return deadWarn({ x, y });
     const mine = s.ch.drops?.[s.me];
     if (pickMode === "drop" && mine) pickMode = "rot"; // a queda só pode ser escolhida uma vez
     if (pickMode === "drop") {

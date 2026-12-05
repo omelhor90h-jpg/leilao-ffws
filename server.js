@@ -1602,7 +1602,8 @@ io.on("connection", s => {
     else if (spot.kind === "ready") { if (!c.drops?.[m.tid]) return; c.ready = { ...(c.ready || {}), [m.tid]: true }; }
     else {
       if (!Number.isFinite(spot.x) || !Number.isFinite(spot.y)) return;
-      const p = onLand(mapFor(c.si + 1), { x: clampPct(spot.x), y: clampPct(spot.y) });
+      const p = { x: clampPct(spot.x), y: clampPct(spot.y) };
+      if (isDead(mapFor(c.si + 1), p)) return; // zona morta: não dá para cair nem rotacionar lá
       if (spot.kind === "rot") { if (list.length >= MAX_ROT) return; list.push(p); c.rots = { ...(c.rots || {}), [m.tid]: list }; }
       else if (!c.drops?.[m.tid]) c.drops = { ...(c.drops || {}), [m.tid]: p }; // a call só pode ser escolhida uma vez
       else return;
