@@ -228,29 +228,46 @@ function sDrop(t) { // 22.5–27.5
   // times (4 jogadores cada, com logo)
   const T = [["los", "#fb923c"], ["intz", "#38bdf8"], ["fluxo", "#e879f9"], ["solid", "#a3e635"], ["alpha", "#f97316"], ["loud", "#22c55e"]];
   const pos = T.map(([k, col], i) => {
-    const ang = i * 1.05 + .4, d0 = sz * .38, d = d0 * (1 - .7 * ease(u)) + 14 * Math.sin(t * 2.2 + i);
-    return { k, col, x: scx + Math.cos(ang) * d, y: scy + Math.sin(ang) * d, dead: i >= 3 && u > .4 + (i - 3) * .15 };
+    const ang = i * 1.05 + .4, d0 = sz * .36, d = d0 * (1 - .55 * ease(u)) + 14 * Math.sin(t * 2.2 + i);
+    return { k, col, x: scx + Math.cos(ang) * d, y: scy + Math.sin(ang) * d };
   });
-  // tiros entre times vizinhos
+  // cada jogador anda solto em volta do time
+  const plAt = (p, j, tt) => {
+    const ang = j * 1.57 + p.i * .7 + Math.sin(tt * (.55 + j * .17) + p.i * 1.3 + j) * 1.1;
+    const rad = 46 + 34 * Math.sin(tt * (.8 + j * .23) + p.i * j + 1);
+    return [p.x + Math.cos(ang) * rad, p.y + Math.sin(ang) * rad];
+  };
+  pos.forEach((p, i) => { p.i = i; p.pl = [0, 1, 2, 3].map(j => { const [px, py] = plAt(p, j, t), [qx, qy] = plAt(p, j, t - .08);
+    const dead = i >= 3 && u > .32 + (i - 3) * .15 + j * .035; return { x: px, y: py, dx: px - qx, dy: py - qy, dead }; });
+    p.dead = p.pl.every(q => q.dead); });
+  // tiros jogador → jogador
   for (let i = 0; i < 3; i++) {
-    const A = pos[i], B = pos[i + 3]; const fire = Math.sin(t * 14 + i * 2) > .55 && !B.dead && u > .2;
-    if (fire) { x.strokeStyle = "rgba(255,240,180,.9)"; x.lineWidth = 3; x.beginPath(); x.moveTo(A.x, A.y); x.lineTo(B.x + (Math.random() - .5) * 20, B.y + (Math.random() - .5) * 20); x.stroke(); }
+    const A = pos[i], B = pos[i + 3]; if (B.dead || u < .12) continue;
+    for (let j = 0; j < 4; j++) {
+      const fire = Math.sin(t * (11 + j * 2.3) + i * 2 + j * 1.7) > .78; if (!fire) continue;
+      const s = A.pl[j], tg = B.pl.filter(q => !q.dead)[(j + Math.floor(t * 3)) % B.pl.filter(q => !q.dead).length]; if (!tg) continue;
+      x.strokeStyle = "rgba(255,236,160,.95)"; x.lineWidth = 3; x.beginPath(); x.moveTo(s.x, s.y); x.lineTo(tg.x, tg.y); x.stroke();
+      x.fillStyle = "rgba(255,220,120,.9)"; x.beginPath(); x.arc(s.x, s.y, 9, 0, 7); x.fill();
+    }
   }
   pos.forEach(p => {
-    for (let j = 0; j < 4; j++) {
-      const ox = Math.cos(j * 1.57 + .8) * 24, oy = Math.sin(j * 1.57 + .8) * 24;
-      x.globalAlpha = p.dead ? .25 : 1; x.fillStyle = p.col; x.beginPath(); x.arc(p.x + ox, p.y + oy, 10, 0, 7); x.fill(); x.strokeStyle = "#0b0907"; x.lineWidth = 3; x.stroke();
-    }
-    x.globalAlpha = p.dead ? .35 : 1;
-    x.fillStyle = "rgba(14,11,8,.85)"; x.beginPath(); x.arc(p.x, p.y - 62, 30, 0, 7); x.fill(); x.strokeStyle = p.col; x.lineWidth = 3; x.stroke();
-    img(IMG[p.k], p.x, p.y - 62, 44, 44);
-    if (p.dead) txt("✖", p.x, p.y, 40, { c: "#ef4444" });
-    x.globalAlpha = 1;
+    p.pl.forEach(q => {
+      if (q.dead) { x.globalAlpha = .5; txt("✖", q.x, q.y, 26, { c: "#ef4444", sh: false }); x.globalAlpha = 1; return; }
+      // sombra + direção
+      const h = Math.atan2(q.dy, q.dx);
+      x.fillStyle = "rgba(0,0,0,.35)"; x.beginPath(); x.ellipse(q.x + 3, q.y + 5, 14, 9, 0, 0, 7); x.fill();
+      x.fillStyle = p.col; x.beginPath(); x.moveTo(q.x + Math.cos(h) * 22, q.y + Math.sin(h) * 22); x.lineTo(q.x + Math.cos(h + 2.5) * 13, q.y + Math.sin(h + 2.5) * 13); x.lineTo(q.x + Math.cos(h - 2.5) * 13, q.y + Math.sin(h - 2.5) * 13); x.fill();
+      x.beginPath(); x.arc(q.x, q.y, 12, 0, 7); x.fill(); x.lineWidth = 3; x.strokeStyle = "#fff"; x.stroke();
+    });
+    if (p.dead) return;
+    const al = p.pl.filter(q => !q.dead), cx = al.reduce((s, q) => s + q.x, 0) / al.length, cy = al.reduce((s, q) => s + q.y, 0) / al.length - 78;
+    x.fillStyle = "rgba(14,11,8,.85)"; x.beginPath(); x.arc(cx, cy, 24, 0, 7); x.fill(); x.strokeStyle = p.col; x.lineWidth = 3; x.stroke();
+    img(IMG[p.k], cx, cy, 36, 36);
   });
   x.restore();
   rr(X0, Y0, sz, sz, 30, null, "rgba(247,198,26,.7)", 5);
   // HUD do stream
-  const vivos = pos.filter(p => !p.dead).length;
+  const vivos = pos.reduce((s, p) => s + p.pl.filter(q => !q.dead).length, 0);
   rr(X0 + 18, Y0 + 18, 190, 64, 14, "rgba(14,11,8,.88)", null); txt(`VIVOS ${vivos}`, X0 + 113, Y0 + 51, 32, { c: Y, sh: false });
   rr(X0 + sz - 208, Y0 + 18, 190, 64, 14, "rgba(14,11,8,.88)", null); txt(`SAFE ${1 + Math.floor(u * 3)}`, X0 + sz - 113, Y0 + 51, 32, { sh: false });
   // killfeed embaixo do mapa
