@@ -33,7 +33,7 @@ const IMG = {}, SRC = {
   bg: "/futury/mobile.jpg", ffws: "/img/themes/inicio/white.webp", br: "/img/themes/br/white.webp", latam: "/img/themes/latam/white.webp",
   laff: "/laff/logo.png", legends: "/img/themes/legends/white.webp", futury: "/futury/logo.png", masc: "/futury/mascote-natal.png",
   map: "/maps/bermuda.webp", p1: "/photos/br/jogadores/NICKZ.webp", p2: "/photos/br/jogadores/BZP.webp", p3: "/photos/br/jogadores/GUAXA.webp",
-  p4: "/photos/br/jogadores/RAONE7.webp", p5: "/photos/br/jogadores/GENERAL.webp", loud: "/img/logos/br/loud-snickers.webp", los: "/img/logos/br/los.webp", intz: "/img/logos/br/intz.webp", fluxo: "/img/logos/br/fluxo-w7m.webp", solid: "/img/logos/br/team-solid.webp", alpha: "/img/logos/br/alpha7.webp"
+  p4: "/photos/br/jogadores/RAONE7.webp", p5: "/photos/br/jogadores/GENERAL.webp", loud: "/img/logos/br/loud-snickers.webp", joker: "/photos/br/coaches/JOKER.webp", los: "/img/logos/br/los.webp", intz: "/img/logos/br/intz.webp", fluxo: "/img/logos/br/fluxo-w7m.webp", solid: "/img/logos/br/team-solid.webp", alpha: "/img/logos/br/alpha7.webp"
 };
 for (const k in SRC) { const i = new Image(); i.src = SRC[k]; IMG[k] = i; }
 const ok = i => i && i.complete && i.naturalWidth;
@@ -226,7 +226,7 @@ function sBonus(t) { // 22.5–27
   const cy = H / 2 - (H > 1500 ? 170 : 130), u = t - a;
   // parte 1: coach do mesmo time dá +2
   const k1 = back((u - .2) / .45), k2 = back((u - .5) / .45);
-  x.save(); x.translate(W / 2 - 230, cy); x.scale(k1, k1); miniCard(0, 0, 250, 330, null, "COACH", "LOUD"); x.restore();
+  x.save(); x.translate(W / 2 - 230, cy); x.scale(k1, k1); miniCard(0, 0, 250, 330, "joker", "JOKER", "COACH · LOUD"); x.restore();
   txt("+", W / 2 - 60, cy, 80, { c: Y, al: clamp((u - .7) / .3) });
   x.save(); x.translate(W / 2 + 150, cy); x.scale(k2, k2); miniCard(0, 0, 290, 330, "p1", "NICKZ", "LOUD · RUSHER", Y); x.restore();
   const bump = u > 1.4; const ov = bump ? 92 : 90, pop = bump ? back((u - 1.4) / .35) : 1;
@@ -325,18 +325,32 @@ function sDrop(t) { // 22.5–27.5
     const rad = 36 + 22 * Math.sin(tt * (.8 + j * .23) + p.i * j + 1);
     return [p.x + Math.cos(ang) * rad, p.y + Math.sin(ang) * rad];
   };
-  pos.forEach((p, i) => { p.i = i; p.pl = [0, 1, 2, 3].map(j => { const [px, py] = plAt(p, j, t), [qx, qy] = plAt(p, j, t - .08);
-    const dead = i >= 3 && u > .32 + (i - 3) * .15 + j * .035; return { x: px, y: py, dx: px - qx, dy: py - qy, dead }; });
+  const teamAt = (i, tt) => { const uu = clamp((tt - a) / 5), ang = i * 1.05 + .4, d = sz * .36 * (1 - .62 * ease(uu)) + 14 * Math.sin(tt * 2.2 + i); return { x: scx + Math.cos(ang) * d, y: scy + Math.sin(ang) * d, i }; };
+  // simulação determinística: só cai quem leva tiro de inimigo perto
+  const RANGE = sz * .14, DT = .05, HP = 5;
+  const st = TM.map(() => [0, 1, 2, 3].map(() => ({ hp: HP, deadAt: null, dx: 0, dy: 0 })));
+  const at = (i, j, tt) => { const s = st[i][j]; if (s.deadAt != null && tt >= s.deadAt) return [s.dx, s.dy]; return plAt(teamAt(i, tt), j, tt); };
+  let shots = [];
+  for (let tt = a + .6; tt <= t + 1e-6; tt += DT) {
+    const now = [];
+    for (let i = 0; i < TM.length; i++) for (let j = 0; j < 4; j++) if (st[i][j].deadAt == null) now.push({ i, j, p: plAt(teamAt(i, tt), j, tt) });
+    const fired = [];
+    for (const o of now) {
+      if (Math.sin(tt * (9 + o.j * 2.3 + o.i) + o.i * 2 + o.j * 1.7) < .8) continue;
+      let best = null, bd = RANGE; for (const e of now) { if (e.i == o.i) continue; const d = Math.hypot(e.p[0] - o.p[0], e.p[1] - o.p[1]); if (d < bd) { bd = d; best = e; } }
+      if (!best) continue; fired.push([o.p, best.p]);
+      // os 3 primeiros times levam vantagem (são os "nossos" no vídeo)
+      const s = st[best.i][best.j]; s.hp -= best.i >= 3 ? 1 : .35;
+      if (s.hp <= 0 && s.deadAt == null) { s.deadAt = tt; s.dx = best.p[0]; s.dy = best.p[1]; }
+    }
+    if (t - tt < DT) shots = fired;
+  }
+  pos.forEach((p, i) => { p.i = i; p.pl = [0, 1, 2, 3].map(j => { const dead = st[i][j].deadAt != null; const [px, py] = at(i, j, t), [qx, qy] = dead ? [px, py] : plAt(teamAt(i, t - .08), j, t - .08);
+    return { x: px, y: py, dx: px - qx, dy: py - qy, dead }; });
     p.dead = p.pl.every(q => q.dead); });
-  // tiros só de perto: cada jogador mira no inimigo vivo mais próximo
-  const RANGE = sz * .2, alive = [];
-  pos.forEach((p, i) => p.pl.forEach((q, j) => { if (!q.dead) alive.push({ q, i, j }); }));
-  if (u > .1) alive.forEach(({ q, i, j }) => {
-    if (Math.sin(t * (9 + j * 2.3 + i) + i * 2 + j * 1.7) < .8) return;
-    let best = null, bd = RANGE; for (const o of alive) { if (o.i == i) continue; const d = Math.hypot(o.q.x - q.x, o.q.y - q.y); if (d < bd) { bd = d; best = o.q; } }
-    if (!best) return;
-    x.strokeStyle = "rgba(255,236,160,.95)"; x.lineWidth = 3; x.beginPath(); x.moveTo(q.x, q.y); x.lineTo(best.x, best.y); x.stroke();
-    x.fillStyle = "rgba(255,220,120,.9)"; x.beginPath(); x.arc(q.x, q.y, 9, 0, 7); x.fill();
+  shots.forEach(([s, e]) => {
+    x.strokeStyle = "rgba(255,236,160,.95)"; x.lineWidth = 3; x.beginPath(); x.moveTo(s[0], s[1]); x.lineTo(e[0], e[1]); x.stroke();
+    x.fillStyle = "rgba(255,220,120,.9)"; x.beginPath(); x.arc(s[0], s[1], 9, 0, 7); x.fill();
   });
   pos.forEach(p => {
     p.pl.forEach(q => {
