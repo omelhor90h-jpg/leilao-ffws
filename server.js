@@ -37,7 +37,7 @@ app.get("/api/data", (q, r) => { // fotos: public/photos/<tema>/{jogadores,coach
       try { fs.readdirSync(path.join(PUB, "photos", id, dir)).forEach(f => { if (/\.(png|jpe?g|webp)$/i.test(f)) photos[id][k][nz(path.parse(f).name)] = `/photos/${id}/${dir}/${encodeURIComponent(f)}`; }); } catch {}
     }
   }
-  catalogJson = JSON.stringify({ themes: THEMES, teams: Object.fromEntries(Object.entries(DATA).map(([id, d]) => [id, d.teams])), photos, catalog: Object.fromEntries(Object.entries(DATA).map(([id,d])=>[id, [["p",d.players],["c",d.coaches],["a",d.analysts]].flatMap(([k,items])=>items.map(({n,team,role,fl,photo,igl,iglAlt,alt})=>({n,team,k,photo,role:role||(k==="c"?"COACH":"ANALISTA"),fl,igl,iglAlt,alt}))) ])) });
+  catalogJson = JSON.stringify({ themes: THEMES, teams: Object.fromEntries(Object.entries(DATA).map(([id, d]) => [id, d.teams])), photos, catalog: Object.fromEntries(Object.entries(DATA).map(([id,d])=>[id, [["p",d.players],["c",d.coaches],["a",d.analysts]].flatMap(([k,items])=>items.map(({n,team,role,fl,photo,igl,iglAlt,alt,note})=>({n,team,k,photo,role:role||(k==="c"?"COACH":"ANALISTA"),fl,igl,iglAlt,alt,note}))) ])) });
   r.send(catalogJson);
 });
 
