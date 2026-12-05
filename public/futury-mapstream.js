@@ -25,7 +25,10 @@
   const KIT_HP = 75;        // cada kit cura até 75 de vida
   const KIT_CHANCE = 12;    // % de chance, a cada evento, de um jogador vivo achar um kit no chão
   const KIT_MAX = 3;        // kits que cada jogador consegue carregar
-  const MAX_ROT = 10;       // igual ao servidor: pontos de rotação por time
+  const MAX_ROT = 2;        // igual ao servidor: pontos de rotação por safe (antes da queda: os da safe 1)
+  const RADIO_COST = 2, RADIO_LAST = 1, BARR_REACH = 9; // rádio: 2 moedas, só na safe 1 e 2; barracão: distância para abrir
+  const rotLeg = total => Math.max(2, total * 5 * .06); // igual ao servidor: lances por trecho da rotação feita no meio da queda
+  let liveRot = false, liveMsg = null; // botão de rotação armado (próximo clique no mapa marca o ponto); aviso curto
   // Imagens enviadas pelo usuário (com as lojas 🛒). As coordenadas das lojas vêm do servidor, em % da imagem.
   const MAP_IMAGES = { bermuda: "/maps/bermuda.webp?v=2", kalahari: "/maps/kalahari.webp?v=2", purgatorio: "/maps/purgatorio.webp?v=2", nexterra: "/maps/nexterra.webp?v=2", solara: "/maps/solara.webp?v=2" };
   const MAP_LABEL = { bermuda: "Bermuda", kalahari: "Kalahari", purgatorio: "Purgatório", nexterra: "Nexterra", solara: "Solara" };
@@ -140,7 +143,7 @@
   }
   function build(newMode, mapId) {
     lastMap = mapId;
-    mode = newMode + "|" + mapId;
+    mode = newMode + "|" + mapId; liveRot = false;
     dots = new Map(); drawn = {};
     section.innerHTML = `
       <div class="ms-head"><span>MAPSTREAM 2D · Leilão FFWS · ${esc(MAP_LABEL[mapId] || mapId)}</span><span class="ms-speed"></span><span class="${newMode === "live" ? "live" : "plan"}">${newMode === "live" ? "● " + esc(t_("PARTIDA SIMULADA")) : "● " + esc(t_("ESCOLHA DE QUEDA"))}</span></div>
@@ -157,6 +160,14 @@
     };
     view.map.addEventListener("click", onMapClick);
     view.map.addEventListener("mousemove", e => { const s = state(); const p = mapPoint(e); view.map.style.cursor = mode?.startsWith("plan") && canPick(s) && isDead(s.ch.nextMap, p) ? "not-allowed" : ""; });
+    view.help.addEventListener("click", e => { // no meio da queda: rotação, rádio, barracão
+      const b = e.target.closest("[data-live]"); if (!b || b.disabled) return;
+      const k = b.dataset.live;
+      if (k === "rot") { liveRot = !liveRot; return; }
+      socket.emit("liveAct", k === "barr" ? { kind: "barr", i: +b.dataset.i } : { kind: "radio" }, ok => {
+        liveMsg = { text: ok ? (k === "barr" ? "Barracão aberto!" : "Rádio comprado: a próxima safe aparece em amarelo.") : (k === "barr" ? "Não deu para abrir: longe, sem moedas ou outro time chegou antes." : "Não deu para comprar o rádio."), until: Date.now() + 3500 };
+      });
+    });
     view.help.addEventListener("click", e => {
       const b = e.target.closest("[data-pick]"); if (!b || b.disabled) return;
       const s = state(); if (!s) return;
@@ -194,6 +205,12 @@
   }
   function onMapClick(event) {
     const s = state();
+    if (mode?.startsWith("live") && liveRot && s?.ch?.live && s.me >= 0 && !s.spectator) { // ponto de rotação no meio da queda
+      const box = view.world.getBoundingClientRect(), x = clamp((event.clientX - box.left) / box.width * 100, 2, 98), y = clamp((event.clientY - box.top) / box.height * 100, 2, 98);
+      if (isDead(s.ch.live.map || "bermuda", { x, y })) return deadWarn({ x, y });
+      socket.emit("liveAct", { kind: "rot", x: +x.toFixed(1), y: +y.toFixed(1) }, ok => { liveMsg = { text: ok ? "Rotação marcada." : "Não deu para marcar (limite de 2 por safe).", until: Date.now() + 3000 }; });
+      return;
+    }
     if (!mode?.startsWith("plan") || !canPick(s)) return;
     const { x, y } = mapPoint(event);
     if (isDead(s.ch.nextMap, { x, y })) return deadWarn({ x, y });
@@ -258,7 +275,7 @@
     setHTML(view.help, "help", tabs + (picking
       ? (pickMode === "drop"
         ? esc(t_("Clique no mapa para escolher onde {0} cai. Só dá para escolher uma vez.", me?.name || ""))
-        : esc(t_("Clique no mapa para marcar os pontos da rotação de {0}, em ordem (até {1}). Depois clique em Pronto.", me?.name || "", MAX_ROT)))
+        : esc(t_("Clique no mapa para marcar os pontos da rotação de {0}, em ordem (até {1}). No meio da queda dá para marcar mais {1} por safe. Depois clique em Pronto.", me?.name || "", MAX_ROT)))
       : c.pick ? esc(t_("Os técnicos estão escolhendo a queda e a rotação."))
       : esc(t_("Quando o líder iniciar a queda, todos têm 30s para escolher onde cair e por onde rotar."))) +
       (pairs.length ? ` <span class="warn">⚔️ ${esc(t_("Quebra de call"))}: ${pairs.map(([a, b]) => esc(a.name) + " x " + esc(b.name)).join(" · ")}</span>` : ""));
@@ -397,6 +414,13 @@
     const [ga, gb] = STYLE_GO[t.sty] || [LOOT_PHASE, TRAVEL_END]; // estilo de jogo: quando sai e quando chega (igual ao servidor)
     const go = clamp(((tNow - holdAt(live, t.id, tNow)) / Math.max(1, total * 5) - ga) / (gb - ga), 0, 1); // parado enquanto troca tiro (igual ao servidor)
     const rs = Array.isArray(o) ? o : o ? [o] : [], zp = clamp(tNow / Math.max(1, total * 5), 0, 1);
+    const re = (live.reroutes || []).filter(r => r[1] === t.id && r[0] <= tNow).pop(); // rotação marcada no meio da queda (igual ao servidor)
+    if (re) {
+      const [t0, , from, pts] = re, rp = [from, ...pts, safeSpot(z, zp, pts[pts.length - 1], t.sty)];
+      const p = clamp((tNow - t0 - (holdAt(live, t.id, tNow) - holdAt(live, t.id, t0))) / rotLeg(total), 0, rp.length - 1), i = Math.min(rp.length - 2, Math.floor(p)), k = p - i;
+      const ang = (idx / Math.max(1, total)) * Math.PI * 2, off = (t.sty === "atrasado" ? 1.5 : t.sty === "agressivo" ? .5 : 1) * go;
+      return { x: rp[i].x + (rp[i + 1].x - rp[i].x) * k + Math.cos(ang) * off, y: rp[i].y + (rp[i + 1].y - rp[i].y) * k + Math.sin(ang) * off };
+    }
     const path = [d, ...rs, safeSpot(z, zp, rs.length ? rs[rs.length - 1] : d, t.sty)]; // queda -> pontos da rotação -> lugar na safe (igual ao servidor)
     const p = go * (path.length - 1), i = Math.min(path.length - 2, Math.floor(p)), k = p - i;
     const ang = (idx / Math.max(1, total)) * Math.PI * 2, off = (t.sty === "atrasado" ? 1.5 : t.sty === "agressivo" ? .5 : 1) * go; // atrasado fica mais na borda // na safe cada time fica num cantinho
@@ -652,6 +676,25 @@
       const a = pos.get(e.kt + "|" + e.kp), b = pos.get(e.vt + "|" + e.vp);
       if (a && b) shots.push(`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${color(e.kt)}" stroke-width=".45" stroke-dasharray="1.2 .8" opacity="${.35 + .25 * (i - due + 3)}"/>`);
     }
+    // meu time: pontos da rotação do meio da queda, safe do rádio e botões
+    const ph = Math.min(4, Math.floor(zp * 5)), myOut = live.ev.slice(0, due).some(e => e.t === "out" && e.team === s.me);
+    const meOn = s.me >= 0 && !s.spectator && !ended && !myOut && teams.some(t => t.id === s.me);
+    if (meOn) {
+      const myRe = (live.reroutes || []).filter(r => r[1] === s.me && r[0] <= tNow).pop(), sp = spots.get(s.me);
+      if (myRe && sp) { const pts = [sp, ...myRe[3]]; shots.push(pts.slice(1).map((b, i) => `<line x1="${pts[i].x}" y1="${pts[i].y}" x2="${b.x}" y2="${b.y}" stroke="${color(s.me)}" stroke-width=".45" stroke-dasharray="1.4 .9"/>`).join("") + myRe[3].map((p, i) => `<circle cx="${p.x}" cy="${p.y}" r="1.4" fill="rgba(0,0,0,.55)" stroke="${color(s.me)}" stroke-width=".45"/><text x="${p.x}" y="${p.y + .7}" font-size="1.9" font-weight="700" text-anchor="middle" fill="#fff">${i + 1}</text>`).join("")); }
+      const radioNow = (live.radioPicks || []).some(r => r[1] === s.me && r[2] === ph), radio = (live.radioPicks || []).filter(r => r[1] === s.me && r[0] <= due && ph <= r[2] + 1).pop(); // a safe que o rádio mostra fica até ela chegar
+      if (radio) { const np = Math.min(1, (radio[2] + 2) / 5), nc = zoneAt(z, np), nd = zoneDiameter(np, z.d); shots.push(`<circle cx="${nc.x}" cy="${nc.y}" r="${nd / 2}" fill="none" stroke="#fde047" stroke-width=".5" stroke-dasharray="1.6 1"/>`); }
+      const used = (live.rotLeft?.[s.me] || []).filter(x => x === ph).length + (ph === 0 ? (live.rots?.[s.me] || []).filter(p => p.chosen).length : 0);
+      if (used >= MAX_ROT) liveRot = false;
+      const coins = coinsAt(live, s.me, due).total, opened = new Set((live.barrPicks || []).filter(([i]) => i <= due).map(([, , k]) => k));
+      let bi = -1, bd = Infinity; if (sp) (live.barr || []).forEach(([x, y], i) => { if (opened.has(i)) return; const d = Math.hypot(x - sp.x, y - sp.y); if (d < bd) { bd = d; bi = i; } });
+      const msg = liveMsg && liveMsg.until > Date.now() ? liveMsg.text : liveRot ? "Clique no mapa para marcar o ponto da rotação." : "";
+      view.help.hidden = false;
+      setHTML(view.help, "help", `<span class="ms-tabs"><button type="button" data-live="rot" aria-pressed="${liveRot}" ${used >= MAX_ROT ? "disabled" : ""} title="${esc(t_("2 pontos de rotação por safe"))}">🧭 ${esc(t_("Rotação"))} ${used}/${MAX_ROT}</button>` +
+        (ph <= RADIO_LAST ? `<button type="button" data-live="radio" ${radioNow || coins < RADIO_COST ? "disabled" : ""} title="${esc(t_("Mostra a próxima safe só para o seu time (até a 2ª safe)"))}">📻 ${esc(t_("Rádio"))} (${RADIO_COST}🪙)${radioNow ? " ✓" : ""}</button>` : "") +
+        (bi >= 0 && bd <= BARR_REACH ? `<button type="button" data-live="barr" data-i="${bi}" ${coins < BARR_COST ? "disabled" : ""}>🏚 ${esc(t_("Abrir barracão"))} (${BARR_COST}🪙)</button>` : "") +
+        `</span> ${msg ? esc(t_(msg)) : ""}`);
+    }
     view.svg.innerHTML = shots.join("");
 
     // ticker no mapa
@@ -704,16 +747,22 @@
   // Habilidades: 1 ativa (foto do personagem) e 1 passiva (ícone) por titular; escolha na escolha de queda.
   // moedas de cada jogador (igual ao servidor): moeda do chão dá 2 para cada um do time, abate dá para quem derrubou,
   // e quem gasta é quem pagou (sozinho, ou o time junto quando ninguém tinha o bastante)
+  // moedas de cada jogador, na ordem em que aconteceu (igual ao servidor): moeda do chão dá 2 para cada um do time,
+  // abate dá para quem derrubou, quem paga é quem pagou (sozinho ou o time junto), rádio custa 2 e quem é revivido volta com metade
   function coinsAt(live, team, due) {
-    const per = {}, add = (k, v) => { if (k) per[k] = (per[k] || 0) + v; };
+    const per = {}, add = (k, v) => { if (k) per[k] = (per[k] || 0) + v; }, half = k => { if (per[k]) per[k] = Math.floor(per[k] / 2); };
     let n = 0; // partidas antigas (sem o nome de quem pegou): só o total do time
-    for (const [i, t, , who] of live.pickups || []) if (t === team && i <= due) { if (who) who.forEach(k => add(k, 2)); else n++; }
-    for (const [i, t, , paid] of live.barrPicks || []) if (t === team && i <= due) { if (paid) paid.forEach(([k, v]) => add(k, -v)); else n -= BARR_COST; }
-    for (let i = 0; i < due; i++) {
+    const items = []; // [lance, ordem, faz]: o que acontece no lance i vem antes do evento i
+    for (const [i, t, , who] of live.pickups || []) if (t === team && i <= due) items.push([i, 0, () => { if (who) who.forEach(k => add(k, 2)); else n++; }]);
+    for (const [i, t, , paid] of live.barrPicks || []) if (t === team && i <= due) items.push([i, 0, () => { if (paid) paid.forEach(([k, v]) => add(k, -v)); else n -= BARR_COST; }]);
+    for (const [i, t, , paid] of live.radioPicks || []) if (t === team && i <= due) items.push([i, 0, () => paid.forEach(([k, v]) => add(k, -v))]);
+    for (let i = 0; i < due && i < live.ev.length; i++) {
       const e = live.ev[i];
-      if (e.t === "revive" && e.team === team) { if (e.paid) e.paid.forEach(([k, v]) => add(k, -v)); else n -= e.cost ?? REVIVE_COST; }
-      if (e.t === "out" && e.team !== team) (e.credits || []).forEach((id, j) => { if (id !== team) return; if (e.creditsP?.[j]) add(e.creditsP[j], KILL_COINS); else n += KILL_COINS; });
+      if (e.t === "revive" && e.team === team) items.push([i, 1, () => { if (e.paid) { e.paid.forEach(([k, v]) => add(k, -v)); half(e.player); } else n -= e.cost ?? REVIVE_COST; }]);
+      if (e.t === "hr" && e.team === team && live.pickups?.[0]?.[3]) items.push([i, 1, () => (e.players || []).forEach(half)]);
+      if (e.t === "out" && e.team !== team) items.push([i, 1, () => (e.credits || []).forEach((id, j) => { if (id !== team) return; if (e.creditsP?.[j]) add(e.creditsP[j], KILL_COINS); else n += KILL_COINS; })]);
     }
+    items.sort((a, b) => a[0] - b[0] || a[1] - b[1]).forEach(x => x[2]());
     for (const k in per) per[k] = Math.max(0, per[k]);
     return { total: Math.max(0, n + Object.values(per).reduce((a, b) => a + b, 0)), per };
   }
