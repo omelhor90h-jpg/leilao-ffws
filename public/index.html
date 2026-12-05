@@ -80,7 +80,22 @@ table{width:100%;border-collapse:collapse}td,th{padding:6px 8px;text-align:left;
 .public-room button{padding:7px 8px;font-size:12px;white-space:nowrap}
 .post-layout{display:grid;gap:16px}.post-grid .panel{min-width:0}.post-grid .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
 .trade-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}.trade-fields button{justify-self:start;grid-column:1/-1}
-.roster-card .tiles{margin-top:14px}.trade-card{min-height:auto}.trade-card h3{margin-top:18px}
+.roster-card .tiles{margin-top:14px}
+.sq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;align-items:stretch;width:min(calc(100vw - 32px),1480px);margin-left:50%;translate:-50% 0}
+.sq-team{display:flex;flex-direction:column;gap:8px;padding:12px;min-width:0;border-top:3px solid var(--y)}
+.sq-head{display:flex;align-items:center;gap:10px;min-width:0}.sq-head .tl{flex:0 0 40px;width:40px;height:40px}.sq-head .tl img{width:100%;height:100%;object-fit:contain}
+.sq-head h3{margin:0;font:900 16px/1.1 GFF;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}.sq-head>div{min-width:0;flex:1}
+.sq-head small{display:block;color:var(--mut);font-size:12px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sq-head .sq-str{flex:none;min-width:54px;text-align:center;background:var(--b2);border-radius:8px;padding:4px 8px;line-height:1}.sq-str b{display:block;font:900 20px/1 GFF;color:var(--yt)}.sq-str small{font-size:10px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.sq-status{font-size:12px;font-weight:700;color:#4ade80}.sq-status.bad{color:#f87171}
+.sq-sec{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin:4px 0 -2px;display:flex;align-items:center;gap:6px}.sq-sec::after{content:"";flex:1;height:1px;background:var(--ln)}
+.sq-row{display:flex;align-items:center;gap:8px;background:var(--b2);border-radius:8px;padding:5px 8px 5px 5px;min-width:0;border:1px solid transparent}
+.sq-row .ph{flex:0 0 38px;width:38px;height:38px;border-radius:6px;overflow:hidden}.sq-row .ph img{width:100%;height:100%;object-fit:cover;object-position:top}
+.sq-row .sq-n{flex:1;min-width:0}.sq-row .sq-n b{display:flex;align-items:center;gap:5px;font:900 14px/1.15 GFF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sq-row .sq-n small{display:block;font-size:11px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sq-row .paid{font-size:11px;color:var(--yt);font-weight:800;white-space:nowrap}.sq-row .rt{flex:none;min-width:34px;text-align:right;font:900 18px/1 GFF;color:var(--yt)}
+.sq-row.fit-off{border-color:#f87171aa}.sq-row.fit-alt{border-color:#fbbf24aa}.sq-row.empty{opacity:.45;border:1px dashed var(--ln);background:none;justify-content:center;font-size:12px;color:var(--mut);min-height:50px}
+.sq-foot{margin-top:auto;display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--mut);padding-top:6px;border-top:1px solid var(--ln)}.sq-foot b{color:var(--w)}.trade-card{min-height:auto}.trade-card h3{margin-top:18px}
 .vote-options{display:grid;grid-template-columns:1fr 1fr;gap:10px}.vote-option{text-align:left;display:grid;gap:6px;padding:12px;white-space:normal}
 .vote-option[aria-pressed=true]{border-color:var(--y);box-shadow:inset 0 0 0 1px var(--y)}
 .vote-option small{color:var(--mut)}.vote-info{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:12px 0}
@@ -283,7 +298,7 @@ const UI_TEXT = {
   "vaga":{"en":"slot","es":"plaza"},
   "Falta um IGL: a última vaga só aceita IGL":{"en":"No IGL yet: the last slot only takes an IGL","es":"Falta un IGL: el último lugar solo acepta IGL"},
   "Sem IGL entre os titulares (−5% de força)":{"en":"No IGL among the starters (−5% strength)","es":"Sin IGL entre los titulares (−5% de fuerza)"},
-  "Formação":{"en":"Formation","es":"Formación"},
+  "Formação":{"en":"Formation","es":"Formación"},"Titulares":{"en":"Starters","es":"Titulares"},"Comissão":{"en":"Staff","es":"Cuerpo técnico"},"Gasto":{"en":"Spent","es":"Gastado"},"Saldo":{"en":"Balance","es":"Saldo"},"Força":{"en":"Strength","es":"Fuerza"},"Vaga aberta":{"en":"Open slot","es":"Plaza libre"},
   "vale a partir da próxima queda":{"en":"applies from the next match","es":"vale desde la próxima partida"},"Próxima cidade":{"en":"Next map","es":"Próximo mapa"},"Estilo":{"en":"Style","es":"Estilo"},"Estilo de jogo":{"en":"Play style","es":"Estilo de juego"},"Misto":{"en":"Mixed","es":"Mixto"},"Adiantado":{"en":"Early","es":"Adelantado"},"Atrasado":{"en":"Late","es":"Atrasado"},"Agressivo":{"en":"Aggressive","es":"Agresivo"},"Se adapta: joga de todo jeito":{"en":"Adapts: plays every way","es":"Se adapta: juega de todas las formas"},"Looteia rápido e pega lugar na safe":{"en":"Loots fast and takes a spot in the zone","es":"Lootea rápido y toma lugar en la zona"},"Joga pela borda da safe e entra por último":{"en":"Plays the zone edge and enters last","es":"Juega por el borde de la zona y entra al final"},"Sai cedo atrás de briga":{"en":"Leaves early looking for fights","es":"Sale temprano buscando pelea"},"Seguindo":{"en":"Following","es":"Siguiendo"},"Parar":{"en":"Stop","es":"Parar"},"Clique num time para seguir no mapa":{"en":"Click a team to follow it on the map","es":"Haz clic en un equipo para seguirlo en el mapa"},"Parar de seguir":{"en":"Stop following","es":"Dejar de seguir"},"Seguir este time":{"en":"Follow this team","es":"Seguir a este equipo"},"Zona morta: escolha um lugar no chão":{"en":"Dead zone: pick a spot on land","es":"Zona muerta: elige un lugar en tierra"},"Automática":{"en":"Automatic","es":"Automática"},
   "4 rushs":{"en":"4 rushers","es":"4 rushers"},"3 rushs e 1 bomba":{"en":"3 rushers and 1 bomber","es":"3 rushers y 1 bomber"},
   "3 rushs e 1 sniper":{"en":"3 rushers and 1 sniper","es":"3 rushers y 1 sniper"},
@@ -1463,9 +1478,20 @@ const postResults={
   budget:"As equipes com vagas ficaram sem saldo para o Multileilão.",
   cards:"Não sobraram cartas para as funções com vagas."
 };
+// elencos para quem está assistindo: um card compacto por time (titulares, reserva e comissão, uma linha por carta)
+function sqTeam(t){const fm=t.form,fit=i=>i<4&&fm?.fit?.[i];
+ const row=(p,i,label)=>p?`<div class="sq-row ${fit(i)&&fit(i)!=="ok"?"fit-"+fit(i):""}"><div class="ph">${photo(p)}</div><div class="sq-n"><b>${fl(p)}${playerName(p)}</b><small>${label||p.role}${alt(p)}${igl(p)}${fit(i)==="off"?" · "+ui("fora da função"):fit(i)==="alt"?" · "+ui("improvisando"):""}</small></div>${p.paid!=null?`<span class="paid">R$ ${p.paid}</span>`:""}<span class="rt">${ov(p)}</span></div>`:`<div class="sq-row empty">${ui("Vaga aberta")}</div>`;
+ const styN={adiantado:"Adiantado",atrasado:"Atrasado",agressivo:"Agressivo"}[t.sty]||"Misto";
+ const status=!fm?"":fm.off||fm.alt?`<div class="sq-status bad">⚠ ${[fm.off?ui("{0} fora da função",fm.off):"",fm.alt?ui("{0} improvisando",fm.alt):""].filter(Boolean).join(", ")} (−${+(fm.off*4+fm.alt*1.5).toFixed(1)}% ${ui("de força")})</div>`:`<div class="sq-status">✓ ${ui("Todos os titulares na função")}</div>`;
+ const spent=[...t.p,t.c,t.a].reduce((n,x)=>n+(x?.paid||0),0);
+ return `<section class="panel sq-team"><div class="sq-head"><span class="tl">${lg(t.logo)}</span><div><h3>${t.name}</h3><small>${fm?ui(FORM_NAMES[fm.f])+" · ":""}${ui(styN)}</small></div>${t.s!=null?`<div class="sq-str"><b>${t.s}</b><small>${ui("Força")}</small></div>`:""}</div>${status}
+ <div class="sq-sec">${ui("Titulares")}</div>${[0,1,2,3].map(i=>row(t.p[i],i)).join("")}
+ <div class="sq-sec">${tr("reserve")}</div>${row(t.p[4],4)}
+ <div class="sq-sec">${ui("Comissão")}</div>${row(t.c,9,tr("coach"))}${row(t.a,9,tr("analyst"))}
+ <div class="sq-foot"><span>${ui("Gasto")}: <b>R$ ${spent}</b></span>${t.budget!=null?`<span>${ui("Saldo")}: <b>R$ ${t.budget}</b></span>`:""}</div></section>`}
 function squad(){
 if(S.spectator){
-  $("#v").innerHTML='<div class="grid">'+S.teams.map(t=>`<div class="panel"><h3><span class="tl" style="display:inline-block;vertical-align:middle">${lg(t.logo)}</span> ${t.name}</h3>${mine(t,true)}</div>`).join("")+'</div>';
+  $("#v").innerHTML='<div class="sq-grid">'+S.teams.map(sqTeam).join("")+'</div>';
   return;
 }
 const s=S,me=s.teams[s.me],N=s.teams.length,r=[...s.teams].sort((a,b)=>(b.s||0)-(a.s||0)),mx=r[0].s||1,others=s.teams.filter(x=>x.id!=s.me);
