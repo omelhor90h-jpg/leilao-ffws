@@ -337,7 +337,6 @@
       });
     };
     const findKits = i => { for (const p of players.values()) if (p.st === "alive" && p.kits < KIT_MAX && seed(s.code, live.n, i, p.team, p.n, "kit") % 100 < KIT_CHANCE) p.kits++; };
-    const confirmed = live.ev.some(x => x.t === "out" && x.creditsP), kk = confirmed ? confirmedKnocks(live.ev) : null; // abates confirmados (partidas novas)
     for (let i = 0; i < due; i++) {
       findKits(i);
       gas(i, 1);
@@ -346,7 +345,7 @@
       if (e.t === "z") { const v = P(e.vt, e.vp); if (v) { v.hp = 0; v.st = "down"; v.hit = i; } }
       if (e.t === "k") {
         const v = P(e.vt, e.vp); if (v) { v.hp = 0; v.st = "down"; v.hit = i; }
-        const k = P(e.kt, e.kp); if (k && (!confirmed || kk.has(i))) k.kills++; // abate aparece na derrubada que vai valer (partida antiga sem creditsP: toda derrubada)
+        const k = P(e.kt, e.kp); if (k) k.kills++; // toda derrubada por tiro é abate de quem atirou (revivido depois não tira, como no FF)
         if (k && k.st === "alive") { k.hp = Math.max(1, k.hp - (12 + r % 70)); k.hit = i; }
       } else if (e.t === "revive") {
         const p = P(e.team, e.player); if (p) { p.st = "alive"; p.hp = 50 + r % 60; p.hit = i; }
@@ -554,23 +553,6 @@
   // Relógio dos lances: live.w dá o peso de cada lance (end game mais lento). Converte ms reais <-> lances.
   const evClock = (live, el) => { const w = live.w, u = el / live.ms; if (!w) return u; let a = 0; for (let i = 0; i < w.length; i++) { if (u < a + w[i]) return i + (u - a) / w[i]; a += w[i]; } return w.length + (u - a); };
   const evReal = (live, t) => { const w = live.w; if (!w) return t * live.ms; let a = 0, i = 0; for (; i < w.length && i + 1 <= t; i++) a += w[i]; return (a + (t - i) * (w[i] || 1)) * live.ms; };
-  // Derrubadas que viram abate: quem cai e não é levantado até o time sair (igual à conta do servidor).
-  // A lista da queda já vem inteira, então o abate aparece na hora da derrubada e bate com o placar no fim.
-  const killKnocks = new WeakMap();
-  function confirmedKnocks(ev) {
-    let set = killKnocks.get(ev); if (set) return set;
-    set = new Set(); const down = new Map(); // time -> (jogador -> índice da derrubada)
-    const of = t => down.get(t) || (down.set(t, new Map()), down.get(t));
-    ev.forEach((e, i) => {
-      if (e.t === "k") of(e.vt).set(e.vp, i);
-      else if (e.t === "z") of(e.vt).delete(e.vp);
-      else if (e.t === "revive") of(e.team).delete(e.player);
-      else if (e.t === "hr") (e.players || []).forEach(n => of(e.team).delete(n));
-      else if (e.t === "out") { of(e.team).forEach(k => set.add(k)); down.delete(e.team); }
-    });
-    killKnocks.set(ev, set); return set;
-  }
-  window.ffwsKillKnocks = confirmedKnocks;
   window.ffwsEvClock = evClock;
   function renderLive(s, live) {
     drawSpeed(s);
@@ -759,7 +741,7 @@
       list.map(p => `<div class="ms-pl ${p.st}"><span>${esc(p.n)}</span><span class="pk" title="${esc(t_("Abates"))} · ${esc(t_("Kits"))}: ${p.kits}">${p.kills ? "🎯" + p.kills : ""}${p.kits && p.st !== "dead" ? " 🩹" + p.kits : ""}${pc[p.n] && p.st !== "dead" ? " 🪙" + pc[p.n] : ""}</span><span class="bar"><i style="width:${p.hp / MAX_HP * 100}%;background:${hpColor(p.hp)}"></i></span><b>${p.st === "down" ? "↓" : p.hp}</b></div>`).join("") + `</div>`).join(""));
   }
   // moedas: começa com o nível do loot, +1 por derrubada, -4 por revive (mesma conta do servidor)
-  const REVIVE_COST = 4; const KILL_COINS = 2; // cada abate confirmado dá 2 moedas (igual ao servidor)
+  const REVIVE_COST = 4; const KILL_COINS = 2; // cada abate (derrubada por tiro) dá 2 moedas a quem atirou (igual ao servidor)
   // moedas pegas no chão até agora, menos 4 por revive (mesma conta do servidor)
   // Habilidades: 1 ativa (foto do personagem) e 1 passiva (ícone) por titular; escolha na escolha de queda.
   // moedas de cada jogador (igual ao servidor): moeda do chão dá 2 para cada um do time, abate dá para quem derrubou,
@@ -777,7 +759,7 @@
       const e = live.ev[i];
       if (e.t === "revive" && e.team === team) items.push([i, 1, () => { if (e.paid) { e.paid.forEach(([k, v]) => add(k, -v)); half(e.player); } else n -= e.cost ?? REVIVE_COST; }]);
       if (e.t === "hr" && e.team === team && live.pickups?.[0]?.[3]) items.push([i, 1, () => (e.players || []).forEach(half)]);
-      if (e.t === "out" && e.team !== team) items.push([i, 1, () => (e.credits || []).forEach((id, j) => { if (id !== team) return; if (e.creditsP?.[j]) add(e.creditsP[j], KILL_COINS); else n += KILL_COINS; })]);
+      if (e.t === "k" && e.kt === team) items.push([i, 1, () => add(e.kp, KILL_COINS)]);
     }
     items.sort((a, b) => a[0] - b[0] || a[1] - b[1]).forEach(x => x[2]());
     for (const k in per) per[k] = Math.max(0, per[k]);

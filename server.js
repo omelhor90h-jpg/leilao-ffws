@@ -795,7 +795,7 @@ const LOOT_PHASE = .1; // começo da queda em que os times ficam lootando onde c
 const LOOT_RINGS = [3, 5, 7, 9.5, 12.5], LOOT_BONUS = .04, LOOT_MAX = 10; // pouso: até 3% da loja = nível 5, até 5% = 4, 7% = 3, 9,5% = 2, 12,5% = 1; o resto vem durante a queda, até LOOT_MAX; +4% de força por nível
 const lootLevel = (stores, p) => { const d = Math.min(Infinity, ...stores.map(([x, y]) => Math.hypot(x - p.x, y - p.y))); const i = LOOT_RINGS.findIndex(r => d <= r); return i < 0 ? 0 : LOOT_RINGS.length - i; };
 const COIN_EACH = 2; // moeda do chão: quem pega, pega para o time todo (+2 para cada jogador vivo)
-const KILL_COINS = 2; // cada abate (confirmado quando o time derrubado é eliminado) dá moedas a quem derrubou
+const KILL_COINS = 2; // cada abate (toda derrubada por tiro, mesmo se o jogador for revivido depois, como no FF) dá moedas a quem derrubou
 const REVIVE_COST = 4; // moedas para reviver; só dá para reviver perto de uma loja (na última safe, só loja dentro dela)
 const REVIVE_COST_LATE = 6; // a partir da 2ª safe
 const STORE_CLOSE = 5, STORE_CLOSE_REVIVE = .85; // colado na loja (% do mapa): chance de reviver por lance
@@ -997,16 +997,15 @@ function queda(r, c, want = {}) {
     const shooter = R(attacker.up);
     if (!weapons.has(shooter)) weapons.set(shooter, loadout(shooter));
     const weapon = killWeapon(shooter, weapons.get(shooter), d);
-    victim.down.push({ player, attacker: attacker.t.id, shooter: shooter.n, stats: playerStats(c, attacker.t, shooter) });
+    victim.down.push({ player, attacker: attacker.t.id, shooter: shooter.n });
+    kills[attacker.t.id]++; playerStats(c, attacker.t, shooter).kills++; attacker.pc[shooter.n] = (attacker.pc[shooter.n] || 0) + KILL_COINS; // abate na hora (revivido na loja ou no coração não tira o abate)
     ev.push({ t: "k", kLogo:attacker.t.logo, vLogo:victim.t.logo, kt: attacker.t.id, kp: shooter.n, kpFictional: shooter.fictional, vt: victim.t.id, vp: player.n, vpFictional: player.fictional, weapon, d: d == null ? undefined : Math.round(d * 10) / 10 });
     if (!victim.up.length) eliminate(victim);
   }
   function eliminate(victim) {
-    const shot = victim.down.filter(d => d.attacker != null); // quem caiu para a safe não dá abate a ninguém
-    for (const down of shot) { kills[down.attacker]++; down.stats.kills++; const k = alive.find(x => x.t.id === down.attacker); if (k) k.pc[down.shooter] = (k.pc[down.shooter] || 0) + KILL_COINS; }
     pl[victim.t.id] = alive.length;
     alive.splice(alive.indexOf(victim), 1);
-    ev.push({ t: "out", team: victim.t.id, place: pl[victim.t.id], points:PTS[pl[victim.t.id]-1]||0, kills: kills[victim.t.id], credits:shot.map(d=>d.attacker), creditsP: shot.map(d => d.shooter) });
+    ev.push({ t: "out", team: victim.t.id, place: pl[victim.t.id], points:PTS[pl[victim.t.id]-1]||0, kills: kills[victim.t.id] });
   }
   // Safe: fecha junto com o mapa (mesma conta) e derruba quem está fora dela.
   const zoneP = () => ev.length / expected, zoneR = () => SAFE_DIA(zoneP(), zone.d) / 2;
