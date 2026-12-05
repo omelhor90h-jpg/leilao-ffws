@@ -1245,12 +1245,13 @@ function runPlay(r) {
 const futuryAuth=require("./futury-auth");
 futuryAuth.setTeamLookup((tag, ...names) => {
   const T = String(tag || "").trim().toUpperCase(); if (!T) return null;
-  const want = new Set(names.filter(Boolean).map(n => String(n).trim().toUpperCase())), sets = [["coaches", "Coach"], ["analysts", "Analista"], ["players", "Jogador"]];
+  const nk = n => String(n).normalize("NFD").replace(/[̀-ͯ]/g, "").toUpperCase().replace(/[^A-Z0-9]/g, ""); // SASKITO = SASKITO! (pontuação e acento não contam)
+  const want = new Set(names.filter(Boolean).map(nk)), sets = [["coaches", "Coach"], ["analysts", "Analista"], ["players", "Jogador"]];
   let first = null;
   for (const d of Object.values(DATA)) for (const team of d.teams || []) {
     if (String(team.s || "").toUpperCase() !== T) continue;
     first ??= { logo: team.logo };
-    for (const [k, role] of sets) if ((d[k] || []).some(p => p.team === team.n && want.has(String(p.n).toUpperCase()))) return { role, logo: team.logo };
+    for (const [k, role] of sets) if ((d[k] || []).some(p => p.team === team.n && want.has(nk(p.n)))) return { role, logo: team.logo };
   }
   return first;
 });
