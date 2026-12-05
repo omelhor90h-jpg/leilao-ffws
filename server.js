@@ -800,9 +800,8 @@ const mapFor = n => BR_MAPS[(n - 1) % BR_MAPS.length];
 const CALL_RADIUS = 9; // em % do mapa: times que caem mais perto que isso brigam logo no pouso
 const clampPct = v => Math.min(95, Math.max(5, +v));
 const PICK_MS = 30000; // tempo para escolher queda e rotação antes de cada queda
-const MAX_ROT = 2;      // pontos de rotação por safe (antes da queda: os da safe 1; no meio: 2 em cada safe, até 10)
+const MAX_ROT = 10;     // pontos de rotação por time
 const RADIO_COST = 2, RADIO_LAST = 1; // rádio: 2 moedas, mostra a próxima safe; dá para comprar na safe 1 e na 2 (acaba na 3ª)
-const rotLeg = expected => Math.max(2, expected * .06); // lances para andar cada trecho da rotação feita no meio da queda
 function dropsFor(r, c) {
   const drops = {}, map = mapFor(c.si + 1);
   for (const t of r.teams) {
@@ -875,11 +874,6 @@ function queda(r, c, want = {}) {
   const holds = [], engPairs = []; // [de, até, time] parado brigando; [de, até, timeA, timeB] quem está trocando tiro (o mapa usa os dois)
   function posAt(team) {
     if (team.heart) return team.heart.at; // parado no coração
-    if (team.re) { // rotação marcada no meio da queda: de onde estava, pelos pontos, até o lugar dele na safe
-      const re = team.re, path = [re.from, ...re.pts, safeSpot(zone, Math.min(1, ev.length / expected), re.pts[re.pts.length - 1], styleOf(team.t))];
-      const p = Math.min(path.length - 1, Math.max(0, (ev.length - re.t0 - ((team.hold || 0) - re.h0)) / rotLeg(expected))), i = Math.min(path.length - 2, Math.floor(p)), k = p - i;
-      return { x: path[i].x + (path[i + 1].x - path[i].x) * k, y: path[i].y + (path[i + 1].y - path[i].y) * k };
-    }
     const d = drops[team.t.id] || { x: 50, y: 50 }, rs = rots[team.t.id] || [];
     const path = [d, ...rs, safeSpot(zone, Math.min(1, ev.length / expected), rs.length ? rs[rs.length - 1] : d, styleOf(team.t))];
     const p = travel(team) * (path.length - 1), i = Math.min(path.length - 2, Math.floor(p)), k = p - i;
@@ -1031,18 +1025,11 @@ function queda(r, c, want = {}) {
       knock(victim, others.find(x => (roll -= pw(x) * x.up.length) < 0) || others[0]);
     }
   }
-  // pedidos do técnico no meio da queda (refeita a partir do clique): rotação nova e rádio
-  const reroutes = [], radioPicks = [], doneReq = new Set();
+  // pedido do técnico no meio da queda (refeita a partir do clique): rádio
+  const radioPicks = [], doneReq = new Set();
   function liveOrders() {
     for (const team of alive) {
       const id = team.t.id;
-      (want.rot?.[id] || []).forEach((o, j) => {
-        if (o.at > ev.length || doneReq.has("r" + id + ":" + j)) return; doneReq.add("r" + id + ":" + j);
-        const from = posAt(team), re = team.re;
-        const left = re ? re.pts.filter((_, q) => (ev.length - re.t0 - ((team.hold || 0) - re.h0)) / rotLeg(expected) < q + 1) : []; // pontos que ainda não alcançou
-        team.re = { from, pts: [...left, { x: o.x, y: o.y }], t0: ev.length, h0: team.hold || 0 };
-        reroutes.push([ev.length, id, from, team.re.pts]);
-      });
       (want.radio?.[id] || []).forEach(({ at, ph }, j) => {
         if (at > ev.length || doneReq.has("a" + id + ":" + j)) return; doneReq.add("a" + id + ":" + j);
         if (ph > RADIO_LAST || !team.up.length || upCoins(team) < RADIO_COST || radioPicks.some(x => x[1] === id && x[2] === ph)) return;
@@ -1117,7 +1104,7 @@ function queda(r, c, want = {}) {
     return { id, rank, placement, kills: kills[id], revives: ev.filter(e => e.t === "revive" && e.team === id).length, points: placement + kills[id] };
   }).sort((a, b) => a.rank - b.rank);
   ev.forEach(e => { if (e.t === "out") e.kills = kills[e.team]; }); // abate ainda conta depois de sair (quando o time derrubado é eliminado)
-  return { ev, stats, map, drops, rots, zone, stores, loot, lootUps, ground: lootSpots, lootPicks, coins: coinSpots, pickups, barr: barrSpots, barrPicks, hearts: heartSpots, holds, engPairs, reroutes, radioPicks };
+  return { ev, stats, map, drops, rots, zone, stores, loot, lootUps, ground: lootSpots, lootPicks, coins: coinSpots, pickups, barr: barrSpots, barrPicks, hearts: heartSpots, holds, engPairs, radioPicks };
 }
 function champion(r) { const c = r.ch; if (c.mode == "br") return c.fmt == "cr" ? c.win : brRank(c)[0]; const l = c.S[c.S.length - 1].gs; return c.fmt == "liga" ? rank(c, c.gr[0])[0] : c.W[l[l.length - 1].id]; }
 function roundHighlights(events) {
@@ -1265,7 +1252,7 @@ function runPlay(r) {
   const priorKills=new Map([...c.mvp].map(([id,p])=>[id,p.kills]));
   // guarda o que a queda muda, para poder refazer igual quando um técnico abre um barracão no meio
   const snap = c.mode == "br" ? structuredClone({ T: c.T, mvp: c.mvp, win: c.win, S: c.S, nextZone: c.nextZone, nextLoot: c.nextLoot, drops: c.drops, rots: c.rots, ready: c.ready }) : null;
-  const seed = Math.floor(Math.random() * 2 ** 31), want = { barr: {}, rot: {}, radio: {} };
+  const seed = Math.floor(Math.random() * 2 ** 31), want = { barr: {}, radio: {} };
   const s = c.S[c.si], br = c.mode == "br";
   let result = br ? quedaSeeded(r, c, seed, want) : { ev: [] };
   const ev = result.ev, cs = [];
@@ -1282,7 +1269,7 @@ function runPlay(r) {
   });
   if (!br) { ev.forEach(e => e.at ??= 0); ev.sort((x, y) => x.at - y.at); }
   const ms = br ? brMs(c) : 650; // mapa: 4x ou 6x no relógio da partida (o anfitrião escolhe)
-  c.live={n:s.n,map:result.map,drops:result.drops,rots:result.rots,zone:result.zone,stores:result.stores,loot:result.loot,lootUps:result.lootUps,coins:result.coins,pickups:result.pickups,ground:result.ground,lootPicks:result.lootPicks,barr:result.barr,barrPicks:result.barrPicks,hearts:result.hearts,holds:result.holds,engPairs:result.engPairs,reroutes:result.reroutes,radioPicks:result.radioPicks,rotLeft:{},cs:br?undefined:cs,roundMs:CS_ROUND_MS,gapMs:CS_GAP_MS,ev,ms,w:br?slowW(ev):undefined,start:Date.now()}; push(r);
+  c.live={n:s.n,map:result.map,drops:result.drops,rots:result.rots,zone:result.zone,stores:result.stores,loot:result.loot,lootUps:result.lootUps,coins:result.coins,pickups:result.pickups,ground:result.ground,lootPicks:result.lootPicks,barr:result.barr,barrPicks:result.barrPicks,hearts:result.hearts,holds:result.holds,engPairs:result.engPairs,radioPicks:result.radioPicks,cs:br?undefined:cs,roundMs:CS_ROUND_MS,gapMs:CS_GAP_MS,ev,ms,w:br?slowW(ev):undefined,start:Date.now()}; push(r);
   io.to(r.code).emit("feed", { n: s.n, ev, ms });
   const finish = () => {
     if (!rooms[r.code] || r.ch != c) return;
@@ -1295,7 +1282,7 @@ function runPlay(r) {
   };
   c.liveDone = finish; c.liveTimer = setTimeout(finish, (br ? liveUnits(c.live) * ms : Math.max(0, ...ev.map(e => e.at || 0))) + 3000);
   // botão "abrir barracão": refaz a queda com a mesma semente; tudo antes do lance do clique sai igual
-  // ações do técnico no meio da queda (abrir barracão, rotação, rádio): refaz a queda com a mesma semente; tudo antes do lance do clique sai igual
+  // ações do técnico no meio da queda (abrir barracão, rádio): refaz a queda com a mesma semente; tudo antes do lance do clique sai igual
   const exp = Math.max(1, r.teams.length * 5);
   c.liveAct = br ? (tid, kind, o) => {
     const live = c.live; if (!live || live.n !== s.n) return false;
@@ -1305,18 +1292,13 @@ function runPlay(r) {
       if ((live.barrPicks || []).some(([k, , j]) => j === o && k < at)) return false; // já aberto
       if (want.barr[tid]?.[o] != null && at <= want.barr[tid][o] + BARR_WINDOW) return false;
       want.barr[tid] = { ...(want.barr[tid] || {}), [o]: at };
-    } else if (kind === "rot") {
-      const used = (want.rot[tid] || []).filter(x => x.ph === ph).length + (ph === 0 ? (snap.rots?.[tid] || []).length : 0);
-      if (used >= MAX_ROT) return false;
-      (want.rot[tid] ||= []).push({ x: o.x, y: o.y, at, ph });
     } else if (kind === "radio") {
       if (ph > RADIO_LAST || (live.radioPicks || []).some(x => x[1] === tid && x[2] === ph) || (want.radio[tid] || []).some(a => a.ph === ph)) return false;
       (want.radio[tid] ||= []).push({ at, ph });
     } else return false;
     Object.assign(c, structuredClone(snap));
     result = quedaSeeded(r, c, seed, want);
-    Object.assign(live, { ev: result.ev, w: slowW(result.ev), lootUps: result.lootUps, pickups: result.pickups, lootPicks: result.lootPicks, barrPicks: result.barrPicks, holds: result.holds, engPairs: result.engPairs, reroutes: result.reroutes, radioPicks: result.radioPicks });
-    live.rotLeft = Object.fromEntries(Object.keys(want.rot).map(t => [t, want.rot[t].map(x => x.ph)]));
+    Object.assign(live, { ev: result.ev, w: slowW(result.ev), lootUps: result.lootUps, pickups: result.pickups, lootPicks: result.lootPicks, barrPicks: result.barrPicks, holds: result.holds, engPairs: result.engPairs, radioPicks: result.radioPicks });
     clearTimeout(c.liveTimer); c.liveTimer = setTimeout(finish, Math.max(0, liveUnits(live) * live.ms + 3000 - (Date.now() - live.start)));
     if (kind === "barr") return result.barrPicks.some(([k, t, j]) => t === tid && j === o && k >= at);
     if (kind === "radio") return result.radioPicks.some(([k, t]) => t === tid && k >= at);
@@ -1718,16 +1700,13 @@ io.on("connection", s => {
     const d = c.draft.list.find(d => d.step < DRAFT_ORDER.length && (DRAFT_ORDER[d.step][0] ? d.b : d.a) === m.tid);
     if (d && draftApply(d, id)) push(r);
   });
-  // no meio da queda: { kind: "barr", i } abre barracão, { kind: "rot", x, y } ponto de rotação, { kind: "radio" } compra rádio
+  // no meio da queda: { kind: "barr", i } abre barracão, { kind: "radio" } compra rádio
   s.on("liveAct", (a, ack) => {
     const x = ctx(); if (!x || !a || typeof a !== "object") return; const { r, m } = x, c = r.ch;
     if (r.st !== "champ" || c?.mode !== "br" || !c.live || !c.liveAct || m.spectator || !(m.tid >= 0)) return;
     let o = null;
     if (a.kind === "barr") { if (!Number.isInteger(a.i) || !c.live.barr?.[a.i]) return; o = a.i; }
-    else if (a.kind === "rot") {
-      if (!Number.isFinite(a.x) || !Number.isFinite(a.y)) return;
-      const p = { x: clampPct(a.x), y: clampPct(a.y) }; if (isDead(c.live.map, p)) return; o = onLand(c.live.map, p);
-    } else if (a.kind !== "radio") return;
+    else if (a.kind !== "radio") return;
     const ok = c.liveAct(m.tid, a.kind, o);
     if (typeof ack === "function") ack(ok);
     if (ok || a.kind === "barr") { push(r); io.to(r.code).emit("feed", { n: c.live.n, ev: c.live.ev, ms: c.live.ms }); }
