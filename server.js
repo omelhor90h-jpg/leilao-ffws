@@ -778,7 +778,8 @@ const HEARTS = {
   nexterra: [[42.9,25],[30.3,41.4],[70.8,34],[51.4,51.1],[41.7,63.6],[16.5,66.3],[67.9,66],[56.9,80.5]]
 };
 const HEART_REACH = 12, HEART_TIME = 8, HEART_END = .4; // % do mapa que o time anda até o coração; lances parado nele; zoneP em que a fase 3 começa
-const COIN_REACH = 9;    // % do mapa: o time pega as moedas dentro da bolinha dele (mesmo raio da bolinha de call), a queda toda
+const COIN_REACH = 2;    // % do mapa: o time só pega a moeda que fica a até 2% dele (no pouso e a queda toda)
+const LOOT_REACH = 9;    // % do mapa: mochilas do chão (🎒) dentro da bolinha do time
 const FORCE_RANGE = 6;   // % do mapa: dois times assim tão perto trocam tiro (ninguém passa direto)...
 const FLEE_CHANCE = .4;  // ...a não ser o time com 1 só jogador de pé, que pode fugir e depois tentar salvar na loja
 const SAFE_DMG = [0, .08, .15, .25, .4]; // chance, a cada lance, de um time fora da safe perder um jogador: cresce a cada fase (fase 1 não dá dano)
@@ -901,7 +902,7 @@ function queda(r, c, want = {}) {
     // caixas de loot no chão: mesma regra das moedas; cada uma dá +1 nível (até o máximo)
     lootSpots.forEach(([x, y], i) => {
       const d = Math.hypot(x - at.x, y - at.y);
-      if (lootTaken.has(i) || d > COIN_REACH || alive.some(o => o !== team && Math.hypot(x - posAt(o).x, y - posAt(o).y) < d)) return;
+      if (lootTaken.has(i) || d > LOOT_REACH || alive.some(o => o !== team && Math.hypot(x - posAt(o).x, y - posAt(o).y) < d)) return;
       lootTaken.add(i); lootPicks.push([ev.length, team.t.id, i]);
       if (team.loot < LOOT_MAX) { team.loot++; lootUps.push([ev.length, team.t.id, team.loot]); }
     });
@@ -969,10 +970,9 @@ function queda(r, c, want = {}) {
     lv = Math.min(LOOT_MAX, lv);
     if (lv > team.loot) { team.loot = lv; lootUps.push([ev.length, team.t.id, lv]); }
   }
-  // No pouso, o time pega todas as moedas dentro da bolinha de escolha de call (raio CALL_RADIUS);
-  // se duas bolinhas cobrem a mesma moeda, fica com quem caiu mais perto dela.
+  // No pouso, o time pega as moedas a até COIN_REACH de onde caiu; se dois times caem perto da mesma, fica com quem caiu mais perto.
   coinSpots.forEach(([x, y], i) => {
-    let best = null, bd = CALL_RADIUS;
+    let best = null, bd = COIN_REACH;
     for (const team of alive) { const d = drops[team.t.id], dd = Math.hypot(x - d.x, y - d.y); if (dd <= bd) { bd = dd; best = team; } }
     if (best) { taken.add(i); pickups.push([0, best.t.id, i, gain(best, COIN_EACH)]); }
   });
@@ -1230,8 +1230,8 @@ function pickDone(r, c) {
 }
 // Velocidade do mapa da queda: 4x (975 ms por lance) ou 6x (650 ms), mesmo tempo de jogo por lance.
 const brMs = c => c.speed === 6 ? 650 : 975;
-// End game mais lento: com poucos times vivos cada lance dura mais (mesmos pesos no mapa e no killfeed).
-const slowW = ev => { let alive = new Set(ev.filter(e => e.t === "out").map(e => e.team)).size + 1; return ev.map(e => { const w = alive <= 2 ? 2.4 : alive === 3 ? 1.8 : alive === 4 ? 1.35 : 1; if (e.t === "out") alive--; return w; }); };
+// End game um pouco mais lento: com poucos times vivos cada lance dura um pouco mais (mesmos pesos no mapa e no killfeed).
+const slowW = ev => { let alive = new Set(ev.filter(e => e.t === "out").map(e => e.team)).size + 1; return ev.map(e => { const w = alive <= 2 ? 1.4 : alive === 3 ? 1.25 : alive === 4 ? 1.1 : 1; if (e.t === "out") alive--; return w; }); };
 const liveUnits = live => live.w ? live.w.reduce((a, b) => a + b, 0) : live.ev.length;
 // Muda a velocidade (4x ou 6x); vale na hora, até no meio da queda: mantém os lances já mostrados e reagenda o fim.
 function setSpeed(r, v) {

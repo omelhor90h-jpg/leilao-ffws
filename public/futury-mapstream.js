@@ -18,6 +18,7 @@
   const speedOf = s => s?.ch?.speed === 6 ? 6 : 4; // relógio da partida em 4x ou 6x (o anfitrião escolhe)
   const MAX_HP = 200;
   const CALL_RADIUS = 9;    // igual ao servidor
+  const COIN_REACH = 2;     // igual ao servidor: o time só pega a moeda a até 2% dele
   const MAX_TEAMS = 12;
   const HEAL_WAIT = 2;      // eventos sem tomar dano antes de começar a curar
   const HEAL_RATE = 25;     // HP curado por evento enquanto usa um kit
@@ -94,6 +95,12 @@
 .ms-ticker .call{border-color:#f87171;color:#fecaca;font-weight:800}.ms-ticker .rev{border-color:#4ade80;color:#bbf7d0}
 .ms-p.revived .ball{animation:msRev 1.2s ease}@keyframes msRev{0%{box-shadow:0 0 0 0 #4ade80}60%{box-shadow:0 0 0 10px rgba(74,222,128,0)}}
 .ms-banner{position:absolute;left:8px;right:8px;bottom:8px;z-index:3;font-size:12px;font-weight:700;color:#fff;background:rgba(0,0,0,.7);padding:6px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.15);pointer-events:none}
+.ms-banner.win{left:50%;top:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 30px 14px;border-radius:16px;background:radial-gradient(circle at 50% 30%,rgba(60,40,0,.92),rgba(0,0,0,.88));border:2px solid #fbbf24;box-shadow:0 0 30px rgba(251,191,36,.55);text-align:center;animation:msBooyah .6s cubic-bezier(.2,1.6,.4,1) both}
+.ms-banner.win .lg{width:84px;height:84px;display:grid;place-items:center;filter:drop-shadow(0 0 12px rgba(251,191,36,.7))}
+.ms-banner.win .lg img{max-width:100%;max-height:100%;object-fit:contain}
+.ms-banner.win b{font-size:40px;line-height:1;letter-spacing:2px;font-style:italic;background:linear-gradient(180deg,#fff7c2,#fbbf24 55%,#b45309);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 2px 14px rgba(251,191,36,.35)}
+.ms-banner.win .tn{font-size:22px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:#fff}
+@keyframes msBooyah{from{opacity:0;transform:translate(-50%,-50%) scale(.4)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
 .ms-teams{flex:2 1 220px;min-width:200px;padding:10px;border-left:1px solid rgba(255,255,255,.08);max-height:min(70vh,640px);overflow:auto;color:#fff;display:flex;flex-direction:column;gap:8px}
 .ms-teams .hd{display:flex;justify-content:space-between;font-size:10px;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.04em}
 
@@ -258,7 +265,7 @@
     }).join(""));
     const chosen = teams.filter(t => drops[t.id]).length;
     const rc = t => (c.rotCount || {})[t.id] ?? rots[t.id]?.length ?? 0, rotated = teams.filter(t => rc(t)).length, ready = c.ready || {}, myRot = rots[s.me] || [];
-    setHTML(view.side, "side", `<span class="k">${esc(t_("PRÓXIMA QUEDA"))}</span><span class="v">${esc(MAP_LABEL[c.nextMap] || c.nextMap)}</span>${c.pick ? `<span class="k">${esc(t_("ESCOLHA"))}</span><span class="v pick-clock">${Math.ceil(left / 1000)}s</span>` : ""}<small>📍 ${esc(t_("{0} de {1} times escolheram", chosen, teams.length))}</small><small>🧭 ${esc(t_("{0} de {1} rotações", rotated, teams.length))}</small><small>${esc(t_("Quem não escolher cai em um lugar aleatório."))}</small><small>💰 ${esc(t_("Cair dentro de uma cidade (perto da loja) dá loot melhor e deixa o time mais forte."))}</small><small>🪙 ${esc(t_("Quem pega moeda pega para o time: +2 para cada jogador. Cada abate dá 2 moedas para quem derrubou. Cada um gasta as suas; se ninguém sozinho tem o bastante, o time junta. Reviver custa 4 moedas (6 a partir da 2ª safe) e só dá perto de uma loja (na última safe, só dentro dela)."))}</small><small>${ARSENAL} ${esc(t_("Barracão: abrir custa 8 moedas; o loot deixa o time mais forte."))} 💚 ${esc(t_("Coração: o time fica parado um tempo e levanta todos os derrubados de graça (só até a fase 3)."))}</small>${myDrop ? `<small>${esc(t_("Seu loot"))}: <b>${esc(t_(LOOT_NAMES[lootLevel(c.nextStores, myDrop)]))}</b> · 🪙 ${esc(t_("{0} moedas na bolinha", (c.nextCoins || []).filter(([x, y]) => Math.hypot(x - myDrop.x, y - myDrop.y) <= CALL_RADIUS).length))}</small>` : ""}`);
+    setHTML(view.side, "side", `<span class="k">${esc(t_("PRÓXIMA QUEDA"))}</span><span class="v">${esc(MAP_LABEL[c.nextMap] || c.nextMap)}</span>${c.pick ? `<span class="k">${esc(t_("ESCOLHA"))}</span><span class="v pick-clock">${Math.ceil(left / 1000)}s</span>` : ""}<small>📍 ${esc(t_("{0} de {1} times escolheram", chosen, teams.length))}</small><small>🧭 ${esc(t_("{0} de {1} rotações", rotated, teams.length))}</small><small>${esc(t_("Quem não escolher cai em um lugar aleatório."))}</small><small>💰 ${esc(t_("Cair dentro de uma cidade (perto da loja) dá loot melhor e deixa o time mais forte."))}</small><small>🪙 ${esc(t_("Quem pega moeda pega para o time: +2 para cada jogador. Cada abate dá 2 moedas para quem derrubou. Cada um gasta as suas; se ninguém sozinho tem o bastante, o time junta. Reviver custa 4 moedas (6 a partir da 2ª safe) e só dá perto de uma loja (na última safe, só dentro dela)."))}</small><small>${ARSENAL} ${esc(t_("Barracão: abrir custa 8 moedas; o loot deixa o time mais forte."))} 💚 ${esc(t_("Coração: o time fica parado um tempo e levanta todos os derrubados de graça (só até a fase 3)."))}</small>${myDrop ? `<small>${esc(t_("Seu loot"))}: <b>${esc(t_(LOOT_NAMES[lootLevel(c.nextStores, myDrop)]))}</b> · 🪙 ${esc(t_("{0} moedas a até 2% da queda", (c.nextCoins || []).filter(([x, y]) => Math.hypot(x - myDrop.x, y - myDrop.y) <= COIN_REACH).length))}</small>` : ""}`);
     setHTML(view.teams, "teams", `<div class="hd"><span>${esc(t_("Equipes"))}</span><span>${teams.length}</span></div>` + teams.map(t =>
       `<div class="ms-team" style="--c:${color(t.id)}"><div class="top"><span class="lg">${logo(t)}</span><span class="nm">${esc(t.name)}</span>${lootTag(lootLevel(c.nextStores, drops[t.id]))}<span class="ct">${drops[t.id] ? (hot.has(t.id) ? "⚔️" : "📍") : "—"}${rc(t) ? "🧭" + rc(t) : ""}${ready[t.id] ? " ✅" : ""}</span></div></div>`).join(""));
     view.help.hidden = false;
@@ -461,17 +468,17 @@
     for (const [k, h] of fight) if (h?.v && h.w > .05) { const a = teamOf(k), b = teamOf(h.v); fighting.add(a + ">" + b); fighting.add(b + ">" + a); }
     for (const p of eng || []) fighting.add(p); // trocando tiro agora: podem ficar perto
     // no fim (safe fechando) os times têm que ficar juntos na safe pequena: a distância mínima vai diminuindo
-    const late = clamp((zp - .7) / .2, 0, 1), ids = [...groups.keys()], MIN = Math.max(3.2, Math.min(5, dia * .3)) * (1 - late) + 2.4 * late; // no fim: cada time no seu cantinho, mas todos dentro da safe pequena
+    const late = clamp((zp - .7) / .2, 0, 1), ids = [...groups.keys()], room = clamp(.75 * Math.sqrt(Math.PI * (dia / 2) ** 2 / Math.max(1, ids.length)), 2.4, 5), MIN = Math.max(3.2, Math.min(5, dia * .3)) * (1 - late) + room * late; // no fim: a safe pequena dividida entre os times vivos (cada um com seu pedaço) // no fim: cada time no seu cantinho, mas todos dentro da safe pequena
     const r = dia / 2, inside = new Map(list.map(w => [w, Math.hypot(w.x - zc.x, w.y - zc.y) < r]));
     const ctr = t => { const g = groups.get(t); return { x: g.reduce((n, w) => n + w.x, 0) / g.length, y: g.reduce((n, w) => n + w.y, 0) / g.length }; };
     for (let it = 0; it < 6; it++) {
       let moved = false;
       for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) {
-        if (fighting.has(ids[i] + ">" + ids[j])) continue;
+        const m = fighting.has(ids[i] + ">" + ids[j]) ? MIN * .75 : MIN; // trocando tiro: podem ficar mais perto, mas um não entra no outro
         const A = ctr(ids[i]), B = ctr(ids[j]); let dx = B.x - A.x, dy = B.y - A.y, d = Math.hypot(dx, dy);
-        if (d >= MIN) continue;
+        if (d >= m) continue;
         if (d < 1e-3) { const g = (i * 7 + j * 13) % 360 * Math.PI / 180; dx = Math.cos(g); dy = Math.sin(g); d = 1; } else { dx /= d; dy /= d; }
-        const push = (MIN - d) / 2;
+        const push = (m - d) / 2;
         groups.get(ids[i]).forEach(w => { w.x -= dx * push; w.y -= dy * push; });
         groups.get(ids[j]).forEach(w => { w.x += dx * push; w.y += dy * push; });
         moved = true;
@@ -482,7 +489,7 @@
     const live = list.filter(w => w.live), P = 1.8 * (1 - late) + .6 * late;
     for (let it = 0; it < 4; it++) for (let a = 0; a < live.length; a++) for (let b = a + 1; b < live.length; b++) {
       const A = live[a], B = live[b], ta = teamOf(A.key), tb = teamOf(B.key);
-      if (ta === tb || fighting.has(ta + ">" + tb)) continue;
+      if (ta === tb) continue;
       let dx = B.x - A.x, dy = B.y - A.y, d = Math.hypot(dx, dy); if (d >= P) continue;
       if (d < 1e-3) { dx = 1; dy = 0; d = 1; } else { dx /= d; dy /= d; }
       const push = (P - d) / 2; groups.get(ta).forEach(w => { w.x -= dx * push; w.y -= dy * push; }); groups.get(tb).forEach(w => { w.x += dx * push; w.y += dy * push; }); // o time anda junto
@@ -597,12 +604,13 @@
       });
     });
     const base = new Map(want0.map(w => [w.key, { x: w.x, y: w.y }]));
+    const lateF = clamp((zp - .6) / .2, 0, 1); // no fim ninguém se joga em cima: cada time atira de onde está
     for (const w of want0) {
       const hit = fight.get(w.key), v = hit && base.get(hit.v); if (!v) continue;
-      const dx = w.x - v.x, dy = w.y - v.y, d = Math.hypot(dx, dy) || 1, near = Math.min(d, 2.2); // para a ~2% da vítima
-      const tx = v.x + dx / d * near, ty = v.y + dy / d * near, k = hit.w * .85;
+      const dx = w.x - v.x, dy = w.y - v.y, d = Math.hypot(dx, dy) || 1, near = Math.min(d, 2.2 + 2.8 * lateF); // começo: para a ~2% da vítima; fim: a ~5%
+      const tx = v.x + dx / d * near, ty = v.y + dy / d * near, k = hit.w * (.85 - .6 * lateF);
       w.x += (tx - w.x) * k; w.y += (ty - w.y) * k;
-      const vw = want0.find(o => o.key === hit.v); if (vw) { vw.x += (w.x - vw.x) * hit.w * .15; vw.y += (w.y - vw.y) * hit.w * .15; }
+      const vw = want0.find(o => o.key === hit.v); if (vw) { vw.x += (w.x - vw.x) * hit.w * .15 * (1 - lateF); vw.y += (w.y - vw.y) * hit.w * .15 * (1 - lateF); }
     }
     keepApart(want0, fight, dia, zc, zp, (live.engPairs || []).filter(e => e[0] <= tNow && tNow <= e[1] + .5).flatMap(e => [e[2] + ">" + e[3], e[3] + ">" + e[2]]));
     spreadOut(want0, zc, dia, zp, view.map.clientWidth * (view.cam?.zs || 1));
@@ -634,8 +642,9 @@
     // zoom na safe quando ela fecha, mas sem cortar quem ainda está vivo fora da safe; sem mostrar borda fora do mapa.
     // O zoom muda o tamanho do mundo (não usa transform: scale), assim o mapa usa a imagem original e fica nítido.
     let x0 = zc.x - dia / 2, x1 = zc.x + dia / 2, y0 = zc.y - dia / 2, y1 = zc.y + dia / 2;
-    for (const [key, p] of pos) if (players.get(key)?.st !== "dead") { x0 = Math.min(x0, p.x - 5); x1 = Math.max(x1, p.x + 5); y0 = Math.min(y0, p.y - 5); y1 = Math.max(y1, p.y + 5); }
-    let want = clamp(Math.min(86 / dia, 94 / Math.max(x1 - x0, y1 - y0)), 1, 3.5), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2; // na última safe chega mais perto (com muito time vivo fica mais legível)
+    const mg = 5 - 2.5 * clamp((zp - .7) / .2, 0, 1); // margem em volta de quem está vivo: menor no fim (mais zoom)
+    for (const [key, p] of pos) if (players.get(key)?.st !== "dead") { x0 = Math.min(x0, p.x - mg); x1 = Math.max(x1, p.x + mg); y0 = Math.min(y0, p.y - mg); y1 = Math.max(y1, p.y + mg); }
+    let want = clamp(Math.min(86 / dia, 94 / Math.max(x1 - x0, y1 - y0)), 1, 5.5), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2; // na última safe chega mais perto (com muito time vivo fica mais legível)
     const fol = follow == null || ended ? [] : [...pos].filter(([k]) => k.startsWith(follow + "|") && players.get(k)?.st !== "dead").map(([, p]) => p);
     if (fol.length) { // seguindo um time: centraliza nele, com zoom
       const xs = fol.map(p => p.x), ys = fol.map(p => p.y);
@@ -707,7 +716,8 @@
     }
     const win = ended ? live.ev.find(e => e.t === "b") : null;
     view.banner.hidden = !win;
-    if (win) setHTML(view.banner, "banner", `🏆 ${esc(teams[win.team]?.name)} — BOOYAH!`);
+    view.banner.classList.toggle("win", !!win);
+    if (win) { const wt = teams.find(t => t.id === win.team) || teams[win.team]; setHTML(view.banner, "banner", `<span class="lg">${logo(wt)}</span><b>BOOYAH!</b><span class="tn">${esc(wt?.name || "")}</span>`); }
 
     // lateral: relógio 6x e safe
     const phase = Math.min(5, Math.floor(zp * 5) + 1), phaseLeft = (evReal(live, phase / 5 * teams.length * 5) - elapsed) * speedOf(s);
