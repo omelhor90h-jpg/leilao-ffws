@@ -483,7 +483,8 @@
       "team": "EVOS Phoenix",
       "role": "RUSHER",
       "r": 96,
-      "fl": "thailand"
+      "fl": "thailand",
+      "photo": "/globals/coaches/DLONG.webp"
     },
     {
       "n": "WASSANA",
@@ -785,7 +786,8 @@
       "team": "Lendas Vietnã",
       "role": "RUSHER",
       "r": 93,
-      "fl": "vietnam"
+      "fl": "vietnam",
+      "photo": "/globals/coaches/SHIN.webp"
     },
     {
       "n": "NOBRU",
@@ -952,7 +954,8 @@
       "team": "Lendas Brasil",
       "role": "RUSHER",
       "r": 90,
-      "fl": "brazil"
+      "fl": "brazil",
+      "photo": "/laff/staff/WILL.png"
     },
     {
       "n": "RAONE7",
@@ -1514,7 +1517,8 @@
       "n": "LUKAS",
       "team": "LEVIATÁN",
       "r": 93,
-      "fl": "argentina"
+      "fl": "argentina",
+      "photo": "/photos/latam/coaches/LUKAS.webp"
     },
     {
       "n": "LIPÃO",
@@ -1546,19 +1550,22 @@
       "n": "PUTSGRILO",
       "team": "TEAM SOLID",
       "r": 89,
-      "fl": "brazil"
+      "fl": "brazil",
+      "photo": "/photos/br/coaches/PUTSGRILO.webp"
     },
     {
       "n": "MUFASA",
       "team": "BLOODY BROTHERS",
       "r": 88,
-      "fl": "venezuela"
+      "fl": "venezuela",
+      "photo": "/photos/latam/coaches/MUFASA.webp"
     },
     {
       "n": "MARIANO",
       "team": "9Z TEAM",
       "r": 87,
-      "fl": "argentina"
+      "fl": "argentina",
+      "photo": "/photos/latam/coaches/MARIANO.webp"
     },
     {
       "n": "PEPONLY",
@@ -1577,13 +1584,15 @@
       "n": "HIDE",
       "team": "HNS ESPORT",
       "r": 85,
-      "fl": "mexico"
+      "fl": "mexico",
+      "photo": "/photos/latam/coaches/HIDE.webp"
     },
     {
       "n": "RIBAS",
       "team": "RUSH GAMING",
       "r": 84,
-      "fl": "brazil"
+      "fl": "brazil",
+      "photo": "/photos/br/coaches/RIBAS.webp"
     },
     {
       "n": "NINJA",
@@ -1595,19 +1604,22 @@
       "n": "SOFIA",
       "team": "QUISQUEYA FD",
       "r": 83,
-      "fl": "mexico"
+      "fl": "mexico",
+      "photo": "/photos/latam/coaches/SOFIA.webp"
     },
     {
       "n": "CAPGUI",
       "team": "INTZ",
       "r": 82,
-      "fl": "brazil"
+      "fl": "brazil",
+      "photo": "/photos/br/coaches/CAPGUI.webp"
     },
     {
       "n": "ZAZA",
       "team": "Blue Cheese",
       "r": 82,
-      "fl": "colombia"
+      "fl": "colombia",
+      "photo": "/photos/latam/coaches/ZAZA.webp"
     },
     {
       "n": "FROIS",
@@ -1626,7 +1638,8 @@
       "n": "ABREU",
       "team": "RISE GAMING",
       "r": 80,
-      "fl": "brazil"
+      "fl": "brazil",
+      "photo": "/photos/br/coaches/ABREU.webp"
     },
     {
       "n": "ADY",
@@ -1670,13 +1683,15 @@
       "n": "MILBRA",
       "team": "ALL GLORY GAMERHOOD",
       "r": 76,
-      "fl": "colombia"
+      "fl": "colombia",
+      "photo": "/photos/latam/coaches/MILBRA.webp"
     },
     {
       "n": "LUIS",
       "team": "LMG ESPORT",
       "r": 75,
-      "fl": "venezuela"
+      "fl": "venezuela",
+      "photo": "/photos/latam/coaches/LUIS.webp"
     },
     {
       "n": "MRALI",
@@ -1689,13 +1704,15 @@
       "n": "ANDY",
       "team": "MÍA CORP",
       "r": 72,
-      "fl": "costa-rica"
+      "fl": "costa-rica",
+      "photo": "/photos/latam/coaches/ANDY.webp"
     },
     {
       "n": "TATO",
       "team": "ROW ESPORTS",
       "r": 71,
-      "fl": "costa-rica"
+      "fl": "costa-rica",
+      "photo": "/photos/latam/coaches/TATO.webp"
     },
     {
       "n": "R3NZY",
@@ -1715,7 +1732,8 @@
       "n": "KYM",
       "team": "CIVIS",
       "r": 66,
-      "fl": "brazil"
+      "fl": "brazil",
+      "photo": "/photos/br/coaches/KYM.webp"
     },
     {
       "n": "NAIN",
@@ -1736,31 +1754,36 @@
       "n": "JHAN",
       "team": "LOUD",
       "r": 97,
-      "fl": "brazil"
+      "fl": "brazil",
+      "photo": "/photos/br/analistas/JHAN.webp"
     },
     {
       "n": "RENAN",
       "team": "FLUXO W7M",
       "r": 96,
-      "fl": "brazil"
+      "fl": "brazil",
+      "photo": "/photos/br/analistas/RENAN.webp"
     },
     {
       "n": "JAYA",
       "team": "LOS",
       "r": 92,
-      "fl": "brazil"
+      "fl": "brazil",
+      "photo": "/photos/br/analistas/JAYA.webp"
     },
     {
       "n": "MCFLY",
       "team": "CACM ESPORTS",
       "r": 91,
-      "fl": "mexico"
+      "fl": "mexico",
+      "photo": "/photos/latam/analistas/MCFLY.webp"
     },
     {
       "n": "CORREIA",
       "team": "TEAM SOLID",
       "r": 89,
-      "fl": "brazil"
+      "fl": "brazil",
+      "photo": "/photos/br/analistas/CORREIA.webp"
     },
     {
       "n": "VT",
@@ -1772,31 +1795,36 @@
       "n": "ANDRW",
       "team": "GunDynasty",
       "r": 85,
-      "fl": "colombia"
+      "fl": "colombia",
+      "photo": "/photos/latam/analistas/ANDRW.webp"
     },
     {
       "n": "STUNX",
       "team": "HNS ESPORT",
       "r": 85,
-      "fl": "ecuador"
+      "fl": "ecuador",
+      "photo": "/photos/latam/analistas/STUNX.webp"
     },
     {
       "n": "C9",
       "team": "RUSH GAMING",
       "r": 84,
-      "fl": "brazil"
+      "fl": "brazil",
+      "photo": "/photos/br/analistas/C9.webp"
     },
     {
       "n": "PAN",
       "team": "QUISQUEYA FD",
       "r": 83,
-      "fl": "mexico"
+      "fl": "mexico",
+      "photo": "/photos/latam/analistas/PAN.webp"
     },
     {
       "n": "GM",
       "team": "Blue Cheese",
       "r": 82,
-      "fl": "peru"
+      "fl": "peru",
+      "photo": "/photos/latam/analistas/GM.webp"
     },
     {
       "n": "FRANK7",
@@ -1815,13 +1843,15 @@
       "n": "GALLARDO",
       "team": "ALL GLORY GAMERHOOD",
       "r": 76,
-      "fl": "mexico"
+      "fl": "mexico",
+      "photo": "/photos/latam/analistas/GALLARDO.webp"
     },
     {
       "n": "ANDY",
       "team": "LMG ESPORT",
       "r": 75,
-      "fl": "colombia"
+      "fl": "colombia",
+      "photo": "/photos/latam/analistas/ANDY.webp"
     },
     {
       "n": "VAIBHAV",
