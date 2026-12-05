@@ -22,7 +22,7 @@
   const MAX_TEAMS = 12;
   const HEAL_WAIT = 2;      // eventos sem tomar dano antes de começar a curar
   const HEAL_RATE = 25;     // HP curado por evento enquanto usa um kit
-  const GAS_DMG = [1, 2, 4, 8, 30]; // gás: HP por evento de quem está fora da safe, da 1ª à 5ª safe (quem derruba de vez é o servidor)
+  const GAS_DMG = [1, 2, 4, 8, 30, 40, 50]; // gás: HP por evento de quem está fora da safe, da 1ª à 7ª safe (quem derruba de vez é o servidor)
   const KIT_HP = 75;        // cada kit cura até 75 de vida
   const KIT_CHANCE = 12;    // % de chance, a cada evento, de um jogador vivo achar um kit no chão
   const KIT_MAX = 3;        // kits que cada jogador consegue carregar
@@ -327,7 +327,7 @@
     // gás: quem está fora da safe vai perdendo vida aos poucos (mesma posição e mesma safe do servidor) e não cura enquanto isso
     const gas = (i, frac) => {
       if (frac <= 0) return;
-      const zp = clamp(i / Math.max(1, teams.length * 5), 0, 1), dmg = GAS_DMG[Math.min(4, Math.floor(zp * 5))];
+      const zp = Math.max(0, i / Math.max(1, teams.length * 5)), dmg = GAS_DMG[safePhase(zp) - 1];
       if (!dmg || !live.zone) return;
       const zc = zoneAt(live.zone, zp), r = zoneDiameter(zp, live.zone.d || 86) / 2 + 1;
       teams.forEach((t, idx) => {
@@ -415,7 +415,7 @@
     const d = live.drops?.[t.id] || { x: 50, y: 50 }, z = live.zone || { x: 50, y: 50 }, o = live.rots?.[t.id];
     const [ga, gb] = STYLE_GO[t.sty] || [LOOT_PHASE, TRAVEL_END]; // estilo de jogo: quando sai e quando chega (igual ao servidor)
     const go = clamp(((tNow - holdAt(live, t.id, tNow)) / Math.max(1, total * 5) - ga) / (gb - ga), 0, 1); // parado enquanto troca tiro (igual ao servidor)
-    const rs = Array.isArray(o) ? o : o ? [o] : [], zp = clamp(tNow / Math.max(1, total * 5), 0, 1);
+    const rs = Array.isArray(o) ? o : o ? [o] : [], zp = Math.max(0, tNow / Math.max(1, total * 5));
     const path = [d, ...rs, safeSpot(z, zp, rs.length ? rs[rs.length - 1] : d, t.sty)]; // queda -> pontos da rotação -> lugar na safe (igual ao servidor)
     const p = go * (path.length - 1), i = Math.min(path.length - 2, Math.floor(p)), k = p - i;
     const ang = (idx / Math.max(1, total)) * Math.PI * 2, off = (t.sty === "atrasado" ? 1.5 : t.sty === "agressivo" ? .5 : 1) * go; // atrasado fica mais na borda // na safe cada time fica num cantinho
@@ -433,9 +433,15 @@
     });
     return best;
   }
-  const zoneDiameter = (p, d1 = 86) => p < .2 ? d1 : d1 - (d1 - 12) * clamp((p - .2) / .8, 0, 1); // igual ao SAFE_DIA do servidor (d1 = tamanho da fase 1 desta queda)
+  // igual ao SAFE_DIA do servidor: 7 safes. 1 parada (d1), 2 a 5 fecham até 12, a 6 fecha até 6 e a 7 anda (móvel) com 6
+  const zoneDiameter = (p, d1 = 86) => p < .2 ? d1 : p < 1 ? d1 - (d1 - 12) * (p - .2) / .8 : p < 1.2 ? 12 - 6 * (p - 1) / .2 : 6;
+  const safePhase = p => p < 1 ? Math.floor(Math.max(0, p) * 5) + 1 : p < 1.2 ? 6 : 7;
+  const phaseEnd = ph => ph <= 5 ? ph / 5 : ph === 6 ? 1.2 : 1.6; // p em que a fase acaba (a 7 para de andar em 1,6)
   // centro da safe agora: ela anda de (sx, sy) até (x, y) enquanto fecha (igual ao zoneAt do servidor)
-  const zoneAt = (z, p) => { const d1 = z.d || 86, k = (d1 - zoneDiameter(p, d1)) / (d1 - 12), sx = z.sx ?? z.x, sy = z.sy ?? z.y; return { x: sx + (z.x - sx) * k, y: sy + (z.y - sy) * k }; };
+  const zoneAt = (z, p) => {
+    if (p > 1.2) { const m = Math.min(1, (p - 1.2) / .4), mx = z.mx ?? z.x, my = z.my ?? z.y; return { x: z.x + (mx - z.x) * m, y: z.y + (my - z.y) * m }; } // safe 7 andando
+    const k = clamp((p - .2) / .8, 0, 1), sx = z.sx ?? z.x, sy = z.sy ?? z.y; return { x: sx + (z.x - sx) * k, y: sy + (z.y - sy) * k };
+  };
   // Formação no mapa: o time anda virado para a safe; rushs na frente, bomba no meio e sniper atrás.
   // Cada um balança um pouco no lugar, mas o time fica junto.
   const mapRole = p => { const r = String(p.role || "").toUpperCase(); return r === "BOMBER" ? "B" : r === "SNIPER" || r === "SUPPORT" ? "S" : "R"; };
@@ -578,7 +584,7 @@
 
     // safe
     view.zone.hidden = false; view.zone.classList.remove("plan");
-    const zp = clamp(tN / Math.max(1, teams.length * 5), 0, 1), dia = zoneDiameter(zp, z.d); // mesma conta do servidor
+    const zp = Math.max(0, tN / Math.max(1, teams.length * 5)), dia = zoneDiameter(zp, z.d); // mesma conta do servidor
     const zc = zoneAt(z, zp);
     formScale = clamp(dia / 30, .4, 1) * .8;
     Object.assign(view.zone.style, { left: zc.x + "%", top: zc.y + "%", width: dia + "%", height: dia + "%" }); // % do mundo (quadrado)
@@ -739,9 +745,9 @@
     if (win) { const wt = teams.find(t => t.id === win.team) || teams[win.team]; setHTML(view.banner, "banner", `<span class="lg">${logo(wt)}</span><b>BOOYAH!</b><span class="tn">${esc(wt?.name || "")}</span>`); }
 
     // lateral: relógio 6x e safe
-    const phase = Math.min(5, Math.floor(zp * 5) + 1), phaseLeft = (evReal(live, phase / 5 * teams.length * 5) - elapsed) * speedOf(s);
+    const phase = safePhase(zp), phaseLeft = (evReal(live, phaseEnd(phase) * teams.length * 5) - elapsed) * speedOf(s);
     const aliveTeams = teams.filter(t => [...players.values()].some(p => p.team === t.id && p.st !== "dead")).length;
-    setHTML(view.side, "side", `<span class="k">${ended ? esc(t_("PARTIDA ENCERRADA")) : "SAFE " + phase + "/5"}</span><span class="v">${clock(elapsed * speedOf(s))}</span><small>${ended ? "" : esc(t_("Safe fecha em {0}", clock(Math.max(0, phaseLeft))))}</small>${ended ? "" : `<small>🌀 ${esc(t_("Dano da safe"))}: ${GAS_DMG[phase - 1]} ${esc(t_("de vida"))}</small>`}<small>${speedOf(s)}x · ${aliveTeams} ${esc(t_("equipes vivas"))}</small>`);
+    setHTML(view.side, "side", `<span class="k">${ended ? esc(t_("PARTIDA ENCERRADA")) : "SAFE " + phase + "/7"}</span><span class="v">${clock(elapsed * speedOf(s))}</span><small>${ended ? "" : esc(phase === 7 ? (phaseLeft > 0 ? t_("Safe andando: para em {0}", clock(phaseLeft)) : t_("Safe final")) : t_("Safe fecha em {0}", clock(Math.max(0, phaseLeft))))}</small>${ended ? "" : `<small>🌀 ${esc(t_("Dano da safe"))}: ${GAS_DMG[phase - 1]} ${esc(t_("de vida"))}</small>`}<small>${speedOf(s)}x · ${aliveTeams} ${esc(t_("equipes vivas"))}</small>`);
 
     // equipes com a vida de cada jogador
     const rows = teams.map(t => {
