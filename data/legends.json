@@ -1426,14 +1426,6 @@
       "photo": "/photos/globals/jogadores/RIGBY245.png"
     },
     {
-      "n": "SEBAS",
-      "team": "NOVA LEGIÓN",
-      "role": "RUSHER",
-      "r": 84,
-      "fl": "colombia",
-      "photo": "/photos/latam/jogadores/SEBAS.webp"
-    },
-    {
       "n": "NICKO",
       "team": "LMG ESPORT",
       "role": "BOMBER",
@@ -1903,12 +1895,6 @@
       "team": "KBM! FDS",
       "r": 89,
       "photo": "/laff/staff/VT.png"
-    },
-    {
-      "n": "SEBAS",
-      "team": "BLOODY BROTHERS",
-      "r": 88,
-      "fl": "colombia"
     },
     {
       "n": "STUNX",
