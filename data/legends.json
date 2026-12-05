@@ -1844,12 +1844,6 @@
   ],
   "analysts": [
     {
-      "n": "ANDRW",
-      "team": "GunDynasty",
-      "r": 97,
-      "fl": "colombia"
-    },
-    {
       "n": "JHAN",
       "team": "LOUD",
       "r": 97,
@@ -1895,6 +1889,12 @@
       "team": "KBM! FDS",
       "r": 89,
       "photo": "/laff/staff/VT.png"
+    },
+    {
+      "n": "ANDRW",
+      "team": "GunDynasty",
+      "r": 85,
+      "fl": "colombia"
     },
     {
       "n": "STUNX",
