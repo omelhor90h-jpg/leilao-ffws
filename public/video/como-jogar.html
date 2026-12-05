@@ -461,6 +461,7 @@ function frame(t) {
   x.fillStyle = "rgba(247,198,26,.8)"; x.fillRect(0, H - 8, W * clamp(t / DUR), 8);
 }
 function loop() {
+  if (rendering) return requestAnimationFrame(loop);
   let t = (performance.now() - t0) / 1000;
   if (!rec && t > DUR + 1.5) { t0 = performance.now(); t = 0; }
   frame(Math.min(t, DUR));
@@ -483,8 +484,76 @@ document.querySelectorAll("[data-s]").forEach(b => b.onclick = () => {
   if (rec) return; document.querySelectorAll("[data-s]").forEach(q => q.classList.toggle("on", q == b)); SUB = b.dataset.s; t0 = performance.now();
 });
 document.getElementById("play").onclick = () => { if (!rec) t0 = performance.now(); };
-document.getElementById("rec").onclick = () => {
-  if (rec) return;
+// MP4 de verdade (com duração e índice, dá para avançar e postar): desenha quadro a quadro e codifica em H.264 com WebCodecs,
+// sem depender do tempo real nem da aba visível. O arquivo é montado aqui mesmo (ftyp + moov + mdat).
+function mp4Mux(samples, avcC, w, h, fps) {
+  const u32 = n => [n >>> 24 & 255, n >>> 16 & 255, n >>> 8 & 255, n & 255], u16 = n => [n >> 8 & 255, n & 255];
+  const str = s => [...s].map(ch => ch.charCodeAt(0)), zeros = n => new Array(n).fill(0);
+  const box = (type, ...parts) => { const body = parts.flat(); return [...u32(body.length + 8), ...str(type), ...body]; };
+  const full = (type, v, f, ...parts) => box(type, [v, ...u32(f).slice(1)], ...parts);
+  const matrix = [0x10000, 0, 0, 0, 0x10000, 0, 0, 0, 0x40000000].flatMap(u32);
+  const scale = fps * 1000, durT = samples.length * 1000, durMs = Math.round(samples.length / fps * 1000);
+  const total = samples.reduce((n, s) => n + s.data.length, 0);
+  const keys = samples.map((s, i) => s.key ? i + 1 : 0).filter(Boolean);
+  const moov = off => box("moov",
+    full("mvhd", 0, 0, u32(0), u32(0), u32(1000), u32(durMs), u32(0x10000), u16(0x100), zeros(10), matrix, zeros(24), u32(2)),
+    box("trak",
+      full("tkhd", 0, 3, u32(0), u32(0), u32(1), u32(0), u32(durMs), zeros(8), u16(0), u16(0), u16(0), u16(0), matrix, u32(w << 16), u32(h << 16)),
+      box("mdia",
+        full("mdhd", 0, 0, u32(0), u32(0), u32(scale), u32(durT), u16(0x55c4), u16(0)),
+        full("hdlr", 0, 0, u32(0), str("vide"), zeros(12), str("VideoHandler"), [0]),
+        box("minf",
+          full("vmhd", 0, 1, zeros(8)),
+          box("dinf", full("dref", 0, 0, u32(1), full("url ", 0, 1))),
+          box("stbl",
+            full("stsd", 0, 0, u32(1), box("avc1", zeros(6), u16(1), zeros(16), u16(w), u16(h), u32(0x480000), u32(0x480000), u32(0), u16(1), zeros(32), u16(0x18), u16(0xffff), box("avcC", [...avcC]))),
+            full("stts", 0, 0, u32(1), u32(samples.length), u32(1000)),
+            full("stss", 0, 0, u32(keys.length), keys.flatMap(u32)),
+            full("stsc", 0, 0, u32(1), u32(1), u32(samples.length), u32(1)),
+            full("stsz", 0, 0, u32(0), u32(samples.length), samples.flatMap(s => u32(s.data.length))),
+            full("stco", 0, 0, u32(1), u32(off)))))));
+  const ftyp = box("ftyp", str("isom"), u32(512), str("isomiso2avc1mp41"));
+  const mlen = moov(0).length, head = new Uint8Array([...ftyp, ...moov(ftyp.length + mlen + 8), ...u32(total + 8), ...str("mdat")]);
+  return new Blob([head, ...samples.map(s => s.data)], { type: "video/mp4" });
+}
+async function renderMp4(fps, onProgress) {
+  if (!window.VideoEncoder) return null;
+  const cfg = { codec: "avc1.640033", width: W, height: H, bitrate: 20e6, framerate: fps, avc: { format: "avc" } };
+  for (const codec of ["avc1.640033", "avc1.640028", "avc1.4d0033", "avc1.42003e"]) { cfg.codec = codec; if ((await VideoEncoder.isConfigSupported(cfg)).supported) break; cfg.codec = null; }
+  if (!cfg.codec) return null;
+  const samples = []; let avcC = null, fail = null;
+  const enc = new VideoEncoder({
+    output: (chunk, meta) => { if (meta?.decoderConfig?.description) avcC = new Uint8Array(meta.decoderConfig.description); const data = new Uint8Array(chunk.byteLength); chunk.copyTo(data); samples.push({ data, key: chunk.type === "key" }); },
+    error: e => fail = e
+  });
+  enc.configure(cfg);
+  const n = Math.round(DUR * fps);
+  for (let i = 0; i < n && !fail; i++) {
+    frame(i / fps);
+    const vf = new VideoFrame(c, { timestamp: Math.round(i * 1e6 / fps), duration: Math.round(1e6 / fps) });
+    enc.encode(vf, { keyFrame: i % (fps * 2) === 0 }); vf.close();
+    if (enc.encodeQueueSize > 8) await new Promise(r => enc.addEventListener("dequeue", r, { once: true }));
+    if (i % 15 === 0) { onProgress(i / n); await new Promise(r => setTimeout(r, 0)); }
+  }
+  await enc.flush(); enc.close();
+  if (fail || !avcC || samples.length !== n) throw fail || new Error("codificação incompleta");
+  return mp4Mux(samples, avcC, W, H, fps);
+}
+let rendering = false;
+document.getElementById("rec").onclick = async () => {
+  if (rec || rendering) return;
+  const fmt0 = H == 1920 ? "reels" : "feed", name0 = `leilao-ffws-como-jogar-${fmt0}${SUB ? "-legenda-" + SUB : ""}.mp4`;
+  rendering = true;
+  try {
+    const blob = await renderMp4(30, p => st.textContent = `Gerando ${fmt0}… ${Math.round(p * 100)}%`);
+    if (blob) {
+      window.__lastVideo = blob;
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name0; a.click();
+      st.textContent = `Pronto: ${name0} (${(blob.size / 1e6).toFixed(1)} MB)`;
+      return;
+    }
+  } catch (e) { console.error(e); } finally { rendering = false; t0 = performance.now(); }
+  // sem WebCodecs: grava em tempo real (o arquivo pode sair sem duração)
   const types = ["video/mp4;codecs=avc1.640028", "video/mp4;codecs=avc1", "video/mp4", "video/webm;codecs=vp9", "video/webm"];
   const mime = types.find(m => MediaRecorder.isTypeSupported(m));
   const fmt = H == 1920 ? "reels" : "feed", ext = mime.startsWith("video/mp4") ? "mp4" : "webm";
