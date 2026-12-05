@@ -337,7 +337,7 @@
       });
     };
     const findKits = i => { for (const p of players.values()) if (p.st === "alive" && p.kits < KIT_MAX && seed(s.code, live.n, i, p.team, p.n, "kit") % 100 < KIT_CHANCE) p.kits++; };
-    const confirmed = live.ev.some(x => x.t === "out" && x.creditsP); // abates confirmados (partidas novas)
+    const confirmed = live.ev.some(x => x.t === "out" && x.creditsP), kk = confirmed ? confirmedKnocks(live.ev) : null; // abates confirmados (partidas novas)
     for (let i = 0; i < due; i++) {
       findKits(i);
       gas(i, 1);
@@ -346,7 +346,7 @@
       if (e.t === "z") { const v = P(e.vt, e.vp); if (v) { v.hp = 0; v.st = "down"; v.hit = i; } }
       if (e.t === "k") {
         const v = P(e.vt, e.vp); if (v) { v.hp = 0; v.st = "down"; v.hit = i; }
-        const k = P(e.kt, e.kp); if (k && !confirmed) k.kills++; // partida antiga (sem creditsP): conta a derrubada
+        const k = P(e.kt, e.kp); if (k && (!confirmed || kk.has(i))) k.kills++; // abate aparece na derrubada que vai valer (partida antiga sem creditsP: toda derrubada)
         if (k && k.st === "alive") { k.hp = Math.max(1, k.hp - (12 + r % 70)); k.hit = i; }
       } else if (e.t === "revive") {
         const p = P(e.team, e.player); if (p) { p.st = "alive"; p.hp = 50 + r % 60; p.hit = i; }
@@ -354,7 +354,6 @@
         (e.players || []).forEach((n, j) => { const p = P(e.team, n); if (p) { p.st = "alive"; p.hp = 60 + (r + j * 37) % 60; p.hit = i; } });
       } else if (e.t === "out") {
         for (const p of players.values()) if (p.team === e.team) { p.st = "dead"; p.hp = 0; }
-        (e.creditsP || []).forEach((n, j) => { const k = P(e.credits[j], n); if (k) k.kills++; }); // abate só conta quando o time derrubado é eliminado (igual ao placar)
       } else if (e.t === "call") e.teams.forEach(id => callTeams.add(id));
     }
     for (const p of players.values()) p.gas = false;
@@ -549,6 +548,23 @@
   // Relógio dos lances: live.w dá o peso de cada lance (end game mais lento). Converte ms reais <-> lances.
   const evClock = (live, el) => { const w = live.w, u = el / live.ms; if (!w) return u; let a = 0; for (let i = 0; i < w.length; i++) { if (u < a + w[i]) return i + (u - a) / w[i]; a += w[i]; } return w.length + (u - a); };
   const evReal = (live, t) => { const w = live.w; if (!w) return t * live.ms; let a = 0, i = 0; for (; i < w.length && i + 1 <= t; i++) a += w[i]; return (a + (t - i) * (w[i] || 1)) * live.ms; };
+  // Derrubadas que viram abate: quem cai e não é levantado até o time sair (igual à conta do servidor).
+  // A lista da queda já vem inteira, então o abate aparece na hora da derrubada e bate com o placar no fim.
+  const killKnocks = new WeakMap();
+  function confirmedKnocks(ev) {
+    let set = killKnocks.get(ev); if (set) return set;
+    set = new Set(); const down = new Map(); // time -> (jogador -> índice da derrubada)
+    const of = t => down.get(t) || (down.set(t, new Map()), down.get(t));
+    ev.forEach((e, i) => {
+      if (e.t === "k") of(e.vt).set(e.vp, i);
+      else if (e.t === "z") of(e.vt).delete(e.vp);
+      else if (e.t === "revive") of(e.team).delete(e.player);
+      else if (e.t === "hr") (e.players || []).forEach(n => of(e.team).delete(n));
+      else if (e.t === "out") { of(e.team).forEach(k => set.add(k)); down.delete(e.team); }
+    });
+    killKnocks.set(ev, set); return set;
+  }
+  window.ffwsKillKnocks = confirmedKnocks;
   window.ffwsEvClock = evClock;
   function renderLive(s, live) {
     drawSpeed(s);
