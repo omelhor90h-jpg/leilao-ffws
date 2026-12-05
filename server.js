@@ -884,9 +884,11 @@ function queda(r, c, want = {}) {
   // Loja mais próxima de onde o time está agora (queda -> rotação -> safe).
   // Onde o time está agora: queda -> pontos da rotação -> safe, conforme a partida anda.
   const travel = team => { const [a, b] = team ? STYLES[styleOf(team.t)] : [LOOT_PHASE, TRAVEL_END]; return Math.min(1, Math.max(0, ((ev.length - (team?.hold || 0)) / expected - a) / (b - a))); }; // hold: lances parado trocando tiro
+  const rotCuts = []; // [lance, time, x, y, andamento]: a safe foi para o outro lado e o time largou o resto da rotação ali
   const holds = [], engPairs = []; // [de, até, time] parado brigando; [de, até, timeA, timeB] quem está trocando tiro (o mapa usa os dois)
   function posAt(team) {
     if (team.heart) return team.heart.at; // parado no coração
+    if (team.rotCut) { const u = team.rotCut, g = travel(team), k = u.g >= 1 ? 1 : Math.min(1, Math.max(0, (g - u.g) / (1 - u.g))), s = safeSpot(zone, ev.length / expected, u, styleOf(team.t)); return { x: u.x + (s.x - u.x) * k, y: u.y + (s.y - u.y) * k }; } // largou a rotação: vai direto para a safe
     const d = drops[team.t.id] || { x: 50, y: 50 }, rs = rots[team.t.id] || [];
     const path = [d, ...rs, safeSpot(zone, ev.length / expected, rs.length ? rs[rs.length - 1] : d, styleOf(team.t))];
     const p = travel(team) * (path.length - 1), i = Math.min(path.length - 2, Math.floor(p)), k = p - i;
@@ -1048,8 +1050,24 @@ function queda(r, c, want = {}) {
       });
     }
   }
+  // Rotação para quando a safe vai para o outro lado: se o próximo ponto marcado ficou fora da safe e mais longe dela do que o time está agora,
+  // o time larga o resto da rotação e vai direto para a safe (o mapa recebe rotCuts e faz a mesma conta).
+  function rotCheck() {
+    if (zoneP() < .2) return; // na safe 1 ainda segue a rotação inteira
+    const zc = zoneAt(zone, zoneP()), R = zoneR();
+    for (const team of alive) {
+      const rs = rots[team.t.id] || []; if (team.rotCut || team.heart || !rs.length) continue;
+      const d = drops[team.t.id] || { x: 50, y: 50 }, n = rs.length + 1, p = travel(team) * n, i = Math.min(n - 1, Math.floor(p));
+      if (i >= rs.length) continue; // já está indo para a safe
+      const at = posAt(team), next = rs[i], dn = Math.hypot(next.x - zc.x, next.y - zc.y);
+      if (dn <= R || dn <= Math.hypot(at.x - zc.x, at.y - zc.y)) continue;
+      team.rotCut = { x: at.x, y: at.y, g: travel(team) };
+      rotCuts.push([ev.length, team.t.id, Math.round(at.x * 100) / 100, Math.round(at.y * 100) / 100, team.rotCut.g]);
+      team.rotCut.x = rotCuts.at(-1)[2]; team.rotCut.y = rotCuts.at(-1)[3]; // mesmo número que o mapa recebe
+    }
+  }
   while (alive.length > 1) {
-    liveOrders();
+    liveOrders(); rotCheck();
     const ev0 = ev.length; let engaged = [];
     for (const team of alive) { collect(team); lootBarracks(team); lootGrow(team); }
     safeDamage(); if (alive.length < 2) break;
@@ -1115,7 +1133,7 @@ function queda(r, c, want = {}) {
     return { id, rank, placement, kills: kills[id], revives: ev.filter(e => e.t === "revive" && e.team === id).length, points: placement + kills[id] };
   }).sort((a, b) => a.rank - b.rank);
   ev.forEach(e => { if (e.t === "out") e.kills = kills[e.team]; }); // abate ainda conta depois de sair (quando o time derrubado é eliminado)
-  return { ev, stats, map, drops, rots, zone, stores, loot, lootUps, ground: lootSpots, lootPicks, coins: coinSpots, pickups, barr: barrSpots, barrPicks, hearts: heartSpots, holds, engPairs, radioPicks };
+  return { ev, stats, map, drops, rots, zone, stores, loot, lootUps, ground: lootSpots, lootPicks, coins: coinSpots, pickups, barr: barrSpots, barrPicks, hearts: heartSpots, holds, engPairs, radioPicks, rotCuts };
 }
 function champion(r) { const c = r.ch; if (c.mode == "br") return c.fmt == "cr" ? c.win : brRank(c)[0]; const l = c.S[c.S.length - 1].gs; return c.fmt == "liga" ? rank(c, c.gr[0])[0] : c.W[l[l.length - 1].id]; }
 function roundHighlights(events) {
@@ -1280,7 +1298,7 @@ function runPlay(r) {
   });
   if (!br) { ev.forEach(e => e.at ??= 0); ev.sort((x, y) => x.at - y.at); }
   const ms = br ? brMs(c) : 650; // mapa: 4x ou 6x no relógio da partida (o anfitrião escolhe)
-  c.live={n:s.n,map:result.map,drops:result.drops,rots:result.rots,zone:result.zone,stores:result.stores,loot:result.loot,lootUps:result.lootUps,coins:result.coins,pickups:result.pickups,ground:result.ground,lootPicks:result.lootPicks,barr:result.barr,barrPicks:result.barrPicks,hearts:result.hearts,holds:result.holds,engPairs:result.engPairs,radioPicks:result.radioPicks,cs:br?undefined:cs,roundMs:CS_ROUND_MS,gapMs:CS_GAP_MS,ev,ms,w:br?slowW(ev):undefined,start:Date.now()}; push(r);
+  c.live={n:s.n,map:result.map,drops:result.drops,rots:result.rots,zone:result.zone,stores:result.stores,loot:result.loot,lootUps:result.lootUps,coins:result.coins,pickups:result.pickups,ground:result.ground,lootPicks:result.lootPicks,barr:result.barr,barrPicks:result.barrPicks,hearts:result.hearts,holds:result.holds,engPairs:result.engPairs,rotCuts:result.rotCuts,radioPicks:result.radioPicks,cs:br?undefined:cs,roundMs:CS_ROUND_MS,gapMs:CS_GAP_MS,ev,ms,w:br?slowW(ev):undefined,start:Date.now()}; push(r);
   io.to(r.code).emit("feed", { n: s.n, ev, ms });
   const finish = () => {
     if (!rooms[r.code] || r.ch != c) return;
@@ -1306,7 +1324,7 @@ function runPlay(r) {
     } else return false;
     Object.assign(c, structuredClone(snap));
     result = quedaSeeded(r, c, seed, want);
-    Object.assign(live, { ev: result.ev, w: slowW(result.ev), lootUps: result.lootUps, pickups: result.pickups, lootPicks: result.lootPicks, barrPicks: result.barrPicks, holds: result.holds, engPairs: result.engPairs, radioPicks: result.radioPicks });
+    Object.assign(live, { ev: result.ev, w: slowW(result.ev), lootUps: result.lootUps, pickups: result.pickups, lootPicks: result.lootPicks, barrPicks: result.barrPicks, holds: result.holds, engPairs: result.engPairs, radioPicks: result.radioPicks, rotCuts: result.rotCuts });
     clearTimeout(c.liveTimer); c.liveTimer = setTimeout(finish, Math.max(0, liveUnits(live) * live.ms + 3000 - (Date.now() - live.start)));
     if (kind === "barr") return result.barrPicks.some(([k, t, j]) => t === tid && j === o && k >= at);
     if (kind === "radio") return result.radioPicks.some(([k, t]) => t === tid && k >= at);

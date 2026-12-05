@@ -415,8 +415,9 @@
     const [ga, gb] = STYLE_GO[t.sty] || [LOOT_PHASE, TRAVEL_END]; // estilo de jogo: quando sai e quando chega (igual ao servidor)
     const go = clamp(((tNow - holdAt(live, t.id, tNow)) / Math.max(1, total * 5) - ga) / (gb - ga), 0, 1); // parado enquanto troca tiro (igual ao servidor)
     const rs = Array.isArray(o) ? o : o ? [o] : [], zp = Math.max(0, tNow / Math.max(1, total * 5));
-    const path = [d, ...rs, safeSpot(z, zp, rs.length ? rs[rs.length - 1] : d, t.sty)]; // queda -> pontos da rotação -> lugar na safe (igual ao servidor)
-    const p = go * (path.length - 1), i = Math.min(path.length - 2, Math.floor(p)), k = p - i;
+    const cut = (live.rotCuts || []).find(u => u[1] === t.id && u[0] <= tNow); // a safe foi para o outro lado: largou a rotação ali e vai direto (igual ao servidor)
+    const path = cut ? [{ x: cut[2], y: cut[3] }, safeSpot(z, zp, { x: cut[2], y: cut[3] }, t.sty)] : [d, ...rs, safeSpot(z, zp, rs.length ? rs[rs.length - 1] : d, t.sty)]; // queda -> pontos da rotação -> lugar na safe (igual ao servidor)
+    const p = cut ? (cut[4] >= 1 ? 1 : clamp((go - cut[4]) / (1 - cut[4]), 0, 1)) : go * (path.length - 1), i = Math.min(path.length - 2, Math.floor(p)), k = p - i;
     const ang = (idx / Math.max(1, total)) * Math.PI * 2, off = (t.sty === "atrasado" ? 1.5 : t.sty === "agressivo" ? .5 : 1) * go; // atrasado fica mais na borda // na safe cada time fica num cantinho
     return { x: path[i].x + (path[i + 1].x - path[i].x) * k + Math.cos(ang) * off, y: path[i].y + (path[i + 1].y - path[i].y) * k + Math.sin(ang) * off };
   }
