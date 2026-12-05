@@ -784,7 +784,8 @@ const COIN_REACH = 5;    // % do mapa: o time só pega a moeda que fica a até 5
 const LOOT_REACH = 9;    // % do mapa: mochilas do chão (🎒) dentro da bolinha do time
 const FORCE_RANGE = 6;   // % do mapa: dois times assim tão perto trocam tiro (ninguém passa direto)...
 const FLEE_CHANCE = .4;  // ...a não ser o time com 1 só jogador de pé, que pode fugir e depois tentar salvar na loja
-const SAFE_DMG = [0, .08, .15, .25, .4, .5, .6]; // chance, a cada lance, de um time fora da safe perder um jogador: cresce a cada fase (fase 1 não dá dano)
+const SAFE_DMG = [0, .1, .18, .28, .45, .6, .7]; // chance, a cada lance, de um time fora da safe perder um jogador: cresce a cada fase (fase 1 não dá dano)
+const GAS_STACK = 2; // o gás acumula: a cada GAS_STACK lances seguidos fora da safe a chance soma mais uma vez a da fase (quem demora a voltar cai)
 const FLEE_REVIVE = .7;  // chance de revive de quem fugiu (o normal é .33), se tiver loja perto e 4 moedas
 const FIGHT_RANGE = 4; // % do mapa: quanto maior, mais longe os times brigam
 const KILL_RANGE = 6; // % do mapa: distância máxima de uma kill (se ninguém estiver perto, os times andam até se encontrar)
@@ -1013,7 +1014,9 @@ function queda(r, c, want = {}) {
     for (const team of alive.slice()) {
       if (alive.length < 2 || !team.up.length || zoneP() < .2) continue; // na fase 1 a safe ainda não dá dano
       const at = posAt(team);
-      if (Math.hypot(at.x - zoneAt(zone, zoneP()).x, at.y - zoneAt(zone, zoneP()).y) <= zoneR() + 1 || Math.random() >= SAFE_DMG[safePhase(zoneP()) - 1]) continue;
+      if (Math.hypot(at.x - zoneAt(zone, zoneP()).x, at.y - zoneAt(zone, zoneP()).y) <= zoneR() + 1) { team.gasT = 0; continue; }
+      team.gasT = (team.gasT || 0) + 1; // lances seguidos no gás
+      if (Math.random() >= Math.min(.95, SAFE_DMG[safePhase(zoneP()) - 1] * (1 + (team.gasT - 1) / GAS_STACK))) continue;
       const player = team.up.splice(Math.floor(Math.random() * team.up.length), 1)[0];
       team.down.push({ player, attacker: null });
       ev.push({ t: "z", vt: team.t.id, vLogo: team.t.logo, vp: player.n, vpFictional: player.fictional });
