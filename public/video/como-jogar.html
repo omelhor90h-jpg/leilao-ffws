@@ -26,7 +26,7 @@ canvas{max-height:78vh;max-width:94vw;border-radius:14px;box-shadow:0 10px 40px 
 let LANG = "pt";
 const I18N = {"MONTE SEU TIME":["BUILD YOUR","ARMA TU EQUIPO"],"DOS SONHOS":["DREAM TEAM","DE ENSUEÑO"],"do Free Fire competitivo":["from competitive Free Fire","del Free Fire competitivo"],"R$ 100 pra cada técnico":["R$ 100 for each coach","R$ 100 para cada técnico"],"CRIE UMA SALA":["CREATE A ROOM","CREA UNA SALA"],"SALA":["ROOM","SALA"],"Você":["You","Tú"],"Amigo 1":["Friend 1","Amigo 1"],"Amigo 2":["Friend 2","Amigo 2"],"Amigo 3":["Friend 3","Amigo 3"],"Mande o link no grupo · até 12 técnicos":["Share the link · up to 12 coaches","Comparte el link · hasta 12 técnicos"],"Quem faltar vira bot":["Empty spots become bots","Los lugares vacíos son bots"],"ESCOLHA O CAMPEONATO":["PICK THE TOURNAMENT","ELIGE EL TORNEO"],"Jogadores reais, com over de cada um":["Real players, each with a rating","Jugadores reales, cada uno con su over"],"DÊ SEUS LANCES":["PLACE YOUR BIDS","HAZ TUS PUJAS"],"LOUD · RUSHER · OVER 90":["LOUD · RUSHER · OVR 90","LOUD · RUSHER · OVER 90"],"PULAR":["SKIP","PASAR"],"VENDIDO!":["SOLD!","¡VENDIDO!"],"Lance ao vivo ou pule · vence quem der mais":["Bid live or skip · highest bid wins","Puja en vivo o pasa · gana quien más ofrece"],"MONTE SEU ELENCO":["BUILD YOUR SQUAD","ARMA TU PLANTEL"],"RESERVA":["SUB","SUPLENTE"],"ANALISTA":["ANALYST","ANALISTA"],"4 titulares + reserva + coach + analista":["4 starters + sub + coach + analyst","4 titulares + suplente + coach + analista"],"Escolha a formação e o IGL do time":["Pick the formation and the team's IGL","Elige la formación y el IGL del equipo"],"HORA DA QUEDA":["DROP TIME","HORA DE LA CAÍDA"],"derrubou":["knocked","derribó a"],"pegou":["grabbed","recogió"],"2 moedas":["2 coins","2 monedas"],"abriu o":["opened the","abrió el"],"barracão":["warehouse","galpón"],"RÁDIO":["RADIO","RADIO"],"mostrou a":["revealed the","mostró la"],"próxima safe":["next safe zone","próxima zona segura"],"Mapa ao vivo, igual a uma transmissão":["Live map, just like a broadcast","Mapa en vivo, como una transmisión"],"Moedas, barracão e rádio mudam o jogo":["Coins, warehouse and radio change the game","Monedas, galpón y radio cambian el juego"],"VIVOS":["ALIVE","VIVOS"],"Seu time campeão":["Your team takes the title","Tu equipo campeón"],"Seu time":["Your team","Tu equipo"],"JOGUE GRÁTIS":["PLAY FOR FREE","JUEGA GRATIS"],"COM OS AMIGOS":["WITH YOUR FRIENDS","CON TUS AMIGOS"],"PATROCINADORA OFICIAL":["OFFICIAL SPONSOR","PATROCINADOR OFICIAL"]};
 const T = k => LANG == "pt" ? k : (I18N[k]?.[LANG == "en" ? 0 : 1] ?? k);
-const DUR = 34; // segundos
+const DUR = 47.5; // segundos
 const c = document.getElementById("c"), x = c.getContext("2d");
 let W = 1080, H = 1920, t0 = performance.now(), rec = null;
 const IMG = {}, SRC = {
@@ -60,10 +60,10 @@ function cover(i, X, Yp, w, h) { if (!ok(i)) return; const r = Math.max(w / i.na
 // entra/sai de cena: devolve 0..1 de presença
 const life = (t, a, b, f = .45) => clamp(Math.min((t - a) / f, (b - t) / f));
 function step(n, label, t, a, b) {
-  const v = life(t, a, b), top = H * (H > 1500 ? .17 : .1);
+  const v = life(t, a, b), top = H * (H > 1500 ? .215 : .1);
   x.save(); x.globalAlpha = v;
   const k = back((t - a) / .5);
-  const lab = `${n} · ${label}`; x.font = "900 56px GFF, Impact, sans-serif"; const hw = Math.min(W / 2 - 30, x.measureText(lab).width / 2 + 60);
+  const lab = n == null ? label : `${n} · ${label}`; x.font = "900 56px GFF, Impact, sans-serif"; const hw = Math.min(W / 2 - 30, x.measureText(lab).width / 2 + 60);
   rr(W / 2 - hw * k, top - 52, 2 * hw * k, 104, 52, Y);
   txt(lab, W / 2, top + 2, 56, { c: "#14110d", sh: false });
   x.restore();
@@ -75,7 +75,15 @@ function sub(s, t, a, b, yy) { x.save(); x.globalAlpha = life(t, a + .3, b); txt
 const PART = Array.from({ length: 70 }, (_, i) => { const r = k => { const v = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return v - Math.floor(v); }; return { x: r(1), y: r(2), s: 2 + r(3) * 5, v: .02 + r(4) * .05, p: r(5) * 6.28, c: r(6) < .7 ? "200,140,255" : "247,198,26" }; });
 function bgLayer(t) {
   x.fillStyle = "#0b0612"; x.fillRect(0, 0, W, H);
-  if (ok(IMG.bg)) { x.save(); const z = 1.06 + .04 * Math.sin(t / 5); x.translate(W / 2, H / 2); x.scale(z, z); x.translate(-W / 2, -H / 2); cover(IMG.bg, 0, 0, W, H); x.restore(); }
+  if (ok(IMG.bg)) {
+    // fundo descido um pouco para a logo da FUTURY aparecer inteira; a faixa de cima é preenchida com o topo da imagem
+    const off = H > 1500 ? 120 : -260, i = IMG.bg, r = Math.max(W / i.naturalWidth, (H - off) / i.naturalHeight), dw = i.naturalWidth * r, dh = i.naturalHeight * r;
+    x.save(); const z = 1.015 + .015 * Math.sin(t / 5); x.translate(W / 2, H); x.scale(z, z); x.translate(-W / 2, -H);
+    if (off > 0) x.drawImage(i, 0, 0, i.naturalWidth, 6, (W - dw) / 2, -20, dw, off + 26);
+    x.drawImage(i, (W - dw) / 2, off, dw, dh);
+    const gt = x.createLinearGradient(0, 0, 0, off + 40); gt.addColorStop(0, "rgba(11,6,18,.6)"); gt.addColorStop(1, "rgba(11,6,18,0)"); x.fillStyle = gt; x.fillRect(0, -20, W, off + 60);
+    x.restore();
+  }
   x.save(); x.globalCompositeOperation = "lighter";
   // brilho que respira no topo e no chão
   const br = .75 + .25 * Math.sin(t * 1.3);
@@ -204,8 +212,84 @@ function sSquad(t) { // 18–22.5
   sub(T("Escolha a formação e o IGL do time"), t, a + .5, b, cy + 365);
 }
 
+function miniCard(cx, cy, w, h, k, name, line, border) {
+  rr(cx - w / 2, cy - h / 2, w, h, 22, "rgba(32,27,20,.95)", border || "#3a3226", 4);
+  x.save(); x.beginPath(); x.roundRect(cx - w / 2 + 10, cy - h / 2 + 10, w - 20, h * .58, 16); x.clip(); x.fillStyle = "#2c251a"; x.fillRect(cx - w / 2, cy - h / 2, w, h);
+  if (k && IMG[k]) img(IMG[k], cx, cy - h / 2 + 10 + h * .29, w - 20, h * .58); else { x.fillStyle = "#4a3f2e"; x.beginPath(); x.arc(cx, cy - h * .2, h * .14, 0, 7); x.fill(); x.fillRect(cx - h * .2, cy - h * .04, h * .4, h * .2); }
+  x.restore();
+  txt(name, cx, cy + h * .2, 34, { sh: false }); txt(line, cx, cy + h * .36, 24, { w: 700, c: "#a79f8a", sh: false });
+}
+
+function sBonus(t) { // 22.5–27
+  const a = 22.5, b = 27; if (t < a || t > b) return; step(5, "OVER BÔNUS", t, a, b);
+  x.save(); x.globalAlpha = life(t, a, b);
+  const cy = H / 2 - (H > 1500 ? 170 : 130), u = t - a;
+  // parte 1: coach do mesmo time dá +2
+  const k1 = back((u - .2) / .45), k2 = back((u - .5) / .45);
+  x.save(); x.translate(W / 2 - 230, cy); x.scale(k1, k1); miniCard(0, 0, 250, 330, null, "COACH", "LOUD"); x.restore();
+  txt("+", W / 2 - 60, cy, 80, { c: Y, al: clamp((u - .7) / .3) });
+  x.save(); x.translate(W / 2 + 150, cy); x.scale(k2, k2); miniCard(0, 0, 290, 330, "p1", "NICKZ", "LOUD · RUSHER", Y); x.restore();
+  const bump = u > 1.4; const ov = bump ? 92 : 90, pop = bump ? back((u - 1.4) / .35) : 1;
+  x.save(); x.translate(W / 2 + 150, cy + 210); x.scale(pop, pop); rr(-110, -40, 220, 80, 40, bump ? "#22c55e" : "#3a3226"); txt(`OVER ${ov}`, 0, 2, 40, { c: "#fff", sh: false }); x.restore();
+  if (bump) { x.save(); x.globalAlpha *= clamp(1 - (u - 1.6) / 1.2); txt("+2", W / 2 + 290, cy - 170 - (u - 1.4) * 60, 70, { c: "#4ade80" }); x.restore(); }
+  // parte 2: 3 abates numa fase = +1 OVR
+  const y2 = cy + 440, s2 = clamp((u - 2) / .3);
+  x.save(); x.globalAlpha *= s2;
+  rr(W / 2 - 420, y2 - 70, 840, 140, 30, "rgba(162,77,255,.18)", P, 4);
+  for (let i = 0; i < 3; i++) { const on = u > 2.3 + i * .35; txt("💀", W / 2 - 330 + i * 95, y2, 58, { al: on ? 1 : .25, sh: false }); }
+  txt("→", W / 2 - 40, y2, 60, { c: Y, sh: false });
+  if (u > 3.4) { const p = back((u - 3.4) / .35); x.save(); x.translate(W / 2 + 200, y2); x.scale(p, p); rr(-170, -48, 340, 96, 48, Y); txt("+1 OVR", 0, 3, 50, { c: "#14110d", sh: false }); x.restore(); }
+  x.restore();
+  x.restore();
+  sub("Coach ou analista do mesmo time: +2 no over", t, a + .4, b, cy + 315);
+  sub("3 abates numa fase: +1 de OVR (até 98)", t, a + 2, b, y2 + 130);
+}
+
+function sFormats(t) { // 27–31.5
+  const a = 27, b = 31.5; if (t < a || t > b) return; step(6, "ESCOLHA O FORMATO", t, a, b);
+  x.save(); x.globalAlpha = life(t, a, b);
+  const cy = H / 2 - (H > 1500 ? 150 : 110), u = t - a;
+  const cards = [["4v4", "CLASH SQUAD", "11 rounds · vence quem fizer 6"], ["BR", "BATTLE ROYALE", "12 times no mapa"]];
+  cards.forEach(([big, n, d], i) => {
+    const k = back((u - .2 - i * .3) / .45); if (k <= 0) return;
+    const X = W / 2 + (i ? 225 : -225);
+    x.save(); x.translate(X, cy); x.scale(k, k);
+    rr(-205, -190, 410, 380, 30, i ? "rgba(162,77,255,.22)" : "rgba(247,198,26,.16)", i ? P : Y, 5);
+    txt(big, 0, -75, 120, { c: i ? "#d8b4fe" : Y });
+    txt(n, 0, 40, 40); txt(d, 0, 110, 26, { w: 700, c: "#c9c0aa", sh: false });
+    x.restore();
+  });
+  const chips = ["Pontos corridos", "Mata-mata", "Champion Rush"];
+  chips.forEach((c, i) => { const k = back((u - 1.2 - i * .25) / .4); if (k <= 0) return;
+    x.save(); x.font = "700 34px GFF"; const w = x.measureText(c).width + 60; const yy = cy + 270 + i * 92;
+    x.translate(W / 2, yy); x.scale(k, k); rr(-w / 2, -38, w, 76, 38, "rgba(32,27,20,.95)", "#3a3226", 3); txt(c, 0, 2, 34, { w: 700, sh: false }); x.restore(); });
+  x.restore();
+  sub("No BR: abate = 1 ponto · Booyah = 12", t, a + 1.6, b, cy + 580);
+}
+
+function sReward(t) { // 39.5–44
+  const a = 39.5, b = 44; if (t < a || t > b) return; step(null, "★ RECOMPENSAS", t, a, b);
+  x.save(); x.globalAlpha = life(t, a, b);
+  const cy = H / 2 - (H > 1500 ? 200 : 150), u = t - a;
+  txt("Próximo leilão da sala", W / 2, cy - 110, 44, { w: 700, al: clamp((u - .2) / .3) });
+  const pod = [["1º", "+R$ 10", 200, Y], ["2º", "+R$ 5", 150, "#d1d5db"], ["3º", "+R$ 3", 110, "#d97706"]];
+  const order = [1, 0, 2];
+  order.forEach((idx, col) => { const [p, m, h, c] = pod[idx]; const k = ease((u - .4 - idx * .25) / .4); if (k <= 0) return;
+    const X = W / 2 + (col - 1) * 240, base = cy + 230, hh = h * k;
+    rr(X - 105, base - hh, 210, hh, 18, c); txt(p, X, base - hh + 45, 48, { c: "#14110d", sh: false, al: k });
+    txt(m, X, base - hh - 50, 46, { c: Y, al: clamp((u - .9 - idx * .25) / .3) }); });
+  const y2 = cy + 360, s2 = clamp((u - 1.8) / .35);
+  x.save(); x.globalAlpha *= s2;
+  rr(W / 2 - 430, y2 - 20, 860, 230, 30, "rgba(162,77,255,.18)", P, 4);
+  txt("O OVR ganho fica guardado", W / 2, y2 + 40, 40, { w: 700 });
+  txt("até +5 por jogador", W / 2, y2 + 100, 52, { c: Y });
+  txt("Sala nova = tudo volta ao normal", W / 2, y2 + 160, 30, { w: 700, c: "#c9c0aa", sh: false });
+  x.restore();
+  x.restore();
+}
+
 function sDrop(t) { // 22.5–27.5
-  const a = 22.5, b = 27.5; if (t < a || t > b) return; step(5, T("HORA DA QUEDA"), t, a, b);
+  const a = 31.5, b = 36.5; if (t < a || t > b) return; step(7, T("HORA DA QUEDA"), t, a, b);
   x.save(); x.globalAlpha = life(t, a, b);
   const sz = H > 1500 ? 900 : 720, X0 = W / 2 - sz / 2, Y0 = H / 2 - sz / 2 + (H > 1500 ? 10 : 40), u = clamp((t - a) / 5);
   // zoom de câmera lento, como no mapstream
@@ -232,28 +316,28 @@ function sDrop(t) { // 22.5–27.5
   // times (4 jogadores cada, com logo)
   const TM = [["los", "#fb923c"], ["intz", "#38bdf8"], ["fluxo", "#e879f9"], ["solid", "#a3e635"], ["alpha", "#f97316"], ["loud", "#22c55e"]];
   const pos = TM.map(([k, col], i) => {
-    const ang = i * 1.05 + .4, d0 = sz * .36, d = d0 * (1 - .55 * ease(u)) + 14 * Math.sin(t * 2.2 + i);
+    const ang = i * 1.05 + .4, d0 = sz * .36, d = d0 * (1 - .62 * ease(u)) + 14 * Math.sin(t * 2.2 + i);
     return { k, col, x: scx + Math.cos(ang) * d, y: scy + Math.sin(ang) * d };
   });
   // cada jogador anda solto em volta do time
   const plAt = (p, j, tt) => {
     const ang = j * 1.57 + p.i * .7 + Math.sin(tt * (.55 + j * .17) + p.i * 1.3 + j) * 1.1;
-    const rad = 78 + 52 * Math.sin(tt * (.8 + j * .23) + p.i * j + 1);
+    const rad = 36 + 22 * Math.sin(tt * (.8 + j * .23) + p.i * j + 1);
     return [p.x + Math.cos(ang) * rad, p.y + Math.sin(ang) * rad];
   };
   pos.forEach((p, i) => { p.i = i; p.pl = [0, 1, 2, 3].map(j => { const [px, py] = plAt(p, j, t), [qx, qy] = plAt(p, j, t - .08);
     const dead = i >= 3 && u > .32 + (i - 3) * .15 + j * .035; return { x: px, y: py, dx: px - qx, dy: py - qy, dead }; });
     p.dead = p.pl.every(q => q.dead); });
-  // tiros jogador → jogador
-  for (let i = 0; i < 3; i++) {
-    const A = pos[i], B = pos[i + 3]; if (B.dead || u < .12) continue;
-    for (let j = 0; j < 4; j++) {
-      const fire = Math.sin(t * (11 + j * 2.3) + i * 2 + j * 1.7) > .78; if (!fire) continue;
-      const s = A.pl[j], tg = B.pl.filter(q => !q.dead)[(j + Math.floor(t * 3)) % B.pl.filter(q => !q.dead).length]; if (!tg) continue;
-      x.strokeStyle = "rgba(255,236,160,.95)"; x.lineWidth = 3; x.beginPath(); x.moveTo(s.x, s.y); x.lineTo(tg.x, tg.y); x.stroke();
-      x.fillStyle = "rgba(255,220,120,.9)"; x.beginPath(); x.arc(s.x, s.y, 9, 0, 7); x.fill();
-    }
-  }
+  // tiros só de perto: cada jogador mira no inimigo vivo mais próximo
+  const RANGE = sz * .2, alive = [];
+  pos.forEach((p, i) => p.pl.forEach((q, j) => { if (!q.dead) alive.push({ q, i, j }); }));
+  if (u > .1) alive.forEach(({ q, i, j }) => {
+    if (Math.sin(t * (9 + j * 2.3 + i) + i * 2 + j * 1.7) < .8) return;
+    let best = null, bd = RANGE; for (const o of alive) { if (o.i == i) continue; const d = Math.hypot(o.q.x - q.x, o.q.y - q.y); if (d < bd) { bd = d; best = o.q; } }
+    if (!best) return;
+    x.strokeStyle = "rgba(255,236,160,.95)"; x.lineWidth = 3; x.beginPath(); x.moveTo(q.x, q.y); x.lineTo(best.x, best.y); x.stroke();
+    x.fillStyle = "rgba(255,220,120,.9)"; x.beginPath(); x.arc(q.x, q.y, 9, 0, 7); x.fill();
+  });
   pos.forEach(p => {
     p.pl.forEach(q => {
       if (q.dead) { x.globalAlpha = .5; txt("✖", q.x, q.y, 26, { c: "#ef4444", sh: false }); x.globalAlpha = 1; return; }
@@ -291,7 +375,7 @@ function sDrop(t) { // 22.5–27.5
 }
 
 function sWin(t) { // 27.5–30.5
-  const a = 27.5, b = 30.5; if (t < a || t > b) return;
+  const a = 36.5, b = 39.5; if (t < a || t > b) return;
   x.save(); x.globalAlpha = life(t, a, b, .3);
   const k = back((t - a) / .5), cy = H / 2 - 120;
   for (let i = 0; i < 40; i++) { const ang = i * 2.4, r = (t - a) * 520 * (0.4 + (i % 5) / 5); x.fillStyle = i % 2 ? Y : P; x.globalAlpha = life(t, a, b, .3) * clamp(1 - (t - a) / 2.5); x.fillRect(W / 2 + Math.cos(ang) * r, cy + Math.sin(ang) * r, 14, 14); }
@@ -306,7 +390,7 @@ function sWin(t) { // 27.5–30.5
 }
 
 function sCta(t) { // 30.5–34
-  const a = 30.5; if (t < a) return;
+  const a = 44; if (t < a) return;
   x.save(); x.globalAlpha = clamp((t - a) / .4);
   const cy = H / 2 - (H > 1500 ? 120 : 90);
   img(IMG.ffws, W / 2, cy - 260, 300 * back((t - a) / .5), 200);
@@ -330,7 +414,7 @@ function sCta(t) { // 30.5–34
 
 // legendas (o vídeo fica em PT; a legenda traduz)
 let SUB = "";
-const SUBS = [[0,3.6,"Build your dream team from competitive Free Fire. R$ 100 for each coach.","Arma tu equipo de ensueño del Free Fire competitivo. R$ 100 para cada técnico."],[3.6,8,"Step 1: create a room and share the link. Up to 12 coaches, empty spots become bots.","Paso 1: crea una sala y comparte el link. Hasta 12 técnicos, los lugares vacíos son bots."],[8,12,"Step 2: pick the tournament. Real players, each with a rating.","Paso 2: elige el torneo. Jugadores reales, cada uno con su over."],[12,18,"Step 3: bid live or skip. The highest bid wins. Sold!","Paso 3: puja en vivo o pasa. Gana quien más ofrece. ¡Vendido!"],[18,22.5,"Step 4: build your squad: 4 starters, a sub, a coach and an analyst. Pick the formation and the IGL.","Paso 4: arma tu plantel: 4 titulares, suplente, coach y analista. Elige la formación y el IGL."],[22.5,27.5,"Step 5: drop time! A live map, just like a broadcast. Coins, warehouse and radio change the game.","Paso 5: ¡hora de la caída! Mapa en vivo, como una transmisión. Monedas, galpón y radio cambian el juego."],[27.5,30.5,"Booyah! Your team takes the title.","¡Booyah! Tu equipo campeón."],[30.5,99,"Play for free with your friends. Official sponsor: FUTURY.","Juega gratis con tus amigos. Patrocinador oficial: FUTURY."]];
+const SUBS = [[0,3.6,"Build your dream team from competitive Free Fire. R$ 100 for each coach.","Arma tu equipo de ensueño del Free Fire competitivo. R$ 100 para cada técnico."],[3.6,8,"Step 1: create a room and share the link. Up to 12 coaches, empty spots become bots.","Paso 1: crea una sala y comparte el link. Hasta 12 técnicos, los lugares vacíos son bots."],[8,12,"Step 2: pick the tournament. Real players, each with a rating.","Paso 2: elige el torneo. Jugadores reales, cada uno con su over."],[12,18,"Step 3: bid live or skip. The highest bid wins. Sold!","Paso 3: puja en vivo o pasa. Gana quien más ofrece. ¡Vendido!"],[18,22.5,"Step 4: build your squad: 4 starters, a sub, a coach and an analyst. Pick the formation and the IGL.","Paso 4: arma tu plantel: 4 titulares, suplente, coach y analista. Elige la formación y el IGL."],[22.5,27,"Step 5: a coach or analyst from the same team gives +2 rating. 3 kills in a stage: +1 rating (up to 98).","Paso 5: coach o analista del mismo equipo da +2 de over. 3 bajas en una fase: +1 de over (hasta 98)."],[27,31.5,"Step 6: pick the format: 4v4 Clash Squad or Battle Royale. League, knockout or Champion Rush.","Paso 6: elige el formato: 4v4 Clash Squad o Battle Royale. Liga, eliminatoria o Champion Rush."],[31.5,36.5,"Step 7: drop time! A live map, just like a broadcast. Coins, warehouse and radio change the game.","Paso 7: ¡hora de la caída! Mapa en vivo, como una transmisión. Monedas, galpón y radio cambian el juego."],[36.5,39.5,"Booyah! Your team takes the title.","¡Booyah! Tu equipo campeón."],[39.5,44,"Top 3 start the next auction with extra money: +R$ 10, +R$ 5, +R$ 3. Earned rating stays in the room, up to +5.","Los 3 primeros empiezan la próxima subasta con más dinero: +R$ 10, +R$ 5, +R$ 3. El over ganado se queda en la sala, hasta +5."],[44,99,"Play for free with your friends. Official sponsor: FUTURY.","Juega gratis con tus amigos. Patrocinador oficial: FUTURY."]];
 function wrap(str, maxW) { const out = []; let line = ""; for (const w of str.split(" ")) { const tst = line ? line + " " + w : w; if (x.measureText(tst).width > maxW && line) { out.push(line); line = w; } else line = tst; } if (line) out.push(line); return out; }
 function subtitles(t) {
   if (!SUB) return; const sc = SUBS.find(([a, b]) => t >= a && t < b); if (!sc) return;
@@ -352,7 +436,7 @@ function frame(t) {
   // com legenda, o conteúdo encolhe um pouco para abrir espaço embaixo
   const k = SUB ? (H > 1500 ? .9 : .8) : 1;
   x.save(); x.translate(W / 2, H > 1500 ? 40 * (1 - k) / .1 : 0); x.scale(k, k); x.translate(-W / 2, 0);
-  sHook(t); sRoom(t); sTheme(t); sBid(t); sSquad(t); sDrop(t); sWin(t); sCta(t);
+  sHook(t); sRoom(t); sTheme(t); sBid(t); sSquad(t); sBonus(t); sFormats(t); sDrop(t); sWin(t); sReward(t); sCta(t);
   x.restore(); subtitles(t);
   // barra de progresso discreta
   x.fillStyle = "rgba(247,198,26,.8)"; x.fillRect(0, H - 8, W * clamp(t / DUR), 8);
