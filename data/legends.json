@@ -1667,21 +1667,10 @@
       "fl": "indonesia"
     },
     {
-      "n": "LUBILU",
-      "team": "OUTPLAY",
-      "r": 77
-    },
-    {
       "n": "MILBRA",
       "team": "ALL GLORY GAMERHOOD",
       "r": 76,
       "fl": "colombia"
-    },
-    {
-      "n": "JOÃO PEDRO",
-      "team": "SX TET",
-      "r": 75,
-      "fl": "brazil"
     },
     {
       "n": "LUIS",
@@ -1701,12 +1690,6 @@
       "team": "MÍA CORP",
       "r": 72,
       "fl": "costa-rica"
-    },
-    {
-      "n": "AZAY",
-      "team": "AFROGAMES",
-      "r": 71,
-      "fl": "brazil"
     },
     {
       "n": "TATO",
@@ -1817,9 +1800,10 @@
     },
     {
       "n": "FRANK7",
-      "team": "ALPHA7",
+      "team": "Lendas Brasil",
       "r": 81,
-      "fl": "brazil"
+      "fl": "brazil",
+      "photo": "/laff/staff/VASCO-FRANK7.png"
     },
     {
       "n": "LORENZ",
