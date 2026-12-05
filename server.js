@@ -1256,7 +1256,26 @@ const roomBadges=m=>{
   return {ownerRole,profileTeams,special,futuryRole:account.role};
 };
 const memberBadge=m=>!!m&&((account)=>!!account&&!account.custom&&account.badge!==false)(futuryAuth.identity(site,m.ftToken));
+// Pico de jogadores por dia (horário de Brasília): conectados no site, jogando (técnicos em sala, sem espectador)
+// e salas abertas. Confere a cada 10 s e na hora que alguém entra; grava no site.json no máximo 1x por minuto.
+const brDay = (t = Date.now()) => new Date(t).toLocaleDateString("sv-SE", { timeZone: "America/Sao_Paulo" });
+const nowCounts = () => { const rs = Object.values(rooms); return { online: io.engine.clientsCount, playing: rs.reduce((n, r) => n + r.members.filter(m => !m.spectator && io.sockets.sockets.has(m.sid)).length, 0), rooms: rs.length }; };
+let peakDirty = false, peakSaved = 0;
+function trackPeak() {
+  const c = nowCounts(), day = brDay(), peaks = site.peaks || {}, d = { online: 0, playing: 0, rooms: 0, ...peaks[day] };
+  let up = false;
+  for (const k of ["online", "playing", "rooms"]) if (c[k] > d[k]) { d[k] = c[k]; d[k + "At"] = Date.now(); up = true; }
+  if (!up) return;
+  peaks[day] = d;
+  site.peaks = Object.fromEntries(Object.keys(peaks).sort().slice(-90).map(k => [k, peaks[k]])); // guarda 90 dias
+  peakDirty = true;
+}
+setInterval(() => {
+  trackPeak();
+  if (peakDirty && Date.now() - peakSaved >= 60000) { peakDirty = false; peakSaved = Date.now(); try { saveSite({ ...site }); } catch {} }
+}, 10000).unref?.();
 io.on("connection", s => {
+  setTimeout(trackPeak, 0);
   const events = new Map();
   s.use((packet, next) => {
     if (rateLimit(events, "all", 80, 5000)) { traffic.socketLimited++; return; }
@@ -1332,7 +1351,7 @@ io.on("connection", s => {
       typeof nick === "string" && nick.length <= 128 && typeof password === "string" && password.length <= 1024 &&
       timingSafeEqual(digest(nick), digest(adminNick)) && timingSafeEqual(digest(password), digest(adminPassword));
     s.emit("adminResult", s.data.admin);
-    if (s.data.admin) s.emit("adminData", { notice: activeNotice(), feedback: site.feedback, players: adminPlayers() });
+    if (s.data.admin) s.emit("adminData", { notice: activeNotice(), feedback: site.feedback, players: adminPlayers(), peaks: site.peaks || {}, now: nowCounts() });
   });
   s.on("adminLogout", () => { s.data.admin = false; });
   let pollVoter;
