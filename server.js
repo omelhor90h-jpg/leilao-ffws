@@ -891,13 +891,13 @@ function queda(r, c, want = {}) {
   }
   const coinSpots = COINS[map] || [], taken = new Set(), pickups = [];
   const lootSpots = groundLootFor(c, map), lootTaken = new Set(), lootPicks = []; c.nextLoot = null;
-  // pega as moedas do chão dentro da bolinha do time, onde ele estiver; se outro time vivo está mais perto da moeda, fica com ele
+  // pega as moedas do chão a até COIN_REACH do time, onde ele estiver. Cada moeda pode ser pega por todos os times (uma vez por time).
   function collect(team) {
     const at = posAt(team);
     coinSpots.forEach(([x, y], i) => {
-      const d = Math.hypot(x - at.x, y - at.y);
-      if (taken.has(i) || d > COIN_REACH || alive.some(o => o !== team && Math.hypot(x - posAt(o).x, y - posAt(o).y) < d)) return;
-      taken.add(i); pickups.push([ev.length, team.t.id, i, gain(team, COIN_EACH)]);
+      const k = team.t.id + ":" + i;
+      if (taken.has(k) || Math.hypot(x - at.x, y - at.y) > COIN_REACH) return;
+      taken.add(k); pickups.push([ev.length, team.t.id, i, gain(team, COIN_EACH)]);
     });
     // caixas de loot no chão: mesma regra das moedas; cada uma dá +1 nível (até o máximo)
     lootSpots.forEach(([x, y], i) => {
@@ -970,11 +970,9 @@ function queda(r, c, want = {}) {
     lv = Math.min(LOOT_MAX, lv);
     if (lv > team.loot) { team.loot = lv; lootUps.push([ev.length, team.t.id, lv]); }
   }
-  // No pouso, o time pega as moedas a até COIN_REACH de onde caiu; se dois times caem perto da mesma, fica com quem caiu mais perto.
+  // No pouso, cada time pega as moedas a até COIN_REACH de onde caiu (a mesma moeda serve para todos os times que caírem perto).
   coinSpots.forEach(([x, y], i) => {
-    let best = null, bd = COIN_REACH;
-    for (const team of alive) { const d = drops[team.t.id], dd = Math.hypot(x - d.x, y - d.y); if (dd <= bd) { bd = dd; best = team; } }
-    if (best) { taken.add(i); pickups.push([0, best.t.id, i, gain(best, COIN_EACH)]); }
+    for (const team of alive) { const d = drops[team.t.id]; if (Math.hypot(x - d.x, y - d.y) <= COIN_REACH) { taken.add(team.t.id + ":" + i); pickups.push([0, team.t.id, i, gain(team, COIN_EACH)]); } }
   });
   for (const team of alive) { collect(team); lootBarracks(team); } // o que está no lugar da queda
   for (const team of alive) {

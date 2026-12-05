@@ -81,7 +81,9 @@
 .ms-team .loot{font-size:10px;font-weight:900;margin-left:auto;margin-right:6px;white-space:nowrap;opacity:.75}.ms-team .loot.l2{opacity:.9}.ms-team .loot.l3{opacity:.9;color:#fef08a}.ms-team .loot.l4{opacity:1;color:#fde047}.ms-team .loot.max{color:#fb923c;text-shadow:0 0 8px rgba(251,146,60,.9)}.ms-team .loot.l5{opacity:1;color:#f59e0b;text-shadow:0 0 6px rgba(245,158,11,.6)}.ms-team .loot+.tk{margin-left:0}
 .ms-team .co{font-size:11px;font-weight:900;color:#facc15;margin-right:6px;white-space:nowrap}#ftMapstream .ms-team .top .nm{flex:1;min-width:0}#ftMapstream .ms-team .top .loot,#ftMapstream .ms-team .top .tk{margin-left:0}
 .ms-marks{position:absolute;inset:0;pointer-events:none;z-index:1}.ms-mark{position:absolute;transform:translate(-50%,-50%);width:16px;height:16px;display:grid;place-items:center;font-size:10px;line-height:1;border-radius:5px;transition:opacity .4s,box-shadow .4s}.ms-mark.h{background:rgba(15,118,110,.9);border:1px solid #5eead4}.ms-mark.b{background:rgba(28,25,23,.92);border:1px solid #fbbf24}.ars{width:12px;height:12px;display:inline-block;vertical-align:-2px}.ms-mark.used{opacity:.28;filter:grayscale(1)}.ms-mark.hot{opacity:1;box-shadow:0 0 0 4px rgba(45,212,191,.4),0 0 14px #2dd4bf}
-.ms-coins,.ms-ground{position:absolute;inset:0;pointer-events:none}.ms-loot{position:absolute;transform:translate(-50%,-50%);font-size:11px;line-height:1;filter:drop-shadow(0 0 3px rgba(250,204,21,.9));scale:var(--inv,1)}.ms-coin{position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff7c2,#facc15 55%,#a16207);box-shadow:0 0 4px #facc15aa}
+.ms-coins,.ms-ground{position:absolute;inset:0;pointer-events:none}
+.ms-coin.got{animation:msCoinGot .9s ease-out}
+@keyframes msCoinGot{0%{box-shadow:0 0 0 0 #fde047,0 0 4px #facc15aa}50%{box-shadow:0 0 0 6px #fde04766,0 0 14px #facc15}100%{box-shadow:0 0 0 10px #fde04700,0 0 4px #facc15aa}}.ms-loot{position:absolute;transform:translate(-50%,-50%);font-size:11px;line-height:1;filter:drop-shadow(0 0 3px rgba(250,204,21,.9));scale:var(--inv,1)}.ms-coin{position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff7c2,#facc15 55%,#a16207);box-shadow:0 0 4px #facc15aa}
 .ms-tabs{display:inline-flex;gap:4px;margin-right:6px;vertical-align:middle}.ms-tabs button{padding:3px 9px;font-size:11px;font-weight:800;border-radius:6px;background:#1a2233;color:#cbd5e1;border:1px solid #334155;cursor:pointer}.ms-tabs button[aria-pressed=true]{background:#0ea5e9;color:#04121f;border-color:#38bdf8}.ms-tabs button:disabled{opacity:.6;cursor:default}.ms-tabs button.ready{background:#16a34a;color:#fff;border-color:#4ade80}.ms-map.rot{cursor:alias}.pick-clock{color:#facc15}
 .ms-drop{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none;z-index:2}
 .ms-drop .ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;border:1px dashed var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
@@ -568,7 +570,8 @@
     // lojas e revive na loja
     drawStores(live.stores);
     drawGround(live.ground, new Set((live.lootPicks || []).filter(([i]) => i <= due).map(([, , k]) => k)));
-    drawCoins(live.coins, new Set((live.pickups || []).filter(([i]) => i <= due).map(([, , k]) => k)));
+    const coinTeam = follow ?? (s.me >= 0 && !s.spectator ? s.me : null); // cada moeda serve para todos os times: some só para quem já pegou
+    drawCoins(live.coins, new Set((live.pickups || []).filter(([i, t]) => i <= due && t === coinTeam).map(([, , k]) => k)), new Set((live.pickups || []).filter(([i]) => i <= due && i > tN - 1.2).map(([, , k]) => k)));
     const { out: atStore, hot } = storeOverrides(live, tN);
     view.stores.querySelectorAll(".ms-store").forEach((el, i) => { const st = live.stores[i]; el.classList.toggle("hot", hot.has(st[0] + "," + st[1])); });
 
@@ -776,11 +779,11 @@
     view.ground.dataset.key = key;
     view.ground.innerHTML = (list || []).map(([x, y], i) => gone?.has(i) ? "" : `<span class="ms-loot" style="left:${x}%;top:${y}%" title="${esc(t_("Loot no chão"))}">🎒</span>`).join("");
   }
-  function drawCoins(list, gone) {
-    const key = JSON.stringify(list || []) + "|" + [...(gone || [])].join(",");
+  function drawCoins(list, gone, got) {
+    const key = JSON.stringify(list || []) + "|" + [...(gone || [])].join(",") + "|" + [...(got || [])].join(",");
     if (view.coins.dataset.key === key) return;
     view.coins.dataset.key = key;
-    view.coins.innerHTML = (list || []).map(([x, y], i) => gone?.has(i) ? "" : `<span class="ms-coin" style="left:${x}%;top:${y}%"></span>`).join("");
+    view.coins.innerHTML = (list || []).map(([x, y], i) => gone?.has(i) ? "" : `<span class="ms-coin${got?.has(i) ? " got" : ""}" style="left:${x}%;top:${y}%"></span>`).join("");
   }
   const hpColor = hp => hp > 120 ? "#4ade80" : hp > 60 ? "#facc15" : "#f87171";
 
