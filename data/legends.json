@@ -430,7 +430,7 @@
       "photo": "/globals/players/MOSHI.webp"
     },
     {
-      "n": "GETHIGH",
+      "n": "GETNA",
       "team": "EVOS Phoenix",
       "role": "BOMBER",
       "r": 97,
@@ -1590,12 +1590,6 @@
       "photo": "/laff/staff/SDZIN.png"
     },
     {
-      "n": "WF9",
-      "team": "INFLUENCE RAGE",
-      "r": 87,
-      "fl": "brazil"
-    },
-    {
       "n": "HIDE",
       "team": "HNS ESPORT",
       "r": 85,
@@ -1644,12 +1638,6 @@
       "photo": "/globals/coaches/FROIS.webp"
     },
     {
-      "n": "QUEIROZ",
-      "team": "ALPHA7",
-      "r": 81,
-      "fl": "brazil"
-    },
-    {
       "n": "4SURE",
       "team": "GOW",
       "r": 80,
@@ -1670,12 +1658,6 @@
       "fl": "indonesia"
     },
     {
-      "n": "BRYANK1NG",
-      "team": "VISION STCZ",
-      "r": 80,
-      "photo": "/laff/staff/BRYANK1NG.png"
-    },
-    {
       "n": "CHRISJO",
       "team": "Bigetron by Vitality",
       "r": 80,
@@ -1683,72 +1665,9 @@
       "fl": "indonesia"
     },
     {
-      "n": "CL7",
-      "team": "TET",
-      "r": 80,
-      "photo": "/laff/staff/CL7.png"
-    },
-    {
-      "n": "FRANK7",
-      "team": "VASCO ESPORTS",
-      "r": 80,
-      "photo": "/laff/staff/VASCO-FRANK7.png"
-    },
-    {
-      "n": "JOHN79",
-      "team": "ANTISOCIAL TEAM",
-      "r": 80,
-      "photo": "/laff/staff/JOHN79.png"
-    },
-    {
-      "n": "KING9",
-      "team": "FURY UNITED",
-      "r": 80,
-      "photo": "/laff/staff/KING9.png"
-    },
-    {
-      "n": "LHZZ47",
-      "team": "SANA ESPORTS",
-      "r": 80
-    },
-    {
-      "n": "LIPEE",
-      "team": "K9",
-      "r": 80,
-      "photo": "/laff/staff/K9-LIPEE.png"
-    },
-    {
-      "n": "MARVZ",
-      "team": "RS GAMING",
-      "r": 80
-    },
-    {
-      "n": "NITE",
-      "team": "RUSH LEOPARDOS ACADEMY",
-      "r": 80
-    },
-    {
-      "n": "REVOADA",
-      "team": "SIX EIGHT",
-      "r": 80,
-      "photo": "/laff/staff/REVOADA.jpg"
-    },
-    {
       "n": "WANHEDA",
       "team": "MAZE",
       "r": 80
-    },
-    {
-      "n": "HENRIQUE",
-      "team": "BELLIGOL",
-      "r": 79,
-      "photo": "/laff/silhueta.png"
-    },
-    {
-      "n": "JOÃO",
-      "team": "FUTURY",
-      "r": 79,
-      "photo": "/futury/JOAO.png"
     },
     {
       "n": "LZZ",
@@ -1919,21 +1838,9 @@
       "fl": "peru"
     },
     {
-      "n": "PEREIRA",
-      "team": "INTZ",
-      "r": 82,
-      "fl": "brazil"
-    },
-    {
       "n": "FRANK7",
       "team": "ALPHA7",
       "r": 81,
-      "fl": "brazil"
-    },
-    {
-      "n": "KING9",
-      "team": "RISE GAMING",
-      "r": 80,
       "fl": "brazil"
     },
     {
