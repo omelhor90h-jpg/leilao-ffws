@@ -16,12 +16,16 @@ canvas{max-height:78vh;max-width:94vw;border-radius:14px;box-shadow:0 10px 40px 
 <div class="bar">
   <button data-f="reels" class="on">Reels / Stories 9:16</button>
   <button data-f="feed">Feed 4:5</button>
+  <button data-l="pt" class="on">PT</button><button data-l="en">EN</button><button data-l="es">ES</button>
   <button id="play">▶ Ver de novo</button>
   <button id="rec">● Gravar e baixar MP4</button>
 </div>
 <div id="st"></div>
 <canvas id="c"></canvas>
 <script>
+let LANG = "pt";
+const I18N = {"MONTE SEU TIME":["BUILD YOUR","ARMA TU EQUIPO"],"DOS SONHOS":["DREAM TEAM","DE ENSUEÑO"],"do Free Fire competitivo":["from competitive Free Fire","del Free Fire competitivo"],"R$ 100 pra cada técnico":["R$ 100 for each coach","R$ 100 para cada técnico"],"CRIE UMA SALA":["CREATE A ROOM","CREA UNA SALA"],"SALA":["ROOM","SALA"],"Você":["You","Tú"],"Amigo 1":["Friend 1","Amigo 1"],"Amigo 2":["Friend 2","Amigo 2"],"Amigo 3":["Friend 3","Amigo 3"],"Mande o link no grupo · até 12 técnicos":["Share the link · up to 12 coaches","Comparte el link · hasta 12 técnicos"],"Quem faltar vira bot":["Empty spots become bots","Los lugares vacíos son bots"],"ESCOLHA O CAMPEONATO":["PICK THE TOURNAMENT","ELIGE EL TORNEO"],"Jogadores reais, com over de cada um":["Real players, each with a rating","Jugadores reales, cada uno con su over"],"DÊ SEUS LANCES":["PLACE YOUR BIDS","HAZ TUS PUJAS"],"LOUD · RUSHER · OVER 90":["LOUD · RUSHER · OVR 90","LOUD · RUSHER · OVER 90"],"PULAR":["SKIP","PASAR"],"VENDIDO!":["SOLD!","¡VENDIDO!"],"Lance ao vivo ou pule · vence quem der mais":["Bid live or skip · highest bid wins","Puja en vivo o pasa · gana quien más ofrece"],"MONTE SEU ELENCO":["BUILD YOUR SQUAD","ARMA TU PLANTEL"],"RESERVA":["SUB","SUPLENTE"],"ANALISTA":["ANALYST","ANALISTA"],"4 titulares + reserva + coach + analista":["4 starters + sub + coach + analyst","4 titulares + suplente + coach + analista"],"Escolha a formação e o IGL do time":["Pick the formation and the team's IGL","Elige la formación y el IGL del equipo"],"HORA DA QUEDA":["DROP TIME","HORA DE LA CAÍDA"],"derrubou":["knocked","derribó a"],"pegou":["grabbed","recogió"],"2 moedas":["2 coins","2 monedas"],"abriu o":["opened the","abrió el"],"barracão":["warehouse","galpón"],"RÁDIO":["RADIO","RADIO"],"mostrou a":["revealed the","mostró la"],"próxima safe":["next safe zone","próxima zona segura"],"Mapa ao vivo, igual a uma transmissão":["Live map, just like a broadcast","Mapa en vivo, como una transmisión"],"Moedas, barracão e rádio mudam o jogo":["Coins, warehouse and radio change the game","Monedas, galpón y radio cambian el juego"],"VIVOS":["ALIVE","VIVOS"],"Seu time campeão":["Your team takes the title","Tu equipo campeón"],"Seu time":["Your team","Tu equipo"],"JOGUE GRÁTIS":["PLAY FOR FREE","JUEGA GRATIS"],"COM OS AMIGOS":["WITH YOUR FRIENDS","CON TUS AMIGOS"],"PATROCINADORA OFICIAL":["OFFICIAL SPONSOR","PATROCINADOR OFICIAL"]};
+const T = k => LANG == "pt" ? k : (I18N[k]?.[LANG == "en" ? 0 : 1] ?? k);
 const DUR = 34; // segundos
 const c = document.getElementById("c"), x = c.getContext("2d");
 let W = 1080, H = 1920, t0 = performance.now(), rec = null;
@@ -102,20 +106,20 @@ function sHook(t) { // 0–3.6
   const v = life(t, 0, 3.6, .35); if (!v) return; x.save(); x.globalAlpha = v;
   const cy = H / 2;
   img(IMG.ffws, W / 2, cy - 330, 380 * back(t / .6), 260);
-  txt("MONTE SEU TIME", W / 2, cy - 90, 104 * back((t - .3) / .5), { c: CREAM });
-  txt("DOS SONHOS", W / 2, cy + 20, 104 * back((t - .5) / .5), { c: Y });
-  txt("do Free Fire competitivo", W / 2, cy + 120, 50, { w: 700, al: clamp((t - .9) / .4) });
-  x.save(); x.globalAlpha *= clamp((t - 1.4) / .4); rr(W / 2 - 300, cy + 200, 600, 96, 48, "rgba(162,77,255,.25)", P, 4); txt("R$ 100 pra cada técnico", W / 2, cy + 249, 44, { w: 700 }); x.restore();
+  txt(T("MONTE SEU TIME"), W / 2, cy - 90, 104 * back((t - .3) / .5), { c: CREAM });
+  txt(T("DOS SONHOS"), W / 2, cy + 20, 104 * back((t - .5) / .5), { c: Y });
+  txt(T("do Free Fire competitivo"), W / 2, cy + 120, 50, { w: 700, al: clamp((t - .9) / .4) });
+  x.save(); x.globalAlpha *= clamp((t - 1.4) / .4); rr(W / 2 - 300, cy + 200, 600, 96, 48, "rgba(162,77,255,.25)", P, 4); txt(T("R$ 100 pra cada técnico"), W / 2, cy + 249, 44, { w: 700 }); x.restore();
   x.restore();
 }
 
 function sRoom(t) { // 3.6–8
-  const a = 3.6, b = 8; if (t < a || t > b) return; step(1, "CRIE UMA SALA", t, a, b);
+  const a = 3.6, b = 8; if (t < a || t > b) return; step(1, T("CRIE UMA SALA"), t, a, b);
   x.save(); x.globalAlpha = life(t, a, b); const cy = H / 2 + 20, k = ease((t - a - .2) / .5);
   rr(W / 2 - 400, cy - 300 + 60 * (1 - k), 800, 600, 36, "rgba(32,27,20,.92)", "rgba(247,198,26,.6)", 4);
-  txt("SALA", W / 2, cy - 230, 40, { c: "#a79f8a", w: 700 });
+  txt(T("SALA"), W / 2, cy - 230, 40, { c: "#a79f8a", w: 700 });
   txt("KX7P", W / 2, cy - 160, 110, { c: Y });
-  const names = ["Você", "Amigo 1", "Amigo 2", "Amigo 3", "Bot", "Bot"];
+  const names = [T("Você"), T("Amigo 1"), T("Amigo 2"), T("Amigo 3"), "Bot", "Bot"];
   names.forEach((n, i) => {
     const s = clamp((t - a - .9 - i * .35) / .3); if (!s) return;
     const col = i % 2, row = i >> 1, X = W / 2 - 340 + col * 350, Yp = cy - 70 + row * 110;
@@ -124,12 +128,12 @@ function sRoom(t) { // 3.6–8
     txt(n, X + 92, Yp + 46, 36, { a: "left", w: 700, sh: false }); txt("✓", X + 300, Yp + 46, 36, { c: "#4ade80", sh: false }); x.restore();
   });
   x.restore();
-  sub("Mande o link no grupo · até 12 técnicos", t, a, b, cy + 380);
-  sub("Quem faltar vira bot", t, a + .6, b, cy + 445);
+  sub(T("Mande o link no grupo · até 12 técnicos"), t, a, b, cy + 380);
+  sub(T("Quem faltar vira bot"), t, a + .6, b, cy + 445);
 }
 
 function sTheme(t) { // 8–12
-  const a = 8, b = 12; if (t < a || t > b) return; step(2, "ESCOLHA O CAMPEONATO", t, a, b);
+  const a = 8, b = 12; if (t < a || t > b) return; step(2, T("ESCOLHA O CAMPEONATO"), t, a, b);
   x.save(); x.globalAlpha = life(t, a, b);
   const L = [["br", "FFWS-BR"], ["latam", "FFWS-LATAM"], ["ffws", "GLOBAL FINALS"], ["laff", "LAFF"], ["legends", "FFWS LEGENDS"]];
   const cy = H / 2 - (H > 1500 ? 40 : 10), gap = H > 1500 ? 250 : 190;
@@ -144,38 +148,38 @@ function sTheme(t) { // 8–12
     x.restore();
   });
   x.restore();
-  sub("Jogadores reais, com over de cada um", t, a, b, cy + gap * 2 + 170);
+  sub(T("Jogadores reais, com over de cada um"), t, a, b, cy + gap * 2 + 170);
 }
 
 function sBid(t) { // 12–18
-  const a = 12, b = 18; if (t < a || t > b) return; step(3, "DÊ SEUS LANCES", t, a, b);
+  const a = 12, b = 18; if (t < a || t > b) return; step(3, T("DÊ SEUS LANCES"), t, a, b);
   x.save(); x.globalAlpha = life(t, a, b);
   const cy = H / 2 - (H > 1500 ? 60 : 20), k = back((t - a - .2) / .5);
   x.save(); x.translate(W / 2, cy); x.scale(k, k);
   rr(-300, -330, 600, 560, 34, "rgba(32,27,20,.95)", Y, 5);
   x.save(); x.beginPath(); x.roundRect(-270, -300, 540, 330, 22); x.clip(); x.fillStyle = "#2c251a"; x.fillRect(-270, -300, 540, 330); if (ok(IMG.p1)) img(IMG.p1, 0, -135, 520, 330); x.restore();
   img(IMG.loud, 220, -250, 80, 80);
-  txt("NICKZ", 0, 80, 64); txt("LOUD · RUSHER · OVER 90", 0, 140, 30, { w: 700, c: "#a79f8a", sh: false });
+  txt("NICKZ", 0, 80, 64); txt(T("LOUD · RUSHER · OVER 90"), 0, 140, 30, { w: 700, c: "#a79f8a", sh: false });
   const bids = [[1, 3], [2.0, 8], [2.6, 13], [3.3, 18], [3.9, 23]]; let price = 1, who = 0;
   bids.forEach(([s, p], i) => { if (t - a > s) { price = p; who = i; } });
   const bump = clamp(1 - ((t - a) - (bids.find(([s]) => s > t - a - .35 && s <= t - a)?.[0] ?? -9)) / .35);
   txt(`R$ ${price}`, 0, 200, 70 + 14 * bump, { c: Y });
   x.restore();
   // botões
-  const by = cy + 300; ["+1", "+5", "+10", "PULAR"].forEach((s, i) => {
+  const by = cy + 300; ["+1", "+5", "+10", T("PULAR")].forEach((s, i) => {
     const X = W / 2 - 375 + i * 190, press = [1.95, 2.55, 3.25, 9][i] < t - a && t - a < [1.95, 2.55, 3.25, 9][i] + .25;
     rr(X, by + (press ? 6 : 0), 180, 96, 22, i == 3 ? "#3a3226" : press ? "#fff2b3" : Y); txt(s, X + 90, by + 50 + (press ? 6 : 0), 42, { c: i == 3 ? CREAM : "#14110d", sh: false });
   });
   // timer
   const tl = clamp(1 - (t - a - 3.9) / 1.2); x.lineWidth = 10; x.strokeStyle = "#3a3226"; x.beginPath(); x.arc(W / 2 + 330, cy - 300, 46, 0, 7); x.stroke();
   x.strokeStyle = Y; x.beginPath(); x.arc(W / 2 + 330, cy - 300, 46, -Math.PI / 2, -Math.PI / 2 + 6.283 * tl); x.stroke();
-  if (t - a > 5.1) { const s = back((t - a - 5.1) / .35); x.save(); x.translate(W / 2, cy - 60); x.rotate(-.18); x.scale(s, s); rr(-260, -70, 520, 140, 20, "rgba(34,197,94,.92)"); txt("VENDIDO!", 0, 4, 84, { c: "#fff" }); x.restore(); }
+  if (t - a > 5.1) { const s = back((t - a - 5.1) / .35); x.save(); x.translate(W / 2, cy - 60); x.rotate(-.18); x.scale(s, s); rr(-260, -70, 520, 140, 20, "rgba(34,197,94,.92)"); txt(T("VENDIDO!"), 0, 4, 84, { c: "#fff" }); x.restore(); }
   x.restore();
-  sub("Lance ao vivo ou pule · vence quem der mais", t, a, b, by + 170);
+  sub(T("Lance ao vivo ou pule · vence quem der mais"), t, a, b, by + 170);
 }
 
 function sSquad(t) { // 18–22.5
-  const a = 18, b = 22.5; if (t < a || t > b) return; step(4, "MONTE SEU ELENCO", t, a, b);
+  const a = 18, b = 22.5; if (t < a || t > b) return; step(4, T("MONTE SEU ELENCO"), t, a, b);
   x.save(); x.globalAlpha = life(t, a, b);
   const cy = H / 2 - (H > 1500 ? 30 : 0);
   const slots = [["p1", "NICKZ", "RUSHER"], ["p2", "BZP", "RUSHER"], ["p3", "GUAXA", "SNIPER"], ["p4", "RAONE7", "BOMBER"]];
@@ -189,19 +193,19 @@ function sSquad(t) { // 18–22.5
     if (i == 0) { rr(120, 18, 64, 34, 17, Y); txt("IGL", 152, 36, 20, { c: "#14110d", sh: false }); }
     x.restore();
   });
-  const extra = [["RESERVA", "p5"], ["COACH", null], ["ANALISTA", null]];
+  const extra = [[T("RESERVA"), "p5"], ["COACH", null], [T("ANALISTA"), null]];
   extra.forEach(([n, k], i) => {
     const s = back((t - a - 1.3 - i * .22) / .4); if (s <= 0) return;
     const X = W / 2 - 330 + i * 230, Yp = cy + 80;
     x.save(); x.translate(X + 100, Yp + 60); x.scale(s, s); rr(-100, -60, 200, 120, 22, "rgba(162,77,255,.18)", P, 4); txt(n, 0, 0, 30, { sh: false }); x.restore();
   });
   x.restore();
-  sub("4 titulares + reserva + coach + analista", t, a, b, cy + 300);
-  sub("Escolha a formação e o IGL do time", t, a + .5, b, cy + 365);
+  sub(T("4 titulares + reserva + coach + analista"), t, a, b, cy + 300);
+  sub(T("Escolha a formação e o IGL do time"), t, a + .5, b, cy + 365);
 }
 
 function sDrop(t) { // 22.5–27.5
-  const a = 22.5, b = 27.5; if (t < a || t > b) return; step(5, "HORA DA QUEDA", t, a, b);
+  const a = 22.5, b = 27.5; if (t < a || t > b) return; step(5, T("HORA DA QUEDA"), t, a, b);
   x.save(); x.globalAlpha = life(t, a, b);
   const sz = H > 1500 ? 900 : 720, X0 = W / 2 - sz / 2, Y0 = H / 2 - sz / 2 + (H > 1500 ? 10 : 40), u = clamp((t - a) / 5);
   // zoom de câmera lento, como no mapstream
@@ -226,8 +230,8 @@ function sDrop(t) { // 22.5–27.5
   // barracão
   const bx = X0 + sz * .36, by = Y0 + sz * .62; x.fillStyle = "#14110d"; rr(bx - 26, by - 20, 52, 40, 8, "#3b2a12", Y, 3); txt("🏚", bx, by, 26, { sh: false });
   // times (4 jogadores cada, com logo)
-  const T = [["los", "#fb923c"], ["intz", "#38bdf8"], ["fluxo", "#e879f9"], ["solid", "#a3e635"], ["alpha", "#f97316"], ["loud", "#22c55e"]];
-  const pos = T.map(([k, col], i) => {
+  const TM = [["los", "#fb923c"], ["intz", "#38bdf8"], ["fluxo", "#e879f9"], ["solid", "#a3e635"], ["alpha", "#f97316"], ["loud", "#22c55e"]];
+  const pos = TM.map(([k, col], i) => {
     const ang = i * 1.05 + .4, d0 = sz * .36, d = d0 * (1 - .55 * ease(u)) + 14 * Math.sin(t * 2.2 + i);
     return { k, col, x: scx + Math.cos(ang) * d, y: scy + Math.sin(ang) * d };
   });
@@ -268,10 +272,10 @@ function sDrop(t) { // 22.5–27.5
   rr(X0, Y0, sz, sz, 30, null, "rgba(247,198,26,.7)", 5);
   // HUD do stream
   const vivos = pos.reduce((s, p) => s + p.pl.filter(q => !q.dead).length, 0);
-  rr(X0 + 18, Y0 + 18, 190, 64, 14, "rgba(14,11,8,.88)", null); txt(`VIVOS ${vivos}`, X0 + 113, Y0 + 51, 32, { c: Y, sh: false });
+  rr(X0 + 18, Y0 + 18, 190, 64, 14, "rgba(14,11,8,.88)", null); txt(`${T("VIVOS")} ${vivos}`, X0 + 113, Y0 + 51, 32, { c: Y, sh: false });
   rr(X0 + sz - 208, Y0 + 18, 190, 64, 14, "rgba(14,11,8,.88)", null); txt(`SAFE ${1 + Math.floor(u * 3)}`, X0 + sz - 113, Y0 + 51, 32, { sh: false });
   // killfeed embaixo do mapa
-  const feed = [["NICKZ", "derrubou", "JOÃO"], ["GUAXA", "pegou", "2 moedas"], ["LOS", "abriu o", "barracão"], ["RÁDIO", "mostrou a", "próxima safe"]];
+  const feed = [["NICKZ", T("derrubou"), "JOÃO"], ["GUAXA", T("pegou"), T("2 moedas")], ["LOS", T("abriu o"), T("barracão")], [T("RÁDIO"), T("mostrou a"), T("próxima safe")]];
   feed.forEach(([p1, v, p2], i) => {
     const s0 = a + .5 + i * 1.05, s = clamp((t - s0) / .25) * clamp((s0 + 1.9 - t) / .25); if (s <= 0) return;
     x.save(); x.globalAlpha *= s; const yy = Y0 + sz - 150 + (i % 2) * 66;
@@ -282,8 +286,8 @@ function sDrop(t) { // 22.5–27.5
     x.restore();
   });
   x.restore();
-  sub("Mapa ao vivo, igual a uma transmissão", t, a, b, Y0 + sz + 70);
-  sub("Moedas, barracão e rádio mudam o jogo", t, a + .5, b, Y0 + sz + 135);
+  sub(T("Mapa ao vivo, igual a uma transmissão"), t, a, b, Y0 + sz + 70);
+  sub(T("Moedas, barracão e rádio mudam o jogo"), t, a + .5, b, Y0 + sz + 135);
 }
 
 function sWin(t) { // 27.5–30.5
@@ -293,8 +297,8 @@ function sWin(t) { // 27.5–30.5
   for (let i = 0; i < 40; i++) { const ang = i * 2.4, r = (t - a) * 520 * (0.4 + (i % 5) / 5); x.fillStyle = i % 2 ? Y : P; x.globalAlpha = life(t, a, b, .3) * clamp(1 - (t - a) / 2.5); x.fillRect(W / 2 + Math.cos(ang) * r, cy + Math.sin(ang) * r, 14, 14); }
   x.globalAlpha = life(t, a, b, .3);
   txt("BOOYAH!", W / 2, cy, 190 * k, { c: Y });
-  txt("Seu time campeão", W / 2, cy + 140, 54, { w: 700, al: clamp((t - a - .4) / .4) });
-  const rows = [["1º", "Seu time", "32 pts"], ["2º", "Amigo 1", "27 pts"], ["3º", "Bot", "19 pts"]];
+  txt(T("Seu time campeão"), W / 2, cy + 140, 54, { w: 700, al: clamp((t - a - .4) / .4) });
+  const rows = [["1º", T("Seu time"), "32 pts"], ["2º", T("Amigo 1"), "27 pts"], ["3º", "Bot", "19 pts"]];
   rows.forEach(([p, n, s], i) => { const v = clamp((t - a - .8 - i * .2) / .3); if (!v) return; x.save(); x.globalAlpha *= v;
     const Yp = cy + 240 + i * 100; rr(W / 2 - 340, Yp, 680, 84, 20, i ? "rgba(32,27,20,.92)" : "rgba(247,198,26,.22)", i ? "#3a3226" : Y, 3);
     txt(p, W / 2 - 290, Yp + 43, 40, { sh: false, c: i ? CREAM : Y }); txt(n, W / 2 - 220, Yp + 43, 38, { a: "left", w: 700, sh: false }); txt(s, W / 2 + 310, Yp + 43, 38, { a: "right", sh: false, c: Y }); x.restore(); });
@@ -306,8 +310,8 @@ function sCta(t) { // 30.5–34
   x.save(); x.globalAlpha = clamp((t - a) / .4);
   const cy = H / 2 - (H > 1500 ? 120 : 90);
   img(IMG.ffws, W / 2, cy - 260, 300 * back((t - a) / .5), 200);
-  txt("JOGUE GRÁTIS", W / 2, cy - 60, 100, { c: CREAM });
-  txt("COM OS AMIGOS", W / 2, cy + 40, 100, { c: Y });
+  txt(T("JOGUE GRÁTIS"), W / 2, cy - 60, 100, { c: CREAM });
+  txt(T("COM OS AMIGOS"), W / 2, cy + 40, 100, { c: Y });
   const k = back((t - a - .5) / .4); x.save(); x.translate(W / 2, cy + 175); x.scale(k, k);
   rr(-420, -55, 840, 110, 55, Y); txt("leilao-ffws.up.railway.app", 0, 2, 46, { c: "#14110d", sh: false }); x.restore();
   x.save(); x.globalAlpha *= clamp((t - a - .9) / .4);
@@ -315,7 +319,7 @@ function sCta(t) { // 30.5–34
   x.translate(W / 2, sy + 110); x.scale(sk, sk); x.translate(-W / 2, -(sy + 110));
   const gg = x.createLinearGradient(0, sy, 0, sy + 250); gg.addColorStop(0, "#3b1d6b"); gg.addColorStop(1, "#1d0f38");
   rr(W / 2 - 420, sy, 840, 240, 30, gg, P, 4);
-  txt("PATROCINADORA OFICIAL", W / 2 - 95, sy + 52, 30, { c: "#c9b8ff", sh: false });
+  txt(T("PATROCINADORA OFICIAL"), W / 2 - 95, sy + 52, 30, { c: "#c9b8ff", sh: false });
   img(IMG.futury, W / 2 - 280, sy + 150, 170, 130);
   txt("FUTURY", W / 2 - 170, sy + 150, 70, { a: "left" });
   img(IMG.masc, W / 2 + 310, sy + 110, 220, 220);
@@ -341,6 +345,9 @@ const st = document.getElementById("st");
 document.querySelectorAll("[data-f]").forEach(b => b.onclick = () => {
   if (rec) return; document.querySelectorAll("[data-f]").forEach(q => q.classList.toggle("on", q == b)); size(b.dataset.f); t0 = performance.now();
 });
+document.querySelectorAll("[data-l]").forEach(b => b.onclick = () => {
+  if (rec) return; document.querySelectorAll("[data-l]").forEach(q => q.classList.toggle("on", q == b)); LANG = b.dataset.l; t0 = performance.now();
+});
 document.getElementById("play").onclick = () => { if (!rec) t0 = performance.now(); };
 document.getElementById("rec").onclick = () => {
   if (rec) return;
@@ -351,7 +358,7 @@ document.getElementById("rec").onclick = () => {
   rec.ondataavailable = e => e.data.size && chunks.push(e.data);
   rec.onstop = () => {
     const blob = new Blob(chunks, { type: mime }); window.__lastVideo = blob;
-    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `leilao-ffws-como-jogar-${fmt}.${ext}`; a.click();
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `leilao-ffws-como-jogar-${fmt}-${LANG}.${ext}`; a.click();
     st.textContent = `Pronto: ${a.download} (${(blob.size / 1e6).toFixed(1)} MB)` + (ext == "webm" ? " — este navegador não grava MP4; use o Chrome atualizado." : "");
   };
   t0 = performance.now(); rec.start(500); st.textContent = `Gravando ${fmt} (${DUR}s)… deixe esta aba aberta e visível.`;
