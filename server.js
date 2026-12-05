@@ -1209,7 +1209,10 @@ const inRoster=p=>DATA[p.theme]?.players.some(x=>x.n===p.name&&x.team===p.club);
 app.get("/api/player-ranking",(req,res)=>res.set("Cache-Control","no-store").json(Object.values(site.playerRanking||{}).filter(inRoster)));
 // Selo FUTURY no ranking segue a conta (pelo nick), não só quem estava logado quando a partida acabou.
 const ftNickBadge=name=>{const k=String(name||"").normalize("NFC").toLowerCase(),all={...Object.fromEntries(futuryMembers.map(m=>[m.nick.normalize("NFC").toLowerCase(),m])),...(site.futuryAccounts||{})},a=all[k]||Object.values(all).find(x=>x.display&&x.display.normalize("NFC").toLowerCase()===k);return k==="pedrow"||!!a&&!a.custom&&a.badge!==false}; // pedroW (CEO) sempre com selo no ranking
-app.get("/api/coach-ranking",(req,res)=>res.set("Cache-Control","no-store").json(Object.values(site.coachRanking||{}).map(p=>({...p,futury:ftNickBadge(p.name)}))));
+// Selos da conta no ranking (CEO, função especial, times), iguais aos da sala; procura a conta pelo nick
+const ftAccountByNick=name=>{const k=String(name||"").normalize("NFC").toLowerCase(),all={...Object.fromEntries(futuryMembers.map(m=>[m.nick.normalize("NFC").toLowerCase(),m])),...(site.futuryAccounts||{})};return all[k]||Object.values(all).find(x=>x.display&&x.display.normalize("NFC").toLowerCase()===k)||null};
+const rankBadges=name=>{const a=ftAccountByNick(name);if(!a?.nick)return null;const {ownerRole,profileTeams,special}=futuryAuth.publicAccount(a);return ownerRole||special||profileTeams?.length?{ownerRole,profileTeams,special,futuryRole:a.role}:null};
+app.get("/api/coach-ranking",(req,res)=>res.set("Cache-Control","no-store").json(Object.values(site.coachRanking||{}).map(p=>({...p,futury:ftNickBadge(p.name),badges:rankBadges(p.name)}))));
 function play(r) {
   const c = r.ch; if (c.busy || c.si >= c.S.length) return;
   if (c.mode === "br") return startPick(r);

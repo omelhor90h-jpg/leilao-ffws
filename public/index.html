@@ -1197,6 +1197,7 @@ async function loadRanking(){
    const n=document.createElement("span");n.className="rank-pos";n.textContent=pos;
    const who=document.createElement("span");who.className="rank-who";const name=document.createElement("strong");name.textContent=p.name;
    if(p.futury){const b=document.createElement("img");b.src="/futury/logo.png";b.alt="FUTURY";b.className="ft-badge";name.append(b)}
+   if(p.badges)name.insertAdjacentHTML("beforeend",roomBadges({badges:p.badges})); // CEO, função especial e times, iguais aos da sala
    who.append(name);if(mode==="player"&&p.club){const club=document.createElement("small");club.textContent=p.club+(!champ&&DT.themes?.[p.theme]?" · "+DT.themes[p.theme].name:"");who.append(club)}
    li.append(n,who,...keys.map(k=>{const v=document.createElement("span");v.className="rank-num"+(k===key?" on":"");v.textContent=p[k]||0;v.title=labels[k];return v}));
    ol.append(li)});
