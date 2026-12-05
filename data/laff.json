@@ -134,15 +134,15 @@
       "team": "ANTISOCIAL TEAM",
       "role": "BOMBER",
       "r": 80,
-      "photo": "/laff/photos/ANTISOCIAL%20TEAM-GUTO.png",
-      "igl": 1
+      "photo": "/laff/photos/ANTISOCIAL%20TEAM-GUTO.png"
     },
     {
       "n": "FNX",
       "team": "ANTISOCIAL TEAM",
       "role": "RUSHER",
       "r": 80,
-      "photo": "/laff/photos/ANTISOCIAL%20TEAM-FNX.png"
+      "photo": "/laff/photos/ANTISOCIAL%20TEAM-FNX.png",
+      "igl": 1
     },
     {
       "n": "BAHIA",
