@@ -793,6 +793,7 @@ const COIN_EACH = 2; // moeda do chão: quem pega, pega para o time todo (+2 par
 const KILL_COINS = 2; // cada abate (confirmado quando o time derrubado é eliminado) dá moedas a quem derrubou
 const REVIVE_COST = 4; // moedas para reviver; só dá para reviver perto de uma loja (na última safe, só loja dentro dela)
 const REVIVE_COST_LATE = 6; // a partir da 2ª safe
+const STORE_CLOSE = 5, STORE_CLOSE_REVIVE = .85; // colado na loja (% do mapa): chance de reviver por lance
 const STORE_REACH = 16; // distância máxima (% do mapa) que o time anda até uma loja para reviver
 const mapFor = n => BR_MAPS[(n - 1) % BR_MAPS.length];
 const CALL_RADIUS = 9; // em % do mapa: times que caem mais perto que isso brigam logo no pouso
@@ -1018,11 +1019,8 @@ function queda(r, c) {
     for (const team of alive) { collect(team); lootBarracks(team); lootGrow(team); }
     safeDamage(); if (alive.length < 2) break;
     hearts();
-    const canSave = alive.filter(x => !x.heart && upCoins(x) >= reviveCost() && x.down.length && x.up.length);
-    const rescue = R(canSave.filter(x => x.fled).length ? canSave.filter(x => x.fled) : canSave);
-    const store = rescue && storeNear(rescue), cost = reviveCost();
-    if (rescue) rescue.fled = false;
-    if (store && Math.random() < (rescue.fledOnce ? FLEE_REVIVE : .33)) {
+    const cost = reviveCost(), canSave = () => alive.filter(x => !x.heart && upCoins(x) >= cost && x.down.length && x.up.length);
+    const revive = (rescue, store) => {
       rescue.fledOnce = false;
       const { player } = rescue.down.pop();
       const helper = R(rescue.up);
@@ -1030,7 +1028,14 @@ function queda(r, c) {
       const paid = pay(rescue, cost, helper);
       playerStats(c, rescue.t, helper).revives++;
       ev.push({ t: "revive", team: rescue.t.id, helper: helper.n, helperFictional: helper.fictional, player: player.n, playerFictional: player.fictional, store, cost, paid });
-    }
+    };
+    // colado na loja com moedas: revive quase sempre (todo time que estiver na loja, não só um por lance)
+    for (const x of canSave()) { const st = storeNear(x), at = posAt(x); if (st && Math.hypot(st.x - at.x, st.y - at.y) <= STORE_CLOSE && Math.random() < STORE_CLOSE_REVIVE) revive(x, st); }
+    // mais longe (até STORE_REACH): um time por lance anda até a loja, com chance menor
+    const far = canSave(), rescue = R(far.filter(x => x.fled).length ? far.filter(x => x.fled) : far);
+    const store = rescue && storeNear(rescue);
+    if (rescue) rescue.fled = false;
+    if (store && Math.random() < (rescue.fledOnce ? FLEE_REVIVE : .33)) revive(rescue, store);
     // Escolhe quem derruba quem entre os pares que estão perto (até KILL_RANGE).
     // O time mais fraco ainda tende a cair primeiro, e o mais forte/mais perto tende a atirar.
     const byPower = alive.slice().sort((a, b) => pw(a) - pw(b)), frailty = x => [1, .4][byPower.indexOf(x)] ?? .08;
