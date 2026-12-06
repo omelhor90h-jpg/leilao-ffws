@@ -252,7 +252,7 @@ function view(r, m) {
     };
     o.offers = r.offers.map(f => ({ id: f.id, from: f.from, to: f.to, give: find(f.from, f.gid), want: find(f.to, f.wid) })).filter(f => (f.from == m.tid || f.to == m.tid) && f.give && f.want);
   }
-  if (r.st == "champ") { const c = r.ch; o.ch = { mode: c.mode || "4v4", q: c.q, days: c.days || 1, ids: c.mode === "br" && c.si < c.S.length ? stageIds(c, c.S[c.si]) : null, plan: c.plan || null, clsT: c.clsT || null, fin: c.fin || null, finFmt: c.finFmt || null, rushPts: c.rushPts || 110, rush: c.mode === "br" && rushOn(c, c.S[Math.min(c.si, c.S.length - 1)]), auto: c.auto, speed: c.speed || 4, fmt: c.fmt, gr: c.gr, T: c.live && c.liveT ? c.liveT : c.T, hist: c.hist, last: c.last, S: c.S.map(s => s.n), si: c.si, champ: c.si >= c.S.length ? champion(r) : null, busy: c.busy, live:c.live?{...c.live,elapsed:Date.now()-c.live.start}:null, drops: c.drops || {}, rots: m.tid != null && c.rots?.[m.tid] ? { [m.tid]: c.rots[m.tid] } : {}, rotCount: Object.fromEntries(Object.entries(c.rots || {}).map(([id, l]) => [id, l?.length || 0])), /* rota: só o técnico do time vê a dele; os outros veem só quantos pontos */ ready: c.ready || {}, pick: c.pick ? { left: Math.max(0, c.pick.until - Date.now()) } : null, nextMap: c.mode === "br" && c.si < c.S.length ? mapFor(c.si + 1) : null, nextZone: c.mode === "br" && c.si < c.S.length && !c.live ? zoneFor(c) : null, nextStores: c.mode === "br" && c.si < c.S.length ? STORES[mapFor(c.si + 1)] || [] : [], nextCoins: c.mode === "br" && c.si < c.S.length ? COINS[mapFor(c.si + 1)] || [] : [], nextLoot: c.mode === "br" && c.si < c.S.length && !c.live ? groundLootFor(c, mapFor(c.si + 1)) : [], nextBarr: c.mode === "br" && c.si < c.S.length ? BARRACKS[mapFor(c.si + 1)] || [] : [], nextHearts: c.mode === "br" && c.si < c.S.length ? HEARTS[mapFor(c.si + 1)] || [] : [], draft: c.draft ? { done: !!c.draft.doneAt, order: DRAFT_ORDER, chars: CS_CHARS, list: c.draft.list.map(d => ({ a: d.a, b: d.b, step: d.step, bans: d.bans, picks: d.picks, left: Math.max(0, d.t0 + DRAFT_MS - Date.now()) })) } : null }; if (o.ch.champ != null) o.ch.mvp = mvpRanking(c); }
+  if (r.st == "champ") { const c = r.ch; o.ch = { mode: c.mode || "4v4", q: c.q, days: c.days || 1, ids: c.mode === "br" && c.si < c.S.length ? stageIds(c, c.S[c.si]) : null, plan: c.plan || null, clsT: c.clsT || null, repT: c.repT || null, repIds: c.repIds || null, rep: c.rep || 0, clsRank: c.clsRank || null, fin: c.fin || null, finFmt: c.finFmt || null, rushPts: c.rushPts || 110, rush: c.mode === "br" && rushOn(c, c.S[Math.min(c.si, c.S.length - 1)]), auto: c.auto, speed: c.speed || 4, fmt: c.fmt, gr: c.gr, T: c.live && c.liveT ? c.liveT : c.T, hist: c.hist, last: c.last, S: c.S.map(s => s.n), si: c.si, champ: c.si >= c.S.length ? champion(r) : null, busy: c.busy, live:c.live?{...c.live,elapsed:Date.now()-c.live.start}:null, drops: c.drops || {}, rots: m.tid != null && c.rots?.[m.tid] ? { [m.tid]: c.rots[m.tid] } : {}, rotCount: Object.fromEntries(Object.entries(c.rots || {}).map(([id, l]) => [id, l?.length || 0])), /* rota: só o técnico do time vê a dele; os outros veem só quantos pontos */ ready: c.ready || {}, pick: c.pick ? { left: Math.max(0, c.pick.until - Date.now()) } : null, nextMap: c.mode === "br" && c.si < c.S.length ? mapFor(c.si + 1) : null, nextZone: c.mode === "br" && c.si < c.S.length && !c.live ? zoneFor(c) : null, nextStores: c.mode === "br" && c.si < c.S.length ? STORES[mapFor(c.si + 1)] || [] : [], nextCoins: c.mode === "br" && c.si < c.S.length ? COINS[mapFor(c.si + 1)] || [] : [], nextLoot: c.mode === "br" && c.si < c.S.length && !c.live ? groundLootFor(c, mapFor(c.si + 1)) : [], nextBarr: c.mode === "br" && c.si < c.S.length ? BARRACKS[mapFor(c.si + 1)] || [] : [], nextHearts: c.mode === "br" && c.si < c.S.length ? HEARTS[mapFor(c.si + 1)] || [] : [], draft: c.draft ? { done: !!c.draft.doneAt, order: DRAFT_ORDER, chars: CS_CHARS, list: c.draft.list.map(d => ({ a: d.a, b: d.b, step: d.step, bans: d.bans, picks: d.picks, left: Math.max(0, d.t0 + DRAFT_MS - Date.now()) })) } : null }; if (o.ch.champ != null) o.ch.mvp = mvpRanking(c); }
   return o;
 }
 function chatAdd(r, entry) { r.chat = [...(r.chat || []), {...entry, time: Date.now()}].slice(-80); }
@@ -700,8 +700,11 @@ const brRank = c => Object.keys(c.T).map(Number).sort((x, y) => c.T[y].p - c.T[x
 // Classificatória: no máximo 12 times por queda. Até 12 times: todos jogam todas. 13 a 18: rodízio sorteado, folgam os que passam de 12
 // em cada rodada (FFWS BR: 14 times, 2 folgam por rodada). 19 a 24: 4 grupos sorteados que se enfrentam em pares (AxB, CxD, AxC...), como no Mundial.
 const FINAL_N = 12, PAIRS = [[0, 1], [2, 3], [0, 2], [1, 3], [0, 3], [1, 2]];
-function clsPlan(ids, D) {
-  const N = ids.length, o = sh(ids.slice());
+// sorteio dos grupos como na LAFF: 2 potes (metade mais forte e o resto), cada pote sorteado e distribuído em ordem cíclica A→B→C→D
+const teamPow = t => { const v = (t.p || []).map(p => p.r || 0); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : 0; };
+function potDraw(teams) { const o = teams.slice().sort((a, b) => teamPow(b) - teamPow(a)).map(t => t.id), h = Math.ceil(o.length / 2); return [...sh(o.slice(0, h)), ...sh(o.slice(h))]; }
+function clsPlan(teams, D) {
+  const ids = teams.map(t => t.id), N = ids.length, o = N > 18 ? potDraw(teams) : sh(ids.slice());
   if (N <= FINAL_N) return { kind: "all", rounds: Array.from({ length: D }, () => ids.slice()) };
   if (N <= 18) { const R = N - FINAL_N, rest = Array.from({ length: D }, (_, d) => Array.from({ length: R }, (_, j) => o[(d * R + j) % N])); return { kind: "rest", order: o, rest, rounds: rest.map(x => ids.filter(i => !x.includes(i))) }; }
   const groups = [[], [], [], []]; o.forEach((id, i) => groups[i % 4].push(id)); groups.forEach(g => g.sort((a, b) => a - b));
@@ -710,20 +713,26 @@ function clsPlan(ids, D) {
 }
 const newT = () => ({ p: 0, place: 0, k: 0, w: 0, act: 0 });
 // times da queda: classificatória (s.ids) ou os 12 finalistas (antes de a final começar, os 12 primeiros da tabela)
-const stageIds = (c, s) => !s ? null : s.final ? c.fin || brRank(c).slice(0, FINAL_N) : s.ids || null;
+const REP_DIRECT = 6, REP_N = 12, REP_Q = 6; // LAFF: 6 primeiros direto na final; 7º a 18º vão para a repescagem (6 quedas, zera), que manda mais 6
+const stageIds = (c, s) => !s ? null : s.final ? c.fin || brRank(c).slice(0, FINAL_N) : s.rep ? c.repIds || brRank(c).slice(REP_DIRECT, REP_DIRECT + REP_N) : s.ids || null;
 const rushOn = (c, s) => c.fmt == "cr" || !!s?.rush;
 // começo da final: os 12 primeiros da classificatória vão para a final, que começa do zero
 function prepStage(c) {
-  const s = c.S[c.si]; if (!s?.final || c.fin) return;
-  c.clsRank = brRank(c); c.fin = c.clsRank.slice(0, FINAL_N); c.clsT = c.T; c.T = {}; c.fin.forEach(id => c.T[id] = newT());
+  const s = c.S[c.si], fresh = ids => { const T = {}; ids.forEach(id => T[id] = newT()); return T; };
+  if (s?.rep && !c.repIds) { c.clsRank = brRank(c); c.clsT = c.T; c.repIds = c.clsRank.slice(REP_DIRECT, REP_DIRECT + REP_N); c.T = fresh(c.repIds); return; } // repescagem começa do zero
+  if (!s?.final || c.fin) return;
+  if (c.repIds) { c.repT = c.T; c.repRank = brRank(c); c.fin = [...c.clsRank.slice(0, REP_DIRECT), ...c.repRank.slice(0, FINAL_N - REP_DIRECT)]; }
+  else { c.clsRank = brRank(c); c.clsT = c.T; c.fin = c.clsRank.slice(0, FINAL_N); }
+  c.T = fresh(c.fin);
 }
-function mkBR(r, fmt, q, days = 1, fin = "wb") { // "pc" = pontos corridos (days dias de q quedas) | "cr" = Champion Rush (quedas infinitas) | "cf" = classificatória + final
+function mkBR(r, fmt, q, days = 1, fin = "wb", cls = "top12") { // "pc" = pontos corridos (days dias de q quedas) | "cr" = Champion Rush (quedas infinitas) | "cf" = classificatória + final
   const c = { mode: "br", fmt, q, mvp: new Map(), si: 0, hist: [], last: null, gr: [], T: {}, busy: 0, win: null, S: [] };
   r.teams.forEach(t => c.T[t.id] = newT());
   if (fmt == "cf") {
-    const plan = clsPlan(r.teams.map(t => t.id), days); c.plan = { kind: plan.kind, order: plan.order, rest: plan.rest, groups: plan.groups, pairs: plan.pairs };
+    const plan = clsPlan(r.teams, days); c.plan = { kind: plan.kind, order: plan.order, rest: plan.rest, groups: plan.groups, pairs: plan.pairs };
     plan.rounds.forEach((ids, i) => { for (let k = 1; k <= q; k++) c.S.push({ n: `Dia ${i + 1} · Classificatória · Queda ${k}`, day: i + 1, ids }); });
     let d = days + 1; c.fin = null; c.finFmt = fin;
+    if (cls == "rep" && r.teams.length > FINAL_N) { c.rep = 1; for (let k = 1; k <= REP_Q; k++) c.S.push({ n: `Dia ${d} · Repescagem · Queda ${k}`, day: d, rep: 1 }); d++; } // LAFF
     if (fin == "wb") { for (let k = 1; k <= 6; k++) c.S.push({ n: `Dia ${d} · Final · Queda ${k}`, day: d, final: 1 }); d++; c.rushPts = 160; } // FFWS BR: sábado 6 quedas, domingo Champion Rush (160 pontos)
     if (fin == "pc") for (let k = 1; k <= q; k++) c.S.push({ n: `Dia ${d} · Final · Queda ${k}`, day: d, final: 1 });
     else { c.S.push({ n: `Dia ${d} · Final · Champion Rush · Queda 1`, day: d, final: 1, rush: 1 }); c.rushPts ||= 80; } // Mundial: Champion Rush direto (80 pontos)
@@ -1334,6 +1343,7 @@ function runPlay(r) {
   const snap = c.mode == "br" ? structuredClone({ T: c.T, mvp: c.mvp, win: c.win, S: c.S, nextZone: c.nextZone, nextLoot: c.nextLoot, drops: c.drops, rots: c.rots, ready: c.ready }) : null;
   const seed = Math.floor(Math.random() * 2 ** 31), want = { barr: {}, radio: {} };
   const s = c.S[c.si], br = c.mode == "br";
+  const lineup = br ? r.teams.map(t => t.p.slice()) : null; // escalação desta queda: trocar jogador no meio dela só vale na próxima
   let result = br ? quedaSeeded(r, c, seed, want) : { ev: [] };
   const ev = result.ev, cs = [];
   const drafted = c.drafted || {}; c.drafted = null;
@@ -1374,7 +1384,8 @@ function runPlay(r) {
       (want.radio[tid] ||= []).push({ at, ph });
     } else return false;
     Object.assign(c, structuredClone(snap));
-    result = quedaSeeded(r, c, seed, want);
+    const now = r.teams.map(t => t.p); r.teams.forEach((t, i) => { t.p = lineup[i] || t.p; });
+    try { result = quedaSeeded(r, c, seed, want); } finally { r.teams.forEach((t, i) => { t.p = now[i]; }); }
     Object.assign(live, { ev: result.ev, w: slowW(result.ev), lootUps: result.lootUps, pickups: result.pickups, lootPicks: result.lootPicks, barrPicks: result.barrPicks, holds: result.holds, engPairs: result.engPairs, radioPicks: result.radioPicks, rotCuts: result.rotCuts });
     clearTimeout(c.liveTimer); c.liveTimer = setTimeout(finish, Math.max(0, liveUnits(live) * live.ms + 3000 - (Date.now() - live.start)));
     if (kind === "barr") return result.barrPicks.some(([k, t, j]) => t === tid && j === o && k >= at);
@@ -1680,6 +1691,8 @@ io.on("connection", s => {
     if (Number.isInteger(+o.days) && +o.days >= 1 && +o.days <= 14) r.cfg.days = +o.days; // rodadas (dias)
     if (Number.isInteger(+o.q) && +o.q >= 1 && +o.q <= 24) r.cfg.q = +o.q; // quedas por dia
     if (FINS.includes(o.fin)) r.cfg.fin = o.fin; // tipo da final da Classificatória + Final
+    if (o.cls === "top12" || o.cls === "rep") r.cfg.cls = o.cls; // top 12 direto ou top 6 + repescagem (LAFF)
+    if (o.fmt === "cf" && r.cfg.theme === "laff") Object.assign(r.cfg, { days: 6, q: 6, fin: "wb", cls: "rep", total: Math.max(r.cfg.total, Math.min(24, cap(dat(r), "cf"))) }); // regulamento LAFF: 24 times, 4 grupos, 6 dias de 6 quedas, repescagem, final 6 quedas + Rush 160
     if (o.hideOver != null) r.cfg.hideOver = !!o.hideOver;
     if (o.open != null) r.cfg.open = !!o.open;
     if (typeof o.theme === "string" && Object.hasOwn(DATA, o.theme) && o.theme != r.cfg.theme && participants(r).length <= cap(DATA[o.theme], r.cfg.fmt)) { r.cfg.theme = o.theme; r.cfg.total = Math.min(r.cfg.total,cap(dat(r), r.cfg.fmt)); participants(r).forEach(m => { m.logo = null; }); participants(r).forEach(m => { m.logo = freeLogo(r, m); }); }
@@ -1796,7 +1809,7 @@ io.on("connection", s => {
     const { mode, fmt } = r.cfg, q = r.cfg.q || 6, D = mode == "br" && fmt == "cr" ? 1 : r.cfg.days || 1; // formato, dias e quedas vêm do lobby
     const ok = FMTS[mode]?.includes(fmt) && N >= (fmt == "misto" ? 4 : 2);
     if (!ok || (mode !== "br" && r.teams.some(t=>t.p.length!==5 || !t.c || !t.a))) return s.emit("err", "format");
-    r.ch = mode == "br" ? mkBR(r, fmt, q, D, r.cfg.fin) : mkChamp(r, fmt, Math.min(10, D)); r.st = "champ"; push(r);
+    r.ch = mode == "br" ? mkBR(r, fmt, q, D, r.cfg.fin, r.cfg.cls) : mkChamp(r, fmt, Math.min(10, D)); r.st = "champ"; push(r);
   });
   s.on("play", () => { const r = host(); if (r && r.st == "champ") play(r); });
   s.on("speed", v => { const r = host(); if (r && setSpeed(r, v)) push(r); }); // anfitrião muda a velocidade do mapa
