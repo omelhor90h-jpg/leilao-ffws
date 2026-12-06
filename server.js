@@ -1253,6 +1253,7 @@ const GAS_SLOW = 0; // no gás o time anda normal (sai do gás sem ficar mais le
 const GAS_EXP = 1.5; // e é 50% mais fácil de ser derrubado
 const REVIVE_FALL = 2; // lances que o revivido na loja passa caindo (sem atirar nem levar tiro)
 const GERA = "Gera Raio", GERA_COST = 7, GERA_STOCK = 5, GERA_R = 5, GERA_DMG = 30, GERA_LANCES = 9, GERA_RANGE = 7, GERA_THROW = 20; // área maior; 9 lances ≈ 30 s de jogo (7,5 s na tela em 4x); o técnico mira até GERA_THROW % do mapa
+const FRESH_REV_EXP = 1.8; // revivido acabou de pousar (1º lance no chão): mais fácil de derrubar
 const AHEAD_BONUS = .2; // time que já está dentro da próxima safe (jogou adiantado): +20% no tiro e menos exposto
 const RADIO_COST = 2, RADIO_BONUS = .2, RADIO_MAX = 2; // rádio: 2 moedas, mostra a safe depois da próxima e deixa o time 20% mais forte no tiro até o fim da queda (soma: 2 rádios = 40%); compra a qualquer momento, até 2 por queda
 function dropsFor(r, c) {
@@ -1628,6 +1629,8 @@ function queda(r, c, want = {}) {
     let roll = Math.random() * weights.reduce((a, b) => a + b, 0);
     return list.find((_, i) => (roll -= weights[i]) < 0) || list[0];
   }
+  const isFresh = (team, p) => team.fresh?.has(p) && ev.length - team.fresh.get(p) <= 1;
+  const hasFresh = team => team.up.some(p => isFresh(team, p));
   function peekVictim(victim, d, vCov) {
     const far = d != null && d >= 4, list = victim.up;
     const weights = list.map(p => {
@@ -1636,7 +1639,8 @@ function queda(r, c, want = {}) {
       const covW = rl === "SNIPER" && vCov > .2 ? .8 : 1;
       const c9W = c9 ? (0.85 + Math.min(.5, (c9.ff || 0) * .8)) * Math.max(.75, 1 - (c9.gloo || 0) * .025) : 1;
       const lowHpW = (victim.hp?.get(p) ?? 200) < 110 ? 1.35 : 1;
-      return roleW * covW * c9W * lowHpW;
+      const freshW = isFresh(victim, p) ? 4 : 1; // revivido nos primeiros instantes é o alvo mais fácil
+      return roleW * covW * c9W * lowHpW * freshW;
     });
     let roll = Math.random() * weights.reduce((a, b) => a + b, 0);
     const idx = list.findIndex((_, i) => (roll -= weights[i]) < 0);
@@ -1839,7 +1843,7 @@ function queda(r, c, want = {}) {
     for (const team of alive) if (team.falling?.length) { // revividos na loja pousando: agora podem atirar e levar tiro
       const land = team.falling.filter(x => x.at <= ev.length); if (!land.length) continue;
       team.falling = team.falling.filter(x => x.at > ev.length);
-      for (const { player } of land) { team.hp.set(player, 200); team.up.push(player); }
+      for (const { player } of land) { team.hp.set(player, 200); team.up.push(player); (team.fresh ||= new Map()).set(player, ev.length); }
     }
     liveOrders(); rotCheck();
     const ev0 = ev.length; let engaged = [];
@@ -1940,7 +1944,7 @@ function queda(r, c, want = {}) {
     const aheadW = p => (ahead.has(p.a) ? 1 + AHEAD_BONUS : 1) * (ahead.has(p.v) ? 1 - AHEAD_BONUS * .7 : 1);
     const gasZc = zoneAt(zone, zoneP()), gasR = zoneR(), inGas = new Set(zoneP() >= .2 ? alive.filter(x => { const p = posAt(x); return Math.hypot(p.x - gasZc.x, p.y - gasZc.y) > gasR; }) : []);
     const cov = new Map(alive.map(x => { const p = posAt(x); return [x, Math.max(coverAt(map, p), houseNear(map, p, 2) ? .5 : 0)]; }));
-    const weight = p => p.d > KILL_RANGE ? 0 : frailty(p.v) * (p.v.heart ? 1.3 : 1) * (1 - COVER * cov.get(p.v)) * pw(p.a) * p.a.up.length * Math.exp(-p.d / FIGHT_RANGE) * STYLE_ATK[styleOf(p.a.t, theme)] * STYLE_EXP[styleOf(p.v.t, theme)] * (inGas.has(p.v) ? GAS_EXP : 1) * (1 + RADIO_BONUS * (p.a.radio || 0)) * aheadW(p);
+    const weight = p => p.d > KILL_RANGE ? 0 : frailty(p.v) * (p.v.heart ? 1.3 : 1) * (1 - COVER * cov.get(p.v)) * pw(p.a) * p.a.up.length * Math.exp(-p.d / FIGHT_RANGE) * STYLE_ATK[styleOf(p.a.t, theme)] * STYLE_EXP[styleOf(p.v.t, theme)] * (inGas.has(p.v) ? GAS_EXP : 1) * (1 + RADIO_BONUS * (p.a.radio || 0)) * aheadW(p) * (hasFresh(p.v) ? FRESH_REV_EXP : 1);
     // dois times muito perto sempre trocam tiro: se houver algum par assim, a próxima derrubada sai dele
     // quem está sozinho pode fugir desta troca (não cai agora) e ganha chance maior de salvar na loja
     // Regra de colisão: quando duas equipes trombam (<= effForceRange), elas param e trocam tiro!
@@ -1971,7 +1975,7 @@ function queda(r, c, want = {}) {
     const smartW = p => {
       if (p.d > KILL_RANGE) return 0;
       const base = pointBlank.length
-        ? (p.v.heart ? 1.3 : 1) * (1 - COVER * cov.get(p.v)) * (pw(p.a) / Math.max(20, pw(p.v))) * p.a.up.length * Math.exp(-p.d / 1.4) * STYLE_ATK[styleOf(p.a.t, theme)] * STYLE_EXP[styleOf(p.v.t, theme)] * (inGas.has(p.v) ? GAS_EXP : 1) * (1 + RADIO_BONUS * (p.a.radio || 0)) * aheadW(p)
+        ? (p.v.heart ? 1.3 : 1) * (1 - COVER * cov.get(p.v)) * (pw(p.a) / Math.max(20, pw(p.v))) * p.a.up.length * Math.exp(-p.d / 1.4) * STYLE_ATK[styleOf(p.a.t, theme)] * STYLE_EXP[styleOf(p.v.t, theme)] * (inGas.has(p.v) ? GAS_EXP : 1) * (1 + RADIO_BONUS * (p.a.radio || 0)) * aheadW(p) * (hasFresh(p.v) ? FRESH_REV_EXP : 1)
         : weight(p) * (close.length ? Math.exp(-p.d / 1.6) * 8 : 1);
       if (!base) return 0;
       const finishW = p.v.up.length === 1 ? 5.5 : p.v.up.length === 2 ? 3.2 : p.v.up.length === 3 ? 1.7 : 1;
