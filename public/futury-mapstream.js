@@ -976,7 +976,7 @@
     const fol = follow == null || ended ? [] : [...pos].filter(([k]) => k.startsWith(follow + "|") && players.get(k)?.st !== "dead").map(([, p]) => p);
     if (fol.length) {
       const xs = fol.map(p => p.x), ys = fol.map(p => p.y);
-      want = clamp(70 / Math.max(26, Math.max(...xs) - Math.min(...xs) + 10, Math.max(...ys) - Math.min(...ys) + 10), 1, 2.4);
+      want = clamp(70 / Math.max(26, Math.max(...xs) - Math.min(...xs) + 10, Math.max(...ys) - Math.min(...ys) + 10), 1, 1.6); // zoom máximo menor: a imagem do mapa tem 1000 px e borrava ao aproximar demais
       cx = (Math.min(...xs) + Math.max(...xs)) / 2; cy = (Math.min(...ys) + Math.max(...ys)) / 2;
     }
     const cam = view.cam = view.cam && !ended ? view.cam : { zs: want, cx, cy }, ease = .12;
