@@ -1084,7 +1084,7 @@
         ctx.beginPath(); ctx.arc(gSx, gSy, rad, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(239,68,68,${.28 + .1 * pulse})`; ctx.fill();
         ctx.strokeStyle = "#ef4444"; ctx.lineWidth = 2; ctx.stroke();
-        geraTag = { x: gSx, y: gSy - rad - 4, text: "⚡ " + t_("RAIO DE {0}", String(byId(s, gt)?.name || "").toUpperCase()) };
+        geraTag = { x: gSx, y: gSy - rad - 4, text: "⚡ " + t_("RAIO DE {0}", String(byId(s, gt)?.logo || byId(s, gt)?.name || "").toUpperCase()) };
       }
       if (geraTag && !view.geraTag) {
         view.geraTag = document.createElement("div");
