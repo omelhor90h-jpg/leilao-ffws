@@ -505,7 +505,7 @@
 
     const chosen = teams.filter(t => drops[t.id]).length;
     const rc = t => (c.rotCount || {})[t.id] ?? rots[t.id]?.length ?? 0, rotated = teams.filter(t => rc(t)).length, ready = c.ready || {}, myRot = rots[s.me] || [];
-    setHTML(view.side, "side", `<div class="ms-side-top"><span class="k">${esc(t_("PRÓXIMA QUEDA"))}</span>${c.pick ? `<span class="v pick-clock">${Math.ceil(left / 1000)}s</span>` : ""}</div><span class="v">${esc(MAP_LABEL[c.nextMap] || c.nextMap)}</span><div class="meta-pills"><span class="meta-pill">📍 ${chosen}/${teams.length}</span><span class="meta-pill">🧭 ${rotated}/${teams.length}</span>${myDrop ? `<span class="meta-pill">💰 ${esc(t_(LOOT_NAMES[lootLevel(c.nextStores, myDrop)]))}</span>` : ""}</div><small>🎒 ${esc(t_("Mochilas equipam armas melhores conforme o estilo e estatísticas de cada jogador."))}</small><small>💰 ${esc(t_("Cidades (perto de 🛒) dão loot melhor. 🪙 +2 por jogador no time."))}</small>`);
+    setHTML(view.side, "side", `<div class="ms-side-top"><span class="k">${esc(t_("PRÓXIMA QUEDA"))}</span>${c.pick ? `<span class="v pick-clock">${Math.ceil(left / 1000)}s</span>` : ""}</div><span class="v">${esc(MAP_LABEL[c.nextMap] || c.nextMap)}</span><div class="meta-pills"><span class="meta-pill">📍 ${chosen}/${teams.length}</span><span class="meta-pill">🧭 ${rotated}/${teams.length}</span>${myDrop ? `<span class="meta-pill">💰 ${esc(t_(LOOT_NAMES[lootLevel(c.nextStores, myDrop)]))}</span>` : ""}</div><small>🔫 ${esc(t_("Armas: nas calls (cidades com loja) e achadas pelo caminho no mapa."))}</small><small>💰 ${esc(t_("Cidades (perto de 🛒) dão loot melhor. 🪙 +2 por jogador no time."))}</small>`);
     setHTML(view.teams, "teams", `<div class="hd"><span>${esc(t_("Equipes"))}</span><span>${teams.length}</span></div>` + teams.map(t =>
       `<div class="ms-team" style="--c:${color(t.id)}"><div class="top"><span class="lg">${logo(t)}</span><span class="nm">${esc(t.name)}</span>${lootTag(lootLevel(c.nextStores, drops[t.id]))}<span class="ct">${drops[t.id] ? (hot.has(t.id) ? "⚔️" : "📍") : "—"}${rc(t) ? "🧭" + rc(t) : ""}${ready[t.id] ? " ✅" : ""}</span></div></div>`).join(""));
 
@@ -618,9 +618,9 @@
         const k = P(e.kt, e.kp); if (k) k.kills++;
         if (k && k.st === "alive") { k.hp = Math.max(1, k.hp - (12 + r % 70)); k.hit = i; }
       } else if (e.t === "revive") {
-        const p = P(e.team, e.player); if (p) { p.st = "alive"; p.hp = 50 + r % 60; p.hit = i; }
+        const p = P(e.team, e.player); if (p) { p.st = "alive"; p.hp = 200; p.hit = i; } // revivido volta com a vida cheia (igual ao servidor)
       } else if (e.t === "hr") {
-        (e.players || []).forEach((n, j) => { const p = P(e.team, n); if (p) { p.st = "alive"; p.hp = 60 + (r + j * 37) % 60; p.hit = i; } });
+        (e.players || []).forEach((n, j) => { const p = P(e.team, n); if (p) { p.st = "alive"; p.hp = 200; p.hit = i; } });
       } else if (e.t === "out") {
         for (const p of players.values()) if (p.team === e.team) { p.st = "dead"; p.hp = 0; }
       } else if (e.t === "call") e.teams.forEach(id => callTeams.add(id));

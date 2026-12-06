@@ -299,7 +299,7 @@ function view(r, m) {
     };
     o.offers = r.offers.map(f => ({ id: f.id, from: f.from, to: f.to, give: find(f.from, f.gid), want: find(f.to, f.wid) })).filter(f => (f.from == m.tid || f.to == m.tid) && f.give && f.want);
   }
-  if (r.st == "champ") { const c = r.ch; const nextMap = c.mode === "br" && c.si < c.S.length ? mapFor(c.si + 1) : null; const nextLoot = nextMap && !c.live ? groundLootFor(c, nextMap) : []; o.ch = { mode: c.mode || "4v4", q: c.q, days: c.days || 1, ids: c.mode === "br" && c.si < c.S.length ? stageIds(c, c.S[c.si]) : null, plan: c.plan || null, clsT: c.clsT || null, rep: c.rep || 0, clsRank: c.clsRank || null, ph: c.ph || null, tabs: c.tabs || null, phs: c.cls ? [{ key: "cls", name: "Classificatória", info: PHASES[c.cls].info }, ...PHASES[c.cls].list.map(p => ({ key: p.key, name: p.name, info: p.info })), { key: "final", name: "Final" }] : null, phIds: c.cls ? Object.fromEntries([...PHASES[c.cls].list.map(p => p.key), "final"].map(k => [k, c.phIds[k] || phaseIds(c, k, c.ranks)])) : null, cuts: c.cls && c.ph !== "final" ? phaseCuts(c) : null, fin: c.fin || null, finFmt: c.finFmt || null, rushPts: c.rushPts || 110, rush: c.mode === "br" && rushOn(c, c.S[Math.min(c.si, c.S.length - 1)]), auto: c.auto, speed: c.speed || 4, fmt: c.fmt, gr: c.gr, T: c.live && c.liveT ? c.liveT : c.T, hist: c.hist, last: c.last, S: c.S.map(s => s.n), si: c.si, champ: c.si >= c.S.length ? champion(r) : null, busy: c.busy, live:c.live?{...c.live,elapsed:Date.now()-c.live.start}:null, drops: c.drops || {}, rots: m.tid != null && c.rots?.[m.tid] ? { [m.tid]: c.rots[m.tid] } : {}, preRadio: !!(m.tid != null && c.preRadio?.[m.tid]), rotCount: Object.fromEntries(Object.entries(c.rots || {}).map(([id, l]) => [id, l?.length || 0])), /* rota: só o técnico do time vê a dele; os outros veem só quantos pontos */ ready: c.ready || {}, pick: c.pick ? { left: Math.max(0, c.pick.until - Date.now()) } : null, nextMap, nextZone: nextMap && !c.live ? zoneFor(c) : null, nextStores: nextMap ? STORES[nextMap] || [] : [], nextCoins: nextMap ? COINS[nextMap] || [] : [], nextLoot, lootWeaponStats: nextLoot.length ? lootWeaponStatsFor(nextLoot, r.cfg.theme) : undefined, nextBarr: nextMap ? BARRACKS[nextMap] || [] : [], nextHearts: nextMap ? HEARTS[nextMap] || [] : [], draft: c.draft ? { done: !!c.draft.doneAt, order: DRAFT_ORDER, chars: CS_CHARS, list: c.draft.list.map(d => ({ a: d.a, b: d.b, step: d.step, bans: d.bans, picks: d.picks, left: Math.max(0, d.t0 + DRAFT_MS - Date.now()) })) } : null, myPlayers: m.tid != null && m.tid >= 0 ? teamPlayersView(r, c, m.tid) : null }; if (o.ch.champ != null || c.mode === "br") o.ch.mvp = mvpRanking(c); o.ch.autoDay = c.autoDay ?? null; }
+  if (r.st == "champ") { const c = r.ch; const nextMap = c.mode === "br" && c.si < c.S.length ? mapFor(c.si + 1) : null; const nextLoot = nextMap && !c.live ? groundLootFor(c, nextMap) : []; o.ch = { mode: c.mode || "4v4", q: c.q, days: c.days || 1, ids: c.mode === "br" && c.si < c.S.length ? stageIds(c, c.S[c.si]) : null, plan: c.plan || null, clsT: c.clsT || null, rep: c.rep || 0, clsRank: c.clsRank || null, ph: c.ph || null, tabs: c.tabs || null, phs: c.cls ? [{ key: "cls", name: "Classificatória", info: PHASES[c.cls].info }, ...PHASES[c.cls].list.map(p => ({ key: p.key, name: p.name, info: p.info })), { key: "final", name: "Final" }] : null, phIds: c.cls ? Object.fromEntries([...PHASES[c.cls].list.map(p => p.key), "final"].map(k => [k, c.phIds[k] || phaseIds(c, k, c.ranks)])) : null, cuts: c.cls && c.ph !== "final" ? phaseCuts(c) : null, fin: c.fin || null, finFmt: c.finFmt || null, rushPts: c.rushPts || 110, rush: c.mode === "br" && rushOn(c, c.S[Math.min(c.si, c.S.length - 1)]), auto: c.auto, speed: c.speed || 4, fmt: c.fmt, gr: c.gr, T: c.live && c.liveT ? c.liveT : c.T, hist: c.hist, last: c.last, S: c.S.map(s => s.n), si: c.si, champ: c.si >= c.S.length ? champion(r) : null, busy: c.busy, live:c.live?{...c.live,elapsed:Date.now()-c.live.start}:null, drops: c.drops || {}, rots: m.tid != null && c.rots?.[m.tid] ? { [m.tid]: c.rots[m.tid] } : {}, preRadio: !!(m.tid != null && c.preRadio?.[m.tid]), rotCount: Object.fromEntries(Object.entries(c.rots || {}).map(([id, l]) => [id, l?.length || 0])), /* rota: só o técnico do time vê a dele; os outros veem só quantos pontos */ ready: c.ready || {}, pick: c.pick ? { left: Math.max(0, c.pick.until - Date.now()) } : null, nextMap, nextZone: nextMap && !c.live ? zoneFor(c) : null, nextStores: nextMap ? STORES[nextMap] || [] : [], nextCoins: nextMap ? COINS[nextMap] || [] : [], nextLoot, lootWeaponStats: nextLoot.length ? lootWeaponStatsFor(nextLoot, r.cfg.theme) : undefined, nextBarr: nextMap ? BARRACKS[nextMap] || [] : [], nextHearts: nextMap ? HEARTS[nextMap] || [] : [], draft: c.draft ? { done: !!c.draft.doneAt, order: DRAFT_ORDER, chars: CS_CHARS, list: c.draft.list.map(d => ({ a: d.a, b: d.b, step: d.step, bans: d.bans, picks: d.picks, left: Math.max(0, d.t0 + DRAFT_MS - Date.now()) })) } : null, myPlayers: m.tid != null && m.tid >= 0 ? teamPlayersView(r, c, m.tid) : null }; if (o.ch.champ != null || c.mode === "br") o.ch.mvp = mvpRanking(c); o.ch.autoDay = c.autoDay ?? null; o.ch.curDay = c.S[c.si]?.day ?? null; }
   return o;
 }
 function chatAdd(r, entry) { r.chat = [...(r.chat || []), {...entry, time: Date.now()}].slice(-80); }
@@ -1229,7 +1229,7 @@ const GAS_HP_DMG = [0, 8, 18, 34, 58, 85, 110]; // dano real de HP por lance for
 const GAS_STACK = 3; // o gás acumula quando o time insiste em ficar fora da safe
 const FLEE_REVIVE = .7;  // chance de revive de quem fugiu (o normal é .33), se tiver loja perto e 4 moedas
 const FIGHT_RANGE = 6.2; // % do mapa: quanto maior, mais longe os times brigam
-const KILL_RANGE = 13.5; // % do mapa: alcance realista (snipers/rifles trocam tiro na rotação até ~135m)
+const KILL_RANGE = 8; // % do mapa: alcance de abate (~80m); de mais longe não mata (era 13,5)
 const TRAVEL_END = .55; // ...e chegam na safe com 55% da queda (mapa usa a mesma conta)
 const LOOT_PHASE = .08; // começo da queda em que os times ficam lootando onde caíram (mapa usa a mesma conta)
 // Loot: cair dentro de uma cidade (perto da loja dela) deixa o time mais forte na queda.
@@ -1249,7 +1249,7 @@ const PICK_MS = SANDBOX_MODE ? 120000 : 30000; // tempo para escolher queda e ro
 const MAX_ROT = 10;     // pontos de rotação por time
 // Gera Raio: item da loja, 7 moedas, 1 por time; em cada queda só os 5 primeiros times que comprarem levam; só um raio por vez no mapa. O time guarda e joga numa troca
 // ou no fim da partida: abre uma área (GERA_R, % do mapa) que tira GERA_DMG de vida (fixo) a cada toque em quem estiver dentro, por GERA_LANCES lances.
-const GAS_SLOW = .35; // no gás o time anda 35% mais devagar
+const GAS_SLOW = 0; // no gás o time anda normal (sai do gás sem ficar mais lento)
 const GAS_EXP = 1.5; // e é 50% mais fácil de ser derrubado
 const REVIVE_FALL = 2; // lances que o revivido na loja passa caindo (sem atirar nem levar tiro)
 const GERA = "Gera Raio", GERA_COST = 7, GERA_STOCK = 5, GERA_R = 5, GERA_DMG = 30, GERA_LANCES = 9, GERA_RANGE = 7, GERA_THROW = 20; // área maior; 9 lances ≈ 30 s de jogo (7,5 s na tela em 4x); o técnico mira até GERA_THROW % do mapa
@@ -1314,7 +1314,8 @@ function zoneFor(c) {
 }
 // Loot no chão: a cada queda, GROUND_LOOT caixas sorteadas perto das moedas do mapa (lugar que é chão, não água).
 // O time pega as que entram na bolinha dele (mesmo raio das moedas) e cada uma sobe +1 o nível de loot.
-const GROUND_LOOT = 22;
+const GROUND_LOOT = 0; // sem mochilas no chão: as armas vêm das calls e de achados pelo caminho (MAP_FIND)
+const MAP_FIND = .2; // chance por lance andando de o time achar arma pelo mapa
 function groundLootFor(c, map) {
   if (c.nextLoot?.map === map) return c.nextLoot.spots;
   const base = COINS[map] || [], spots = [];
@@ -1595,8 +1596,8 @@ function queda(r, c, want = {}) {
     let lv = team.loot;
     for (const st of stores) if (!team.seen.has(String(st)) && Math.hypot(st[0] - at.x, st[1] - at.y) <= LOOT_RINGS[2]) {
       team.seen.add(String(st)); lv++;
-      const targetPl = team.up.filter(p => canPick(weapons.get(p))).sort((a, b) => (weapons.get(a)?.tier || 1) - (weapons.get(b)?.tier || 1))[0];
-      if (targetPl && weapons.get(targetPl)) upgradePlayerWeapon(targetPl, weapons.get(targetPl), theme, "city");
+      const given = chooseFromBackpack({ up: team.up, down: [] }, rollBagWeapons(), weapons, theme); // call: arma para quem ainda pode pegar
+      if (given.length) lootPicks.push([ev.length, team.t.id, -4, given]);
     }
     team.lootPh = ph;
     lv = Math.min(LOOT_MAX, lv);
@@ -1982,7 +1983,7 @@ function queda(r, c, want = {}) {
     };
     let pick = pickPair(pairs);
     if (!pick) {
-      if (alive.some(x => travel(x) < 1)) { ev.push({ t: "move" }); continue; } // ninguém perto: os times andam (sem tiro de longe)
+      if (alive.some(x => travel(x) < 1) || ev.length < expected * 2.2) { ev.push({ t: "move" }); continue; } // ninguém perto: os times andam (sem tiro de longe); a safe fecha e junta todo mundo
       const near = pairs.reduce((m, p) => p.d < m.d ? p : m); pick = pw(near.v) <= pw(near.a) ? near : { v: near.a, a: near.v, d: near.d };
     }
     const resolveFight = fp => {
@@ -2058,8 +2059,13 @@ function queda(r, c, want = {}) {
         if (h && h[1] === ev0) h[1] = ev0 + step; else holds.push([ev0, ev0 + step, x.t.id]);
       }
     }
+    for (const x of alive) { // arma achada pelo caminho
+      if (x.heart || !x.up.length || travel(x) >= 1 || engaged.some(q => q.a === x || q.v === x) || Math.random() >= MAP_FIND) continue;
+      const given = chooseFromBackpack({ up: x.up, down: [] }, rollBagWeapons().slice(0, 1), weapons, theme);
+      if (given.length) lootPicks.push([ev.length, x.t.id, -3, given]);
+    }
     // no gás o time anda mais devagar (GAS_SLOW do lance parado): fica igual no mapa porque vira um "hold" curto
-    if (zoneP() >= .2 && ev.length > ev0) {
+    if (GAS_SLOW && zoneP() >= .2 && ev.length > ev0) {
       const zc = zoneAt(zone, zoneP()), zr = zoneR();
       for (const x of alive) {
         if (x.heart || !x.up.length || engaged.some(q => q.a === x || q.v === x)) continue; // trocando tiro já está parado
