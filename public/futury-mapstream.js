@@ -1147,7 +1147,7 @@
       const myOut = live.ev.slice(0, due).some(e => e.t === "out" && e.team === s.me);
       const meOn = s.me >= 0 && !s.spectator && !ended && !myOut && teams.some(t => t.id === s.me);
       if (meOn) {
-        const radioP = r => phaseEnd(Math.min(7, safePhase(r[0] / exp) + 2));
+        const radioP = r => phaseEnd(Math.min(7, safePhase(r[0] / exp) + 1)); // rádio mostra só a próxima safe
         const radio = (live.radioPicks || []).filter(r => r[1] === s.me && r[0] <= due && zp < radioP(r)).pop();
         if (radio) {
           const np = radioP(radio), nc = zoneAt(z, np), nd = zoneDiameter(np, z.d);
@@ -1220,7 +1220,7 @@
       const geraBtn = geraUsed ? `<button type="button" disabled>⚡ ${esc(t_("Raio usado"))}</button>`
         : geraMine ? `<button type="button" data-live="geraUse" ${geraBusy ? "disabled" : ""} title="${esc(t_(geraBusy ? "Já tem um raio no mapa: espere ele acabar" : "Clique aqui e depois no mapa onde o raio vai cair: a área dá dano em quem ficar dentro"))}">⚡ ${esc(t_(geraAim ? "Cancelar mira" : "Usar Gera Raio"))} <kbd>G</kbd></button>`
         : `<button type="button" data-live="gera" ${geraLeft <= 0 || coins < GERA_COST ? "disabled" : ""} title="${esc(t_("Só os 5 primeiros times da queda conseguem comprar. Depois, você escolhe a hora de jogar."))}">⚡ ${esc(t_("Gera Raio"))} (${GERA_COST}🪙) ${geraLeft > 0 ? esc(t_("restam {0}", geraLeft)) : esc(t_("esgotado"))} <kbd>G</kbd></button>`;
-      setHTML(view.help, "help", `<span class="ms-tabs"><button type="button" data-live="radio" ${radioNow || coins < RADIO_COST ? "disabled" : ""} title="${esc(t_("Mostra a safe depois da próxima só para o seu time e deixa ele 20% mais forte até o fim da queda"))}">📻 ${esc(t_("Rádio"))} (${RADIO_COST}🪙)${radioN ? " " + radioN + "/" + RADIO_MAX : ""} <kbd>R</kbd></button>${geraBtn}</span>${msg ? `<span>${esc(t_(msg))}</span>` : ""}`);
+      setHTML(view.help, "help", `<span class="ms-tabs"><button type="button" data-live="radio" ${radioNow || coins < RADIO_COST ? "disabled" : ""} title="${esc(t_("Mostra a próxima safe só para o seu time e deixa ele 20% mais forte até o fim da queda"))}">📻 ${esc(t_("Rádio"))} (${RADIO_COST}🪙)${radioN ? " " + radioN + "/" + RADIO_MAX : ""} <kbd>R</kbd></button>${geraBtn}</span>${msg ? `<span>${esc(t_(msg))}</span>` : ""}`);
     } else {
       view.help.hidden = true;
     }

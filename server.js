@@ -1253,6 +1253,7 @@ const GAS_SLOW = 0; // no gás o time anda normal (sai do gás sem ficar mais le
 const GAS_EXP = 1.5; // e é 50% mais fácil de ser derrubado
 const REVIVE_FALL = 2; // lances que o revivido na loja passa caindo (sem atirar nem levar tiro)
 const GERA = "Gera Raio", GERA_COST = 7, GERA_STOCK = 5, GERA_R = 5, GERA_DMG = 30, GERA_LANCES = 9, GERA_RANGE = 7, GERA_THROW = 20; // área maior; 9 lances ≈ 30 s de jogo (7,5 s na tela em 4x); o técnico mira até GERA_THROW % do mapa
+const AHEAD_BONUS = .2; // time que já está dentro da próxima safe (jogou adiantado): +20% no tiro e menos exposto
 const RADIO_COST = 2, RADIO_BONUS = .2, RADIO_MAX = 2; // rádio: 2 moedas, mostra a safe depois da próxima e deixa o time 20% mais forte no tiro até o fim da queda (soma: 2 rádios = 40%); compra a qualquer momento, até 2 por queda
 function dropsFor(r, c) {
   const drops = {}, map = mapFor(c.si + 1), stores = STORES[map] || [], z = zoneFor(c), theme = r.cfg.theme;
@@ -1848,7 +1849,7 @@ function queda(r, c, want = {}) {
     geraThrow(); geraZap();
     if (alive.length < 2) break;
     hearts();
-    const cost = reviveCost(), reviveOpen = () => zoneP() < .6;
+    const cost = reviveCost(), reviveOpen = () => zoneP() < 1.2; // loja salva até a safe 6 (na última, só loja dentro da safe)
     const canSave = () => reviveOpen() ? alive.filter(x => !x.heart && upCoins(x) >= cost && x.down.length && x.up.length && (ev.length - (x.lastHit || -99) >= 2) && (ev.length - (x.lastRev || -99) >= 6)) : [];
     const revive = (rescue, store) => {
       rescue.fledOnce = false;
@@ -1863,12 +1864,11 @@ function queda(r, c, want = {}) {
       ev.push({ t: "revive", team: rescue.t.id, helper: helper.n, helperFictional: helper.fictional, player: player.n, playerFictional: player.fictional, store, cost, paid });
     };
     // colado na loja com moedas (antes da Safe 4 e fora de trocação): salva 1 jogador por visita com cooldown realista
-    for (const x of canSave()) {
+    // colado na loja com moedas: salva na hora (um jogador por time por lance; cooldown curto entre um e outro)
+    for (const x of reviveOpen() ? alive : []) {
+      if (x.heart || upCoins(x) < cost || !x.down.length || !x.up.length || ev.length - (x.lastRev || -99) < 2) continue;
       const st = storeNear(x), at = posAt(x);
-      if (st && Math.hypot(st.x - at.x, st.y - at.y) <= STORE_CLOSE && Math.random() < 0.35) {
-        revive(x, st);
-        break; // no máximo 1 revive de loja por lance para não virar loop infinito
-      }
+      if (st && Math.hypot(st.x - at.x, st.y - at.y) <= STORE_CLOSE + 1.5 && Math.random() < STORE_CLOSE_REVIVE) revive(x, st);
     }
     // Loja BR (spec atualizado, sem habilidades): compra Colete/Capacete, Upgrade de Arma ou Gel/Kit sem inflar ev.length / zoneP
     for (const team of alive) {
@@ -1935,9 +1935,12 @@ function queda(r, c, want = {}) {
     const byPower = alive.slice().sort((a, b) => pw(a) - pw(b)), frailty = x => [1, .4][byPower.indexOf(x)] ?? .08;
     const pairs = [];
     for (const v of alive) for (const a of alive) if (a !== v) pairs.push({ v, a, d: dist(v, a) });
+    const nextEnd = (ph => ph <= 5 ? ph / 5 : ph === 6 ? 1.2 : 1.6)(Math.min(7, safePhase(zoneP()) + 1)), nextC = zoneAt(zone, nextEnd), nextR = SAFE_DIA(nextEnd, zone.d) / 2;
+    const ahead = new Set(zoneP() >= .2 && zoneP() < 1.2 ? alive.filter(x => { const p = posAt(x); return Math.hypot(p.x - nextC.x, p.y - nextC.y) <= nextR; }) : []); // jogou adiantado
+    const aheadW = p => (ahead.has(p.a) ? 1 + AHEAD_BONUS : 1) * (ahead.has(p.v) ? 1 - AHEAD_BONUS * .7 : 1);
     const gasZc = zoneAt(zone, zoneP()), gasR = zoneR(), inGas = new Set(zoneP() >= .2 ? alive.filter(x => { const p = posAt(x); return Math.hypot(p.x - gasZc.x, p.y - gasZc.y) > gasR; }) : []);
     const cov = new Map(alive.map(x => { const p = posAt(x); return [x, Math.max(coverAt(map, p), houseNear(map, p, 2) ? .5 : 0)]; }));
-    const weight = p => p.d > KILL_RANGE ? 0 : frailty(p.v) * (p.v.heart ? 1.3 : 1) * (1 - COVER * cov.get(p.v)) * pw(p.a) * p.a.up.length * Math.exp(-p.d / FIGHT_RANGE) * STYLE_ATK[styleOf(p.a.t, theme)] * STYLE_EXP[styleOf(p.v.t, theme)] * (inGas.has(p.v) ? GAS_EXP : 1) * (1 + RADIO_BONUS * (p.a.radio || 0));
+    const weight = p => p.d > KILL_RANGE ? 0 : frailty(p.v) * (p.v.heart ? 1.3 : 1) * (1 - COVER * cov.get(p.v)) * pw(p.a) * p.a.up.length * Math.exp(-p.d / FIGHT_RANGE) * STYLE_ATK[styleOf(p.a.t, theme)] * STYLE_EXP[styleOf(p.v.t, theme)] * (inGas.has(p.v) ? GAS_EXP : 1) * (1 + RADIO_BONUS * (p.a.radio || 0)) * aheadW(p);
     // dois times muito perto sempre trocam tiro: se houver algum par assim, a próxima derrubada sai dele
     // quem está sozinho pode fugir desta troca (não cai agora) e ganha chance maior de salvar na loja
     // Regra de colisão: quando duas equipes trombam (<= effForceRange), elas param e trocam tiro!
@@ -1968,7 +1971,7 @@ function queda(r, c, want = {}) {
     const smartW = p => {
       if (p.d > KILL_RANGE) return 0;
       const base = pointBlank.length
-        ? (p.v.heart ? 1.3 : 1) * (1 - COVER * cov.get(p.v)) * (pw(p.a) / Math.max(20, pw(p.v))) * p.a.up.length * Math.exp(-p.d / 1.4) * STYLE_ATK[styleOf(p.a.t, theme)] * STYLE_EXP[styleOf(p.v.t, theme)] * (inGas.has(p.v) ? GAS_EXP : 1) * (1 + RADIO_BONUS * (p.a.radio || 0))
+        ? (p.v.heart ? 1.3 : 1) * (1 - COVER * cov.get(p.v)) * (pw(p.a) / Math.max(20, pw(p.v))) * p.a.up.length * Math.exp(-p.d / 1.4) * STYLE_ATK[styleOf(p.a.t, theme)] * STYLE_EXP[styleOf(p.v.t, theme)] * (inGas.has(p.v) ? GAS_EXP : 1) * (1 + RADIO_BONUS * (p.a.radio || 0)) * aheadW(p)
         : weight(p) * (close.length ? Math.exp(-p.d / 1.6) * 8 : 1);
       if (!base) return 0;
       const finishW = p.v.up.length === 1 ? 5.5 : p.v.up.length === 2 ? 3.2 : p.v.up.length === 3 ? 1.7 : 1;
