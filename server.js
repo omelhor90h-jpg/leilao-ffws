@@ -51,6 +51,7 @@ const storeDir = process.env.FFWS_DATA_DIR || path.join(__dirname, "var");
 const storeFile = path.join(storeDir, "site.json");
 let site = { notice: null, overrides: {}, feedback: [], poll: null };
 if (fs.existsSync(storeFile)) site = { ...site, ...JSON.parse(fs.readFileSync(storeFile, "utf8")) };
+for (const k of ["playerKills", "teamKills"]) if (site.records?.[k] && site.records[k].mode !== "br") delete site.records[k]; // recordes de abates numa queda: os antigos também contavam a série inteira do 4v4
 const playerKey = (theme, index) => theme + ":" + index;
 for (const [theme, data] of Object.entries(DATA)) data.players.forEach((p, i) => {
   if (Object.hasOwn(site.overrides, playerKey(theme, i))) p.r = site.overrides[playerKey(theme, i)];
@@ -1991,7 +1992,7 @@ function recordResults(r,prior,result){
     for(const p of team.p){
       const id=team.id+":"+p.id, gain=(c.mvp.get(id)?.kills||0)-(prior.get(id)||0);
       kills+=gain;
-      if(member&&!p.fictional)beat("playerKills",gain,{name:p.n,club:p.team,coach:member.name,team:team.name});
+      if(member&&!p.fictional&&c.mode==="br")beat("playerKills",gain,{mode:"br",name:p.n,club:p.team,coach:member.name,team:team.name});
       if(!p.fictional&&gain>=3){
         const key=JSON.stringify([r.cfg.theme,p.team,p.n]);
         r.ovrProgress[key]=Math.min(5,(r.ovrProgress[key]||0)+1);
@@ -1999,7 +2000,7 @@ function recordResults(r,prior,result){
       }
     }
     if(!member)continue;
-    beat("teamKills",kills,{coach:member.name,team:team.name});
+    if(c.mode==="br")beat("teamKills",kills,{mode:"br",coach:member.name,team:team.name}); // "numa queda": só Battle Royale (no 4v4 a rodada é uma série inteira)
     const name=member.name;
     const key=JSON.stringify([name.toLowerCase()]);
     const row={...(coaches[key]||{name,kills:0,booyahs:0,titles:0})};
