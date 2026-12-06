@@ -4,14 +4,14 @@ const [, , proj, sdir, mode] = process.argv;
 const csv = f => fs.readFileSync(path.join(sdir, f), "utf8").split(/\r?\n/).map(l => { const o = []; let cur = "", q = false; for (const ch of l) { if (ch === '"') q = !q; else if (ch === "," && !q) { o.push(cur); cur = ""; } else cur += ch; } o.push(cur); return o; });
 const f = path.join(proj, "data/laff.json"), raw = fs.readFileSync(f, "utf8"), d = JSON.parse(raw);
 const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toUpperCase().replace(/[^A-Z0-9]/g, "");
-const TEAM = { "FUTURY E-SPORTS": "FUTURY", "CIVIS SPORTS": "CIVIS" };
+const TEAM = { "FUTURY E-SPORTS": "FUTURY", "CIVIS SPORTS": "CIVIS", "VASCO E-SPORTS": "VASCO ESPORTS", "TEAM ANTISOCIAL": "ANTISOCIAL TEAM", "MAZE GG": "MAZE", "K9 E-SPORTS": "K9", "LEOPARDOS RUSH AC": "RUSH LEOPARDOS ACADEMY", "SANA ESPORTES": "SANA ESPORTS" };
 const teamOf = n => TEAM[n] || n;
 // tabela geral: pontos por queda de cada time
 const teams = {};
 for (const r of csv("geral.csv")) { const n = r[3], q = +r[7]; if (n && q > 0) teams[teamOf(n)] = { ppq: +r[4] / q, kpq: +r[6] / q }; }
 // abates por jogador
 const rows = csv("stats.csv").filter(r => r[1] && /^\d+$/.test(r[2])).map(r => ({ nick: r[1], k: +r[2], team: teamOf(r[3]), q: +r[5] }));
-const manual = { "VST WILL7": "WILLPRODIGY", "CPX.2eni": "2N", "rojao": "ROJÃOWQ", "OUT.THEUS7": "THEUS7AWP", "VST Jvrawp7": "JVR", "TLR.rdzzking": "RDZKING", "AF4 dav1rcX!": "DAV1CRX", "CPX.Ruan.x77": "RUAN", "Shotzzrx": "SHOTZZXR", "DUX.R7xy": "R7", "BLG.Andrey": "ANDREY", "BLG.Andrade7": "ANDRADE7" };
+const manual = { "VST WILL7": "WILLPRODIGY", "CPX.2eni": "2N", "rojao": "ROJÃOWQ", "OUT.THEUS7": "THEUS7AWP", "VST Jvrawp7": "JVR", "TLR.rdzzking": "RDZKING", "AF4 dav1rcX!": "DAV1CRX", "CPX.Ruan.x77": "RUAN", "Shotzzrx": "SHOTZZXR", "DUX.R7xy": "R7", "BLG.Andrey": "ANDREY", "BLG.Andrade7": "ANDRADE7", "WILL7": "WILLPRODIGY", "R7xy": "R7", "rdzzking": "RDZKING", "2eni": "2N", "Ruan.x77": "RUAN", "FXZN7": "FXIS7", "PETERBOT": "PTERBOT", "hog.xl": "HOG.XL", "wlz.r7": "WLZ.R7", "ISO21": "ISOPOR21", "dav1rcX!": "DAV1CRX", "gn7.wp": "GN7" };
 const strip = n => n.replace(/^[A-Za-z0-9]{1,4}[. ]/, ""); // tira o prefixo do time (TLR., DUX., VST ...)
 const used = new Set(), matched = [], miss = [];
 for (const r of rows) {
