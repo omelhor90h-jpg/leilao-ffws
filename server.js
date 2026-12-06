@@ -838,8 +838,8 @@ function zoneFor(c) {
     const sx = r + Math.random() * (100 - d), sy = r + Math.random() * (100 - d);
     if (k < 400 && isDead(map, { x, y })) continue; // a última safe fecha no chão, nunca na água
     if (Math.hypot(x - sx, y - sy) > r - 6) continue;
-    let mx = x, my = y; // safe 7 (móvel): anda de 7 a 11 do fim da safe 6, para um lugar de chão dentro do mapa
-    for (let j = 0; j < 60; j++) { const a = Math.random() * 2 * Math.PI, dd = 7 + Math.random() * 4, px = x + Math.cos(a) * dd, py = y + Math.sin(a) * dd; if (px < 6 || px > 94 || py < 6 || py > 94 || isDead(map, { x: px, y: py })) continue; mx = px; my = py; break; }
+    let mx = x, my = y; // safe 7 (móvel): anda de 3 a 5 do fim da safe 6 (perto: a safe tem 6 de diâmetro), para um lugar de chão dentro do mapa
+    for (let j = 0; j < 60; j++) { const a = Math.random() * 2 * Math.PI, dd = 3 + Math.random() * 2, px = x + Math.cos(a) * dd, py = y + Math.sin(a) * dd; if (px < 6 || px > 94 || py < 6 || py > 94 || isDead(map, { x: px, y: py })) continue; mx = px; my = py; break; }
     return c.nextZone = { x, y, sx, sy, d, mx, my };
   }
 }
