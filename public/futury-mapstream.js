@@ -403,14 +403,14 @@
     for (let y = cy - r; y <= cy + r; y++) for (let x = cx - r; x <= cx + r; x++) if (g.rows[y] && g.rows[y][x] === "h") { const d = Math.hypot(x + .5 - p.x, y + .5 - p.y); if (d < bd) { bd = d; best = { x: x + .5, y: y + .5, d }; } }
     return best;
   }
-  const LOOT_PHASE = .1, TRAVEL_END = .8, BARR_COST = 8;
+  const LOOT_PHASE = .08, TRAVEL_END = .55, BARR_COST = 8;
   // igual ao servidor: depois da rotação o time fica do lado dele, só entra o bastante para ficar dentro da safe
   const SAFE_SPOT = { misto: .55, adiantado: .45, atrasado: .8, agressivo: .35 };
   function safeSpot(z, p, from, sty) {
     const c = zoneAt(z, p), m = zoneDiameter(p, z.d || 86) / 2 * (SAFE_SPOT[sty] ?? .55) * (p > .75 ? Math.max(.5, 1 - (p - .75) / .2 * .5) : 1), vx = from.x - c.x, vy = from.y - c.y, d = Math.hypot(vx, vy);
     return d <= m ? { x: from.x, y: from.y } : { x: c.x + vx / d * m, y: c.y + vy / d * m };
   }
-  const STYLE_GO = { misto: [.1, .8], adiantado: [.05, .6], atrasado: [.2, .92], agressivo: [.06, .7] };
+  const STYLE_GO = { misto: [.08, .55], adiantado: [.04, .42], atrasado: [.15, .65], agressivo: [.05, .48] };
   // lances em que o time ficou parado trocando tiro até agora (o servidor manda os intervalos)
   const holdAt = (live, team, tNow) => (live.holds || []).reduce((n, h) => h[2] === team ? n + clamp(tNow - h[0], 0, h[1] - h[0]) : n, 0);
   function teamSpot(t, idx, live, tNow, total) {

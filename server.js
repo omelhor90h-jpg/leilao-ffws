@@ -185,7 +185,7 @@ function formFit(t, f) {
 // Estilo de jogo (só muda quando o time anda para a safe; não mexe na força):
 // adiantado sai cedo e pega lugar na safe, atrasado joga por dentro da borda e entra por último, agressivo sai cedo
 // atrás de briga, misto é o padrão. Bot sem técnico ganha um estilo fixo pelo número do time.
-const STYLES = { misto: [.1, .8], adiantado: [.05, .6], atrasado: [.2, .92], agressivo: [.06, .7] };
+const STYLES = { misto: [.08, .55], adiantado: [.04, .42], atrasado: [.15, .65], agressivo: [.05, .48] };
 // prioridade das moedas: salvar (guarda para reviver), recursos (gasta em barracão e não anda até a loja para reviver) ou equilibrado
 const COIN_PRIOS = ["salvar", "recursos"], coinPrio = t => COIN_PRIOS.includes(t.cp) ? t.cp : "equilibrado";
 const SAVE_REVIVE = .55, RES_REACH = 1.4; // salvar: chance de andar até a loja e reviver (o normal é .33); recursos: alcance maior para abrir barracão
@@ -792,8 +792,8 @@ const GAS_STACK = 2; // o gás acumula: a cada GAS_STACK lances seguidos fora da
 const FLEE_REVIVE = .7;  // chance de revive de quem fugiu (o normal é .33), se tiver loja perto e 4 moedas
 const FIGHT_RANGE = 4; // % do mapa: quanto maior, mais longe os times brigam
 const KILL_RANGE = 6; // % do mapa: distância máxima de uma kill (se ninguém estiver perto, os times andam até se encontrar)
-const TRAVEL_END = .8; // ...e chegam na safe com 80% da queda (mapa usa a mesma conta)
-const LOOT_PHASE = .1; // começo da queda em que os times ficam lootando onde caíram (mapa usa a mesma conta)
+const TRAVEL_END = .55; // ...e chegam na safe com 55% da queda (mapa usa a mesma conta)
+const LOOT_PHASE = .08; // começo da queda em que os times ficam lootando onde caíram (mapa usa a mesma conta)
 // Loot: cair dentro de uma cidade (perto da loja dela) deixa o time mais forte na queda.
 const LOOT_RINGS = [3, 5, 7, 9.5, 12.5], LOOT_BONUS = .04, LOOT_MAX = 10; // pouso: até 3% da loja = nível 5, até 5% = 4, 7% = 3, 9,5% = 2, 12,5% = 1; o resto vem durante a queda, até LOOT_MAX; +4% de força por nível
 const lootLevel = (stores, p) => { const d = Math.min(Infinity, ...stores.map(([x, y]) => Math.hypot(x - p.x, y - p.y))); const i = LOOT_RINGS.findIndex(r => d <= r); return i < 0 ? 0 : LOOT_RINGS.length - i; };
