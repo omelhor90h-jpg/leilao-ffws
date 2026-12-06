@@ -808,7 +808,7 @@ const CALL_RADIUS = 9; // em % do mapa: times que caem mais perto que isso briga
 const clampPct = v => Math.min(95, Math.max(5, +v));
 const PICK_MS = 30000; // tempo para escolher queda e rotação antes de cada queda
 const MAX_ROT = 10;     // pontos de rotação por time
-const RADIO_COST = 2, RADIO_BONUS = .2, RADIO_MAX = 2; // rádio: 2 moedas, mostra a safe seguinte e deixa o time 20% mais forte no tiro até o fim da queda (soma: 2 rádios = 40%); compra a qualquer momento, até 2 por queda
+const RADIO_COST = 2, RADIO_BONUS = .2, RADIO_MAX = 2; // rádio: 2 moedas, mostra a safe depois da próxima e deixa o time 20% mais forte no tiro até o fim da queda (soma: 2 rádios = 40%); compra a qualquer momento, até 2 por queda
 function dropsFor(r, c) {
   const drops = {}, map = mapFor(c.si + 1);
   for (const t of r.teams) {

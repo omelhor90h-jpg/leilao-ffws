@@ -93,16 +93,16 @@
 .ms-drop.me .ball{box-shadow:0 0 0 3px #fbbf24,0 0 14px #fbbf24}
 .ms-drop.clash .ring{border:2px solid #f87171;background:rgba(248,113,113,.18)}
 .ms-ticker{position:absolute;top:8px;right:8px;display:flex;flex-direction:column;gap:4px;align-items:flex-end;max-width:72%;z-index:3;pointer-events:none}
-.ms-ticker .kf{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:800;color:#fff;background:linear-gradient(90deg,rgba(6,8,16,.55),rgba(6,8,16,.85));padding:3px 9px 3px 7px;border-radius:7px;border:1px solid rgba(255,255,255,.12);border-left:3px solid rgba(255,255,255,.25);white-space:nowrap;max-width:100%;overflow:hidden}
-.ms-ticker .kf:first-child{animation:msKf .35s ease-out both}.ms-ticker .kf:nth-child(2){opacity:.9}.ms-ticker .kf:nth-child(3){opacity:.78}.ms-ticker .kf:nth-child(4){opacity:.66}
-@keyframes msKf{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
-.ms-ticker .kf b{color:var(--tc,#fff);text-shadow:0 1px 2px #000;overflow:hidden;text-overflow:ellipsis;max-width:110px}.ms-ticker .kf small{font-size:10px;font-weight:600;color:rgba(255,255,255,.72)}
-.ms-ticker .kf .lg{width:15px;height:15px;flex:none;display:inline-grid;place-items:center}.ms-ticker .kf .lg img{width:100%;height:100%;object-fit:contain}.ms-ticker .kf .ic{font-size:12px;line-height:1}
-.ms-ticker .kf .wp{font-size:9px;font-weight:800;letter-spacing:.03em;color:#e2e8f0;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:4px;padding:1px 5px}
-.ms-ticker .kf.call{border-left-color:#f87171}.ms-ticker .kf.rev{border-left-color:#4ade80}.ms-ticker .kf.out{border-left-color:#94a3b8}
-.ms-ticker .kf .tag{font-style:normal;font-size:8px;font-weight:900;letter-spacing:.06em;padding:1px 4px;border-radius:3px;background:#facc15;color:#1a1300}
-.ms-ticker .kf.mine{background:linear-gradient(90deg,rgba(250,204,21,.38),rgba(6,8,16,.88) 70%);border-color:rgba(250,204,21,.7);border-left:4px solid #facc15;box-shadow:0 0 12px rgba(250,204,21,.35)}
-.ms-ticker .kf.mine.lost{background:linear-gradient(90deg,rgba(239,68,68,.42),rgba(6,8,16,.88) 70%);border-color:rgba(239,68,68,.7);border-left-color:#ef4444;box-shadow:0 0 12px rgba(239,68,68,.35)}.ms-ticker .kf.mine.lost .tag{background:#ef4444;color:#fff}
+.ms-ticker .kf{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:#fff;background:rgba(5,7,14,.72);padding:3px 8px;border-radius:4px;border-right:2px solid transparent;white-space:nowrap;max-width:100%;overflow:hidden;backdrop-filter:blur(2px)}
+.ms-ticker .kf:first-child{animation:msKf .3s ease-out both}.ms-ticker .kf:nth-child(3){opacity:.85}.ms-ticker .kf:nth-child(4){opacity:.7}
+@keyframes msKf{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+.ms-ticker .kf b{color:#fff;overflow:hidden;text-overflow:ellipsis;max-width:110px}.ms-ticker .kf b.v{color:rgba(255,255,255,.62)}.ms-ticker .kf b.me{color:#fde047}
+.ms-ticker .kf small{font-size:10px;font-weight:600;color:rgba(255,255,255,.6)}
+.ms-ticker .kf .lg{width:14px;height:14px;flex:none;display:inline-grid;place-items:center}.ms-ticker .kf .lg img{width:100%;height:100%;object-fit:contain}.ms-ticker .kf .ic{font-size:11px;line-height:1}
+.ms-ticker .kf .wp{font-size:9px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.ms-ticker .kf.call{border-right-color:#f87171}.ms-ticker .kf.rev{border-right-color:#4ade80}
+.ms-ticker .kf.mine{background:rgba(5,7,14,.85);border-right:3px solid #facc15;box-shadow:inset -40px 0 30px -30px rgba(250,204,21,.35)}
+.ms-ticker .kf.mine.lost{border-right-color:#ef4444;box-shadow:inset -40px 0 30px -30px rgba(239,68,68,.4)}
 .ms-p.revived .ball{animation:msRev 1.2s ease}@keyframes msRev{0%{box-shadow:0 0 0 0 #4ade80}60%{box-shadow:0 0 0 10px rgba(74,222,128,0)}}
 .ms-banner{position:absolute;left:8px;right:8px;bottom:8px;z-index:3;font-size:12px;font-weight:700;color:#fff;background:rgba(0,0,0,.7);padding:6px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.15);pointer-events:none}
 .ms-banner.win{left:50%;top:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 30px 14px;border-radius:16px;background:radial-gradient(circle at 50% 30%,rgba(60,40,0,.92),rgba(0,0,0,.88));border:2px solid #fbbf24;box-shadow:0 0 30px rgba(251,191,36,.55);text-align:center;animation:msBooyah .6s cubic-bezier(.2,1.6,.4,1) both}
@@ -697,13 +697,13 @@
     const meOn = s.me >= 0 && !s.spectator && !ended && !myOut && teams.some(t => t.id === s.me);
     if (meOn) {
       const sp = spots.get(s.me);
-      const radioN = (live.radioPicks || []).filter(r => r[1] === s.me).length, radioNow = radioN >= RADIO_MAX, radioP = r => phaseEnd(Math.min(7, safePhase(r[0] / Math.max(1, teams.length * 5)) + 1)), radio = ended ? null : (live.radioPicks || []).filter(r => r[1] === s.me && r[0] <= due && zp < radioP(r)).pop(); // o rádio mostra onde a safe vai estar no fim da fase seguinte; some quando ela chega lá
-      if (radio) { const np = radioP(radio), nc = zoneAt(z, np), nd = zoneDiameter(np, z.d); shots.push(`<circle cx="${nc.x}" cy="${nc.y}" r="${nd / 2}" fill="none" stroke="#fde047" stroke-width=".5" stroke-dasharray="1.6 1"/>`); }
+      const radioN = (live.radioPicks || []).filter(r => r[1] === s.me).length, radioNow = radioN >= RADIO_MAX, radioP = r => phaseEnd(Math.min(7, safePhase(r[0] / Math.max(1, teams.length * 5)) + 2)), radio = ended ? null : (live.radioPicks || []).filter(r => r[1] === s.me && r[0] <= due && zp < radioP(r)).pop(); // o rádio mostra a safe depois da próxima (a próxima todo mundo vê na borda branca); some quando ela chega lá
+      if (radio) { const np = radioP(radio), nc = zoneAt(z, np), nd = zoneDiameter(np, z.d); shots.push(`<circle cx="${nc.x}" cy="${nc.y}" r="${nd / 2}" fill="none" stroke="#fde047" stroke-width=".5" stroke-dasharray="1.6 1"/>`, `<text x="${nc.x}" y="${nc.y - nd / 2}" font-size="${(3.2 / (view.cam?.zs || 1)).toFixed(2)}" text-anchor="middle" dominant-baseline="middle">📻</text>`); }
       const coins = coinsAt(live, s.me, due).total;
       const msg = liveMsg && liveMsg.until > Date.now() ? liveMsg.text : "";
       view.help.hidden = false;
       setHTML(view.help, "help", `<span class="ms-tabs">` +
-        `<button type="button" data-live="radio" ${radioNow || coins < RADIO_COST ? "disabled" : ""} title="${esc(t_("Mostra a safe seguinte só para o seu time e deixa ele 20% mais forte até o fim da queda (até 2 por queda, soma)"))}">📻 ${esc(t_("Rádio"))} (${RADIO_COST}🪙)${radioN ? " " + radioN + "/" + RADIO_MAX : ""}</button>` +
+        `<button type="button" data-live="radio" ${radioNow || coins < RADIO_COST ? "disabled" : ""} title="${esc(t_("Mostra a safe depois da próxima só para o seu time e deixa ele 20% mais forte até o fim da queda (até 2 por queda, soma)"))}">📻 ${esc(t_("Rádio"))} (${RADIO_COST}🪙)${radioN ? " " + radioN + "/" + RADIO_MAX : ""}</button>` +
         `</span> ${msg ? esc(t_(msg)) : ""}`);
     }
     view.svg.innerHTML = shots.join("");
@@ -711,12 +711,12 @@
     // ticker no mapa
     const recent = [], me = s.me >= 0 && !s.spectator ? s.me : null;
     // killfeed: logo + nome na cor do time, arma no meio; seu time em destaque (dourado quando é bom, vermelho quando você perde alguém)
-    const tl = id => `<span class="lg">${logo(teams[id])}</span>`, who = (n, id) => `<b style="--tc:${color(id)}">${esc(n)}</b>`;
-    const row = (html, good, bad, base = "") => recent.push(`<div class="kf${base ? " " + base : ""}${good ? " mine" : bad ? " mine lost" : ""}">${good ? '<i class="tag">' + esc(t_("SEU TIME")) + "</i>" : bad ? '<i class="tag">' + esc(t_("SEU TIME")) + "</i>" : ""}${html}</div>`);
+    const tl = id => `<span class="lg">${logo(teams[id])}</span>`, who = (n, id, v) => `<b class="${me != null && id === me ? "me" : v ? "v" : ""}">${esc(n)}</b>`;
+    const row = (html, good, bad, base = "") => recent.push(`<div class="kf${base ? " " + base : ""}${good ? " mine" : bad ? " mine lost" : ""}">${html}</div>`);
     const isMe = id => me != null && id === me;
     for (let i = due - 1; i >= 0 && recent.length < 4; i--) {
       const e = live.ev[i];
-      if (e.t === "k") row(`${tl(e.kt)}${who(e.kp, e.kt)}<span class="wp">${e.weapon ? esc(e.weapon) : "🔫"}</span>${who(e.vp, e.vt)}${tl(e.vt)}`, isMe(e.kt), isMe(e.vt));
+      if (e.t === "k") row(`${tl(e.kt)}${who(e.kp, e.kt)}<span class="wp">${e.weapon ? esc(e.weapon) : "🔫"}</span>${who(e.vp, e.vt, 1)}${tl(e.vt)}`, isMe(e.kt), isMe(e.vt));
       else if (e.t === "z") row(`<span class="ic">🌀</span>${tl(e.vt)}${who(e.vp, e.vt)}<small>${esc(t_("caiu para a safe"))}</small>`, false, isMe(e.vt));
       else if (e.t === "call") row(`<span class="ic">⚔️</span><small>${esc(t_("Quebra de call"))}</small>${e.teams.map(id => tl(id) + who(teams[id]?.name || "", id)).join('<small>x</small>')}`, false, false, "call");
       else if (e.t === "hs") row(`<span class="ic">💚</span>${tl(e.team)}${who(teams[e.team]?.name || "", e.team)}<small>${esc(t_("foi para o coração"))}</small>`, isMe(e.team), false, "rev");
