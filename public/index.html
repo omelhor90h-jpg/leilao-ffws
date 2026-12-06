@@ -1635,7 +1635,7 @@ function mine(t,staff,compactDock=false){
   }
   return `<div class="tile ${sel==i?"sel":""} ${p?"":"empty"} ${p&&fit(i)&&fit(i)!=="ok"?"fit-"+fit(i):""}" ${p&&sw?`data-i="${i}"`:""}><div class="ph">${p?photo(p):""}</div><div><small>${i<4?tr("starter"):tr("reserve")}</small>${p?`<b>${fl(p)}${playerName(p)}</b><small>${p.role}${alt(p)}${igl(p)}${paid(p)}</small>${p&&fit(i)==="off"?`<small class="fit-tag">${ui("fora da função")}</small>`:p&&fit(i)==="alt"?`<small class="fit-tag">${ui("improvisando")}</small>`:""}${killsBadge||wepBadge?`<div class="tile-meta">${killsBadge}${wepBadge}</div>`:""}`:""}</div>${p?`<span class="rt">${ov(p)}${syn}</span>`:""}</div>`;
  };
- return`${selBanner}${t.id===S?.me?formRow(t,sw):""}<div class="tiles">${Array.from({length:5},(_,i)=>slot(t.p[i],i)).join("")}${staff?[t.c,t.a].map(x=>x?`<div class="tile"><div class="ph">${photo(x)}</div><div><small>${tr(x.k=="c"?"coach":"analyst")}${paid(x)}</small><b>${fl(x)}${playerName(x)}</b></div><span class="rt">${ov(x)}</span></div>`:"").join(""):""}</div>`}
+ return`${selBanner}${t.id===S?.me?formRow(t,sw):""}<div class="tiles">${Array.from({length:5},(_,i)=>slot(t.p[i],i)).join("")}${staff?[t.c,t.a].map((x,k)=>x?`<div class="tile"><div class="ph">${photo(x)}</div><div><small>${tr(x.k=="c"?"coach":"analyst")}${paid(x)}</small><b>${fl(x)}${playerName(x)}</b></div><span class="rt">${ov(x)}</span></div>`:`<div class="tile empty"><div class="ph"></div><div><small>${tr(k?"analyst":"coach")}</small></div></div>`).join(""):""}</div>`}
 function bindSwap(){
  $$("[data-form]").forEach(x=>x.onchange=()=>socket.emit("formation",x.value||null));
  $$("[data-style]").forEach(x=>x.onchange=()=>socket.emit("style",x.value||null));
