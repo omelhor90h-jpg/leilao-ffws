@@ -2696,7 +2696,7 @@ io.on("connection", s => {
   s.on("swap", payload => {
     let { i, j } = payload || {}; // troca a posição de dois jogadores do seu time (titulares 0-3, reserva 4)
     const x = ctx(); if (!x) return; const { r, m } = x, t = r.teams[m.tid]; i = +i; j = +j;
-    if (!t || !["auction", "squad", "champ"].includes(r.st) || (r.st == "champ" && r.ch.si >= r.ch.S.length)) return; // no campeonato pode trocar até durante a queda (vale na próxima)
+    if (!t || !["auction", "squad", "champ"].includes(r.st) || (r.st == "champ" && (r.ch.live || r.ch.si >= r.ch.S.length))) return; // no campeonato troca entre as quedas (e na escolha da queda); com a queda rolando, não
     if (!(Number.isInteger(i) && Number.isInteger(j) && i >= 0 && j >= 0 && i < t.p.length && j < t.p.length && i != j)) return;
     [t.p[i], t.p[j]] = [t.p[j], t.p[i]]; t.arr = 1; t.out = null;
     if (r.st === "champ") pushSelf(r, m);

@@ -211,7 +211,7 @@ table{width:100%;border-collapse:collapse}td,th{padding:6px 8px;text-align:left;
 .sub-btn{margin-left:auto;padding:3px 8px;font-size:.7rem;font-weight:800;border-radius:6px;background:var(--k2);border:1px solid var(--y);color:var(--yt);cursor:pointer;white-space:nowrap;flex:none}.sub-btn:hover{background:var(--y);color:#14110d}
 .swap-banner{padding:6px 10px;margin:0 0 8px;border-radius:8px;background:rgba(247,198,26,.14);border:1px solid var(--y);font-size:.8rem;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .tile-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:3px}
-.tile-wep{display:inline-flex;align-items:center;gap:3px;font-size:.7rem;font-weight:800;color:#cbd5e1;background:rgba(148,163,184,.14);border:1px solid rgba(148,163,184,.2);padding:1px 6px;border-radius:5px;white-space:nowrap;max-width:120px;overflow:hidden;text-overflow:ellipsis}
+.tile-wep{max-width:100%!important;display:inline-flex;align-items:center;gap:3px;font-size:.7rem;font-weight:800;color:#cbd5e1;background:rgba(148,163,184,.14);border:1px solid rgba(148,163,184,.2);padding:1px 6px;border-radius:5px;white-space:nowrap;max-width:120px;overflow:hidden;text-overflow:ellipsis}
 .kill-pill{display:inline-flex;align-items:center;gap:3px;font-size:.72rem;font-weight:800;color:#94a3b8;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);padding:1px 6px;border-radius:5px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .kill-pill.on{color:#fde047;background:rgba(250,204,21,.14);border-color:rgba(250,204,21,.35)}
 .kill-pill b{font-weight:900;font-size:inherit;display:inline}
@@ -1571,7 +1571,7 @@ const log=$("#chatLog");for(const m of s.chat||[]){const line=document.createEle
 $("#cp").onclick=async()=>{$("#lk").select();try{if(navigator.clipboard)await navigator.clipboard.writeText($("#lk").value);else if(!document.execCommand("copy"))throw Error();$("#cp").textContent=ui("Link copiado!")}catch{$("#cp").textContent=ui("Selecione e copie o link")}};$("#rd").onclick=()=>socket.emit("ready");if($("#hm"))$("#hm").onchange=e=>socket.emit("hideMoney",e.target.checked);$$("[data-l]").forEach(b=>b.onclick=()=>socket.emit("badge",b.dataset.l));
 if(s.host){$("#lm").onchange=e=>socket.emit("cfg",{mode:e.target.value});$("#lf").onchange=e=>socket.emit("cfg",{fmt:e.target.value});$("#ldn")&&($("#ldn").onchange=e=>socket.emit("cfg",{days:+e.target.value}));$("#lqn")&&($("#lqn").onchange=e=>socket.emit("cfg",{q:+e.target.value}));$("#lfin")&&($("#lfin").onchange=e=>socket.emit("cfg",{fin:e.target.value}));$("#lcls")&&($("#lcls").onchange=e=>socket.emit("cfg",{cls:e.target.value}));$("#th").onchange=e=>socket.emit("cfg",{theme:e.target.value});$("#tt").onchange=e=>socket.emit("cfg",{total:+e.target.value});$("#ho").onchange=e=>socket.emit("cfg",{hideOver:e.target.checked});$("#op").onchange=e=>socket.emit("cfg",{open:e.target.checked});$("#st").onclick=()=>socket.emit("start");if($("#forceStart"))$("#forceStart").onclick=()=>socket.emit("start",true)}}
 // ---------- meu time (clique na foto para trocar posições) ----------
-const canSwap=()=>S&&S.me>=0&&(S.st=="auction"||S.st=="squad"||(S.st=="champ"&&S.ch.si<S.ch.S.length));
+const canSwap=()=>S&&S.me>=0&&(S.st=="auction"||S.st=="squad"||(S.st=="champ"&&S.ch.si<S.ch.S.length&&!S.ch.live));
 // formações (iguais às FORMS do servidor): o técnico escolhe uma ou deixa na automática (a que encaixa melhor)
 const FORM_NAMES={"4r":"4 rushs","3r1b":"3 rushs e 1 bomba","3r1s":"3 rushs e 1 sniper","2r1s1b":"2 rushs, 1 sniper e 1 bomba","2r2s":"2 rushs e 2 snipers","1r1b2s":"1 rush, 1 bomba e 2 snipers"};
 function formRow(t,sw){const fm=t.form;if(!fm)return"";const later=S&&S.st=="champ"&&S.ch.busy&&S.ch.si<S.ch.S.length,mineT=S&&t.id===S.me&&(sw||later);
@@ -1609,8 +1609,8 @@ window.ffwsSyncLiveSquad=(playersMap,wepMap,myTid)=>{
   }
   const wEl=document.querySelector(`[data-my-wep="${CSS.escape(p.n)}"]`);
   if(wEl&&wp?.a){
-   const txt="🔫 "+wp.a;
-   if(wEl.textContent!==txt){wEl.textContent=txt;wEl.title=wp.a+(wp.b?" / "+wp.b:"");}
+   const txt="🔫 "+wp.a+(wp.b?" / "+wp.b:"");
+   if(wEl.textContent!==txt){wEl.textContent=txt;wEl.title=txt.slice(3);}
   }
  }
  const totEl=$("#myTeamKillsTotal");
@@ -1624,7 +1624,7 @@ function mine(t,staff,compactDock=false){
   const liveK=inChamp&&S.ch?.live?(liveMyKills[p?.n]||0):0;
   const totalK=baseK+liveK;
   const initW=inChamp&&S.ch?.live?.initWeapons?.[t.id+"|"+p?.n];
-  const wepNow=inChamp&&S.ch?.live?(liveMyWeps[p?.n]?.split(" / ")[0]||initW?.a||""):"";
+  const wepNow=inChamp&&S.ch?.live?(liveMyWeps[p?.n]||(initW?.a?initW.a+(initW.b?" / "+initW.b:""):"")):""; // as 2 armas do jogador
   const syn=p&&p.b>0?`<span class="synergy-tag">+${p.b}</span>`:"";
   const subBtn=p&&sw&&i<4&&t.p[4]?`<button type="button" class="sub-btn" data-sub="${i}" title="${ui("Trocar direto com o reserva")}">⇄ Sub</button>`:"";
   const killsBadge=inChamp&&p?`<span class="kill-pill${totalK?" on":""}" data-my-kills="${p.n}">🎯 <b>${totalK}</b> ${ui("abates")}</span>`:"";
