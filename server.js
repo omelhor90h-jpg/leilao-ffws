@@ -186,6 +186,9 @@ function formFit(t, f) {
 // adiantado sai cedo e pega lugar na safe, atrasado joga por dentro da borda e entra por último, agressivo sai cedo
 // atrás de briga, misto é o padrão. Bot sem técnico ganha um estilo fixo pelo número do time.
 const STYLES = { misto: [.1, .8], adiantado: [.05, .6], atrasado: [.2, .92], agressivo: [.06, .7] };
+// prioridade das moedas: salvar (guarda para reviver), recursos (gasta em barracão e não anda até a loja para reviver) ou equilibrado
+const COIN_PRIOS = ["salvar", "recursos"], coinPrio = t => COIN_PRIOS.includes(t.cp) ? t.cp : "equilibrado";
+const SAVE_REVIVE = .55, RES_REACH = 1.4; // salvar: chance de andar até a loja e reviver (o normal é .33); recursos: alcance maior para abrir barracão
 const styleOf = t => STYLES[t.sty] ? t.sty : t.sid ? "misto" : Object.keys(STYLES)[t.id % 4];
 const AUTO_FORM = "2r1s1b"; // automática: 2 rushs, 1 sniper e 1 bomba
 const FORMS_ON = true; // formação ligada: escolhida pelo técnico, pesa na força do time
@@ -227,7 +230,7 @@ function view(r, m) {
   const o = { futuryTheme, mi: r.members.indexOf(m), code: r.code, st: r.st, host: m.sid == r.host, cfg: r.cfg, spectator: !!m.spectator, seat: !!m.spectator && (r.st === "lobby" ? participants(r).length < Math.min(r.cfg.total, cap(dat(r))) : !!availableTeam(r)), nextBudgetBonus: m.nextBudgetBonus || 0, me: m.tid ?? -1, members: r.members.map(x => ({ id: x.sid, name: x.name, hideMoney: !!x.hideMoney, futury:memberBadge(x), badges:roomBadges(x), logo: x.logo, host: x.sid == r.host, ready: !!x.ready, spectator: !!x.spectator, connected: io.sockets.sockets.has(x.sid) })) };
   if (r.st == "lobby") { o.chat = r.chat || []; return o; }
   o.chat = (r.chat || []).slice(-40);
-  o.teams = r.teams.map(t => ({ id: t.id, name: t.name, out: t.out ?? null, futury:memberBadge(r.members.find(x=>x.sid===t.sid)), badges:roomBadges(r.members.find(x=>x.sid===t.sid)), logo: t.logo, budget: hid(t) ? null : t.budget, n: filled(t), bot: !t.sid, mb: hid(t) ? null : maxBid(t), f: t.f || null, sty: styleOf(t), styPick: t.sty || null, ig: t.iglReq ? 1 : 0, form: FORMS_ON ? (({ f, fit, off, alt, noIgl }) => ({ f, fit, off, alt, noIgl }))(teamForm(t)) : null, p: t.p.map(p => pd(t, hp(t, p))), c: pd(t, hs(t, t.c)), a: pd(t, hs(t, t.a)), s: r.st == "auction" || hide(t) ? null : +str(t).toFixed(1) }));
+  o.teams = r.teams.map(t => ({ id: t.id, name: t.name, out: t.out ?? null, futury:memberBadge(r.members.find(x=>x.sid===t.sid)), badges:roomBadges(r.members.find(x=>x.sid===t.sid)), logo: t.logo, budget: hid(t) ? null : t.budget, n: filled(t), bot: !t.sid, mb: hid(t) ? null : maxBid(t), f: t.f || null, sty: styleOf(t), styPick: t.sty || null, cp: t.cp || null, ig: t.iglReq ? 1 : 0, form: FORMS_ON ? (({ f, fit, off, alt, noIgl }) => ({ f, fit, off, alt, noIgl }))(teamForm(t)) : null, p: t.p.map(p => pd(t, hp(t, p))), c: pd(t, hs(t, t.c)), a: pd(t, hs(t, t.a)), s: r.st == "auction" || hide(t) ? null : +str(t).toFixed(1) }));
   if (r.st == "auction") {
     const c = r.cur;
     o.cur = c && { it: blind(c.it), bids:r.bidFeed, bid: c.bid, by: c.by ? c.by.id : null, left: Math.max(0, c.end - Date.now()), pass: [...c.pass] };
@@ -929,7 +932,8 @@ function queda(r, c, want = {}) {
     const at = posAt(team);
     barrSpots.forEach(([x, y], i) => {
       const d = Math.hypot(x - at.x, y - at.y);
-      if (barrTaken.has(i) || !wants(team, i) || upCoins(team) < BARR_COST || d > BARR_REACH || alive.some(o => o !== team && wants(o, i) && upCoins(o) >= BARR_COST && Math.hypot(x - posAt(o).x, y - posAt(o).y) < d)) return; // se outro time com moedas está mais perto, ele abre
+      const prio = coinPrio(team.t), need = BARR_COST + (prio === "salvar" ? REVIVE_COST_LATE : 0); // salvar: só abre se ainda sobrar para um revive
+      if (barrTaken.has(i) || !wants(team, i) || upCoins(team) < need || d > BARR_REACH * (prio === "recursos" ? RES_REACH : 1) || alive.some(o => o !== team && wants(o, i) && upCoins(o) >= BARR_COST && Math.hypot(x - posAt(o).x, y - posAt(o).y) < d)) return; // se outro time com moedas está mais perto, ele abre
       barrTaken.add(i); const paid = pay(team, BARR_COST); team.power *= 1 + BARR_BONUS; barrPicks.push([ev.length, team.t.id, i, paid]);
     });
   }
@@ -938,7 +942,8 @@ function queda(r, c, want = {}) {
   function hearts() {
     for (const team of alive) {
       if (!team.heart || ev.length < team.heart.until) continue;
-      const back = team.down.splice(0).map(d => d.player), h = team.heart.h; team.heart = null;
+      const back = team.down.splice(0).map(d => d.player), h = team.heart.h, from = team.heart.from; team.heart = null;
+      team.hold = (team.hold || 0) + (ev.length - from); holds.push([from, ev.length, team.t.id]); // a rota fica parada enquanto está no coração (senão sai voando para o próximo ponto)
       team.up.push(...back);
       for (const p of back) { playerStats(c, team.t, p).revives++; team.pc[p.n] = Math.floor((team.pc[p.n] || 0) / 2); } // revivido volta com metade das moedas
       ev.push({ t: "hr", team: team.t.id, h, players: back.map(p => p.n), playersFictional: back.map(p => !!p.fictional) });
@@ -949,7 +954,7 @@ function queda(r, c, want = {}) {
       const at = posAt(team); let best = -1, bd = Infinity;
       heartSpots.forEach(([x, y], i) => { const dd = Math.hypot(x - at.x, y - at.y); if (!heartUsed.has(i) && dd < bd) { bd = dd; best = i; } });
       if (best < 0 || bd > HEART_REACH) continue;
-      heartUsed.add(best); team.heart = { h: best, at: { x: heartSpots[best][0], y: heartSpots[best][1] }, until: ev.length + 1 + HEART_TIME };
+      heartUsed.add(best); team.heart = { h: best, at: { x: heartSpots[best][0], y: heartSpots[best][1] }, until: ev.length + 1 + HEART_TIME, from: ev.length };
       ev.push({ t: "hs", team: team.t.id, h: best });
     }
   }
@@ -1086,10 +1091,10 @@ function queda(r, c, want = {}) {
     // colado na loja com moedas: revive quase sempre, e salva quantos der para pagar (todo time que estiver na loja, não só um por lance)
     for (const x of canSave()) { const st = storeNear(x), at = posAt(x); if (st && Math.hypot(st.x - at.x, st.y - at.y) <= STORE_CLOSE && Math.random() < STORE_CLOSE_REVIVE) do revive(x, st); while (x.down.length && upCoins(x) >= cost); } // na loja salva todo mundo que der para pagar
     // mais longe (até STORE_REACH): um time por lance anda até a loja, com chance menor
-    const far = canSave(), rescue = R(far.filter(x => x.fled).length ? far.filter(x => x.fled) : far);
+    const far = canSave().filter(x => coinPrio(x.t) !== "recursos"), pref = far.filter(x => x.fled).length ? far.filter(x => x.fled) : far.filter(x => coinPrio(x.t) === "salvar").length ? far.filter(x => coinPrio(x.t) === "salvar") : far, rescue = R(pref); // recursos não anda até a loja; salvar vai primeiro
     const store = rescue && storeNear(rescue);
     if (rescue) rescue.fled = false;
-    if (store && Math.random() < (rescue.fledOnce ? FLEE_REVIVE : .33)) revive(rescue, store);
+    if (store && Math.random() < (rescue.fledOnce ? FLEE_REVIVE : coinPrio(rescue.t) === "salvar" ? SAVE_REVIVE : .33)) revive(rescue, store);
     // Escolhe quem derruba quem entre os pares que estão perto (até KILL_RANGE).
     // O time mais fraco ainda tende a cair primeiro, e o mais forte/mais perto tende a atirar.
     const byPower = alive.slice().sort((a, b) => pw(a) - pw(b)), frailty = x => [1, .4][byPower.indexOf(x)] ?? .08;
@@ -1113,7 +1118,7 @@ function queda(r, c, want = {}) {
     if (engaged.length && ev.length > ev0) {
       const ts = new Set(); for (const p of engaged) { ts.add(p.v); ts.add(p.a); const lo = Math.min(p.v.t.id, p.a.t.id), hi = Math.max(p.v.t.id, p.a.t.id), last = engPairs.findLast(e => e[2] === lo && e[3] === hi); if (last && last[1] === ev0) last[1] = ev.length; else engPairs.push([ev0, ev.length, lo, hi]); }
       const zc = zoneAt(zone, zoneP()), inSafe = x => zoneP() < .2 || Math.hypot(posAt(x).x - zc.x, posAt(x).y - zc.y) <= zoneR(); // fora da safe troca tiro mas continua rotacionando
-      for (const x of ts) { if (!inSafe(x)) continue; x.hold = (x.hold || 0) + (ev.length - ev0); const h = holds.findLast(h => h[2] === x.t.id); if (h && h[1] === ev0) h[1] = ev.length; else holds.push([ev0, ev.length, x.t.id]); }
+      for (const x of ts) { if (!inSafe(x) || x.heart) continue; x.hold = (x.hold || 0) + (ev.length - ev0); const h = holds.findLast(h => h[2] === x.t.id); if (h && h[1] === ev0) h[1] = ev.length; else holds.push([ev0, ev.length, x.t.id]); }
     }
   }
   const w = alive[0].t; pl[w.id] = 1;
@@ -1694,6 +1699,12 @@ io.on("connection", s => {
     if (!t || !["auction", "squad", "champ"].includes(r.st) || (r.st == "champ" && r.ch.si >= r.ch.S.length)) return;
     if (v != null && !STYLES[v]) return;
     t.sty = v || null; push(r);
+  });
+  s.on("coinPrio", v => { // prioridade das moedas do seu time (null = equilibrado)
+    const x = ctx(); if (!x) return; const { r, m } = x, t = r.teams[m.tid];
+    if (!t || !["auction", "squad", "champ"].includes(r.st) || (r.st == "champ" && r.ch.si >= r.ch.S.length)) return;
+    if (v != null && !COIN_PRIOS.includes(v)) return;
+    t.cp = v || null; push(r);
   });
   s.on("postAuctionVote", choice => {
     const x = ctx();

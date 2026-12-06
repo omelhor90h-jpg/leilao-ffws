@@ -689,8 +689,8 @@
     const meOn = s.me >= 0 && !s.spectator && !ended && !myOut && teams.some(t => t.id === s.me);
     if (meOn) {
       const sp = spots.get(s.me);
-      const radioN = (live.radioPicks || []).filter(r => r[1] === s.me).length, radioNow = radioN >= RADIO_MAX, radio = (live.radioPicks || []).filter(r => r[1] === s.me && r[0] <= due && ph <= r[2] + 1).pop(); // a safe que o rádio mostra fica até ela chegar
-      if (radio) { const np = Math.min(1, (radio[2] + 2) / 5), nc = zoneAt(z, np), nd = zoneDiameter(np, z.d); shots.push(`<circle cx="${nc.x}" cy="${nc.y}" r="${nd / 2}" fill="none" stroke="#fde047" stroke-width=".5" stroke-dasharray="1.6 1"/>`); }
+      const radioN = (live.radioPicks || []).filter(r => r[1] === s.me).length, radioNow = radioN >= RADIO_MAX, radioP = r => phaseEnd(Math.min(7, safePhase(r[0] / Math.max(1, teams.length * 5)) + 1)), radio = ended ? null : (live.radioPicks || []).filter(r => r[1] === s.me && r[0] <= due && zp < radioP(r)).pop(); // o rádio mostra onde a safe vai estar no fim da fase seguinte; some quando ela chega lá
+      if (radio) { const np = radioP(radio), nc = zoneAt(z, np), nd = zoneDiameter(np, z.d); shots.push(`<circle cx="${nc.x}" cy="${nc.y}" r="${nd / 2}" fill="none" stroke="#fde047" stroke-width=".5" stroke-dasharray="1.6 1"/>`); }
       const coins = coinsAt(live, s.me, due).total;
       const msg = liveMsg && liveMsg.until > Date.now() ? liveMsg.text : "";
       view.help.hidden = false;

@@ -278,7 +278,7 @@ const UI_TEXT = {
   "Mapa da queda (BR)":{"en":"Drop map (BR)","es":"Mapa de la caída (BR)"},
   "Loot da queda":{"en":"Drop loot","es":"Botín de la caída"},
   "Loot no chão":{"en":"Ground loot","es":"Botín en el suelo"},
-  "Improvisa de IGL":{"en":"Improvised IGL","es":"IGL improvisado"},"Capitão (IGL)":{"en":"Captain (IGL)","es":"Capitán (IGL)"},
+  "Improvisa de IGL":{"en":"Improvised IGL","es":"IGL improvisado"},"Capitão (IGL)":{"en":"Captain (IGL)","es":"Capitán (IGL)"},"Moedas":{"en":"Coins","es":"Monedas"},"Prioridade das moedas":{"en":"Coin priority","es":"Prioridad de monedas"},"Equilibrado":{"en":"Balanced","es":"Equilibrado"},"Salvar":{"en":"Revive","es":"Revivir"},"Recursos":{"en":"Resources","es":"Recursos"},"Gasta em barracão e em reviver, como der":{"en":"Spends on supply crates and revives, as it goes","es":"Gasta en barracones y en revivir, según se dé"},"Guarda moedas para reviver e vai até a loja salvar":{"en":"Keeps coins to revive and walks to the shop to save teammates","es":"Guarda monedas para revivir y va a la tienda a salvar"},"Gasta em barracão (pega de mais longe) e só revive se já estiver na loja":{"en":"Spends on supply crates (grabs them from farther away) and only revives when already at the shop","es":"Gasta en barracones (los toma desde más lejos) y solo revive si ya está en la tienda"},
   "Espere alguém cobrir":{"en":"Wait for someone to outbid","es":"Espera a que alguien supere"},
   "Seu lance (R$ {0} a {1})":{"en":"Your bid (R$ {0} to {1})","es":"Tu puja (R$ {0} a {1})"},
   "Digite e aperte Enter":{"en":"Type and press Enter","es":"Escribe y pulsa Enter"},"Digite o valor":{"en":"Type the amount","es":"Escribe el valor"},"Dar lance":{"en":"Bid","es":"Pujar"},
@@ -1208,9 +1208,9 @@ $$("[data-sort]").forEach(button=>button.onclick=()=>{rankKey=button.dataset.sor
 $("#rankBox").ontoggle=loadRanking;$("#rankChamp").onchange=loadRanking;
 
 // menu de formação/estilo aberto: espera fechar para redesenhar (senão a atualização da sala fecha o menu sozinho)
-let renderLater=false;const keepOpen=()=>document.activeElement?.matches?.("select[data-form],select[data-style]");
-document.addEventListener("change",e=>{if(e.target.matches?.("select[data-form],select[data-style]"))setTimeout(()=>e.target.blur(),0)}); // escolheu: solta o menu e redesenha
-document.addEventListener("focusout",e=>{if(renderLater&&e.target.matches?.("select[data-form],select[data-style]"))setTimeout(()=>{if(renderLater&&!keepOpen()){renderLater=false;render()}},0)});
+let renderLater=false;const keepOpen=()=>document.activeElement?.matches?.("select[data-form],select[data-style],select[data-coin]");
+document.addEventListener("change",e=>{if(e.target.matches?.("select[data-form],select[data-style],select[data-coin]"))setTimeout(()=>e.target.blur(),0)}); // escolheu: solta o menu e redesenha
+document.addEventListener("focusout",e=>{if(renderLater&&e.target.matches?.("select[data-form],select[data-style],select[data-coin]"))setTimeout(()=>{if(renderLater&&!keepOpen()){renderLater=false;render()}},0)});
 const render=()=>{
   if(keepOpen()){renderLater=true;return}
   renderLater=false;
@@ -1394,11 +1394,13 @@ function formRow(t,sw){const fm=t.form;if(!fm)return"";const later=S&&S.st=="cha
  const pick=mineT?`<select data-form aria-label="${ui("Formação")}"><option value="" ${t.f?"":"selected"}>${ui("Automática")} (${ui(FORM_NAMES[fm.f])})</option>${Object.keys(FORM_NAMES).map(k=>`<option value="${k}" ${t.f===k?"selected":""}>${ui(FORM_NAMES[k])}</option>`).join("")}</select>`:`<b>${ui(FORM_NAMES[fm.f])}</b>${t.f?"":" · "+ui("Automática")}`;
  const igl=t.ig?(fm.noIgl?`<small class="bad">⚠ ${ui(t.p.length<4||(t.p.length===4&&!t.p.some(p=>p&&p.igl))?"Falta um IGL: a última vaga só aceita IGL":"Sem IGL entre os titulares (−5% de força)")}</small>`:""):"";
  const STY=[["","Misto"],["adiantado","Adiantado"],["atrasado","Atrasado"],["agressivo","Agressivo"]],STY_TIP={"":"Se adapta: joga de todo jeito",adiantado:"Looteia rápido e pega lugar na safe",atrasado:"Joga pela borda da safe e entra por último",agressivo:"Sai cedo atrás de briga"};
+ const CP=[["","Equilibrado"],["salvar","Salvar"],["recursos","Recursos"]],CP_TIP={"":"Gasta em barracão e em reviver, como der",salvar:"Guarda moedas para reviver e vai até a loja salvar",recursos:"Gasta em barracão (pega de mais longe) e só revive se já estiver na loja"};
+ const cp=mineT?`<select data-coin aria-label="${ui("Prioridade das moedas")}" title="${ui(CP_TIP[t.cp||""])}">${CP.map(([k,n])=>`<option value="${k}" ${(t.cp||"")===k?"selected":""} title="${ui(CP_TIP[k])}">${ui(n)}</option>`).join("")}</select>`:`<b title="${ui(CP_TIP[t.cp||""])}">${ui((CP.find(([k])=>k===(t.cp||""))||CP[0])[1])}</b>`;
  const sty=mineT?`<select data-style aria-label="${ui("Estilo de jogo")}">${STY.map(([k,n])=>`<option value="${k}" ${(t.styPick||"")===k?"selected":""} title="${ui(STY_TIP[k])}">${ui(n)}</option>`).join("")}</select>`:`<b title="${ui(STY_TIP[t.sty==="misto"?"":t.sty]||"")}">${ui((STY.find(([k])=>k===(t.sty==="misto"?"":t.sty))||STY[0])[1])}</b>`;
- return `<div class="form-row"><span>${ui("Formação")}:</span> ${pick} <span>${ui("Estilo")}:</span> ${sty} <small class="small">${ui(STY_TIP[(mineT?t.styPick:t.sty==="misto"?"":t.sty)||""]||"")}</small>${mineT&&later?` <small class="small">${ui("vale a partir da próxima queda")}</small>`:""} <small class="${fm.off?"bad":fm.alt?"mid":"good"}">${note}</small>${igl}</div>`}
+ return `<div class="form-row"><span>${ui("Formação")}:</span> ${pick} <span>${ui("Estilo")}:</span> ${sty} <small class="small">${ui(STY_TIP[(mineT?t.styPick:t.sty==="misto"?"":t.sty)||""]||"")}</small> <span>🪙 ${ui("Moedas")}:</span> ${cp}${mineT&&later?` <small class="small">${ui("vale a partir da próxima queda")}</small>`:""} <small class="${fm.off?"bad":fm.alt?"mid":"good"}">${note}</small>${igl}</div>`}
 function mine(t,staff){const sw=canSwap();const fit=i=>i<4&&t.form?.fit?.[i];const slot=(p,i)=>`<div class="tile ${sel==i?"sel":""} ${p?"":"empty"} ${p&&fit(i)&&fit(i)!=="ok"?"fit-"+fit(i):""}" ${p&&sw?`data-i="${i}"`:""}><div class="ph">${p?photo(p):""}</div><div><small>${i<4?tr("starter"):tr("reserve")}</small>${p?`<b>${fl(p)}${playerName(p)}</b><small>${p.role}${alt(p)}${igl(p)}${paid(p)}</small>${p&&fit(i)==="off"?`<small class="fit-tag">${ui("fora da função")}</small>`:p&&fit(i)==="alt"?`<small class="fit-tag">${ui("improvisando")}</small>`:""}`:""}</div>${p?`<span class="rt">${ov(p)}</span>`:""}</div>`;
 return`${formRow(t,sw)}<div class="tiles">${Array.from({length:5},(_,i)=>slot(t.p[i],i)).join("")}${staff?[t.c,t.a].map(x=>x?`<div class="tile"><div class="ph">${photo(x)}</div><div><small>${tr(x.k=="c"?"coach":"analyst")}${paid(x)}</small><b>${fl(x)}${playerName(x)}</b></div><span class="rt">${ov(x)}</span></div>`:"").join(""):""}</div>`}
-function bindSwap(){$$("[data-form]").forEach(x=>x.onchange=()=>socket.emit("formation",x.value||null));$$("[data-style]").forEach(x=>x.onchange=()=>socket.emit("style",x.value||null));$$("[data-i]").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(sel<0)sel=i;else if(sel==i)sel=-1;else{socket.emit("swap",{i:sel,j:i});sel=-1}render()})}
+function bindSwap(){$$("[data-form]").forEach(x=>x.onchange=()=>socket.emit("formation",x.value||null));$$("[data-style]").forEach(x=>x.onchange=()=>socket.emit("style",x.value||null));$$("[data-coin]").forEach(x=>x.onchange=()=>socket.emit("coinPrio",x.value||null));$$("[data-i]").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(sel<0)sel=i;else if(sel==i)sel=-1;else{socket.emit("swap",{i:sel,j:i});sel=-1}render()})}
 // ---------- leilão ----------
 const currentBidCard=()=>({idx:S.idx,extra:S.sob});
 const passCard=()=>socket.emit("pass",currentBidCard());
@@ -1749,4 +1751,4 @@ renderFutury();home();
   let seen=false;try{seen=!!localStorage.getItem("introVideoSeen")}catch{}
   if(!seen)addEventListener("load",()=>setTimeout(openIntroVideo,400));
 })();
-</script><script src="/futury-mapstream.js?v=20261205e"></script><script src="/futury-cs.js?v=20261204g"></script></body></html>
+</script><script src="/futury-mapstream.js?v=20261206a"></script><script src="/futury-cs.js?v=20261204g"></script></body></html>
