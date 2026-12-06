@@ -1246,6 +1246,7 @@ const PICK_MS = SANDBOX_MODE ? 120000 : 30000; // tempo para escolher queda e ro
 const MAX_ROT = 10;     // pontos de rotação por time
 // Gera Raio: item da loja, 7 moedas, 1 por time; em cada queda só os 5 primeiros times que comprarem levam; só um raio por vez no mapa. O time guarda e joga numa troca
 // ou no fim da partida: abre uma área (GERA_R, % do mapa) que dá GERA_DMG de vida por lance em quem estiver dentro, por GERA_LANCES lances.
+const REVIVE_FALL = 2; // lances que o revivido na loja passa caindo (sem atirar nem levar tiro)
 const GERA = "Gera Raio", GERA_COST = 7, GERA_STOCK = 5, GERA_R = 5, GERA_DMG = 48, GERA_LANCES = 9, GERA_RANGE = 7, GERA_THROW = 20; // área maior; 9 lances ≈ 30 s de jogo (7,5 s na tela em 4x); o técnico mira até GERA_THROW % do mapa
 const RADIO_COST = 2, RADIO_BONUS = .2, RADIO_MAX = 2; // rádio: 2 moedas, mostra a safe depois da próxima e deixa o time 20% mais forte no tiro até o fim da queda (soma: 2 rádios = 40%); compra a qualquer momento, até 2 por queda
 function dropsFor(r, c) {
@@ -1519,6 +1520,7 @@ function queda(r, c, want = {}) {
       if (hh.prog < HEART_TIME + 1) continue;
       const back = team.down.splice(0).map(d => d.player), h = team.heart.h, from = team.heart.from; team.heart = null;
       team.hold = (team.hold || 0) + (ev.length - from); holds.push([from, ev.length, team.t.id]); // a rota fica parada enquanto está no coração (senão sai voando para o próximo ponto)
+      for (const p of back) team.hp.set(p, 200); // revivido volta com a vida cheia
       team.up.push(...back);
       for (const p of back) { playerStats(c, team.t, p).revives++; team.pc[p.n] = Math.floor((team.pc[p.n] || 0) / 2); } // revivido volta com metade das moedas
       ev.push({ t: "hr", team: team.t.id, h, players: back.map(p => p.n), playersFictional: back.map(p => !!p.fictional) });
@@ -1821,6 +1823,11 @@ function queda(r, c, want = {}) {
     }
   }
   while (alive.length > 1) {
+    for (const team of alive) if (team.falling?.length) { // revividos na loja pousando: agora podem atirar e levar tiro
+      const land = team.falling.filter(x => x.at <= ev.length); if (!land.length) continue;
+      team.falling = team.falling.filter(x => x.at > ev.length);
+      for (const { player } of land) { team.hp.set(player, 200); team.up.push(player); }
+    }
     liveOrders(); rotCheck();
     const ev0 = ev.length; let engaged = [];
     for (const team of alive) { collect(team); lootBarracks(team); lootGrow(team); }
@@ -1837,7 +1844,7 @@ function queda(r, c, want = {}) {
       const { player } = rescue.down.pop();
       const helper = R(rescue.up);
       rescue.hp.set(player, 200);
-      rescue.up.push(player);
+      (rescue.falling ||= []).push({ player, at: ev.length + REVIVE_FALL }); // cai do céu: só entra na briga quando pousa
       const paid = pay(rescue, cost, helper);
       rescue.pc[player.n] = Math.floor((rescue.pc[player.n] || 0) / 2); // revivido volta com metade das moedas
       playerStats(c, rescue.t, helper).revives++;
