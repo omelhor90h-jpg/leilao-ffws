@@ -1437,7 +1437,7 @@ function quedaSeeded(r, c, seed, want) { const real = Math.random, all = r.teams
 const liveClock = (live, el) => { const w = live.w, u = el / live.ms; if (!w) return u; let a = 0; for (let i = 0; i < w.length; i++) { if (u < a + w[i]) return i + (u - a) / w[i]; a += w[i]; } return w.length + (u - a); };
 function queda(r, c, want = {}) {
   const theme = r.cfg.theme, n = c.si + 1, ev = [], pl = {}, kills = {}, weapons = new Map();
-  const map = mapFor(n), stores = STORES[map] || [], expected = Math.max(1, Math.round(r.teams.length * 5.4)); // ritmo da safe (lances por time): 5.4 fecha antes das brigas acabarem → mais times vivos no end game (era 6.8)
+  const map = mapFor(n), stores = STORES[map] || [], expected = Math.max(1, Math.round(r.teams.length * 4)); // ritmo da safe (lances por time): 4 fecha antes das brigas acabarem → ~7 times na safe 6 e ~5 na 7 (era 6.8, depois 5.4)
   const lootSpots = groundLootFor(c, map), lootTaken = new Set(), lootPicks = []; c.nextLoot = null;
   const drops = dropsFor(r, c), zone = zoneFor(c); c.nextZone = null;
   const rots = rotsFor(r, c, drops, zone, lootSpots);
@@ -2278,7 +2278,7 @@ function runPlay(r) {
   c.liveDone = finish; c.liveTimer = setTimeout(finish, (br ? liveUnits(c.live) * ms : Math.max(0, ...ev.map(e => e.at || 0))) + 3000);
   // botão "abrir barracão": refaz a queda com a mesma semente; tudo antes do lance do clique sai igual
   // ações do técnico no meio da queda (abrir barracão, rádio): refaz a queda com a mesma semente; tudo antes do lance do clique sai igual
-  const exp = result.exp || Math.max(1, Math.round((stageIds(c, s)?.length || r.teams.length) * 5.4));
+  const exp = result.exp || Math.max(1, Math.round((stageIds(c, s)?.length || r.teams.length) * 4));
   c.liveAct = br ? (tid, kind, o) => {
     const live = c.live; if (!live || live.n !== s.n) return false;
     const at = Math.floor(liveClock(live, Date.now() - live.start)) + 1, ph = Math.min(4, Math.floor(Math.min(1, at / exp) * 5));
@@ -2551,6 +2551,14 @@ io.on("connection", s => {
     if (fmt === "cf" && OFFICIAL_CF[theme]) { const x = OFFICIAL_CF[theme]; Object.assign(baseCfg, { days: x.days, q: x.q, fin: x.fin, cls: x.cls }); }
     rooms[c] = { code: c, host: s.id, st: "lobby", members: [], cfg: baseCfg, teams: [], offers: [] };
     enter(rooms[c], name);
+  });
+  // sandbox: termina o leilão na hora (para gravar vídeo): o que não foi leiloado vira sobra e completa os times
+  s.on("sandboxSkipAuction", () => {
+    const r = SANDBOX_MODE && host(); if (!r || r.st !== "auction" || r.sob) return;
+    clearInterval(r.iv); clearTimeout(r.to);
+    if (r.cur) r.left.push(r.cur.it); r.cur = null;
+    while (r.idx < r.queue.length) r.left.push(r.queue[r.idx++]);
+    finishRoster(r, "cards");
   });
   s.on("sandboxQuickBR", payload => {
     if (!SANDBOX_MODE || ctx()) return;

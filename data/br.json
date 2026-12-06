@@ -364,7 +364,9 @@
       "team": "CPT VOX",
       "r": 82,
       "fl": "brazil",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "igl": 1,
+      "iglAlt": 1
     },
     {
       "n": "GENERAL!",
