@@ -1264,9 +1264,13 @@ function dropsFor(r, c) {
     const d = c.drops?.[t.id];
     if (d) drops[t.id] = onLand(map, { x: d.x, y: d.y, chosen: true });
   }
-  const takenList = () => Object.values(drops);
-  for (const t of r.teams) {
-    if (drops[t.id]) continue;
+  for (const t of r.teams) if (!drops[t.id]) drops[t.id] = onLand(map, { ...aiDrop(r, c, t, drops, map, stores, z, bags), chosen: false });
+  return drops;
+}
+// Onde um bot cai: avalia cidades/lojas, mochilas, cobertura, distância da safe e evita contestar à toa
+function aiDrop(r, c, t, drops, map = mapFor(c.si + 1), stores = STORES[map] || [], z = zoneFor(c), bags = groundLootFor(c, map)) {
+  const theme = r.cfg.theme, takenList = () => Object.values(drops);
+  {
     const sty = styleOf(t, theme);
     const tStr = str(t);
     let best = null, bestScore = -Infinity;
@@ -1288,9 +1292,9 @@ function dropsFor(r, c) {
       const score = lv * 1.6 + nearBags * 1.1 + cov * 1.2 + (inSafe1 ? 2.4 : -dSafe * 0.04) - crowdPen + Math.random() * 1.6;
       if (score > bestScore) { bestScore = score; best = p0; }
     }
-    drops[t.id] = onLand(map, { ...(best || { x: 50, y: 50 }), chosen: false });
+    const p = onLand(map, best || { x: 50, y: 50 });
+    return { x: clampPct(p.x), y: clampPct(p.y) };
   }
-  return drops;
 }
 // Centro da safe da próxima queda: sorteado antes, para mostrar a fase 1 na escolha de queda.
 // Safe (% do mapa): fase 1 parada com 86 de diâmetro, depois fecha até 12. O centro fica entre 43 e 57 para a fase 1 caber no mapa.
@@ -2231,15 +2235,23 @@ function draftTick(r, c) {
   }
 }
 // 30s para cada técnico escolher onde cai (uma vez só) e por onde rota. Acaba antes se todos escolherem.
+const botTimers = new WeakMap(); // timers dos bots marcando a call (fora do estado salvo)
 function startPick(r) {
   const c = r.ch; c.busy = 1; c.drops = {}; c.rots = {}; c.ready = {};
   c.pick = { until: Date.now() + PICK_MS };
   clearTimeout(c.pickTimer); c.pickTimer = setTimeout(() => endPick(r, c), PICK_MS);
+  (botTimers.get(c) || []).forEach(clearTimeout);
+  const ids = stageIds(c, c.S[c.si]), bots = r.teams.filter(t => !t.sid && (!ids || ids.includes(t.id))), span = Math.min(PICK_MS * .5, 15000);
+  botTimers.set(c, bots.map(t => setTimeout(() => {
+    if (!rooms[r.code] || r.ch !== c || !c.pick || c.drops?.[t.id]) return;
+    c.drops = { ...(c.drops || {}), [t.id]: aiDrop(r, c, t, { ...(c.drops || {}) }) };
+    push(r);
+  }, 1500 + Math.random() * span)));
   push(r);
 }
 function endPick(r, c) {
   if (!rooms[r.code] || r.ch !== c || !c.pick) return;
-  clearTimeout(c.pickTimer); c.pick = null; c.busy = 0;
+  clearTimeout(c.pickTimer); (botTimers.get(c) || []).forEach(clearTimeout); botTimers.delete(c); c.pick = null; c.busy = 0;
   runPlay(r);
 }
 function pickDone(r, c) {
