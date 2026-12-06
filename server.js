@@ -299,7 +299,7 @@ function view(r, m) {
     };
     o.offers = r.offers.map(f => ({ id: f.id, from: f.from, to: f.to, give: find(f.from, f.gid), want: find(f.to, f.wid) })).filter(f => (f.from == m.tid || f.to == m.tid) && f.give && f.want);
   }
-  if (r.st == "champ") { const c = r.ch; const nextMap = c.mode === "br" && c.si < c.S.length ? mapFor(c.si + 1) : null; const nextLoot = nextMap && !c.live ? groundLootFor(c, nextMap) : []; o.ch = { mode: c.mode || "4v4", q: c.q, days: c.days || 1, ids: c.mode === "br" && c.si < c.S.length ? stageIds(c, c.S[c.si]) : null, plan: c.plan || null, clsT: c.clsT || null, rep: c.rep || 0, clsRank: c.clsRank || null, ph: c.ph || null, tabs: c.tabs || null, phs: c.cls ? [{ key: "cls", name: "Classificatória", info: PHASES[c.cls].info }, ...PHASES[c.cls].list.map(p => ({ key: p.key, name: p.name, info: p.info })), { key: "final", name: "Final" }] : null, phIds: c.cls ? Object.fromEntries([...PHASES[c.cls].list.map(p => p.key), "final"].map(k => [k, c.phIds[k] || phaseIds(c, k, c.ranks)])) : null, cuts: c.cls && c.ph !== "final" ? phaseCuts(c) : null, fin: c.fin || null, finFmt: c.finFmt || null, rushPts: c.rushPts || 110, rush: c.mode === "br" && rushOn(c, c.S[Math.min(c.si, c.S.length - 1)]), auto: c.auto, speed: c.speed || 4, fmt: c.fmt, gr: c.gr, T: c.live && c.liveT ? c.liveT : c.T, hist: c.hist, last: c.last, S: c.S.map(s => s.n), si: c.si, champ: c.si >= c.S.length ? champion(r) : null, busy: c.busy, live:c.live?{...c.live,elapsed:Date.now()-c.live.start}:null, drops: c.drops || {}, rots: m.tid != null && c.rots?.[m.tid] ? { [m.tid]: c.rots[m.tid] } : {}, preRadio: !!(m.tid != null && c.preRadio?.[m.tid]), rotCount: Object.fromEntries(Object.entries(c.rots || {}).map(([id, l]) => [id, l?.length || 0])), /* rota: só o técnico do time vê a dele; os outros veem só quantos pontos */ ready: c.ready || {}, pick: c.pick ? { left: Math.max(0, c.pick.until - Date.now()) } : null, nextMap, nextZone: nextMap && !c.live ? zoneFor(c) : null, nextStores: nextMap ? STORES[nextMap] || [] : [], nextCoins: nextMap ? COINS[nextMap] || [] : [], nextLoot, lootWeaponStats: nextLoot.length ? lootWeaponStatsFor(nextLoot, r.cfg.theme) : undefined, nextBarr: nextMap ? BARRACKS[nextMap] || [] : [], nextHearts: nextMap ? HEARTS[nextMap] || [] : [], draft: c.draft ? { done: !!c.draft.doneAt, order: DRAFT_ORDER, chars: CS_CHARS, list: c.draft.list.map(d => ({ a: d.a, b: d.b, step: d.step, bans: d.bans, picks: d.picks, left: Math.max(0, d.t0 + DRAFT_MS - Date.now()) })) } : null, myPlayers: m.tid != null && m.tid >= 0 ? teamPlayersView(r, c, m.tid) : null }; if (o.ch.champ != null) o.ch.mvp = mvpRanking(c); }
+  if (r.st == "champ") { const c = r.ch; const nextMap = c.mode === "br" && c.si < c.S.length ? mapFor(c.si + 1) : null; const nextLoot = nextMap && !c.live ? groundLootFor(c, nextMap) : []; o.ch = { mode: c.mode || "4v4", q: c.q, days: c.days || 1, ids: c.mode === "br" && c.si < c.S.length ? stageIds(c, c.S[c.si]) : null, plan: c.plan || null, clsT: c.clsT || null, rep: c.rep || 0, clsRank: c.clsRank || null, ph: c.ph || null, tabs: c.tabs || null, phs: c.cls ? [{ key: "cls", name: "Classificatória", info: PHASES[c.cls].info }, ...PHASES[c.cls].list.map(p => ({ key: p.key, name: p.name, info: p.info })), { key: "final", name: "Final" }] : null, phIds: c.cls ? Object.fromEntries([...PHASES[c.cls].list.map(p => p.key), "final"].map(k => [k, c.phIds[k] || phaseIds(c, k, c.ranks)])) : null, cuts: c.cls && c.ph !== "final" ? phaseCuts(c) : null, fin: c.fin || null, finFmt: c.finFmt || null, rushPts: c.rushPts || 110, rush: c.mode === "br" && rushOn(c, c.S[Math.min(c.si, c.S.length - 1)]), auto: c.auto, speed: c.speed || 4, fmt: c.fmt, gr: c.gr, T: c.live && c.liveT ? c.liveT : c.T, hist: c.hist, last: c.last, S: c.S.map(s => s.n), si: c.si, champ: c.si >= c.S.length ? champion(r) : null, busy: c.busy, live:c.live?{...c.live,elapsed:Date.now()-c.live.start}:null, drops: c.drops || {}, rots: m.tid != null && c.rots?.[m.tid] ? { [m.tid]: c.rots[m.tid] } : {}, preRadio: !!(m.tid != null && c.preRadio?.[m.tid]), rotCount: Object.fromEntries(Object.entries(c.rots || {}).map(([id, l]) => [id, l?.length || 0])), /* rota: só o técnico do time vê a dele; os outros veem só quantos pontos */ ready: c.ready || {}, pick: c.pick ? { left: Math.max(0, c.pick.until - Date.now()) } : null, nextMap, nextZone: nextMap && !c.live ? zoneFor(c) : null, nextStores: nextMap ? STORES[nextMap] || [] : [], nextCoins: nextMap ? COINS[nextMap] || [] : [], nextLoot, lootWeaponStats: nextLoot.length ? lootWeaponStatsFor(nextLoot, r.cfg.theme) : undefined, nextBarr: nextMap ? BARRACKS[nextMap] || [] : [], nextHearts: nextMap ? HEARTS[nextMap] || [] : [], draft: c.draft ? { done: !!c.draft.doneAt, order: DRAFT_ORDER, chars: CS_CHARS, list: c.draft.list.map(d => ({ a: d.a, b: d.b, step: d.step, bans: d.bans, picks: d.picks, left: Math.max(0, d.t0 + DRAFT_MS - Date.now()) })) } : null, myPlayers: m.tid != null && m.tid >= 0 ? teamPlayersView(r, c, m.tid) : null }; if (o.ch.champ != null || c.mode === "br") o.ch.mvp = mvpRanking(c); o.ch.autoDay = c.autoDay ?? null; }
   return o;
 }
 function chatAdd(r, entry) { r.chat = [...(r.chat || []), {...entry, time: Date.now()}].slice(-80); }
@@ -577,7 +577,7 @@ function playerStats(c, team, player) {
   return c.mvp.get(key);
 }
 function mvpRanking(c) {
-  const ranking = [...c.mvp.values()].sort((a,b) =>
+  const ranking = [...(c.live && c.liveMvp ? c.liveMvp : c.mvp).values()] /* queda rolando: placar de antes dela, para não adiantar */.sort((a,b) =>
     b.kills - a.kills || b.revives - a.revives || a.n.localeCompare(b.n) || a.team - b.team);
   let rank = 0;
   return ranking.map((player, i) => {
@@ -1249,6 +1249,8 @@ const PICK_MS = SANDBOX_MODE ? 120000 : 30000; // tempo para escolher queda e ro
 const MAX_ROT = 10;     // pontos de rotação por time
 // Gera Raio: item da loja, 7 moedas, 1 por time; em cada queda só os 5 primeiros times que comprarem levam; só um raio por vez no mapa. O time guarda e joga numa troca
 // ou no fim da partida: abre uma área (GERA_R, % do mapa) que tira GERA_DMG de vida (fixo) a cada toque em quem estiver dentro, por GERA_LANCES lances.
+const GAS_SLOW = .35; // no gás o time anda 35% mais devagar
+const GAS_EXP = 1.5; // e é 50% mais fácil de ser derrubado
 const REVIVE_FALL = 2; // lances que o revivido na loja passa caindo (sem atirar nem levar tiro)
 const GERA = "Gera Raio", GERA_COST = 7, GERA_STOCK = 5, GERA_R = 5, GERA_DMG = 30, GERA_LANCES = 9, GERA_RANGE = 7, GERA_THROW = 20; // área maior; 9 lances ≈ 30 s de jogo (7,5 s na tela em 4x); o técnico mira até GERA_THROW % do mapa
 const RADIO_COST = 2, RADIO_BONUS = .2, RADIO_MAX = 2; // rádio: 2 moedas, mostra a safe depois da próxima e deixa o time 20% mais forte no tiro até o fim da queda (soma: 2 rádios = 40%); compra a qualquer momento, até 2 por queda
@@ -1932,8 +1934,9 @@ function queda(r, c, want = {}) {
     const byPower = alive.slice().sort((a, b) => pw(a) - pw(b)), frailty = x => [1, .4][byPower.indexOf(x)] ?? .08;
     const pairs = [];
     for (const v of alive) for (const a of alive) if (a !== v) pairs.push({ v, a, d: dist(v, a) });
+    const gasZc = zoneAt(zone, zoneP()), gasR = zoneR(), inGas = new Set(zoneP() >= .2 ? alive.filter(x => { const p = posAt(x); return Math.hypot(p.x - gasZc.x, p.y - gasZc.y) > gasR; }) : []);
     const cov = new Map(alive.map(x => { const p = posAt(x); return [x, Math.max(coverAt(map, p), houseNear(map, p, 2) ? .5 : 0)]; }));
-    const weight = p => p.d > KILL_RANGE ? 0 : frailty(p.v) * (p.v.heart ? 1.3 : 1) * (1 - COVER * cov.get(p.v)) * pw(p.a) * p.a.up.length * Math.exp(-p.d / FIGHT_RANGE) * STYLE_ATK[styleOf(p.a.t, theme)] * STYLE_EXP[styleOf(p.v.t, theme)] * (1 + RADIO_BONUS * (p.a.radio || 0));
+    const weight = p => p.d > KILL_RANGE ? 0 : frailty(p.v) * (p.v.heart ? 1.3 : 1) * (1 - COVER * cov.get(p.v)) * pw(p.a) * p.a.up.length * Math.exp(-p.d / FIGHT_RANGE) * STYLE_ATK[styleOf(p.a.t, theme)] * STYLE_EXP[styleOf(p.v.t, theme)] * (inGas.has(p.v) ? GAS_EXP : 1) * (1 + RADIO_BONUS * (p.a.radio || 0));
     // dois times muito perto sempre trocam tiro: se houver algum par assim, a próxima derrubada sai dele
     // quem está sozinho pode fugir desta troca (não cai agora) e ganha chance maior de salvar na loja
     // Regra de colisão: quando duas equipes trombam (<= effForceRange), elas param e trocam tiro!
@@ -1964,7 +1967,7 @@ function queda(r, c, want = {}) {
     const smartW = p => {
       if (p.d > KILL_RANGE) return 0;
       const base = pointBlank.length
-        ? (p.v.heart ? 1.3 : 1) * (1 - COVER * cov.get(p.v)) * (pw(p.a) / Math.max(20, pw(p.v))) * p.a.up.length * Math.exp(-p.d / 1.4) * STYLE_ATK[styleOf(p.a.t, theme)] * STYLE_EXP[styleOf(p.v.t, theme)] * (1 + RADIO_BONUS * (p.a.radio || 0))
+        ? (p.v.heart ? 1.3 : 1) * (1 - COVER * cov.get(p.v)) * (pw(p.a) / Math.max(20, pw(p.v))) * p.a.up.length * Math.exp(-p.d / 1.4) * STYLE_ATK[styleOf(p.a.t, theme)] * STYLE_EXP[styleOf(p.v.t, theme)] * (inGas.has(p.v) ? GAS_EXP : 1) * (1 + RADIO_BONUS * (p.a.radio || 0))
         : weight(p) * (close.length ? Math.exp(-p.d / 1.6) * 8 : 1);
       if (!base) return 0;
       const finishW = p.v.up.length === 1 ? 5.5 : p.v.up.length === 2 ? 3.2 : p.v.up.length === 3 ? 1.7 : 1;
@@ -2053,6 +2056,17 @@ function queda(r, c, want = {}) {
         }
         const h = holds.findLast(h => h[2] === x.t.id);
         if (h && h[1] === ev0) h[1] = ev0 + step; else holds.push([ev0, ev0 + step, x.t.id]);
+      }
+    }
+    // no gás o time anda mais devagar (GAS_SLOW do lance parado): fica igual no mapa porque vira um "hold" curto
+    if (zoneP() >= .2 && ev.length > ev0) {
+      const zc = zoneAt(zone, zoneP()), zr = zoneR();
+      for (const x of alive) {
+        if (x.heart || !x.up.length || engaged.some(q => q.a === x || q.v === x)) continue; // trocando tiro já está parado
+        const p = posAt(x); if (Math.hypot(p.x - zc.x, p.y - zc.y) <= zr) continue;
+        const lag = (ev.length - ev0) * GAS_SLOW;
+        if (x.rotCut) x.cutHold = (x.cutHold || 0) + lag; else x.hold = (x.hold || 0) + lag;
+        holds.push([ev.length - lag - 1e-6, ev.length - 1e-6, x.t.id]); // termina um tiquinho antes para não emendar com a parada de briga do próximo lance
       }
     }
   }
@@ -2174,7 +2188,7 @@ app.get("/api/coach-ranking",(req,res)=>res.set("Cache-Control","no-store").json
 app.get("/api/sandbox",(req,res)=>res.set("Cache-Control","no-store").json({sandbox:SANDBOX_MODE}));
 function play(r) {
   const c = r.ch; if (c.busy || c.si >= c.S.length) return;
-  if (c.mode === "br") { prepStage(c); return startPick(r); }
+  if (c.mode === "br") { prepStage(c); if (c.auto) { c.drops = {}; c.rots = {}; c.ready = {}; return runPlay(r); } return startPick(r); } // simulando direto: sem a tela de escolha (cada time cai onde a IA escolher)
   if (startDraft(r)) return;
   runPlay(r);
 }
@@ -2274,6 +2288,7 @@ function runPlay(r) {
     if (c.si >= c.S.length) awardNextAuctionBonus(r);
     try { recordResults(r,priorKills,result,br?[]:cs); } catch(error){console.error("Falha ao salvar ranking",error.message)}
     push(r);
+    if (c.auto && c.autoDay != null && c.S[c.si]?.day !== c.autoDay) { c.auto = 0; c.autoDay = null; push(r); } // "simular o dia": para no fim do dia
     if (c.auto && c.si < c.S.length) c.nextTimer = setTimeout(() => { if (r.ch === c && c.auto) play(r); }, 15000);
   };
   c.liveDone = finish; c.liveTimer = setTimeout(finish, (br ? liveUnits(c.live) * ms : Math.max(0, ...ev.map(e => e.at || 0))) + 3000);
@@ -2821,8 +2836,8 @@ io.on("connection", s => {
     if (!isPrivate) emitPickUpdate(r, m);
     pickDone(r, c);
   });
-  s.on("auto", () => { const r = host(); if (r && r.st == "champ") { r.ch.auto = 1; play(r); } });
-  s.on("pauseAuto", () => { const r = host(); if (r && r.st == "champ") { r.ch.auto = 0; clearTimeout(r.ch.nextTimer); push(r); } });
+  s.on("auto", o => { const r = host(); if (r && r.st == "champ") { const c = r.ch; c.auto = 1; c.autoDay = o?.day && c.S[c.si]?.day != null ? c.S[c.si].day : null; if (c.pick) endPick(r, c); else play(r); } });
+  s.on("pauseAuto", () => { const r = host(); if (r && r.st == "champ") { r.ch.auto = 0; r.ch.autoDay = null; clearTimeout(r.ch.nextTimer); push(r); } });
   s.on("again", () => { const r = host(); if (!r) return; clearInterval(r.iv); clearTimeout(r.to); clearTimeout(r.poll?.timer); r.poll = null; clearTimeout(r.ch?.nextTimer); clearTimeout(r.ch?.pickTimer); clearInterval(r.ch?.draftIv); r.st = "lobby"; r.teams = []; r.ch = null; r.offers = []; r.members.forEach(m => { delete m.tid; m.ready = false; }); push(r); });
   s.on("disconnect", () => {
     const x = ctx(); if (!x) return; const { r, m } = x;
