@@ -1971,7 +1971,7 @@ function awardNextAuctionBonus(r) {
     if (eligible[index]) eligible[index].nextBudgetBonus = bonus;
   });
 }
-function recordResults(r,prior,result){
+function recordResults(r,prior,result,cs=[]){
   const c=r.ch,table={...(site.playerRanking||{})}, coaches={...(site.coachRanking||{})};
   const winner=c.si>=c.S.length?champion(r):null;
   const booyah=result.stats?.[0]?.id;
@@ -2001,6 +2001,10 @@ function recordResults(r,prior,result){
     }
     if(!member)continue;
     if(c.mode==="br")beat("teamKills",kills,{mode:"br",coach:member.name,team:team.name}); // "numa queda": só Battle Royale (no 4v4 a rodada é uma série inteira)
+    // 4v4: recordes por partida (cada mapa da série), contando os abates dos rounds dela (a safe não dá abate)
+    for(const x of cs)[x.a,x.b].forEach((id,side)=>{if(id!==team.id)return;for(const g of x.games){const k=[0,0,0,0];for(const rd of g.rounds)for(const kl of rd.kills)if(!kl.z&&kl.ks===side&&k[kl.k]!=null)k[kl.k]++;
+      team.p.slice(0,4).forEach((p,i)=>{if(!p.fictional)beat("csPlayerKills",k[i],{mode:"4v4",name:p.n,club:p.team,coach:member.name,team:team.name,map:g.map})});
+      beat("csTeamKills",k[0]+k[1]+k[2]+k[3],{mode:"4v4",coach:member.name,team:team.name,map:g.map})}});
     const name=member.name;
     const key=JSON.stringify([name.toLowerCase()]);
     const row={...(coaches[key]||{name,kills:0,booyahs:0,titles:0})};
@@ -2128,7 +2132,7 @@ function runPlay(r) {
     c.live=null; c.liveT=null; c.liveMvp=null; c.liveAct = null; c.last = { n: s.n, day: s.day, ...result };
     c.si++; c.busy = 0;
     if (c.si >= c.S.length) awardNextAuctionBonus(r);
-    try { recordResults(r,priorKills,result); } catch(error){console.error("Falha ao salvar ranking",error.message)}
+    try { recordResults(r,priorKills,result,br?[]:cs); } catch(error){console.error("Falha ao salvar ranking",error.message)}
     push(r);
     if (c.auto && c.si < c.S.length) c.nextTimer = setTimeout(() => { if (r.ch === c && c.auto) play(r); }, 15000);
   };
