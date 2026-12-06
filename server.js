@@ -167,7 +167,7 @@ const swapFits = (t, i) => !!t.sob && t.out != null && (i.k == "p" ? Number.isIn
 const canBid = (t, i) => elig(t, i) || swapFits(t, i);
 // No Multileilão um humano com o time cheio ainda pode marcar uma carta para troca, então a carta espera por ele.
 const mayBid = (r, t, i) => canBid(t, i) || (!!r.sob && !!t.sid && (i.k == "p" ? t.p.length > 0 : !!t[i.k]));
-const bonus = (t, p) => p.k == "p" && p.team ? 2 * ((t.c && t.c.team == p.team ? 1 : 0) + (t.a && t.a.team == p.team ? 1 : 0)) : 0; // coach ou analista do mesmo time: +2; os dois: +4
+const bonus = (t, p) => p.k == "p" && p.team ? 2 * ((t.c && t.c.team == p.team ? 1 : 0) + (t.a && t.a.team == p.team ? 1 : 0)) + (!p.igl && t.p.some(x => x && x !== p && x.igl && x.team == p.team) ? 1 : 0) : 0; // coach ou analista do mesmo time: +2 cada; capitão (IGL) do mesmo time no elenco: +1
 const er = (t, p) => p.r + bonus(t, p);
 // ---------- formações (os 4 titulares) ----------
 // R = rush, B = bomba, S = suporte (SUPPORT ou SNIPER). RIFLER (só carta fictícia) conta como rush.
