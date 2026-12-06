@@ -151,6 +151,7 @@
 .ms-tabs button{padding:4px 10px;font-size:11px;font-weight:800;border-radius:7px;background:#1a2233;color:#cbd5e1;border:1px solid #334155;cursor:pointer}
 .ms-tabs button[aria-pressed=true]{background:#0ea5e9;color:#04121f;border-color:#38bdf8}
 .ms-tabs button:disabled{opacity:.55;cursor:default}
+.ms-tabs kbd{display:inline-grid;place-items:center;min-width:15px;height:15px;padding:0 3px;margin-left:3px;border:1px solid #475569;border-radius:4px;background:#0b1220;color:#94a3b8;font-size:9.5px;line-height:1}
 .ms-tabs button.ready{background:#16a34a;color:#fff;border-color:#4ade80}
 .pick-clock{color:#facc15}
 #fd [data-ev]{cursor:pointer;border-radius:6px}#fd [data-ev]:hover{background:#ffffff14}
@@ -292,13 +293,25 @@
       }
     });
 
-    view.help.addEventListener("click", e => {
-      const b = e.target.closest("[data-live]"); if (!b || b.disabled) return;
+    // ação já no apertar (pointerdown): a barra é redesenhada a cada lance (moedas mudam) e um "click" inteiro às vezes se perdia → tinha que clicar 2 vezes
+    let liveBusy = 0;
+    const liveBtn = b => {
+      if (!b || b.disabled || Date.now() - liveBusy < 350) return; liveBusy = Date.now();
       const k = b.dataset.live;
+      if (k === "geraUse") { geraAim = !geraAim; view.map.classList.toggle("pick", geraAim); liveMsg = geraAim ? { text: "Clique no mapa onde o raio vai cair.", until: Date.now() + 15000 } : null; return; }
       const GERA_MSG = { gera: ["Gera Raio comprado! Use numa troca ou no fim da partida.", "Não deu para comprar: sem moedas ou os 5 já foram vendidos."], geraUse: ["Raio lançado!", "Nenhum inimigo perto ou já tem um raio no mapa."] };
       socket.emit("liveAct", k === "barr" ? { kind: "barr", i: +b.dataset.i } : { kind: GERA_MSG[k] ? k : "radio" }, ok => {
         liveMsg = { text: GERA_MSG[k] ? GERA_MSG[k][ok ? 0 : 1] : ok ? (k === "barr" ? "Barracão aberto!" : "Rádio comprado: a próxima safe aparece em amarelo.") : (k === "barr" ? "Não deu para abrir: longe, sem moedas ou outro time chegou antes." : "Não deu para comprar o rádio."), until: Date.now() + 3500 };
       });
+    };
+    view.help.addEventListener("pointerdown", e => { if (e.button === 0) liveBtn(e.target.closest("[data-live]")); });
+    view.help.addEventListener("click", e => { if (e.detail === 0) liveBtn(e.target.closest("[data-live]")); }); // teclado (Enter/Espaço)
+    // atalhos: G = Gera Raio (compra; se já tem, liga/desliga a mira), R = rádio
+    document.addEventListener("keydown", e => {
+      if (e.ctrlKey || e.metaKey || e.altKey || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName) || e.target.isContentEditable || view.help.hidden) return;
+      const k = e.key.toLowerCase();
+      const b = k === "g" ? view.help.querySelector('[data-live="geraUse"]:not([disabled]), [data-live="gera"]:not([disabled])') : k === "r" ? view.help.querySelector('[data-live="radio"]:not([disabled])') : null;
+      if (b) { e.preventDefault(); liveBtn(b); }
     });
     view.help.addEventListener("click", e => {
       const b = e.target.closest("[data-pick]"); if (!b || b.disabled) return;
@@ -337,7 +350,7 @@
   function canPick(s) {
     return !!(s && s.st === "champ" && s.ch?.mode === "br" && s.ch.pick && !s.ch.live && !s.spectator && s.me >= 0 && (!s.ch.ids || s.ch.ids.includes(s.me)));
   }
-  let pickMode = "drop", pickLeft = null, pickT0 = 0;
+  let pickMode = "drop", pickLeft = null, pickT0 = 0, geraAim = false;
   function pickRemaining(c) {
     if (!c.pick) { pickLeft = null; return 0; }
     if (c.pick.left !== pickLeft) { pickLeft = c.pick.left; pickT0 = Date.now(); }
@@ -352,6 +365,14 @@
   }
   function onMapClick(event) {
     const s = state();
+    if (geraAim) { // Gera Raio: o clique escolhe onde cai (posição do mapa, descontando o zoom da câmera)
+      geraAim = false; view.map.classList.remove("pick");
+      const box = view.map.getBoundingClientRect(), z = view.camZ || { zs: 1, zx: 0, zy: 0 };
+      const sx = (event.clientX - box.left) / box.width * 100, sy = (event.clientY - box.top) / box.height * 100;
+      const x = clamp((sx - z.zx) / z.zs, 0, 100), y = clamp((sy - z.zy) / z.zs, 0, 100);
+      socket.emit("liveAct", { kind: "geraUse", x: +x.toFixed(1), y: +y.toFixed(1) }, ok => { liveMsg = { text: ok ? "Raio lançado!" : "Não deu: já tem um raio no mapa ou a queda acabou.", until: Date.now() + 3500 }; });
+      return;
+    }
     if (!mode?.startsWith("plan") || !canPick(s)) return;
     const { x, y } = mapPoint(event);
     if (isDead(s.ch.nextMap, { x, y })) return deadWarn({ x, y });
@@ -957,7 +978,7 @@
     }
     const cam = view.cam = view.cam && !ended ? view.cam : { zs: want, cx, cy }, ease = .12;
     cam.zs += (want - cam.zs) * ease; cam.cx += (cx - cam.cx) * ease; cam.cy += (cy - cam.cy) * ease;
-    const zs = cam.zs, zx = clamp(50 - cam.cx * zs, 100 - 100 * zs, 0), zy = clamp(50 - cam.cy * zs, 100 - 100 * zs, 0);
+    const zs = cam.zs, zx = clamp(50 - cam.cx * zs, 100 - 100 * zs, 0), zy = clamp(50 - cam.cy * zs, 100 - 100 * zs, 0); view.camZ = { zs, zx, zy };
     view.world.style.transform = `translate3d(${(zx / 100 * mapW).toFixed(2)}px,${(zy / 100 * mapH).toFixed(2)}px,0) scale(${zs.toFixed(4)})`;
 
     // reposiciona marcadores (GPU transform)
@@ -1170,9 +1191,9 @@
       const geraBusy = (live.geraAreas || []).some(([a, b]) => a <= due && due <= b);
       const geraLeft = GERA_STOCK - (live.geraPicks || []).filter(x => x[0] <= due).length;
       const geraBtn = geraUsed ? `<button type="button" disabled>⚡ ${esc(t_("Raio usado"))}</button>`
-        : geraMine ? `<button type="button" data-live="geraUse" ${geraBusy ? "disabled" : ""} title="${esc(t_(geraBusy ? "Já tem um raio no mapa: espere ele acabar" : "Joga o raio no inimigo mais perto: a área dá dano em quem ficar dentro"))}">⚡ ${esc(t_("Usar Gera Raio"))}</button>`
-        : `<button type="button" data-live="gera" ${geraLeft <= 0 || coins < GERA_COST ? "disabled" : ""} title="${esc(t_("Só os 5 primeiros times da queda conseguem comprar. Depois, você escolhe a hora de jogar."))}">⚡ ${esc(t_("Gera Raio"))} (${GERA_COST}🪙) ${geraLeft > 0 ? esc(t_("restam {0}", geraLeft)) : esc(t_("esgotado"))}</button>`;
-      setHTML(view.help, "help", `<span class="ms-tabs"><button type="button" data-live="radio" ${radioNow || coins < RADIO_COST ? "disabled" : ""} title="${esc(t_("Mostra a safe depois da próxima só para o seu time e deixa ele 20% mais forte até o fim da queda"))}">📻 ${esc(t_("Rádio"))} (${RADIO_COST}🪙)${radioN ? " " + radioN + "/" + RADIO_MAX : ""}</button>${geraBtn}</span>${msg ? `<span>${esc(t_(msg))}</span>` : ""}`);
+        : geraMine ? `<button type="button" data-live="geraUse" ${geraBusy ? "disabled" : ""} title="${esc(t_(geraBusy ? "Já tem um raio no mapa: espere ele acabar" : "Clique aqui e depois no mapa onde o raio vai cair: a área dá dano em quem ficar dentro"))}">⚡ ${esc(t_(geraAim ? "Cancelar mira" : "Usar Gera Raio"))} <kbd>G</kbd></button>`
+        : `<button type="button" data-live="gera" ${geraLeft <= 0 || coins < GERA_COST ? "disabled" : ""} title="${esc(t_("Só os 5 primeiros times da queda conseguem comprar. Depois, você escolhe a hora de jogar."))}">⚡ ${esc(t_("Gera Raio"))} (${GERA_COST}🪙) ${geraLeft > 0 ? esc(t_("restam {0}", geraLeft)) : esc(t_("esgotado"))} <kbd>G</kbd></button>`;
+      setHTML(view.help, "help", `<span class="ms-tabs"><button type="button" data-live="radio" ${radioNow || coins < RADIO_COST ? "disabled" : ""} title="${esc(t_("Mostra a safe depois da próxima só para o seu time e deixa ele 20% mais forte até o fim da queda"))}">📻 ${esc(t_("Rádio"))} (${RADIO_COST}🪙)${radioN ? " " + radioN + "/" + RADIO_MAX : ""} <kbd>R</kbd></button>${geraBtn}</span>${msg ? `<span>${esc(t_(msg))}</span>` : ""}`);
     } else {
       view.help.hidden = true;
     }
@@ -1190,7 +1211,7 @@
       else if (e.t === "hs") kfRow(`<span class="ic">💚</span>${tl(e.team)}${who(byId(s, e.team)?.name || "", e.team)}<small>${esc(t_("foi para o coração"))}</small>`, isMe(e.team), false, "rev");
       else if (e.t === "hr") kfRow(`<span class="ic">💚</span>${tl(e.team)}${who(byId(s, e.team)?.name || "", e.team)}<small>${esc(t_("levantou todos no coração"))} (${(e.players || []).length})</small>`, isMe(e.team), false, "rev");
       else if (e.t === "revive") kfRow(`<span class="ic">🛒</span>${tl(e.team)}${who(e.helper, e.team)}<small>${esc(t_("reviveu"))}</small>${who(e.player, e.team)}<small>${esc(t_("na loja"))}</small>`, isMe(e.team), false, "rev");
-      else if (e.t === "raio") kfRow(`<span class="ic">⚡</span>${tl(e.team)}${who(e.p, e.team)}<small>${esc(t_("jogou o Gera Raio em"))}</small>${tl(e.on)}${who(byId(s, e.on)?.name || "", e.on, 1)}`, isMe(e.team), isMe(e.on));
+      else if (e.t === "raio") kfRow(e.on == null ? `<span class="ic">⚡</span>${tl(e.team)}${who(e.p, e.team)}<small>${esc(t_("jogou o Gera Raio"))}</small>` : `<span class="ic">⚡</span>${tl(e.team)}${who(e.p, e.team)}<small>${esc(t_("jogou o Gera Raio em"))}</small>${tl(e.on)}${who(byId(s, e.on)?.name || "", e.on, 1)}`, isMe(e.team), e.on != null && isMe(e.on));
       else if (e.t === "shop") kfRow(`<span class="ic">🛒</span>${tl(e.team)}${who(byId(s, e.team)?.name || "", e.team)}<small>${esc(e.item)}</small>`, isMe(e.team), false, "rev");
       else if (e.t === "out") kfRow(`<span class="ic">💀</span>${tl(e.team)}${who(byId(s, e.team)?.name || "", e.team)}<small>#${e.place}</small>`, false, isMe(e.team), "out");
     }

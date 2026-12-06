@@ -1246,7 +1246,7 @@ const PICK_MS = SANDBOX_MODE ? 120000 : 30000; // tempo para escolher queda e ro
 const MAX_ROT = 10;     // pontos de rotação por time
 // Gera Raio: item da loja, 7 moedas, 1 por time; em cada queda só os 5 primeiros times que comprarem levam; só um raio por vez no mapa. O time guarda e joga numa troca
 // ou no fim da partida: abre uma área (GERA_R, % do mapa) que dá GERA_DMG de vida por lance em quem estiver dentro, por GERA_LANCES lances.
-const GERA = "Gera Raio", GERA_COST = 7, GERA_STOCK = 5, GERA_R = 3.2, GERA_DMG = 48, GERA_LANCES = 5, GERA_RANGE = 7;
+const GERA = "Gera Raio", GERA_COST = 7, GERA_STOCK = 5, GERA_R = 5, GERA_DMG = 48, GERA_LANCES = 9, GERA_RANGE = 7, GERA_THROW = 20; // área maior; 9 lances ≈ 30 s de jogo (7,5 s na tela em 4x); o técnico mira até GERA_THROW % do mapa
 const RADIO_COST = 2, RADIO_BONUS = .2, RADIO_MAX = 2; // rádio: 2 moedas, mostra a safe depois da próxima e deixa o time 20% mais forte no tiro até o fim da queda (soma: 2 rádios = 40%); compra a qualquer momento, até 2 por queda
 function dropsFor(r, c) {
   const drops = {}, map = mapFor(c.si + 1), stores = STORES[map] || [], z = zoneFor(c), theme = r.cfg.theme;
@@ -1720,17 +1720,25 @@ function queda(r, c, want = {}) {
     team.gera = holder; geraPicks.push([ev.length, team.t.id, holder.n, pay(team, GERA_COST)]);
     return true;
   }
-  // joga o Gera Raio no inimigo mais perto (até maxD % do mapa); sem ninguém perto, o time continua com ele
-  function throwGera(team, maxD) {
+  // joga o Gera Raio: bots miram no inimigo mais perto (até maxD % do mapa); o técnico escolhe o ponto (aim), limitado a GERA_THROW do time
+  function throwGera(team, maxD, aim) {
     if (!team.gera || !team.up.length) return false;
     if (geraLive.length) return false; // só um raio por vez no mapa
-    const at = posAt(team); let foe = null, fd = Infinity;
-    for (const x of alive) if (x !== team && x.up.length) { const p = posAt(x), d = Math.hypot(p.x - at.x, p.y - at.y); if (d < fd) { fd = d; foe = x; } }
-    if (!foe || fd > maxD) return false;
-    const p = posAt(foe), holder = team.up.includes(team.gera) ? team.gera : team.up[0], id = team.t.id;
+    const at = posAt(team); let foe = null, fd = Infinity, p;
+    if (aim) {
+      const dx = aim.x - at.x, dy = aim.y - at.y, d = Math.hypot(dx, dy), k = d > GERA_THROW ? GERA_THROW / d : 1;
+      p = { x: at.x + dx * k, y: at.y + dy * k };
+      for (const x of alive) if (x !== team && x.up.length) { const q = posAt(x), dd = Math.hypot(q.x - p.x, q.y - p.y); if (dd < fd) { fd = dd; foe = x; } }
+      if (fd > GERA_R * 2) foe = null; // caiu longe de todo mundo: o feed não cita alvo
+    } else {
+      for (const x of alive) if (x !== team && x.up.length) { const q = posAt(x), d = Math.hypot(q.x - at.x, q.y - at.y); if (d < fd) { fd = d; foe = x; } }
+      if (!foe || fd > maxD) return false;
+      p = posAt(foe);
+    }
+    const holder = team.up.includes(team.gera) ? team.gera : team.up[0], id = team.t.id;
     const area = { team, holder, x: Math.round(p.x * 100) / 100, y: Math.round(p.y * 100) / 100, left: GERA_LANCES, from: ev.length };
     team.gera = null; geraLive.push(area);
-    ev.push({ t: "raio", team: id, p: holder.n, pFictional: holder.fictional, on: foe.t.id });
+    ev.push({ t: "raio", team: id, p: holder.n, pFictional: holder.fictional, on: foe ? foe.t.id : null });
     area.row = [area.from, null, area.x, area.y, GERA_R, id, holder.n]; geraAreas.push(area.row);
     return true;
   }
@@ -1757,7 +1765,7 @@ function queda(r, c, want = {}) {
           else x.hp.set(pl, hp);
         }
       }
-      if (--area.left <= 0 || !alive.includes(area.team)) { area.row[1] = ev.length; geraLive.splice(geraLive.indexOf(area), 1); }
+      if (ev.length - area.from >= GERA_LANCES || !alive.includes(area.team)) { area.row[1] = ev.length; geraLive.splice(geraLive.indexOf(area), 1); } // dura GERA_LANCES lances da tela (o mesmo relógio do mapa)
     }
   }
   function liveOrders() {
@@ -1767,9 +1775,9 @@ function queda(r, c, want = {}) {
         if (at > ev.length || doneReq.has("g" + id + ":" + j)) return; doneReq.add("g" + id + ":" + j);
         buyGera(team);
       });
-      (want.geraUse?.[id] || []).forEach(({ at }, j) => {
+      (want.geraUse?.[id] || []).forEach(({ at, x, y }, j) => {
         if (at > ev.length || doneReq.has("u" + id + ":" + j)) return; doneReq.add("u" + id + ":" + j);
-        throwGera(team, GERA_RANGE * 1.4);
+        throwGera(team, GERA_RANGE * 1.4, x != null ? { x, y } : null);
       });
       (want.radio?.[id] || []).forEach(({ at, ph }, j) => {
         if (at > ev.length || doneReq.has("a" + id + ":" + j)) return; doneReq.add("a" + id + ":" + j);
@@ -2269,7 +2277,7 @@ function runPlay(r) {
     } else if (kind === "geraUse") {
       const has = (live.geraPicks || []).some(x => x[1] === tid && x[0] < at), used = live.ev.some((e, k) => k < at && e.t === "raio" && e.team === tid);
       if (!has || used || (want.geraUse[tid] || []).some(a => a.at >= at)) return false;
-      (want.geraUse[tid] ||= []).push({ at });
+      (want.geraUse[tid] ||= []).push(o && Number.isFinite(o.x) ? { at, x: o.x, y: o.y } : { at });
     } else return false;
     Object.assign(c, structuredClone(snap));
     const now = r.teams.map(t => t.p); r.teams.forEach((t, i) => { t.p = lineup[i] || t.p; });
@@ -2760,6 +2768,7 @@ io.on("connection", s => {
     let o = null;
     if (a.kind === "barr") { if (!Number.isInteger(a.i) || !c.live.barr?.[a.i]) return; o = a.i; }
     else if (!["radio", "gera", "geraUse"].includes(a.kind)) return;
+    if (a.kind === "geraUse" && Number.isFinite(+a.x) && Number.isFinite(+a.y)) o = { x: Math.max(0, Math.min(100, +a.x)), y: Math.max(0, Math.min(100, +a.y)) }; // ponto escolhido no mapa
     const ok = c.liveAct(m.tid, a.kind, o);
     if (typeof ack === "function") ack(ok);
     if (ok || a.kind === "barr") { pushSelf(r, m); emitLivePatch(r, m); }
