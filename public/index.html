@@ -260,7 +260,7 @@ body.br-stage #ftBanner{display:none}
 .br-dock .tile .rt{font-size:15px;margin-left:auto}
 .br-dock .tile .sub-btn{width:100%;margin:2px 0 0;padding:3px 6px;font-size:.68rem;text-align:center}
 /* nome grande: o Sub vai pro canto de cima e o nome corta com reticências em vez de sumir */
-.tile{position:relative}.tiles>.tile:not(.br-dock .tile)>.sub-btn{position:absolute;top:5px;right:6px;padding:2px 7px}.tile:not(.br-dock .tile) b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tile:not(.br-dock .tile) b .fl{vertical-align:-2px;margin-right:5px}.tile .rt{flex:none}
+.tile{position:relative}.tile:not(.br-dock .tile) b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tile:not(.br-dock .tile) b .fl{vertical-align:-2px;margin-right:5px}.tile .rt{flex:none}
 /* Pro Game Menu & Tournament Identity (FFWS Global · FFWS-BR · LAFF) */
 :root{--accent2:#38bdf8}
 html[data-theme=globals]{--y:#f7c61a;--yt:#fde047;--accent2:#38bdf8}
@@ -1628,7 +1628,7 @@ function mine(t,staff,compactDock=false){
   if(compactDock){
    return `<div class="tile ${roleCls} ${sel==i?"sel":""} ${p?"":"empty"} ${p&&fit(i)&&fit(i)!=="ok"?"fit-"+fit(i):""}" ${p&&sw?`data-i="${i}"`:""}><div class="tile-top"><div class="ph">${p?photo(p):""}</div><div style="min-width:0;flex:1"><small>${i<4?tr("starter"):tr("reserve")}</small>${p?`<b>${fl(p)}${playerName(p)}</b><small>${p.role}${alt(p)}${igl(p)}</small>`:""}</div>${p?`<span class="rt">${ov(p)}${syn}</span>`:""}</div>${p?`<div class="tile-meta">${killsBadge}${wepBadge}${fit(i)==="off"?`<small class="fit-tag">${ui("fora da função")}</small>`:fit(i)==="alt"?`<small class="fit-tag">${ui("improvisando")}</small>`:""}</div>`:""}${subBtn}</div>`;
   }
-  return `<div class="tile ${sel==i?"sel":""} ${p?"":"empty"} ${p&&fit(i)&&fit(i)!=="ok"?"fit-"+fit(i):""}" ${p&&sw?`data-i="${i}"`:""}><div class="ph">${p?photo(p):""}</div><div><small>${i<4?tr("starter"):tr("reserve")}</small>${p?`<b>${fl(p)}${playerName(p)}</b><small>${p.role}${alt(p)}${igl(p)}${paid(p)}</small>${p&&fit(i)==="off"?`<small class="fit-tag">${ui("fora da função")}</small>`:p&&fit(i)==="alt"?`<small class="fit-tag">${ui("improvisando")}</small>`:""}${killsBadge||wepBadge?`<div class="tile-meta">${killsBadge}${wepBadge}</div>`:""}`:""}</div>${subBtn}${p?`<span class="rt">${ov(p)}${syn}</span>`:""}</div>`;
+  return `<div class="tile ${sel==i?"sel":""} ${p?"":"empty"} ${p&&fit(i)&&fit(i)!=="ok"?"fit-"+fit(i):""}" ${p&&sw?`data-i="${i}"`:""}><div class="ph">${p?photo(p):""}</div><div><small>${i<4?tr("starter"):tr("reserve")}</small>${p?`<b>${fl(p)}${playerName(p)}</b><small>${p.role}${alt(p)}${igl(p)}${paid(p)}</small>${p&&fit(i)==="off"?`<small class="fit-tag">${ui("fora da função")}</small>`:p&&fit(i)==="alt"?`<small class="fit-tag">${ui("improvisando")}</small>`:""}${killsBadge||wepBadge?`<div class="tile-meta">${killsBadge}${wepBadge}</div>`:""}`:""}</div>${p?`<span class="rt">${ov(p)}${syn}</span>`:""}</div>`;
  };
  return`${selBanner}${t.id===S?.me?formRow(t,sw):""}<div class="tiles">${Array.from({length:5},(_,i)=>slot(t.p[i],i)).join("")}${staff?[t.c,t.a].map(x=>x?`<div class="tile"><div class="ph">${photo(x)}</div><div><small>${tr(x.k=="c"?"coach":"analyst")}${paid(x)}</small><b>${fl(x)}${playerName(x)}</b></div><span class="rt">${ov(x)}</span></div>`:"").join(""):""}</div>`}
 function bindSwap(){
