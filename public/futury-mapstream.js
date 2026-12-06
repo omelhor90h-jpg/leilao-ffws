@@ -25,7 +25,7 @@
   const KIT_CHANCE = 12;
   const KIT_MAX = 3;
   const MAX_ROT = 10;
-  const RADIO_COST = 2, RADIO_MAX = 2, GERA_COST = 7, GERA_STOCK = 5; // Gera Raio: 7 moedas, só os 5 primeiros times de cada queda
+  const RADIO_COST = 2, RADIO_MAX = 2, GERA_COST = 7, GERA_STOCK = 5, GERA_R = 5, GERA_THROW = 20; // mesmos valores do servidor (área do raio e alcance da mira) // Gera Raio: 7 moedas, só os 5 primeiros times de cada queda
   let liveMsg = null;
   const MAP_IMAGES = { bermuda: "/maps/bermuda.webp?v=2", kalahari: "/maps/kalahari.webp?v=2", purgatorio: "/maps/purgatorio.webp?v=2", nexterra: "/maps/nexterra.webp?v=2", solara: "/maps/solara.webp?v=2" };
   const MAP_LABEL = { bermuda: "Bermuda", kalahari: "Kalahari", purgatorio: "Purgatório", nexterra: "Nexterra", solara: "Solara" };
@@ -285,7 +285,10 @@
     }
 
     view.map.addEventListener("click", onMapClick);
+    view.map.addEventListener("mouseleave", () => { view.aimPt = null; });
     view.map.addEventListener("mousemove", e => {
+      { const box = view.map.getBoundingClientRect(); view.aimPt = { sx: (e.clientX - box.left) / box.width * 100, sy: (e.clientY - box.top) / box.height * 100 }; }
+      if (geraAim) view.map.style.cursor = "crosshair";
       const s = state();
       if (mode?.startsWith("plan") && canPick(s)) {
         const p = mapPoint(e);
@@ -298,7 +301,7 @@
     const liveBtn = b => {
       if (!b || b.disabled || Date.now() - liveBusy < 350) return; liveBusy = Date.now();
       const k = b.dataset.live;
-      if (k === "geraUse") { geraAim = !geraAim; view.map.classList.toggle("pick", geraAim); liveMsg = geraAim ? { text: "Clique no mapa onde o raio vai cair.", until: Date.now() + 15000 } : null; return; }
+      if (k === "geraUse") { geraAim = !geraAim; view.map.classList.toggle("pick", geraAim); view.map.style.cursor = geraAim ? "crosshair" : ""; liveMsg = geraAim ? { text: "Clique no mapa onde o raio vai cair.", until: Date.now() + 15000 } : null; return; }
       const GERA_MSG = { gera: ["Gera Raio comprado! Use numa troca ou no fim da partida.", "Não deu para comprar: sem moedas ou os 5 já foram vendidos."], geraUse: ["Raio lançado!", "Nenhum inimigo perto ou já tem um raio no mapa."] };
       socket.emit("liveAct", k === "barr" ? { kind: "barr", i: +b.dataset.i } : { kind: GERA_MSG[k] ? k : "radio" }, ok => {
         liveMsg = { text: GERA_MSG[k] ? GERA_MSG[k][ok ? 0 : 1] : ok ? (k === "barr" ? "Barracão aberto!" : "Rádio comprado: a próxima safe aparece em amarelo.") : (k === "barr" ? "Não deu para abrir: longe, sem moedas ou outro time chegou antes." : "Não deu para comprar o rádio."), until: Date.now() + 3500 };
@@ -366,7 +369,7 @@
   function onMapClick(event) {
     const s = state();
     if (geraAim) { // Gera Raio: o clique escolhe onde cai (posição do mapa, descontando o zoom da câmera)
-      geraAim = false; view.map.classList.remove("pick");
+      geraAim = false; view.map.classList.remove("pick"); view.map.style.cursor = "";
       const box = view.map.getBoundingClientRect(), z = view.camZ || { zs: 1, zx: 0, zy: 0 };
       const sx = (event.clientX - box.left) / box.width * 100, sy = (event.clientY - box.top) / box.height * 100;
       const x = clamp((sx - z.zx) / z.zs, 0, 100), y = clamp((sy - z.zy) / z.zs, 0, 100);
@@ -1106,6 +1109,27 @@
         ctx.fillStyle = `rgba(239,68,68,${.28 + .1 * pulse})`; ctx.fill();
         ctx.strokeStyle = "#ef4444"; ctx.lineWidth = 2; ctx.stroke();
         geraTag = { x: gSx, y: gSy - rad - 4, text: "⚡ " + t_("RAIO DE {0}", String(byId(s, gt)?.logo || byId(s, gt)?.name || "").toUpperCase()) };
+      }
+      if (geraAim && view.aimPt && s.me >= 0) {
+        let cx = 0, cy = 0, n = 0;
+        for (const [key, el] of dots) if (key.startsWith(s.me + "|") && el._st === "alive" && el._wx != null) { cx += el._wx; cy += el._wy; n++; }
+        let ax = (view.aimPt.sx - zx) / zs, ay = (view.aimPt.sy - zy) / zs;
+        ctx.save();
+        if (n) {
+          cx /= n; cy /= n;
+          const dx = ax - cx, dy = ay - cy, d = Math.hypot(dx, dy);
+          if (d > GERA_THROW) { ax = cx + dx * GERA_THROW / d; ay = cy + dy * GERA_THROW / d; } // passou do alcance: cai na borda
+          const [rSx, rSy] = worldToScreen(cx, cy, zx, zy, zs);
+          ctx.setLineDash([6, 5]); ctx.beginPath(); ctx.arc(rSx, rSy, (GERA_THROW / 100) * zs * W, 0, Math.PI * 2);
+          ctx.strokeStyle = "rgba(251,146,60,.6)"; ctx.lineWidth = 1.5; ctx.stroke();
+        }
+        const [aSx, aSy] = worldToScreen(ax, ay, zx, zy, zs), ar = Math.max(6, (GERA_R / 100) * zs * W);
+        ctx.setLineDash([5, 4]); ctx.beginPath(); ctx.arc(aSx, aSy, ar, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(239,68,68,.2)"; ctx.fill(); ctx.strokeStyle = "#ef4444"; ctx.lineWidth = 2; ctx.stroke();
+        ctx.setLineDash([]); ctx.beginPath();
+        ctx.moveTo(aSx - 7, aSy); ctx.lineTo(aSx + 7, aSy); ctx.moveTo(aSx, aSy - 7); ctx.lineTo(aSx, aSy + 7);
+        ctx.strokeStyle = "#fecaca"; ctx.lineWidth = 1.5; ctx.stroke();
+        ctx.restore();
       }
       if (geraTag && !view.geraTag) {
         view.geraTag = document.createElement("div");
