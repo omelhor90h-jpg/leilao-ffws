@@ -95,6 +95,7 @@
 .ms-ticker{position:absolute;top:8px;right:8px;display:flex;flex-direction:column;gap:4px;align-items:flex-end;max-width:72%;z-index:3;pointer-events:none}
 .ms-ticker div{font-size:11px;color:#fff;background:rgba(0,0,0,.66);padding:3px 8px;border-radius:6px;border:1px solid rgba(255,255,255,.15)}
 .ms-ticker .call{border-color:#f87171;color:#fecaca;font-weight:800}.ms-ticker .rev{border-color:#4ade80;color:#bbf7d0}
+.ms-ticker .mine{font-weight:800;color:#fff;background:linear-gradient(90deg,rgba(250,204,21,.35),rgba(0,0,0,.72));border:1px solid #facc15;box-shadow:0 0 10px rgba(250,204,21,.45);border-left-width:4px}.ms-ticker .mine.lost{background:linear-gradient(90deg,rgba(239,68,68,.4),rgba(0,0,0,.72));border-color:#ef4444;box-shadow:0 0 10px rgba(239,68,68,.45)}
 .ms-p.revived .ball{animation:msRev 1.2s ease}@keyframes msRev{0%{box-shadow:0 0 0 0 #4ade80}60%{box-shadow:0 0 0 10px rgba(74,222,128,0)}}
 .ms-banner{position:absolute;left:8px;right:8px;bottom:8px;z-index:3;font-size:12px;font-weight:700;color:#fff;background:rgba(0,0,0,.7);padding:6px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.15);pointer-events:none}
 .ms-banner.win{left:50%;top:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 30px 14px;border-radius:16px;background:radial-gradient(circle at 50% 30%,rgba(60,40,0,.92),rgba(0,0,0,.88));border:2px solid #fbbf24;box-shadow:0 0 30px rgba(251,191,36,.55);text-align:center;animation:msBooyah .6s cubic-bezier(.2,1.6,.4,1) both}
@@ -701,16 +702,16 @@
     view.svg.innerHTML = shots.join("");
 
     // ticker no mapa
-    const recent = [];
+    const recent = [], me = s.me >= 0 && !s.spectator ? s.me : null, mine = (good, bad, base = "") => { const c = [base, good ? "mine" : bad ? "mine lost" : ""].filter(Boolean).join(" "); return c ? ` class="${c}"` : ""; }; // destaque do seu time: dourado quando é bom, vermelho quando você perde alguém
     for (let i = due - 1; i >= 0 && recent.length < 4; i--) {
       const e = live.ev[i];
-      if (e.t === "k") recent.push(`<div>🔫 ${esc(e.kp)} → ${esc(e.vp)}${e.weapon ? ` <small style="opacity:.75;font-weight:600">· ${esc(e.weapon)}</small>` : ""}</div>`);
-      else if (e.t === "z") recent.push(`<div>🌀 ${esc(e.vp)} ${esc(t_("caiu para a safe"))}</div>`);
+      if (e.t === "k") recent.push(`<div${mine(me != null && e.kt === me, me != null && e.vt === me)}>🔫 ${esc(e.kp)} → ${esc(e.vp)}${e.weapon ? ` <small style="opacity:.75;font-weight:600">· ${esc(e.weapon)}</small>` : ""}</div>`);
+      else if (e.t === "z") recent.push(`<div${mine(false, me != null && e.vt === me)}>🌀 ${esc(e.vp)} ${esc(t_("caiu para a safe"))}</div>`);
       else if (e.t === "call") recent.push(`<div class="call">⚔️ ${esc(t_("Quebra de call"))}: ${e.teams.map(id => esc(teams[id]?.name)).join(" x ")}</div>`);
-      else if (e.t === "hs") recent.push(`<div class="rev">💚 ${esc(teams[e.team]?.name)} ${esc(t_("foi para o coração"))}</div>`);
-      else if (e.t === "hr") recent.push(`<div class="rev">💚 ${esc(teams[e.team]?.name)} ${esc(t_("levantou todos no coração"))} (${(e.players || []).length})</div>`);
-      else if (e.t === "revive") recent.push(`<div class="rev">🛒 ${esc(e.helper)} ${esc(t_("reviveu"))} ${esc(e.player)} ${esc(t_("na loja"))}</div>`);
-      else if (e.t === "out") recent.push(`<div>💀 ${esc(teams[e.team]?.name)} · #${e.place}</div>`);
+      else if (e.t === "hs") recent.push(`<div${mine(me != null && e.team === me, false, "rev")}>💚 ${esc(teams[e.team]?.name)} ${esc(t_("foi para o coração"))}</div>`);
+      else if (e.t === "hr") recent.push(`<div${mine(me != null && e.team === me, false, "rev")}>💚 ${esc(teams[e.team]?.name)} ${esc(t_("levantou todos no coração"))} (${(e.players || []).length})</div>`);
+      else if (e.t === "revive") recent.push(`<div${mine(me != null && e.team === me, false, "rev")}>🛒 ${esc(e.helper)} ${esc(t_("reviveu"))} ${esc(e.player)} ${esc(t_("na loja"))}</div>`);
+      else if (e.t === "out") recent.push(`<div${mine(false, me != null && e.team === me)}>💀 ${esc(teams[e.team]?.name)} · #${e.place}</div>`);
     }
     setHTML(view.ticker, "ticker", recent.join(""));
     // aviso de eliminação: fica uns 2s na tela depois que o time cai
