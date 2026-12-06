@@ -888,6 +888,8 @@ function bagSlotFor(wName) {
   return sl === "close" ? "b" : sl === "throw" ? "th" : "a";
 }
 // Quando o time coleta uma mochila (🎒) com armas aleatórias, cada jogador compara com a arma atual usando estatísticas e escolhe só se melhorar
+const WEAP_PICKS = 2; // cada jogador troca de arma no máximo 2 vezes por queda (mochila, barracão, cidade ou loja; arremessável não conta)
+const canPick = l => (l?.picks || 0) < WEAP_PICKS;
 function chooseFromBackpack(team, bagWeapons, weaponsMap, theme) {
   const given = [];
   if (!Array.isArray(bagWeapons) || !bagWeapons.length) return given;
@@ -900,7 +902,7 @@ function chooseFromBackpack(team, bagWeapons, weaponsMap, theme) {
       const key = plObj.id + ":" + slot;
       if (usedPlayerSlot.has(key)) continue;
       const wl = weaponsMap.get(plObj);
-      if (!wl) continue;
+      if (!wl || (slot !== "th" && !canPick(wl))) continue; // já pegou as 2 armas desta queda
       const curWep = wl[slot] || null;
       if (curWep === cand) continue;
       const candScore = evaluateWeaponForPlayer(plObj, cand, theme);
@@ -916,7 +918,7 @@ function chooseFromBackpack(team, bagWeapons, weaponsMap, theme) {
     if (bestPl) {
       const wl = weaponsMap.get(bestPl);
       const prev = wl[slot] || null;
-      wl[slot] = cand;
+      wl[slot] = cand; if (slot !== "th") wl.picks = (wl.picks || 0) + 1;
       wl.tier = Math.max(wl.tier || 1, weaponQualityTier(wl.a, theme), weaponQualityTier(wl.b, theme));
       usedPlayerSlot.add(bestPl.id + ":" + slot);
       given.push([bestPl.n, { slot, from: prev, to: cand, tier: wl.tier, score: +bestCandScore.toFixed(2) }]);
@@ -988,7 +990,7 @@ function upgradePlayerWeapon(p, l, theme, source = "bag") {
       if (gain > bestGain) { bestGain = gain; bestSlot = sl; bestW = cand; }
     }
     const prev = l[bestSlot];
-    l[bestSlot] = bestW;
+    l[bestSlot] = bestW; if (bestSlot !== "th" && bestW !== prev) l.picks = (l.picks || 0) + 1;
     l.tier = 3;
     if (!l.th || Math.random() < 0.7) l.th = R(["Granada", "Granada Dragão", "Bomba Congelante", "M79"]);
     return { slot: bestSlot, from: prev, to: bestW, tier: l.tier };
@@ -1004,7 +1006,7 @@ function upgradePlayerWeapon(p, l, theme, source = "bag") {
   }
   if (bestSlot && bestW) {
     const prev = l[bestSlot];
-    l[bestSlot] = bestW;
+    l[bestSlot] = bestW; if (bestSlot !== "th" && bestW !== prev) l.picks = (l.picks || 0) + 1;
     l.tier = Math.min(3, Math.max((l.tier || 1) + 1, weaponQualityTier(l.a, theme)));
     return { slot: bestSlot, from: prev, to: bestW, tier: l.tier };
   }
@@ -1507,7 +1509,7 @@ function queda(r, c, want = {}) {
       if (barrTaken.has(i) || !wants(team, i) || upCoins(team) < need || d > BARR_REACH * (prio === "recursos" ? RES_REACH : 1) || alive.some(o => o !== team && wants(o, i) && upCoins(o) >= BARR_COST && Math.hypot(x - posAt(o).x, y - posAt(o).y) < d)) return; // se outro time com moedas está mais perto, ele abre
       barrTaken.add(i); const paid = pay(team, BARR_COST); team.power *= 1 + BARR_BONUS; barrPicks.push([ev.length, team.t.id, i, paid]);
       const given = [];
-      for (const plObj of team.up.slice(0, 2)) { const wl = weapons.get(plObj); if (wl) given.push([plObj.n, upgradePlayerWeapon(plObj, wl, theme, "barr")]); }
+      for (const plObj of team.up.filter(p => canPick(weapons.get(p))).slice(0, 2)) { const wl = weapons.get(plObj); if (wl) given.push([plObj.n, upgradePlayerWeapon(plObj, wl, theme, "barr")]); }
       if (given.length) lootPicks.push([ev.length, team.t.id, -1, given]);
     });
   }
@@ -1590,7 +1592,7 @@ function queda(r, c, want = {}) {
     let lv = team.loot;
     for (const st of stores) if (!team.seen.has(String(st)) && Math.hypot(st[0] - at.x, st[1] - at.y) <= LOOT_RINGS[2]) {
       team.seen.add(String(st)); lv++;
-      const targetPl = team.up.slice().sort((a, b) => (weapons.get(a)?.tier || 1) - (weapons.get(b)?.tier || 1))[0];
+      const targetPl = team.up.filter(p => canPick(weapons.get(p))).sort((a, b) => (weapons.get(a)?.tier || 1) - (weapons.get(b)?.tier || 1))[0];
       if (targetPl && weapons.get(targetPl)) upgradePlayerWeapon(targetPl, weapons.get(targetPl), theme, "city");
     }
     team.lootPh = ph;
@@ -1879,7 +1881,7 @@ function queda(r, c, want = {}) {
         team.helmet = Math.min(3, (team.helmet || 0) + 1);
         team.lastShop = ev.length;
       } else if (coinsAvail >= SHOP_WEP_COST) {
-        const targetPl = team.up.slice().sort((a, b) => (weapons.get(a)?.tier || 1) - (weapons.get(b)?.tier || 1))[0];
+        const targetPl = team.up.filter(p => canPick(weapons.get(p))).sort((a, b) => (weapons.get(a)?.tier || 1) - (weapons.get(b)?.tier || 1))[0];
         const wl = targetPl && weapons.get(targetPl);
         if (wl && (wl.tier || 1) < 3) {
           pay(team, SHOP_WEP_COST);
