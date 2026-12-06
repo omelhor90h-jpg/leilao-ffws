@@ -41,6 +41,7 @@ pode "dormir" sem uso e demorar alguns segundos para acordar. Importante: as sal
 
 **Mapa aberto (battle royale)**: pontuação por queda: kill = 1 ponto; booyah 12; 2º 9; 3º 8; 4º 7; 5º 6; 6º 5; 7º 4; 8º 3; 9º 2; 10º 1; 11º e 12º 0.
 - *Pontos corridos*: número fixo de quedas (4, 6, 8 ou 12). Vence quem somar mais pontos (desempate: booyahs, depois abates).
+- *Rodadas (dias)*: o anfitrião escolhe de 1 a 10 dias. No mapa aberto (pontos corridos) cada dia tem o número de quedas escolhido ("Dia 1 · Queda 1"...); no 4v4 as etapas do campeonato são divididas entre os dias. Quando um dia acaba, o histórico mostra o resumo do dia.
 - *Champion Rush*: quedas sem limite. Com 110 pontos o time ativa o Champion Rush, e só vence se der booyah em uma queda **depois** da queda em que ativou (ativou na queda 7, só pode vencer da queda 8 em diante).
 
 O líder pode simular fase por fase ou clicar em **Simular até o fim**. A tela final inclui o ranking individual de MVP por abates. No Battle Royale, os revives desempatarão o ranking. No 4v4, os abates individuais são simulados por rodada.
