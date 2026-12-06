@@ -1,0 +1,80 @@
+ATUALIZACOES E MODIFICACOES - LEILAO FFWS (VERSAO DE TESTES)
+============================================================
+
+Opa, segue tudo o que foi feito e mexido nessa versao de testes, bem direto ao ponto:
+
+
+1. ORGANIZACAO DO PROJETO (IGUAL AO C9 ANALYZER)
+------------------------------------------------
+- Mapeamos o projeto inteiro em pastas e arquivos .md dentro de docs/ (ARCHITECTURE, INTEGRATION, REQUIREMENTS, DATA, ASSETS, STATUS, HANDOFF e AGENTS.md na raiz).
+- Tambem ficou salvo o estudo completo das armas, winrate e movimentacao em docs/STUDY_C9_WEAPONS_AND_MOVEMENT.md.
+
+
+2. USO 100% DA BASE DO C9 ANALYZER (SEPARADO POR PERIODO)
+---------------------------------------------------------
+- Criei o script tools/sync-c9-db.py que gera o data/c9_profiles.json puxando direto do banco do C9 Analyzer, mas respeitando certinho o periodo de cada campeonato (sem misturar dado de uma epoca na outra):
+  * FFWS-BR: so conta o periodo da FFWS BR (68/69 jogadores e 14/14 times).
+  * FFWS Global: so conta o periodo do FFWS Global 2026 (112/120 jogadores e 20/24 times).
+  * LAFF: so conta os jogos/eventos da LAFF (63/127 jogadores e 14/24 times).
+- Cada jogador puxa estatisticas reais daquele periodo: kills por queda, dano, HS%, primeiro a derrubar, primeiro a cair, gelo, cura, armas que realmente usa e habitos/personagens (sem ativar sistema de habilidades por agora, so usando como base estatistica).
+- Os times tambem puxam estilo de jogo e taxa de vitoria em quebra de call do periodo.
+- Adicionamos as armas do meta que faltavam no BR (Skorp, M590, M7, VSK94, Granada Dragao, Gera Raio, Winchester, Harpia) e corrigimos o bug que deixava granada cair no slot de longa distancia.
+
+
+3. MOCHILAS ROSAS (LOOT REAL POR JOGADOR)
+-----------------------------------------
+- As bolsinhas rosas no chao agora trazem armas aleatorias e cada jogador do squad escolhe a melhor com base nas estatisticas e na funcao dele (priorizando quem ta de pe antes de quem ta caido).
+- Essas armas equipadas definem de verdade o poder da equipe na troca, quem atira e qual arma sai na kill.
+- Tiramos a opcao/tooltip de ver o loot da mochila ao passar o mouse (fica sem spoiler no mapa, funcionando so na logica interna).
+
+
+4. SISTEMA DE LOJA E DANO MAIS REALISTA
+---------------------------------------
+- Loja atualizada no estilo do spec atual (sem habilidades): alem de reviver, o time que encosta na loja com moeda sobrando compra Colete/Capacete (ate nv.3), Chip/Upgrade de Arma e Gel/Kit, respeitando a prioridade de moedas (salvar vs recursos) e sem travar/inflar o relogio da safe.
+- Revive de loja agora tem cooldown por equipe, nao rola no meio da trocacao e fecha na late safe igual no Free Fire (acabou aquele loop absurdo de dezenas de revives que deixava 10 times vivos na safe minuscula).
+- Dano por arma bem mais parecido com a realidade: 200 de HP, curva de distancia por classe (sniper, 12, SMG/pistola, rifle, arremessavel), chance de capa baseada no HS% do jogador na base C9 (segurada pelo capacete), penetracao de armadura e cobertura.
+- A trocacao acontece em rajada dinamica (com chance de contra-ataque se o cara sobreviver ao 1o tiro) e a vida agora desce progressivamente durante o tiroteio, em vez de pular de 200 pra 0 do nada.
+
+
+5. INTELIGENCIA DOS BONECOS, COLISAO, GAS E MOVIMENTACAO
+--------------------------------------------------------
+- Arrumado o problema de um time passar reto pelo outro sem brigar: quando duas equipes se trombam (inclusive durante rotacao), elas param e trocam tiro. A unica excecao e quando o time ta com 1 ou 2 jogadores vivos indo salvar os caidos na loja.
+- Arrumado o gas e a rotacao: times fora da safe a partir da Safe 2 cortam a rotacao e correm de verdade pra dentro da safe (sincronizado no servidor e no mapa). Quem insiste em ficar fora ou fica preso toma dano progressivo real do gas e morre.
+- Calibrado o alcance de trocacao na rotacao e os hot-drops pras eliminacoes irem acontecendo desde o comeco da queda, chegando um endgame limpo de ~3 a 4 equipes na Safe 5/6 em vez de virar um bolo de 10 times.
+- Removido o "efeito bolha" (aqueles bonecos se encostando e pulando pro outro lado) e ajustada a velocidade da partida, resposta dos bonecos e camera pra ficar dinamico na mesma velocidade do site em producao.
+- Rotacao e movimentacao natural estilo FFWS: bots agora montam rotas em curva com 2 a 3 waypoints (passando por loot/compounds e flancos em vez de ir reto pra safe), usam curva suave Catmull-Rom sem quinas secas, seguram compounds dentro da safe em vez de deslizar pro meio, e os 4 jogadores de cada equipe se movem de forma organica conforme a funcao (Rusher puxando a frente, Bomber no flanco, Sniper/Suporte fechando a retaguarda, virando suave pro inimigo durante a trocacao).
+- Funcoes (Rusher, Bomber, Sniper/Suporte) agora pesam de verdade na distancia da troca, cobertura e quem entra na linha de frente.
+
+
+6. INTERFACE NOVA, MENU DE JOGO E PERFORMANCE (60+ FPS)
+-------------------------------------------------------
+- Desativada a atualizacao global pra sala toda quando alguem faz uma acao pessoal depois do leilao (trocar jogador, formacao, estilo, moeda, rota, esconder saldo etc.) - agora atualiza so pra quem mexeu, sem travar a tela dos outros.
+- Layout da partida reorganizado igual ao desenho do Paint: 3 colunas (esquerda tabela/feed/controles, centro mapa quadrado + barra do seu time logo embaixo, direita lista de equipes) e responsivo no celular.
+- Tiramos a aba de "Rendimento do Time", "Boost Tatico" e "Meta (/goal)".
+- Melhorado o sistema de substituicao (botao rapido de troca direta com o reserva + clique pra trocar) e mostrando claramente quantas kills cada jogador do time ta na partida.
+- Diminuido o espaco entre nome e arma na lista de equipes pra nao cortar os numeros, mostrando a arma equipada de cada jogador sem poluir o mapa.
+- Kill feed sempre visivel no desktop e no mobile, mostrando distancia em metros (m) e dano no BR e no 4v4.
+- Menu inicial melhorado com praticas de jogo: seletor visual em 1 clique pra FFWS Global, FFWS-BR e LAFF (cada um com sua identidade visual/cores), faixas de cor por funcao nos cards do elenco e fluxo bem facil de jogar.
+- Otimizacao pesada pra web nao ficar travando: efeitos/safe/moedas/tiros migrados pro Canvas + movimentacao em GPU (translate3d), rodando cravado acima de 60 FPS (nos testes bateu ~105-115 FPS).
+
+
+7. ANALISTA C9 DENTRO DO JOGO
+-----------------------------
+- Fundo removido da foto enviada (recorte limpo) e colocada no Analista C9 no BR, Legends e LAFF (public/photos/br/analistas/C9.webp, public/photos/analistas/C9.webp, public/laff/staff/C9.png e data/laff.json).
+
+
+8. AMBIENTE DE TESTES, SIMULACAO EM MASSA E ZIP
+-----------------------------------------------
+- Criado modo sandbox isolado na porta 3001 (start-sandbox.ps1, usando var_test sem mexer na producao), com botao "Jogar BR Agora" pra cair direto numa partida com 11 bots, escolher drop e rotacao e testar tudo na hora.
+- Criados scripts de teste e simulacao em massa (tools/sim-bench.js, tools/mass-sim.js, tools/test-sandbox-e2e.js e tools/test-browser-e2e.js): rodamos centenas de quedas BR e milhares de series 4v4 + teste real no navegador (desktop e mobile) pra caçar e corrigir todos os gaps.
+- Pacote completo zipado pronto em: leilao-ffws-site-teste.zip
+
+
+9. BASE ATUALIZADA INTEGRADA (CLASSIFICATORIA + FINAL ATE 24 TIMES E DIAS)
+--------------------------------------------------------------------------
+- Integramos todas as novidades da base mais recente (leilao-ffws-site (1).zip) sem perder nenhuma das melhorias acima:
+  * Modo "Classificatoria + Final" no BR suportando ate 24 equipes (com no maximo 12 jogando cada queda e o mapa mostrando so as 12 ativas).
+  * Regulamentos oficiais automaticos ao escolher Classificatoria + Final no lobby: FFWS-BR (14 times, rodizio de folgas, final 6 quedas + Rush 160), LAFF (24 times, 4 grupos, 6 direto + repescagem), FFWS Global Finals (24 times, 4 grupos, Fase 2 em potes + Last Chance + Rush 80) e LATAM (18 times, 4 direto + playoffs + repescagem + Rush 110).
+  * Rodadas divididas em dias com resumo automatico de cada dia encerrado, linha de corte na tabela e aviso de quem folga na queda.
+  * Formato/dias/quedas configurados direto no lobby (travados apos o leilao) e possibilidade de trocar jogador durante a queda ja valendo na proxima.
+  * Atualizacoes de funcoes alternativas (alt) nos elencos de BR e LAFF preservando a foto recortada do Analista C9.

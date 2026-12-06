@@ -4,6 +4,10 @@ const { randomBytes, createHash, timingSafeEqual } = require("node:crypto");
 const { Server } = require("socket.io");
 const PUB = path.join(__dirname, "public"), THEMES = require("./data/themes.json"), DATA = {};
 for (const id of Object.keys(THEMES)) DATA[id] = require(`./data/${id}.json`);
+let C9_PROFILES = {};
+try { C9_PROFILES = JSON.parse(fs.readFileSync(path.join(__dirname, "data/c9_profiles.json"), "utf8")).themes || {}; } catch {}
+const c9Player = (theme, name) => C9_PROFILES[theme]?.players?.[name] || null;
+const c9Team = (theme, logoName) => C9_PROFILES[theme]?.teams?.[logoName] || null;
 const app = express(), srv = http.createServer(app), io = new Server(srv, { maxHttpBufferSize: 65536 });
 const { traffic, observeHttp, observeEngine, reportTraffic } = require("./traffic");
 app.use(observeHttp);
@@ -186,11 +190,11 @@ function formFit(t, f) {
 // Estilo de jogo (só muda quando o time anda para a safe; não mexe na força):
 // adiantado sai cedo e pega lugar na safe, atrasado joga por dentro da borda e entra por último, agressivo sai cedo
 // atrás de briga, misto é o padrão. Bot sem técnico ganha um estilo fixo pelo número do time.
-const STYLES = { misto: [.08, .55], adiantado: [.04, .42], atrasado: [.15, .65], agressivo: [.05, .48] };
+const STYLES = { misto: [.08, .60], adiantado: [.04, .48], atrasado: [.14, .70], agressivo: [.06, .52] };
 // prioridade das moedas: salvar (guarda para reviver), recursos (gasta em barracão e não anda até a loja para reviver) ou equilibrado
 const COIN_PRIOS = ["salvar", "recursos"], coinPrio = t => COIN_PRIOS.includes(t.cp) ? t.cp : "equilibrado";
 const SAVE_REVIVE = .55, RES_REACH = 1.4; // salvar: chance de andar até a loja e reviver (o normal é .33); recursos: alcance maior para abrir barracão
-const styleOf = t => STYLES[t.sty] ? t.sty : t.sid ? "misto" : Object.keys(STYLES)[t.id % 4];
+const styleOf = (t, theme) => STYLES[t.sty] ? t.sty : t.sid ? "misto" : (c9Team(theme, t.logo)?.sty || Object.keys(STYLES)[t.id % 4]);
 const AUTO_FORM = "2r1s1b"; // automática: 2 rushs, 1 sniper e 1 bomba
 const FORMS_ON = true; // formação ligada: escolhida pelo técnico, pesa na força do time
 const teamForm = t => FORMS_ON ? formFit(t, FORMS[t.f] ? t.f : AUTO_FORM) : { k: 1 };
@@ -217,7 +221,7 @@ function swapTrade(r, a, i, b, j) {
     [a[i], b[j]] = [want, give];
   }
   const touched = (team, id) => (team === a.id && id === give.id) || (team === b.id && id === want.id);
-  r.offers = r.offers.filter(f => !touched(f.from, f.gid) && !touched(f.to, f.wid));
+  r.offers = (r.offers || []).filter(f => !touched(f.from, f.gid) && !touched(f.to, f.wid));
 }
 
 // ---------- o que cada pessoa enxerga ----------
@@ -231,7 +235,7 @@ function view(r, m) {
   const o = { futuryTheme, mi: r.members.indexOf(m), code: r.code, st: r.st, host: m.sid == r.host, cfg: r.cfg, spectator: !!m.spectator, seat: !!m.spectator && (r.st === "lobby" ? participants(r).length < Math.min(r.cfg.total, cap(dat(r), r.cfg.fmt)) : !!availableTeam(r)), nextBudgetBonus: m.nextBudgetBonus || 0, me: m.tid ?? -1, members: r.members.map(x => ({ id: x.sid, name: x.name, hideMoney: !!x.hideMoney, futury:memberBadge(x), badges:roomBadges(x), logo: x.logo, host: x.sid == r.host, ready: !!x.ready, spectator: !!x.spectator, connected: io.sockets.sockets.has(x.sid) })) };
   if (r.st == "lobby") { o.chat = r.chat || []; return o; }
   o.chat = (r.chat || []).slice(-40);
-  o.teams = r.teams.map(t => ({ id: t.id, name: t.name, out: t.out ?? null, futury:memberBadge(r.members.find(x=>x.sid===t.sid)), badges:roomBadges(r.members.find(x=>x.sid===t.sid)), logo: t.logo, budget: hid(t) ? null : t.budget, n: filled(t), bot: !t.sid, mb: hid(t) ? null : maxBid(t), f: t.f || null, sty: styleOf(t), styPick: t.sty || null, cp: t.cp || null, ig: t.iglReq ? 1 : 0, form: FORMS_ON ? (({ f, fit, off, alt, noIgl }) => ({ f, fit, off, alt, noIgl }))(teamForm(t)) : null, p: t.p.map(p => pd(t, hp(t, p))), c: pd(t, hs(t, t.c)), a: pd(t, hs(t, t.a)), s: r.st == "auction" || hide(t) ? null : +str(t).toFixed(1) }));
+  o.teams = r.teams.map(t => ({ id: t.id, name: t.name, out: t.out ?? null, futury:memberBadge(r.members.find(x=>x.sid===t.sid)), badges:roomBadges(r.members.find(x=>x.sid===t.sid)), logo: t.logo, budget: hid(t) ? null : t.budget, n: filled(t), bot: !t.sid, mb: hid(t) ? null : maxBid(t), f: t.f || null, sty: styleOf(t, r.cfg.theme), styPick: t.sty || null, cp: t.cp || null, ig: t.iglReq ? 1 : 0, form: FORMS_ON ? (({ f, fit, off, alt, noIgl }) => ({ f, fit, off, alt, noIgl }))(teamForm(t)) : null, p: t.p.map(p => pd(t, hp(t, p))), c: pd(t, hs(t, t.c)), a: pd(t, hs(t, t.a)), s: r.st == "auction" || hide(t) ? null : +str(t).toFixed(1) }));
   if (r.st == "auction") {
     const c = r.cur;
     o.cur = c && { it: blind(c.it), bids:r.bidFeed, bid: c.bid, by: c.by ? c.by.id : null, left: Math.max(0, c.end - Date.now()), pass: [...c.pass] };
@@ -252,7 +256,7 @@ function view(r, m) {
     };
     o.offers = r.offers.map(f => ({ id: f.id, from: f.from, to: f.to, give: find(f.from, f.gid), want: find(f.to, f.wid) })).filter(f => (f.from == m.tid || f.to == m.tid) && f.give && f.want);
   }
-  if (r.st == "champ") { const c = r.ch; o.ch = { mode: c.mode || "4v4", q: c.q, days: c.days || 1, ids: c.mode === "br" && c.si < c.S.length ? stageIds(c, c.S[c.si]) : null, plan: c.plan || null, clsT: c.clsT || null, rep: c.rep || 0, clsRank: c.clsRank || null, ph: c.ph || null, tabs: c.tabs || null, phs: c.cls ? [{ key: "cls", name: "Classificatória", info: PHASES[c.cls].info }, ...PHASES[c.cls].list.map(p => ({ key: p.key, name: p.name, info: p.info })), { key: "final", name: "Final" }] : null, phIds: c.cls ? Object.fromEntries([...PHASES[c.cls].list.map(p => p.key), "final"].map(k => [k, c.phIds[k] || phaseIds(c, k, c.ranks)])) : null, cuts: c.cls && c.ph !== "final" ? phaseCuts(c) : null, fin: c.fin || null, finFmt: c.finFmt || null, rushPts: c.rushPts || 110, rush: c.mode === "br" && rushOn(c, c.S[Math.min(c.si, c.S.length - 1)]), auto: c.auto, speed: c.speed || 4, fmt: c.fmt, gr: c.gr, T: c.live && c.liveT ? c.liveT : c.T, hist: c.hist, last: c.last, S: c.S.map(s => s.n), si: c.si, champ: c.si >= c.S.length ? champion(r) : null, busy: c.busy, live:c.live?{...c.live,elapsed:Date.now()-c.live.start}:null, drops: c.drops || {}, rots: m.tid != null && c.rots?.[m.tid] ? { [m.tid]: c.rots[m.tid] } : {}, rotCount: Object.fromEntries(Object.entries(c.rots || {}).map(([id, l]) => [id, l?.length || 0])), /* rota: só o técnico do time vê a dele; os outros veem só quantos pontos */ ready: c.ready || {}, pick: c.pick ? { left: Math.max(0, c.pick.until - Date.now()) } : null, nextMap: c.mode === "br" && c.si < c.S.length ? mapFor(c.si + 1) : null, nextZone: c.mode === "br" && c.si < c.S.length && !c.live ? zoneFor(c) : null, nextStores: c.mode === "br" && c.si < c.S.length ? STORES[mapFor(c.si + 1)] || [] : [], nextCoins: c.mode === "br" && c.si < c.S.length ? COINS[mapFor(c.si + 1)] || [] : [], nextLoot: c.mode === "br" && c.si < c.S.length && !c.live ? groundLootFor(c, mapFor(c.si + 1)) : [], nextBarr: c.mode === "br" && c.si < c.S.length ? BARRACKS[mapFor(c.si + 1)] || [] : [], nextHearts: c.mode === "br" && c.si < c.S.length ? HEARTS[mapFor(c.si + 1)] || [] : [], draft: c.draft ? { done: !!c.draft.doneAt, order: DRAFT_ORDER, chars: CS_CHARS, list: c.draft.list.map(d => ({ a: d.a, b: d.b, step: d.step, bans: d.bans, picks: d.picks, left: Math.max(0, d.t0 + DRAFT_MS - Date.now()) })) } : null }; if (o.ch.champ != null) o.ch.mvp = mvpRanking(c); }
+  if (r.st == "champ") { const c = r.ch; const nextMap = c.mode === "br" && c.si < c.S.length ? mapFor(c.si + 1) : null; const nextLoot = nextMap && !c.live ? groundLootFor(c, nextMap) : []; o.ch = { mode: c.mode || "4v4", q: c.q, days: c.days || 1, ids: c.mode === "br" && c.si < c.S.length ? stageIds(c, c.S[c.si]) : null, plan: c.plan || null, clsT: c.clsT || null, rep: c.rep || 0, clsRank: c.clsRank || null, ph: c.ph || null, tabs: c.tabs || null, phs: c.cls ? [{ key: "cls", name: "Classificatória", info: PHASES[c.cls].info }, ...PHASES[c.cls].list.map(p => ({ key: p.key, name: p.name, info: p.info })), { key: "final", name: "Final" }] : null, phIds: c.cls ? Object.fromEntries([...PHASES[c.cls].list.map(p => p.key), "final"].map(k => [k, c.phIds[k] || phaseIds(c, k, c.ranks)])) : null, cuts: c.cls && c.ph !== "final" ? phaseCuts(c) : null, fin: c.fin || null, finFmt: c.finFmt || null, rushPts: c.rushPts || 110, rush: c.mode === "br" && rushOn(c, c.S[Math.min(c.si, c.S.length - 1)]), auto: c.auto, speed: c.speed || 4, fmt: c.fmt, gr: c.gr, T: c.live && c.liveT ? c.liveT : c.T, hist: c.hist, last: c.last, S: c.S.map(s => s.n), si: c.si, champ: c.si >= c.S.length ? champion(r) : null, busy: c.busy, live:c.live?{...c.live,elapsed:Date.now()-c.live.start}:null, drops: c.drops || {}, rots: m.tid != null && c.rots?.[m.tid] ? { [m.tid]: c.rots[m.tid] } : {}, rotCount: Object.fromEntries(Object.entries(c.rots || {}).map(([id, l]) => [id, l?.length || 0])), /* rota: só o técnico do time vê a dele; os outros veem só quantos pontos */ ready: c.ready || {}, pick: c.pick ? { left: Math.max(0, c.pick.until - Date.now()) } : null, nextMap, nextZone: nextMap && !c.live ? zoneFor(c) : null, nextStores: nextMap ? STORES[nextMap] || [] : [], nextCoins: nextMap ? COINS[nextMap] || [] : [], nextLoot, lootWeaponStats: nextLoot.length ? lootWeaponStatsFor(nextLoot, r.cfg.theme) : undefined, nextBarr: nextMap ? BARRACKS[nextMap] || [] : [], nextHearts: nextMap ? HEARTS[nextMap] || [] : [], draft: c.draft ? { done: !!c.draft.doneAt, order: DRAFT_ORDER, chars: CS_CHARS, list: c.draft.list.map(d => ({ a: d.a, b: d.b, step: d.step, bans: d.bans, picks: d.picks, left: Math.max(0, d.t0 + DRAFT_MS - Date.now()) })) } : null, myPlayers: m.tid != null && m.tid >= 0 ? teamPlayersView(r, c, m.tid) : null }; if (o.ch.champ != null) o.ch.mvp = mvpRanking(c); }
   return o;
 }
 function chatAdd(r, entry) { r.chat = [...(r.chat || []), {...entry, time: Date.now()}].slice(-80); }
@@ -260,6 +264,52 @@ const push = r => r.members.forEach(m => {
   const socket = io.sockets.sockets.get(m.sid);
   if (socket) socket.emit("state", view(r,m));
 });
+const pushSelf = (r, m) => {
+  const socket = io.sockets.sockets.get(m.sid);
+  if (socket) socket.emit("state", view(r, m));
+};
+const pushTeams = (r, tids) => {
+  const set = new Set(tids);
+  r.members.forEach(m => {
+    if (!set.has(m.tid)) return;
+    const socket = io.sockets.sockets.get(m.sid);
+    if (socket) socket.emit("state", view(r, m));
+  });
+};
+const emitSquadStrengths = (r, exceptM) => {
+  for (const m of r.members) {
+    if (m === exceptM) continue;
+    const socket = io.sockets.sockets.get(m.sid);
+    if (!socket) continue;
+    socket.emit("squadStrengths", r.teams.map(t => ({
+      id: t.id,
+      s: r.st == "auction" || (r.cfg.hideOver && t.id !== m.tid) ? null : +str(t).toFixed(1)
+    })));
+  }
+};
+const emitPickUpdate = (r, exceptM) => {
+  const c = r.ch; if (!c) return;
+  const payload = {
+    drops: c.drops || {},
+    ready: c.ready || {},
+    rotCount: Object.fromEntries(Object.entries(c.rots || {}).map(([id, l]) => [id, l?.length || 0]))
+  };
+  for (const m of r.members) {
+    if (m === exceptM) continue;
+    const socket = io.sockets.sockets.get(m.sid);
+    if (socket) socket.emit("pickUpdate", payload);
+  }
+};
+const emitLivePatch = (r, exceptM) => {
+  const c = r.ch; if (!c?.live) return;
+  const l = c.live;
+  const patch = { n: l.n, ev: l.ev, w: l.w, ms: l.ms, lootUps: l.lootUps, pickups: l.pickups, lootPicks: l.lootPicks, barrPicks: l.barrPicks, holds: l.holds, engPairs: l.engPairs, detours: l.detours, radioPicks: l.radioPicks, rotCuts: l.rotCuts };
+  for (const m of r.members) {
+    if (m === exceptM) continue;
+    const socket = io.sockets.sockets.get(m.sid);
+    if (socket) socket.emit("livePatch", patch);
+  }
+};
 function pushBid(r, entry) {
   const c = r.cur;
   const update = { code:r.code, idx:r.idx, sob:!!r.sob, entry, bid:c.bid, by:c.by?.id ?? null, pass:[...c.pass], left:Math.max(0,c.end-Date.now()) };
@@ -487,6 +537,14 @@ function mvpRanking(c) {
     return { ...player, rank };
   });
 }
+function teamPlayersView(r, c, tid) {
+  const t = r.teams[tid]; if (!t) return null;
+  const src = c.live && c.liveMvp ? c.liveMvp : c.mvp;
+  return t.p.map((p, idx) => {
+    const st = src?.get(tid + ":" + p.id);
+    return { id: p.id, n: p.n, role: p.role, starter: idx < 4, kills: st?.kills || 0, revives: st?.revives || 0 };
+  });
+}
 function mkChamp(r, fmt, days = 1) {
   const c = { fmt, mvp: new Map(), si: 0, W: {}, L: {}, hist: [], last: null, gr: [], T: {}, busy: 0 };
   r.teams.forEach(t => c.T[t.id] = { p: 0, sw: 0, sl: 0, rw: 0, rl: 0, mw: 0, ml: 0 });
@@ -584,13 +642,22 @@ const CS_CHAR = Object.fromEntries(CS_CHARS.map(x => [x.id, x]));
 const DRAFT_ORDER = [[0, "ban"], [1, "ban"], [0, "pick"], [1, "pick"], [1, "pick"], [0, "pick"], [0, "pick"], [1, "pick"], [1, "pick"], [0, "pick"]];
 const DRAFT_MS = 20000, DRAFT_BOT_MS = 1200; // tempo de cada escolha; bot escolhe em ~1s
 const draftFree = d => CS_CHARS.filter(x => !d.bans.flat().includes(x.id) && !d.picks.flat().includes(x.id));
-const draftBot = d => { const free = draftFree(d).sort((x, y) => y.b - x.b); return free[Math.floor(Math.random() * Math.min(3, free.length))].id; }; // um dos 3 melhores livres
+const draftBot = (d, team, theme) => {
+  const free = draftFree(d);
+  if (team?.p?.length && theme) {
+    const favs = new Set(team.p.map(p => (c9Player(theme, p.n)?.ch || "").toLowerCase()).filter(Boolean));
+    const hit = free.find(x => favs.has(x.n.toLowerCase()) || favs.has(x.id));
+    if (hit) return hit.id;
+  }
+  const sorted = free.sort((x, y) => y.b - x.b);
+  return sorted[Math.floor(Math.random() * Math.min(3, sorted.length))].id;
+}; // prioriza personagem real do período C9 ou um dos 3 melhores livres
 function draftApply(d, id) {
   const [side, kind] = DRAFT_ORDER[d.step]; if (!draftFree(d).some(x => x.id === id)) return false;
   (kind === "ban" ? d.bans : d.picks)[side].push(id); d.step++; d.t0 = Date.now(); return true;
 }
 const draftAuto = () => { const d = { bans: [[], []], picks: [[], []], step: 0 }; while (d.step < DRAFT_ORDER.length) draftApply(d, draftBot(d)); return d; };
-function csRound(map, n, teams, kit, coins, streak) {
+function csRound(map, n, teams, kit, coins, streak, theme) {
   const sideA = Math.floor((n - 1) / 3) % 2; // troca de lado a cada 3 rounds
   const [pn, px, py] = (CS_POIS[map] || CS_POIS.Bermuda)[(n - 1) % 7];
   // compra
@@ -607,7 +674,7 @@ function csRound(map, n, teams, kit, coins, streak) {
   });
   // drop evolutivo: cai no meio da área e fica mais forte com os rounds; quem pega ganha força e moedas
   const tier = n <= 3 ? 1 : n <= 7 ? 2 : 3;
-  const pw = teams.map((team, ti) => team.p.slice(0, 4).map((p, k) => { const pl = kit[ti][k]; return Math.max(5, er(team, p) - 45) * teamForm(team).k * (1 + (CS_CHAR[pl.ch]?.b || 0)) * csPower(map, pl.w) * (pl.colete ? 1.08 : 1) * (pl.capacete ? 1.04 : 1) * (pl.gel ? 1.02 : 1) * (pl.granada ? 1.02 : 1); }));
+  const pw = teams.map((team, ti) => team.p.slice(0, 4).map((p, k) => { const pl = kit[ti][k], c9 = c9Player(theme, p.n), c9Edge = c9 ? 1 + Math.min(.08, c9.kpm * .025 + (c9.hsPct || 0) * .001) : 1; return Math.max(5, er(team, p) - 45) * c9Edge * teamForm(team).k * (1 + (CS_CHAR[pl.ch]?.b || 0)) * csPower(map, pl.w) * (pl.colete ? 1.08 : 1) * (pl.capacete ? 1.04 : 1) * (pl.gel ? 1.02 : 1) * (pl.granada ? 1.02 : 1); }));
   const sum = x => x.reduce((a, b) => a + b, 0);
   const dropTeam = Math.random() < .8 ? (Math.random() < sum(pw[0]) / (sum(pw[0]) + sum(pw[1])) ? 0 : 1) : null;
   if (dropTeam != null) pw[dropTeam] = pw[dropTeam].map(v => v * (1 + .05 * tier));
@@ -638,7 +705,7 @@ function csGame(r, map, teams, lineups, chars) {
   const kit = [0, 1].map(ti => [0, 1, 2, 3].map(k => ({ ch: chars?.[ti]?.[k] || "" }))), coins = [0, 1].map(() => [0, 0, 0, 0]), streak = [0, 0], sc = [0, 0], rounds = [];
   for (let n = 1; sc[0] < 6 && sc[1] < 6; n++) {
     coins.forEach(list => list.forEach((v, k) => list[k] = Math.min(CS_MAX, v + CS_INCOME[Math.min(10, n - 1)])));
-    const rd = csRound(map, n, teams, kit, coins, streak);
+    const rd = csRound(map, n, teams, kit, coins, streak, r.cfg.theme);
     sc[rd.win]++; rd.sc = [...sc]; rounds.push(rd);
     for (const kl of rd.kills) if (!kl.z) lineups[kl.ks][kl.k].stats.kills++;
     // fim do round: quem morreu perde a arma e a proteção; utilitários são gastos; moedas por resultado, abates e drop
@@ -669,7 +736,7 @@ function series(r, a, b, bo, chars) {
 }
 
 // ---------- mapa aberto (battle royale) ----------
-// Nomes do catálogo oficial do Free Fire, sem entradas duplicadas.
+// Nomes do catálogo oficial do Free Fire + meta C9, sem entradas duplicadas.
 const BR_WEAPONS = [
   "Arma de Escudo", "Quebra-Gel", "Trogon", "RGS50", "Metralhadora", "CG15", "Katana", "AN94",
   "Pistola de Tratamento", "MGL140", "P90", "XM8", "M60", "SPAS12", "Bastão", "SVD",
@@ -679,21 +746,262 @@ const BR_WEAPONS = [
   "Machete", "M82B", "M1887", "Thompson", "PARAFAL", "Arma de Plasma", "Canhão de Mão", "Carapina",
   "AUG", "Vector", "Foice", "MAG-7", "Kord", "M1917", "USP-2", "MAC10",
   "AC80", "Bisão", "Arma Laser de Tratamento", "Carga Extra", "M24", "G36", "Fuzil de tratamento", "Bomba Congelante",
-  "Lança-chamas", "MiniUZI", "Faca FF", "Granada de Fumaça", "Atiradeira", "Woodpecker", "Kingfisher"
+  "Lança-chamas", "MiniUZI", "Faca FF", "Granada de Fumaça", "Atiradeira", "Woodpecker", "Kingfisher",
+  "Skorp", "M590", "M7", "VSK94", "Winchester", "Gera Raio", "Harpia", "Granada Dragão", "RPK", "HeatGun"
 ];
-// Armas por função: sniper = sniper e rifle de longe; rusher = rifle e armas de perto; bomber = arremessáveis e de tudo.
-const W_SNIPER = ["AWM", "Kar98k", "M82B", "M24", "SVD", "SKS", "M14", "VSS", "Woodpecker", "AC80", "M1917"];
-const W_RIFLE = ["AK", "M4A1", "SCAR", "XM8", "AN94", "FAMAS", "Groza", "PARAFAL", "AUG", "G36", "Kingfisher", "M60", "M249", "Kord"];
-const W_CLOSE = ["M1887", "M1014", "SPAS12", "MAG-7", "Trogon", "MP40", "UMP", "MP5", "P90", "Thompson", "Vector", "MAC10", "MiniUZI", "Bisão", "CG15", "DESERT EAGLE", "M500", "Katana"];
-const W_THROW = ["Granada", "Granada", "Granada", "MGL140", "M79", "RGS50"];
+// Armas por função e slot: sniper/marksman (longa), rifle (média/longa), close (curta/SMG/12/pistola), throw (arremessáveis).
+const W_SNIPER = ["AWM", "Kar98k", "M82B", "M24", "VSK94", "SVD", "SKS", "M14", "VSS", "Woodpecker", "AC80", "Winchester", "Carapina", "Harpia"];
+const W_RIFLE = ["M7", "AK", "M4A1", "SCAR", "XM8", "AN94", "FAMAS", "Groza", "PARAFAL", "AUG", "G36", "Kingfisher", "M60", "M249", "Kord", "RPK", "Arma de Escudo", "HeatGun"];
+const W_CLOSE = ["Skorp", "M590", "MAG-7", "Trogon", "M1887", "M1014", "SPAS12", "Carga Extra", "MP40", "UMP", "MP5", "P90", "Thompson", "Vector", "MAC10", "MiniUZI", "Bisão", "CG15", "DESERT EAGLE", "M500", "M1917", "USP-2", "Katana"];
+const W_THROW = ["Granada", "Bomba Congelante", "Granada Dragão", "M79", "MGL140", "RGS50", "Gera Raio"];
+const W_ENTRY_PRIMARY = ["VSS", "SKS", "M14", "XM8", "AN94", "FAMAS", "M4A1", "AK", "SCAR", "Kingfisher"];
+const W_ENTRY_CLOSE = ["MiniUZI", "MAC10", "MP5", "UMP", "P90", "M1917", "DESERT EAGLE", "USP-2", "Thompson", "Vector"];
+const W_AIRDROP = ["AWM", "M82B", "M79", "M249", "Groza", "Gera Raio", "Granada Dragão", "Bomba Congelante"];
+// Pools aleatórios para mochilas (🎒) no chão: mistura realista de armas comuns, meta C9 e raras
+const W_BAG_PRIMARY_COMMON = ["M4A1", "AK", "SCAR", "XM8", "AN94", "FAMAS", "AUG", "G36", "PARAFAL", "Kingfisher", "Kord", "M60", "RPK", "SKS", "M14", "VSS", "Winchester", "Carapina"];
+const W_BAG_PRIMARY_HIGH = ["M7", "Woodpecker", "AC80", "Kar98k", "VSK94", "SVD", "M24", "Arma de Escudo", "Groza", "M249", "Harpia", "AWM", "M82B"];
+const W_BAG_CLOSE_COMMON = ["MP5", "UMP", "P90", "Thompson", "Vector", "MAC10", "MiniUZI", "Bisão", "MP40", "M1014", "SPAS12", "DESERT EAGLE", "M1917"];
+const W_BAG_CLOSE_HIGH = ["Skorp", "M590", "MAG-7", "Trogon", "M1887", "Carga Extra"];
+const W_BAG_THROW = ["Granada", "Bomba Congelante", "Granada Dragão", "Gera Raio", "M79", "RGS50"];
+function rollBagWeapons() {
+  const prim = Math.random() < 0.48 ? R(W_BAG_PRIMARY_HIGH) : R(W_BAG_PRIMARY_COMMON);
+  const close = Math.random() < 0.45 ? R(W_BAG_CLOSE_HIGH) : R(W_BAG_CLOSE_COMMON);
+  const bag = [prim, close];
+  if (Math.random() < 0.55) {
+    const extra = Math.random() < 0.58 ? R(W_BAG_THROW) : (Math.random() < 0.5 ? R(W_BAG_PRIMARY_HIGH) : R(W_BAG_CLOSE_HIGH));
+    if (!bag.includes(extra)) bag.push(extra);
+  }
+  return bag;
+}
+function weaponStatInfo(wName, theme) {
+  const slot = weaponSlotOf(wName);
+  const c9w = C9_PROFILES[theme]?.weapons?.[wName] || C9_PROFILES.globals?.weapons?.[wName];
+  const isShotgun = W_SHOTGUN.includes(wName);
+  const baseDmg = slot === "sniper" ? (W_HIGH_PEN.includes(wName) ? 132 : 112) : isShotgun ? 138 : slot === "close" ? 96 : slot === "throw" ? 114 : 98;
+  return {
+    s: slot,
+    dmg: baseDmg,
+    wr: +(c9w?.wrKill ?? 11.5).toFixed(1),
+    top3: +(c9w?.top3Kill ?? 30).toFixed(0),
+    kills: c9w?.kills || 0
+  };
+}
+function lootWeaponStatsFor(spots, theme) {
+  const out = {};
+  for (const sp of spots || []) {
+    for (const w of sp[2] || []) if (!out[w]) out[w] = weaponStatInfo(w, theme);
+  }
+  return out;
+}
+function weaponQualityTier(wName, theme) {
+  if (!wName) return 1;
+  if (W_AIRDROP.includes(wName) || ["M7", "M590", "Skorp", "Woodpecker", "AC80", "VSK94", "Kar98k", "Harpia"].includes(wName)) return 3;
+  const c9w = C9_PROFILES[theme]?.weapons?.[wName] || C9_PROFILES.globals?.weapons?.[wName];
+  if ((c9w?.wrKill ?? 0) >= 13 || (c9w?.kills ?? 0) >= 200) return 2;
+  return W_ENTRY_PRIMARY.includes(wName) || W_ENTRY_CLOSE.includes(wName) ? 1 : 2;
+}
+// Avalia uma arma aleatória para um jogador específico com base nas estatísticas reais (C9 winrate/dano/top3 + função + afinidade do jogador)
+function evaluateWeaponForPlayer(p, wName, theme) {
+  if (!wName) return 0;
+  const r = roleOf(p);
+  const slot = weaponSlotOf(wName);
+  const c9 = theme ? c9Player(theme, p.n) : null;
+  const c9w = C9_PROFILES[theme]?.weapons?.[wName] || C9_PROFILES.globals?.weapons?.[wName];
+  const idealD = r === "SNIPER" ? (slot === "close" ? 2 : 6.5) : r === "RUSHER" ? (slot === "close" ? 1.8 : 4.2) : r === "BOMBER" ? (slot === "throw" ? 3.5 : 4.5) : (slot === "close" ? 2.2 : 4.8);
+  let score = weaponScore(wName, idealD, r === "BOMBER" ? 0.35 : 0.1, theme);
+  // Estatísticas globais/regionais da arma na base C9 (winrate, top3 e colocação média)
+  if (c9w) {
+    score *= 1 + Math.max(-0.14, Math.min(0.22, ((c9w.wrKill ?? 11.5) - 11.5) * 0.015 + ((c9w.top3Kill ?? 30) - 30) * 0.004));
+    if (c9w.avgPlKill) score *= 1 + Math.max(-0.08, Math.min(0.10, (5.8 - c9w.avgPlKill) * 0.03));
+  }
+  // Encaixe pela função e perfil estatístico do jogador (hsPct, dpm, kpm, fk, passivas)
+  const pas = (c9?.passives || []).map(x => String(x).toLowerCase());
+  const ch = String(c9?.ch || "").toLowerCase();
+  if (r === "SNIPER" && slot === "sniper") score *= 1.24 + Math.min(0.14, ((c9?.dpm || 900) - 900) * 0.00012);
+  else if (r === "SNIPER" && slot === "rifle") score *= 0.88;
+  else if (r === "RUSHER" && slot === "close") score *= 1.18 + Math.min(0.12, ((c9?.kpm || 1.2) - 1.2) * 0.06);
+  else if (r === "RUSHER" && W_SNIPER.includes(wName) && !["Woodpecker", "AC80", "Winchester"].includes(wName)) score *= 0.72;
+  else if (r === "BOMBER" && slot === "throw") score *= 1.28;
+  if ((c9?.hsPct || 0) >= 6 && slot === "sniper") score *= 1.07;
+  if ((ch === "skyler" || pas.includes("moco") || pas.includes("maro") || pas.includes("rafael")) && slot === "sniper") score *= 1.08;
+  if ((ch === "oscar" || pas.includes("nikita") || pas.includes("joseph") || pas.includes("luna")) && slot === "close") score *= 1.08;
+  if ((ch === "a124" || pas.includes("alvaro")) && slot === "throw") score *= 1.15;
+  // Afinidade estatística pessoal do jogador com a arma (histórico real de kills)
+  const norm = s => String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  const nw = norm(wName);
+  const sA = (c9?.wSlots?.a || []).map(norm), sB = (c9?.wSlots?.b || []).map(norm), sTh = (c9?.wSlots?.th || []).map(norm), sAll = (c9?.w || []).map(norm);
+  if (sA[0] === nw || sB[0] === nw || sTh[0] === nw) score *= 1.26;
+  else if (sA.includes(nw) || sB.includes(nw) || sTh.includes(nw)) score *= 1.16;
+  else if (sAll.includes(nw)) score *= 1.09;
+  return score;
+}
+function bagSlotFor(wName) {
+  const sl = weaponSlotOf(wName);
+  return sl === "close" ? "b" : sl === "throw" ? "th" : "a";
+}
+// Quando o time coleta uma mochila (🎒) com armas aleatórias, cada jogador compara com a arma atual usando estatísticas e escolhe só se melhorar
+function chooseFromBackpack(team, bagWeapons, weaponsMap, theme) {
+  const given = [];
+  if (!Array.isArray(bagWeapons) || !bagWeapons.length) return given;
+  const roster = [...team.up, ...team.down.map(z => z.player)];
+  const usedPlayerSlot = new Set();
+  for (const cand of bagWeapons) {
+    const slot = bagSlotFor(cand);
+    let bestPl = null, bestGain = 0.03, bestCandScore = 0;
+    for (const plObj of roster) {
+      const key = plObj.id + ":" + slot;
+      if (usedPlayerSlot.has(key)) continue;
+      const wl = weaponsMap.get(plObj);
+      if (!wl) continue;
+      const curWep = wl[slot] || null;
+      if (curWep === cand) continue;
+      const candScore = evaluateWeaponForPlayer(plObj, cand, theme);
+      const curScore = curWep ? evaluateWeaponForPlayer(plObj, curWep, theme) : 0;
+      const gain = candScore - curScore;
+      const aliveBias = team.up.includes(plObj) ? 0.02 : 0;
+      if (gain + aliveBias > bestGain) {
+        bestGain = gain + aliveBias;
+        bestPl = plObj;
+        bestCandScore = candScore;
+      }
+    }
+    if (bestPl) {
+      const wl = weaponsMap.get(bestPl);
+      const prev = wl[slot] || null;
+      wl[slot] = cand;
+      wl.tier = Math.max(wl.tier || 1, weaponQualityTier(wl.a, theme), weaponQualityTier(wl.b, theme));
+      usedPlayerSlot.add(bestPl.id + ":" + slot);
+      given.push([bestPl.n, { slot, from: prev, to: cand, tier: wl.tier, score: +bestCandScore.toFixed(2) }]);
+    }
+  }
+  return given;
+}
 const roleOf = p => { const r = String(p.role || "").toUpperCase(); return r === "SUPPORT" ? "SNIPER" : r; };
-const loadout = p => { const r = roleOf(p); return r === "SNIPER" ? { a: R(W_SNIPER), b: R(W_RIFLE) } : r === "BOMBER" ? { a: R([...W_RIFLE, ...W_SNIPER]), b: R(W_CLOSE), t: 1 } : { a: R(W_RIFLE), b: R(W_CLOSE) }; };
-// arma da kill: escolhe da mochila do jogador pela distância (d em % do mapa; longe >= 3)
-function killWeapon(p, l, d) {
-  const far = d != null && d >= 3, r = roleOf(p), x = Math.random();
-  if (r === "SNIPER") return far ? (x < .8 ? l.a : l.b) : (x < .35 ? l.a : l.b);
-  if (r === "BOMBER") { if (x < .4) return R(W_THROW); const longe = W_SNIPER.includes(l.a); return far ? (longe || x < .8 ? l.a : l.b) : (longe ? (x < .7 ? l.b : l.a) : (x < .55 ? l.a : l.b)); }
-  return far ? (x < .8 ? l.a : l.b) : (x < .35 ? l.a : l.b);
+const matchBrWeapon = (wName) => {
+  if (!wName) return null;
+  const u = String(wName).toUpperCase().replace(/[^A-Z0-9]/g, "");
+  return BR_WEAPONS.find(w => w.toUpperCase().replace(/[^A-Z0-9]/g, "") === u) || null;
+};
+const weaponSlotOf = (wName) => W_SNIPER.includes(wName) ? "sniper" : W_CLOSE.includes(wName) ? "close" : W_THROW.includes(wName) ? "throw" : "rifle";
+// Eficiência da arma por distância (d em % do mapa) e winrate real da base C9
+function weaponScore(wName, d, vCov, theme) {
+  if (!wName) return 0.9;
+  const slot = weaponSlotOf(wName);
+  const c9w = C9_PROFILES[theme]?.weapons?.[wName] || C9_PROFILES.globals?.weapons?.[wName];
+  const wr = c9w?.wrKill ?? 11.5;
+  const tierEdge = Math.max(0.84, Math.min(1.18, 1 + (wr - 11.5) * 0.012));
+  let rangeFit = 1;
+  if (d != null) {
+    if (d < 3) rangeFit = slot === "close" ? 1.28 : slot === "throw" ? (vCov > 0.15 ? 1.25 : 0.95) : slot === "rifle" ? 0.96 : 0.62;
+    else if (d < 6) rangeFit = slot === "rifle" ? 1.2 : slot === "sniper" ? 1.08 : slot === "throw" ? 1.12 : 0.92;
+    else rangeFit = slot === "sniper" ? 1.35 : slot === "rifle" ? 1.05 : slot === "throw" ? 0.75 : 0.5;
+  }
+  return tierEdge * rangeFit;
+}
+function playerHabitBonus(p, theme, d, vCov) {
+  const c9 = theme ? c9Player(theme, p.n) : null;
+  if (!c9) return 1;
+  const ch = String(c9.ch || "").toLowerCase();
+  const pas = (c9.passives || []).map(x => String(x).toLowerCase());
+  let b = 1;
+  if ((ch === "a124" || pas.includes("alvaro")) && vCov > 0.2) b *= 1.08;
+  if ((ch === "skyler" || pas.includes("moco") || pas.includes("maro") || pas.includes("rafael")) && d != null && d >= 4) b *= 1.06;
+  if ((ch === "oscar" || pas.includes("nikita") || pas.includes("joseph")) && d != null && d < 3) b *= 1.06;
+  return b;
+}
+const loadout = (p, theme, dropLv = 2) => {
+  const r = roleOf(p), c9 = theme ? c9Player(theme, p.n) : null;
+  const slots = c9?.wSlots;
+  const c9A = (slots?.a || []).map(matchBrWeapon).filter(w => w && !W_THROW.includes(w) && !W_CLOSE.includes(w));
+  const c9B = (slots?.b || []).map(matchBrWeapon).filter(w => w && W_CLOSE.includes(w));
+  const c9Th = (slots?.th || []).map(matchBrWeapon).filter(w => w && W_THROW.includes(w));
+  // No pouso, o jogador encontra armas aleatórias do chão da cidade e escolhe a melhor com base nas estatísticas
+  const primCandidates = dropLv >= 4
+    ? [R(W_BAG_PRIMARY_HIGH), R(W_BAG_PRIMARY_COMMON)]
+    : [R(W_ENTRY_PRIMARY), r === "SNIPER" ? R(["VSS", "SKS", "M14", "Kar98k"]) : R(W_ENTRY_PRIMARY)];
+  const closeCandidates = dropLv >= 4
+    ? [R(W_BAG_CLOSE_HIGH), R(W_BAG_CLOSE_COMMON)]
+    : [R(W_ENTRY_CLOSE), R(W_ENTRY_CLOSE)];
+  const a = primCandidates.sort((x, y) => evaluateWeaponForPlayer(p, y, theme) - evaluateWeaponForPlayer(p, x, theme))[0];
+  const b = closeCandidates.sort((x, y) => evaluateWeaponForPlayer(p, y, theme) - evaluateWeaponForPlayer(p, x, theme))[0];
+  const th = dropLv >= 4 && Math.random() < 0.45 ? R(W_BAG_THROW) : (r === "BOMBER" ? "Granada" : null);
+  const tier = Math.max(dropLv >= 4 ? 2 : 1, weaponQualityTier(a, theme));
+  return { a, b, th, tier, c9A, c9B, c9Th };
+};
+function upgradePlayerWeapon(p, l, theme, source = "bag") {
+  const r = roleOf(p);
+  if (source === "barr") {
+    const pool = r === "SNIPER" ? ["AWM", "M82B", "VSK94", "Harpia"] : ["Groza", "M249", "M7", "Woodpecker", "AC80"];
+    const picks = [R(pool), R(pool), R(W_BAG_CLOSE_HIGH)];
+    let bestSlot = "a", bestW = l.a, bestGain = -Infinity;
+    for (const cand of picks) {
+      const sl = bagSlotFor(cand);
+      const gain = evaluateWeaponForPlayer(p, cand, theme) - evaluateWeaponForPlayer(p, l[sl], theme);
+      if (gain > bestGain) { bestGain = gain; bestSlot = sl; bestW = cand; }
+    }
+    const prev = l[bestSlot];
+    l[bestSlot] = bestW;
+    l.tier = 3;
+    if (!l.th || Math.random() < 0.7) l.th = R(["Granada", "Granada Dragão", "Bomba Congelante", "M79", "Gera Raio"]);
+    return { slot: bestSlot, from: prev, to: bestW, tier: l.tier };
+  }
+  const candPool = source === "store"
+    ? [R(W_BAG_PRIMARY_HIGH), R(W_BAG_CLOSE_HIGH), R(W_BAG_THROW)]
+    : rollBagWeapons();
+  let bestSlot = null, bestW = null, bestGain = 0;
+  for (const cand of candPool) {
+    const sl = bagSlotFor(cand);
+    const gain = evaluateWeaponForPlayer(p, cand, theme) - evaluateWeaponForPlayer(p, l[sl], theme);
+    if (gain > bestGain) { bestGain = gain; bestSlot = sl; bestW = cand; }
+  }
+  if (bestSlot && bestW) {
+    const prev = l[bestSlot];
+    l[bestSlot] = bestW;
+    l.tier = Math.min(3, Math.max((l.tier || 1) + 1, weaponQualityTier(l.a, theme)));
+    return { slot: bestSlot, from: prev, to: bestW, tier: l.tier };
+  }
+  l.tier = Math.min(3, (l.tier || 1) + 1);
+  return { slot: "a", from: l.a, to: l.a, tier: l.tier };
+}
+// arma da kill: escolhe do inventário real do jogador pela distância (d em % do mapa; longe >= 3) e cobertura
+function killWeapon(p, l, d, vCov = 0) {
+  const far = d != null && d >= 3, veryClose = d != null && d < 2.6, r = roleOf(p), x = Math.random();
+  if (l.th && (r === "BOMBER" ? x < .38 : vCov > .2 && x < .24)) return l.th;
+  if (r === "SNIPER") return far ? (x < .85 ? l.a : l.b) : (veryClose ? (x < .78 ? l.b : l.a) : (x < .45 ? l.a : l.b));
+  if (r === "BOMBER") { const longe = W_SNIPER.includes(l.a); return far ? (longe || x < .8 ? l.a : l.b) : (longe ? (x < .75 ? l.b : l.a) : (x < .5 ? l.a : l.b)); }
+  return far ? (x < .78 ? l.a : l.b) : (veryClose ? (x < .82 ? l.b : l.a) : (x < .4 ? l.a : l.b));
+}
+const SHOP_ARMOR_COST = 3, SHOP_WEP_COST = 3, SHOP_KIT_COST = 2;
+const W_SHOTGUN = ["M1887", "M590", "Trogon", "MAG-7", "M1014", "SPAS12", "Carga Extra"];
+const W_HIGH_PEN = ["AWM", "M82B", "Kar98k", "VSK94", "M24", "Groza", "Woodpecker", "AC80"];
+function calcWeaponDamage(weapon, d, vCov, shooter, victimTeam, theme) {
+  const slot = weaponSlotOf(weapon);
+  const isShotgun = W_SHOTGUN.includes(weapon);
+  const isThrow = slot === "throw";
+  const c9 = theme && shooter ? c9Player(theme, shooter.n) : null;
+  let base = 88;
+  if (slot === "sniper") base = W_HIGH_PEN.includes(weapon) ? 132 : 112;
+  else if (isShotgun) base = 138;
+  else if (slot === "close") base = 96;
+  else if (isThrow) base = 114;
+  else base = 98;
+  let rangeMul = 1;
+  if (d != null) {
+    if (slot === "sniper") rangeMul = d >= 4.5 ? 1.24 : d < 2.2 ? 0.72 : 1.04;
+    else if (isShotgun) rangeMul = d < 2.6 ? 1.22 : d < 4.2 ? 0.74 : 0.42;
+    else if (slot === "close") rangeMul = d < 3.2 ? 1.16 : d < 5 ? 0.84 : 0.58;
+    else if (isThrow) rangeMul = d < 4.5 ? 1.14 : 0.76;
+    else rangeMul = d >= 2.2 && d <= 6.2 ? 1.12 : 0.94;
+  }
+  const hsChance = 0.14 + Math.min(0.22, ((c9?.hsPct || 25) * 0.004));
+  const isHead = Math.random() < hsChance;
+  const headMul = isHead ? Math.max(1.12, 1.48 - (victimTeam?.helmet || 0) * 0.11) : 1;
+  const pen = W_HIGH_PEN.includes(weapon) ? 0.35 : isThrow ? 0.45 : 0.08;
+  const armorMit = 1 - Math.min(0.36, (victimTeam?.armor || 0) * 0.11 * (1 - pen));
+  const gelBonus = (victimTeam?.gel || 0) > 0 ? 0.08 : 0;
+  const covMit = 1 - Math.min(0.32, ((vCov || 0) * 0.24 + gelBonus) * (isThrow ? 0.25 : 1));
+  const spread = 0.86 + Math.random() * 0.32;
+  return Math.max(28, Math.round(base * rangeMul * headMul * armorMit * covMit * spread));
 }
 const PTS = [12, 9, 8, 7, 6, 5, 4, 3, 2, 1]; // 11º e 12º valem 0; cada abate vale 1
 const brRank = c => Object.keys(c.T).map(Number).sort((x, y) => c.T[y].p - c.T[x].p || c.T[y].w - c.T[x].w || c.T[y].k - c.T[x].k);
@@ -712,11 +1020,7 @@ function clsPlan(teams, D) {
   return { kind: "groups", groups, pairs, rounds: pairs.map(([a, b]) => [...groups[a], ...groups[b]].sort((x, y) => x - y)) };
 }
 const newT = () => ({ p: 0, place: 0, k: 0, w: 0, act: 0 });
-// times da queda: classificatória (s.ids) ou os 12 finalistas (antes de a final começar, os 12 primeiros da tabela)
 // Fases depois da classificatória ("cls"). Cada fase é um dia, começa do zero e pega times por faixa de colocação: [fase de origem, de, até).
-// top12: 12 primeiros direto. rep (LAFF): 6 direto + repescagem do 7º ao 18º. mundial (FFWS Global Finals 2026): fase 2 em 4 dias com potes
-// (12 primeiros, depois 13-14, 15-16, 17-18 entram nos dias seguintes; 2 por dia vão à final) e Last Chance. latam (FFWS LATAM 2026): 4 direto,
-// playoffs (5º ao 16º; os campeões das Opens viram o 15º e o 16º) e repescagem (8 dos playoffs + 17º a 20º).
 const PHASES = {
   top12: { info: "As 12 primeiras vão para a final, que começa do zero.", list: [] },
   rep: { info: "As 6 primeiras vão direto para a final; da 7ª à 18ª, para a repescagem. As outras saem.", list: [
@@ -737,18 +1041,15 @@ const PHASES = {
 const fresh = ids => { const T = {}; ids.forEach(id => T[id] = newT()); return T; };
 const phaseOf = (c, key) => key === "final" ? { key: "final", from: PHASES[c.cls]?.final || [["cls", 0, FINAL_N]] } : PHASES[c.cls]?.list.find(p => p.key === key);
 const phaseIds = (c, key, ranks) => (phaseOf(c, key)?.from || []).flatMap(([src, a, b]) => (ranks[src] || []).slice(a, b));
-// colocações das fases que já acabaram + a fase atual como está agora (para mostrar quem joga a próxima antes de ela começar)
 const liveRanks = c => ({ ...c.ranks, [c.ph || "cls"]: brRank(c) });
 const stageIds = (c, s) => { if (!s) return null; const k = s.ph || "cls"; if (k === "cls") return s.ids || null; return c.phIds?.[k] || phaseIds(c, k, liveRanks(c)); };
 const rushOn = (c, s) => c.fmt == "cr" || !!s?.rush;
-// troca de fase: guarda a tabela e a colocação da fase que acabou; a nova começa do zero só com os times dela
 function prepStage(c) {
   const s = c.S[c.si], k = s?.ph || "cls"; if (!s || k === (c.ph || "cls")) return;
   const prev = c.ph || "cls"; c.tabs[prev] = c.T; c.ranks[prev] = brRank(c);
   const ids = phaseIds(c, k, c.ranks); c.phIds[k] = ids; c.T = fresh(ids); c.ph = k;
-  c.clsT = c.tabs.cls; c.clsRank = c.ranks.cls; if (k === "final") c.fin = ids; // nomes antigos (tela e campeão)
+  c.clsT = c.tabs.cls; c.clsRank = c.ranks.cls; if (k === "final") c.fin = ids;
 }
-// até onde vai cada faixa da fase atual (linhas de corte na tabela)
 const phaseCuts = c => { const k = c.ph || "cls", all = [...(PHASES[c.cls]?.list || []), phaseOf(c, "final")]; return [...new Set(all.flatMap(p => p.from.filter(x => x[0] === k).map(x => x[2])))].sort((a, b) => a - b); };
 function mkBR(r, fmt, q, days = 1, fin = "wb", cls = "top12") { // "pc" = pontos corridos (days dias de q quedas) | "cr" = Champion Rush (quedas infinitas) | "cf" = classificatória + final
   const c = { mode: "br", fmt, q, mvp: new Map(), si: 0, hist: [], last: null, gr: [], T: {}, busy: 0, win: null, S: [] };
@@ -806,12 +1107,30 @@ function houseNear(map, p, r) {
 }
 // Depois da rotação o time não corre para o meio da safe: fica do lado onde terminou a rotação, só entra o bastante
 // para ficar dentro (até uma fração do raio da safe atual, pelo estilo). Como a safe fecha, todo mundo vai se juntando no fim.
-const SAFE_SPOT = { misto: .55, adiantado: .45, atrasado: .8, agressivo: .35 };
+const SAFE_SPOT = { misto: .62, adiantado: .50, atrasado: .78, agressivo: .54 };
 // Estilo na troca de tiro: o agressivo vai atrás da briga (atira bem mais, mas fica mais exposto); o atrasado evita (atira e apanha menos).
 const STYLE_ATK = { misto: 1, adiantado: 1, atrasado: .95, agressivo: 1.6 }, STYLE_EXP = { misto: 1, adiantado: 1, atrasado: .78, agressivo: 1.15 };
-function safeSpot(zone, p, from, sty) {
-  const c = zoneAt(zone, p), m = SAFE_DIA(p, zone.d) / 2 * (SAFE_SPOT[sty] ?? .55) * (p > .75 ? Math.max(.5, 1 - (p - .75) / .2 * .5) : 1), vx = from.x - c.x, vy = from.y - c.y, d = Math.hypot(vx, vy);
-  return d <= m ? { x: from.x, y: from.y } : { x: c.x + vx / d * m, y: c.y + vy / d * m };
+const teamSectorAng = tid => (((+tid || 0) * 137.508) % 360) * Math.PI / 180;
+function safeSpot(zone, p, from, sty, tid = null, map = null) {
+  const c = zoneAt(zone, p), r = SAFE_DIA(p, zone.d) / 2;
+  const baseM = r * (SAFE_SPOT[sty] ?? .55) * (p > .75 ? Math.max(.65, 1 - (p - .75) / .2 * .35) : 1);
+  const m = Math.min(r * .85, Math.max(Math.min(1.8, r * .65), baseM));
+  const vx = from.x - c.x, vy = from.y - c.y, d = Math.hypot(vx, vy);
+  let sx = d <= m ? from.x : c.x + vx / d * m;
+  let sy = d <= m ? from.y : c.y + vy / d * m;
+  if (tid != null && p > .5) {
+    const spread = Math.min(1.5, r * .42) * Math.min(1, (p - .5) / .35);
+    const a = teamSectorAng(tid);
+    sx += Math.cos(a) * spread;
+    sy += Math.sin(a) * spread;
+    const dx = sx - c.x, dy = sy - c.y, dd = Math.hypot(dx, dy);
+    if (dd > r * .88) { sx = c.x + dx / dd * r * .88; sy = c.y + dy / dd * r * .88; }
+  }
+  if (map) {
+    const hs = houseNear(map, { x: sx, y: sy }, 3);
+    if (hs && Math.hypot(hs.x - c.x, hs.y - c.y) <= r * .88) { sx = hs.x; sy = hs.y; }
+  }
+  return { x: sx, y: sy };
 }
 const COVER = .4; // time dentro de casa: até 40% menos chance de ser derrubado
 const BR_MAPS = ["bermuda", "kalahari", "nexterra", "purgatorio", "solara"];
@@ -852,14 +1171,14 @@ const HEARTS = {
 };
 const HEART_REACH = 12, HEART_TIME = 8, HEART_END = .4, HEART_HELP = .5; // % do mapa que o time anda até o coração; lances parado nele (com 1 de pé); zoneP em que a fase 3 começa; cada jogador de pé a mais no coração salva 50% mais rápido
 const COIN_REACH = 5;    // % do mapa: o time só pega a moeda que fica a até 5% dele (no pouso e a queda toda)
-const LOOT_REACH = 9;    // % do mapa: mochilas do chão (🎒) dentro da bolinha do time
+const LOOT_REACH = 5;    // % do mapa: mochilas rosas do chão (🎒) dentro da bolinha do time (mesmo raio das moedas)
 const FORCE_RANGE = 6;   // % do mapa: dois times assim tão perto trocam tiro (ninguém passa direto)...
 const FLEE_CHANCE = .4;  // ...a não ser o time com 1 só jogador de pé, que pode fugir e depois tentar salvar na loja
-const SAFE_DMG = [0, .1, .18, .28, .45, .6, .7]; // chance, a cada lance, de um time fora da safe perder um jogador: cresce a cada fase (fase 1 não dá dano)
-const GAS_STACK = 2; // o gás acumula: a cada GAS_STACK lances seguidos fora da safe a chance soma mais uma vez a da fase (quem demora a voltar cai)
+const GAS_HP_DMG = [0, 8, 18, 34, 58, 85, 110]; // dano real de HP por lance fora da safe (fases 1 a 7, estilo Free Fire)
+const GAS_STACK = 3; // o gás acumula quando o time insiste em ficar fora da safe
 const FLEE_REVIVE = .7;  // chance de revive de quem fugiu (o normal é .33), se tiver loja perto e 4 moedas
-const FIGHT_RANGE = 4; // % do mapa: quanto maior, mais longe os times brigam
-const KILL_RANGE = 6; // % do mapa: distância máxima de uma kill (se ninguém estiver perto, os times andam até se encontrar)
+const FIGHT_RANGE = 6.2; // % do mapa: quanto maior, mais longe os times brigam
+const KILL_RANGE = 13.5; // % do mapa: alcance realista (snipers/rifles trocam tiro na rotação até ~135m)
 const TRAVEL_END = .55; // ...e chegam na safe com 55% da queda (mapa usa a mesma conta)
 const LOOT_PHASE = .08; // começo da queda em que os times ficam lootando onde caíram (mapa usa a mesma conta)
 // Loot: cair dentro de uma cidade (perto da loja dela) deixa o time mais forte na queda.
@@ -874,16 +1193,43 @@ const STORE_REACH = 16; // distância máxima (% do mapa) que o time anda até u
 const mapFor = n => BR_MAPS[(n - 1) % BR_MAPS.length];
 const CALL_RADIUS = 9; // em % do mapa: times que caem mais perto que isso brigam logo no pouso
 const clampPct = v => Math.min(95, Math.max(5, +v));
-const PICK_MS = 30000; // tempo para escolher queda e rotação antes de cada queda
+const SANDBOX_MODE = process.env.FFWS_SANDBOX === "1";
+const PICK_MS = SANDBOX_MODE ? 120000 : 30000; // tempo para escolher queda e rotação antes de cada queda (2 min no sandbox)
 const MAX_ROT = 10;     // pontos de rotação por time
 const RADIO_COST = 2, RADIO_BONUS = .2, RADIO_MAX = 2; // rádio: 2 moedas, mostra a safe depois da próxima e deixa o time 20% mais forte no tiro até o fim da queda (soma: 2 rádios = 40%); compra a qualquer momento, até 2 por queda
 function dropsFor(r, c) {
-  const drops = {}, map = mapFor(c.si + 1);
+  const drops = {}, map = mapFor(c.si + 1), stores = STORES[map] || [], z = zoneFor(c), theme = r.cfg.theme;
+  const bags = groundLootFor(c, map);
+  // Times humanos que escolheram primeiro; bots avaliam cidades/lojas, mochilas, distância da safe e evitam contestar à toa
   for (const t of r.teams) {
     const d = c.drops?.[t.id];
-    if (d) { drops[t.id] = onLand(map, { x: d.x, y: d.y, chosen: true }); continue; }
-    let p; for (let k = 0; k < 40; k++) { p = { x: 12 + Math.random() * 76, y: 12 + Math.random() * 76, chosen: false }; if (!isDead(map, p)) break; }
-    drops[t.id] = onLand(map, p);
+    if (d) drops[t.id] = onLand(map, { x: d.x, y: d.y, chosen: true });
+  }
+  const takenList = () => Object.values(drops);
+  for (const t of r.teams) {
+    if (drops[t.id]) continue;
+    const sty = styleOf(t, theme);
+    const tStr = str(t);
+    let best = null, bestScore = -Infinity;
+    // Candidatos: arredores das lojas/cidades + mochilas + alguns pontos de chão
+    const cands = [
+      ...stores.map(([x, y]) => ({ x: clampPct(x + (Math.random() - .5) * 3.5), y: clampPct(y + (Math.random() - .5) * 3.5) })),
+      ...bags.slice(0, 8).map(([x, y]) => ({ x: clampPct(x + (Math.random() - .5) * 2.5), y: clampPct(y + (Math.random() - .5) * 2.5) })),
+      ...Array.from({ length: 6 }, () => ({ x: 14 + Math.random() * 72, y: 14 + Math.random() * 72 }))
+    ];
+    for (const p0 of cands) {
+      if (isDead(map, p0)) continue;
+      const lv = lootLevel(stores, p0);
+      const nearBags = bags.filter(([bx, by]) => Math.hypot(bx - p0.x, by - p0.y) <= 9).length;
+      const dSafe = Math.hypot(p0.x - (z.sx ?? z.x), p0.y - (z.sy ?? z.y));
+      const inSafe1 = dSafe <= (z.d || 80) / 2;
+      const crowd = takenList().filter(o => Math.hypot(o.x - p0.x, o.y - p0.y) < CALL_RADIUS + 1.5).length;
+      const crowdPen = sty === "agressivo" ? crowd * 0.6 : crowd * 2.2;
+      const cov = coverAt(map, p0);
+      const score = lv * 1.6 + nearBags * 1.1 + cov * 1.2 + (inSafe1 ? 2.4 : -dSafe * 0.04) - crowdPen + Math.random() * 1.6;
+      if (score > bestScore) { bestScore = score; best = p0; }
+    }
+    drops[t.id] = onLand(map, { ...(best || { x: 50, y: 50 }), chosen: false });
   }
   return drops;
 }
@@ -915,8 +1261,12 @@ const GROUND_LOOT = 22;
 function groundLootFor(c, map) {
   if (c.nextLoot?.map === map) return c.nextLoot.spots;
   const base = COINS[map] || [], spots = [];
-  for (const [x, y] of [...base].sort(() => Math.random() - .5).slice(0, GROUND_LOOT))
-    spots.push([Math.round(Math.min(97, Math.max(3, x + (Math.random() - .5) * 4)) * 10) / 10, Math.round(Math.min(97, Math.max(3, y + (Math.random() - .5) * 4)) * 10) / 10]);
+  for (const [x, y] of [...base].sort(() => Math.random() - .5).slice(0, GROUND_LOOT)) {
+    const px = Math.round(Math.min(97, Math.max(3, x + (Math.random() - .5) * 4)) * 10) / 10;
+    const py = Math.round(Math.min(97, Math.max(3, y + (Math.random() - .5) * 4)) * 10) / 10;
+    const land = onLand(map, { x: px, y: py });
+    spots.push([Math.round(land.x * 10) / 10, Math.round(land.y * 10) / 10, rollBagWeapons()]);
+  }
   c.nextLoot = { map, spots };
   return spots;
 }
@@ -924,12 +1274,95 @@ const zoneAt = (z, p) => {
   if (p > 1.2) { const m = Math.min(1, (p - 1.2) / .4), mx = z.mx ?? z.x, my = z.my ?? z.y; return { x: z.x + (mx - z.x) * m, y: z.y + (my - z.y) * m }; } // safe 7 andando
   const k = Math.min(1, Math.max(0, (p - .2) / .8)), sx = z.sx ?? z.x, sy = z.sy ?? z.y; return { x: sx + (z.x - sx) * k, y: sy + (z.y - sy) * k };
 };
-function rotsFor(r, c, drops) {
-  const rots = {};
+// Curva suave Catmull-Rom para rotação natural (evita quinas secas e linha reta robótica)
+function evalPath(path, u) {
+  const n = path.length;
+  if (n <= 1) return path[0] || { x: 50, y: 50 };
+  const p = Math.min(n - 1, Math.max(0, u * (n - 1)));
+  const i = Math.min(n - 2, Math.floor(p)), t = p - i;
+  if (n === 2) return { x: path[0].x + (path[1].x - path[0].x) * t, y: path[0].y + (path[1].y - path[0].y) * t };
+  const p0 = path[Math.max(0, i - 1)], p1 = path[i], p2 = path[i + 1], p3 = path[Math.min(n - 1, i + 2)];
+  const t2 = t * t, t3 = t2 * t, k = 0.42;
+  const m1x = (p2.x - p0.x) * k, m1y = (p2.y - p0.y) * k;
+  const m2x = (p3.x - p1.x) * k, m2y = (p3.y - p1.y) * k;
+  const h00 = 2 * t3 - 3 * t2 + 1, h10 = t3 - 2 * t2 + t, h01 = -2 * t3 + 3 * t2, h11 = t3 - t2;
+  return {
+    x: Math.min(97, Math.max(3, h00 * p1.x + h10 * m1x + h01 * p2.x + h11 * m2x)),
+    y: Math.min(97, Math.max(3, h00 * p1.y + h10 * m1y + h01 * p2.y + h11 * m2y))
+  };
+}
+function rotsFor(r, c, drops, zone, lootSpots) {
+  const rots = {}, map = mapFor(c.si + 1), theme = r.cfg.theme, stores = STORES[map] || [];
+  const zc = { x: zone?.sx ?? zone?.x ?? 50, y: zone?.sy ?? zone?.y ?? 50 };
+  const zf = { x: zone?.x ?? 50, y: zone?.y ?? 50 };
+  const zr = (zone?.d || 80) / 2;
+  const bags = lootSpots || [];
   for (const t of r.teams) {
     const list = c.rots?.[t.id], d = drops[t.id];
-    rots[t.id] = (list?.length ? list.map(p => ({ x: p.x, y: p.y, chosen: true }))
-      : [{ x: clampPct(d.x + (50 - d.x) * .5 + (Math.random() - .5) * 30), y: clampPct(d.y + (50 - d.y) * .5 + (Math.random() - .5) * 30), chosen: false }]).map(p => onLand(mapFor(c.si + 1), p));
+    if (list?.length) {
+      rots[t.id] = list.map(p => onLand(map, { x: p.x, y: p.y, chosen: true }));
+      continue;
+    }
+    const sty = styleOf(t, theme);
+    const dx = zf.x - d.x, dy = zf.y - d.y, distF = Math.hypot(dx, dy) || 1;
+    const ux = dx / distF, uy = dy / distF;
+    const px = -uy, py = ux; // perpendicular para flanqueio/curva natural
+    // Escolhe lado do flanqueio que tem mais cobertura/lojas/chão (em vez de andar em linha reta pro meio)
+    const testSide = sgn => {
+      const mx = clampPct(d.x + ux * Math.min(18, distF * 0.45) + px * sgn * 12);
+      const my = clampPct(d.y + uy * Math.min(18, distF * 0.45) + py * sgn * 12);
+      if (isDead(map, { x: mx, y: my })) return -10;
+      const hs = houseNear(map, { x: mx, y: my }, 6) ? 2.5 : 0;
+      const bg = bags.some(([bx, by]) => Math.hypot(bx - mx, by - my) < 9) ? 2 : 0;
+      const st = stores.some(([sx, sy]) => Math.hypot(sx - mx, sy - my) < 11) ? 1.5 : 0;
+      return hs + bg + st + Math.random() * 2.2;
+    };
+    const side = testSide(1) >= testSide(-1) ? 1 : -1;
+    const wps = [];
+    // WP1: loot/compound secundário perto do pouso (curvando lateralmente em vez de ir reto pra safe)
+    const sweepDist = sty === "adiantado" ? 9 + Math.random() * 6 : sty === "atrasado" ? 11 + Math.random() * 8 : 10 + Math.random() * 7;
+    const lat1 = side * (sty === "atrasado" ? 11 + Math.random() * 7 : 7 + Math.random() * 6);
+    const fwd1 = sty === "atrasado" ? 0.18 : sty === "adiantado" ? 0.36 : 0.28;
+    let wp1 = { x: clampPct(d.x + ux * Math.min(sweepDist, distF * fwd1) + px * lat1), y: clampPct(d.y + uy * Math.min(sweepDist, distF * fwd1) + py * lat1) };
+    const nearBag = bags
+      .map(([bx, by]) => ({ x: bx, y: by, d0: Math.hypot(bx - d.x, by - d.y), dw: Math.hypot(bx - wp1.x, by - wp1.y) }))
+      .filter(b => b.d0 > 5 && b.d0 < 20 && b.dw < 11 && !isDead(map, b))
+      .sort((a, b) => a.dw - b.dw)[0];
+    if (nearBag) wp1 = { x: nearBag.x, y: nearBag.y };
+    const c1 = houseNear(map, wp1, 5);
+    if (c1) wp1 = { x: c1.x, y: c1.y };
+    wps.push(onLand(map, { ...wp1, chosen: false }));
+
+    // WP2: compound / borda tática da safe (beirada para atrasado, compound interno para adiantado, corredor de briga para agressivo)
+    const edgeFrac = sty === "atrasado" ? 0.80 : sty === "adiantado" ? 0.50 : sty === "agressivo" ? 0.56 : 0.64;
+    const angFromZ = Math.atan2(wp1.y - zc.y, wp1.x - zc.x) + side * (sty === "atrasado" ? 0.38 : 0.22);
+    const targetR = Math.min(zr * edgeFrac, Math.max(8, Math.hypot(wp1.x - zc.x, wp1.y - zc.y) * 0.72));
+    let wp2 = {
+      x: clampPct(zc.x + Math.cos(angFromZ) * targetR + (Math.random() - .5) * 5),
+      y: clampPct(zc.y + Math.sin(angFromZ) * targetR + (Math.random() - .5) * 5)
+    };
+    if (sty === "agressivo") {
+      const st = stores
+        .map(([sx, sy]) => ({ x: sx, y: sy, d: Math.hypot(sx - wp2.x, sy - wp2.y) }))
+        .filter(s => s.d < 13 && Math.hypot(s.x - zc.x, s.y - zc.y) <= zr * 0.9)
+        .sort((a, b) => a.d - b.d)[0];
+      if (st) wp2 = { x: clampPct(st.x + (Math.random() - .5) * 3), y: clampPct(st.y + (Math.random() - .5) * 3) };
+    }
+    const c2 = houseNear(map, wp2, 6);
+    if (c2) wp2 = { x: c2.x, y: c2.y };
+    if (Math.hypot(wp2.x - wp1.x, wp2.y - wp1.y) > 5.5) wps.push(onLand(map, { ...wp2, chosen: false }));
+
+    // WP3 opcional para rotações longas: quebra a reta final passando por uma cobertura intermediária
+    const lastWp = wps[wps.length - 1];
+    if (Math.hypot(lastWp.x - zf.x, lastWp.y - zf.y) > 22) {
+      const a3 = Math.atan2(lastWp.y - zf.y, lastWp.x - zf.x) + side * 0.24;
+      const r3 = Math.min(zr * 0.45, Math.hypot(lastWp.x - zf.x, lastWp.y - zf.y) * 0.55);
+      let wp3 = { x: clampPct(zf.x + Math.cos(a3) * r3), y: clampPct(zf.y + Math.sin(a3) * r3) };
+      const c3 = houseNear(map, wp3, 5);
+      if (c3) wp3 = { x: c3.x, y: c3.y };
+      if (Math.hypot(wp3.x - lastWp.x, wp3.y - lastWp.y) > 6) wps.push(onLand(map, { ...wp3, chosen: false }));
+    }
+    rots[t.id] = wps;
   }
   return rots;
 }
@@ -949,22 +1382,39 @@ function quedaSeeded(r, c, seed, want) { const real = Math.random, all = r.teams
 // lance (com fração) que o mapa está mostrando agora; igual ao evClock do mapa
 const liveClock = (live, el) => { const w = live.w, u = el / live.ms; if (!w) return u; let a = 0; for (let i = 0; i < w.length; i++) { if (u < a + w[i]) return i + (u - a) / w[i]; a += w[i]; } return w.length + (u - a); };
 function queda(r, c, want = {}) {
-  const n = c.si + 1, ev = [], pl = {}, kills = {}, weapons = new Map();
-  const drops = dropsFor(r, c), rots = rotsFor(r, c, drops), zone = zoneFor(c); c.nextZone = null;
-  const map = mapFor(n), stores = STORES[map] || [], expected = Math.max(1, r.teams.length * 5);
+  const theme = r.cfg.theme, n = c.si + 1, ev = [], pl = {}, kills = {}, weapons = new Map();
+  const map = mapFor(n), stores = STORES[map] || [], expected = Math.max(1, Math.round(r.teams.length * 6.8));
+  const lootSpots = groundLootFor(c, map), lootTaken = new Set(), lootPicks = []; c.nextLoot = null;
+  const drops = dropsFor(r, c), zone = zoneFor(c); c.nextZone = null;
+  const rots = rotsFor(r, c, drops, zone, lootSpots);
   // Loja mais próxima de onde o time está agora (queda -> rotação -> safe).
   // Onde o time está agora: queda -> pontos da rotação -> safe, conforme a partida anda.
-  const travel = team => { const [a, b] = team ? STYLES[styleOf(team.t)] : [LOOT_PHASE, TRAVEL_END]; return Math.min(1, Math.max(0, ((ev.length - (team?.hold || 0)) / expected - a) / (b - a))); }; // hold: lances parado trocando tiro
+  const travel = team => { const [a, b] = team ? STYLES[styleOf(team.t, theme)] : [LOOT_PHASE, TRAVEL_END]; return Math.min(1, Math.max(0, ((ev.length - (team?.hold || 0)) / expected - a) / (b - a))); }; // hold: lances parado trocando tiro
   const rotCuts = []; // [lance, time, x, y, andamento]: a safe foi para o outro lado e o time largou o resto da rotação ali
-  const holds = [], engPairs = []; // [de, até, time] parado brigando; [de, até, timeA, timeB] quem está trocando tiro (o mapa usa os dois)
-  function posAt(team) {
+  const holds = [], engPairs = [], detours = []; // [de, até, time]; [de, até, timeA, timeB]; [de, até, time, x, y]
+  function basePosAt(team) {
     if (team.heart) return team.heart.at; // parado no coração
-    if (team.rotCut) { const u = team.rotCut, g = travel(team), k = u.g >= 1 ? 1 : Math.min(1, Math.max(0, (g - u.g) / (1 - u.g))), s = safeSpot(zone, ev.length / expected, u, styleOf(team.t)); return { x: u.x + (s.x - u.x) * k, y: u.y + (s.y - u.y) * k }; } // largou a rotação: vai direto para a safe
+    const zp = ev.length / expected;
+    if (team.rotCut) {
+      const u = team.rotCut, effZp = Math.max(u.zp, (ev.length - (team.cutHold || 0)) / expected), k = Math.min(1, Math.max(0, (effZp - u.zp) / 0.32));
+      const s = safeSpot(zone, zp, u, styleOf(team.t, theme), team.t.id, map);
+      const path = u.mx != null ? [u, { x: u.mx, y: u.my }, s] : [u, s];
+      return evalPath(path, k);
+    } // largou a rotação pelo gás: curva suavemente para dentro da safe (e para se trombar inimigo)
     const d = drops[team.t.id] || { x: 50, y: 50 }, rs = rots[team.t.id] || [];
-    const path = [d, ...rs, safeSpot(zone, ev.length / expected, rs.length ? rs[rs.length - 1] : d, styleOf(team.t))];
-    const p = travel(team) * (path.length - 1), i = Math.min(path.length - 2, Math.floor(p)), k = p - i;
-    const a = path[i], b = path[i + 1];
-    return { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k }; // no caminho pode atravessar água (queda, rotação e safe ficam no chão)
+    const path = [d, ...rs, safeSpot(zone, zp, rs.length ? rs[rs.length - 1] : d, styleOf(team.t, theme), team.t.id, map)];
+    return evalPath(path, travel(team));
+  }
+  function posAt(team) {
+    if (team._posEv === ev.length && team._posHold === (team.hold || 0) && team._posCutHold === (team.cutHold || 0) && team._posCut === !!team.rotCut && team._posDet === team.detour && team._posHeart === team.heart) return team._pos;
+    let p = basePosAt(team);
+    if (team.detour && !team.heart) {
+      const dt = team.detour, w = Math.min(1, (ev.length - dt.from) * 0.28);
+      p = { x: p.x + (dt.x - p.x) * w, y: p.y + (dt.y - p.y) * w };
+    }
+    const res = isDead(map, p) ? onLand(map, p) : p;
+    team._posEv = ev.length; team._posHold = team.hold || 0; team._posCutHold = team.cutHold || 0; team._posCut = !!team.rotCut; team._posDet = team.detour; team._posHeart = team.heart; team._pos = res;
+    return res;
   }
   // Peso de briga: times perto se enfrentam muito mais (quem está do outro lado do mapa quase nunca).
   const dist = (a, b) => { const p = posAt(a), q = posAt(b); return Math.hypot(p.x - q.x, p.y - q.y); };
@@ -975,7 +1425,6 @@ function queda(r, c, want = {}) {
     return dist <= STORE_REACH ? best : null;
   }
   const coinSpots = COINS[map] || [], taken = new Set(), pickups = [];
-  const lootSpots = groundLootFor(c, map), lootTaken = new Set(), lootPicks = []; c.nextLoot = null;
   // pega as moedas do chão a até COIN_REACH do time, onde ele estiver. Cada moeda pode ser pega por todos os times (uma vez por time).
   function collect(team) {
     const at = posAt(team);
@@ -984,11 +1433,13 @@ function queda(r, c, want = {}) {
       if (taken.has(k) || Math.hypot(x - at.x, y - at.y) > COIN_REACH) return;
       taken.add(k); pickups.push([ev.length, team.t.id, i, gain(team, COIN_EACH)]);
     });
-    // caixas de loot no chão: mesma regra das moedas; cada uma dá +1 nível (até o máximo)
-    lootSpots.forEach(([x, y], i) => {
+    // mochilas no chão (🎒): cada mochila tem armas aleatórias e cada jogador escolhe com base nas estatísticas
+    lootSpots.forEach(([x, y, bagWeapons], i) => {
       const d = Math.hypot(x - at.x, y - at.y);
       if (lootTaken.has(i) || d > LOOT_REACH || alive.some(o => o !== team && Math.hypot(x - posAt(o).x, y - posAt(o).y) < d)) return;
-      lootTaken.add(i); lootPicks.push([ev.length, team.t.id, i]);
+      lootTaken.add(i);
+      const given = chooseFromBackpack(team, bagWeapons || rollBagWeapons(), weapons, theme);
+      lootPicks.push([ev.length, team.t.id, i, given]);
       if (team.loot < LOOT_MAX) { team.loot++; lootUps.push([ev.length, team.t.id, team.loot]); }
     });
   }
@@ -1003,6 +1454,9 @@ function queda(r, c, want = {}) {
       const prio = coinPrio(team.t), need = BARR_COST + (prio === "salvar" ? REVIVE_COST_LATE : 0); // salvar: só abre se ainda sobrar para um revive
       if (barrTaken.has(i) || !wants(team, i) || upCoins(team) < need || d > BARR_REACH * (prio === "recursos" ? RES_REACH : 1) || alive.some(o => o !== team && wants(o, i) && upCoins(o) >= BARR_COST && Math.hypot(x - posAt(o).x, y - posAt(o).y) < d)) return; // se outro time com moedas está mais perto, ele abre
       barrTaken.add(i); const paid = pay(team, BARR_COST); team.power *= 1 + BARR_BONUS; barrPicks.push([ev.length, team.t.id, i, paid]);
+      const given = [];
+      for (const plObj of team.up.slice(0, 2)) { const wl = weapons.get(plObj); if (wl) given.push([plObj.n, upgradePlayerWeapon(plObj, wl, theme, "barr")]); }
+      if (given.length) lootPicks.push([ev.length, team.t.id, -1, given]);
     });
   }
   // corações: revive todo mundo de uma vez, mas o time fica HEART_TIME lances parado nele
@@ -1020,12 +1474,22 @@ function queda(r, c, want = {}) {
     }
     if (zoneP() >= HEART_END) return;
     for (const team of alive) {
-      if (team.heart || !team.down.length || !team.up.length || zoneP() >= HEART_END || Math.random() >= .5) continue;
-      const at = posAt(team); let best = -1, bd = Infinity;
-      heartSpots.forEach(([x, y], i) => { const dd = Math.hypot(x - at.x, y - at.y); if (!heartUsed.has(i) && dd < bd) { bd = dd; best = i; } });
+      if (team.heart || !team.down.length || !team.up.length || zoneP() >= HEART_END) continue;
+      const at = posAt(team), zc = zoneAt(zone, zoneP()), zr = zoneR(); let best = -1, bd = Infinity;
+      heartSpots.forEach(([x, y], i) => {
+        if (heartUsed.has(i)) return;
+        if (zoneP() >= .18 && Math.hypot(x - zc.x, y - zc.y) > zr * .96) return; // time inteligente não para em coração dentro do gás
+        const dd = Math.hypot(x - at.x, y - at.y); if (dd < bd) { bd = dd; best = i; }
+      });
       if (best < 0 || bd > HEART_REACH) continue;
-      heartUsed.add(best); team.heart = { h: best, at: { x: heartSpots[best][0], y: heartSpots[best][1] }, prog: 0, last: ev.length, from: ev.length };
-      ev.push({ t: "hs", team: team.t.id, h: best });
+      if (heartUsed.size >= 2) break;
+      if (bd <= 4.5 || team.down.length >= 2 || Math.random() < .42) {
+        heartUsed.add(best); team.detour = null;
+        team.heart = { h: best, at: { x: heartSpots[best][0], y: heartSpots[best][1] }, prog: 0, last: ev.length, from: ev.length };
+        ev.push({ t: "hs", team: team.t.id, h: best });
+      } else if (!team.detour) {
+        team.detour = { x: heartSpots[best][0], y: heartSpots[best][1], kind: "heart", from: ev.length };
+      }
     }
   }
   const reviveCost = () => zoneP() >= .2 ? REVIVE_COST_LATE : REVIVE_COST;
@@ -1033,8 +1497,18 @@ function queda(r, c, want = {}) {
   const loot = Object.fromEntries(r.teams.map(t => [t.id, lootLevel(stores, drops[t.id])]));
   const alive = r.teams.map(t => ({
     t, power: str(t) * (.8 + Math.random() * .4), loot: loot[t.id], lootPh: 1,
+    armor: loot[t.id] >= 3 ? 1 : 0, helmet: loot[t.id] >= 3 ? 1 : 0, gel: loot[t.id] >= 4 ? 1 : 0, hp: new Map(),
     up: [...t.p.slice(0, 4)], down: [], pc: {}
   }));
+  const initWeapons = {};
+  for (const team of alive) {
+    for (const plObj of team.up) {
+      team.hp.set(plObj, 200);
+      const wl = loadout(plObj, theme, team.loot);
+      weapons.set(plObj, wl);
+      initWeapons[team.t.id + "|" + plObj.n] = { a: wl.a, b: wl.b, tier: wl.tier || 1 };
+    }
+  }
   // Moedas são de cada jogador (pc[nick]). Pegar no chão dá COIN_EACH para cada um do time (derrubado também);
   // abate dá para quem derrubou. Para gastar, só quem está de pé: um paga sozinho se tiver o bastante,
   // senão o time junta (o mais rico paga primeiro). Devolve quem pagou quanto, para o mapa mostrar igual.
@@ -1047,14 +1521,25 @@ function queda(r, c, want = {}) {
     for (const p of solo ? [solo] : up) { if (cost <= 0) break; const v = Math.min(has(p), cost); if (!v) continue; team.pc[p.n] -= v; cost -= v; paid.push([p.n, v]); }
     return paid;
   }
-  // Loot cresce durante a queda: cada call nova que o time visita na rotação (perto da loja) dá +1, e cada mochila do
-  // chão que entra na bolinha dá +1 (em collect). Vai até o nível máximo. lootUps = [lance, time, nível] para o mapa mostrar.
-  const lootUps = [], pw = team => team.power * (1 + LOOT_BONUS * team.loot);
+  // Loot cresce durante a queda: cada call nova que o time visita na rotação (perto da loja) dá +1, e cada mochila rosa (🎒)
+  // equipa/evolui armas individuais. Soma força real das armas equipadas + bônus de gelo do perfil C9 do período.
+  const lootUps = [], pw = team => {
+    const glooAvg = team.up.reduce((s, p) => s + (c9Player(theme, p.n)?.gloo || 0), 0) / Math.max(1, team.up.length);
+    const weapAvg = team.up.reduce((s, p) => {
+      const wl = weapons.get(p);
+      return s + (wl ? (weaponScore(wl.a, 4.5, 0, theme) * .6 + weaponScore(wl.b, 2, 0, theme) * .4) * (1 + ((wl.tier || 1) - 1) * .04) : 1);
+    }, 0) / Math.max(1, team.up.length);
+    return team.power * (1 + LOOT_BONUS * team.loot + Math.min(.06, glooAvg * .006)) * Math.max(.88, Math.min(1.18, weapAvg));
+  };
   function lootGrow(team) {
     const ph = safePhase(zoneP()), at = posAt(team);
     team.seen ??= new Set(stores.filter(([x, y]) => Math.hypot(x - drops[team.t.id].x, y - drops[team.t.id].y) <= LOOT_RINGS[2]).map(String));
     let lv = team.loot;
-    for (const st of stores) if (!team.seen.has(String(st)) && Math.hypot(st[0] - at.x, st[1] - at.y) <= LOOT_RINGS[2]) { team.seen.add(String(st)); lv++; }
+    for (const st of stores) if (!team.seen.has(String(st)) && Math.hypot(st[0] - at.x, st[1] - at.y) <= LOOT_RINGS[2]) {
+      team.seen.add(String(st)); lv++;
+      const targetPl = team.up.slice().sort((a, b) => (weapons.get(a)?.tier || 1) - (weapons.get(b)?.tier || 1))[0];
+      if (targetPl && weapons.get(targetPl)) upgradePlayerWeapon(targetPl, weapons.get(targetPl), theme, "city");
+    }
     team.lootPh = ph;
     lv = Math.min(LOOT_MAX, lv);
     if (lv > team.loot) { team.loot = lv; lootUps.push([ev.length, team.t.id, lv]); }
@@ -1068,15 +1553,48 @@ function queda(r, c, want = {}) {
     kills[team.t.id] = 0;
     for (const player of team.up) playerStats(c, team.t, player);
   }
-  // Derruba um jogador da vítima; se o esquadrão acabar, ele sai da queda.
-  function knock(victim, attacker, d) {
-    const player = victim.up.splice(Math.floor(Math.random() * victim.up.length), 1)[0];
-    const shooter = R(attacker.up);
-    if (!weapons.has(shooter)) weapons.set(shooter, loadout(shooter));
-    const weapon = killWeapon(shooter, weapons.get(shooter), d);
+  // Derruba um jogador da vítima usando função (RUSHER/BOMBER/SUPPORT/SNIPER), OVR e stats do período C9.
+  function pickShooter(attacker, d, vCov) {
+    const far = d != null && d >= 4, list = attacker.up;
+    const weights = list.map(p => {
+      const rl = roleOf(p), c9 = c9Player(theme, p.n), wl = weapons.get(p);
+      const roleW = rl === "SNIPER" ? (far ? 1.55 : .75) : rl === "BOMBER" ? (vCov > .2 ? 1.45 : 1.15) : (far ? .9 : 1.45);
+      const ovrW = Math.max(.4, (er(attacker.t, p) - 58) / 25);
+      const c9W = c9 ? (1 + Math.min(.45, c9.kpm * .12) + Math.min(.3, (c9.fk || 0) * .5)) : 1;
+      const weapW = wl ? Math.max(weaponScore(wl.a, d, vCov, theme), weaponScore(wl.b, d, vCov, theme), wl.th ? weaponScore(wl.th, d, vCov, theme) * .95 : 0) * (1 + ((wl.tier || 1) - 1) * .06) : 1;
+      const habitW = playerHabitBonus(p, theme, d, vCov);
+      return roleW * ovrW * c9W * weapW * habitW;
+    });
+    let roll = Math.random() * weights.reduce((a, b) => a + b, 0);
+    return list.find((_, i) => (roll -= weights[i]) < 0) || list[0];
+  }
+  function peekVictim(victim, d, vCov) {
+    const far = d != null && d >= 4, list = victim.up;
+    const weights = list.map(p => {
+      const rl = roleOf(p), c9 = c9Player(theme, p.n);
+      const roleW = rl === "SNIPER" ? (far ? .8 : .65) : rl === "BOMBER" ? 1.05 : 1.35;
+      const covW = rl === "SNIPER" && vCov > .2 ? .8 : 1;
+      const c9W = c9 ? (0.85 + Math.min(.5, (c9.ff || 0) * .8)) * Math.max(.75, 1 - (c9.gloo || 0) * .025) : 1;
+      const lowHpW = (victim.hp?.get(p) ?? 200) < 110 ? 1.35 : 1;
+      return roleW * covW * c9W * lowHpW;
+    });
+    let roll = Math.random() * weights.reduce((a, b) => a + b, 0);
+    const idx = list.findIndex((_, i) => (roll -= weights[i]) < 0);
+    return list[idx < 0 ? 0 : idx];
+  }
+  function knock(victim, attacker, d, vCov = 0, preTarget = null, preShooter = null, preWeapon = null, preDmg = null, preShot1 = null) {
+    const player = preTarget || peekVictim(victim, d, vCov);
+    const idx = victim.up.indexOf(player);
+    if (idx >= 0) victim.up.splice(idx, 1);
+    const shooter = preShooter || pickShooter(attacker, d, vCov);
+    if (!weapons.has(shooter)) weapons.set(shooter, loadout(shooter, theme, attacker.loot));
+    const weapon = preWeapon || killWeapon(shooter, weapons.get(shooter), d, vCov);
+    const dmg = preDmg != null ? preDmg : calcWeaponDamage(weapon, d, vCov, shooter, victim, theme);
+    const s1 = preShot1 != null ? Math.round(preShot1) : Math.round(Math.min(dmg, dmg * (0.45 + Math.random() * 0.25)));
     victim.down.push({ player, attacker: attacker.t.id, shooter: shooter.n });
-    kills[attacker.t.id]++; playerStats(c, attacker.t, shooter).kills++; attacker.pc[shooter.n] = (attacker.pc[shooter.n] || 0) + KILL_COINS; // abate na hora (revivido na loja ou no coração não tira o abate)
-    ev.push({ t: "k", kLogo:attacker.t.logo, vLogo:victim.t.logo, kt: attacker.t.id, kp: shooter.n, kpFictional: shooter.fictional, vt: victim.t.id, vp: player.n, vpFictional: player.fictional, weapon, d: d == null ? undefined : Math.round(d * 10) / 10 });
+    const suzyBonus = (c9Player(theme, shooter.n)?.passives || []).some(x => String(x).toLowerCase() === "suzy") ? 1 : 0;
+    kills[attacker.t.id]++; playerStats(c, attacker.t, shooter).kills++; attacker.pc[shooter.n] = (attacker.pc[shooter.n] || 0) + KILL_COINS + suzyBonus; // abate na hora (revivido na loja ou no coração não tira o abate)
+    ev.push({ t: "k", kLogo:attacker.t.logo, vLogo:victim.t.logo, kt: attacker.t.id, kp: shooter.n, kpFictional: shooter.fictional, vt: victim.t.id, vp: player.n, vpFictional: player.fictional, weapon, dmg: Math.round(dmg), s1, d: d == null ? undefined : Math.round(d * 10) / 10 });
     if (!victim.up.length) eliminate(victim);
   }
   function eliminate(victim) {
@@ -1084,19 +1602,47 @@ function queda(r, c, want = {}) {
     alive.splice(alive.indexOf(victim), 1);
     ev.push({ t: "out", team: victim.t.id, place: pl[victim.t.id], points:PTS[pl[victim.t.id]-1]||0, kills: kills[victim.t.id] });
   }
-  // Safe: fecha junto com o mapa (mesma conta) e derruba quem está fora dela.
+  // Safe: sincronizada com o mapa (ev.length / expected), reduz HP real de cada jogador fora da safe e derruba/elimina no gás!
   const zoneP = () => ev.length / expected, zoneR = () => SAFE_DIA(zoneP(), zone.d) / 2;
   function safeDamage() {
+    const zp = zoneP(), ph = safePhase(zp), zc = zoneAt(zone, zp), zr = zoneR();
     for (const team of alive.slice()) {
-      if (alive.length < 2 || !team.up.length || zoneP() < .2) continue; // na fase 1 a safe ainda não dá dano
+      if (alive.length < 2 || !team.up.length) continue;
       const at = posAt(team);
-      if (Math.hypot(at.x - zoneAt(zone, zoneP()).x, at.y - zoneAt(zone, zoneP()).y) <= zoneR() + 1) { team.gasT = 0; continue; }
+      const distOut = Math.hypot(at.x - zc.x, at.y - zc.y) - zr;
+      if (distOut <= 0.4) {
+        team.gasT = 0;
+        // Dentro da safe e fora de trocação recente: recuperação leve de HP com kits
+        if (ev.length - (team.lastHit || -99) >= 5) {
+          for (const p of team.up) {
+            const cur = team.hp.get(p) ?? 200;
+            if (cur < 200) team.hp.set(p, Math.min(200, cur + 8));
+          }
+        }
+        continue;
+      }
+      if (zp < .2) continue; // fase 1: safe ainda aberta (não dá dano letal)
       team.gasT = (team.gasT || 0) + 1; // lances seguidos no gás
-      if (Math.random() >= Math.min(.95, SAFE_DMG[safePhase(zoneP()) - 1] * (1 + (team.gasT - 1) / GAS_STACK))) continue;
-      const player = team.up.splice(Math.floor(Math.random() * team.up.length), 1)[0];
-      team.down.push({ player, attacker: null });
-      ev.push({ t: "z", vt: team.t.id, vLogo: team.t.logo, vp: player.n, vpFictional: player.fictional });
-      if (!team.up.length) eliminate(team);
+      const baseDmg = GAS_HP_DMG[ph - 1] || 0;
+      if (!baseDmg) continue;
+      const stackMul = 1 + Math.min(1.5, (team.gasT - 1) / GAS_STACK * 0.45) + Math.min(0.35, distOut * 0.015);
+      for (const p of team.up.slice()) {
+        if (alive.length < 2) break;
+        const c9 = c9Player(theme, p.n);
+        const healMit = ph <= 3 ? (c9?.heal ? Math.max(0.75, 1 - Math.min(0.25, (c9.heal - 400) * 0.00025)) : 0.88) : 1;
+        const dmg = Math.round(baseDmg * stackMul * healMit * (0.88 + Math.random() * 0.24));
+        const nextHp = (team.hp.get(p) ?? 200) - dmg;
+        if (nextHp <= 0) {
+          const idx = team.up.indexOf(p);
+          if (idx >= 0) team.up.splice(idx, 1);
+          team.hp.set(p, 0);
+          team.down.push({ player: p, attacker: null });
+          ev.push({ t: "z", vt: team.t.id, vLogo: team.t.logo, vp: p.n, vpFictional: p.fictional });
+          if (!team.up.length) { eliminate(team); break; }
+        } else {
+          team.hp.set(p, nextHp);
+        }
+      }
     }
   }
   // Quebra de call: quem caiu no mesmo lugar troca tiro antes do resto da queda.
@@ -1109,8 +1655,9 @@ function queda(r, c, want = {}) {
       const weakest = here.slice().sort((a, b) => pw(a) - pw(b));
       const victim = Math.random() < .65 ? weakest[0] : R(here);
       const others = here.filter(x => x !== victim);
-      let roll = Math.random() * others.reduce((sum, x) => sum + pw(x) * x.up.length, 0);
-      knock(victim, others.find(x => (roll -= pw(x) * x.up.length) < 0) || others[0]);
+      const callW = x => pw(x) * x.up.length * (1 + ((c9Team(theme, x.t.logo)?.cwr ?? .5) - .5) * .35);
+      let roll = Math.random() * others.reduce((sum, x) => sum + callW(x), 0);
+      knock(victim, others.find(x => (roll -= callW(x)) < 0) || others[0], 2);
     }
   }
   // pedido do técnico no meio da queda (refeita a partir do clique): rádio
@@ -1125,72 +1672,258 @@ function queda(r, c, want = {}) {
       });
     }
   }
-  // Rotação para quando a safe vai para o outro lado: se o próximo ponto marcado ficou fora da safe e mais longe dela do que o time está agora,
-  // o time larga o resto da rotação e vai direto para a safe (o mapa recebe rotCuts e faz a mesma conta).
+  // Rotação inteligente anti-gás: só corta a rotação se estiver REALMENTE fora da safe (ou com próximo ponto fundo no gás),
+  // e faz uma curva suave por cobertura em vez de sair correndo em linha reta mecânica.
   function rotCheck() {
-    if (zoneP() < .2) return; // na safe 1 ainda segue a rotação inteira
-    const zc = zoneAt(zone, zoneP()), R = zoneR();
+    const zp = zoneP();
+    if (zp < .22) return;
+    const zc = zoneAt(zone, zp), R = zoneR();
     for (const team of alive) {
-      const rs = rots[team.t.id] || []; if (team.rotCut || team.heart || !rs.length) continue;
-      const d = drops[team.t.id] || { x: 50, y: 50 }, n = rs.length + 1, p = travel(team) * n, i = Math.min(n - 1, Math.floor(p));
-      if (i >= rs.length) continue; // já está indo para a safe
-      const at = posAt(team), next = rs[i], dn = Math.hypot(next.x - zc.x, next.y - zc.y);
-      if (dn <= R || dn <= Math.hypot(at.x - zc.x, at.y - zc.y)) continue;
-      team.rotCut = { x: at.x, y: at.y, g: travel(team) };
-      rotCuts.push([ev.length, team.t.id, Math.round(at.x * 100) / 100, Math.round(at.y * 100) / 100, team.rotCut.g]);
-      team.rotCut.x = rotCuts.at(-1)[2]; team.rotCut.y = rotCuts.at(-1)[3]; // mesmo número que o mapa recebe
+      if (team.rotCut || team.heart) continue;
+      const at = posAt(team), da = Math.hypot(at.x - zc.x, at.y - zc.y);
+      const rs = rots[team.t.id] || [];
+      let badNext = false;
+      if (rs.length) {
+        const n = rs.length + 1, p = travel(team) * n, i = Math.min(n - 1, Math.floor(p));
+        if (i < rs.length) {
+          const next = rs[i], dn = Math.hypot(next.x - zc.x, next.y - zc.y);
+          badNext = dn > R * 1.08 && dn > da + 2.5;
+        }
+      }
+      if (!(da > R * 1.04 || badNext)) continue;
+      const tgt = safeSpot(zone, zp, at, styleOf(team.t, theme), team.t.id, map);
+      const cdx = tgt.x - at.x, cdy = tgt.y - at.y, cd = Math.hypot(cdx, cdy);
+      let mx = null, my = null;
+      if (cd > 12) {
+        const sgn = (team.t.id % 2 ? 1 : -1), bend = Math.min(7, cd * 0.22);
+        let mid = { x: clampPct((at.x + tgt.x) * 0.5 - cdy / cd * bend * sgn), y: clampPct((at.y + tgt.y) * 0.5 + cdx / cd * bend * sgn) };
+        const covMid = houseNear(map, mid, 4);
+        if (covMid) mid = covMid;
+        mid = onLand(map, mid);
+        mx = Math.round(mid.x * 100) / 100; my = Math.round(mid.y * 100) / 100;
+      }
+      team.rotCut = { x: Math.round(at.x * 100) / 100, y: Math.round(at.y * 100) / 100, zp: Math.round(zp * 1000) / 1000, mx, my };
+      rotCuts.push([ev.length, team.t.id, team.rotCut.x, team.rotCut.y, team.rotCut.zp, mx, my]);
     }
   }
   while (alive.length > 1) {
     liveOrders(); rotCheck();
     const ev0 = ev.length; let engaged = [];
     for (const team of alive) { collect(team); lootBarracks(team); lootGrow(team); }
-    safeDamage(); if (alive.length < 2) break;
+    safeDamage();
+    if (alive.length < 2) break;
     hearts();
-    const cost = reviveCost(), canSave = () => alive.filter(x => !x.heart && upCoins(x) >= cost && x.down.length && x.up.length);
+    const cost = reviveCost(), reviveOpen = () => zoneP() < .6;
+    const canSave = () => reviveOpen() ? alive.filter(x => !x.heart && upCoins(x) >= cost && x.down.length && x.up.length && (ev.length - (x.lastHit || -99) >= 2) && (ev.length - (x.lastRev || -99) >= 6)) : [];
     const revive = (rescue, store) => {
       rescue.fledOnce = false;
+      rescue.lastRev = ev.length;
       const { player } = rescue.down.pop();
       const helper = R(rescue.up);
+      rescue.hp.set(player, 200);
       rescue.up.push(player);
       const paid = pay(rescue, cost, helper);
       rescue.pc[player.n] = Math.floor((rescue.pc[player.n] || 0) / 2); // revivido volta com metade das moedas
       playerStats(c, rescue.t, helper).revives++;
       ev.push({ t: "revive", team: rescue.t.id, helper: helper.n, helperFictional: helper.fictional, player: player.n, playerFictional: player.fictional, store, cost, paid });
     };
-    // colado na loja com moedas: revive quase sempre, e salva quantos der para pagar (todo time que estiver na loja, não só um por lance)
-    for (const x of canSave()) { const st = storeNear(x), at = posAt(x); if (st && Math.hypot(st.x - at.x, st.y - at.y) <= STORE_CLOSE && Math.random() < STORE_CLOSE_REVIVE) do revive(x, st); while (x.down.length && upCoins(x) >= cost); } // na loja salva todo mundo que der para pagar
+    // colado na loja com moedas (antes da Safe 4 e fora de trocação): salva 1 jogador por visita com cooldown realista
+    for (const x of canSave()) {
+      const st = storeNear(x), at = posAt(x);
+      if (st && Math.hypot(st.x - at.x, st.y - at.y) <= STORE_CLOSE && Math.random() < 0.35) {
+        revive(x, st);
+        break; // no máximo 1 revive de loja por lance para não virar loop infinito
+      }
+    }
+    // Loja BR (spec atualizado, sem habilidades): compra Colete/Capacete, Upgrade de Arma ou Gel/Kit sem inflar ev.length / zoneP
+    for (const team of alive) {
+      if (team.heart || team.down.length || !team.up.length || (ev.length - (team.lastShop || -99) < 8)) continue;
+      const st = storeNear(team), at = posAt(team);
+      if (!st || Math.hypot(st.x - at.x, st.y - at.y) > STORE_CLOSE) continue;
+      const prio = coinPrio(team.t);
+      const reserve = prio === "salvar" ? REVIVE_COST_LATE : prio === "recursos" ? 0 : 4;
+      const coinsAvail = upCoins(team) - reserve;
+      if (coinsAvail >= SHOP_ARMOR_COST && (team.armor < 3 || team.helmet < 3)) {
+        pay(team, SHOP_ARMOR_COST);
+        team.armor = Math.min(3, (team.armor || 0) + 1);
+        team.helmet = Math.min(3, (team.helmet || 0) + 1);
+        team.lastShop = ev.length;
+      } else if (coinsAvail >= SHOP_WEP_COST) {
+        const targetPl = team.up.slice().sort((a, b) => (weapons.get(a)?.tier || 1) - (weapons.get(b)?.tier || 1))[0];
+        const wl = targetPl && weapons.get(targetPl);
+        if (wl && (wl.tier || 1) < 3) {
+          pay(team, SHOP_WEP_COST);
+          const upObj = upgradePlayerWeapon(targetPl, wl, theme, "store");
+          lootPicks.push([ev.length, team.t.id, -2, [[targetPl.n, upObj]]]);
+          team.lastShop = ev.length;
+        }
+      } else if (coinsAvail >= SHOP_KIT_COST && (team.gel || 0) < 3) {
+        pay(team, SHOP_KIT_COST);
+        team.gel = Math.min(3, (team.gel || 0) + 1);
+        team.lastShop = ev.length;
+      }
+    }
     // mais longe (até STORE_REACH): um time por lance anda até a loja, com chance menor
+    // Atualiza desvios táticos (loja para salvar, barracão se tiver moedas; cancela se estiver no gás letal)
+    const zcD = zoneAt(zone, zoneP()), zrD = zoneR(), gasHot = zoneP() >= .25;
+    for (const team of alive) {
+      if (team.detour) {
+        const dt = team.detour, d = Math.hypot(posAt(team).x - dt.x, posAt(team).y - dt.y);
+        const dtInGas = gasHot && Math.hypot(dt.x - zcD.x, dt.y - zcD.y) > zrD * .98;
+        const keep = !dtInGas && ((dt.kind === "store" && team.down.length && upCoins(team) >= cost && d > 1.5)
+          || (dt.kind === "heart" && team.down.length && !team.heart && zoneP() < HEART_END && d > 1.5)
+          || (dt.kind === "barr" && upCoins(team) >= BARR_COST && d > 2));
+        if (!keep || ev.length - dt.from > 6) {
+          detours.push([dt.from, ev.length, team.t.id, Math.round(dt.x * 10) / 10, Math.round(dt.y * 10) / 10]);
+          team.detour = null;
+        }
+      }
+      if (!team.detour && !team.heart && team.down.length && upCoins(team) >= cost && coinPrio(team.t) !== "recursos") {
+        const st = storeNear(team);
+        const stDist = st ? Math.hypot(st.x - posAt(team).x, st.y - posAt(team).y) : Infinity;
+        if (st && stDist > STORE_CLOSE && stDist <= 9.5 && (!gasHot || Math.hypot(st.x - zcD.x, st.y - zcD.y) <= zrD * .96)) {
+          team.detour = { x: st.x, y: st.y, kind: "store", from: ev.length };
+        }
+      } else if (!team.detour && !team.heart && !team.down.length && upCoins(team) >= BARR_COST + (coinPrio(team.t) === "salvar" ? REVIVE_COST_LATE : 0)) {
+        const prio = coinPrio(team.t), maxD = prio === "recursos" ? 9 : 6.5, at = posAt(team);
+        const bi = barrSpots.findIndex(([x, y], i) => !barrTaken.has(i) && Math.hypot(x - at.x, y - at.y) <= maxD && (!gasHot || Math.hypot(x - zcD.x, y - zcD.y) <= zrD * .95));
+        if (bi >= 0) team.detour = { x: barrSpots[bi][0], y: barrSpots[bi][1], kind: "barr", from: ev.length };
+      }
+    }
     const far = canSave().filter(x => coinPrio(x.t) !== "recursos"), pref = far.filter(x => x.fled).length ? far.filter(x => x.fled) : far.filter(x => coinPrio(x.t) === "salvar").length ? far.filter(x => coinPrio(x.t) === "salvar") : far, rescue = R(pref); // recursos não anda até a loja; salvar vai primeiro
     const store = rescue && storeNear(rescue);
     if (rescue) rescue.fled = false;
-    if (store && Math.random() < (rescue.fledOnce ? FLEE_REVIVE : coinPrio(rescue.t) === "salvar" ? SAVE_REVIVE : .33)) revive(rescue, store);
+    if (store && Math.random() < (rescue.fledOnce ? 0.52 : coinPrio(rescue.t) === "salvar" ? 0.36 : 0.2)) revive(rescue, store);
     // Escolhe quem derruba quem entre os pares que estão perto (até KILL_RANGE).
     // O time mais fraco ainda tende a cair primeiro, e o mais forte/mais perto tende a atirar.
     const byPower = alive.slice().sort((a, b) => pw(a) - pw(b)), frailty = x => [1, .4][byPower.indexOf(x)] ?? .08;
     const pairs = [];
     for (const v of alive) for (const a of alive) if (a !== v) pairs.push({ v, a, d: dist(v, a) });
-    const cov = new Map(alive.map(x => [x, coverAt(map, posAt(x))]));
-    const weight = p => p.d > KILL_RANGE ? 0 : frailty(p.v) * (p.v.heart ? 1.3 : 1) * (1 - COVER * cov.get(p.v)) * pw(p.a) * p.a.up.length * Math.exp(-p.d / FIGHT_RANGE) * STYLE_ATK[styleOf(p.a.t)] * STYLE_EXP[styleOf(p.v.t)] * (1 + RADIO_BONUS * (p.a.radio || 0));
+    const cov = new Map(alive.map(x => { const p = posAt(x); return [x, Math.max(coverAt(map, p), houseNear(map, p, 2) ? .5 : 0)]; }));
+    const weight = p => p.d > KILL_RANGE ? 0 : frailty(p.v) * (p.v.heart ? 1.3 : 1) * (1 - COVER * cov.get(p.v)) * pw(p.a) * p.a.up.length * Math.exp(-p.d / FIGHT_RANGE) * STYLE_ATK[styleOf(p.a.t, theme)] * STYLE_EXP[styleOf(p.v.t, theme)] * (1 + RADIO_BONUS * (p.a.radio || 0));
     // dois times muito perto sempre trocam tiro: se houver algum par assim, a próxima derrubada sai dele
     // quem está sozinho pode fugir desta troca (não cai agora) e ganha chance maior de salvar na loja
-    const fled = new Set(alive.filter(x => !x.heart && x.up.length === 1 && x.down.length && Math.random() < FLEE_CHANCE));
-    if (fled.size && pairs.some(p => !fled.has(p.v))) { for (let i = pairs.length - 1; i >= 0; i--) if (fled.has(pairs[i].v)) pairs.splice(i, 1); fled.forEach(x => { x.fled = true; x.fledOnce = true; }); }
-    const close = pairs.filter(p => p.d <= FORCE_RANGE);
-    if (close.length) { const keep = new Set(close); for (let i = pairs.length - 1; i >= 0; i--) if (!keep.has(pairs[i])) pairs.splice(i, 1); }
-    const total = pairs.reduce((sum, p) => sum + weight(p), 0);
-    let pick;
-    if (total > 0) { let roll = Math.random() * total; pick = pairs.find(p => (roll -= weight(p)) < 0) || pairs[0]; }
-    else if (alive.some(x => travel(x) < 1)) { ev.push({ t: "move" }); continue; } // ninguém perto: os times andam (sem tiro de longe)
-    else { const close = pairs.reduce((m, p) => p.d < m.d ? p : m); pick = pw(close.v) <= pw(close.a) ? close : { v: close.a, a: close.v, d: close.d }; }
-    knock(pick.v, pick.a, pick.d);
-    if (pick.d <= FORCE_RANGE) engaged = [pick]; // os dois que trocaram tiro colados param de andar neste lance (ninguém passa direto)
+    // Regra de colisão: quando duas equipes trombam (<= effForceRange), elas param e trocam tiro!
+    // Única exceção: time com 1 ou 2 jogadores vivos indo salvar os caídos na loja (com moedas e loja próxima).
+    const goingToSave = x => !x.heart && x.up.length <= 2 && x.down.length > 0 && upCoins(x) >= cost && coinPrio(x.t) !== "recursos" && (x.detour?.kind === "store" || !!storeNear(x));
+    const fled = new Set(alive.filter(x => goingToSave(x) && Math.random() < (x.up.length === 1 ? .88 : .72)));
+    for (const x of alive) x.colliding = false;
+    const effForceRange = Math.min(7.5, Math.max(3.2, zoneR() * .95));
+    // Se um time está indo salvar (1-2 vivos), ele pode passar reto sem travar trocação (a menos que todos estejam salvando)
+    const rawClose = pairs.filter(p => p.d <= effForceRange);
+    if (fled.size && pairs.some(p => !fled.has(p.v) && !fled.has(p.a))) {
+      for (let i = pairs.length - 1; i >= 0; i--) if (fled.has(pairs[i].v) || fled.has(pairs[i].a)) pairs.splice(i, 1);
+      fled.forEach(x => { x.fled = true; x.fledOnce = true; });
+    }
+    const close = pairs.filter(p => p.d <= effForceRange);
+    const pointBlank = close.filter(p => p.d <= 4.2);
+    if (pointBlank.length) {
+      // Equipes literalmente coladas (<= 4.2%) têm prioridade absoluta e ignoram o viés 12.5x de frailty!
+      const keep = new Set(pointBlank);
+      for (let i = pairs.length - 1; i >= 0; i--) if (!keep.has(pairs[i])) pairs.splice(i, 1);
+      for (const p of close) { p.v.colliding = true; p.a.colliding = true; }
+    } else if (close.length) {
+      const keep = new Set(close);
+      for (let i = pairs.length - 1; i >= 0; i--) if (!keep.has(pairs[i])) pairs.splice(i, 1);
+      for (const p of close) { p.v.colliding = true; p.a.colliding = true; }
+    }
+    // Em colisão direta (pointBlank/close), dá peso massivo aos pares mais colados para NUNCA ficarem se olhando
+    const smartW = p => {
+      if (p.d > KILL_RANGE) return 0;
+      const base = pointBlank.length
+        ? (p.v.heart ? 1.3 : 1) * (1 - COVER * cov.get(p.v)) * (pw(p.a) / Math.max(20, pw(p.v))) * p.a.up.length * Math.exp(-p.d / 1.4) * STYLE_ATK[styleOf(p.a.t, theme)] * STYLE_EXP[styleOf(p.v.t, theme)] * (1 + RADIO_BONUS * (p.a.radio || 0))
+        : weight(p) * (close.length ? Math.exp(-p.d / 1.6) * 8 : 1);
+      if (!base) return 0;
+      const finishW = p.v.up.length === 1 ? 5.5 : p.v.up.length === 2 ? 3.2 : p.v.up.length === 3 ? 1.7 : 1;
+      const outNum = !close.length && p.a.up.length <= 2 && p.v.up.length >= 4 ? 0.45 : 1;
+      return base * finishW * outNum;
+    };
+    const pickPair = list => {
+      const tot = list.reduce((sum, p) => sum + smartW(p), 0);
+      if (tot <= 0) return null;
+      let roll = Math.random() * tot;
+      return list.find(p => (roll -= smartW(p)) < 0) || list[0];
+    };
+    let pick = pickPair(pairs);
+    if (!pick) {
+      if (alive.some(x => travel(x) < 1)) { ev.push({ t: "move" }); continue; } // ninguém perto: os times andam (sem tiro de longe)
+      const near = pairs.reduce((m, p) => p.d < m.d ? p : m); pick = pw(near.v) <= pw(near.a) ? near : { v: near.a, a: near.v, d: near.d };
+    }
+    const resolveFight = fp => {
+      if (!fp || !fp.a.up.length || !fp.v.up.length || alive.length < 2) return;
+      const vCov = cov.get(fp.v), aCov = cov.get(fp.a);
+      const atk = fp.a, def = fp.v, curCov = vCov;
+      const shooter = pickShooter(atk, fp.d, curCov);
+      if (!weapons.has(shooter)) weapons.set(shooter, loadout(shooter, theme, atk.loot));
+      const weapon = killWeapon(shooter, weapons.get(shooter), fp.d, curCov);
+      const target = peekVictim(def, fp.d, curCov);
+      const shot1 = Math.round(calcWeaponDamage(weapon, fp.d, curCov, shooter, def, theme) * (fp.d <= effForceRange ? 1.18 : 1));
+      if (def.gel > 0 && weaponSlotOf(weapon) !== "throw") def.gel--;
+      const targetHp = (def.hp?.get(target) ?? 200) - shot1;
+      let totalDmg = shot1;
+      def.lastHit = ev.length;
+      if (targetHp <= 0) {
+        knock(def, atk, fp.d, curCov, target, shooter, weapon, totalDmg, shot1);
+      } else if (fp.d <= effForceRange || Math.random() < 0.72) {
+        const counterChance = Math.min(0.42, 0.14 + (def.armor || 0) * 0.05 + (curCov || 0) * 0.15) * (pw(def) / Math.max(1, pw(atk)));
+        if (def.up.length > 0 && Math.random() < counterChance) {
+          const revShooter = pickShooter(def, fp.d, aCov);
+          if (!weapons.has(revShooter)) weapons.set(revShooter, loadout(revShooter, theme, def.loot));
+          const revWeapon = killWeapon(revShooter, weapons.get(revShooter), fp.d, aCov);
+          const revShot1 = Math.round(calcWeaponDamage(revWeapon, fp.d, aCov, revShooter, atk, theme));
+          const revDmg = Math.max(atk.hp?.get(shooter) ?? 200, Math.round(revShot1 * 1.45));
+          def.hp.set(target, Math.max(15, targetHp));
+          atk.lastHit = ev.length;
+          knock(atk, def, fp.d, aCov, shooter, revShooter, revWeapon, revDmg, Math.min(revDmg, revShot1));
+        } else {
+          const shot2 = Math.round(calcWeaponDamage(weapon, fp.d, curCov, shooter, def, theme));
+          totalDmg += Math.max(targetHp, shot2);
+          knock(def, atk, fp.d, curCov, target, shooter, weapon, totalDmg, shot1);
+        }
+      } else {
+        def.hp.set(target, targetHp);
+        ev.push({ t: "move" });
+      }
+    };
+    resolveFight(pick);
+    // Se outro par distinto tambem estiver colado (<= 4.2%) no mesmo instante, resolve a segunda troca na hora sem ficar esperando fila!
+    if (pointBlank.length > 2 && alive.length > 1) {
+      const otherPB = pointBlank.filter(p => p.a !== pick.a && p.a !== pick.v && p.v !== pick.a && p.v !== pick.v && p.a.up.length && p.v.up.length);
+      const pick2 = pickPair(otherPB);
+      if (pick2) resolveFight(pick2);
+    }
+    // Todos os pares que trombaram (exceto quem está indo salvar 1/2 na loja) PARAM e trocam tiro (hold + engPairs)
+    if (close.length) engaged = close.filter(p => !fled.has(p.v) && !fled.has(p.a));
+    else if (pick.d <= effForceRange && !fled.has(pick.v) && !fled.has(pick.a)) engaged = [pick];
     if (engaged.length && ev.length > ev0) {
-      const ts = new Set(); for (const p of engaged) { ts.add(p.v); ts.add(p.a); const lo = Math.min(p.v.t.id, p.a.t.id), hi = Math.max(p.v.t.id, p.a.t.id), last = engPairs.findLast(e => e[2] === lo && e[3] === hi); if (last && last[1] === ev0) last[1] = ev.length; else engPairs.push([ev0, ev.length, lo, hi]); }
-      const zc = zoneAt(zone, zoneP()), inSafe = x => zoneP() < .2 || Math.hypot(posAt(x).x - zc.x, posAt(x).y - zc.y) <= zoneR(); // fora da safe troca tiro mas continua rotacionando
-      for (const x of ts) { if (!inSafe(x) || x.heart) continue; x.hold = (x.hold || 0) + (ev.length - ev0); const h = holds.findLast(h => h[2] === x.t.id); if (h && h[1] === ev0) h[1] = ev.length; else holds.push([ev0, ev.length, x.t.id]); }
+      const ts = new Set();
+      for (const p of engaged) {
+        ts.add(p.v); ts.add(p.a);
+        const lo = Math.min(p.v.t.id, p.a.t.id), hi = Math.max(p.v.t.id, p.a.t.id);
+        const last = engPairs.findLast(e => e[2] === lo && e[3] === hi);
+        if (last && last[1] === ev0) last[1] = ev.length; else engPairs.push([ev0, ev.length, lo, hi]);
+      }
+      const zc = zoneAt(zone, zoneP()), inSafe = x => zoneP() < .2 || Math.hypot(posAt(x).x - zc.x, posAt(x).y - zc.y) <= zoneR();
+      const maxHold = Math.min(12, Math.round(expected * 0.18));
+      for (const x of ts) {
+        if (x.heart || fled.has(x)) continue;
+        // Quando tromba, segura SEMPRE (inclusive durante rotação ou fora da safe até Safe 4; só solta no gás letal da Safe 5+)
+        if (!inSafe(x) && zoneP() >= .72) continue;
+        const step = ev.length - ev0;
+        if (step <= 0) continue;
+        if (x.rotCut) {
+          if ((x.cutHold || 0) >= 6) continue;
+          x.cutHold = (x.cutHold || 0) + step;
+        } else {
+          if ((x.hold || 0) >= maxHold) continue;
+          x.hold = (x.hold || 0) + step;
+        }
+        const h = holds.findLast(h => h[2] === x.t.id);
+        if (h && h[1] === ev0) h[1] = ev0 + step; else holds.push([ev0, ev0 + step, x.t.id]);
+      }
     }
   }
+  for (const team of alive) if (team.detour) detours.push([team.detour.from, ev.length, team.t.id, Math.round(team.detour.x * 10) / 10, Math.round(team.detour.y * 10) / 10]);
   const w = alive[0].t; pl[w.id] = 1;
   const st = c.S[c.si], rushNow = rushOn(c, st), rushPts = c.rushPts || 110, rushN = c.fmt == "cr" ? n : c.S.slice(0, c.si + 1).filter(x => x.rush).length;
   const rush = rushNow && c.T[w.id].act > 0; // só vence quem ativou em uma queda anterior
@@ -1209,7 +1942,7 @@ function queda(r, c, want = {}) {
     return { id, rank, placement, kills: kills[id], revives: ev.filter(e => e.t === "revive" && e.team === id).length, points: placement + kills[id] };
   }).sort((a, b) => a.rank - b.rank);
   ev.forEach(e => { if (e.t === "out") e.kills = kills[e.team]; }); // abate ainda conta depois de sair (quando o time derrubado é eliminado)
-  return { ev, stats, map, drops, rots, zone, stores, loot, lootUps, ground: lootSpots, lootPicks, coins: coinSpots, pickups, barr: barrSpots, barrPicks, hearts: heartSpots, holds, engPairs, radioPicks, rotCuts };
+  return { ev, stats, map, exp: expected, drops, rots, zone, stores, loot, lootUps, initWeapons, ground: lootSpots, lootWeaponStats: lootWeaponStatsFor(lootSpots, theme), lootPicks, coins: coinSpots, pickups, barr: barrSpots, barrPicks, hearts: heartSpots, holds, engPairs, detours, radioPicks, rotCuts };
 }
 function champion(r) { const c = r.ch; if (c.mode == "br") return c.win ?? brRank(c)[0]; const l = c.S[c.S.length - 1].gs; return c.fmt == "liga" ? rank(c, c.gr[0])[0] : c.W[l[l.length - 1].id]; }
 function roundHighlights(events) {
@@ -1295,6 +2028,7 @@ const rankBadges=name=>{const a=ftAccountByNick(name);if(!a?.nick)return null;co
 app.get("/api/records",(req,res)=>{const top=(rows,k)=>rows.filter(p=>p[k]>0).sort((a,b)=>b[k]-a[k])[0],co=Object.values(site.coachRanking||{}),pl=Object.values(site.playerRanking||{}).filter(inRoster),one=(p,k)=>p?{v:p[k],name:p.name,club:p.club,theme:p.theme}:null;
   res.set("Cache-Control","no-store").json({...(site.records||{}),coachTitles:one(top(co,"titles"),"titles"),coachKills:one(top(co,"kills"),"kills"),coachBooyahs:one(top(co,"booyahs"),"booyahs"),playerTotal:one(top(pl,"kills"),"kills")})});
 app.get("/api/coach-ranking",(req,res)=>res.set("Cache-Control","no-store").json(Object.values(site.coachRanking||{}).map(p=>({...p,futury:ftNickBadge(p.name),badges:rankBadges(p.name)}))));
+app.get("/api/sandbox",(req,res)=>res.set("Cache-Control","no-store").json({sandbox:SANDBOX_MODE}));
 function play(r) {
   const c = r.ch; if (c.busy || c.si >= c.S.length) return;
   if (c.mode === "br") { prepStage(c); return startPick(r); }
@@ -1317,7 +2051,7 @@ function draftTick(r, c) {
   for (const d of c.draft.list) {
     if (d.step >= DRAFT_ORDER.length) continue;
     const team = r.teams[DRAFT_ORDER[d.step][0] ? d.b : d.a], human = team.sid && io.sockets.sockets.has(team.sid);
-    if (now - d.t0 >= (human ? DRAFT_MS : DRAFT_BOT_MS)) changed = draftApply(d, draftBot(d)) || changed; // bot, ou técnico que não escolheu a tempo
+    if (now - d.t0 >= (human ? DRAFT_MS : DRAFT_BOT_MS)) changed = draftApply(d, draftBot(d, team, r.cfg.theme)) || changed; // bot, ou técnico que não escolheu a tempo
   }
   if (!c.draft.doneAt && c.draft.list.every(d => d.step >= DRAFT_ORDER.length)) { c.draft.doneAt = now; changed = true; }
   if (changed) push(r);
@@ -1342,8 +2076,8 @@ function pickDone(r, c) {
   const ids = stageIds(c, c.S[c.si]), humans = r.teams.filter(t => t.sid && (!ids || ids.includes(t.id)));
   if (humans.length && humans.every(t => c.drops?.[t.id] && c.ready?.[t.id])) endPick(r, c);
 }
-// Velocidade do mapa da queda: 4x (975 ms por lance) ou 6x (650 ms), mesmo tempo de jogo por lance.
-const brMs = c => c.speed === 6 ? 650 : 975;
+// Velocidade do mapa da queda: ajustada ao mesmo ritmo dinâmico de produção (4x = 840 ms, 6x = 560 ms por lance).
+const brMs = c => c.speed === 6 ? 560 : 840;
 // End game um pouco mais lento: com poucos times vivos cada lance dura um pouco mais (mesmos pesos no mapa e no killfeed).
 const slowW = ev => { let alive = new Set(ev.filter(e => e.t === "out").map(e => e.team)).size + 1; return ev.map(e => { const w = alive <= 2 ? 1.4 : alive === 3 ? 1.25 : alive === 4 ? 1.1 : 1; if (e.t === "out") alive--; return w; }); };
 const liveUnits = live => live.w ? live.w.reduce((a, b) => a + b, 0) : live.ev.length;
@@ -1363,6 +2097,7 @@ function setSpeed(r, v) {
 function runPlay(r) {
   const c = r.ch; if (c.busy || c.si >= c.S.length) return; c.busy = 1;
   c.liveT = JSON.parse(JSON.stringify(c.T)); // a tabela mostra o placar de antes até o mapa acabar (a simulação já soma tudo agora)
+  c.liveMvp = new Map([...c.mvp].map(([k, v]) => [k, { ...v }]));
   const priorKills=new Map([...c.mvp].map(([id,p])=>[id,p.kills]));
   // guarda o que a queda muda, para poder refazer igual quando um técnico abre um barracão no meio
   const snap = c.mode == "br" ? structuredClone({ T: c.T, mvp: c.mvp, win: c.win, S: c.S, nextZone: c.nextZone, nextLoot: c.nextLoot, drops: c.drops, rots: c.rots, ready: c.ready }) : null;
@@ -1384,12 +2119,13 @@ function runPlay(r) {
   });
   if (!br) { ev.forEach(e => e.at ??= 0); ev.sort((x, y) => x.at - y.at); }
   const ms = br ? brMs(c) : 650; // mapa: 4x ou 6x no relógio da partida (o anfitrião escolhe)
-  c.live={n:s.n,ids:br?stageIds(c,s):null,map:result.map,drops:result.drops,rots:result.rots,zone:result.zone,stores:result.stores,loot:result.loot,lootUps:result.lootUps,coins:result.coins,pickups:result.pickups,ground:result.ground,lootPicks:result.lootPicks,barr:result.barr,barrPicks:result.barrPicks,hearts:result.hearts,holds:result.holds,engPairs:result.engPairs,rotCuts:result.rotCuts,radioPicks:result.radioPicks,cs:br?undefined:cs,roundMs:CS_ROUND_MS,gapMs:CS_GAP_MS,ev,ms,w:br?slowW(ev):undefined,start:Date.now()}; push(r);
+  c.live={n:s.n,ids:br?stageIds(c,s):null,map:result.map,exp:result.exp,drops:result.drops,rots:result.rots,zone:result.zone,stores:result.stores,loot:result.loot,lootUps:result.lootUps,initWeapons:result.initWeapons,coins:result.coins,pickups:result.pickups,ground:result.ground,lootWeaponStats:result.lootWeaponStats,lootPicks:result.lootPicks,barr:result.barr,barrPicks:result.barrPicks,hearts:result.hearts,holds:result.holds,engPairs:result.engPairs,detours:result.detours,rotCuts:result.rotCuts,radioPicks:result.radioPicks,cs:br?undefined:cs,roundMs:CS_ROUND_MS,gapMs:CS_GAP_MS,ev,ms,w:br?slowW(ev):undefined,start:Date.now()}; push(r);
   io.to(r.code).emit("feed", { n: s.n, ev, ms });
   const finish = () => {
     if (!rooms[r.code] || r.ch != c) return;
     if (c.last) c.hist.unshift({ ...c.last, ev: br ? roundHighlights(c.last.ev) : c.last.ev });
-    c.live=null; c.liveT=null; c.liveAct = null; c.last = { n: s.n, day: s.day, ...result }; c.si++; c.busy = 0;
+    c.live=null; c.liveT=null; c.liveMvp=null; c.liveAct = null; c.last = { n: s.n, day: s.day, ...result };
+    c.si++; c.busy = 0;
     if (c.si >= c.S.length) awardNextAuctionBonus(r);
     try { recordResults(r,priorKills,result); } catch(error){console.error("Falha ao salvar ranking",error.message)}
     push(r);
@@ -1398,7 +2134,7 @@ function runPlay(r) {
   c.liveDone = finish; c.liveTimer = setTimeout(finish, (br ? liveUnits(c.live) * ms : Math.max(0, ...ev.map(e => e.at || 0))) + 3000);
   // botão "abrir barracão": refaz a queda com a mesma semente; tudo antes do lance do clique sai igual
   // ações do técnico no meio da queda (abrir barracão, rádio): refaz a queda com a mesma semente; tudo antes do lance do clique sai igual
-  const exp = Math.max(1, (stageIds(c, s)?.length || r.teams.length) * 5);
+  const exp = result.exp || Math.max(1, Math.round((stageIds(c, s)?.length || r.teams.length) * 6.8));
   c.liveAct = br ? (tid, kind, o) => {
     const live = c.live; if (!live || live.n !== s.n) return false;
     const at = Math.floor(liveClock(live, Date.now() - live.start)) + 1, ph = Math.min(4, Math.floor(Math.min(1, at / exp) * 5));
@@ -1411,7 +2147,7 @@ function runPlay(r) {
     Object.assign(c, structuredClone(snap));
     const now = r.teams.map(t => t.p); r.teams.forEach((t, i) => { t.p = lineup[i] || t.p; });
     try { result = quedaSeeded(r, c, seed, want); } finally { r.teams.forEach((t, i) => { t.p = now[i]; }); }
-    Object.assign(live, { ev: result.ev, w: slowW(result.ev), lootUps: result.lootUps, pickups: result.pickups, lootPicks: result.lootPicks, barrPicks: result.barrPicks, holds: result.holds, engPairs: result.engPairs, radioPicks: result.radioPicks, rotCuts: result.rotCuts });
+    Object.assign(live, { ev: result.ev, w: slowW(result.ev), lootUps: result.lootUps, pickups: result.pickups, lootPicks: result.lootPicks, barrPicks: result.barrPicks, holds: result.holds, engPairs: result.engPairs, detours: result.detours, radioPicks: result.radioPicks, rotCuts: result.rotCuts });
     clearTimeout(c.liveTimer); c.liveTimer = setTimeout(finish, Math.max(0, liveUnits(live) * live.ms + 3000 - (Date.now() - live.start)));
     if (kind === "barr") return result.barrPicks.some(([k, t, j]) => t === tid && j === o && k >= at);
     if (kind === "radio") return result.radioPicks.some(([k, t]) => t === tid && k >= at);
@@ -1643,6 +2379,7 @@ io.on("connection", s => {
     s.emit("feedbackResult", true);
     io.sockets.sockets.forEach(client => { if (client.data.admin) client.emit("adminFeedback", feedback); });
   });
+  const OFFICIAL_CF = { laff: { days: 6, q: 6, fin: "wb", cls: "rep", total: 24 }, globals: { days: 6, q: 12, fin: "cr", cls: "mundial", total: 24 }, latam: { days: 16, q: 6, fin: "cr", cls: "latam", total: 18 }, br: { days: 14, q: 6, fin: "wb", cls: "top12", total: 14 } };
   s.on("create", payload => {
     let { name, open, theme, total, mode, fmt, roomName } = payload || {};
     if (ctx()) return;
@@ -1653,11 +2390,38 @@ io.on("connection", s => {
     const formats = FMTS[mode];
     fmt = formats.includes(fmt) ? fmt : formats[0];
     const c = mkCode();
-    rooms[c] = { code: c, host: s.id, st: "lobby", members: [], cfg: {
+    const baseCfg = {
       total: Math.max(fmt === "misto" ? 4 : 2, Math.min(cap(DATA[theme], fmt), Math.floor(+total) || 4)), days: 1, q: 6, fin: "wb",
       roomName: clean(roomName), mode, fmt, theme, hideMoney: false, hideOver: false, open: !!open
-    }, teams: [], offers: [] };
+    };
+    if (fmt === "cf" && OFFICIAL_CF[theme]) { const x = OFFICIAL_CF[theme]; Object.assign(baseCfg, { days: x.days, q: x.q, fin: x.fin, cls: x.cls }); }
+    rooms[c] = { code: c, host: s.id, st: "lobby", members: [], cfg: baseCfg, teams: [], offers: [] };
     enter(rooms[c], name);
+  });
+  s.on("sandboxQuickBR", payload => {
+    if (!SANDBOX_MODE || ctx()) return;
+    let { name, theme, q } = payload || {};
+    theme = typeof theme === "string" && Object.hasOwn(DATA, theme) ? theme : "globals";
+    const D = DATA[theme], N = Math.min(12, cap(D));
+    const c = mkCode();
+    const r = rooms[c] = { code: c, host: s.id, st: "lobby", members: [], cfg: {
+      total: N, roomName: "SANDBOX BR", mode: "br", fmt: "pc", theme, hideMoney: false, hideOver: false, open: false
+    }, teams: [], offers: [] };
+    enter(r, name || "Você");
+    const m = r.members[0];
+    const used = new Set([m.logo]);
+    const bots = sh(D.teams.map(t => t.n).filter(n => !used.has(n)));
+    r.teams = [
+      (m.tid = 0, { id: 0, name: m.name, logo: m.logo, sid: m.sid, budget: 100, p: [], c: null, a: null, iglReq: 0 }),
+      ...Array.from({ length: N - 1 }, (_, i) => ({ id: i + 1, name: bots[i] || `Bot ${i + 1}`, logo: bots[i] || m.logo, budget: 100, p: [], c: null, a: null, iglReq: 0 }))
+    ];
+    const mkCard = (k, x) => ({ ...x, k, id: k + x.n + x.team, role: k == "p" ? x.role : k == "c" ? "COACH" : "ANALISTA" });
+    r.left = sh([...D.players.map(x => mkCard("p", x)), ...D.coaches.map(x => mkCard("c", x)), ...D.analysts.map(x => mkCard("a", x))]);
+    r.pool = [];
+    fill(r);
+    r.ch = mkBR(r, "pc", Number.isInteger(+q) && +q >= 1 && +q <= 6 ? +q : 3);
+    r.st = "champ";
+    startPick(r);
   });
   s.on("join", payload => {
     let { code, name, spectator } = payload || {};
@@ -1718,15 +2482,14 @@ io.on("connection", s => {
     if (FINS.includes(o.fin)) r.cfg.fin = o.fin; // tipo da final da Classificatória + Final
     if (Object.hasOwn(PHASES, o.cls)) r.cfg.cls = o.cls; // classificação para a final: top 12, repescagem (LAFF), Mundial ou LATAM
     // escolher Classificatória + Final já monta o regulamento oficial do campeonato do tema
-    const OFFICIAL = { laff: { days: 6, q: 6, fin: "wb", cls: "rep", total: 24 }, globals: { days: 6, q: 12, fin: "cr", cls: "mundial", total: 24 }, latam: { days: 16, q: 6, fin: "cr", cls: "latam", total: 18 }, br: { days: 14, q: 6, fin: "wb", cls: "top12", total: 14 } };
-    if (o.fmt === "cf" && OFFICIAL[r.cfg.theme]) { const x = OFFICIAL[r.cfg.theme]; Object.assign(r.cfg, x, { total: Math.max(participants(r).length, Math.min(x.total, cap(dat(r), "cf"))) }); }
+    if (o.fmt === "cf" && OFFICIAL_CF[r.cfg.theme]) { const x = OFFICIAL_CF[r.cfg.theme]; Object.assign(r.cfg, x, { total: Math.max(participants(r).length, Math.min(x.total, cap(dat(r), "cf"))) }); }
     if (o.hideOver != null) r.cfg.hideOver = !!o.hideOver;
     if (o.open != null) r.cfg.open = !!o.open;
     if (typeof o.theme === "string" && Object.hasOwn(DATA, o.theme) && o.theme != r.cfg.theme && participants(r).length <= cap(DATA[o.theme], r.cfg.fmt)) { r.cfg.theme = o.theme; r.cfg.total = Math.min(r.cfg.total,cap(dat(r), r.cfg.fmt)); participants(r).forEach(m => { m.logo = null; }); participants(r).forEach(m => { m.logo = freeLogo(r, m); }); }
     push(r);
   });
   s.on("badge", logo => { const x = ctx(); if (!x || x.m.spectator || x.r.st != "lobby") return; const { r, m } = x; if (dat(r).teams.some(t => t.n == logo) && !r.members.some(y => y != m && y.logo == logo)) { m.logo = logo; push(r); } });
-  s.on("hideMoney", v => { const x = ctx(); if (!x || x.m.spectator) return; x.m.hideMoney = v === true; push(x.r); });
+  s.on("hideMoney", v => { const x = ctx(); if (!x || x.m.spectator) return; x.m.hideMoney = v === true; if (x.r.st === "lobby" || x.r.st === "auction") push(x.r); else pushSelf(x.r, x.m); });
   s.on("ready", () => { const x = ctx(); if (!x || x.m.spectator || x.r.st != "lobby") return; x.m.ready = !x.m.ready; push(x.r); });
   s.on("start", force => {
     const r = host(); if (!r || r.st != "lobby") return;
@@ -1773,25 +2536,37 @@ io.on("connection", s => {
     const x = ctx(); if (!x) return; const { r, m } = x, t = r.teams[m.tid]; i = +i; j = +j;
     if (!t || !["auction", "squad", "champ"].includes(r.st) || (r.st == "champ" && r.ch.si >= r.ch.S.length)) return; // no campeonato pode trocar até durante a queda (vale na próxima)
     if (!(Number.isInteger(i) && Number.isInteger(j) && i >= 0 && j >= 0 && i < t.p.length && j < t.p.length && i != j)) return;
-    [t.p[i], t.p[j]] = [t.p[j], t.p[i]]; t.arr = 1; t.out = null; push(r);
+    [t.p[i], t.p[j]] = [t.p[j], t.p[i]]; t.arr = 1; t.out = null;
+    if (r.st === "champ") pushSelf(r, m);
+    else if (r.st === "squad") { pushSelf(r, m); emitSquadStrengths(r, m); }
+    else push(r);
   });
   s.on("formation", f => { // escolhe a formação do seu time (null = automática)
     const x = ctx(); if (!x) return; const { r, m } = x, t = r.teams[m.tid];
     if (!t || !["auction", "squad", "champ"].includes(r.st) || (r.st == "champ" && (r.ch.busy || r.ch.si >= r.ch.S.length))) return;
     if (!FORMS_ON || (f != null && !FORMS[f])) return;
-    t.f = f || null; push(r);
+    t.f = f || null;
+    if (r.st === "champ") pushSelf(r, m);
+    else if (r.st === "squad") { pushSelf(r, m); emitSquadStrengths(r, m); }
+    else push(r);
   });
   s.on("style", v => { // estilo de jogo do seu time (null = misto)
     const x = ctx(); if (!x) return; const { r, m } = x, t = r.teams[m.tid];
     if (!t || !["auction", "squad", "champ"].includes(r.st) || (r.st == "champ" && r.ch.si >= r.ch.S.length)) return;
     if (v != null && !STYLES[v]) return;
-    t.sty = v || null; push(r);
+    t.sty = v || null;
+    if (r.st === "champ") pushSelf(r, m);
+    else if (r.st === "squad") pushSelf(r, m);
+    else push(r);
   });
   s.on("coinPrio", v => { // prioridade das moedas do seu time (null = equilibrado)
     const x = ctx(); if (!x) return; const { r, m } = x, t = r.teams[m.tid];
     if (!t || !["auction", "squad", "champ"].includes(r.st) || (r.st == "champ" && r.ch.si >= r.ch.S.length)) return;
     if (v != null && !COIN_PRIOS.includes(v)) return;
-    t.cp = v || null; push(r);
+    t.cp = v || null;
+    if (r.st === "champ") pushSelf(r, m);
+    else if (r.st === "squad") pushSelf(r, m);
+    else push(r);
   });
   s.on("postAuctionVote", choice => {
     const x = ctx();
@@ -1810,11 +2585,12 @@ io.on("connection", s => {
     if (!b.sid) {
       if (give.r < want.r) return s.emit("err", "tradeno");
       swapTrade(r, a, i, b, j);
+      pushSelf(r, m); emitSquadStrengths(r, m);
     } else {
       if (r.offers.some(f => f.from===a.id && f.to===b.id && f.gid===give.id && f.wid===want.id)) return;
       r.offers.push({ id: ++r.oid, from: a.id, to: b.id, gid: give.id, wid: want.id });
+      pushTeams(r, [a.id, b.id]);
     }
-    push(r);
   });
   s.on("tradeans", payload => {
     const { id, ok } = payload || {};
@@ -1823,13 +2599,15 @@ io.on("connection", s => {
     const f = r.offers.find(o => o.id === id && (o.to === m.tid || o.from === m.tid));
     if (!f) return;
     r.offers = r.offers.filter(o => o !== f);
+    let swapped = false;
     if (ok === true && f.to === m.tid) {
       const a = r.teams[f.from], b = r.teams[f.to];
       const i = tradeSlot(a, f.gid), j = tradeSlot(b, f.wid);
       const give = tradeCard(a, i), want = tradeCard(b, j);
-      if (give && want && give.k === want.k) swapTrade(r, a, i, b, j);
+      if (give && want && give.k === want.k) { swapTrade(r, a, i, b, j); swapped = true; }
     }
-    push(r);
+    pushTeams(r, [f.from, f.to]);
+    if (swapped) emitSquadStrengths(r, null);
   });
   s.on("champ", o => {
     const r = host(); if (!r || r.st != "squad") return; const N = r.teams.length;
@@ -1855,24 +2633,27 @@ io.on("connection", s => {
     else if (a.kind !== "radio") return;
     const ok = c.liveAct(m.tid, a.kind, o);
     if (typeof ack === "function") ack(ok);
-    if (ok || a.kind === "barr") { push(r); io.to(r.code).emit("feed", { n: c.live.n, ev: c.live.ev, ms: c.live.ms }); }
+    if (ok || a.kind === "barr") { pushSelf(r, m); emitLivePatch(r, m); }
   });
   s.on("drop", spot => {
     const x = ctx(); if (!x || !spot || typeof spot !== "object") return;
     const { r, m } = x, c = r.ch;
     if (r.st !== "champ" || c?.mode !== "br" || !c.pick || m.spectator || !(m.tid >= 0)) return;
+    const ids = stageIds(c, c.S[c.si]); if (ids && !ids.includes(m.tid)) return;
     const list = [...(c.rots?.[m.tid] || [])];
-    if (spot.kind === "rotUndo") { list.pop(); c.rots = { ...(c.rots || {}), [m.tid]: list }; }
+    let isPrivate = false;
+    if (spot.kind === "rotUndo") { list.pop(); c.rots = { ...(c.rots || {}), [m.tid]: list }; isPrivate = true; }
     else if (spot.kind === "ready") { if (!c.drops?.[m.tid]) return; c.ready = { ...(c.ready || {}), [m.tid]: true }; }
     else {
       if (!Number.isFinite(spot.x) || !Number.isFinite(spot.y)) return;
       const p = { x: clampPct(spot.x), y: clampPct(spot.y) };
       if (isDead(mapFor(c.si + 1), p)) return; // zona morta: não dá para cair nem rotacionar lá
-      if (spot.kind === "rot") { if (list.length >= MAX_ROT) return; list.push(p); c.rots = { ...(c.rots || {}), [m.tid]: list }; }
+      if (spot.kind === "rot") { if (list.length >= MAX_ROT) return; list.push(p); c.rots = { ...(c.rots || {}), [m.tid]: list }; isPrivate = true; }
       else if (!c.drops?.[m.tid]) c.drops = { ...(c.drops || {}), [m.tid]: p }; // a call só pode ser escolhida uma vez
       else return;
     }
-    push(r);
+    pushSelf(r, m);
+    if (!isPrivate) emitPickUpdate(r, m);
     pickDone(r, c);
   });
   s.on("auto", () => { const r = host(); if (r && r.st == "champ") { r.ch.auto = 1; play(r); } });
@@ -1886,5 +2667,9 @@ io.on("connection", s => {
     push(r);
   });
 });
-schedulePollEnd();
-srv.listen(process.env.PORT || 3000, () => console.log("Leilão FFWS no ar na porta " + (process.env.PORT || 3000)));
+if (require.main === module) {
+  schedulePollEnd();
+  srv.listen(process.env.PORT || 3000, () => console.log("Leilão FFWS no ar na porta " + (process.env.PORT || 3000)));
+} else {
+  module.exports = { DATA, fill, mkBR, mkChamp, quedaSeeded, prepStage, stageIds, clsPlan, PHASES, C9_PROFILES, BR_WEAPONS, safeSpot, series, draftAuto, teamPlayersView, evaluateWeaponForPlayer, rollBagWeapons, chooseFromBackpack, weaponStatInfo, str, startAuction, runAuction, award, swapTrade };
+}

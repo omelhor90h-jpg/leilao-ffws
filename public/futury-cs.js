@@ -47,6 +47,7 @@
 #ftCS .cs-pl.dead{opacity:.45}#ftCS .cs-pl.dead .nm{text-decoration:line-through}
 #ftCS .cs-win{position:absolute;left:50%;top:12%;transform:translateX(-50%);z-index:6;max-width:94%;width:max-content;box-sizing:border-box;padding:8px 14px;border-radius:12px;background:linear-gradient(90deg,#14532d,#052e16);border:1px solid #4ade80;color:#fff;font-size:13px;font-weight:800;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;pointer-events:none}
 #ftCS .cs-win[hidden]{display:none}#ftCS .cs-win .lg{width:24px;height:24px;display:grid;place-items:center}#ftCS .cs-win .lg img{width:100%;height:100%;object-fit:contain}
+@media(max-width:600px){#ftCS .cs-tabs{padding:4px 6px}#ftCS .cs-tabs button{font-size:10px;padding:2px 6px}#ftCS .cs-score{font-size:20px}#ftCS .cs-pl{font-size:10px}#ftCS .cs-pl .eq{font-size:9.5px}}
 `;
   document.head.append(style);
 
@@ -61,18 +62,25 @@
     built = "";
   }
   function build(map) {
-    dots = new Map(); drawn = {};
+    dots = new Map(); drawn = {}; lastCsDom = 0;
     section.innerHTML = `
       <div class="ms-head"><span>MAPSTREAM 2D · Leilão FFWS · 4v4 · <span class="cs-map"></span></span><span class="live">● ${esc(t_("AO VIVO"))}</span></div>
       <div class="cs-tabs"></div>
       <div class="ms-row">
-        <div class="ms-side"></div>
-        <div class="ms-map"><div class="ms-world"><img class="bg" alt="" src="${MAP_IMAGES[map] || MAP_IMAGES.Bermuda}"><div class="ms-zone"></div><div class="cs-drop" hidden></div><div class="ms-layer"></div></div><div class="ms-ticker"></div><div class="cs-win" hidden></div></div>
-        <div class="ms-teams"></div>
+        <div class="ms-side" style="flex:1 1 130px"></div>
+        <div class="ms-map" style="flex:3 1 320px"><div class="ms-world"><img class="bg" alt="" decoding="async" src="${MAP_IMAGES[map] || MAP_IMAGES.Bermuda}"></div><canvas class="ms-fx"></canvas><div class="ms-overlay"><div class="cs-drop" hidden></div><div class="ms-layer"></div></div><div class="ms-ticker"></div><div class="cs-win" hidden></div></div>
+        <div class="ms-teams" style="flex:2 1 260px;max-height:600px"></div>
       </div>`;
     const q = sel => section.querySelector(sel);
-    view = { map: q(".ms-map"), world: q(".ms-world"), layer: q(".ms-layer"), side: q(".ms-side"), teams: q(".ms-teams"), tabs: q(".cs-tabs"), ticker: q(".ms-ticker"), win: q(".cs-win"), drop: q(".cs-drop"), zone: q(".ms-zone"), mapName: q(".cs-map") };
-    view.layer.style.cssText = "position:absolute;inset:0";
+    view = { map: q(".ms-map"), world: q(".ms-world"), fx: q(".ms-fx"), ctx: q(".ms-fx").getContext("2d"), layer: q(".ms-layer"), side: q(".ms-side"), teams: q(".ms-teams"), tabs: q(".cs-tabs"), ticker: q(".ms-ticker"), win: q(".cs-win"), drop: q(".cs-drop"), mapName: q(".cs-map"), w: 500, h: 500, dpr: 1 };
+    const resize = () => {
+      const w = view.map.clientWidth || 500, h = view.map.clientHeight || w;
+      if (w < 10) return;
+      view.w = w; view.h = h; view.dpr = Math.min(2, window.devicePixelRatio || 1);
+      view.fx.width = Math.round(w * view.dpr); view.fx.height = Math.round(h * view.dpr);
+    };
+    resize();
+    if (typeof ResizeObserver !== "undefined") new ResizeObserver(resize).observe(view.map);
   }
   document.addEventListener("click", e => { const b = e.target.closest?.("#ftCS [data-cs]"); if (b) { pick = +b.dataset.cs; built = ""; } });
 
@@ -102,7 +110,8 @@
     return { x: a.x + (b.x - a.x) * go + wob, y: a.y + (b.y - a.y) * go - wob };
   }
 
-  function render(s, live) {
+  let lastCsDom = 0;
+  function render(s, live, nowMs) {
     const el = Date.now() - live.start, series = live.cs;
     if (pick == null || !series[pick]) { const mine = series.findIndex(x => x.a === s.me || x.b === s.me); pick = mine >= 0 ? mine : 0; }
     const sr = series[pick], at = where(live, sr, el), g = sr.games[at.gi], rd = g.rounds[at.ri], f = at.f, map = g.map;
@@ -111,19 +120,30 @@
     const teams = [s.teams?.[sr.a], s.teams?.[sr.b]];
     view.mapName.textContent = MAP_LABEL[map] || map;
 
-    // abas: cada confronto da rodada com o placar de mapas até agora
-    setHTML(view.tabs, "tabs", series.map((x, i) => {
-      const w = where(live, x, el), won = mapsWon(x, w.gi, w.f >= 1);
-      return `<button type="button" data-cs="${i}" aria-pressed="${i === pick}"><span class="lg">${logo(s.teams?.[x.a])}</span>${esc(s.teams?.[x.a]?.name || "")} ${won[0]}-${won[1]} ${esc(s.teams?.[x.b]?.name || "")}<span class="lg">${logo(s.teams?.[x.b])}</span></button>`;
-    }).join(""));
-
-    // zoom na área do round
+    // zoom na área do round via GPU transform
     const zs = ZOOM, zx = clamp(50 - rd.poi[0] * zs, 100 - 100 * zs, 0), zy = clamp(50 - rd.poi[1] * zs, 100 - 100 * zs, 0);
-    Object.assign(view.world.style, { left: zx + "%", top: zy + "%", width: zs * 100 + "%", height: zs * 100 + "%" });
+    const W = view.w || 500, H = view.h || 500;
+    const toScr = (wx, wy) => [(wx * zs + zx) / 100 * W, (wy * zs + zy) / 100 * H];
+    view.world.style.transform = `translate3d(${(zx / 100 * W).toFixed(2)}px,${(zy / 100 * H).toFixed(2)}px,0) scale(${zs})`;
 
-    // safe do round: fecha no meio da área durante o combate (no 4v4 ela dá 50 de dano por segundo)
+    // safe do round no Canvas FX (zero box-shadow 9999px)
     const zd = SAFE_START - (SAFE_START - SAFE_END) * smooth(clamp((f - BUY_END) / (1 - BUY_END), 0, 1));
-    Object.assign(view.zone.style, { left: rd.poi[0] + "%", top: rd.poi[1] + "%", width: zd + "%", height: zd + "%" });
+    if (view.ctx) {
+      const ctx = view.ctx, dpr = view.dpr || 1;
+      const [zSx, zSy] = toScr(rd.poi[0], rd.poi[1]), zSr = (zd / 200) * zs * W;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      ctx.beginPath();
+      ctx.rect(0, 0, W, H);
+      ctx.arc(zSx, zSy, Math.max(1, zSr), 0, Math.PI * 2, true);
+      ctx.fillStyle = "rgba(3,7,18,0.44)";
+      ctx.fill("evenodd");
+      ctx.beginPath();
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 2;
+      ctx.arc(zSx, zSy, Math.max(1, zSr), 0, Math.PI * 2);
+      ctx.stroke();
+    }
 
     // quem morreu até agora neste round
     const shown = rd.kills.filter(k => k.t <= f), dead = new Map(shown.map(k => [(1 - k.ks) + "|" + k.v, k]));
@@ -131,14 +151,14 @@
     const scoreNow = f >= 1 ? rd.sc : before;
     const phase = at.done ? "end" : f >= 1 ? "end" : f < BUY_END ? "buy" : "fight";
 
-    // jogadores no mapa
-    const pos = new Map(), live8 = new Set();
+    // jogadores no mapa (GPU transform 60 FPS)
+    const live8 = new Set();
     [0, 1].forEach(ti => rd.buy[ti].forEach((p, k) => {
       const id = ti + "|" + k, death = dead.get(id);
       let at2 = spot(map, rd, ti, k, death ? death.t : f);
-      const hit = rd.kills.find(x => x.ks === ti && x.k === k && Math.abs(x.t - f) < .04); // quem atira chega um pouco mais perto
+      const hit = rd.kills.find(x => x.ks === ti && x.k === k && Math.abs(x.t - f) < .04);
       if (hit && !death) { const v = spot(map, rd, 1 - ti, hit.v, hit.t); at2 = { x: at2.x + (v.x - at2.x) * .3, y: at2.y + (v.y - at2.y) * .3 }; }
-      pos.set(id, at2); live8.add(id);
+      live8.add(id);
       let d = dots.get(id);
       if (!d) {
         d = document.createElement("div"); d.className = "ms-p"; d.style.setProperty("--c", SIDE_COLOR[ti]);
@@ -147,22 +167,40 @@
       const html = `<span class="ball">${logo(teams[ti])}</span><span class="nick">${esc(p.n)}</span>`;
       if (d.dataset.n !== p.n) { d.innerHTML = html; d.dataset.n = p.n; }
       d.classList.toggle("dead", !!death);
-      d.style.left = clamp(at2.x, 1, 99) + "%"; d.style.top = clamp(at2.y, 1, 99) + "%";
+      const [sx, sy] = toScr(clamp(at2.x, 1, 99), clamp(at2.y, 1, 99));
+      d.style.transform = `translate3d(${sx.toFixed(1)}px,${sy.toFixed(1)}px,0) translate(-50%,-50%)`;
     }));
     for (const [id, d] of dots) if (!live8.has(id)) { d.remove(); dots.delete(id); }
 
-    // drop evolutivo no meio da área
     const dr = rd.drop;
     if (dr && f >= dr.t - .12 && f < dr.t + .03) {
-      view.drop.hidden = false; view.drop.style.left = rd.poi[0] + "%"; view.drop.style.top = rd.poi[1] + "%";
+      view.drop.hidden = false;
+      const [dx, dy] = toScr(rd.poi[0], rd.poi[1]);
+      view.drop.style.transform = `translate3d(${dx.toFixed(1)}px,${dy.toFixed(1)}px,0) translate(-50%,-50%)`;
       view.drop.textContent = "📦 Nv." + dr.tier;
     } else view.drop.hidden = true;
 
-    // ticker: abates e drop deste round
+    if (nowMs - lastCsDom < 200) return;
+    lastCsDom = nowMs;
+
+    setHTML(view.tabs, "tabs", series.map((x, i) => {
+      const w = where(live, x, el), won = mapsWon(x, w.gi, w.f >= 1);
+      return `<button type="button" data-cs="${i}" aria-pressed="${i === pick}"><span class="lg">${logo(s.teams?.[x.a])}</span>${esc(s.teams?.[x.a]?.name || "")} ${won[0]}-${won[1]} ${esc(s.teams?.[x.b]?.name || "")}<span class="lg">${logo(s.teams?.[x.b])}</span></button>`;
+    }).join(""));
+
+    // ticker: abates (com distância) e drop deste round
     const lines = [];
-    if (phase === "buy") lines.push(`<div>🛒 ${esc(t_("Compra"))} · ${esc(t_("Round {0}", rd.n))}</div>`);
-    if (dr && f >= dr.t) lines.push(`<div class="rev">📦 ${esc(t_("Drop evolutivo"))} Nv.${dr.tier}: ${esc(teams[dr.ti]?.name || "")}</div>`);
-    shown.slice(-4).forEach(k => lines.push(k.z ? `<div>☠️ <span style="color:${SIDE_COLOR[1 - k.ks]}">${esc(rd.buy[1 - k.ks][k.v].n)}</span> ${esc(t_("morreu para a safe"))}</div>` : `<div>🔫 <b style="color:${SIDE_COLOR[k.ks]}">${esc(rd.buy[k.ks][k.k].n)}</b> → <span style="color:${SIDE_COLOR[1 - k.ks]}">${esc(rd.buy[1 - k.ks][k.v].n)}</span> <small>${esc(k.w)}</small></div>`));
+    if (phase === "buy") lines.push(`<div class="kf">🛒 ${esc(t_("Compra"))} · ${esc(t_("Round {0}", rd.n))}</div>`);
+    if (dr && f >= dr.t) lines.push(`<div class="kf rev">📦 ${esc(t_("Drop evolutivo"))} Nv.${dr.tier}: ${esc(teams[dr.ti]?.name || "")}</div>`);
+    shown.slice(-4).forEach(k => {
+      if (k.z) {
+        lines.push(`<div class="kf">☠️ <b style="color:${SIDE_COLOR[1 - k.ks]}">${esc(rd.buy[1 - k.ks][k.v].n)}</b> <small>${esc(t_("morreu para a safe"))}</small></div>`);
+      } else {
+        const ka = spot(map, rd, k.ks, k.k, k.t), va = spot(map, rd, 1 - k.ks, k.v, k.t);
+        const distM = Math.round(Math.hypot(ka.x - va.x, ka.y - va.y) * 10);
+        lines.push(`<div class="kf">🔫 <b style="color:${SIDE_COLOR[k.ks]}">${esc(rd.buy[k.ks][k.k].n)}</b> <span class="wp">${esc(k.w)} · ${distM}m</span> <b class="v" style="color:${SIDE_COLOR[1 - k.ks]}">${esc(rd.buy[1 - k.ks][k.v].n)}</b></div>`);
+      }
+    });
     setHTML(view.ticker, "ticker", lines.slice(-5).join(""));
 
     // fim do round / da série
@@ -241,13 +279,15 @@
         return `<button type="button" data-char="${x.id}" class="${ban ? "ban" : pk ? "pick" : ""}" ${!myTurn || used.has(x.id) ? "disabled" : ""}>${charPic(x.id, "big")}<span><b>${esc(x.n)}</b>${x.h ? `<i>${esc(x.h)}</i><br>` : ""}${esc(x.d)} · +${Math.round(x.b * 100)}%</span></button>`; }).join("")}</div>`;
     if (dsec.dataset.html !== html) { dsec.dataset.html = html; dsec.innerHTML = html; }
   }
-  function tick() {
+  function frame(nowMs) {
+    requestAnimationFrame(frame);
+    if (document.hidden) return;
     const s = state(), c = s?.ch, live = c?.live;
     if (s?.st === "champ" && c?.mode !== "br" && c?.draft) renderDraft(s, c.draft); else if (dsec) dsec.hidden = true;
     for (const x of c?.draft?.chars || []) { CHAR_NAME[x.id] = x.n; CHAR_PIC[x.id] = x.p; }
     if (!(s?.st === "champ" && c?.mode !== "br" && live?.cs?.length && live.roundMs)) { if (section) section.hidden = true; return; }
     ensureSection(); section.hidden = false;
-    render(s, live);
+    render(s, live, nowMs);
   }
-  setInterval(tick, 200);
+  requestAnimationFrame(frame);
 })();
