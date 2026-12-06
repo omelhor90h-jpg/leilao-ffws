@@ -27,6 +27,8 @@ const kpq = r => (r.k + 2 * avg) / (r.q + 2);
 const ks = matched.map(kpq), kmin = Math.min(...ks), kmax = Math.max(...ks);
 const ps = Object.values(teams).map(t => t.ppq), pmin = Math.min(...ps), pmax = Math.max(...ps);
 const tN = n => teams[n] ? (teams[n].ppq - pmin) / (pmax - pmin) : null;
+// bônus por time (pedido do dono do site): soma no over de jogadores, coach e analista
+const BONUS = { "LOOPS": 2, "VISION STCZ": 2 }, bon = (t, r) => Math.min(97, r + (BONUS[t] || 0));
 const out = [];
 for (const m of matched) {
   const kn = (kpq(m) - kmin) / (kmax - kmin), tn = tN(m.team);
@@ -39,13 +41,13 @@ const staffR = n => Math.round(74 + 21 * tN(n));
 const changes = [];
 for (const p of d.players) {
   if (!played.has(p.team)) continue;
-  const m = matched.find(x => x.p === p), r = m ? m.r : benchR(p.team);
+  const m = matched.find(x => x.p === p), r = bon(p.team, m ? m.r : benchR(p.team));
   changes.push({ k: "Jogador", n: p.n, team: p.team, from: p.r, to: r, info: m ? `${m.k} abates / ${m.q} quedas` : "não jogou" });
   if (mode === "apply") p.r = r;
 }
 for (const [k, label] of [["coaches", "Coach"], ["analysts", "Analista"]]) for (const p of d[k]) {
   if (!played.has(p.team)) continue;
-  const r = staffR(p.team);
+  const r = bon(p.team, staffR(p.team));
   changes.push({ k: label, n: p.n, team: p.team, from: p.r, to: r, info: `time ${teams[p.team].ppq.toFixed(1)} pts/queda` });
   if (mode === "apply") p.r = r;
 }

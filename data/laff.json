@@ -342,28 +342,28 @@
       "n": "PÃO7",
       "team": "LOOPS",
       "role": "SNIPER",
-      "r": 85,
+      "r": 87,
       "photo": "/laff/photos/LOOPS-PAO7-2.png"
     },
     {
       "n": "BROTA10",
       "team": "LOOPS",
       "role": "BOMBER",
-      "r": 89,
+      "r": 91,
       "photo": "/laff/photos/LOOPS-BROTA10-2.png"
     },
     {
       "n": "VTEGA",
       "team": "LOOPS",
       "role": "RUSHER",
-      "r": 92,
+      "r": 94,
       "photo": "/laff/photos/LOOPS-VTEGA-2.png"
     },
     {
       "n": "LOST",
       "team": "LOOPS",
       "role": "RUSHER",
-      "r": 91,
+      "r": 93,
       "photo": "/laff/photos/LOOPS-LOST-2.png",
       "igl": 1
     },
@@ -371,7 +371,7 @@
       "n": "NESQUIK7",
       "team": "LOOPS",
       "role": "RUSHER",
-      "r": 80,
+      "r": 82,
       "photo": "/laff/photos/LOOPS-NESQUIK7-2.png"
     },
     {
@@ -573,21 +573,21 @@
       "n": "MG7WP",
       "team": "VISION STCZ",
       "role": "SNIPER",
-      "r": 80,
+      "r": 82,
       "photo": "/laff/photos/VISION%20STCZ-MG7WP.png"
     },
     {
       "n": "JVR",
       "team": "VISION STCZ",
       "role": "SNIPER",
-      "r": 83,
+      "r": 85,
       "photo": "/laff/silhueta.png"
     },
     {
       "n": "WILLPRODIGY",
       "team": "VISION STCZ",
       "role": "RUSHER",
-      "r": 90,
+      "r": 92,
       "photo": "/laff/photos/VISION%20STCZ-WILLPRODIGY.png",
       "igl": 1
     },
@@ -595,14 +595,14 @@
       "n": "KINGZJ",
       "team": "VISION STCZ",
       "role": "RUSHER",
-      "r": 84,
+      "r": 86,
       "photo": "/laff/photos/VISION%20STCZ-KINGZJ.png"
     },
     {
       "n": "KAIO7",
       "team": "VISION STCZ",
       "role": "RUSHER",
-      "r": 82,
+      "r": 84,
       "photo": "/laff/photos/LAFF-KAIO7.png"
     },
     {
@@ -1078,7 +1078,7 @@
     {
       "n": "NINJA",
       "team": "LOOPS",
-      "r": 90,
+      "r": 92,
       "photo": "/laff/staff/LOOPS-NINJA.png"
     },
     {
@@ -1107,7 +1107,7 @@
     {
       "n": "BRYANK1NG",
       "team": "VISION STCZ",
-      "r": 85,
+      "r": 87,
       "photo": "/laff/staff/BRYANK1NG.png"
     },
     {
@@ -1307,7 +1307,7 @@
     {
       "n": "CEARA",
       "team": "VISION STCZ",
-      "r": 85,
+      "r": 87,
       "photo": "/laff/staff/CEARA.png"
     },
     {
