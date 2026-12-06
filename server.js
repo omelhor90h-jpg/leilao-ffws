@@ -591,7 +591,7 @@ function teamPlayersView(r, c, tid) {
   const src = c.live && c.liveMvp ? c.liveMvp : c.mvp;
   return t.p.map((p, idx) => {
     const st = src?.get(tid + ":" + p.id);
-    return { id: p.id, n: p.n, role: p.role, starter: idx < 4, kills: st?.kills || 0, revives: st?.revives || 0 };
+    return { id: p.id, n: p.n, role: p.role, starter: idx < 4, kills: st?.kills || 0, revives: st?.revives || 0, played: st?.played || 0 };
   });
 }
 function mkChamp(r, fmt, days = 1) {
@@ -1460,7 +1460,7 @@ function queda(r, c, want = {}) {
     if (team.heart) return team.heart.at; // parado no coração
     const zp = ev.length / expected;
     if (team.rotCut) {
-      const u = team.rotCut, effZp = Math.max(u.zp, (ev.length - (team.cutHold || 0)) / expected), k = Math.min(1, Math.max(0, (effZp - u.zp) / 0.32));
+      const u = team.rotCut, effZp = Math.max(u.zp, (ev.length - (team.cutHold || 0)) / expected), k = Math.min(1, Math.max(0, (effZp - u.zp) / 0.16));
       const s = safeSpot(zone, zp, u, styleOf(team.t, theme), team.t.id, map);
       const path = u.mx != null ? [u, { x: u.mx, y: u.my }, s] : [u, s];
       return evalPath(path, k);
@@ -1565,6 +1565,7 @@ function queda(r, c, want = {}) {
     armor: loot[t.id] >= 3 ? 1 : 0, helmet: loot[t.id] >= 3 ? 1 : 0, gel: loot[t.id] >= 4 ? 1 : 0, hp: new Map(),
     up: [...t.p.slice(0, 4)], down: [], pc: {}
   }));
+  for (const t of r.teams) for (const p of t.p.slice(0, 4)) { const st = playerStats(c, t, p); st.played = (st.played || 0) + 1; } // quedas jogadas (titulares)
   const initWeapons = {};
   for (const team of alive) {
     for (const plObj of team.up) {
@@ -1813,7 +1814,7 @@ function queda(r, c, want = {}) {
   // e faz uma curva suave por cobertura em vez de sair correndo em linha reta mecânica.
   function rotCheck() {
     const zp = zoneP();
-    if (zp < .22) return;
+    if (zp < .16) return;
     const zc = zoneAt(zone, zp), R = zoneR();
     for (const team of alive) {
       if (team.rotCut || team.heart) continue;
@@ -1824,10 +1825,10 @@ function queda(r, c, want = {}) {
         const n = rs.length + 1, p = travel(team) * n, i = Math.min(n - 1, Math.floor(p));
         if (i < rs.length) {
           const next = rs[i], dn = Math.hypot(next.x - zc.x, next.y - zc.y);
-          badNext = dn > R * 1.08 && dn > da + 2.5;
+          badNext = dn > R * .97 && dn > da + 1; // o próximo ponto da rota está no gás: larga a rota antes de entrar nele
         }
       }
-      if (!(da > R * 1.04 || badNext)) continue;
+      if (!(da > R * .97 || badNext)) continue;
       const tgt = safeSpot(zone, zp, at, styleOf(team.t, theme), team.t.id, map);
       const cdx = tgt.x - at.x, cdy = tgt.y - at.y, cd = Math.hypot(cdx, cdy);
       let mx = null, my = null;

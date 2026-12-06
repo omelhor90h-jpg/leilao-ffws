@@ -746,7 +746,7 @@
     if (cut) {
       const cutHeld = (live.holds || []).reduce((n, h) => h[2] === t.id && h[0] >= cut[0] ? n + clamp(tClamped - h[0], 0, h[1] - h[0]) : n, 0);
       const effZp = Math.max(cut[4], (tClamped - cutHeld) / exp);
-      const u = clamp((effZp - cut[4]) / 0.32, 0, 1);
+      const u = clamp((effZp - cut[4]) / 0.16, 0, 1);
       const sPt = safeSpot(z, zp, { x: cut[2], y: cut[3] }, t.sty, t.id, mapId);
       const path = cut[5] != null ? [{ x: cut[2], y: cut[3] }, { x: cut[5], y: cut[6] }, sPt] : [{ x: cut[2], y: cut[3] }, sPt];
       pt = evalPath(path, u);
