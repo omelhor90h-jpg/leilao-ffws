@@ -1105,7 +1105,7 @@ function mkBR(r, fmt, q, days = 1, fin = "wb", cls = "top12") { // "pc" = pontos
     for (const p of PHASES[c.cls].list) { for (let k = 1; k <= p.q; k++) c.S.push({ n: `Dia ${d} · ${p.name} · Queda ${k}`, day: d, ph: p.key }); d++; }
     if (fin == "wb") { for (let k = 1; k <= 6; k++) c.S.push({ n: `Dia ${d} · Final · Queda ${k}`, day: d, final: 1, ph: "final" }); d++; c.rushPts = 160; } // FFWS BR: sábado 6 quedas, domingo Champion Rush (160 pontos)
     if (fin == "pc") for (let k = 1; k <= q; k++) c.S.push({ n: `Dia ${d} · Final · Queda ${k}`, day: d, final: 1, ph: "final" });
-    else { c.S.push({ n: `Dia ${d} · Final · Champion Rush · Queda 1`, day: d, final: 1, ph: "final", rush: 1 }); c.rushPts ||= c.cls === "latam" ? 110 : 80; } // Champion Rush direto: 80 (Mundial) ou 110 (LATAM)
+    else { c.S.push({ n: `Dia ${d} · Final · Champion Rush · Queda 1`, day: d, final: 1, ph: "final", rush: 1 }); c.rushPts ||= 110; } // Champion Rush direto: 110 pontos (Mundial e LATAM)
     c.days = d;
   }
   else if (fmt == "pc" && days > 1) { for (let d = 1; d <= days; d++) for (let k = 1; k <= q; k++) c.S.push({ n: `Dia ${d} · Queda ${k}`, day: d }); c.days = days; } // rodadas = dias (como no FFWS)
