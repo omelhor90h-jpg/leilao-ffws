@@ -295,7 +295,7 @@
     view.help.addEventListener("click", e => {
       const b = e.target.closest("[data-live]"); if (!b || b.disabled) return;
       const k = b.dataset.live;
-      const GERA_MSG = { gera: ["Gera Raio comprado! Use numa troca ou no fim da partida.", "Não deu para comprar: sem moedas ou os 5 já foram vendidos."], geraUse: ["Raio lançado!", "Nenhum inimigo perto para jogar o raio."] };
+      const GERA_MSG = { gera: ["Gera Raio comprado! Use numa troca ou no fim da partida.", "Não deu para comprar: sem moedas ou os 5 já foram vendidos."], geraUse: ["Raio lançado!", "Nenhum inimigo perto ou já tem um raio no mapa."] };
       socket.emit("liveAct", k === "barr" ? { kind: "barr", i: +b.dataset.i } : { kind: GERA_MSG[k] ? k : "radio" }, ok => {
         liveMsg = { text: GERA_MSG[k] ? GERA_MSG[k][ok ? 0 : 1] : ok ? (k === "barr" ? "Barracão aberto!" : "Rádio comprado: a próxima safe aparece em amarelo.") : (k === "barr" ? "Não deu para abrir: longe, sem moedas ou outro time chegou antes." : "Não deu para comprar o rádio."), until: Date.now() + 3500 };
       });
@@ -1076,27 +1076,24 @@
         ctx.arc(nSx, nSy, Math.max(1, (nd / 200) * zs * W), 0, Math.PI * 2);
         ctx.stroke();
       }
-      // Gera Raio: círculo vermelho onde o raio dá dano + etiqueta "RAIO DE <time> · USADO: mm:ss / COMPRADO AOS: mm:ss"
-      const geraTags = []; // etiquetas já desenhadas: a próxima sobe para não ficar por cima
+      // Gera Raio: círculo vermelho onde o raio dá dano (só um por vez no mapa) + etiqueta "RAIO DE <time>" por cima de tudo (DOM)
+      let geraTag = null;
       for (const [a, b, gx, gy, gr, gt] of live.geraAreas || []) {
         if (tNow < a || tNow > b) continue;
         const [gSx, gSy] = worldToScreen(gx, gy, zx, zy, zs), rad = Math.max(6, (gr / 100) * zs * W), pulse = .5 + .5 * Math.sin((nowMs || performance.now()) / 110);
         ctx.beginPath(); ctx.arc(gSx, gSy, rad, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(239,68,68,${.28 + .1 * pulse})`; ctx.fill();
         ctx.strokeStyle = "#ef4444"; ctx.lineWidth = 2; ctx.stroke();
-        const buy = (live.geraPicks || []).find(x => x[1] === gt), spd = speedOf(s);
-        const l1 = "⚡ " + t_("RAIO DE {0}", String(byId(s, gt)?.name || "").toUpperCase()) + " · " + t_("USADO") + ": " + clock(evReal(live, a) * spd);
-        const l2 = buy ? t_("COMPRADO AOS") + ": " + clock(evReal(live, buy[0]) * spd) : "";
-        ctx.font = "bold 10px sans-serif"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
-        const bw = Math.max(ctx.measureText(l1).width, ctx.measureText(l2).width) + 12, bh = l2 ? 30 : 17;
-        const bx = clamp(gSx - bw / 2, 2, W - bw - 2); let by = Math.max(2, gSy - rad - bh - 4);
-        const hit = y => geraTags.some(t => bx < t.x + t.w && t.x < bx + bw && y < t.y + t.h + 2 && t.y < y + bh + 2);
-        for (let k = 0; k < 6 && hit(by); k++) by = by - bh - 3 < 2 ? gSy + rad + 4 + k * (bh + 3) : by - bh - 3;
-        geraTags.push({ x: bx, y: by, w: bw, h: bh });
-        ctx.fillStyle = "rgba(17,17,17,.82)"; ctx.fillRect(bx, by, bw, bh);
-        ctx.strokeStyle = "rgba(239,68,68,.7)"; ctx.lineWidth = 1; ctx.strokeRect(bx + .5, by + .5, bw - 1, bh - 1);
-        ctx.fillStyle = "#fb923c"; ctx.fillText(l1, bx + 6, by + 9);
-        if (l2) { ctx.fillStyle = "#fdba74"; ctx.fillText(l2, bx + 6, by + 22); }
+        geraTag = { x: gSx, y: gSy - rad - 4, text: "⚡ " + t_("RAIO DE {0}", String(byId(s, gt)?.name || "").toUpperCase()) };
+      }
+      if (geraTag && !view.geraTag) {
+        view.geraTag = document.createElement("div");
+        view.geraTag.style.cssText = "position:absolute;left:0;top:0;z-index:40;pointer-events:none;white-space:nowrap;padding:3px 7px;font:800 10px/1.2 sans-serif;letter-spacing:.03em;color:#fb923c;background:rgba(17,17,17,.85);border:1px solid rgba(239,68,68,.75);border-radius:3px";
+        view.map.appendChild(view.geraTag);
+      }
+      if (view.geraTag) {
+        view.geraTag.hidden = !geraTag;
+        if (geraTag) { if (view.geraTag.textContent !== geraTag.text) view.geraTag.textContent = geraTag.text; view.geraTag.style.transform = `translate3d(${clamp(geraTag.x, 60, W - 60).toFixed(1)}px,${Math.max(22, geraTag.y).toFixed(1)}px,0) translate(-50%,-100%)`; }
       }
       // Safe do rádio (anel dourado tracejado)
       const myOut = live.ev.slice(0, due).some(e => e.t === "out" && e.team === s.me);
@@ -1170,9 +1167,10 @@
       const msg = liveMsg && liveMsg.until > Date.now() ? liveMsg.text : "";
       view.help.hidden = false;
       const geraMine = (live.geraPicks || []).find(x => x[1] === s.me && x[0] <= due), geraUsed = live.ev.slice(0, due).some(e => e.t === "raio" && e.team === s.me);
+      const geraBusy = (live.geraAreas || []).some(([a, b]) => a <= due && due <= b);
       const geraLeft = GERA_STOCK - (live.geraPicks || []).filter(x => x[0] <= due).length;
       const geraBtn = geraUsed ? `<button type="button" disabled>⚡ ${esc(t_("Raio usado"))}</button>`
-        : geraMine ? `<button type="button" data-live="geraUse" title="${esc(t_("Joga o raio no inimigo mais perto: a área dá dano em quem ficar dentro"))}">⚡ ${esc(t_("Usar Gera Raio"))}</button>`
+        : geraMine ? `<button type="button" data-live="geraUse" ${geraBusy ? "disabled" : ""} title="${esc(t_(geraBusy ? "Já tem um raio no mapa: espere ele acabar" : "Joga o raio no inimigo mais perto: a área dá dano em quem ficar dentro"))}">⚡ ${esc(t_("Usar Gera Raio"))}</button>`
         : `<button type="button" data-live="gera" ${geraLeft <= 0 || coins < GERA_COST ? "disabled" : ""} title="${esc(t_("Só os 5 primeiros times da queda conseguem comprar. Depois, você escolhe a hora de jogar."))}">⚡ ${esc(t_("Gera Raio"))} (${GERA_COST}🪙) ${geraLeft > 0 ? esc(t_("restam {0}", geraLeft)) : esc(t_("esgotado"))}</button>`;
       setHTML(view.help, "help", `<span class="ms-tabs"><button type="button" data-live="radio" ${radioNow || coins < RADIO_COST ? "disabled" : ""} title="${esc(t_("Mostra a safe depois da próxima só para o seu time e deixa ele 20% mais forte até o fim da queda"))}">📻 ${esc(t_("Rádio"))} (${RADIO_COST}🪙)${radioN ? " " + radioN + "/" + RADIO_MAX : ""}</button>${geraBtn}</span>${msg ? `<span>${esc(t_(msg))}</span>` : ""}`);
     } else {

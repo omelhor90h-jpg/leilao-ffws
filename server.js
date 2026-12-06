@@ -1240,7 +1240,7 @@ const clampPct = v => Math.min(95, Math.max(5, +v));
 const SANDBOX_MODE = process.env.FFWS_SANDBOX === "1";
 const PICK_MS = SANDBOX_MODE ? 120000 : 30000; // tempo para escolher queda e rotação antes de cada queda (2 min no sandbox)
 const MAX_ROT = 10;     // pontos de rotação por time
-// Gera Raio: item da loja, 7 moedas, 1 por time; em cada queda só os 5 primeiros times que comprarem levam. O time guarda e joga numa troca
+// Gera Raio: item da loja, 7 moedas, 1 por time; em cada queda só os 5 primeiros times que comprarem levam; só um raio por vez no mapa. O time guarda e joga numa troca
 // ou no fim da partida: abre uma área (GERA_R, % do mapa) que dá GERA_DMG de vida por lance em quem estiver dentro, por GERA_LANCES lances.
 const GERA = "Gera Raio", GERA_COST = 7, GERA_STOCK = 5, GERA_R = 3.2, GERA_DMG = 48, GERA_LANCES = 5, GERA_RANGE = 7;
 const RADIO_COST = 2, RADIO_BONUS = .2, RADIO_MAX = 2; // rádio: 2 moedas, mostra a safe depois da próxima e deixa o time 20% mais forte no tiro até o fim da queda (soma: 2 rádios = 40%); compra a qualquer momento, até 2 por queda
@@ -1719,6 +1719,7 @@ function queda(r, c, want = {}) {
   // joga o Gera Raio no inimigo mais perto (até maxD % do mapa); sem ninguém perto, o time continua com ele
   function throwGera(team, maxD) {
     if (!team.gera || !team.up.length) return false;
+    if (geraLive.length) return false; // só um raio por vez no mapa
     const at = posAt(team); let foe = null, fd = Infinity;
     for (const x of alive) if (x !== team && x.up.length) { const p = posAt(x), d = Math.hypot(p.x - at.x, p.y - at.y); if (d < fd) { fd = d; foe = x; } }
     if (!foe || fd > maxD) return false;
