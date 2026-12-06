@@ -782,7 +782,7 @@ const HEARTS = {
   solara: [[36.6,12.3],[81.5,20.7],[36.6,27.8],[55,32.6],[74.9,42.5],[11.4,45.6],[39.3,51.3],[20,65.3],[40,70.5],[70.9,68.5],[86.2,79.3],[48.5,87.7]],
   nexterra: [[42.9,25],[30.3,41.4],[70.8,34],[51.4,51.1],[41.7,63.6],[16.5,66.3],[67.9,66],[56.9,80.5]]
 };
-const HEART_REACH = 12, HEART_TIME = 8, HEART_END = .4; // % do mapa que o time anda até o coração; lances parado nele; zoneP em que a fase 3 começa
+const HEART_REACH = 12, HEART_TIME = 8, HEART_END = .4, HEART_HELP = .5; // % do mapa que o time anda até o coração; lances parado nele (com 1 de pé); zoneP em que a fase 3 começa; cada jogador de pé a mais no coração salva 50% mais rápido
 const COIN_REACH = 5;    // % do mapa: o time só pega a moeda que fica a até 5% dele (no pouso e a queda toda)
 const LOOT_REACH = 9;    // % do mapa: mochilas do chão (🎒) dentro da bolinha do time
 const FORCE_RANGE = 6;   // % do mapa: dois times assim tão perto trocam tiro (ninguém passa direto)...
@@ -941,7 +941,9 @@ function queda(r, c, want = {}) {
   const heartSpots = HEARTS[map] || [], heartUsed = new Set();
   function hearts() {
     for (const team of alive) {
-      if (!team.heart || ev.length < team.heart.until) continue;
+      if (!team.heart) continue;
+      const hh = team.heart; hh.prog += (ev.length - hh.last) * (1 + HEART_HELP * Math.max(0, team.up.length - 1)); hh.last = ev.length; // com mais gente de pé no coração, salva mais rápido
+      if (hh.prog < HEART_TIME + 1) continue;
       const back = team.down.splice(0).map(d => d.player), h = team.heart.h, from = team.heart.from; team.heart = null;
       team.hold = (team.hold || 0) + (ev.length - from); holds.push([from, ev.length, team.t.id]); // a rota fica parada enquanto está no coração (senão sai voando para o próximo ponto)
       team.up.push(...back);
@@ -954,7 +956,7 @@ function queda(r, c, want = {}) {
       const at = posAt(team); let best = -1, bd = Infinity;
       heartSpots.forEach(([x, y], i) => { const dd = Math.hypot(x - at.x, y - at.y); if (!heartUsed.has(i) && dd < bd) { bd = dd; best = i; } });
       if (best < 0 || bd > HEART_REACH) continue;
-      heartUsed.add(best); team.heart = { h: best, at: { x: heartSpots[best][0], y: heartSpots[best][1] }, until: ev.length + 1 + HEART_TIME, from: ev.length };
+      heartUsed.add(best); team.heart = { h: best, at: { x: heartSpots[best][0], y: heartSpots[best][1] }, prog: 0, last: ev.length, from: ev.length };
       ev.push({ t: "hs", team: team.t.id, h: best });
     }
   }
