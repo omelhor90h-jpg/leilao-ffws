@@ -1582,14 +1582,6 @@ function queda(r, c, want = {}) {
   // senão o time junta (o mais rico paga primeiro). Devolve quem pagou quanto, para o mapa mostrar igual.
   function gain(team, n) { const who = [...team.up, ...team.down.map(d => d.player)].map(p => p.n); for (const k of who) team.pc[k] = (team.pc[k] || 0) + n; return who; }
   function upCoins(team) { return team.up.reduce((n, p) => n + (team.pc[p.n] || 0), 0); }
-  // para reviver vale a moeda do time todo (a mesma soma que aparece no painel), inclusive a de quem está caído
-  function teamCoins(team) { return upCoins(team) + team.down.reduce((n, d) => n + (team.pc[d.player.n] || 0), 0); }
-  function payTeam(team, cost, first) {
-    const paid = upCoins(team) >= cost ? pay(team, cost, first) : pay(team, upCoins(team), first);
-    let left = cost - paid.reduce((n, [, v]) => n + v, 0);
-    for (const { player: p } of team.down) { if (left <= 0) break; const v = Math.min(team.pc[p.n] || 0, left); if (!v) continue; team.pc[p.n] -= v; left -= v; paid.push([p.n, v]); }
-    return paid;
-  }
   function pay(team, cost, first) {
     const has = p => team.pc[p.n] || 0, up = team.up.slice().sort((a, b) => has(b) - has(a));
     const solo = first && has(first) >= cost ? first : up.find(p => has(p) >= cost);
@@ -1869,11 +1861,11 @@ function queda(r, c, want = {}) {
     if (alive.length < 2) break;
     hearts();
     const cost = reviveCost(), reviveOpen = () => zoneP() < 1.2; // loja salva até a safe 6 (na última, só loja dentro da safe)
-    const canSave = () => reviveOpen() ? alive.filter(x => !x.heart && teamCoins(x) >= cost && x.down.length && x.up.length && (ev.length - (x.lastHit || -99) >= 2) && (ev.length - (x.lastRev || -99) >= 6)) : [];
+    const canSave = () => reviveOpen() ? alive.filter(x => !x.heart && upCoins(x) >= cost && x.down.length && x.up.length && (ev.length - (x.lastHit || -99) >= 2) && (ev.length - (x.lastRev || -99) >= 6)) : [];
     const revive = (rescue, store) => {
       rescue.fledOnce = false;
       rescue.lastRev = ev.length;
-      const helper = R(rescue.up), paid = payTeam(rescue, cost, helper); // paga antes (a moeda do caído também vale)
+      const helper = R(rescue.up), paid = pay(rescue, cost, helper); // paga só com a moeda de quem está de pé
       const { player } = rescue.down.pop();
       rescue.hp.set(player, 200);
       (rescue.falling ||= []).push({ player, at: ev.length + REVIVE_FALL }); // cai do céu: só entra na briga quando pousa
@@ -1883,10 +1875,12 @@ function queda(r, c, want = {}) {
     };
     // colado na loja com moedas (antes da Safe 4 e fora de trocação): salva 1 jogador por visita com cooldown realista
     // colado na loja com moedas: salva na hora (um jogador por time por lance; cooldown curto entre um e outro)
+    // até a safe 6, com qualquer loja: se o time já está do lado dela, salva (mesmo que a loja esteja no gás)
     for (const x of reviveOpen() ? alive : []) {
-      if (x.heart || teamCoins(x) < cost || !x.down.length || !x.up.length || ev.length - (x.lastRev || -99) < 2) continue;
-      const st = storeNear(x), at = posAt(x);
-      if (st && Math.hypot(st.x - at.x, st.y - at.y) <= STORE_CLOSE + 3 && Math.random() < STORE_CLOSE_REVIVE) revive(x, st);
+      if (x.heart || upCoins(x) < cost || !x.down.length || !x.up.length || ev.length - (x.lastRev || -99) < 2) continue;
+      const at = posAt(x); let st = null, sd = Infinity;
+      for (const [sx, sy] of stores) { const d = Math.hypot(sx - at.x, sy - at.y); if (d < sd) { sd = d; st = { x: sx, y: sy }; } }
+      if (st && sd <= STORE_CLOSE + 3 && Math.random() < STORE_CLOSE_REVIVE) revive(x, st);
     }
     // Loja BR (spec atualizado, sem habilidades): compra Colete/Capacete, Upgrade de Arma ou Gel/Kit sem inflar ev.length / zoneP
     for (const team of alive) {
@@ -1924,7 +1918,7 @@ function queda(r, c, want = {}) {
       if (team.detour) {
         const dt = team.detour, d = Math.hypot(posAt(team).x - dt.x, posAt(team).y - dt.y);
         const dtInGas = gasHot && Math.hypot(dt.x - zcD.x, dt.y - zcD.y) > zrD * .98;
-        const keep = !dtInGas && ((dt.kind === "store" && team.down.length && teamCoins(team) >= cost && d > 1.5)
+        const keep = !dtInGas && ((dt.kind === "store" && team.down.length && upCoins(team) >= cost && d > 1.5)
           || (dt.kind === "heart" && team.down.length && !team.heart && zoneP() < HEART_END && d > 1.5)
           || (dt.kind === "barr" && upCoins(team) >= BARR_COST && d > 2));
         if (!keep || ev.length - dt.from > 6) {
@@ -1932,7 +1926,7 @@ function queda(r, c, want = {}) {
           team.detour = null;
         }
       }
-      if (!team.detour && !team.heart && team.down.length && teamCoins(team) >= cost && coinPrio(team.t) !== "recursos") {
+      if (!team.detour && !team.heart && team.down.length && upCoins(team) >= cost && coinPrio(team.t) !== "recursos") {
         const st = storeNear(team);
         const stDist = st ? Math.hypot(st.x - posAt(team).x, st.y - posAt(team).y) : Infinity;
         if (st && stDist > STORE_CLOSE && stDist <= 9.5 && (!gasHot || Math.hypot(st.x - zcD.x, st.y - zcD.y) <= zrD * .96)) {
@@ -1963,7 +1957,7 @@ function queda(r, c, want = {}) {
     // quem está sozinho pode fugir desta troca (não cai agora) e ganha chance maior de salvar na loja
     // Regra de colisão: quando duas equipes trombam (<= effForceRange), elas param e trocam tiro!
     // Única exceção: time com 1 ou 2 jogadores vivos indo salvar os caídos na loja (com moedas e loja próxima).
-    const goingToSave = x => !x.heart && x.up.length <= 2 && x.down.length > 0 && teamCoins(x) >= cost && coinPrio(x.t) !== "recursos" && (x.detour?.kind === "store" || !!storeNear(x));
+    const goingToSave = x => !x.heart && x.up.length <= 2 && x.down.length > 0 && upCoins(x) >= cost && coinPrio(x.t) !== "recursos" && (x.detour?.kind === "store" || !!storeNear(x));
     const fled = new Set(alive.filter(x => goingToSave(x) && Math.random() < (x.up.length === 1 ? .88 : .72)));
     for (const x of alive) x.colliding = false;
     const effForceRange = Math.min(7.5, Math.max(3.2, zoneR() * .95));
