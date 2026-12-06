@@ -146,6 +146,13 @@
 .ms-pl.down .pl-nm{color:#fca5a5}.ms-pl.dead{opacity:.42}.ms-pl.dead .pl-nm{text-decoration:line-through}
 .ms-help{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 12px;color:rgba(226,232,240,.84);font-size:11.5px;background:rgba(15,23,42,.65);border-bottom:1px solid rgba(255,255,255,.08)}
 .ms-help[hidden]{display:none}
+.ms-gera-hud{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:45;padding:8px 14px;border-radius:10px;font:900 13px/1.2 sans-serif;letter-spacing:.02em;white-space:nowrap;color:#111;background:linear-gradient(90deg,#facc15,#fb923c);box-shadow:0 0 0 2px rgba(0,0,0,.45),0 0 18px rgba(250,204,21,.6);cursor:pointer;animation:msGeraPulse 1.2s ease-in-out infinite}
+.ms-gera-hud[hidden]{display:none}
+.ms-gera-hud.busy{background:#334155;color:#fde68a;animation:none;cursor:default}
+.ms-gera-hud.aim{background:#ef4444;color:#fff;animation:none}
+@keyframes msGeraPulse{50%{box-shadow:0 0 0 2px rgba(0,0,0,.45),0 0 32px rgba(250,204,21,.95);transform:translateX(-50%) scale(1.04)}}
+.ms-help [data-live="geraUse"]:not([disabled]){background:linear-gradient(90deg,#facc15,#fb923c);color:#111;font-weight:900;border-color:#facc15}
+.ms-team .gera{color:#facc15;filter:drop-shadow(0 0 4px rgba(250,204,21,.8))}
 .ms-help .warn{color:#fca5a5;font-weight:800}
 .ms-tabs{display:inline-flex;flex-wrap:wrap;gap:5px;align-items:center}
 .ms-tabs button{padding:4px 10px;font-size:11px;font-weight:800;border-radius:7px;background:#1a2233;color:#cbd5e1;border:1px solid #334155;cursor:pointer}
@@ -1230,9 +1237,21 @@
       const geraBtn = geraUsed ? `<button type="button" disabled>⚡ ${esc(t_("Raio usado"))}</button>`
         : geraMine ? `<button type="button" data-live="geraUse" ${geraBusy ? "disabled" : ""} title="${esc(t_(geraBusy ? "Já tem um raio no mapa: espere ele acabar" : "Clique aqui e depois no mapa onde o raio vai cair: a área dá dano em quem ficar dentro"))}">⚡ ${esc(t_(geraAim ? "Cancelar mira" : "Usar Gera Raio"))} <kbd>G</kbd></button>`
         : `<button type="button" data-live="gera" ${geraLeft <= 0 || coins < GERA_COST ? "disabled" : ""} title="${esc(t_("Só os 5 primeiros times da queda conseguem comprar. Depois, você escolhe a hora de jogar."))}">⚡ ${esc(t_("Gera Raio"))} (${GERA_COST}🪙) ${geraLeft > 0 ? esc(t_("restam {0}", geraLeft)) : esc(t_("esgotado"))} <kbd>G</kbd></button>`;
+      // aviso grande no mapa: o seu time tem Gera Raio guardado
+      const hudTxt = !geraMine || geraUsed ? "" : geraAim ? "🎯 " + t_("Clique no mapa onde o raio vai cair") + " · G " + t_("cancela")
+        : geraBusy ? "⚡ " + t_("Gera Raio pronto: espere o raio que está no mapa acabar") : "⚡ " + t_("SEU TIME TEM GERA RAIO") + " · " + t_("aperte G ou clique aqui");
+      if (!view.geraHud) {
+        const h = view.geraHud = document.createElement("div"); h.className = "ms-gera-hud"; h.hidden = true;
+        const go = e => { e.stopPropagation(); e.preventDefault(); if (h.classList.contains("busy")) return; view.help.querySelector('[data-live="geraUse"]:not([disabled])')?.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, button: 0 })); };
+        h.addEventListener("pointerdown", go); h.addEventListener("click", e => e.stopPropagation());
+        view.map.appendChild(h);
+      }
+      view.geraHud.hidden = !hudTxt;
+      if (hudTxt) { if (view.geraHud.textContent !== hudTxt) view.geraHud.textContent = hudTxt; view.geraHud.classList.toggle("busy", geraBusy && !geraAim); view.geraHud.classList.toggle("aim", geraAim); }
       setHTML(view.help, "help", `<span class="ms-tabs"><button type="button" data-live="radio" ${radioNow || coins < RADIO_COST ? "disabled" : ""} title="${esc(t_("Mostra a próxima safe só para o seu time e deixa ele 20% mais forte até o fim da queda"))}">📻 ${esc(t_("Rádio"))} (${RADIO_COST}🪙)${radioN ? " " + radioN + "/" + RADIO_MAX : ""} <kbd>R</kbd></button>${geraBtn}</span>${msg ? `<span>${esc(t_(msg))}</span>` : ""}`);
     } else {
       view.help.hidden = true;
+      if (view.geraHud) view.geraHud.hidden = true;
     }
 
     // Ticker no mapa
@@ -1294,10 +1313,11 @@
       return { t, list, up, out, kills: list.reduce((n, p) => n + p.kills, 0), ...(c => ({ coins: c.total, pc: c.per }))(coinsAt(live, t.id, due)) };
     }).sort((a, b) => a.out - b.out);
     const folT = follow != null ? teams.find(t => t.id === follow) : null;
+    const geraHold = new Set((live.geraPicks || []).filter(x => x[0] <= due && !live.ev.slice(0, due).some(e => e.t === "raio" && e.team === x[1])).map(x => x[1]));
     setHTML(view.teams, "teams", `<div class="hd"><span>${esc(t_("Equipes"))}</span><span>${aliveTeams} ${esc(t_("vivas"))} · ${teams.length}</span></div>` +
       (folT ? `<div class="ms-follow">👁 ${esc(t_("Seguindo"))}: ${esc(folT.name)} <button type="button" data-unfollow>✕ ${esc(t_("Parar"))}</button></div>` : `<div class="ms-follow" style="opacity:.65">👁 ${esc(t_("Clique num time para seguir"))}</div>`) +
       rows.map(({ t, list, up, out, kills, coins, pc }) =>
-        `<div class="ms-team${out ? " out" : ""}${t.id === follow ? " fol" : ""}" data-follow="${t.id}" title="${esc(t_(t.id === follow ? "Parar de seguir" : "Seguir este time"))}" style="--c:${color(t.id)}"><div class="top"><span class="lg">${logo(t)}</span><span class="nm">${esc(t.name)}${callTeams.has(t.id) ? " ⚔️" : ""} <span class="eye">👁</span></span>${lootTag(lootNow(live, t.id, due))}<span class="co" title="${esc(t_("Moedas"))}">🪙${coins}</span><span class="tk" title="${esc(t_("Abates"))}">🎯${kills}</span><span class="ct">${up}/${list.length}</span></div>` +
+        `<div class="ms-team${out ? " out" : ""}${t.id === follow ? " fol" : ""}" data-follow="${t.id}" title="${esc(t_(t.id === follow ? "Parar de seguir" : "Seguir este time"))}" style="--c:${color(t.id)}"><div class="top"><span class="lg">${logo(t)}</span><span class="nm">${esc(t.name)}${callTeams.has(t.id) ? " ⚔️" : ""}${geraHold.has(t.id) && !out ? ` <span class="gera" title="${esc(t_("Tem Gera Raio guardado"))}">⚡</span>` : ""} <span class="eye">👁</span></span>${lootTag(lootNow(live, t.id, due))}<span class="co" title="${esc(t_("Moedas"))}">🪙${coins}</span><span class="tk" title="${esc(t_("Abates"))}">🎯${kills}</span><span class="ct">${up}/${list.length}</span></div>` +
         list.map(p => {
           const wp = wepMap[t.id + "|" + p.n];
           const wLabel = wp?.a || "—";
