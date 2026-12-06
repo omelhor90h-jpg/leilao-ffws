@@ -20,6 +20,9 @@
   const CALL_RADIUS = 9;    // igual ao servidor
   const COIN_REACH = 5;     // igual ao servidor: o time só pega a moeda a até 5% dele
   const MAX_TEAMS = 12;
+  // times desta queda: na Classificatória + Final com mais de 12 times, só os 12 que jogam (o servidor manda ids)
+  const inQueda = (s, live) => { const all = s.teams || [], ids = live ? live.ids : s.ch?.ids; return ids ? all.filter(t => ids.includes(t.id)) : all; };
+  const byId = (s, id) => (s.teams || [])[id];
   const HEAL_WAIT = 2;      // eventos sem tomar dano antes de começar a curar
   const HEAL_RATE = 25;     // HP curado por evento enquanto usa um kit
   const GAS_DMG = [1, 2, 4, 8, 30, 40, 50]; // gás: HP por evento de quem está fora da safe, da 1ª à 7ª safe (quem derruba de vez é o servidor)
@@ -254,7 +257,7 @@
   document.addEventListener("click", e => { const b = e.target.closest?.(".ms-speed [data-speed]"); if (b) socket.emit("speed", +b.dataset.speed); });
   function renderPlan(s) {
     drawSpeed(s);
-    const c = s.ch, teams = s.teams || [], drops = c.drops || {}, rots = c.rots || {};
+    const c = s.ch, teams = inQueda(s), drops = c.drops || {}, rots = c.rots || {};
     const pairs = clashes(teams, drops), hot = new Set(pairs.flat().map(t => t.id));
     const picking = canPick(s), left = pickRemaining(c), myDrop = drops[s.me];
     if (!c.pick) pickMode = "drop"; else if (myDrop && pickMode === "drop") pickMode = "rot";
@@ -281,7 +284,7 @@
     setHTML(view.teams, "teams", `<div class="hd"><span>${esc(t_("Equipes"))}</span><span>${teams.length}</span></div>` + teams.map(t =>
       `<div class="ms-team" style="--c:${color(t.id)}"><div class="top"><span class="lg">${logo(t)}</span><span class="nm">${esc(t.name)}</span>${lootTag(lootLevel(c.nextStores, drops[t.id]))}<span class="ct">${drops[t.id] ? (hot.has(t.id) ? "⚔️" : "📍") : "—"}${rc(t) ? "🧭" + rc(t) : ""}${ready[t.id] ? " ✅" : ""}</span></div></div>`).join(""));
     view.help.hidden = false;
-    const me = teams[s.me];
+    const me = byId(s, s.me);
     const tabs = picking ? `<span class="ms-tabs"><button type="button" data-pick="drop" aria-pressed="${pickMode === "drop"}" ${myDrop ? "disabled" : ""}>📍 ${esc(t_("Queda"))}${myDrop ? " ✓" : ""}</button><button type="button" data-pick="rot" aria-pressed="${pickMode === "rot"}">🧭 ${esc(t_("Rotação"))} ${myRot.length}/${MAX_ROT}</button>${myRot.length ? `<button type="button" data-pick="undo">↩ ${esc(t_("Desfazer"))}</button>` : ""}${myDrop ? `<button type="button" data-pick="ready" class="ready" ${ready[s.me] ? "disabled" : ""}>✓ ${esc(t_(ready[s.me] ? "Pronto!" : "Pronto"))}</button>` : ""}</span> ` : "";
     setHTML(view.help, "help", tabs + (picking
       ? (pickMode === "drop"
@@ -323,7 +326,7 @@
 
   // ---------- partida ao vivo ----------
   function simulate(s, live, due, tNow = due) {
-    const teams = s.teams || [], players = new Map(), callTeams = new Set();
+    const teams = inQueda(s, live), players = new Map(), callTeams = new Set();
     for (const t of teams) for (const p of starters(t)) players.set(t.id + "|" + p.n, { team: t.id, n: p.n, hp: MAX_HP, st: "alive", hit: -99, healing: false, kills: 0, kits: 0, kit: 0 });
     const P = (team, n) => players.get(team + "|" + n);
     // cura só com kit achado no chão: depois de HEAL_WAIT eventos sem dano, quem tem kit usa e recupera a vida aos poucos
@@ -571,7 +574,7 @@
     const due = Math.min(live.ev.length, Math.floor(tN));
     const progress = live.ev.length ? tN / live.ev.length : 1, ended = due >= live.ev.length;
     const { players, callTeams } = simulate(s, live, due, tN);
-    const teams = s.teams || [], z = live.zone || { x: 50, y: 50 };
+    const teams = inQueda(s, live), z = live.zone || { x: 50, y: 50 };
     view.map.classList.remove("pick");
     view.help.hidden = true;
 
@@ -711,18 +714,18 @@
     // ticker no mapa
     const recent = [], me = s.me >= 0 && !s.spectator ? s.me : null;
     // killfeed: logo + nome na cor do time, arma no meio; seu time em destaque (dourado quando é bom, vermelho quando você perde alguém)
-    const tl = id => `<span class="lg">${logo(teams[id])}</span>`, who = (n, id, v) => `<b class="${me != null && id === me ? "me" : v ? "v" : ""}">${esc(n)}</b>`;
+    const tl = id => `<span class="lg">${logo(byId(s, id))}</span>`, who = (n, id, v) => `<b class="${me != null && id === me ? "me" : v ? "v" : ""}">${esc(n)}</b>`;
     const row = (html, good, bad, base = "") => recent.push(`<div class="kf${base ? " " + base : ""}${good ? " mine" : bad ? " mine lost" : ""}">${html}</div>`);
     const isMe = id => me != null && id === me;
     for (let i = due - 1; i >= 0 && recent.length < 4; i--) {
       const e = live.ev[i];
       if (e.t === "k") row(`${tl(e.kt)}${who(e.kp, e.kt)}<span class="wp">${e.weapon ? esc(e.weapon) : "🔫"}</span>${who(e.vp, e.vt, 1)}${tl(e.vt)}`, isMe(e.kt), isMe(e.vt));
       else if (e.t === "z") row(`<span class="ic">🌀</span>${tl(e.vt)}${who(e.vp, e.vt)}<small>${esc(t_("caiu para a safe"))}</small>`, false, isMe(e.vt));
-      else if (e.t === "call") row(`<span class="ic">⚔️</span><small>${esc(t_("Quebra de call"))}</small>${e.teams.map(id => tl(id) + who(teams[id]?.name || "", id)).join('<small>x</small>')}`, false, false, "call");
-      else if (e.t === "hs") row(`<span class="ic">💚</span>${tl(e.team)}${who(teams[e.team]?.name || "", e.team)}<small>${esc(t_("foi para o coração"))}</small>`, isMe(e.team), false, "rev");
-      else if (e.t === "hr") row(`<span class="ic">💚</span>${tl(e.team)}${who(teams[e.team]?.name || "", e.team)}<small>${esc(t_("levantou todos no coração"))} (${(e.players || []).length})</small>`, isMe(e.team), false, "rev");
+      else if (e.t === "call") row(`<span class="ic">⚔️</span><small>${esc(t_("Quebra de call"))}</small>${e.teams.map(id => tl(id) + who(byId(s, id)?.name || "", id)).join('<small>x</small>')}`, false, false, "call");
+      else if (e.t === "hs") row(`<span class="ic">💚</span>${tl(e.team)}${who(byId(s, e.team)?.name || "", e.team)}<small>${esc(t_("foi para o coração"))}</small>`, isMe(e.team), false, "rev");
+      else if (e.t === "hr") row(`<span class="ic">💚</span>${tl(e.team)}${who(byId(s, e.team)?.name || "", e.team)}<small>${esc(t_("levantou todos no coração"))} (${(e.players || []).length})</small>`, isMe(e.team), false, "rev");
       else if (e.t === "revive") row(`<span class="ic">🛒</span>${tl(e.team)}${who(e.helper, e.team)}<small>${esc(t_("reviveu"))}</small>${who(e.player, e.team)}<small>${esc(t_("na loja"))}</small>`, isMe(e.team), false, "rev");
-      else if (e.t === "out") row(`<span class="ic">💀</span>${tl(e.team)}${who(teams[e.team]?.name || "", e.team)}<small>#${e.place}</small>`, false, isMe(e.team), "out");
+      else if (e.t === "out") row(`<span class="ic">💀</span>${tl(e.team)}${who(byId(s, e.team)?.name || "", e.team)}<small>#${e.place}</small>`, false, isMe(e.team), "out");
     }
     setHTML(view.ticker, "ticker", recent.join(""));
     // aviso de eliminação: fica uns 2s na tela depois que o time cai
@@ -733,13 +736,13 @@
     }
     view.elim.hidden = !elim || ended;
     if (elim && !ended) {
-      const t = teams[elim.team];
+      const t = byId(s, elim.team);
       setHTML(view.elim, "elim", `<span class="lg">${logo(t)}</span><span><b>${esc(t?.name || "")}</b> ${esc(t_("foi eliminado"))}</span><span class="pl">#${elim.place}${elim.kills != null ? " · 🎯 " + elim.kills : ""}${elim.points != null ? " · +" + ((elim.points || 0) + (elim.kills || 0)) + " pts" : ""}</span>${s.ch?.T?.[elim.team]?.p != null ? `<span class="tot">${esc(t_("Geral"))}: <b>${s.ch.T[elim.team].p + (elim.points || 0) + (elim.kills || 0)} pts</b></span>` : ""}`); // geral: durante o mapa a tabela ainda é a de antes; soma o que o time fez nesta queda (a de quem caiu já está fechada)
     }
     const win = ended ? live.ev.find(e => e.t === "b") : null;
     view.banner.hidden = !win;
     view.banner.classList.toggle("win", !!win);
-    if (win) { const wt = teams.find(t => t.id === win.team) || teams[win.team]; setHTML(view.banner, "banner", `<span class="lg">${logo(wt)}</span><b>BOOYAH!</b><span class="tn">${esc(wt?.name || "")}</span>`); }
+    if (win) { const wt = teams.find(t => t.id === win.team) || byId(s, win.team); setHTML(view.banner, "banner", `<span class="lg">${logo(wt)}</span><b>BOOYAH!</b><span class="tn">${esc(wt?.name || "")}</span>`); }
 
     // lateral: relógio 6x e safe
     const phase = safePhase(zp), phaseLeft = (evReal(live, phaseEnd(phase) * teams.length * 5) - elapsed) * speedOf(s);
@@ -809,7 +812,7 @@
   // ---------- laço ----------
   function tick() {
     const s = state(), c = s?.ch;
-    const isBR = s?.st === "champ" && c?.mode === "br" && (s.teams || []).length <= MAX_TEAMS;
+    const isBR = s?.st === "champ" && c?.mode === "br" && inQueda(s, c?.live).length <= MAX_TEAMS;
     const live = isBR ? c.live : null, planning = isBR && !live && c.nextMap;
     if (!live && !planning) { if (section) section.hidden = true; return; }
     ensureSection();

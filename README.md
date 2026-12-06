@@ -41,8 +41,10 @@ pode "dormir" sem uso e demorar alguns segundos para acordar. Importante: as sal
 
 **Mapa aberto (battle royale)**: pontuação por queda: kill = 1 ponto; booyah 12; 2º 9; 3º 8; 4º 7; 5º 6; 6º 5; 7º 4; 8º 3; 9º 2; 10º 1; 11º e 12º 0.
 - *Pontos corridos*: número fixo de quedas (4, 6, 8 ou 12). Vence quem somar mais pontos (desempate: booyahs, depois abates).
-- *Rodadas (dias)*: o anfitrião escolhe de 1 a 10 dias. No mapa aberto (pontos corridos) cada dia tem o número de quedas escolhido ("Dia 1 · Queda 1"...); no 4v4 as etapas do campeonato são divididas entre os dias. Quando um dia acaba, o histórico mostra o resumo do dia.
+- *Formato*: modo, formato, rodadas (dias), quedas por dia e tipo da final são escolhidos só no lobby; depois do leilão não dá mais para mudar.
+- *Rodadas (dias)*: o anfitrião escolhe de 1 a 10 dias (até 14 na Classificatória + Final). No mapa aberto cada dia tem o número de quedas escolhido ("Dia 1 · Queda 1"...); no 4v4 as etapas do campeonato são divididas entre os dias. Quando um dia acaba, o histórico mostra o resumo do dia.
 - *Champion Rush*: quedas sem limite. Com 110 pontos o time ativa o Champion Rush, e só vence se der booyah em uma queda **depois** da queda em que ativou (ativou na queda 7, só pode vencer da queda 8 em diante).
+- *Classificatória + Final* (mapa aberto, até 24 times): no máximo 12 jogam cada queda. De 13 a 18 times, um rodízio sorteado faz os que sobram folgarem em cada dia (FFWS BR: 14 times, 2 folgam). De 19 a 24, os times são sorteados em 4 grupos que jogam em pares (AxB, CxD, AxC, BxD, AxD, BxC), como no Mundial. Os 12 primeiros vão para a final, que começa do zero: *FFWS BR* (6 quedas no 1º dia e Champion Rush de 160 pontos no 2º; quem já passou de 160 entra habilitado), *Champion Rush* direto de 80 pontos (Mundial) ou pontos corridos.
 
 O líder pode simular fase por fase ou clicar em **Simular até o fim**. A tela final inclui o ranking individual de MVP por abates. No Battle Royale, os revives desempatarão o ranking. No 4v4, os abates individuais são simulados por rodada.
 

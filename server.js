@@ -156,7 +156,8 @@ const R = a => a[Math.floor(Math.random() * a.length)];
 const clean = s => String(s || "").replace(/[<>&"'`]/g, "").trim().slice(0, 18);
 const CODE_LETTERS = "ABCDEFGHJKLMNPQRSTUVWXYZ";
 const mkCode = () => { let c; do c = Array.from({ length: 4 }, () => R(CODE_LETTERS)).join(""); while (rooms[c]); return c; };
-const cap = d => Math.min(MAXT,d.teams.length);
+const cap = (d, fmt) => Math.min(fmt === "cf" ? 24 : MAXT, d.teams.length); // Classificatória + Final: até 24 times (12 jogam cada queda)
+const FMTS = { br: ["pc", "cr", "cf"], "4v4": ["liga", "copa", "misto"] }, FINS = ["wb", "cr", "pc"];
 const filled = t => t.p.length + (t.c ? 1 : 0) + (t.a ? 1 : 0);
 const maxBid = t => t.budget - (t.sob ? 0 : 6 - filled(t)); // reserva R$ 1 por vaga que falta
 // IGL obrigatório (só nos temas que marcam IGL, t.iglReq): sem IGL até o 4º jogador, a última vaga só aceita IGL
@@ -227,7 +228,7 @@ function view(r, m) {
   const leader = r.members.find(member => member.sid === r.host);
   const account = futuryAuth.identity(site, leader?.ftToken);
   const futuryTheme = !!account && (account.custom ? account.tag?.toUpperCase() === "FUTURY" : !account.profileTeams?.length);
-  const o = { futuryTheme, mi: r.members.indexOf(m), code: r.code, st: r.st, host: m.sid == r.host, cfg: r.cfg, spectator: !!m.spectator, seat: !!m.spectator && (r.st === "lobby" ? participants(r).length < Math.min(r.cfg.total, cap(dat(r))) : !!availableTeam(r)), nextBudgetBonus: m.nextBudgetBonus || 0, me: m.tid ?? -1, members: r.members.map(x => ({ id: x.sid, name: x.name, hideMoney: !!x.hideMoney, futury:memberBadge(x), badges:roomBadges(x), logo: x.logo, host: x.sid == r.host, ready: !!x.ready, spectator: !!x.spectator, connected: io.sockets.sockets.has(x.sid) })) };
+  const o = { futuryTheme, mi: r.members.indexOf(m), code: r.code, st: r.st, host: m.sid == r.host, cfg: r.cfg, spectator: !!m.spectator, seat: !!m.spectator && (r.st === "lobby" ? participants(r).length < Math.min(r.cfg.total, cap(dat(r), r.cfg.fmt)) : !!availableTeam(r)), nextBudgetBonus: m.nextBudgetBonus || 0, me: m.tid ?? -1, members: r.members.map(x => ({ id: x.sid, name: x.name, hideMoney: !!x.hideMoney, futury:memberBadge(x), badges:roomBadges(x), logo: x.logo, host: x.sid == r.host, ready: !!x.ready, spectator: !!x.spectator, connected: io.sockets.sockets.has(x.sid) })) };
   if (r.st == "lobby") { o.chat = r.chat || []; return o; }
   o.chat = (r.chat || []).slice(-40);
   o.teams = r.teams.map(t => ({ id: t.id, name: t.name, out: t.out ?? null, futury:memberBadge(r.members.find(x=>x.sid===t.sid)), badges:roomBadges(r.members.find(x=>x.sid===t.sid)), logo: t.logo, budget: hid(t) ? null : t.budget, n: filled(t), bot: !t.sid, mb: hid(t) ? null : maxBid(t), f: t.f || null, sty: styleOf(t), styPick: t.sty || null, cp: t.cp || null, ig: t.iglReq ? 1 : 0, form: FORMS_ON ? (({ f, fit, off, alt, noIgl }) => ({ f, fit, off, alt, noIgl }))(teamForm(t)) : null, p: t.p.map(p => pd(t, hp(t, p))), c: pd(t, hs(t, t.c)), a: pd(t, hs(t, t.a)), s: r.st == "auction" || hide(t) ? null : +str(t).toFixed(1) }));
@@ -251,7 +252,7 @@ function view(r, m) {
     };
     o.offers = r.offers.map(f => ({ id: f.id, from: f.from, to: f.to, give: find(f.from, f.gid), want: find(f.to, f.wid) })).filter(f => (f.from == m.tid || f.to == m.tid) && f.give && f.want);
   }
-  if (r.st == "champ") { const c = r.ch; o.ch = { mode: c.mode || "4v4", q: c.q, days: c.days || 1, auto: c.auto, speed: c.speed || 4, fmt: c.fmt, gr: c.gr, T: c.live && c.liveT ? c.liveT : c.T, hist: c.hist, last: c.last, S: c.S.map(s => s.n), si: c.si, champ: c.si >= c.S.length ? champion(r) : null, busy: c.busy, live:c.live?{...c.live,elapsed:Date.now()-c.live.start}:null, drops: c.drops || {}, rots: m.tid != null && c.rots?.[m.tid] ? { [m.tid]: c.rots[m.tid] } : {}, rotCount: Object.fromEntries(Object.entries(c.rots || {}).map(([id, l]) => [id, l?.length || 0])), /* rota: só o técnico do time vê a dele; os outros veem só quantos pontos */ ready: c.ready || {}, pick: c.pick ? { left: Math.max(0, c.pick.until - Date.now()) } : null, nextMap: c.mode === "br" && c.si < c.S.length ? mapFor(c.si + 1) : null, nextZone: c.mode === "br" && c.si < c.S.length && !c.live ? zoneFor(c) : null, nextStores: c.mode === "br" && c.si < c.S.length ? STORES[mapFor(c.si + 1)] || [] : [], nextCoins: c.mode === "br" && c.si < c.S.length ? COINS[mapFor(c.si + 1)] || [] : [], nextLoot: c.mode === "br" && c.si < c.S.length && !c.live ? groundLootFor(c, mapFor(c.si + 1)) : [], nextBarr: c.mode === "br" && c.si < c.S.length ? BARRACKS[mapFor(c.si + 1)] || [] : [], nextHearts: c.mode === "br" && c.si < c.S.length ? HEARTS[mapFor(c.si + 1)] || [] : [], draft: c.draft ? { done: !!c.draft.doneAt, order: DRAFT_ORDER, chars: CS_CHARS, list: c.draft.list.map(d => ({ a: d.a, b: d.b, step: d.step, bans: d.bans, picks: d.picks, left: Math.max(0, d.t0 + DRAFT_MS - Date.now()) })) } : null }; if (o.ch.champ != null) o.ch.mvp = mvpRanking(c); }
+  if (r.st == "champ") { const c = r.ch; o.ch = { mode: c.mode || "4v4", q: c.q, days: c.days || 1, ids: c.mode === "br" && c.si < c.S.length ? stageIds(c, c.S[c.si]) : null, plan: c.plan || null, clsT: c.clsT || null, fin: c.fin || null, finFmt: c.finFmt || null, rushPts: c.rushPts || 110, rush: c.mode === "br" && rushOn(c, c.S[Math.min(c.si, c.S.length - 1)]), auto: c.auto, speed: c.speed || 4, fmt: c.fmt, gr: c.gr, T: c.live && c.liveT ? c.liveT : c.T, hist: c.hist, last: c.last, S: c.S.map(s => s.n), si: c.si, champ: c.si >= c.S.length ? champion(r) : null, busy: c.busy, live:c.live?{...c.live,elapsed:Date.now()-c.live.start}:null, drops: c.drops || {}, rots: m.tid != null && c.rots?.[m.tid] ? { [m.tid]: c.rots[m.tid] } : {}, rotCount: Object.fromEntries(Object.entries(c.rots || {}).map(([id, l]) => [id, l?.length || 0])), /* rota: só o técnico do time vê a dele; os outros veem só quantos pontos */ ready: c.ready || {}, pick: c.pick ? { left: Math.max(0, c.pick.until - Date.now()) } : null, nextMap: c.mode === "br" && c.si < c.S.length ? mapFor(c.si + 1) : null, nextZone: c.mode === "br" && c.si < c.S.length && !c.live ? zoneFor(c) : null, nextStores: c.mode === "br" && c.si < c.S.length ? STORES[mapFor(c.si + 1)] || [] : [], nextCoins: c.mode === "br" && c.si < c.S.length ? COINS[mapFor(c.si + 1)] || [] : [], nextLoot: c.mode === "br" && c.si < c.S.length && !c.live ? groundLootFor(c, mapFor(c.si + 1)) : [], nextBarr: c.mode === "br" && c.si < c.S.length ? BARRACKS[mapFor(c.si + 1)] || [] : [], nextHearts: c.mode === "br" && c.si < c.S.length ? HEARTS[mapFor(c.si + 1)] || [] : [], draft: c.draft ? { done: !!c.draft.doneAt, order: DRAFT_ORDER, chars: CS_CHARS, list: c.draft.list.map(d => ({ a: d.a, b: d.b, step: d.step, bans: d.bans, picks: d.picks, left: Math.max(0, d.t0 + DRAFT_MS - Date.now()) })) } : null }; if (o.ch.champ != null) o.ch.mvp = mvpRanking(c); }
   return o;
 }
 function chatAdd(r, entry) { r.chat = [...(r.chat || []), {...entry, time: Date.now()}].slice(-80); }
@@ -696,10 +697,39 @@ function killWeapon(p, l, d) {
 }
 const PTS = [12, 9, 8, 7, 6, 5, 4, 3, 2, 1]; // 11º e 12º valem 0; cada abate vale 1
 const brRank = c => Object.keys(c.T).map(Number).sort((x, y) => c.T[y].p - c.T[x].p || c.T[y].w - c.T[x].w || c.T[y].k - c.T[x].k);
-function mkBR(r, fmt, q, days = 1) { // "pc" = pontos corridos (days dias de q quedas) | "cr" = Champion Rush (quedas infinitas)
+// Classificatória: no máximo 12 times por queda. Até 12 times: todos jogam todas. 13 a 18: rodízio sorteado, folgam os que passam de 12
+// em cada rodada (FFWS BR: 14 times, 2 folgam por rodada). 19 a 24: 4 grupos sorteados que se enfrentam em pares (AxB, CxD, AxC...), como no Mundial.
+const FINAL_N = 12, PAIRS = [[0, 1], [2, 3], [0, 2], [1, 3], [0, 3], [1, 2]];
+function clsPlan(ids, D) {
+  const N = ids.length, o = sh(ids.slice());
+  if (N <= FINAL_N) return { kind: "all", rounds: Array.from({ length: D }, () => ids.slice()) };
+  if (N <= 18) { const R = N - FINAL_N, rest = Array.from({ length: D }, (_, d) => Array.from({ length: R }, (_, j) => o[(d * R + j) % N])); return { kind: "rest", order: o, rest, rounds: rest.map(x => ids.filter(i => !x.includes(i))) }; }
+  const groups = [[], [], [], []]; o.forEach((id, i) => groups[i % 4].push(id)); groups.forEach(g => g.sort((a, b) => a - b));
+  const pairs = Array.from({ length: D }, (_, d) => PAIRS[d % PAIRS.length]);
+  return { kind: "groups", groups, pairs, rounds: pairs.map(([a, b]) => [...groups[a], ...groups[b]].sort((x, y) => x - y)) };
+}
+const newT = () => ({ p: 0, place: 0, k: 0, w: 0, act: 0 });
+// times da queda: classificatória (s.ids) ou os 12 finalistas (antes de a final começar, os 12 primeiros da tabela)
+const stageIds = (c, s) => !s ? null : s.final ? c.fin || brRank(c).slice(0, FINAL_N) : s.ids || null;
+const rushOn = (c, s) => c.fmt == "cr" || !!s?.rush;
+// começo da final: os 12 primeiros da classificatória vão para a final, que começa do zero
+function prepStage(c) {
+  const s = c.S[c.si]; if (!s?.final || c.fin) return;
+  c.clsRank = brRank(c); c.fin = c.clsRank.slice(0, FINAL_N); c.clsT = c.T; c.T = {}; c.fin.forEach(id => c.T[id] = newT());
+}
+function mkBR(r, fmt, q, days = 1, fin = "wb") { // "pc" = pontos corridos (days dias de q quedas) | "cr" = Champion Rush (quedas infinitas) | "cf" = classificatória + final
   const c = { mode: "br", fmt, q, mvp: new Map(), si: 0, hist: [], last: null, gr: [], T: {}, busy: 0, win: null, S: [] };
-  r.teams.forEach(t => c.T[t.id] = { p: 0, place: 0, k: 0, w: 0, act: 0 });
-  if (fmt == "pc" && days > 1) { for (let d = 1; d <= days; d++) for (let k = 1; k <= q; k++) c.S.push({ n: `Dia ${d} · Queda ${k}`, day: d }); c.days = days; } // rodadas = dias (como no FFWS)
+  r.teams.forEach(t => c.T[t.id] = newT());
+  if (fmt == "cf") {
+    const plan = clsPlan(r.teams.map(t => t.id), days); c.plan = { kind: plan.kind, order: plan.order, rest: plan.rest, groups: plan.groups, pairs: plan.pairs };
+    plan.rounds.forEach((ids, i) => { for (let k = 1; k <= q; k++) c.S.push({ n: `Dia ${i + 1} · Classificatória · Queda ${k}`, day: i + 1, ids }); });
+    let d = days + 1; c.fin = null; c.finFmt = fin;
+    if (fin == "wb") { for (let k = 1; k <= 6; k++) c.S.push({ n: `Dia ${d} · Final · Queda ${k}`, day: d, final: 1 }); d++; c.rushPts = 160; } // FFWS BR: sábado 6 quedas, domingo Champion Rush (160 pontos)
+    if (fin == "pc") for (let k = 1; k <= q; k++) c.S.push({ n: `Dia ${d} · Final · Queda ${k}`, day: d, final: 1 });
+    else { c.S.push({ n: `Dia ${d} · Final · Champion Rush · Queda 1`, day: d, final: 1, rush: 1 }); c.rushPts ||= 80; } // Mundial: Champion Rush direto (80 pontos)
+    c.days = d;
+  }
+  else if (fmt == "pc" && days > 1) { for (let d = 1; d <= days; d++) for (let k = 1; k <= q; k++) c.S.push({ n: `Dia ${d} · Queda ${k}`, day: d }); c.days = days; } // rodadas = dias (como no FFWS)
   else for (let i = 0; i < (fmt == "pc" ? q : 1); i++) c.S.push({ n: `Queda ${i + 1}` });
   return c;
 }
@@ -881,7 +911,7 @@ function callGroups(r, drops) {
 }
 // Sorteio com semente: a queda pode ser refeita igualzinha até o lance em que o técnico apertou "abrir barracão".
 const seeded = a => () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-function quedaSeeded(r, c, seed, want) { const real = Math.random; Math.random = seeded(seed); try { return queda(r, c, want); } finally { Math.random = real; } }
+function quedaSeeded(r, c, seed, want) { const real = Math.random, all = r.teams, ids = stageIds(c, c.S[c.si]); Math.random = seeded(seed); if (ids) r.teams = all.filter(t => ids.includes(t.id)); try { return queda(r, c, want); } finally { Math.random = real; r.teams = all; } }
 // lance (com fração) que o mapa está mostrando agora; igual ao evClock do mapa
 const liveClock = (live, el) => { const w = live.w, u = el / live.ms; if (!w) return u; let a = 0; for (let i = 0; i < w.length; i++) { if (u < a + w[i]) return i + (u - a) / w[i]; a += w[i]; } return w.length + (u - a); };
 function queda(r, c, want = {}) {
@@ -1128,16 +1158,17 @@ function queda(r, c, want = {}) {
     }
   }
   const w = alive[0].t; pl[w.id] = 1;
-  const rush = c.fmt == "cr" && c.T[w.id].act > 0; // só vence quem ativou em uma queda anterior
+  const st = c.S[c.si], rushNow = rushOn(c, st), rushPts = c.rushPts || 110, rushN = c.fmt == "cr" ? n : c.S.slice(0, c.si + 1).filter(x => x.rush).length;
+  const rush = rushNow && c.T[w.id].act > 0; // só vence quem ativou em uma queda anterior
   r.teams.forEach(t => { const x = c.T[t.id], pp = PTS[pl[t.id] - 1] || 0; x.place += pp; x.p += pp + kills[t.id]; x.k += kills[t.id]; if (pl[t.id] == 1) x.w++; });
   ev.push({ t: "b", team: w.id, points:PTS[0] });
-  if (c.fmt == "cr") {
+  if (rushNow || c.S[c.si + 1]?.rush) { // na véspera do Champion Rush (FFWS BR) quem já passou dos pontos entra habilitado
     if (rush) { c.win = w.id; ev.push({ t: "w", team: w.id, q: n }); }
     else {
-      r.teams.forEach(t => { const x = c.T[t.id]; if (!x.act && x.p >= 110) { x.act = n; ev.push({ t: "a", team: t.id, q: n, pts: x.p }); } });
-      if (n >= 60) c.win = brRank(c)[0]; // trava de segurança
+      r.teams.forEach(t => { const x = c.T[t.id]; if (!x.act && x.p >= rushPts) { x.act = n; ev.push({ t: "a", team: t.id, q: n, pts: x.p }); } });
+      if (rushNow && rushN >= 60) c.win = brRank(c)[0]; // trava de segurança
     }
-    if (c.win == null && c.si + 1 >= c.S.length) c.S.push({ n: `Queda ${n + 1}` });
+    if (rushNow && c.win == null && c.si + 1 >= c.S.length) { const l = c.S[c.S.length - 1]; c.S.push({ ...l, n: l.n.replace(/\d+$/, m => +m + 1) }); }
   }
   const stats = r.teams.map(({ id }) => {
     const rank = pl[id], placement = PTS[rank - 1] || 0;
@@ -1146,7 +1177,7 @@ function queda(r, c, want = {}) {
   ev.forEach(e => { if (e.t === "out") e.kills = kills[e.team]; }); // abate ainda conta depois de sair (quando o time derrubado é eliminado)
   return { ev, stats, map, drops, rots, zone, stores, loot, lootUps, ground: lootSpots, lootPicks, coins: coinSpots, pickups, barr: barrSpots, barrPicks, hearts: heartSpots, holds, engPairs, radioPicks, rotCuts };
 }
-function champion(r) { const c = r.ch; if (c.mode == "br") return c.fmt == "cr" ? c.win : brRank(c)[0]; const l = c.S[c.S.length - 1].gs; return c.fmt == "liga" ? rank(c, c.gr[0])[0] : c.W[l[l.length - 1].id]; }
+function champion(r) { const c = r.ch; if (c.mode == "br") return c.win ?? brRank(c)[0]; const l = c.S[c.S.length - 1].gs; return c.fmt == "liga" ? rank(c, c.gr[0])[0] : c.W[l[l.length - 1].id]; }
 function roundHighlights(events) {
   return events.filter((event, index) => event.t !== "move") .filter((event, index, events) => event.t !== "k" ||
     (events[index + 1]?.t === "out" && events[index + 1].place === 2));
@@ -1232,7 +1263,7 @@ app.get("/api/records",(req,res)=>{const top=(rows,k)=>rows.filter(p=>p[k]>0).so
 app.get("/api/coach-ranking",(req,res)=>res.set("Cache-Control","no-store").json(Object.values(site.coachRanking||{}).map(p=>({...p,futury:ftNickBadge(p.name),badges:rankBadges(p.name)}))));
 function play(r) {
   const c = r.ch; if (c.busy || c.si >= c.S.length) return;
-  if (c.mode === "br") return startPick(r);
+  if (c.mode === "br") { prepStage(c); return startPick(r); }
   if (startDraft(r)) return;
   runPlay(r);
 }
@@ -1274,7 +1305,7 @@ function endPick(r, c) {
   runPlay(r);
 }
 function pickDone(r, c) {
-  const humans = r.teams.filter(t => t.sid);
+  const ids = stageIds(c, c.S[c.si]), humans = r.teams.filter(t => t.sid && (!ids || ids.includes(t.id)));
   if (humans.length && humans.every(t => c.drops?.[t.id] && c.ready?.[t.id])) endPick(r, c);
 }
 // Velocidade do mapa da queda: 4x (975 ms por lance) ou 6x (650 ms), mesmo tempo de jogo por lance.
@@ -1318,7 +1349,7 @@ function runPlay(r) {
   });
   if (!br) { ev.forEach(e => e.at ??= 0); ev.sort((x, y) => x.at - y.at); }
   const ms = br ? brMs(c) : 650; // mapa: 4x ou 6x no relógio da partida (o anfitrião escolhe)
-  c.live={n:s.n,map:result.map,drops:result.drops,rots:result.rots,zone:result.zone,stores:result.stores,loot:result.loot,lootUps:result.lootUps,coins:result.coins,pickups:result.pickups,ground:result.ground,lootPicks:result.lootPicks,barr:result.barr,barrPicks:result.barrPicks,hearts:result.hearts,holds:result.holds,engPairs:result.engPairs,rotCuts:result.rotCuts,radioPicks:result.radioPicks,cs:br?undefined:cs,roundMs:CS_ROUND_MS,gapMs:CS_GAP_MS,ev,ms,w:br?slowW(ev):undefined,start:Date.now()}; push(r);
+  c.live={n:s.n,ids:br?stageIds(c,s):null,map:result.map,drops:result.drops,rots:result.rots,zone:result.zone,stores:result.stores,loot:result.loot,lootUps:result.lootUps,coins:result.coins,pickups:result.pickups,ground:result.ground,lootPicks:result.lootPicks,barr:result.barr,barrPicks:result.barrPicks,hearts:result.hearts,holds:result.holds,engPairs:result.engPairs,rotCuts:result.rotCuts,radioPicks:result.radioPicks,cs:br?undefined:cs,roundMs:CS_ROUND_MS,gapMs:CS_GAP_MS,ev,ms,w:br?slowW(ev):undefined,start:Date.now()}; push(r);
   io.to(r.code).emit("feed", { n: s.n, ev, ms });
   const finish = () => {
     if (!rooms[r.code] || r.ch != c) return;
@@ -1332,7 +1363,7 @@ function runPlay(r) {
   c.liveDone = finish; c.liveTimer = setTimeout(finish, (br ? liveUnits(c.live) * ms : Math.max(0, ...ev.map(e => e.at || 0))) + 3000);
   // botão "abrir barracão": refaz a queda com a mesma semente; tudo antes do lance do clique sai igual
   // ações do técnico no meio da queda (abrir barracão, rádio): refaz a queda com a mesma semente; tudo antes do lance do clique sai igual
-  const exp = Math.max(1, r.teams.length * 5);
+  const exp = Math.max(1, (stageIds(c, s)?.length || r.teams.length) * 5);
   c.liveAct = br ? (tid, kind, o) => {
     const live = c.live; if (!live || live.n !== s.n) return false;
     const at = Math.floor(liveClock(live, Date.now() - live.start)) + 1, ph = Math.min(4, Math.floor(Math.min(1, at / exp) * 5));
@@ -1583,11 +1614,11 @@ io.on("connection", s => {
 
     theme = typeof theme === "string" && Object.hasOwn(DATA, theme) ? theme : "br";
     mode = mode === "br" ? "br" : "4v4";
-    const formats = mode === "br" ? ["pc", "cr"] : ["liga", "copa", "misto"];
+    const formats = FMTS[mode];
     fmt = formats.includes(fmt) ? fmt : formats[0];
     const c = mkCode();
     rooms[c] = { code: c, host: s.id, st: "lobby", members: [], cfg: {
-      total: Math.max(fmt === "misto" ? 4 : 2, Math.min(cap(DATA[theme]), Math.floor(+total) || 4)),
+      total: Math.max(fmt === "misto" ? 4 : 2, Math.min(cap(DATA[theme], fmt), Math.floor(+total) || 4)), days: 1, q: 6, fin: "wb",
       roomName: clean(roomName), mode, fmt, theme, hideMoney: false, hideOver: false, open: !!open
     }, teams: [], offers: [] };
     enter(rooms[c], name);
@@ -1604,7 +1635,7 @@ io.on("connection", s => {
       if (!team) return s.emit("joinAsSpectator");
       return enter(r, name, false, team);
     }
-    if (participants(r).length >= Math.min(r.cfg.total, cap(dat(r)))) return s.emit("err", "full"); // limite fixo: quem cria a sala escolhe
+    if (participants(r).length >= Math.min(r.cfg.total, cap(dat(r), r.cfg.fmt))) return s.emit("err", "full"); // limite fixo: quem cria a sala escolhe
     enter(r, name);
   });
   // espectador vira técnico: na sala de espera, se ainda tem lugar; depois de começar, assume um time que ficou sem técnico (está com o computador)
@@ -1612,7 +1643,7 @@ io.on("connection", s => {
     const x = ctx(); if (!x || !x.m.spectator) return;
     const { r, m } = x;
     if (r.st === "lobby") {
-      if (participants(r).length >= Math.min(r.cfg.total, cap(dat(r)))) return s.emit("err", "full");
+      if (participants(r).length >= Math.min(r.cfg.total, cap(dat(r), r.cfg.fmt))) return s.emit("err", "full");
       m.spectator = false; m.logo = freeLogo(r, m);
     } else {
       const t = availableTeam(r); if (!t) return s.emit("err", "full");
@@ -1641,13 +1672,17 @@ io.on("connection", s => {
   s.on("cfg", o => {
     if (!o || typeof o !== "object") return;
     const r = host(); if (!r || r.st != "lobby") return;
-    if (o.total != null) r.cfg.total = Math.min(cap(dat(r)), Math.max(r.cfg.fmt === "misto" ? 4 : 2, participants(r).length, Math.floor(+o.total) || 1));
     if (o.mode === "br" || o.mode === "4v4") { r.cfg.mode=o.mode; r.cfg.fmt=o.mode==="br"?"pc":"liga"; }
-    if ((r.cfg.mode==="br"?["pc","cr"]:["liga","copa","misto"]).includes(o.fmt)) r.cfg.fmt=o.fmt;
+    if (FMTS[r.cfg.mode].includes(o.fmt)) r.cfg.fmt=o.fmt;
+    if (o.total != null) r.cfg.total = Math.max(r.cfg.fmt === "misto" ? 4 : 2, participants(r).length, Math.floor(+o.total) || 1);
+    r.cfg.total = Math.min(cap(dat(r), r.cfg.fmt), r.cfg.total); // sair da Classificatória + Final volta ao limite de 12
     if (r.cfg.fmt === "misto") r.cfg.total = Math.max(4, r.cfg.total);
+    if (Number.isInteger(+o.days) && +o.days >= 1 && +o.days <= 14) r.cfg.days = +o.days; // rodadas (dias)
+    if (Number.isInteger(+o.q) && +o.q >= 1 && +o.q <= 24) r.cfg.q = +o.q; // quedas por dia
+    if (FINS.includes(o.fin)) r.cfg.fin = o.fin; // tipo da final da Classificatória + Final
     if (o.hideOver != null) r.cfg.hideOver = !!o.hideOver;
     if (o.open != null) r.cfg.open = !!o.open;
-    if (typeof o.theme === "string" && Object.hasOwn(DATA, o.theme) && o.theme != r.cfg.theme && participants(r).length <= cap(DATA[o.theme])) { r.cfg.theme = o.theme; r.cfg.total = Math.min(r.cfg.total,cap(dat(r))); participants(r).forEach(m => { m.logo = null; }); participants(r).forEach(m => { m.logo = freeLogo(r, m); }); }
+    if (typeof o.theme === "string" && Object.hasOwn(DATA, o.theme) && o.theme != r.cfg.theme && participants(r).length <= cap(DATA[o.theme], r.cfg.fmt)) { r.cfg.theme = o.theme; r.cfg.total = Math.min(r.cfg.total,cap(dat(r), r.cfg.fmt)); participants(r).forEach(m => { m.logo = null; }); participants(r).forEach(m => { m.logo = freeLogo(r, m); }); }
     push(r);
   });
   s.on("badge", logo => { const x = ctx(); if (!x || x.m.spectator || x.r.st != "lobby") return; const { r, m } = x; if (dat(r).teams.some(t => t.n == logo) && !r.members.some(y => y != m && y.logo == logo)) { m.logo = logo; push(r); } });
@@ -1660,7 +1695,7 @@ io.on("connection", s => {
     if (force === true ? ready <= players.length / 2 : ready !== players.length) {
       return s.emit("err", force === true ? "majority" : "notready");
     }
-    if(r.cfg.total>cap(dat(r))) return s.emit("err","format");
+    if(r.cfg.total>cap(dat(r), r.cfg.fmt)) return s.emit("err","format");
     startAuction(r);
   });
   const matchesCard = (r, payload) => payload?.idx === r.idx && payload?.extra === !!r.sob;
@@ -1758,10 +1793,10 @@ io.on("connection", s => {
   });
   s.on("champ", o => {
     const r = host(); if (!r || r.st != "squad") return; const N = r.teams.length;
-    const { mode = "4v4", fmt, q, days } = typeof o == "string" ? { fmt: o } : o || {}, D = Number.isInteger(+days) && +days >= 1 && +days <= 10 ? +days : 1; // rodadas = dias (1 a 10)
-    const ok = mode == "br" ? (fmt == "pc" || fmt == "cr") && N >= 2 : fmt == "misto" ? N >= 4 : (fmt == "liga" || fmt == "copa") && N >= 2;
+    const { mode, fmt } = r.cfg, q = r.cfg.q || 6, D = mode == "br" && fmt == "cr" ? 1 : r.cfg.days || 1; // formato, dias e quedas vêm do lobby
+    const ok = FMTS[mode]?.includes(fmt) && N >= (fmt == "misto" ? 4 : 2);
     if (!ok || (mode !== "br" && r.teams.some(t=>t.p.length!==5 || !t.c || !t.a))) return s.emit("err", "format");
-    r.ch = mode == "br" ? mkBR(r, fmt, Number.isInteger(+q) && +q>=1 && +q<=24 ? +q : 6, D) : mkChamp(r, fmt, D); r.st = "champ"; push(r);
+    r.ch = mode == "br" ? mkBR(r, fmt, q, D, r.cfg.fin) : mkChamp(r, fmt, Math.min(10, D)); r.st = "champ"; push(r);
   });
   s.on("play", () => { const r = host(); if (r && r.st == "champ") play(r); });
   s.on("speed", v => { const r = host(); if (r && setSpeed(r, v)) push(r); }); // anfitrião muda a velocidade do mapa
