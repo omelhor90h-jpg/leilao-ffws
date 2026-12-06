@@ -323,6 +323,9 @@
         const list = [...(s.ch.rots?.[s.me] || [])]; list.pop();
         s.ch.rots = { ...(s.ch.rots || {}), [s.me]: list };
         socket.emit("drop", { kind: "rotUndo" });
+      } else if (b.dataset.pick === "radio") {
+        s.ch.preRadio = !s.ch.preRadio;
+        socket.emit("drop", { kind: "radio" });
       } else if (b.dataset.pick === "ready") {
         s.ch.ready = { ...(s.ch.ready || {}), [s.me]: true };
         socket.emit("drop", { kind: "ready" });
@@ -508,7 +511,7 @@
 
     view.help.hidden = false;
     const me = byId(s, s.me);
-    const tabs = picking ? `<span class="ms-tabs"><button type="button" data-pick="drop" aria-pressed="${pickMode === "drop"}" ${myDrop ? "disabled" : ""}>📍 ${esc(t_("Queda"))}${myDrop ? " ✓" : ""}</button><button type="button" data-pick="rot" aria-pressed="${pickMode === "rot"}">🧭 ${esc(t_("Rotação"))} ${myRot.length}/${MAX_ROT}</button>${myRot.length ? `<button type="button" data-pick="undo">↩ ${esc(t_("Desfazer"))}</button>` : ""}${myDrop ? `<button type="button" data-pick="ready" class="ready" ${ready[s.me] ? "disabled" : ""}>✓ ${esc(t_(ready[s.me] ? "Pronto!" : "Pronto"))}</button>` : ""}</span> ` : "";
+    const tabs = picking ? `<span class="ms-tabs"><button type="button" data-pick="drop" aria-pressed="${pickMode === "drop"}" ${myDrop ? "disabled" : ""}>📍 ${esc(t_("Queda"))}${myDrop ? " ✓" : ""}</button><button type="button" data-pick="rot" aria-pressed="${pickMode === "rot"}">🧭 ${esc(t_("Rotação"))} ${myRot.length}/${MAX_ROT}</button>${myRot.length ? `<button type="button" data-pick="undo">↩ ${esc(t_("Desfazer"))}</button>` : ""}<button type="button" data-pick="radio" aria-pressed="${!!s.ch.preRadio}" title="${esc(t_("Compra o rádio sozinho assim que o time tiver 2 moedas na queda"))}">📻 ${esc(t_(s.ch.preRadio ? "Rádio encomendado" : "Encomendar rádio"))}</button>${myDrop ? `<button type="button" data-pick="ready" class="ready" ${ready[s.me] ? "disabled" : ""}>✓ ${esc(t_(ready[s.me] ? "Pronto!" : "Pronto"))}</button>` : ""}</span> ` : "";
     setHTML(view.help, "help", tabs + `<span>` + (picking
       ? (pickMode === "drop"
         ? esc(t_("Clique no mapa para escolher onde {0} cai.", me?.name || ""))
