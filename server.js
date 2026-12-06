@@ -129,7 +129,7 @@ function removeMember(r, m) {
   if (t) {
     t.name = t.logo;
     t.sid = null;
-    t.greed = .65 + Math.random() * .7;
+    Object.assign(t, newBot(), FORMS[t.f] ? { plan: t.f } : {}); // vira bot: segue a formação que o técnico tinha
     r.offers = r.offers.filter(o => o.from !== t.id && o.to !== t.id);
   }
   chatAdd(r, { system: true, name: m.name, text: "{0} saiu da sala." });
@@ -201,6 +201,48 @@ const FORMS_ON = true; // formação ligada: escolhida pelo técnico, pesa na fo
 const teamForm = t => FORMS_ON ? formFit(t, FORMS[t.f] ? t.f : AUTO_FORM) : { k: 1 };
 const str = t => { const members=[...t.p,t.c,t.a].filter(Boolean); return members.reduce((sum,p)=>sum+er(t,p),0)/Math.max(1,members.length) * teamForm(t).k; };
 const val = (b, i) => Math.round(Math.pow(Math.max(i.r - 62, 0) / 34, 1.5) * 26 * b.greed * (i.k == "p" ? 1 : .55)) + 1;
+// ---------- bots montam o elenco como um técnico ----------
+// Cada bot tem uma formação que quer jogar (plan) e um nível técnico (lvl, de .55 a 1). Quanto maior o nível, mais ele paga pela
+// função que falta, menos gasta em jogador repetido e mais dinheiro guarda para fechar o time.
+const BOT_FORMS = ["2r1s1b", "2r1s1b", "2r1s1b", "3r1s", "2r2s", "3r1b", "1r1b2s"];
+const newBot = () => ({ greed: .7 + Math.random() * .5, lvl: .55 + Math.random() * .45, plan: R(BOT_FORMS) });
+const groupsOf = p => [roleGroup(p.role), ...String(p.alt || "").split("/").map(roleGroup)].filter(Boolean);
+function botNeed(t) { // quantas de cada função ainda faltam para os 4 titulares do plano
+  const need = { ...FORMS[FORMS[t.plan] ? t.plan : AUTO_FORM] }, rest = [];
+  for (const p of t.p) { const g = roleGroup(p.role); if (need[g] > 0) need[g]--; else rest.push(p); }
+  for (const p of rest) { const g = groupsOf(p).find(x => need[x] > 0); if (g) need[g]--; } // quem improvisa (alt) cobre o que sobrou
+  return need;
+}
+function botVal(b, i) {
+  const v = val(b, i), lvl = b.lvl ?? .7, missing = 7 - filled(b);
+  let k = 1;
+  if (i.k === "p") {
+    const need = botNeed(b), miss = Object.values(need).reduce((s, x) => s + Math.max(0, x), 0), free = 5 - b.p.length;
+    const main = need[roleGroup(i.role)] > 0, alt = !main && groupsOf(i).some(g => need[g] > 0);
+    const worst = b.p.length >= 4 ? Math.min(...b.p.map(p => p.r)) : 0;
+    if (main) k = 1 + .3 * lvl; // é a função que falta: paga mais
+    else if (alt) k = 1 - .15 * lvl; // improvisa na função
+    else if (miss >= free) k = 1 - .9 * lvl; // sem vaga sobrando para essa função: só se sair quase de graça
+    else k = (1 - .4 * lvl) * (i.r > worst + 4 ? 1.2 : 1); // reserva (vale mais se for melhor que alguém do elenco)
+  }
+  const keep = Math.max(0, missing - 1) * Math.round(1 + 3 * lvl); // guarda dinheiro para as outras vagas
+  return Math.max(1, Math.min(Math.round(v * k), b.budget - keep));
+}
+// bot escala os 4 titulares e a formação que deixam o time mais forte (o IGL sempre joga)
+function botLineup(t) {
+  let best = null;
+  const order = p => (roleGroup(p.role) ? 0 : 1); // quem joga na própria função entra primeiro na conta da formação
+  for (let out = 0; out < t.p.length; out++) {
+    const st = t.p.filter((_, k) => k !== out).sort((a, b) => order(a) - order(b));
+    if (t.iglReq && t.p.some(p => p.igl) && !st.some(p => p.igl)) continue;
+    const avg = st.reduce((a, p) => a + er(t, p), 0) / 4;
+    for (const f of Object.keys(FORMS)) {
+      const p = [...st, t.p[out]], s = avg * formFit({ ...t, p }, f).k;
+      if (!best || s > best.s) best = { s, f, p };
+    }
+  }
+  if (best) { t.p = best.p; t.f = best.f; t.plan = best.f; }
+}
 const nm = (r, id) => r.teams[id].name;
 const dat = r => DATA[r.cfg.theme];
 
@@ -332,7 +374,7 @@ function startAuction(r) {
   const D = dat(r), N = r.cfg.total, people = participants(r), hum = people.length, used = new Set(people.map(m => m.logo));
   const bots = sh(D.teams.map(t => t.n).filter(n => !used.has(n)));
   r.teams = [...people.map((m, i) => (m.tid = i, { id: i, name: m.name, logo: m.logo, sid: m.sid, bonusBudget: m.nextBudgetBonus || 0 })),
-    ...Array.from({ length: N - hum }, (_, i) => ({ id: hum + i, name: bots[i], logo: bots[i], greed: .65 + Math.random() * .7 }))]
+    ...Array.from({ length: N - hum }, (_, i) => ({ id: hum + i, name: bots[i], logo: bots[i], ...newBot() }))]
     .map(t => ({ ...t, budget: 100 + (t.bonusBudget || 0), p: [], c: null, a: null, iglReq: D.players.some(p => p.igl) ? 1 : 0 }));
   for (const member of people) delete member.nextBudgetBonus;
   // Cartas que não entram no leilão ficam em r.pool: elas voltam no Multileilão, se ele vencer a votação.
@@ -438,7 +480,7 @@ function lotBid(r, t, l, a) {
 function tickLots(r) {
   if (Math.random() < .25) { // bots: escolhem um lote e cobrem, ou passam
     const l = R(r.lots), b = l && R(r.teams.filter(t => !t.sid && l.by !== t && !l.pass.has(t.id) && canBid(t, l.it)));
-    if (b) { const m = Math.min(Math.round(val(b, l.it) * (l.it.igl && b.iglReq ? (b.p.some(p => p.igl) ? .7 : 1.5) : 1)), lotRoom(r, b, l)); if (l.bid + 1 <= m) lotBid(r, b, l, l.bid + (l.bid + 2 <= m && Math.random() < .3 ? 2 : 1)); else l.pass.add(b.id); }
+    if (b) { const m = Math.min(Math.round(botVal(b, l.it) * (l.it.igl && b.iglReq ? (b.p.some(p => p.igl) ? .7 : 1.5) : 1)), lotRoom(r, b, l)); if (l.bid + 1 <= m) lotBid(r, b, l, l.bid + (l.bid + 2 <= m && Math.random() < .3 ? 2 : 1)); else l.pass.add(b.id); }
   }
   if (Date.now() < r.lotEnd) return;
   const lots = r.lots; r.lots = null; r.sales = [];
@@ -467,7 +509,7 @@ function tick(r) {
 
   if (Math.random() < .09) {
     const b = R(r.teams.filter(t => !t.sid && elig(t, c.it) && t != c.by && !c.pass.has(t.id)));
-    if (b) { const m = Math.min(Math.round(val(b, c.it) * (c.it.igl && b.iglReq ? (b.p.some(p => p.igl) ? .7 : 1.5) : 1)), maxBid(b)); if (c.bid + 1 <= m) bid(r, b, c.bid + (c.bid + 2 <= m && Math.random() < .3 ? 2 : 1)); else { c.pass.add(b.id); pushBid(r); } }
+    if (b) { const m = Math.min(Math.round(botVal(b, c.it) * (c.it.igl && b.iglReq ? (b.p.some(p => p.igl) ? .7 : 1.5) : 1)), maxBid(b)); if (c.bid + 1 <= m) bid(r, b, c.bid + (c.bid + 2 <= m && Math.random() < .3 ? 2 : 1)); else { c.pass.add(b.id); pushBid(r); } }
   }
   if (c.end - Date.now() <= 0 || done(r, c)) {
     r.cur = null; r.sale = award(r, c);
@@ -509,6 +551,7 @@ function fill(r) { // quem não fechou o time recebe as sobras
     if (t.iglReq && !t.p.some(p => p.igl)) { const f = t.p.findLast(p => p.fictional); if (f) f.igl = 1; } // faltou IGL: o fictício vira IGL
     if (!t.arr) t.p.sort((a, b) => er(t, b) - er(t, a));
     const ig = t.p.findIndex(p => p.igl); if (t.iglReq && ig >= 4) [t.p[3], t.p[ig]] = [t.p[ig], t.p[3]]; // o IGL sempre joga
+    if (!t.sid) botLineup(t);
   });
 }
 
@@ -2418,7 +2461,7 @@ io.on("connection", s => {
     const bots = sh(D.teams.map(t => t.n).filter(n => !used.has(n)));
     r.teams = [
       (m.tid = 0, { id: 0, name: m.name, logo: m.logo, sid: m.sid, budget: 100, p: [], c: null, a: null, iglReq: 0 }),
-      ...Array.from({ length: N - 1 }, (_, i) => ({ id: i + 1, name: bots[i] || `Bot ${i + 1}`, logo: bots[i] || m.logo, budget: 100, p: [], c: null, a: null, iglReq: 0 }))
+      ...Array.from({ length: N - 1 }, (_, i) => ({ id: i + 1, name: bots[i] || `Bot ${i + 1}`, logo: bots[i] || m.logo, ...newBot(), budget: 100, p: [], c: null, a: null, iglReq: 0 }))
     ];
     const mkCard = (k, x) => ({ ...x, k, id: k + x.n + x.team, role: k == "p" ? x.role : k == "c" ? "COACH" : "ANALISTA" });
     r.left = sh([...D.players.map(x => mkCard("p", x)), ...D.coaches.map(x => mkCard("c", x)), ...D.analysts.map(x => mkCard("a", x))]);
