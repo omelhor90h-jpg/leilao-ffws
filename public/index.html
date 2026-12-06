@@ -259,6 +259,8 @@ body.br-stage #ftBanner{display:none}
 .br-dock .tile b{font-size:12.5px;overflow:hidden;text-overflow:ellipsis}
 .br-dock .tile .rt{font-size:15px;margin-left:auto}
 .br-dock .tile .sub-btn{width:100%;margin:2px 0 0;padding:3px 6px;font-size:.68rem;text-align:center}
+/* nome grande: o Sub vai pro canto de cima e o nome corta com reticências em vez de sumir */
+.tile{position:relative}.tiles>.tile:not(.br-dock .tile)>.sub-btn{position:absolute;top:5px;right:6px;padding:2px 7px}.tile:not(.br-dock .tile) b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tile:not(.br-dock .tile) b .fl{vertical-align:-2px;margin-right:5px}.tile .rt{flex:none}
 /* Pro Game Menu & Tournament Identity (FFWS Global · FFWS-BR · LAFF) */
 :root{--accent2:#38bdf8}
 html[data-theme=globals]{--y:#f7c61a;--yt:#fde047;--accent2:#38bdf8}
