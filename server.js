@@ -805,7 +805,7 @@ const CALL_RADIUS = 9; // em % do mapa: times que caem mais perto que isso briga
 const clampPct = v => Math.min(95, Math.max(5, +v));
 const PICK_MS = 30000; // tempo para escolher queda e rotação antes de cada queda
 const MAX_ROT = 10;     // pontos de rotação por time
-const RADIO_COST = 2, RADIO_BONUS = 1.2; // rádio: 2 moedas, mostra a safe seguinte e deixa o time 20% mais forte no tiro até o fim da queda; compra a qualquer momento, 1 por queda
+const RADIO_COST = 2, RADIO_BONUS = .2, RADIO_MAX = 2; // rádio: 2 moedas, mostra a safe seguinte e deixa o time 20% mais forte no tiro até o fim da queda (soma: 2 rádios = 40%); compra a qualquer momento, até 2 por queda
 function dropsFor(r, c) {
   const drops = {}, map = mapFor(c.si + 1);
   for (const t of r.teams) {
@@ -1045,8 +1045,8 @@ function queda(r, c, want = {}) {
       const id = team.t.id;
       (want.radio?.[id] || []).forEach(({ at, ph }, j) => {
         if (at > ev.length || doneReq.has("a" + id + ":" + j)) return; doneReq.add("a" + id + ":" + j);
-        if (!team.up.length || upCoins(team) < RADIO_COST || radioPicks.some(x => x[1] === id)) return;
-        radioPicks.push([ev.length, id, ph, pay(team, RADIO_COST)]); team.radio = true;
+        if (!team.up.length || upCoins(team) < RADIO_COST || radioPicks.filter(x => x[1] === id).length >= RADIO_MAX) return;
+        radioPicks.push([ev.length, id, ph, pay(team, RADIO_COST)]); team.radio = (team.radio || 0) + 1;
       });
     }
   }
@@ -1096,7 +1096,7 @@ function queda(r, c, want = {}) {
     const pairs = [];
     for (const v of alive) for (const a of alive) if (a !== v) pairs.push({ v, a, d: dist(v, a) });
     const cov = new Map(alive.map(x => [x, coverAt(map, posAt(x))]));
-    const weight = p => p.d > KILL_RANGE ? 0 : frailty(p.v) * (p.v.heart ? 1.3 : 1) * (1 - COVER * cov.get(p.v)) * pw(p.a) * p.a.up.length * Math.exp(-p.d / FIGHT_RANGE) * STYLE_ATK[styleOf(p.a.t)] * STYLE_EXP[styleOf(p.v.t)] * (p.a.radio ? RADIO_BONUS : 1);
+    const weight = p => p.d > KILL_RANGE ? 0 : frailty(p.v) * (p.v.heart ? 1.3 : 1) * (1 - COVER * cov.get(p.v)) * pw(p.a) * p.a.up.length * Math.exp(-p.d / FIGHT_RANGE) * STYLE_ATK[styleOf(p.a.t)] * STYLE_EXP[styleOf(p.v.t)] * (1 + RADIO_BONUS * (p.a.radio || 0));
     // dois times muito perto sempre trocam tiro: se houver algum par assim, a próxima derrubada sai dele
     // quem está sozinho pode fugir desta troca (não cai agora) e ganha chance maior de salvar na loja
     const fled = new Set(alive.filter(x => !x.heart && x.up.length === 1 && x.down.length && Math.random() < FLEE_CHANCE));
@@ -1322,7 +1322,7 @@ function runPlay(r) {
     if (at >= live.ev.length || live.ev.some((e, k) => k < at && e.t === "out" && e.team === tid)) return false; // acabou ou o time já saiu
     if (kind === "barr") return false; // barracão abre sozinho quando o time passa por cima
     if (kind === "radio") {
-      if ((live.radioPicks || []).some(x => x[1] === tid) || (want.radio[tid] || []).some(a => a.at >= at)) return false; // 1 rádio por queda
+      if ((live.radioPicks || []).filter(x => x[1] === tid).length >= RADIO_MAX || (want.radio[tid] || []).some(a => a.at >= at)) return false; // até 2 rádios por queda
       (want.radio[tid] ||= []).push({ at, ph });
     } else return false;
     Object.assign(c, structuredClone(snap));
