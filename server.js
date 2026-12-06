@@ -440,6 +440,7 @@ function updatePoll(r, expired = false) {
 }
 function finishRoster(r, result) {
   r.postResult = result;
+  if (r.pool?.length) { r.left = [...r.left, ...sh(r.pool)]; r.pool = []; } // completa com cartas reais (as que não entraram no leilão) antes de criar fictício
   fill(r);
   r.st = "squad";
   push(r);
@@ -529,8 +530,8 @@ function fill(r) { // quem não fechou o time recebe as sobras
       for (const t of order) {
         if (!cards.length) break;
         if (!elig(t, { k, igl: 1 })) continue;
-        const at = k === "p" && needIgl(t) ? cards.findIndex(x => x.igl) : 0; // sem IGL: a última vaga recebe um IGL das sobras
-        if (at < 0) continue;
+        let at = k === "p" && needIgl(t) ? cards.findIndex(x => x.igl) : 0; // sem IGL: a última vaga recebe um IGL das sobras
+        if (at < 0) at = 0; // acabaram os IGLs do tema: entra um jogador de verdade mesmo assim (melhor que fictício)
         const it = cards.splice(at, 1)[0];
         if (k === "p") t.p.push(it);
         else t[k] = it;
@@ -550,8 +551,8 @@ function fill(r) { // quem não fechou o time recebe as sobras
     });
     const roles = ["RUSHER", "RIFLER", "SNIPER", "RUSHER", "BOMBER"];
     while (t.p.length < 5) t.p.push(fictional("p", t.p.length + 1, roles[t.p.length]));
-    if (!t.c) t.c = fictional("c", 6, "COACH");
-    if (!t.a) t.a = fictional("a", 7, "ANALISTA");
+    if (!t.c && r.cfg.mode !== "br") t.c = fictional("c", 6, "COACH"); // no BR coach/analista não são obrigatórios: se o tema não tem carta, a vaga fica vazia
+    if (!t.a && r.cfg.mode !== "br") t.a = fictional("a", 7, "ANALISTA");
     if (t.iglReq && !t.p.some(p => p.igl)) { const f = t.p.findLast(p => p.fictional); if (f) f.igl = 1; } // faltou IGL: o fictício vira IGL
     if (!t.arr) t.p.sort((a, b) => er(t, b) - er(t, a));
     const ig = t.p.findIndex(p => p.igl); if (t.iglReq && ig >= 4) [t.p[3], t.p[ig]] = [t.p[ig], t.p[3]]; // o IGL sempre joga
