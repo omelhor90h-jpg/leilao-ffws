@@ -81,10 +81,10 @@
 .ms-mark.hot{opacity:1;box-shadow:0 0 0 3px rgba(45,212,191,.42),0 0 12px #2dd4bf}
 .ms-loot{font-size:12px;line-height:1;pointer-events:none;z-index:2}
 .ms-p{display:flex;flex-direction:column;align-items:center;gap:1px;pointer-events:none;z-index:3;contain:layout style}
-.ms-p .ball{width:22px;height:22px;border-radius:50%;border:2px solid var(--c);background:#111;display:grid;place-items:center;overflow:hidden;position:relative}
+.ms-p .ball{width:30px;height:30px;border-radius:50%;border:2px solid var(--c);background:#111;display:grid;place-items:center;overflow:hidden;position:relative}
 .ms-p .ball img{width:100%;height:100%;object-fit:contain}.ms-p .ball .bd{font-size:7px}
-.ms-p .nick{font-size:8.5px;line-height:1.15;color:#fff;background:rgba(0,0,0,.72);padding:0 4px;border-radius:3px;white-space:nowrap;max-width:70px;overflow:hidden;text-overflow:ellipsis}
-.ms-p .hp{width:24px;height:3px;border-radius:2px;background:rgba(255,255,255,.2);overflow:hidden}
+.ms-p .nick{font-size:9.5px;line-height:1.15;color:#fff;background:rgba(0,0,0,.72);padding:0 4px;border-radius:3px;white-space:nowrap;max-width:80px;overflow:hidden;text-overflow:ellipsis}
+.ms-p .hp{width:30px;height:3px;border-radius:2px;background:rgba(255,255,255,.2);overflow:hidden}
 .ms-p .hp i{display:block;width:100%;height:100%;background:#4ade80;transform-origin:0 50%;will-change:transform}
 .ms-p.dead,.ms-p.down{opacity:0;visibility:hidden}
 #ftMapstream img[src$="/laff/logos/K9.png"],.ms-map-card img[src$="/laff/logos/K9.png"],.ms-teams img[src$="/laff/logos/K9.png"]{filter:brightness(0) invert(1)}
