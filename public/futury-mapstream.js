@@ -93,9 +93,16 @@
 .ms-drop.me .ball{box-shadow:0 0 0 3px #fbbf24,0 0 14px #fbbf24}
 .ms-drop.clash .ring{border:2px solid #f87171;background:rgba(248,113,113,.18)}
 .ms-ticker{position:absolute;top:8px;right:8px;display:flex;flex-direction:column;gap:4px;align-items:flex-end;max-width:72%;z-index:3;pointer-events:none}
-.ms-ticker div{font-size:11px;color:#fff;background:rgba(0,0,0,.66);padding:3px 8px;border-radius:6px;border:1px solid rgba(255,255,255,.15)}
-.ms-ticker .call{border-color:#f87171;color:#fecaca;font-weight:800}.ms-ticker .rev{border-color:#4ade80;color:#bbf7d0}
-.ms-ticker .mine{font-weight:800;color:#fff;background:linear-gradient(90deg,rgba(250,204,21,.35),rgba(0,0,0,.72));border:1px solid #facc15;box-shadow:0 0 10px rgba(250,204,21,.45);border-left-width:4px}.ms-ticker .mine.lost{background:linear-gradient(90deg,rgba(239,68,68,.4),rgba(0,0,0,.72));border-color:#ef4444;box-shadow:0 0 10px rgba(239,68,68,.45)}
+.ms-ticker .kf{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:800;color:#fff;background:linear-gradient(90deg,rgba(6,8,16,.55),rgba(6,8,16,.85));padding:3px 9px 3px 7px;border-radius:7px;border:1px solid rgba(255,255,255,.12);border-left:3px solid rgba(255,255,255,.25);white-space:nowrap;max-width:100%;overflow:hidden}
+.ms-ticker .kf:first-child{animation:msKf .35s ease-out both}.ms-ticker .kf:nth-child(2){opacity:.9}.ms-ticker .kf:nth-child(3){opacity:.78}.ms-ticker .kf:nth-child(4){opacity:.66}
+@keyframes msKf{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+.ms-ticker .kf b{color:var(--tc,#fff);text-shadow:0 1px 2px #000;overflow:hidden;text-overflow:ellipsis;max-width:110px}.ms-ticker .kf small{font-size:10px;font-weight:600;color:rgba(255,255,255,.72)}
+.ms-ticker .kf .lg{width:15px;height:15px;flex:none;display:inline-grid;place-items:center}.ms-ticker .kf .lg img{width:100%;height:100%;object-fit:contain}.ms-ticker .kf .ic{font-size:12px;line-height:1}
+.ms-ticker .kf .wp{font-size:9px;font-weight:800;letter-spacing:.03em;color:#e2e8f0;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:4px;padding:1px 5px}
+.ms-ticker .kf.call{border-left-color:#f87171}.ms-ticker .kf.rev{border-left-color:#4ade80}.ms-ticker .kf.out{border-left-color:#94a3b8}
+.ms-ticker .kf .tag{font-style:normal;font-size:8px;font-weight:900;letter-spacing:.06em;padding:1px 4px;border-radius:3px;background:#facc15;color:#1a1300}
+.ms-ticker .kf.mine{background:linear-gradient(90deg,rgba(250,204,21,.38),rgba(6,8,16,.88) 70%);border-color:rgba(250,204,21,.7);border-left:4px solid #facc15;box-shadow:0 0 12px rgba(250,204,21,.35)}
+.ms-ticker .kf.mine.lost{background:linear-gradient(90deg,rgba(239,68,68,.42),rgba(6,8,16,.88) 70%);border-color:rgba(239,68,68,.7);border-left-color:#ef4444;box-shadow:0 0 12px rgba(239,68,68,.35)}.ms-ticker .kf.mine.lost .tag{background:#ef4444;color:#fff}
 .ms-p.revived .ball{animation:msRev 1.2s ease}@keyframes msRev{0%{box-shadow:0 0 0 0 #4ade80}60%{box-shadow:0 0 0 10px rgba(74,222,128,0)}}
 .ms-banner{position:absolute;left:8px;right:8px;bottom:8px;z-index:3;font-size:12px;font-weight:700;color:#fff;background:rgba(0,0,0,.7);padding:6px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.15);pointer-events:none}
 .ms-banner.win{left:50%;top:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 30px 14px;border-radius:16px;background:radial-gradient(circle at 50% 30%,rgba(60,40,0,.92),rgba(0,0,0,.88));border:2px solid #fbbf24;box-shadow:0 0 30px rgba(251,191,36,.55);text-align:center;animation:msBooyah .6s cubic-bezier(.2,1.6,.4,1) both}
@@ -702,16 +709,20 @@
     view.svg.innerHTML = shots.join("");
 
     // ticker no mapa
-    const recent = [], me = s.me >= 0 && !s.spectator ? s.me : null, mine = (good, bad, base = "") => { const c = [base, good ? "mine" : bad ? "mine lost" : ""].filter(Boolean).join(" "); return c ? ` class="${c}"` : ""; }; // destaque do seu time: dourado quando é bom, vermelho quando você perde alguém
+    const recent = [], me = s.me >= 0 && !s.spectator ? s.me : null;
+    // killfeed: logo + nome na cor do time, arma no meio; seu time em destaque (dourado quando é bom, vermelho quando você perde alguém)
+    const tl = id => `<span class="lg">${logo(teams[id])}</span>`, who = (n, id) => `<b style="--tc:${color(id)}">${esc(n)}</b>`;
+    const row = (html, good, bad, base = "") => recent.push(`<div class="kf${base ? " " + base : ""}${good ? " mine" : bad ? " mine lost" : ""}">${good ? '<i class="tag">' + esc(t_("SEU TIME")) + "</i>" : bad ? '<i class="tag">' + esc(t_("SEU TIME")) + "</i>" : ""}${html}</div>`);
+    const isMe = id => me != null && id === me;
     for (let i = due - 1; i >= 0 && recent.length < 4; i--) {
       const e = live.ev[i];
-      if (e.t === "k") recent.push(`<div${mine(me != null && e.kt === me, me != null && e.vt === me)}>🔫 ${esc(e.kp)} → ${esc(e.vp)}${e.weapon ? ` <small style="opacity:.75;font-weight:600">· ${esc(e.weapon)}</small>` : ""}</div>`);
-      else if (e.t === "z") recent.push(`<div${mine(false, me != null && e.vt === me)}>🌀 ${esc(e.vp)} ${esc(t_("caiu para a safe"))}</div>`);
-      else if (e.t === "call") recent.push(`<div class="call">⚔️ ${esc(t_("Quebra de call"))}: ${e.teams.map(id => esc(teams[id]?.name)).join(" x ")}</div>`);
-      else if (e.t === "hs") recent.push(`<div${mine(me != null && e.team === me, false, "rev")}>💚 ${esc(teams[e.team]?.name)} ${esc(t_("foi para o coração"))}</div>`);
-      else if (e.t === "hr") recent.push(`<div${mine(me != null && e.team === me, false, "rev")}>💚 ${esc(teams[e.team]?.name)} ${esc(t_("levantou todos no coração"))} (${(e.players || []).length})</div>`);
-      else if (e.t === "revive") recent.push(`<div${mine(me != null && e.team === me, false, "rev")}>🛒 ${esc(e.helper)} ${esc(t_("reviveu"))} ${esc(e.player)} ${esc(t_("na loja"))}</div>`);
-      else if (e.t === "out") recent.push(`<div${mine(false, me != null && e.team === me)}>💀 ${esc(teams[e.team]?.name)} · #${e.place}</div>`);
+      if (e.t === "k") row(`${tl(e.kt)}${who(e.kp, e.kt)}<span class="wp">${e.weapon ? esc(e.weapon) : "🔫"}</span>${who(e.vp, e.vt)}${tl(e.vt)}`, isMe(e.kt), isMe(e.vt));
+      else if (e.t === "z") row(`<span class="ic">🌀</span>${tl(e.vt)}${who(e.vp, e.vt)}<small>${esc(t_("caiu para a safe"))}</small>`, false, isMe(e.vt));
+      else if (e.t === "call") row(`<span class="ic">⚔️</span><small>${esc(t_("Quebra de call"))}</small>${e.teams.map(id => tl(id) + who(teams[id]?.name || "", id)).join('<small>x</small>')}`, false, false, "call");
+      else if (e.t === "hs") row(`<span class="ic">💚</span>${tl(e.team)}${who(teams[e.team]?.name || "", e.team)}<small>${esc(t_("foi para o coração"))}</small>`, isMe(e.team), false, "rev");
+      else if (e.t === "hr") row(`<span class="ic">💚</span>${tl(e.team)}${who(teams[e.team]?.name || "", e.team)}<small>${esc(t_("levantou todos no coração"))} (${(e.players || []).length})</small>`, isMe(e.team), false, "rev");
+      else if (e.t === "revive") row(`<span class="ic">🛒</span>${tl(e.team)}${who(e.helper, e.team)}<small>${esc(t_("reviveu"))}</small>${who(e.player, e.team)}<small>${esc(t_("na loja"))}</small>`, isMe(e.team), false, "rev");
+      else if (e.t === "out") row(`<span class="ic">💀</span>${tl(e.team)}${who(teams[e.team]?.name || "", e.team)}<small>#${e.place}</small>`, false, isMe(e.team), "out");
     }
     setHTML(view.ticker, "ticker", recent.join(""));
     // aviso de eliminação: fica uns 2s na tela depois que o time cai
