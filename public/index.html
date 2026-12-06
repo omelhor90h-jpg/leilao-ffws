@@ -1704,8 +1704,7 @@ function sobras(){
   ${choice("auction","Multileilão","Nova rodada de lances com as sobras e os jogadores que não entraram no leilão. Sem trocas depois.")}
   ${choice("trade","Trocas","Complete os elencos automaticamente e libere as propostas entre equipes.")}
   </div><div class="vote-info small"><span>${ui("{0} de {1} técnicos votaram",p.auction+p.trade,p.total)}</span><span id="voteClock"></span></div></section>
-  <div class="post-grid"><section class="panel roster-card"><h2>${ui("Vagas por equipe")}</h2>${s.teams.filter(t=>t.n<7).map(t=>`<div class="tm ${t.id===s.me?"me":""}"><span class="tl">${lg(t.logo)}</span>${t.name}${roomBadges(t)}<small class="small">${t.n}/7</small><span>${t.budget==null?"—":"R$ "+t.budget}${perSlot(t)}</span></div>`).join("")}</section>
-  <section class="panel roster-card"><h2>${ui("Cartas restantes")} (${s.left.length})</h2>${s.poolCount?`<p class="small">${ui("+ {0} jogadores que não entraram no leilão voltam no Multileilão.",s.poolCount)}</p>`:""}<div class="grid">${s.left.map(card).join("")}</div></section></div></div>`;
+  <div class="post-grid" style="grid-template-columns:minmax(0,1fr)"><section class="panel roster-card"><h2>${ui("Vagas por equipe")}</h2>${s.teams.filter(t=>t.n<7).map(t=>`<div class="tm ${t.id===s.me?"me":""}"><span class="tl">${lg(t.logo)}</span>${t.name}${roomBadges(t)}<small class="small">${t.n}/7</small><span>${t.budget==null?"—":"R$ "+t.budget}${perSlot(t)}</span></div>`).join("")}</section></div></div>`;
   updatePollClock();
   $$("[data-vote]").forEach(button=>button.onclick=()=>socket.emit("postAuctionVote",button.dataset.vote));
 }
