@@ -1312,6 +1312,7 @@ function zoneFor(c) {
     const d = 70 + Math.random() * 16, r = d / 2, x = 8 + Math.random() * 84, y = 8 + Math.random() * 84;
     const sx = r + Math.random() * (100 - d), sy = r + Math.random() * (100 - d);
     if (k < 400 && isDead(map, { x, y })) continue; // a última safe fecha no chão, nunca na água
+    if (k < 300 && (c.zoneHist?.[map] || []).some(([hx, hy], i, l) => Math.hypot(x - hx, y - hy) < (i === l.length - 1 ? 30 : 20))) continue; // não repete o lugar das últimas safes desse mapa
     if (Math.hypot(x - sx, y - sy) > r - 6) continue;
     let mx = x, my = y; // safe 7 (móvel): anda de 3 a 5 do fim da safe 6 (perto: a safe tem 6 de diâmetro), para um lugar de chão dentro do mapa
     for (let j = 0; j < 60; j++) { const a = Math.random() * 2 * Math.PI, dd = 3 + Math.random() * 2, px = x + Math.cos(a) * dd, py = y + Math.sin(a) * dd; if (px < 6 || px > 94 || py < 6 || py > 94 || isDead(map, { x: px, y: py })) continue; mx = px; my = py; break; }
@@ -1450,6 +1451,7 @@ function queda(r, c, want = {}) {
   const map = mapFor(n), stores = STORES[map] || [], expected = Math.max(1, Math.round(r.teams.length * 4)); // ritmo da safe (lances por time): 4 fecha antes das brigas acabarem → ~7 times na safe 6 e ~5 na 7 (era 6.8, depois 5.4)
   const lootSpots = groundLootFor(c, map), lootTaken = new Set(), lootPicks = []; c.nextLoot = null;
   const drops = dropsFor(r, c), zone = zoneFor(c); c.nextZone = null;
+  { const h = (c.zoneHist ||= {}); h[map] = [...(h[map] || []), [zone.x, zone.y]].slice(-3); } // últimas 3 safes finais de cada mapa
   const rots = rotsFor(r, c, drops, zone, lootSpots);
   // Loja mais próxima de onde o time está agora (queda -> rotação -> safe).
   // Onde o time está agora: queda -> pontos da rotação -> safe, conforme a partida anda.
@@ -1580,6 +1582,14 @@ function queda(r, c, want = {}) {
   // senão o time junta (o mais rico paga primeiro). Devolve quem pagou quanto, para o mapa mostrar igual.
   function gain(team, n) { const who = [...team.up, ...team.down.map(d => d.player)].map(p => p.n); for (const k of who) team.pc[k] = (team.pc[k] || 0) + n; return who; }
   function upCoins(team) { return team.up.reduce((n, p) => n + (team.pc[p.n] || 0), 0); }
+  // para reviver vale a moeda do time todo (a mesma soma que aparece no painel), inclusive a de quem está caído
+  function teamCoins(team) { return upCoins(team) + team.down.reduce((n, d) => n + (team.pc[d.player.n] || 0), 0); }
+  function payTeam(team, cost, first) {
+    const paid = upCoins(team) >= cost ? pay(team, cost, first) : pay(team, upCoins(team), first);
+    let left = cost - paid.reduce((n, [, v]) => n + v, 0);
+    for (const { player: p } of team.down) { if (left <= 0) break; const v = Math.min(team.pc[p.n] || 0, left); if (!v) continue; team.pc[p.n] -= v; left -= v; paid.push([p.n, v]); }
+    return paid;
+  }
   function pay(team, cost, first) {
     const has = p => team.pc[p.n] || 0, up = team.up.slice().sort((a, b) => has(b) - has(a));
     const solo = first && has(first) >= cost ? first : up.find(p => has(p) >= cost);
@@ -1773,7 +1783,7 @@ function queda(r, c, want = {}) {
   function geraZap() {
     for (const area of geraLive.slice()) {
       for (const x of alive.slice()) {
-        if (x === area.team || !x.up.length || alive.length < 2 || !alive.includes(area.team)) continue;
+        if (x === area.team || !x.up.length || alive.length < 2) continue; // o raio continua mesmo se o time que jogou já morreu
         const p = posAt(x); if (Math.hypot(p.x - area.x, p.y - area.y) > GERA_R) continue;
         x.lastHit = ev.length;
         for (const pl of x.up.slice()) {
@@ -1783,7 +1793,7 @@ function queda(r, c, want = {}) {
           else x.hp.set(pl, hp);
         }
       }
-      if (ev.length - area.from >= GERA_LANCES || !alive.includes(area.team)) { area.row[1] = ev.length; geraLive.splice(geraLive.indexOf(area), 1); } // dura GERA_LANCES lances da tela (o mesmo relógio do mapa)
+      if (ev.length - area.from >= GERA_LANCES) { area.row[1] = ev.length; geraLive.splice(geraLive.indexOf(area), 1); } // dura GERA_LANCES lances da tela (o mesmo relógio do mapa)
     }
   }
   function liveOrders() {
@@ -1859,15 +1869,14 @@ function queda(r, c, want = {}) {
     if (alive.length < 2) break;
     hearts();
     const cost = reviveCost(), reviveOpen = () => zoneP() < 1.2; // loja salva até a safe 6 (na última, só loja dentro da safe)
-    const canSave = () => reviveOpen() ? alive.filter(x => !x.heart && upCoins(x) >= cost && x.down.length && x.up.length && (ev.length - (x.lastHit || -99) >= 2) && (ev.length - (x.lastRev || -99) >= 6)) : [];
+    const canSave = () => reviveOpen() ? alive.filter(x => !x.heart && teamCoins(x) >= cost && x.down.length && x.up.length && (ev.length - (x.lastHit || -99) >= 2) && (ev.length - (x.lastRev || -99) >= 6)) : [];
     const revive = (rescue, store) => {
       rescue.fledOnce = false;
       rescue.lastRev = ev.length;
+      const helper = R(rescue.up), paid = payTeam(rescue, cost, helper); // paga antes (a moeda do caído também vale)
       const { player } = rescue.down.pop();
-      const helper = R(rescue.up);
       rescue.hp.set(player, 200);
       (rescue.falling ||= []).push({ player, at: ev.length + REVIVE_FALL }); // cai do céu: só entra na briga quando pousa
-      const paid = pay(rescue, cost, helper);
       rescue.pc[player.n] = Math.floor((rescue.pc[player.n] || 0) / 2); // revivido volta com metade das moedas
       playerStats(c, rescue.t, helper).revives++;
       ev.push({ t: "revive", team: rescue.t.id, helper: helper.n, helperFictional: helper.fictional, player: player.n, playerFictional: player.fictional, store, cost, paid });
@@ -1875,9 +1884,9 @@ function queda(r, c, want = {}) {
     // colado na loja com moedas (antes da Safe 4 e fora de trocação): salva 1 jogador por visita com cooldown realista
     // colado na loja com moedas: salva na hora (um jogador por time por lance; cooldown curto entre um e outro)
     for (const x of reviveOpen() ? alive : []) {
-      if (x.heart || upCoins(x) < cost || !x.down.length || !x.up.length || ev.length - (x.lastRev || -99) < 2) continue;
+      if (x.heart || teamCoins(x) < cost || !x.down.length || !x.up.length || ev.length - (x.lastRev || -99) < 2) continue;
       const st = storeNear(x), at = posAt(x);
-      if (st && Math.hypot(st.x - at.x, st.y - at.y) <= STORE_CLOSE + 1.5 && Math.random() < STORE_CLOSE_REVIVE) revive(x, st);
+      if (st && Math.hypot(st.x - at.x, st.y - at.y) <= STORE_CLOSE + 3 && Math.random() < STORE_CLOSE_REVIVE) revive(x, st);
     }
     // Loja BR (spec atualizado, sem habilidades): compra Colete/Capacete, Upgrade de Arma ou Gel/Kit sem inflar ev.length / zoneP
     for (const team of alive) {
@@ -1915,7 +1924,7 @@ function queda(r, c, want = {}) {
       if (team.detour) {
         const dt = team.detour, d = Math.hypot(posAt(team).x - dt.x, posAt(team).y - dt.y);
         const dtInGas = gasHot && Math.hypot(dt.x - zcD.x, dt.y - zcD.y) > zrD * .98;
-        const keep = !dtInGas && ((dt.kind === "store" && team.down.length && upCoins(team) >= cost && d > 1.5)
+        const keep = !dtInGas && ((dt.kind === "store" && team.down.length && teamCoins(team) >= cost && d > 1.5)
           || (dt.kind === "heart" && team.down.length && !team.heart && zoneP() < HEART_END && d > 1.5)
           || (dt.kind === "barr" && upCoins(team) >= BARR_COST && d > 2));
         if (!keep || ev.length - dt.from > 6) {
@@ -1923,7 +1932,7 @@ function queda(r, c, want = {}) {
           team.detour = null;
         }
       }
-      if (!team.detour && !team.heart && team.down.length && upCoins(team) >= cost && coinPrio(team.t) !== "recursos") {
+      if (!team.detour && !team.heart && team.down.length && teamCoins(team) >= cost && coinPrio(team.t) !== "recursos") {
         const st = storeNear(team);
         const stDist = st ? Math.hypot(st.x - posAt(team).x, st.y - posAt(team).y) : Infinity;
         if (st && stDist > STORE_CLOSE && stDist <= 9.5 && (!gasHot || Math.hypot(st.x - zcD.x, st.y - zcD.y) <= zrD * .96)) {
@@ -1954,7 +1963,7 @@ function queda(r, c, want = {}) {
     // quem está sozinho pode fugir desta troca (não cai agora) e ganha chance maior de salvar na loja
     // Regra de colisão: quando duas equipes trombam (<= effForceRange), elas param e trocam tiro!
     // Única exceção: time com 1 ou 2 jogadores vivos indo salvar os caídos na loja (com moedas e loja próxima).
-    const goingToSave = x => !x.heart && x.up.length <= 2 && x.down.length > 0 && upCoins(x) >= cost && coinPrio(x.t) !== "recursos" && (x.detour?.kind === "store" || !!storeNear(x));
+    const goingToSave = x => !x.heart && x.up.length <= 2 && x.down.length > 0 && teamCoins(x) >= cost && coinPrio(x.t) !== "recursos" && (x.detour?.kind === "store" || !!storeNear(x));
     const fled = new Set(alive.filter(x => goingToSave(x) && Math.random() < (x.up.length === 1 ? .88 : .72)));
     for (const x of alive) x.colliding = false;
     const effForceRange = Math.min(7.5, Math.max(3.2, zoneR() * .95));
@@ -2283,7 +2292,7 @@ function runPlay(r) {
   c.liveMvp = new Map([...c.mvp].map(([k, v]) => [k, { ...v }]));
   const priorKills=new Map([...c.mvp].map(([id,p])=>[id,p.kills]));
   // guarda o que a queda muda, para poder refazer igual quando um técnico abre um barracão no meio
-  const snap = c.mode == "br" ? structuredClone({ T: c.T, mvp: c.mvp, win: c.win, S: c.S, nextZone: c.nextZone, nextLoot: c.nextLoot, drops: c.drops, rots: c.rots, ready: c.ready }) : null;
+  const snap = c.mode == "br" ? structuredClone({ T: c.T, mvp: c.mvp, win: c.win, S: c.S, nextZone: c.nextZone, zoneHist: c.zoneHist, nextLoot: c.nextLoot, drops: c.drops, rots: c.rots, ready: c.ready }) : null;
   const seed = Math.floor(Math.random() * 2 ** 31), want = { barr: {}, radio: {}, gera: {}, geraUse: {} };
   for (const [tid, on] of Object.entries(c.preRadio || {})) if (on) want.radio[tid] = [{ at: 1, pre: true }]; // rádio encomendado antes da queda
   c.preRadio = {};

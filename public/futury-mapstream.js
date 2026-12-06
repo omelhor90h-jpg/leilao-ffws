@@ -286,6 +286,12 @@
 
     view.map.addEventListener("click", onMapClick);
     view.map.addEventListener("mouseleave", () => { view.aimPt = null; });
+    aimNow = () => { // liga a mira já no ponto onde o mouse está (ou no centro do mapa)
+      geraAim = true; view.map.classList.add("pick"); view.map.style.cursor = "crosshair";
+      const box = view.map.getBoundingClientRect(), m = lastMouse, inside = m && m.x >= box.left && m.x <= box.right && m.y >= box.top && m.y <= box.bottom;
+      view.aimPt = inside ? { sx: (m.x - box.left) / box.width * 100, sy: (m.y - box.top) / box.height * 100 } : { sx: 50, sy: 50 };
+      liveMsg = { text: "Clique no mapa onde o raio vai cair.", until: Date.now() + 15000 };
+    };
     view.map.addEventListener("mousemove", e => {
       { const box = view.map.getBoundingClientRect(); view.aimPt = { sx: (e.clientX - box.left) / box.width * 100, sy: (e.clientY - box.top) / box.height * 100 }; }
       if (geraAim) view.map.style.cursor = "crosshair";
@@ -301,21 +307,25 @@
     const liveBtn = b => {
       if (!b || b.disabled || Date.now() - liveBusy < 350) return; liveBusy = Date.now();
       const k = b.dataset.live;
-      if (k === "geraUse") { geraAim = !geraAim; view.map.classList.toggle("pick", geraAim); view.map.style.cursor = geraAim ? "crosshair" : ""; liveMsg = geraAim ? { text: "Clique no mapa onde o raio vai cair.", until: Date.now() + 15000 } : null; return; }
+      if (k === "geraUse") { if (geraAim) { geraAim = false; view.map.classList.remove("pick"); view.map.style.cursor = ""; liveMsg = null; } else aimNow(); return; }
       const GERA_MSG = { gera: ["Gera Raio comprado! Use numa troca ou no fim da partida.", "Não deu para comprar: sem moedas ou os 5 já foram vendidos."], geraUse: ["Raio lançado!", "Nenhum inimigo perto ou já tem um raio no mapa."] };
       socket.emit("liveAct", k === "barr" ? { kind: "barr", i: +b.dataset.i } : { kind: GERA_MSG[k] ? k : "radio" }, ok => {
+        if (k === "gera" && ok) { aimNow(); liveMsg = { text: "Gera Raio comprado! Clique no mapa onde o raio vai cair.", until: Date.now() + 15000 }; return; } // comprou: já abre a mira
         liveMsg = { text: GERA_MSG[k] ? GERA_MSG[k][ok ? 0 : 1] : ok ? (k === "barr" ? "Barracão aberto!" : "Rádio comprado: a próxima safe aparece em amarelo.") : (k === "barr" ? "Não deu para abrir: longe, sem moedas ou outro time chegou antes." : "Não deu para comprar o rádio."), until: Date.now() + 3500 };
       });
     };
     view.help.addEventListener("pointerdown", e => { if (e.button === 0) liveBtn(e.target.closest("[data-live]")); });
     view.help.addEventListener("click", e => { if (e.detail === 0) liveBtn(e.target.closest("[data-live]")); }); // teclado (Enter/Espaço)
     // atalhos: G = Gera Raio (compra; se já tem, liga/desliga a mira), R = rádio
-    document.addEventListener("keydown", e => {
+    // o mapa é remontado a cada troca de tela: um ouvinte só no documento (antes cada remontagem somava outro e o G ligava e desligava a mira na mesma hora)
+    onKey = e => {
       if (e.ctrlKey || e.metaKey || e.altKey || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName) || e.target.isContentEditable || view.help.hidden) return;
-      const k = e.key.toLowerCase();
+      const k = e.code === "KeyG" ? "g" : e.code === "KeyR" ? "r" : (e.key || "").toLowerCase();
+      if (k === "g" && geraAim) { e.preventDefault(); geraAim = false; view.map.classList.remove("pick"); view.map.style.cursor = ""; liveMsg = null; return; } // G de novo cancela a mira
       const b = k === "g" ? view.help.querySelector('[data-live="geraUse"]:not([disabled]), [data-live="gera"]:not([disabled])') : k === "r" ? view.help.querySelector('[data-live="radio"]:not([disabled])') : null;
-      if (b) { e.preventDefault(); liveBtn(b); }
-    });
+      if (b) { e.preventDefault(); liveBusy = 0; liveBtn(b); }
+    };
+    if (!keyBound) { keyBound = true; document.addEventListener("keydown", e => onKey?.(e)); document.addEventListener("pointermove", e => { lastMouse = { x: e.clientX, y: e.clientY }; }, { passive: true }); }
     view.help.addEventListener("click", e => {
       const b = e.target.closest("[data-pick]"); if (!b || b.disabled) return;
       const s = state(); if (!s) return;
@@ -356,7 +366,7 @@
   function canPick(s) {
     return !!(s && s.st === "champ" && s.ch?.mode === "br" && s.ch.pick && !s.ch.live && !s.spectator && s.me >= 0 && (!s.ch.ids || s.ch.ids.includes(s.me)));
   }
-  let pickMode = "drop", pickLeft = null, pickT0 = 0, geraAim = false;
+  let pickMode = "drop", pickLeft = null, pickT0 = 0, geraAim = false, lastMouse = null, aimNow = () => {}, onKey = null, keyBound = false;
   function pickRemaining(c) {
     if (!c.pick) { pickLeft = null; return 0; }
     if (c.pick.left !== pickLeft) { pickLeft = c.pick.left; pickT0 = Date.now(); }
