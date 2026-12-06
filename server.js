@@ -346,7 +346,7 @@ const emitPickUpdate = (r, exceptM) => {
 const emitLivePatch = (r, exceptM) => {
   const c = r.ch; if (!c?.live) return;
   const l = c.live;
-  const patch = { n: l.n, ev: l.ev, w: l.w, ms: l.ms, lootUps: l.lootUps, pickups: l.pickups, lootPicks: l.lootPicks, barrPicks: l.barrPicks, holds: l.holds, engPairs: l.engPairs, detours: l.detours, radioPicks: l.radioPicks, rotCuts: l.rotCuts };
+  const patch = { n: l.n, ev: l.ev, w: l.w, ms: l.ms, lootUps: l.lootUps, pickups: l.pickups, lootPicks: l.lootPicks, barrPicks: l.barrPicks, holds: l.holds, engPairs: l.engPairs, detours: l.detours, radioPicks: l.radioPicks, geraPicks: l.geraPicks, geraAreas: l.geraAreas, rotCuts: l.rotCuts };
   for (const m of r.members) {
     if (m === exceptM) continue;
     const socket = io.sockets.sockets.get(m.sid);
@@ -806,7 +806,7 @@ const W_BAG_PRIMARY_COMMON = ["M4A1", "AK", "SCAR", "XM8", "AN94", "FAMAS", "AUG
 const W_BAG_PRIMARY_HIGH = ["M7", "Woodpecker", "AC80", "Kar98k", "VSK94", "SVD", "M24", "Arma de Escudo", "Groza", "M249", "Harpia", "AWM", "M82B"];
 const W_BAG_CLOSE_COMMON = ["MP5", "UMP", "P90", "Thompson", "Vector", "MAC10", "MiniUZI", "Bisão", "MP40", "M1014", "SPAS12", "DESERT EAGLE", "M1917"];
 const W_BAG_CLOSE_HIGH = ["Skorp", "M590", "MAG-7", "Trogon", "M1887", "Carga Extra"];
-const W_BAG_THROW = ["Granada", "Bomba Congelante", "Granada Dragão", "Gera Raio", "M79", "RGS50"];
+const W_BAG_THROW = ["Granada", "Bomba Congelante", "Granada Dragão", "M79", "RGS50"]; // sem Gera Raio: ele só sai na loja (GERA_*)
 function rollBagWeapons() {
   const prim = Math.random() < 0.48 ? R(W_BAG_PRIMARY_HIGH) : R(W_BAG_PRIMARY_COMMON);
   const close = Math.random() < 0.45 ? R(W_BAG_CLOSE_HIGH) : R(W_BAG_CLOSE_COMMON);
@@ -986,7 +986,7 @@ function upgradePlayerWeapon(p, l, theme, source = "bag") {
     const prev = l[bestSlot];
     l[bestSlot] = bestW;
     l.tier = 3;
-    if (!l.th || Math.random() < 0.7) l.th = R(["Granada", "Granada Dragão", "Bomba Congelante", "M79", "Gera Raio"]);
+    if (!l.th || Math.random() < 0.7) l.th = R(["Granada", "Granada Dragão", "Bomba Congelante", "M79"]);
     return { slot: bestSlot, from: prev, to: bestW, tier: l.tier };
   }
   const candPool = source === "store"
@@ -1240,6 +1240,9 @@ const clampPct = v => Math.min(95, Math.max(5, +v));
 const SANDBOX_MODE = process.env.FFWS_SANDBOX === "1";
 const PICK_MS = SANDBOX_MODE ? 120000 : 30000; // tempo para escolher queda e rotação antes de cada queda (2 min no sandbox)
 const MAX_ROT = 10;     // pontos de rotação por time
+// Gera Raio: item da loja, 7 moedas, 1 por time; em cada queda só os 5 primeiros times que comprarem levam. O time guarda e joga numa troca
+// ou no fim da partida: abre uma área (GERA_R, % do mapa) que dá GERA_DMG de vida por lance em quem estiver dentro, por GERA_LANCES lances.
+const GERA = "Gera Raio", GERA_COST = 7, GERA_STOCK = 5, GERA_R = 3.2, GERA_DMG = 48, GERA_LANCES = 5, GERA_RANGE = 7;
 const RADIO_COST = 2, RADIO_BONUS = .2, RADIO_MAX = 2; // rádio: 2 moedas, mostra a safe depois da próxima e deixa o time 20% mais forte no tiro até o fim da queda (soma: 2 rádios = 40%); compra a qualquer momento, até 2 por queda
 function dropsFor(r, c) {
   const drops = {}, map = mapFor(c.si + 1), stores = STORES[map] || [], z = zoneFor(c), theme = r.cfg.theme;
@@ -1705,10 +1708,64 @@ function queda(r, c, want = {}) {
     }
   }
   // pedido do técnico no meio da queda (refeita a partir do clique): rádio
-  const radioPicks = [], doneReq = new Set();
+  const radioPicks = [], geraPicks = [], geraAreas = [], geraLive = [], doneReq = new Set();
+  // compra: fica com o jogador que mais ganha com ele (bomber primeiro)
+  function buyGera(team) {
+    if (geraPicks.length >= GERA_STOCK || geraPicks.some(x => x[1] === team.t.id) || !team.up.length || upCoins(team) < GERA_COST) return false;
+    const holder = team.up.slice().sort((a, b) => (roleOf(b) === "BOMBER") - (roleOf(a) === "BOMBER") || evaluateWeaponForPlayer(b, GERA, theme) - evaluateWeaponForPlayer(a, GERA, theme))[0];
+    team.gera = holder; geraPicks.push([ev.length, team.t.id, holder.n, pay(team, GERA_COST)]);
+    return true;
+  }
+  // joga o Gera Raio no inimigo mais perto (até maxD % do mapa); sem ninguém perto, o time continua com ele
+  function throwGera(team, maxD) {
+    if (!team.gera || !team.up.length) return false;
+    const at = posAt(team); let foe = null, fd = Infinity;
+    for (const x of alive) if (x !== team && x.up.length) { const p = posAt(x), d = Math.hypot(p.x - at.x, p.y - at.y); if (d < fd) { fd = d; foe = x; } }
+    if (!foe || fd > maxD) return false;
+    const p = posAt(foe), holder = team.up.includes(team.gera) ? team.gera : team.up[0], id = team.t.id;
+    const area = { team, holder, x: Math.round(p.x * 100) / 100, y: Math.round(p.y * 100) / 100, left: GERA_LANCES, from: ev.length };
+    team.gera = null; geraLive.push(area);
+    ev.push({ t: "raio", team: id, p: holder.n, pFictional: holder.fictional, on: foe.t.id });
+    area.row = [area.from, null, area.x, area.y, GERA_R, id, holder.n]; geraAreas.push(area.row);
+    return true;
+  }
+  // bots jogam sozinhos numa troca (trocando tiro agora) ou no fim da partida; no time do técnico, quem joga é ele (botão)
+  function geraThrow() {
+    const late = zoneP() >= .75 || alive.length <= 4;
+    for (const team of alive.slice()) {
+      if (!team.gera || team.t.sid) continue;
+      const id = team.t.id, fight = ev.length - (team.lastHit || -99) <= 2 || engPairs.some(e => e[1] >= ev.length - 1 && (e[2] === id || e[3] === id));
+      if (fight || late) throwGera(team, GERA_RANGE * (fight ? 1 : 1.4));
+    }
+  }
+  // área do raio: quem está dentro perde vida a cada lance; quem zera cai (o abate é de quem jogou)
+  function geraZap() {
+    for (const area of geraLive.slice()) {
+      for (const x of alive.slice()) {
+        if (x === area.team || !x.up.length || alive.length < 2 || !alive.includes(area.team)) continue;
+        const p = posAt(x); if (Math.hypot(p.x - area.x, p.y - area.y) > GERA_R) continue;
+        x.lastHit = ev.length;
+        for (const pl of x.up.slice()) {
+          if (!alive.includes(x) || alive.length < 2) break;
+          const dmg = Math.round(GERA_DMG * (1 - .06 * (x.armor || 0)) * (.85 + Math.random() * .3)), hp = (x.hp.get(pl) ?? 200) - dmg;
+          if (hp <= 0) { x.hp.set(pl, 0); knock(x, area.team, 0, 0, pl, area.holder, GERA, dmg, dmg); }
+          else x.hp.set(pl, hp);
+        }
+      }
+      if (--area.left <= 0 || !alive.includes(area.team)) { area.row[1] = ev.length; geraLive.splice(geraLive.indexOf(area), 1); }
+    }
+  }
   function liveOrders() {
     for (const team of alive) {
       const id = team.t.id;
+      (want.gera?.[id] || []).forEach(({ at }, j) => {
+        if (at > ev.length || doneReq.has("g" + id + ":" + j)) return; doneReq.add("g" + id + ":" + j);
+        buyGera(team);
+      });
+      (want.geraUse?.[id] || []).forEach(({ at }, j) => {
+        if (at > ev.length || doneReq.has("u" + id + ":" + j)) return; doneReq.add("u" + id + ":" + j);
+        throwGera(team, GERA_RANGE * 1.4);
+      });
       (want.radio?.[id] || []).forEach(({ at, ph }, j) => {
         if (at > ev.length || doneReq.has("a" + id + ":" + j)) return; doneReq.add("a" + id + ":" + j);
         if (!team.up.length || upCoins(team) < RADIO_COST || radioPicks.filter(x => x[1] === id).length >= RADIO_MAX) return;
@@ -1756,6 +1813,8 @@ function queda(r, c, want = {}) {
     for (const team of alive) { collect(team); lootBarracks(team); lootGrow(team); }
     safeDamage();
     if (alive.length < 2) break;
+    geraThrow(); geraZap();
+    if (alive.length < 2) break;
     hearts();
     const cost = reviveCost(), reviveOpen = () => zoneP() < .6;
     const canSave = () => reviveOpen() ? alive.filter(x => !x.heart && upCoins(x) >= cost && x.down.length && x.up.length && (ev.length - (x.lastHit || -99) >= 2) && (ev.length - (x.lastRev || -99) >= 6)) : [];
@@ -1787,6 +1846,7 @@ function queda(r, c, want = {}) {
       const prio = coinPrio(team.t);
       const reserve = prio === "salvar" ? REVIVE_COST_LATE : prio === "recursos" ? 0 : 4;
       const coinsAvail = upCoins(team) - reserve;
+      if (!team.t.sid && coinsAvail >= GERA_COST && buyGera(team)) { team.lastShop = ev.length; continue; } // bot compra o Gera Raio se ainda tiver no estoque
       if (coinsAvail >= SHOP_ARMOR_COST && (team.armor < 3 || team.helmet < 3)) {
         pay(team, SHOP_ARMOR_COST);
         team.armor = Math.min(3, (team.armor || 0) + 1);
@@ -1986,7 +2046,7 @@ function queda(r, c, want = {}) {
     return { id, rank, placement, kills: kills[id], revives: ev.filter(e => e.t === "revive" && e.team === id).length, points: placement + kills[id] };
   }).sort((a, b) => a.rank - b.rank);
   ev.forEach(e => { if (e.t === "out") e.kills = kills[e.team]; }); // abate ainda conta depois de sair (quando o time derrubado é eliminado)
-  return { ev, stats, map, exp: expected, drops, rots, zone, stores, loot, lootUps, initWeapons, ground: lootSpots, lootWeaponStats: lootWeaponStatsFor(lootSpots, theme), lootPicks, coins: coinSpots, pickups, barr: barrSpots, barrPicks, hearts: heartSpots, holds, engPairs, detours, radioPicks, rotCuts };
+  return { ev, stats, map, exp: expected, drops, rots, zone, stores, loot, lootUps, initWeapons, ground: lootSpots, lootWeaponStats: lootWeaponStatsFor(lootSpots, theme), lootPicks, coins: coinSpots, pickups, barr: barrSpots, barrPicks, hearts: heartSpots, holds, engPairs, detours, radioPicks, geraPicks, geraAreas: geraAreas.map(a => [a[0], a[1] ?? ev.length, ...a.slice(2)]), rotCuts };
 }
 function champion(r) { const c = r.ch; if (c.mode == "br") return c.win ?? brRank(c)[0]; const l = c.S[c.S.length - 1].gs; return c.fmt == "liga" ? rank(c, c.gr[0])[0] : c.W[l[l.length - 1].id]; }
 function roundHighlights(events) {
@@ -2149,7 +2209,7 @@ function runPlay(r) {
   const priorKills=new Map([...c.mvp].map(([id,p])=>[id,p.kills]));
   // guarda o que a queda muda, para poder refazer igual quando um técnico abre um barracão no meio
   const snap = c.mode == "br" ? structuredClone({ T: c.T, mvp: c.mvp, win: c.win, S: c.S, nextZone: c.nextZone, nextLoot: c.nextLoot, drops: c.drops, rots: c.rots, ready: c.ready }) : null;
-  const seed = Math.floor(Math.random() * 2 ** 31), want = { barr: {}, radio: {} };
+  const seed = Math.floor(Math.random() * 2 ** 31), want = { barr: {}, radio: {}, gera: {}, geraUse: {} };
   const s = c.S[c.si], br = c.mode == "br";
   const lineup = br ? r.teams.map(t => t.p.slice()) : null; // escalação desta queda: trocar jogador no meio dela só vale na próxima
   let result = br ? quedaSeeded(r, c, seed, want) : { ev: [] };
@@ -2167,7 +2227,7 @@ function runPlay(r) {
   });
   if (!br) { ev.forEach(e => e.at ??= 0); ev.sort((x, y) => x.at - y.at); }
   const ms = br ? brMs(c) : 650; // mapa: 4x ou 6x no relógio da partida (o anfitrião escolhe)
-  c.live={n:s.n,ids:br?stageIds(c,s):null,map:result.map,exp:result.exp,drops:result.drops,rots:result.rots,zone:result.zone,stores:result.stores,loot:result.loot,lootUps:result.lootUps,initWeapons:result.initWeapons,coins:result.coins,pickups:result.pickups,ground:result.ground,lootWeaponStats:result.lootWeaponStats,lootPicks:result.lootPicks,barr:result.barr,barrPicks:result.barrPicks,hearts:result.hearts,holds:result.holds,engPairs:result.engPairs,detours:result.detours,rotCuts:result.rotCuts,radioPicks:result.radioPicks,cs:br?undefined:cs,roundMs:CS_ROUND_MS,gapMs:CS_GAP_MS,ev,ms,w:br?slowW(ev):undefined,start:Date.now()}; push(r);
+  c.live={n:s.n,ids:br?stageIds(c,s):null,map:result.map,exp:result.exp,drops:result.drops,rots:result.rots,zone:result.zone,stores:result.stores,loot:result.loot,lootUps:result.lootUps,initWeapons:result.initWeapons,coins:result.coins,pickups:result.pickups,ground:result.ground,lootWeaponStats:result.lootWeaponStats,lootPicks:result.lootPicks,barr:result.barr,barrPicks:result.barrPicks,hearts:result.hearts,holds:result.holds,engPairs:result.engPairs,detours:result.detours,rotCuts:result.rotCuts,radioPicks:result.radioPicks,geraPicks:result.geraPicks,geraAreas:result.geraAreas,cs:br?undefined:cs,roundMs:CS_ROUND_MS,gapMs:CS_GAP_MS,ev,ms,w:br?slowW(ev):undefined,start:Date.now()}; push(r);
   io.to(r.code).emit("feed", { n: s.n, ev, ms });
   const finish = () => {
     if (!rooms[r.code] || r.ch != c) return;
@@ -2191,14 +2251,24 @@ function runPlay(r) {
     if (kind === "radio") {
       if ((live.radioPicks || []).filter(x => x[1] === tid).length >= RADIO_MAX || (want.radio[tid] || []).some(a => a.at >= at)) return false; // até 2 rádios por queda
       (want.radio[tid] ||= []).push({ at, ph });
+    } else if (kind === "gera") {
+      const n = (live.geraPicks || []).filter(x => x[0] < at).length;
+      if (n >= GERA_STOCK || (live.geraPicks || []).some(x => x[1] === tid && x[0] < at) || (want.gera[tid] || []).length) return false; // 1 por time, 5 por queda
+      (want.gera[tid] ||= []).push({ at });
+    } else if (kind === "geraUse") {
+      const has = (live.geraPicks || []).some(x => x[1] === tid && x[0] < at), used = live.ev.some((e, k) => k < at && e.t === "raio" && e.team === tid);
+      if (!has || used || (want.geraUse[tid] || []).some(a => a.at >= at)) return false;
+      (want.geraUse[tid] ||= []).push({ at });
     } else return false;
     Object.assign(c, structuredClone(snap));
     const now = r.teams.map(t => t.p); r.teams.forEach((t, i) => { t.p = lineup[i] || t.p; });
     try { result = quedaSeeded(r, c, seed, want); } finally { r.teams.forEach((t, i) => { t.p = now[i]; }); }
-    Object.assign(live, { ev: result.ev, w: slowW(result.ev), lootUps: result.lootUps, pickups: result.pickups, lootPicks: result.lootPicks, barrPicks: result.barrPicks, holds: result.holds, engPairs: result.engPairs, detours: result.detours, radioPicks: result.radioPicks, rotCuts: result.rotCuts });
+    Object.assign(live, { ev: result.ev, w: slowW(result.ev), lootUps: result.lootUps, pickups: result.pickups, lootPicks: result.lootPicks, barrPicks: result.barrPicks, holds: result.holds, engPairs: result.engPairs, detours: result.detours, radioPicks: result.radioPicks, geraPicks: result.geraPicks, geraAreas: result.geraAreas, rotCuts: result.rotCuts });
     clearTimeout(c.liveTimer); c.liveTimer = setTimeout(finish, Math.max(0, liveUnits(live) * live.ms + 3000 - (Date.now() - live.start)));
     if (kind === "barr") return result.barrPicks.some(([k, t, j]) => t === tid && j === o && k >= at);
     if (kind === "radio") return result.radioPicks.some(([k, t]) => t === tid && k >= at);
+    if (kind === "gera") { const ok = result.geraPicks.some(([k, t]) => t === tid && k >= at); if (!ok) delete want.gera[tid]; return ok; }
+    if (kind === "geraUse") { const ok = result.ev.some((e, k) => k >= at && e.t === "raio" && e.team === tid); if (!ok) want.geraUse[tid].pop(); return ok; }
     return true;
   } : null;
 }
@@ -2678,7 +2748,7 @@ io.on("connection", s => {
     if (r.st !== "champ" || c?.mode !== "br" || !c.live || !c.liveAct || m.spectator || !(m.tid >= 0)) return;
     let o = null;
     if (a.kind === "barr") { if (!Number.isInteger(a.i) || !c.live.barr?.[a.i]) return; o = a.i; }
-    else if (a.kind !== "radio") return;
+    else if (!["radio", "gera", "geraUse"].includes(a.kind)) return;
     const ok = c.liveAct(m.tid, a.kind, o);
     if (typeof ack === "function") ack(ok);
     if (ok || a.kind === "barr") { pushSelf(r, m); emitLivePatch(r, m); }
