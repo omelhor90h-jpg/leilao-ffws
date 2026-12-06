@@ -316,7 +316,7 @@ button.go:hover:not(:disabled){filter:brightness(1.06);transform:translateY(-1px
  .br-dock .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
  .feed{max-height:200px;font-size:.82rem}
 }
-td .room-badges{flex-wrap:nowrap;gap:3px;margin-inline-start:6px;vertical-align:middle}td .room-chip{font-size:.6rem;padding:0 6px;line-height:1.5;box-shadow:none}td .room-chip.team{font-size:0;gap:0;padding:1px 3px}td .room-chip img{height:14px;width:auto}td .room-badges .ft-special-badge{font-size:.6rem;padding:0 6px}
+:is(td,.tm) .room-badges{flex-wrap:nowrap;flex:none;gap:3px;margin-inline-start:6px;vertical-align:middle}:is(td,.tm) .room-chip{font-size:.6rem;padding:0 6px;line-height:1.5;box-shadow:none}:is(td,.tm) .room-chip.team{font-size:0;gap:0;padding:1px 3px}:is(td,.tm) .room-chip img{height:14px;width:auto}:is(td,.tm) .room-badges .ft-special-badge{font-size:.6rem;padding:0 6px}
 </style><style id="auc-fit">
 /* Leilão: a lista de técnicos usa a altura que sobra ao lado do lance e rola dentro (sem buraco embaixo do lance) */
 .auc-row>.stage{position:static}
