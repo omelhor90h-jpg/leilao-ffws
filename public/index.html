@@ -278,6 +278,7 @@ button.go:hover:not(:disabled){filter:brightness(1.06);transform:translateY(-1px
 .home-champ small{font-size:10px;color:var(--mut);line-height:1.1}
 .home-champ[aria-pressed="true"]{border-color:var(--y);background:linear-gradient(180deg,color-mix(in srgb,var(--y) 16%,transparent),rgba(255,255,255,.03));box-shadow:0 0 0 1px color-mix(in srgb,var(--y) 45%,transparent)}
 .home-champ[data-quick-theme="br"][aria-pressed="true"]{border-color:#22c55e;box-shadow:0 0 0 1px rgba(34,197,94,.45)}
+.home-grid>.rooms-card{align-self:stretch}
 .home-champ[data-quick-theme="laff"][aria-pressed="true"]{border-color:#f97316;box-shadow:0 0 0 1px rgba(249,115,22,.45)}.home-champ[data-quick-theme="latam"][aria-pressed="true"]{border-color:#38bdf8;box-shadow:0 0 0 1px rgba(56,189,248,.45)}.home-champ[data-quick-theme="legends"][aria-pressed="true"]{border-color:#f59e0b;box-shadow:0 0 0 1px rgba(245,158,11,.45)}
 .home-grid:has(.home-champ[data-quick-theme="br"][aria-pressed="true"]){--y:#22c55e;--yt:#4ade80}.home-grid:has(.home-champ[data-quick-theme="laff"][aria-pressed="true"]){--y:#f97316;--yt:#fb923c}.home-grid:has(.home-champ[data-quick-theme="latam"][aria-pressed="true"]){--y:#38bdf8;--yt:#7dd3fc}.home-grid:has(.home-champ[data-quick-theme="legends"][aria-pressed="true"]){--y:#f59e0b;--yt:#fbbf24}
 .home-cta-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -1359,13 +1360,13 @@ async function loadRecords(){const box=$("#rankRows"),request=++rankRequest;
    card("💥","Mais abates numa partida (time)",r.csTeamKills,r.csTeamKills?.v,"<b>"+esc(r.csTeamKills?.team)+"</b>",r.csTeamKills&&mapm(r.csTeamKills))]:[
    card("🎯","Mais abates numa queda (jogador)",r.playerKills,r.playerKills?.v,nm(r.playerKills),r.playerKills&&meta(r.playerKills)),
    card("💥","Mais abates numa queda (time)",r.teamKills,r.teamKills?.v,"<b>"+esc(r.teamKills?.team)+"</b>",r.teamKills&&meta(r.teamKills))];
-  box.innerHTML='<div class="rec-tabs" role="group">'+[["br","🗺️ "+ui("Mapa aberto")],["4v4","⚔️ 4v4"]].map(([k,l])=>'<button type="button" data-recmode="'+k+'" aria-pressed="'+(recMode===k)+'">'+l+'</button>').join("")+'</div><div class="rec-grid">'+modeCards.join("")+'</div><h4 class="rec-h">'+ui("Recordes gerais")+'</h4><div class="rec-grid">'+[
-   card("💰","Lance mais caro do leilão",r.topBid,"R$ "+r.topBid?.v,nm(r.topBid),r.topBid&&meta(r.topBid)),
-   card("🏆","Mais títulos (técnico)",r.coachTitles,r.coachTitles?.v,nm(r.coachTitles),""),
-   card("🔫","Mais abates na carreira (técnico)",r.coachKills,r.coachKills?.v,nm(r.coachKills),""),
-   card("🍗","Mais booyahs (técnico)",r.coachBooyahs,r.coachBooyahs?.v,nm(r.coachBooyahs),""),
-   card("⭐","Jogador com mais abates",r.playerTotal,r.playerTotal?.v,nm(r.playerTotal),r.playerTotal?th(r.playerTotal.theme):"")
-  ].join("")+'</div>';$$("[data-recmode]").forEach(b=>b.onclick=()=>{recMode=b.dataset.recmode;loadRecords()})}catch{if(request===rankRequest){const d=document.createElement("div");d.className="rank-empty";d.textContent=ui("Recordes indisponíveis.");box.replaceChildren(d)}}
+  box.innerHTML='<div class="rec-tabs" role="group">'+[["br","🗺️ "+ui("Mapa aberto")],["4v4","⚔️ 4v4"]].map(([k,l])=>'<button type="button" data-recmode="'+k+'" aria-pressed="'+(recMode===k)+'">'+l+'</button>').join("")+'</div><div class="rec-grid">'+modeCards.join("")+'</div><h4 class="rec-h">'+ui("Recordes gerais")+'</h4><div class="rec-grid">'+(g=>[
+   card("💰","Lance mais caro do leilão",g.topBid,"R$ "+g.topBid?.v,nm(g.topBid),g.topBid&&meta(g.topBid)),
+   card("🏆","Mais títulos (técnico)",g.coachTitles,g.coachTitles?.v,nm(g.coachTitles),""),
+   card("🔫","Mais abates na carreira (técnico)",g.coachKills,g.coachKills?.v,nm(g.coachKills),""),
+   card("🍗","Mais booyahs (técnico)",g.coachBooyahs,g.coachBooyahs?.v,nm(g.coachBooyahs),""),
+   card("⭐","Jogador com mais abates",g.playerTotal,g.playerTotal?.v,nm(g.playerTotal),g.playerTotal?th(g.playerTotal.theme):"")
+  ])(r.modes?.[recMode]||{}).join("")+'</div>';$$("[data-recmode]").forEach(b=>b.onclick=()=>{recMode=b.dataset.recmode;loadRecords()})}catch{if(request===rankRequest){const d=document.createElement("div");d.className="rank-empty";d.textContent=ui("Recordes indisponíveis.");box.replaceChildren(d)}}
 }
 $$("[data-rank]").forEach(button=>button.onclick=()=>{rankMode=button.dataset.rank;$$("[data-rank]").forEach(x=>x.setAttribute("aria-pressed",String(x===button)));loadRanking()});
 $$("[data-sort]").forEach(button=>button.onclick=()=>{rankKey=button.dataset.sort;$$("[data-sort]").forEach(x=>x.setAttribute("aria-pressed",String(x===button)));loadRanking()});
