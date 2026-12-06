@@ -252,7 +252,7 @@ function view(r, m) {
     };
     o.offers = r.offers.map(f => ({ id: f.id, from: f.from, to: f.to, give: find(f.from, f.gid), want: find(f.to, f.wid) })).filter(f => (f.from == m.tid || f.to == m.tid) && f.give && f.want);
   }
-  if (r.st == "champ") { const c = r.ch; o.ch = { mode: c.mode || "4v4", q: c.q, days: c.days || 1, ids: c.mode === "br" && c.si < c.S.length ? stageIds(c, c.S[c.si]) : null, plan: c.plan || null, clsT: c.clsT || null, repT: c.repT || null, repIds: c.repIds || null, rep: c.rep || 0, clsRank: c.clsRank || null, fin: c.fin || null, finFmt: c.finFmt || null, rushPts: c.rushPts || 110, rush: c.mode === "br" && rushOn(c, c.S[Math.min(c.si, c.S.length - 1)]), auto: c.auto, speed: c.speed || 4, fmt: c.fmt, gr: c.gr, T: c.live && c.liveT ? c.liveT : c.T, hist: c.hist, last: c.last, S: c.S.map(s => s.n), si: c.si, champ: c.si >= c.S.length ? champion(r) : null, busy: c.busy, live:c.live?{...c.live,elapsed:Date.now()-c.live.start}:null, drops: c.drops || {}, rots: m.tid != null && c.rots?.[m.tid] ? { [m.tid]: c.rots[m.tid] } : {}, rotCount: Object.fromEntries(Object.entries(c.rots || {}).map(([id, l]) => [id, l?.length || 0])), /* rota: só o técnico do time vê a dele; os outros veem só quantos pontos */ ready: c.ready || {}, pick: c.pick ? { left: Math.max(0, c.pick.until - Date.now()) } : null, nextMap: c.mode === "br" && c.si < c.S.length ? mapFor(c.si + 1) : null, nextZone: c.mode === "br" && c.si < c.S.length && !c.live ? zoneFor(c) : null, nextStores: c.mode === "br" && c.si < c.S.length ? STORES[mapFor(c.si + 1)] || [] : [], nextCoins: c.mode === "br" && c.si < c.S.length ? COINS[mapFor(c.si + 1)] || [] : [], nextLoot: c.mode === "br" && c.si < c.S.length && !c.live ? groundLootFor(c, mapFor(c.si + 1)) : [], nextBarr: c.mode === "br" && c.si < c.S.length ? BARRACKS[mapFor(c.si + 1)] || [] : [], nextHearts: c.mode === "br" && c.si < c.S.length ? HEARTS[mapFor(c.si + 1)] || [] : [], draft: c.draft ? { done: !!c.draft.doneAt, order: DRAFT_ORDER, chars: CS_CHARS, list: c.draft.list.map(d => ({ a: d.a, b: d.b, step: d.step, bans: d.bans, picks: d.picks, left: Math.max(0, d.t0 + DRAFT_MS - Date.now()) })) } : null }; if (o.ch.champ != null) o.ch.mvp = mvpRanking(c); }
+  if (r.st == "champ") { const c = r.ch; o.ch = { mode: c.mode || "4v4", q: c.q, days: c.days || 1, ids: c.mode === "br" && c.si < c.S.length ? stageIds(c, c.S[c.si]) : null, plan: c.plan || null, clsT: c.clsT || null, rep: c.rep || 0, clsRank: c.clsRank || null, ph: c.ph || null, tabs: c.tabs || null, phs: c.cls ? [{ key: "cls", name: "Classificatória", info: PHASES[c.cls].info }, ...PHASES[c.cls].list.map(p => ({ key: p.key, name: p.name, info: p.info })), { key: "final", name: "Final" }] : null, phIds: c.cls ? Object.fromEntries([...PHASES[c.cls].list.map(p => p.key), "final"].map(k => [k, c.phIds[k] || phaseIds(c, k, c.ranks)])) : null, cuts: c.cls && c.ph !== "final" ? phaseCuts(c) : null, fin: c.fin || null, finFmt: c.finFmt || null, rushPts: c.rushPts || 110, rush: c.mode === "br" && rushOn(c, c.S[Math.min(c.si, c.S.length - 1)]), auto: c.auto, speed: c.speed || 4, fmt: c.fmt, gr: c.gr, T: c.live && c.liveT ? c.liveT : c.T, hist: c.hist, last: c.last, S: c.S.map(s => s.n), si: c.si, champ: c.si >= c.S.length ? champion(r) : null, busy: c.busy, live:c.live?{...c.live,elapsed:Date.now()-c.live.start}:null, drops: c.drops || {}, rots: m.tid != null && c.rots?.[m.tid] ? { [m.tid]: c.rots[m.tid] } : {}, rotCount: Object.fromEntries(Object.entries(c.rots || {}).map(([id, l]) => [id, l?.length || 0])), /* rota: só o técnico do time vê a dele; os outros veem só quantos pontos */ ready: c.ready || {}, pick: c.pick ? { left: Math.max(0, c.pick.until - Date.now()) } : null, nextMap: c.mode === "br" && c.si < c.S.length ? mapFor(c.si + 1) : null, nextZone: c.mode === "br" && c.si < c.S.length && !c.live ? zoneFor(c) : null, nextStores: c.mode === "br" && c.si < c.S.length ? STORES[mapFor(c.si + 1)] || [] : [], nextCoins: c.mode === "br" && c.si < c.S.length ? COINS[mapFor(c.si + 1)] || [] : [], nextLoot: c.mode === "br" && c.si < c.S.length && !c.live ? groundLootFor(c, mapFor(c.si + 1)) : [], nextBarr: c.mode === "br" && c.si < c.S.length ? BARRACKS[mapFor(c.si + 1)] || [] : [], nextHearts: c.mode === "br" && c.si < c.S.length ? HEARTS[mapFor(c.si + 1)] || [] : [], draft: c.draft ? { done: !!c.draft.doneAt, order: DRAFT_ORDER, chars: CS_CHARS, list: c.draft.list.map(d => ({ a: d.a, b: d.b, step: d.step, bans: d.bans, picks: d.picks, left: Math.max(0, d.t0 + DRAFT_MS - Date.now()) })) } : null }; if (o.ch.champ != null) o.ch.mvp = mvpRanking(c); }
   return o;
 }
 function chatAdd(r, entry) { r.chat = [...(r.chat || []), {...entry, time: Date.now()}].slice(-80); }
@@ -713,29 +713,54 @@ function clsPlan(teams, D) {
 }
 const newT = () => ({ p: 0, place: 0, k: 0, w: 0, act: 0 });
 // times da queda: classificatória (s.ids) ou os 12 finalistas (antes de a final começar, os 12 primeiros da tabela)
-const REP_DIRECT = 6, REP_N = 12, REP_Q = 6; // LAFF: 6 primeiros direto na final; 7º a 18º vão para a repescagem (6 quedas, zera), que manda mais 6
-const stageIds = (c, s) => !s ? null : s.final ? c.fin || brRank(c).slice(0, FINAL_N) : s.rep ? c.repIds || brRank(c).slice(REP_DIRECT, REP_DIRECT + REP_N) : s.ids || null;
+// Fases depois da classificatória ("cls"). Cada fase é um dia, começa do zero e pega times por faixa de colocação: [fase de origem, de, até).
+// top12: 12 primeiros direto. rep (LAFF): 6 direto + repescagem do 7º ao 18º. mundial (FFWS Global Finals 2026): fase 2 em 4 dias com potes
+// (12 primeiros, depois 13-14, 15-16, 17-18 entram nos dias seguintes; 2 por dia vão à final) e Last Chance. latam (FFWS LATAM 2026): 4 direto,
+// playoffs (5º ao 16º; os campeões das Opens viram o 15º e o 16º) e repescagem (8 dos playoffs + 17º a 20º).
+const PHASES = {
+  top12: { info: "As 12 primeiras vão para a final, que começa do zero.", list: [] },
+  rep: { info: "As 6 primeiras vão direto para a final; da 7ª à 18ª, para a repescagem. As outras saem.", list: [
+    { key: "rep", name: "Repescagem", q: 6, info: "Começa do zero: em 6 quedas, as 6 primeiras completam a final.", from: [["cls", 6, 18]] }],
+    final: [["cls", 0, 6], ["rep", 0, 6]] },
+  mundial: { info: "Fase 1: as 12 primeiras formam o Pote 1 da fase 2; 13ª-14ª o Pote 2, 15ª-16ª o Pote 3, 17ª-18ª o Pote 4; 19ª-20ª vão para a Last Chance. As outras saem.", list: [
+    { key: "g1", name: "Fase 2 · Pote 1", q: 6, info: "Os 12 do Pote 1, 6 quedas: os 2 primeiros vão para a final; os outros 10 seguem para o próximo dia.", from: [["cls", 0, 12]] },
+    { key: "g2", name: "Fase 2 · Pote 2", q: 6, info: "Os 10 que sobraram + o Pote 2 (13ª-14ª): os 2 primeiros vão para a final; os outros 10 seguem.", from: [["g1", 2, 12], ["cls", 12, 14]] },
+    { key: "g3", name: "Fase 2 · Pote 3", q: 6, info: "Os 10 que sobraram + o Pote 3 (15ª-16ª): os 2 primeiros vão para a final; os outros 10 seguem.", from: [["g2", 2, 12], ["cls", 14, 16]] },
+    { key: "g4", name: "Fase 2 · Pote 4", q: 6, info: "Os 10 que sobraram + o Pote 4 (17ª-18ª): os 2 primeiros vão para a final; os outros 10 vão para a Last Chance.", from: [["g3", 2, 12], ["cls", 16, 18]] },
+    { key: "lc", name: "Last Chance", q: 10, info: "19ª-20ª da fase 1 + os 10 do último dia da fase 2: em 10 quedas, os 4 primeiros vão para a final.", from: [["cls", 18, 20], ["g4", 2, 12]] }],
+    final: [["g1", 0, 2], ["g2", 0, 2], ["g3", 0, 2], ["g4", 0, 2], ["lc", 0, 4]] },
+  latam: { info: "Fase regular: as 4 primeiras vão direto para a final; da 5ª à 16ª, para os playoffs; da 17ª à 20ª, para a repescagem.", list: [
+    { key: "po", name: "Playoffs", q: 6, info: "5ª a 14ª da fase regular + 15ª e 16ª (no lugar dos campeões das Opens), 6 quedas: os 4 primeiros vão para a final; os outros 8, para a repescagem.", from: [["cls", 4, 16]] },
+    { key: "rp", name: "Repescagem", q: 6, info: "8 dos playoffs + 17ª a 20ª da fase regular (no lugar dos 2º e 3º das Opens), 6 quedas: os 4 primeiros vão para a final.", from: [["po", 4, 12], ["cls", 16, 20]] }],
+    final: [["cls", 0, 4], ["po", 0, 4], ["rp", 0, 4]] }
+};
+const fresh = ids => { const T = {}; ids.forEach(id => T[id] = newT()); return T; };
+const phaseOf = (c, key) => key === "final" ? { key: "final", from: PHASES[c.cls]?.final || [["cls", 0, FINAL_N]] } : PHASES[c.cls]?.list.find(p => p.key === key);
+const phaseIds = (c, key, ranks) => (phaseOf(c, key)?.from || []).flatMap(([src, a, b]) => (ranks[src] || []).slice(a, b));
+// colocações das fases que já acabaram + a fase atual como está agora (para mostrar quem joga a próxima antes de ela começar)
+const liveRanks = c => ({ ...c.ranks, [c.ph || "cls"]: brRank(c) });
+const stageIds = (c, s) => { if (!s) return null; const k = s.ph || "cls"; if (k === "cls") return s.ids || null; return c.phIds?.[k] || phaseIds(c, k, liveRanks(c)); };
 const rushOn = (c, s) => c.fmt == "cr" || !!s?.rush;
-// começo da final: os 12 primeiros da classificatória vão para a final, que começa do zero
+// troca de fase: guarda a tabela e a colocação da fase que acabou; a nova começa do zero só com os times dela
 function prepStage(c) {
-  const s = c.S[c.si], fresh = ids => { const T = {}; ids.forEach(id => T[id] = newT()); return T; };
-  if (s?.rep && !c.repIds) { c.clsRank = brRank(c); c.clsT = c.T; c.repIds = c.clsRank.slice(REP_DIRECT, REP_DIRECT + REP_N); c.T = fresh(c.repIds); return; } // repescagem começa do zero
-  if (!s?.final || c.fin) return;
-  if (c.repIds) { c.repT = c.T; c.repRank = brRank(c); c.fin = [...c.clsRank.slice(0, REP_DIRECT), ...c.repRank.slice(0, FINAL_N - REP_DIRECT)]; }
-  else { c.clsRank = brRank(c); c.clsT = c.T; c.fin = c.clsRank.slice(0, FINAL_N); }
-  c.T = fresh(c.fin);
+  const s = c.S[c.si], k = s?.ph || "cls"; if (!s || k === (c.ph || "cls")) return;
+  const prev = c.ph || "cls"; c.tabs[prev] = c.T; c.ranks[prev] = brRank(c);
+  const ids = phaseIds(c, k, c.ranks); c.phIds[k] = ids; c.T = fresh(ids); c.ph = k;
+  c.clsT = c.tabs.cls; c.clsRank = c.ranks.cls; if (k === "final") c.fin = ids; // nomes antigos (tela e campeão)
 }
+// até onde vai cada faixa da fase atual (linhas de corte na tabela)
+const phaseCuts = c => { const k = c.ph || "cls", all = [...(PHASES[c.cls]?.list || []), phaseOf(c, "final")]; return [...new Set(all.flatMap(p => p.from.filter(x => x[0] === k).map(x => x[2])))].sort((a, b) => a - b); };
 function mkBR(r, fmt, q, days = 1, fin = "wb", cls = "top12") { // "pc" = pontos corridos (days dias de q quedas) | "cr" = Champion Rush (quedas infinitas) | "cf" = classificatória + final
   const c = { mode: "br", fmt, q, mvp: new Map(), si: 0, hist: [], last: null, gr: [], T: {}, busy: 0, win: null, S: [] };
   r.teams.forEach(t => c.T[t.id] = newT());
   if (fmt == "cf") {
     const plan = clsPlan(r.teams, days); c.plan = { kind: plan.kind, order: plan.order, rest: plan.rest, groups: plan.groups, pairs: plan.pairs };
     plan.rounds.forEach((ids, i) => { for (let k = 1; k <= q; k++) c.S.push({ n: `Dia ${i + 1} · Classificatória · Queda ${k}`, day: i + 1, ids }); });
-    let d = days + 1; c.fin = null; c.finFmt = fin;
-    if (cls == "rep" && r.teams.length > FINAL_N) { c.rep = 1; for (let k = 1; k <= REP_Q; k++) c.S.push({ n: `Dia ${d} · Repescagem · Queda ${k}`, day: d, rep: 1 }); d++; } // LAFF
-    if (fin == "wb") { for (let k = 1; k <= 6; k++) c.S.push({ n: `Dia ${d} · Final · Queda ${k}`, day: d, final: 1 }); d++; c.rushPts = 160; } // FFWS BR: sábado 6 quedas, domingo Champion Rush (160 pontos)
-    if (fin == "pc") for (let k = 1; k <= q; k++) c.S.push({ n: `Dia ${d} · Final · Queda ${k}`, day: d, final: 1 });
-    else { c.S.push({ n: `Dia ${d} · Final · Champion Rush · Queda 1`, day: d, final: 1, rush: 1 }); c.rushPts ||= 80; } // Mundial: Champion Rush direto (80 pontos)
+    let d = days + 1; c.fin = null; c.finFmt = fin; c.cls = PHASES[cls] && r.teams.length > FINAL_N ? cls : "top12"; c.ph = "cls"; c.tabs = {}; c.ranks = {}; c.phIds = {}; c.rep = c.cls === "rep" ? 1 : 0;
+    for (const p of PHASES[c.cls].list) { for (let k = 1; k <= p.q; k++) c.S.push({ n: `Dia ${d} · ${p.name} · Queda ${k}`, day: d, ph: p.key }); d++; }
+    if (fin == "wb") { for (let k = 1; k <= 6; k++) c.S.push({ n: `Dia ${d} · Final · Queda ${k}`, day: d, final: 1, ph: "final" }); d++; c.rushPts = 160; } // FFWS BR: sábado 6 quedas, domingo Champion Rush (160 pontos)
+    if (fin == "pc") for (let k = 1; k <= q; k++) c.S.push({ n: `Dia ${d} · Final · Queda ${k}`, day: d, final: 1, ph: "final" });
+    else { c.S.push({ n: `Dia ${d} · Final · Champion Rush · Queda 1`, day: d, final: 1, ph: "final", rush: 1 }); c.rushPts ||= c.cls === "latam" ? 110 : 80; } // Champion Rush direto: 80 (Mundial) ou 110 (LATAM)
     c.days = d;
   }
   else if (fmt == "pc" && days > 1) { for (let d = 1; d <= days; d++) for (let k = 1; k <= q; k++) c.S.push({ n: `Dia ${d} · Queda ${k}`, day: d }); c.days = days; } // rodadas = dias (como no FFWS)
@@ -1688,11 +1713,13 @@ io.on("connection", s => {
     if (o.total != null) r.cfg.total = Math.max(r.cfg.fmt === "misto" ? 4 : 2, participants(r).length, Math.floor(+o.total) || 1);
     r.cfg.total = Math.min(cap(dat(r), r.cfg.fmt), r.cfg.total); // sair da Classificatória + Final volta ao limite de 12
     if (r.cfg.fmt === "misto") r.cfg.total = Math.max(4, r.cfg.total);
-    if (Number.isInteger(+o.days) && +o.days >= 1 && +o.days <= 14) r.cfg.days = +o.days; // rodadas (dias)
+    if (Number.isInteger(+o.days) && +o.days >= 1 && +o.days <= 16) r.cfg.days = +o.days; // rodadas (dias)
     if (Number.isInteger(+o.q) && +o.q >= 1 && +o.q <= 24) r.cfg.q = +o.q; // quedas por dia
     if (FINS.includes(o.fin)) r.cfg.fin = o.fin; // tipo da final da Classificatória + Final
-    if (o.cls === "top12" || o.cls === "rep") r.cfg.cls = o.cls; // top 12 direto ou top 6 + repescagem (LAFF)
-    if (o.fmt === "cf" && r.cfg.theme === "laff") Object.assign(r.cfg, { days: 6, q: 6, fin: "wb", cls: "rep", total: Math.max(r.cfg.total, Math.min(24, cap(dat(r), "cf"))) }); // regulamento LAFF: 24 times, 4 grupos, 6 dias de 6 quedas, repescagem, final 6 quedas + Rush 160
+    if (Object.hasOwn(PHASES, o.cls)) r.cfg.cls = o.cls; // classificação para a final: top 12, repescagem (LAFF), Mundial ou LATAM
+    // escolher Classificatória + Final já monta o regulamento oficial do campeonato do tema
+    const OFFICIAL = { laff: { days: 6, q: 6, fin: "wb", cls: "rep", total: 24 }, globals: { days: 6, q: 12, fin: "cr", cls: "mundial", total: 24 }, latam: { days: 16, q: 6, fin: "cr", cls: "latam", total: 18 }, br: { days: 14, q: 6, fin: "wb", cls: "top12", total: 14 } };
+    if (o.fmt === "cf" && OFFICIAL[r.cfg.theme]) { const x = OFFICIAL[r.cfg.theme]; Object.assign(r.cfg, x, { total: Math.max(participants(r).length, Math.min(x.total, cap(dat(r), "cf"))) }); }
     if (o.hideOver != null) r.cfg.hideOver = !!o.hideOver;
     if (o.open != null) r.cfg.open = !!o.open;
     if (typeof o.theme === "string" && Object.hasOwn(DATA, o.theme) && o.theme != r.cfg.theme && participants(r).length <= cap(DATA[o.theme], r.cfg.fmt)) { r.cfg.theme = o.theme; r.cfg.total = Math.min(r.cfg.total,cap(dat(r), r.cfg.fmt)); participants(r).forEach(m => { m.logo = null; }); participants(r).forEach(m => { m.logo = freeLogo(r, m); }); }
