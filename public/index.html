@@ -295,10 +295,29 @@ button.go:hover:not(:disabled){filter:brightness(1.06);transform:translateY(-1px
 .br-col-card,.br-dock{border-top:2px solid color-mix(in srgb,var(--y) 55%,rgba(255,255,255,.12))}
 .br-dock .tile{border-left:3px solid var(--rc,rgba(255,255,255,.2))}
 .br-dock .tile.r-rush{--rc:#f87171}.br-dock .tile.r-bomb{--rc:#fbbf24}.br-dock .tile.r-sup{--rc:#38bdf8}
+/* cartinhas do time na queda: carta vertical (foto em cima, over no canto, nome inteiro, números compactos) */
+.br-dock .tile{--rc:rgba(255,255,255,.35);align-items:center;text-align:center;gap:4px;padding:7px 6px 8px;border-radius:12px;border:1px solid color-mix(in srgb,var(--rc) 45%,transparent);border-top:3px solid var(--rc);background:radial-gradient(120% 70% at 50% 0%,color-mix(in srgb,var(--rc) 24%,transparent),transparent 70%),linear-gradient(180deg,rgba(255,255,255,.05),rgba(0,0,0,.25));box-shadow:0 4px 14px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06);overflow:hidden;transition:transform .15s,box-shadow .15s}
+.br-dock .tile:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.45),0 0 0 1px color-mix(in srgb,var(--rc) 60%,transparent)}
+.br-dock .tile-top{flex-direction:column;gap:2px;width:100%;position:relative;padding-top:2px}
+.br-dock .tile .ph{width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--rc) 35%,#1a1a2e),#0b0b14);border:2px solid color-mix(in srgb,var(--rc) 70%,transparent);overflow:hidden;flex:none}
+.br-dock .tile .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.br-dock .tile-top>div:nth-child(2){width:100%;display:flex;flex-direction:column;align-items:center;min-width:0}
+.br-dock .tile-top>div:nth-child(2)>small:first-child{position:absolute;top:0;left:0;font:800 8.5px/1 sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#cbd5e1;background:rgba(0,0,0,.55);padding:3px 5px;border-radius:5px}
+.br-dock .tile-top b{display:flex!important;justify-content:center;align-items:center;gap:3px;width:100%;font:900 12.5px/1.15 GFF,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.br-dock .tile-top b .fl{width:12px;height:12px;margin:0!important;flex:none}
+.br-dock .tile-top>div:nth-child(2)>small:last-child{font:900 9.5px/1.1 sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--rc)}
+.br-dock .tile .rt{position:absolute;top:0;right:0;margin:0;font:900 15px/1 GFF,sans-serif;color:#111;background:linear-gradient(180deg,#fde68a,var(--y,#f7c61a));padding:3px 5px;border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.br-dock .tile-meta{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:2px;width:100%}
+.br-dock .tile-meta>*{min-width:0}
+.br-dock .tile-meta .kill-pill{justify-content:center;font-size:.56rem;padding:1px 2px;gap:2px;overflow:hidden}
+.br-dock .tile-meta>:not(.kill-pill){grid-column:1/-1}
+.br-dock .tile-meta .kill-pill b{flex:none;display:inline;font-size:.68rem;overflow:visible;color:#fff}
+.br-dock .tile-meta .tile-wep{justify-content:center;font-size:.6rem;padding:1px 4px;overflow:hidden;text-overflow:ellipsis}
+.br-dock .tile .sub-btn{font-size:.62rem}
 @media(max-width:520px){.home-champs{gap:6px}.home-champ{padding:8px 4px}.home-champ img{width:28px;height:28px}.home-champ strong{font-size:11px}}
 @media(max-width:1280px){
  .br-stage-grid{grid-template-columns:minmax(240px,280px) minmax(360px,1fr) minmax(290px,330px);gap:10px}
- .br-dock .tiles{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}
+ .br-dock .tiles{grid-template-columns:repeat(auto-fit,minmax(104px,1fr))}
 }
 @media(max-width:1020px){
  .br-stage-grid{grid-template-columns:minmax(0,1fr) minmax(290px,350px);grid-template-rows:auto auto auto}
