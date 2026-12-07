@@ -8,7 +8,7 @@ let C9_PROFILES = {};
 try { C9_PROFILES = JSON.parse(fs.readFileSync(path.join(__dirname, "data/c9_profiles.json"), "utf8")).themes || {}; } catch {}
 const c9Player = (theme, name) => C9_PROFILES[theme]?.players?.[name] || null;
 const c9Team = (theme, logoName) => C9_PROFILES[theme]?.teams?.[logoName] || null;
-const app = express(), srv = http.createServer(app), io = new Server(srv, { maxHttpBufferSize: 65536 });
+const app = express(), srv = http.createServer(app), io = new Server(srv, { maxHttpBufferSize: 65536, perMessageDeflate: { threshold: 1024 }, httpCompression: { threshold: 1024 } }); // estado da sala é JSON: comprimido sai bem menor (menos tráfego de saída)
 const { traffic, observeHttp, observeEngine, reportTraffic } = require("./traffic");
 app.use(observeHttp);
 io.engine.on("connection", observeEngine);
@@ -303,20 +303,36 @@ function view(r, m) {
   return o;
 }
 function chatAdd(r, entry) { r.chat = [...(r.chat || []), {...entry, time: Date.now()}].slice(-80); }
+// Envia o estado sem repetir o que o navegador já tem: o resultado da última queda e as partes grandes da queda ao vivo
+// (eventos, loot, moedas...) só vão quando mudam (mesma referência = já enviado para este socket). O cliente reaproveita a cópia anterior.
+function emitState(socket, r, m) {
+  const o = view(r, m), ch = o.ch, sent = socket.data.sent ||= {};
+  if (sent.room !== r.code) { sent.room = r.code; sent.last = undefined; sent.live = null; sent.liveN = null; }
+  if (ch) {
+    if (ch.last && ch.last === sent.last) ch.last = { same: 1 }; else sent.last = ch.last;
+    if (ch.live) {
+      const raw = r.ch.live, same = [];
+      if (sent.liveRef !== raw) { sent.liveRef = raw; sent.live = {}; }
+      for (const k in raw) { const v = raw[k]; if (v && typeof v === "object") { if (sent.live[k] === v) { same.push(k); delete ch.live[k]; } else sent.live[k] = v; } }
+      if (same.length) ch.liveSame = same;
+    } else { sent.liveRef = null; sent.live = null; }
+  }
+  socket.emit("state", o);
+}
 const push = r => r.members.forEach(m => {
   const socket = io.sockets.sockets.get(m.sid);
-  if (socket) socket.emit("state", view(r,m));
+  if (socket) emitState(socket, r, m);
 });
 const pushSelf = (r, m) => {
   const socket = io.sockets.sockets.get(m.sid);
-  if (socket) socket.emit("state", view(r, m));
+  if (socket) emitState(socket, r, m);
 };
 const pushTeams = (r, tids) => {
   const set = new Set(tids);
   r.members.forEach(m => {
     if (!set.has(m.tid)) return;
     const socket = io.sockets.sockets.get(m.sid);
-    if (socket) socket.emit("state", view(r, m));
+    if (socket) emitState(socket, r, m);
   });
 };
 const emitSquadStrengths = (r, exceptM) => {
@@ -360,7 +376,7 @@ function pushBid(r, entry) {
     const socket = io.sockets.sockets.get(m.sid);
     if (!socket) continue;
     if (socket.handshake.auth?.bidUpdates === true) socket.emit("bidUpdate",update);
-    else socket.emit("state",view(r,m));
+    else emitState(socket, r, m);
   }
 }
 const listOpen = () => Object.values(rooms).filter(r => r.cfg.open).map(r => ({
@@ -2601,6 +2617,7 @@ io.on("connection", s => {
     enter(rooms[c], name);
   });
   // sandbox: termina o leilão na hora (para gravar vídeo): o que não foi leiloado vira sobra e completa os times
+  s.on("needFull", () => { s.data.sent = {}; const x = ctx(); if (x) emitState(s, x.r, x.m); }); // o navegador perdeu a cópia: manda tudo de novo
   s.on("sandboxSkipAuction", () => {
     const r = SANDBOX_MODE && host(); if (!r || r.st !== "auction" || r.sob) return;
     clearInterval(r.iv); clearTimeout(r.to);

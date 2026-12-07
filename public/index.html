@@ -1043,6 +1043,9 @@ fetch("/api/data").then(r=>r.json()).then(d=>{DT=d;chrome();render()});
 socket.on("state",s=>{
   clearTimeout(resumeTimer);resumeAttempts=0;
   const previous=S;
+  // o servidor não repete o que já mandou: reaproveita a cópia anterior (se não tiver, pede tudo de novo)
+  if(s.ch?.last?.same){if(previous?.ch&&previous.code===s.code&&previous.ch.last)s.ch.last=previous.ch.last;else{socket.emit("needFull");return}}
+  if(s.ch?.liveSame){const pl=previous?.code===s.code?previous?.ch?.live:null;if(!pl||s.ch.liveSame.some(k=>!(k in pl))){socket.emit("needFull");return}for(const k of s.ch.liveSame)s.ch.live[k]=pl[k];delete s.ch.liveSame}
   if(s.ch?.live)s.ch.live.start=Date.now()-s.ch.live.elapsed;
   S=s;
   if((!previous||s.st==="lobby")&&s.cfg.mode){cf.md=s.cfg.mode;cf.fm=s.cfg.fmt;}
