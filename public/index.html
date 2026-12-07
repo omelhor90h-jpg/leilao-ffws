@@ -1,5 +1,5 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Leilão FFWS</title>
-<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="/img/icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" type="image/png" sizes="64x64" href="/img/brand/leilao-ffws-logo-64.png"><link rel="icon" type="image/png" sizes="192x192" href="/img/brand/leilao-ffws-logo-192.png"><link rel="apple-touch-icon" href="/img/brand/leilao-ffws-logo-192.png">
 <style>
 @font-face{font-family:GFF;src:url(/fonts/gff-latin-regular.ttf);font-weight:400;font-display:swap}
 @font-face{font-family:GFF;src:url(/fonts/gff-latin-medium.ttf);font-weight:500;font-display:swap}
@@ -1041,7 +1041,7 @@ function mineOut(t){const tile=(x,slot,label)=>x?`<div class="tile out-pick ${t.
 return `<div class="tiles">${Array.from({length:5},(_,i)=>tile(t.p[i],i,i<4?tr("starter"):tr("reserve"))).join("")}${tile(t.c,"c",tr("coach"))}${tile(t.a,"a",tr("analyst"))}</div>`}
 // ---------- chrome (cabeçalho, tema, idioma) ----------
 function chrome(){localizeControls();renderSitePoll();document.title={pt:"Leilão FFWS",en:"FFWS Auction",es:"Subasta FFWS"}[lang];const m=DT.themes[th()]||{};document.documentElement.dataset.mode=mode;document.documentElement.dataset.theme=th();document.documentElement.lang=lang;document.body.style.backgroundImage=th()==="laff"?"url(/laff/bg.png)":`url(/img/themes/${th()==="globals"?"inicio":th()}/bg.jpg${th()==="legends"?"?v=5":""})`;
-$("#top").innerHTML=`<img src="${th()==="laff"?"/laff/logo.png":`/img/themes/${th()==="globals"?"inicio":th()}/${mode=="dark"?"white":"black"}.webp${th()==="legends"?"?v=4":""}`}" alt="${m.name||"FFWS"}"><h1>${tr("title")}</h1><div class="ctl">${!S?`<button id="adminOpen">Admin</button>`:""}<select id="lg" aria-label="${ui("Idioma")}">${[["pt","PT"],["en","EN"],["es","ES"]].map(([v,n])=>`<option value="${v}" ${v==lang?"selected":""}>${n}</option>`).join("")}</select><button id="md" aria-label="${tr(mode=="dark"?"o_light":"o_dark")}">${mode=="dark"?"☀":"☾"}</button></div>`;
+$("#top").innerHTML=`<img src="${th()==="inicio"?"/img/brand/leilao-ffws-logo-192.png":th()==="laff"?"/laff/logo.png":`/img/themes/${th()==="globals"?"inicio":th()}/${mode=="dark"?"white":"black"}.webp${th()==="legends"?"?v=4":""}`}" alt="${m.name||"FFWS"}"><h1>${tr("title")}</h1><div class="ctl">${!S?`<button id="adminOpen">Admin</button>`:""}<select id="lg" aria-label="${ui("Idioma")}">${[["pt","PT"],["en","EN"],["es","ES"]].map(([v,n])=>`<option value="${v}" ${v==lang?"selected":""}>${n}</option>`).join("")}</select><button id="md" aria-label="${tr(mode=="dark"?"o_light":"o_dark")}">${mode=="dark"?"☀":"☾"}</button></div>`;
 if($("#adminOpen"))$("#adminOpen").onclick=()=>$("#adminDialog").showModal();$("#lg").onchange=e=>{lang=e.target.value;ls.set("lang",lang);chrome();render()};$("#md").onclick=()=>{mode=mode=="dark"?"light":"dark";ls.set("mode",mode);chrome()}}
 // ---------- rede ----------
 fetch("/api/data").then(r=>r.json()).then(d=>{DT=d;chrome();render()});
@@ -1525,7 +1525,7 @@ const q=new URLSearchParams(location.search).get("sala")?.toUpperCase().match(/^
 $("#v").innerHTML=`<div class="home-grid"><section class="panel home-card"><h2>${tr("home_h")}</h2><p>${tr("home_p")}</p><div class="home-form">
 <label for="nm">${tr("yourname")}<input id="nm" maxlength="18" value="${uname.replace(/[<>&"']/g,"")}" placeholder="Seu nick"></label>
 <div><small class="small" style="display:block;margin-bottom:5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em">${ui("Campeonato")}</small><div id="homeChamps" class="home-champs" role="group" aria-label="${ui("Campeonato")}">
-<button type="button" class="home-champ" data-quick-theme="inicio" aria-pressed="${quickSel==="inicio"}"><img src="/img/themes/inicio/white.webp" alt=""><strong>${ui("Início")}</strong><small>${ui("Tema inicial")}</small></button>
+<button type="button" class="home-champ" data-quick-theme="inicio" aria-pressed="${quickSel==="inicio"}"><img src="/img/brand/leilao-ffws-logo-192.png" alt=""><strong>${ui("Início")}</strong><small>${ui("Tema inicial")}</small></button>
 <button type="button" class="home-champ" data-quick-theme="globals" aria-pressed="${quickSel==="globals"}"><img src="/img/themes/inicio/white.webp" alt=""><strong>FFWS Global</strong><small>Mundial · 24</small></button>
 <button type="button" class="home-champ" data-quick-theme="br" aria-pressed="${quickSel==="br"}"><img src="/img/themes/br/white.webp" alt=""><strong>FFWS-BR</strong><small>Brasil · 14</small></button>
 <button type="button" class="home-champ" data-quick-theme="laff" aria-pressed="${quickSel==="laff"}"><img src="/laff/logo.png" alt=""><strong>LAFF</strong><small>Split 2 · 24</small></button>
