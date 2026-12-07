@@ -2608,6 +2608,16 @@ io.on("connection", s => {
     while (r.idx < r.queue.length) r.left.push(r.queue[r.idx++]);
     finishRoster(r, "cards");
   });
+  // jogando sozinho contra bots: com o time completo, o técnico pode pular o resto do leilão/votação e ir para o jogo
+  s.on("skipToGame", () => {
+    const x = ctx(); if (!x) return; const { r, m } = x, t = r.teams[m.tid];
+    if (!t || t.sid !== s.id || !["auction", "sobras"].includes(r.st) || filled(t) !== 7 || r.teams.some(o => o !== t && o.sid)) return;
+    clearInterval(r.iv); clearTimeout(r.to); if (r.poll?.timer) clearTimeout(r.poll.timer); r.poll = null;
+    if (r.cur) r.left.push(r.cur.it); r.cur = null;
+    if (r.lots) { for (const l of r.lots) r.left.push(l.it); r.lots = null; }
+    while (r.queue && r.idx < r.queue.length) r.left.push(r.queue[r.idx++]);
+    finishRoster(r, "cards");
+  });
   s.on("sandboxQuickBR", payload => {
     if (!SANDBOX_MODE || ctx()) return;
     let { name, theme, q } = payload || {};
