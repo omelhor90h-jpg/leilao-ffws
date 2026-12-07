@@ -804,12 +804,12 @@ const W_RIFLE = ["M7", "AK", "M4A1", "SCAR", "XM8", "AN94", "FAMAS", "Groza", "P
 const W_CLOSE = ["Skorp", "M590", "MAG-7", "Trogon", "M1887", "M1014", "SPAS12", "Carga Extra", "MP40", "UMP", "MP5", "P90", "Thompson", "Vector", "MAC10", "MiniUZI", "Bisão", "CG15", "DESERT EAGLE", "M500", "M1917", "USP-2", "Katana"];
 const W_THROW = ["Granada", "Bomba Congelante", "Granada Dragão", "M79", "MGL140", "RGS50", "Gera Raio"];
 const W_ENTRY_PRIMARY = ["VSS", "SKS", "M14", "XM8", "AN94", "FAMAS", "M4A1", "AK", "SCAR", "Kingfisher"];
-const W_ENTRY_CLOSE = ["MiniUZI", "MAC10", "MP5", "UMP", "P90", "M1917", "DESERT EAGLE", "USP-2", "Thompson", "Vector"];
+const W_ENTRY_CLOSE = ["Skorp", "MiniUZI", "MAC10", "MP5", "UMP", "P90", "M1917", "DESERT EAGLE", "USP-2", "Thompson", "Vector"];
 const W_AIRDROP = ["AWM", "M82B", "M79", "M249", "Groza", "Gera Raio", "Granada Dragão", "Bomba Congelante"];
 // Pools aleatórios para mochilas (🎒) no chão: mistura realista de armas comuns, meta C9 e raras
 const W_BAG_PRIMARY_COMMON = ["M4A1", "AK", "SCAR", "XM8", "AN94", "FAMAS", "AUG", "G36", "PARAFAL", "Kingfisher", "Kord", "M60", "RPK", "SKS", "M14", "VSS", "Winchester", "Carapina"];
 const W_BAG_PRIMARY_HIGH = ["M7", "Woodpecker", "AC80", "Kar98k", "VSK94", "SVD", "M24", "Arma de Escudo", "Groza", "M249", "Harpia", "AWM", "M82B"];
-const W_BAG_CLOSE_COMMON = ["MP5", "UMP", "P90", "Thompson", "Vector", "MAC10", "MiniUZI", "Bisão", "MP40", "M1014", "SPAS12", "DESERT EAGLE", "M1917"];
+const W_BAG_CLOSE_COMMON = ["Skorp", "MP5", "UMP", "P90", "Thompson", "Vector", "MAC10", "MiniUZI", "Bisão", "MP40", "M1014", "SPAS12", "DESERT EAGLE", "M1917"];
 const W_BAG_CLOSE_HIGH = ["Skorp", "M590", "MAG-7", "Trogon", "M1887", "Carga Extra"];
 const W_BAG_THROW = ["Granada", "Bomba Congelante", "Granada Dragão", "M79", "RGS50"]; // sem Gera Raio: ele só sai na loja (GERA_*)
 function rollBagWeapons() {
@@ -975,7 +975,7 @@ const loadout = (p, theme, dropLv = 2) => {
     : [R(W_ENTRY_CLOSE), R(W_ENTRY_CLOSE)];
   const a = primCandidates.sort((x, y) => evaluateWeaponForPlayer(p, y, theme) - evaluateWeaponForPlayer(p, x, theme))[0];
   const b = closeCandidates.sort((x, y) => evaluateWeaponForPlayer(p, y, theme) - evaluateWeaponForPlayer(p, x, theme))[0];
-  const th = dropLv >= 4 && Math.random() < 0.45 ? R(W_BAG_THROW) : (r === "BOMBER" ? "Granada" : null);
+  const th = dropLv >= 4 && Math.random() < 0.45 ? R(W_BAG_THROW) : (r === "BOMBER" || Math.random() < .35 ? "Granada" : null); // granada é comum no chão: um terço pousa com uma
   const tier = Math.max(dropLv >= 4 ? 2 : 1, weaponQualityTier(a, theme));
   return { a, b, th, tier, c9A, c9B, c9Th };
 };
@@ -1017,7 +1017,7 @@ function upgradePlayerWeapon(p, l, theme, source = "bag") {
 // arma da kill: escolhe do inventário real do jogador pela distância (d em % do mapa; longe >= 3) e cobertura
 function killWeapon(p, l, d, vCov = 0) {
   const far = d != null && d >= 3, veryClose = d != null && d < 2.6, r = roleOf(p), x = Math.random();
-  if (l.th && (r === "BOMBER" ? x < .38 : vCov > .2 && x < .24)) return l.th;
+  if (l.th && (r === "BOMBER" ? x < .38 : x < (vCov > .2 ? .22 : .05))) return l.th;
   if (r === "SNIPER") return far ? (x < .85 ? l.a : l.b) : (veryClose ? (x < .78 ? l.b : l.a) : (x < .45 ? l.a : l.b));
   if (r === "BOMBER") { const longe = W_SNIPER.includes(l.a); return far ? (longe || x < .8 ? l.a : l.b) : (longe ? (x < .75 ? l.b : l.a) : (x < .5 ? l.a : l.b)); }
   return far ? (x < .78 ? l.a : l.b) : (veryClose ? (x < .82 ? l.b : l.a) : (x < .4 ? l.a : l.b));
