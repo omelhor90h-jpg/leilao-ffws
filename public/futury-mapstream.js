@@ -151,7 +151,24 @@
 .ms-gera-hud.busy{background:#334155;color:#fde68a;animation:none;cursor:default}
 .ms-gera-hud.aim{background:#ef4444;color:#fff;animation:none}
 @keyframes msGeraPulse{50%{box-shadow:0 0 0 2px rgba(0,0,0,.45),0 0 32px rgba(250,204,21,.95);transform:translateX(-50%) scale(1.04)}}
-.ms-help [data-live="geraUse"]:not([disabled]){background:linear-gradient(90deg,#facc15,#fb923c);color:#111;font-weight:900;border-color:#facc15}
+.ms-gera-hud.danger{background:#b91c1c;color:#fff;animation:msGeraDanger .6s ease-in-out infinite;cursor:default}
+.ms-gera-hud.live{background:linear-gradient(90deg,#7c3aed,#c026d3);color:#fff;animation:none;cursor:default}
+@keyframes msGeraDanger{50%{box-shadow:0 0 0 2px rgba(0,0,0,.45),0 0 28px rgba(239,68,68,.95);transform:translateX(-50%) scale(1.05)}}
+.ms-help .ms-gera-card{display:inline-flex;align-items:center;gap:8px;padding:5px 10px 5px 8px;border-radius:10px;border:1px solid rgba(250,204,21,.45);background:rgba(250,204,21,.08);color:#fde68a;text-align:left;position:relative;overflow:hidden;min-width:190px}
+.ms-gera-card .ic{font-size:20px;line-height:1;filter:drop-shadow(0 0 6px rgba(250,204,21,.7))}
+.ms-gera-card .tx{display:flex;flex-direction:column;line-height:1.15}
+.ms-gera-card .tx b{font-size:12px;font-weight:900;letter-spacing:.02em}
+.ms-gera-card .tx small{font-size:10.5px;opacity:.8}
+.ms-gera-card .bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.12)}
+.ms-gera-card .bar i{display:block;height:100%;background:#e879f9}
+.ms-gera-card.st-ready,.ms-gera-card.st-buy{background:linear-gradient(90deg,#facc15,#fb923c);color:#111;border-color:#facc15;animation:msGeraBtn 1.2s ease-in-out infinite}
+.ms-gera-card.st-ready .ic,.ms-gera-card.st-buy .ic{filter:none}
+.ms-gera-card.st-buy{animation:none}
+.ms-gera-card.st-aim{background:#ef4444;color:#fff;border-color:#fca5a5}
+.ms-gera-card.st-live{background:linear-gradient(90deg,#6d28d9,#a21caf);color:#fff;border-color:#e879f9}
+.ms-gera-card.st-used,.ms-gera-card.st-out,.ms-gera-card.st-poor{opacity:.6;filter:grayscale(.4)}
+.ms-gera-card.st-busy{border-style:dashed}
+@keyframes msGeraBtn{50%{box-shadow:0 0 16px rgba(250,204,21,.85)}}
 .ms-team .gera{color:#facc15;filter:drop-shadow(0 0 4px rgba(250,204,21,.8))}
 .ms-help .warn{color:#fca5a5;font-weight:800}
 .ms-tabs{display:inline-flex;flex-wrap:wrap;gap:5px;align-items:center}
@@ -1234,20 +1251,33 @@
       const geraMine = (live.geraPicks || []).find(x => x[1] === s.me && x[0] <= due), geraUsed = live.ev.slice(0, due).some(e => e.t === "raio" && e.team === s.me);
       const geraBusy = (live.geraAreas || []).some(([a, b]) => a <= due && due <= b);
       const geraLeft = GERA_STOCK - (live.geraPicks || []).filter(x => x[0] <= due).length;
-      const geraBtn = geraUsed ? `<button type="button" disabled>⚡ ${esc(t_("Raio usado"))}</button>`
-        : geraMine ? `<button type="button" data-live="geraUse" ${geraBusy ? "disabled" : ""} title="${esc(t_(geraBusy ? "Já tem um raio no mapa: espere ele acabar" : "Clique aqui e depois no mapa onde o raio vai cair: a área dá dano em quem ficar dentro"))}">⚡ ${esc(t_(geraAim ? "Cancelar mira" : "Usar Gera Raio"))} <kbd>G</kbd></button>`
-        : `<button type="button" data-live="gera" ${geraLeft <= 0 || coins < GERA_COST ? "disabled" : ""} title="${esc(t_("Só os 5 primeiros times da queda conseguem comprar. Depois, você escolhe a hora de jogar."))}">⚡ ${esc(t_("Gera Raio"))} (${GERA_COST}🪙) ${geraLeft > 0 ? esc(t_("restam {0}", geraLeft)) : esc(t_("esgotado"))} <kbd>G</kbd></button>`;
-      // aviso grande no mapa: o seu time tem Gera Raio guardado
-      const hudTxt = !geraMine || geraUsed ? "" : geraAim ? "🎯 " + t_("Clique no mapa onde o raio vai cair") + " · G " + t_("cancela")
+      const areaLive = ar => ar[0] <= tNow && tNow <= ar[1], secsLeft = ar => Math.max(0, Math.ceil((evReal(live, ar[1]) - evReal(live, tNow)) / 1000));
+      const myArea = (live.geraAreas || []).find(ar => ar[5] === s.me && areaLive(ar));
+      const enemyArea = (live.geraAreas || []).find(ar => ar[5] !== s.me && areaLive(ar) && [...pos].some(([k, p]) => k.startsWith(s.me + "|") && Math.hypot(p.x - ar[2], p.y - ar[3]) <= ar[4] + .6));
+      const gCard = (st, title, sub, attrs = "disabled", bar = null) => `<button type="button" class="ms-gera-card st-${st}" ${attrs}><span class="ic">⚡</span><span class="tx"><b>${esc(title)}</b><small>${esc(sub)}</small></span>${bar != null ? `<span class="bar"><i style="width:${Math.round(bar * 100)}%"></i></span>` : ""}${attrs === "disabled" ? "" : "<kbd>G</kbd>"}</button>`;
+      const geraBtn = myArea ? gCard("live", t_("Seu raio está caindo"), secsLeft(myArea) + "s", "disabled", clamp((myArea[1] - tNow) / Math.max(1, myArea[1] - myArea[0]), 0, 1))
+        : geraUsed ? gCard("used", t_("Raio usado"), t_("1 por queda"))
+        : geraMine ? (geraAim ? gCard("aim", t_("Mirando…"), t_("clique no mapa · G cancela"), 'data-live="geraUse"')
+          : geraBusy ? gCard("busy", t_("Raio guardado"), t_("espere o outro raio acabar"))
+          : gCard("ready", t_("USAR GERA RAIO"), t_("pronto · aperte G"), 'data-live="geraUse"'))
+        : geraLeft <= 0 ? gCard("out", t_("Gera Raio esgotado"), t_("os 5 já foram vendidos"))
+        : coins < GERA_COST ? gCard("poor", t_("Gera Raio") + " · " + GERA_COST + "🪙", t_("faltam {0}🪙", GERA_COST - coins) + " · " + t_("restam {0}", geraLeft) + "/" + GERA_STOCK)
+        : gCard("buy", t_("Comprar Gera Raio") + " · " + GERA_COST + "🪙", t_("restam {0}", geraLeft) + "/" + GERA_STOCK + " · " + t_("aperte G"), 'data-live="gera"');
+      // aviso grande no mapa: raio inimigo em cima do seu time > seu raio caindo > mirando > raio guardado
+      const enemyName = enemyArea ? String(byId(s, enemyArea[5])?.name || "").toUpperCase() : "";
+      const hudTxt = enemyArea ? "⚠️ " + t_("RAIO DE {0} NO SEU TIME — saia da área!", enemyName)
+        : myArea ? "⚡ " + t_("Seu raio está caindo") + " · " + secsLeft(myArea) + "s"
+        : !geraMine || geraUsed ? "" : geraAim ? "🎯 " + t_("Clique no mapa onde o raio vai cair") + " · G " + t_("cancela")
         : geraBusy ? "⚡ " + t_("Gera Raio pronto: espere o raio que está no mapa acabar") : "⚡ " + t_("SEU TIME TEM GERA RAIO") + " · " + t_("aperte G ou clique aqui");
+      const hudSt = enemyArea ? "danger" : myArea ? "live" : geraAim ? "aim" : geraBusy ? "busy" : "";
       if (!view.geraHud) {
         const h = view.geraHud = document.createElement("div"); h.className = "ms-gera-hud"; h.hidden = true;
-        const go = e => { e.stopPropagation(); e.preventDefault(); if (h.classList.contains("busy")) return; view.help.querySelector('[data-live="geraUse"]:not([disabled])')?.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, button: 0 })); };
+        const go = e => { e.stopPropagation(); e.preventDefault(); if (["busy", "danger", "live"].some(k => h.classList.contains(k))) return; view.help.querySelector('[data-live="geraUse"]:not([disabled])')?.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, button: 0 })); };
         h.addEventListener("pointerdown", go); h.addEventListener("click", e => e.stopPropagation());
         view.map.appendChild(h);
       }
       view.geraHud.hidden = !hudTxt;
-      if (hudTxt) { if (view.geraHud.textContent !== hudTxt) view.geraHud.textContent = hudTxt; view.geraHud.classList.toggle("busy", geraBusy && !geraAim); view.geraHud.classList.toggle("aim", geraAim); }
+      if (hudTxt) { if (view.geraHud.textContent !== hudTxt) view.geraHud.textContent = hudTxt; for (const k of ["busy", "aim", "danger", "live"]) view.geraHud.classList.toggle(k, hudSt === k); }
       setHTML(view.help, "help", `<span class="ms-tabs"><button type="button" data-live="radio" ${radioNow || coins < RADIO_COST ? "disabled" : ""} title="${esc(t_("Mostra a próxima safe só para o seu time e deixa ele 20% mais forte até o fim da queda"))}">📻 ${esc(t_("Rádio"))} (${RADIO_COST}🪙)${radioN ? " " + radioN + "/" + RADIO_MAX : ""} <kbd>R</kbd></button>${geraBtn}</span>${msg ? `<span>${esc(t_(msg))}</span>` : ""}`);
     } else {
       view.help.hidden = true;
