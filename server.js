@@ -2291,6 +2291,11 @@ app.get("/api/person",(req,res)=>{
   if(R.byMode?.["4v4"]?.topBid?.name===name)recs.push({label:"Lance mais caro (4v4)",v:R.byMode["4v4"].topBid.v,money:true});
   if(R.topBid?.name===name)recs.push({label:"Lance mais caro do leilão",v:R.topBid.v,money:true});
   out.records=recs;
+  // posição no ranking geral (entre quem tem o stat > 0)
+  const careerRows=k==="c"?Object.values(site.coachRanking||{}):Object.values(site.playerRanking||{}).filter(inRoster);
+  const cc=out.career||{},posOf=key=>{const v=cc[key]||0;return v>0?careerRows.filter(x=>(x[key]||0)>v).length+1:null;};
+  out.rankPos={kills:posOf("kills"),booyahs:posOf("booyahs"),titles:posOf("titles")};
+  out.pool=careerRows.filter(x=>(x.kills||0)>0).length;
   res.set("Cache-Control","no-store").json(out);
 });
 // saúde do servidor: o Railway só troca para a versão nova quando ela responde aqui; o script de publicação usa "live" para esperar as partidas acabarem

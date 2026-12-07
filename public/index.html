@@ -501,9 +501,11 @@ body:has(.mural-cover:not([hidden])) #top h1 { display: none; }
 .pm-ovr{margin-left:auto;text-align:center;background:var(--p,#7c5cff);color:#111;border-radius:10px;padding:7px 11px;font-weight:900;font-size:19px;line-height:1;flex:none}
 .pm-ovr small{display:block;font-size:9px;font-weight:700;opacity:.85;margin-top:2px}
 .pm-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:14px 20px 4px}
-.pm-stat{background:rgba(255,255,255,.06);border-radius:10px;padding:10px;text-align:center}
+.pm-stat{position:relative;background:rgba(255,255,255,.06);border-radius:10px;padding:12px 10px 10px;text-align:center}
 .pm-stat b{display:block;font-size:22px;line-height:1}
 .pm-stat small{font-size:11px;opacity:.75}
+.pm-rk{position:absolute;top:5px;right:5px;font-style:normal;font-size:10px;font-weight:800;background:rgba(255,255,255,.13);color:#d6d6ef;border-radius:6px;padding:1px 5px;line-height:1.4}
+.pm-rk.top{background:var(--p,#7c5cff);color:#111}
 .pm-sec{padding:4px 20px 2px}
 .pm-sec h3{font-size:11px;text-transform:uppercase;letter-spacing:.6px;opacity:.55;margin:12px 0 7px}
 .pm-rec{display:flex;align-items:center;gap:8px;background:rgba(250,204,21,.12);border:1px solid rgba(250,204,21,.3);border-radius:9px;padding:8px 10px;margin-bottom:6px;font-size:13px}
@@ -549,6 +551,8 @@ const UI_TEXT = {
 "Técnico":{"en":"Coach","es":"Entrenador"},
 "Carregando…":{"en":"Loading…","es":"Cargando…"},
 "Por modo":{"en":"By mode","es":"Por modo"},
+"Por campeonato":{"en":"By championship","es":"Por campeonato"},
+"Posição no ranking":{"en":"Ranking position","es":"Posición en el ranking"},
 "Leilão":{"en":"Auction","es":"Subasta"},
 "Escolhido {0}×":{"en":"Picked {0}×","es":"Elegido {0}×"},
 "Ainda sem estatísticas. Jogue uma partida!":{"en":"No stats yet. Play a match!","es":"Aún sin estadísticas. ¡Juega una partida!"},
@@ -1620,10 +1624,15 @@ async function openPerson(k,name,theme){
   const ovr=p.r?'<div class="pm-ovr">'+p.r+'<small>OVR</small></div>':'';
   const c=p.career||{kills:0,booyahs:0,titles:0};
   let html='<div class="pm-hero">'+img+'<div><h2 id="pmName">'+esc(p.name)+head+igl+'</h2><p class="pm-sub">'+[esc(p.club),role,themeName].filter(Boolean).join(" · ")+'</p></div>'+ovr+'</div>';
-  html+='<div class="pm-stats"><div class="pm-stat"><b>'+(c.kills||0)+'</b><small>'+ui("Abates")+'</small></div><div class="pm-stat"><b>'+(c.booyahs||0)+'</b><small>Booyahs</small></div><div class="pm-stat"><b>'+(c.titles||0)+'</b><small>'+ui("Títulos")+'</small></div></div>';
-  const bm=c.byMode||{},md=(mk,lbl)=>{const x=bm[mk];return x&&(x.kills||x.booyahs||x.titles)?'<span>'+lbl+': '+(x.kills||0)+' 🔫 · '+(x.booyahs||0)+' 🍗 · '+(x.titles||0)+' 🏆</span>':''};
+  const rp=p.rankPos||{},nf=n=>(n||0).toLocaleString(lang);
+  const stat=(val,lbl,rkey)=>{const pos=rp[rkey],chip=pos?'<i class="pm-rk'+(pos<=3?" top":"")+'" title="'+ui("Posição no ranking")+'">#'+pos+'</i>':'';return '<div class="pm-stat"><b>'+nf(val)+'</b><small>'+lbl+'</small>'+chip+'</div>';};
+  html+='<div class="pm-stats">'+stat(c.kills,ui("Abates"),"kills")+stat(c.booyahs,"Booyahs","booyahs")+stat(c.titles,ui("Títulos"),"titles")+'</div>';
+  const line=(lbl,v)=>'<span>'+lbl+': '+nf(v.kills)+' 🔫 · '+nf(v.booyahs)+' 🍗 · '+nf(v.titles)+' 🏆</span>';
+  const bm=c.byMode||{},md=(mk,lbl)=>{const x=bm[mk];return x&&(x.kills||x.booyahs||x.titles)?line(lbl,x):''};
   const modes=md("br","🗺️ "+ui("Mapa aberto"))+md("4v4","⚔️ 4v4");
   if(modes)html+='<div class="pm-sec"><h3>'+ui("Por modo")+'</h3><div class="pm-mode">'+modes+'</div></div>';
+  const bt=c.byTheme||{},themes=Object.entries(bt).filter(([,v])=>v.kills||v.booyahs||v.titles).sort((a,b)=>(b[1].kills||0)-(a[1].kills||0));
+  if(themes.length>1)html+='<div class="pm-sec"><h3>'+ui("Por campeonato")+'</h3><div class="pm-mode">'+themes.map(([t,v])=>line(DT.themes?.[t]?.name||t,v)).join("")+'</div></div>';
   if(p.k==="p")html+='<div class="pm-sec"><h3>'+ui("Leilão")+'</h3><div class="pm-mode"><span>🧲 '+ui("Escolhido {0}×",p.picks||0)+'</span></div></div>';
   if(p.records&&p.records.length)html+='<div class="pm-sec"><h3>'+ui("Recordes")+'</h3>'+p.records.map(rr=>'<div class="pm-rec">🏅 <span>'+ui(rr.label)+'</span><b>'+(rr.money?"R$ ":"")+rr.v+'</b></div>').join("")+'</div>';
   if(!c.kills&&!c.booyahs&&!c.titles&&!(p.k==="p"&&p.picks)&&!(p.records&&p.records.length))html+='<div class="pm-empty">'+ui("Ainda sem estatísticas. Jogue uma partida!")+'</div>';
