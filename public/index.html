@@ -306,14 +306,16 @@ button.go:hover:not(:disabled){filter:brightness(1.06);transform:translateY(-1px
 .br-dock .tile-top b{display:flex!important;justify-content:center;align-items:center;gap:3px;width:100%;font:900 12.5px/1.15 GFF,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
 .br-dock .tile-top b .fl{width:12px;height:12px;margin:0!important;flex:none}
 .br-dock .tile-top>div:nth-child(2)>small:last-child{font:900 9.5px/1.1 sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--rc)}
-.br-dock .tile .rt{position:absolute;top:0;right:0;margin:0;font:900 15px/1 GFF,sans-serif;color:#111;background:linear-gradient(180deg,#fde68a,var(--y,#f7c61a));padding:3px 5px;border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.br-dock .tile .rt{position:static;order:9;align-self:center;margin:3px 0 0;font:900 16px/1 GFF,sans-serif;color:#111;background:linear-gradient(180deg,#fde68a,var(--y,#f7c61a));padding:3px 5px;border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,.4)}
 .br-dock .tile-meta{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:2px;width:100%}
 .br-dock .tile-meta>*{min-width:0}
 .br-dock .tile-meta .kill-pill{justify-content:center;font-size:.56rem;padding:1px 2px;gap:2px;overflow:hidden}
 .br-dock .tile-meta>:not(.kill-pill){grid-column:1/-1}
-.br-dock .tile-meta .kill-pill b{flex:none;display:inline;font-size:.68rem;overflow:visible;color:#fff}
+.br-dock .tile-meta .kill-pill{font-size:0;gap:3px;padding:2px 4px}
+.br-dock .tile-meta .kill-pill::before{content:"🎯";font-size:.7rem}.br-dock .tile-meta .played-pill::before{content:"🪂"}
+.br-dock .tile-meta .kill-pill b{flex:none;display:inline;font-size:.72rem;overflow:visible;color:#fff}
 .br-dock .tile-meta .tile-wep{justify-content:center;font-size:.6rem;padding:1px 4px;overflow:hidden;text-overflow:ellipsis}
-.br-dock .tile .sub-btn{font-size:.62rem}
+.br-dock .tile .sub-btn{display:none}
 @media(max-width:520px){.home-champs{gap:6px}.home-champ{padding:8px 4px}.home-champ img{width:28px;height:28px}.home-champ strong{font-size:11px}}
 @media(max-width:1280px){
  .br-stage-grid{grid-template-columns:minmax(240px,280px) minmax(360px,1fr) minmax(290px,330px);gap:10px}
