@@ -2225,6 +2225,8 @@ app.get("/api/records",(req,res)=>{const top=(rows,k)=>rows.filter(p=>p[k]>0).so
     modes:Object.fromEntries(["br","4v4"].map(mk=>{const co2=co.map(p=>({...p,...(p.byMode?.[mk]||{kills:0,booyahs:0,titles:0})})),pl2=pl.map(p=>({...p,...(p.byMode?.[mk]||{kills:0,booyahs:0,titles:0})}));
       return [mk,{topBid:site.records?.byMode?.[mk]?.topBid||null,coachTitles:one(top(co2,"titles"),"titles"),coachKills:one(top(co2,"kills"),"kills"),coachBooyahs:one(top(co2,"booyahs"),"booyahs"),playerTotal:one(top(pl2,"kills"),"kills")}]}))})});
 app.get("/api/coach-ranking",(req,res)=>res.set("Cache-Control","no-store").json(Object.values(site.coachRanking||{}).map(p=>({...p,futury:ftNickBadge(p.name),badges:rankBadges(p.name)}))));
+// saúde do servidor: o Railway só troca para a versão nova quando ela responde aqui; o script de publicação usa "live" para esperar as partidas acabarem
+app.get("/api/health",(req,res)=>res.set("Cache-Control","no-store").json({ ok: true, ...nowCounts(), live: Object.values(rooms).filter(r => r.st !== "lobby" && r.members.some(m => !m.spectator && io.sockets.sockets.has(m.sid))).length }));
 app.get("/api/sandbox",(req,res)=>res.set("Cache-Control","no-store").json({sandbox:SANDBOX_MODE}));
 function play(r) {
   const c = r.ch; if (c.busy || c.si >= c.S.length) return;
@@ -2909,6 +2911,8 @@ io.on("connection", s => {
 if (require.main === module) {
   schedulePollEnd();
   srv.listen(process.env.PORT || 3000, () => console.log("Leilão FFWS no ar na porta " + (process.env.PORT || 3000)));
+  // atualização: o Railway avisa com SIGTERM; avisa os jogadores e só fecha depois de alguns segundos (a versão nova já está no ar)
+  process.once("SIGTERM", () => { io.emit("serverUpdate"); setTimeout(() => process.exit(0), 8000).unref(); });
 } else {
   module.exports = { DATA, fill, mkBR, mkChamp, quedaSeeded, prepStage, stageIds, clsPlan, PHASES, C9_PROFILES, BR_WEAPONS, safeSpot, series, draftAuto, teamPlayersView, evaluateWeaponForPlayer, rollBagWeapons, chooseFromBackpack, weaponStatInfo, str, startAuction, runAuction, award, swapTrade };
 }
