@@ -2226,7 +2226,11 @@ app.get("/api/records",(req,res)=>{const top=(rows,k)=>rows.filter(p=>p[k]>0).so
       return [mk,{topBid:site.records?.byMode?.[mk]?.topBid||null,coachTitles:one(top(co2,"titles"),"titles"),coachKills:one(top(co2,"kills"),"kills"),coachBooyahs:one(top(co2,"booyahs"),"booyahs"),playerTotal:one(top(pl2,"kills"),"kills")}]}))})});
 app.get("/api/coach-ranking",(req,res)=>res.set("Cache-Control","no-store").json(Object.values(site.coachRanking||{}).map(p=>({...p,futury:ftNickBadge(p.name),badges:rankBadges(p.name)}))));
 // saúde do servidor: o Railway só troca para a versão nova quando ela responde aqui; o script de publicação usa "live" para esperar as partidas acabarem
-app.get("/api/health",(req,res)=>res.set("Cache-Control","no-store").json({ ok: true, ...nowCounts(), live: Object.values(rooms).filter(r => r.st !== "lobby" && r.members.some(m => !m.spectator && io.sockets.sockets.has(m.sid))).length }));
+// erros que escapam de uma sala não derrubam o servidor inteiro: registra e segue
+const CRASH = { n: 0, last: "" };
+const onCrash = kind => err => { CRASH.n++; CRASH.last = new Date().toISOString() + " " + kind + ": " + String(err && err.stack || err).slice(0, 600); console.error("[ERRO EVITADO]", CRASH.last); };
+if (require.main === module) { process.on("uncaughtException", onCrash("uncaughtException")); process.on("unhandledRejection", onCrash("unhandledRejection")); }
+app.get("/api/health",(req,res)=>res.set("Cache-Control","no-store").json({ ok: true, up: Math.round(process.uptime()), mem: Math.round(process.memoryUsage().rss / 1048576), errs: CRASH.n, ...nowCounts(), live: Object.values(rooms).filter(r => r.st !== "lobby" && r.members.some(m => !m.spectator && io.sockets.sockets.has(m.sid))).length }));
 app.get("/api/sandbox",(req,res)=>res.set("Cache-Control","no-store").json({sandbox:SANDBOX_MODE}));
 function play(r) {
   const c = r.ch; if (c.busy || c.si >= c.S.length) return;
