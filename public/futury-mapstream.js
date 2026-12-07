@@ -81,7 +81,7 @@
 .ms-mark.hot{opacity:1;box-shadow:0 0 0 3px rgba(45,212,191,.42),0 0 12px #2dd4bf}
 .ms-loot{font-size:12px;line-height:1;pointer-events:none;z-index:2}
 .ms-p{display:flex;flex-direction:column;align-items:center;gap:1px;pointer-events:none;z-index:3;contain:layout style}
-.ms-p .ball{width:31px;height:31px;border-radius:50%;border:2px solid var(--c);background:#111;display:grid;place-items:center;overflow:hidden;position:relative}
+.ms-p .ball{width:24px;height:24px;border-radius:50%;border:2px solid var(--c);background:#111;display:grid;place-items:center;overflow:hidden;position:relative}
 .ms-p .ball img{width:100%;height:100%;object-fit:contain}.ms-p .ball .bd{font-size:7px}
 .ms-p .nick{font-size:10px;line-height:1.15;color:#fff;background:rgba(0,0,0,.72);padding:0 4px;border-radius:3px;white-space:nowrap;max-width:80px;overflow:hidden;text-overflow:ellipsis}
 .ms-p .hp{width:30px;height:3px;border-radius:2px;background:rgba(255,255,255,.2);overflow:hidden}
@@ -94,7 +94,7 @@
 .ms-p.fol .ball{box-shadow:0 0 0 2px #fff,0 0 10px #fff}
 .ms-drop{display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none;z-index:4}
 .ms-drop .ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;border:1px dashed var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
-.ms-drop .ball{width:28px;height:28px;border-radius:50%;border:2px solid var(--c);background:#111;overflow:hidden;display:grid;place-items:center;position:relative;z-index:1}
+.ms-drop .ball{width:21px;height:21px;border-radius:50%;border:2px solid var(--c);background:#111;overflow:hidden;display:grid;place-items:center;position:relative;z-index:1}
 .ms-drop .ball img{width:100%;height:100%;object-fit:contain}
 .ms-drop .nick{font-size:10px;font-weight:800;color:#fff;background:rgba(0,0,0,.74);padding:1px 5px;border-radius:4px;white-space:nowrap;position:relative;z-index:1}
 .ms-drop.me .ball{box-shadow:0 0 0 3px #fbbf24,0 0 14px #fbbf24}
@@ -1266,7 +1266,7 @@
         : gCard("buy", t_("Comprar Gera Raio") + " · " + GERA_COST + "🪙", t_("restam {0}", geraLeft) + "/" + GERA_STOCK + " · " + t_("aperte G"), 'data-live="gera"');
       // aviso grande no mapa: raio inimigo em cima do seu time > seu raio caindo > mirando > raio guardado
       const enemyName = enemyArea ? String(byId(s, enemyArea[5])?.name || "").toUpperCase() : "";
-      const hudTxt = enemyArea ? "⚠️ " + t_("RAIO DE {0} NO SEU TIME — saia da área!", enemyName)
+      const hudTxt = enemyArea ? ""
         : myArea ? "⚡ " + t_("Seu raio está caindo") + " · " + secsLeft(myArea) + "s"
         : !geraMine || geraUsed ? "" : geraAim ? "🎯 " + t_("Clique no mapa onde o raio vai cair") + " · G " + t_("cancela")
         : geraBusy ? "⚡ " + t_("Gera Raio pronto: espere o raio que está no mapa acabar") : "⚡ " + t_("SEU TIME TEM GERA RAIO") + " · " + t_("aperte G ou clique aqui");
