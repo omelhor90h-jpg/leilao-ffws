@@ -300,13 +300,17 @@ button.go:hover:not(:disabled){filter:brightness(1.06);transform:translateY(-1px
 .br-dock .tile:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.45),0 0 0 1px color-mix(in srgb,var(--rc) 60%,transparent)}
 .br-dock .tile-top{flex-direction:column;gap:2px;width:100%;position:relative;padding-top:2px}
 .br-dock .tile .ph{width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--rc) 35%,#1a1a2e),#0b0b14);border:2px solid color-mix(in srgb,var(--rc) 70%,transparent);overflow:hidden;flex:none}
-.br-dock .tile .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.br-dock .tile .ph{position:relative;isolation:isolate;overflow:visible;margin:4px 0}
+.br-dock .tile .ph::before{content:"";position:absolute;inset:-26%;background:var(--ri) center/contain no-repeat;opacity:.7;z-index:-1;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--rc) 70%,transparent))}
+.br-dock .tile .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;position:relative;border-radius:50%}
+.br-dock .tile .rt sup{display:none}
 .br-dock .tile-top>div:nth-child(2){width:100%;display:flex;flex-direction:column;align-items:center;min-width:0}
 .br-dock .tile-top>div:nth-child(2)>small:first-child{position:absolute;top:0;left:0;font:800 8.5px/1 sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#cbd5e1;background:rgba(0,0,0,.55);padding:3px 5px;border-radius:5px}
 .br-dock .tile-top b{display:flex!important;justify-content:center;align-items:center;gap:3px;width:100%;font:900 12.5px/1.15 GFF,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
 .br-dock .tile-top b .fl{width:12px;height:12px;margin:0!important;flex:none}
 .br-dock .tile-top>div:nth-child(2)>small:last-child{font:900 9.5px/1.1 sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--rc)}
 .br-dock .tile .rt{position:static;order:9;align-self:center;margin:3px 0 0;font:900 16px/1 GFF,sans-serif;color:#111;background:linear-gradient(180deg,#fde68a,var(--y,#f7c61a));padding:3px 5px;border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.br-dock .tile .rt .synergy-tag{margin-left:3px;padding:1px 4px;border-radius:4px;background:#15803d;color:#fff;font:900 10px/1.2 sans-serif;vertical-align:3px;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
 .br-dock .tile-meta{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:2px;width:100%}
 .br-dock .tile-meta>*{min-width:0}
 .br-dock .tile-meta .kill-pill{justify-content:center;font-size:.56rem;padding:1px 2px;gap:2px;overflow:hidden}
@@ -1653,7 +1657,7 @@ function mine(t,staff,compactDock=false){
   const wepBadge=inChamp&&p&&wepNow?`<span class="tile-wep" data-my-wep="${p.n}" title="${liveMyWeps[p.n]||wepNow}">🔫 ${wepNow}</span>`:"";
   const roleCls=p?(p.role==="BOMBER"?"r-bomb":p.role==="SNIPER"||p.role==="SUPPORT"?"r-sup":"r-rush"):"";
   if(compactDock){
-   return `<div class="tile ${roleCls} ${sel==i?"sel":""} ${p?"":"empty"} ${p&&fit(i)&&fit(i)!=="ok"?"fit-"+fit(i):""}" ${p&&sw?`data-i="${i}"`:""}><div class="tile-top"><div class="ph">${p?photo(p):""}</div><div style="min-width:0;flex:1"><small>${i<4?tr("starter"):tr("reserve")}</small>${p?`<b>${fl(p)}${playerName(p)}</b><small>${p.role}${alt(p)}${igl(p)}</small>`:""}</div>${p?`<span class="rt">${ov(p)}${syn}</span>`:""}</div>${p?`<div class="tile-meta">${killsBadge}${wepBadge}${fit(i)==="off"?`<small class="fit-tag">${ui("fora da função")}</small>`:fit(i)==="alt"?`<small class="fit-tag">${ui("improvisando")}</small>`:""}</div>`:""}${subBtn}</div>`;
+   return `<div class="tile ${roleCls} ${sel==i?"sel":""} ${p?"":"empty"} ${p&&fit(i)&&fit(i)!=="ok"?"fit-"+fit(i):""}" ${p&&sw?`data-i="${i}"`:""}><div class="tile-top"><div class="ph"${p?` style="--ri:url(/img/icons/${encodeURIComponent(p.role)}.webp)"`:""}>${p?photo(p):""}</div><div style="min-width:0;flex:1"><small>${i<4?tr("starter"):tr("reserve")}</small>${p?`<b>${fl(p)}${playerName(p)}</b><small>${p.role}${alt(p)}${igl(p)}</small>`:""}</div>${p?`<span class="rt">${ov(p)}${syn}</span>`:""}</div>${p?`<div class="tile-meta">${killsBadge}${wepBadge}${fit(i)==="off"?`<small class="fit-tag">${ui("fora da função")}</small>`:fit(i)==="alt"?`<small class="fit-tag">${ui("improvisando")}</small>`:""}</div>`:""}${subBtn}</div>`;
   }
   return `<div class="tile ${sel==i?"sel":""} ${p?"":"empty"} ${p&&fit(i)&&fit(i)!=="ok"?"fit-"+fit(i):""}" ${p&&sw?`data-i="${i}"`:""}><div class="ph">${p?photo(p):""}</div><div><small>${i<4?tr("starter"):tr("reserve")}</small>${p?`<b>${fl(p)}${playerName(p)}</b><small>${p.role}${alt(p)}${igl(p)}${paid(p)}</small>${p&&fit(i)==="off"?`<small class="fit-tag">${ui("fora da função")}</small>`:p&&fit(i)==="alt"?`<small class="fit-tag">${ui("improvisando")}</small>`:""}${killsBadge||wepBadge?`<div class="tile-meta">${killsBadge}${wepBadge}</div>`:""}`:""}</div>${p?`<span class="rt">${ov(p)}${syn}</span>`:""}</div>`;
  };
