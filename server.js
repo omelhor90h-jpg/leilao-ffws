@@ -379,10 +379,16 @@ function pushBid(r, entry) {
     else emitState(socket, r, m);
   }
 }
+const OPEN_LIST_LIMIT = 12;
 const listOpen = () => Object.values(rooms).filter(r => r.cfg.open).map(r => ({
   code: r.code, host: r.members.find(m => m.sid === r.host)?.name, n: participants(r).length,
   total: r.cfg.total, theme: r.cfg.theme, roomName: r.cfg.roomName, started: r.st !== "lobby"
-}));
+})).sort((a, b) => {
+  const ja = !a.started && a.n < a.total, jb = !b.started && b.n < b.total; // salas em que ainda dá pra entrar
+  if (ja !== jb) return ja ? -1 : 1;
+  if (a.started !== b.started) return a.started ? 1 : -1;
+  return b.n - a.n;
+}).slice(0, OPEN_LIST_LIMIT);
 const freeLogo = (r, m) => { const used = new Set(r.members.filter(x => x != m).map(x => x.logo)); const ts = dat(r).teams; if (m && m.logo && !used.has(m.logo) && ts.some(t => t.n == m.logo)) return m.logo; return (ts.find(t => !used.has(t.n)) || ts[0]).n; };
 
 // ---------- leilão ----------
@@ -2107,6 +2113,20 @@ function queda(r, c, want = {}) {
         const lag = (ev.length - ev0) * GAS_SLOW;
         if (x.rotCut) x.cutHold = (x.cutHold || 0) + lag; else x.hold = (x.hold || 0) + lag;
         holds.push([ev.length - lag - 1e-6, ev.length - 1e-6, x.t.id]); // termina um tiquinho antes para não emendar com a parada de briga do próximo lance
+      }
+    }
+    // Time que largou a briga e ficou no gás corre para a safe: não deixa o hold acumulado matá-lo sozinho no gás.
+    if (zoneP() >= .35 && ev.length > ev0) {
+      const inFight = new Set();
+      for (const q of engaged) { inFight.add(q.a); inFight.add(q.v); }
+      const zc = zoneAt(zone, zoneP()), zr = zoneR(), step = ev.length - ev0;
+      for (const x of alive) {
+        if (x.heart || !x.up.length || inFight.has(x) || fled.has(x)) continue;
+        const p = posAt(x);
+        if (Math.hypot(p.x - zc.x, p.y - zc.y) <= zr) continue; // já está dentro da safe
+        // sem briga e fora da safe: devolve o hold acumulado para acelerar a entrada (sprint para dentro)
+        if (x.rotCut) x.cutHold = Math.max(0, (x.cutHold || 0) - step);
+        else x.hold = Math.max(0, (x.hold || 0) - step);
       }
     }
   }

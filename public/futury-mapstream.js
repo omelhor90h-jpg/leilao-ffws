@@ -902,7 +902,7 @@
   let focus = null, follow = null;
   document.addEventListener("click", e => {
     if (e.target.closest?.("[data-unfollow]")) { follow = null; lastDomPaint = 0; return; }
-    const row = e.target.closest?.(".ms-team[data-follow]"); if (!row) return;
+    const row = e.target.closest?.("[data-follow]"); if (!row) return;
     const id = +row.dataset.follow; follow = follow === id ? null : id; lastDomPaint = 0;
   });
   const focusEvent = (i, ms) => { focus = { i: +i, until: Date.now() + ms }; };
@@ -1016,7 +1016,8 @@
       want = clamp(70 / Math.max(26, Math.max(...xs) - Math.min(...xs) + 10, Math.max(...ys) - Math.min(...ys) + 10), 1, 1.6); // zoom máximo menor: a imagem do mapa tem 1000 px e borrava ao aproximar demais
       cx = (Math.min(...xs) + Math.max(...xs)) / 2; cy = (Math.min(...ys) + Math.max(...ys)) / 2;
     }
-    const cam = view.cam = view.cam && !ended ? view.cam : { zs: want, cx, cy }, ease = .12;
+    if (geraAim) { want = 1; cx = 50; cy = 50; } // mirando o raio: mostra o mapa inteiro sem zoom para o clique cair exatamente onde o técnico toca
+    const cam = view.cam = view.cam && !ended ? view.cam : { zs: want, cx, cy }, ease = geraAim ? 1 : .12;
     cam.zs += (want - cam.zs) * ease; cam.cx += (cx - cam.cx) * ease; cam.cy += (cy - cam.cy) * ease;
     const zs = cam.zs, zx = clamp(50 - cam.cx * zs, 100 - 100 * zs, 0), zy = clamp(50 - cam.cy * zs, 100 - 100 * zs, 0); view.camZ = { zs, zx, zy };
     view.world.style.transform = `translate3d(${(zx / 100 * mapW).toFixed(2)}px,${(zy / 100 * mapH).toFixed(2)}px,0) scale(${zs.toFixed(4)})`;
