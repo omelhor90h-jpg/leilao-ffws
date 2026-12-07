@@ -1248,11 +1248,11 @@ const SANDBOX_MODE = process.env.FFWS_SANDBOX === "1";
 const PICK_MS = SANDBOX_MODE ? 120000 : 30000; // tempo para escolher queda e rotação antes de cada queda (2 min no sandbox)
 const MAX_ROT = 10;     // pontos de rotação por time
 // Gera Raio: item da loja, 7 moedas, 1 por time; em cada queda só os 5 primeiros times que comprarem levam; só um raio por vez no mapa. O time guarda e joga numa troca
-// ou no fim da partida: abre uma área (GERA_R, % do mapa) que tira GERA_DMG de vida (fixo) a cada toque em quem estiver dentro, por GERA_LANCES lances.
+// ou no fim da partida: abre uma área (GERA_R, % do mapa) que tira GERA_DMG de vida (fixo) a cada toque em quem estiver dentro (no máximo GERA_MAX_HITS toques por jogador: 30-90), por GERA_LANCES lances.
 const GAS_SLOW = 0; // no gás o time anda normal (sai do gás sem ficar mais lento)
 const GAS_EXP = 1.5; // e é 50% mais fácil de ser derrubado
 const REVIVE_FALL = 2; // lances que o revivido na loja passa caindo (sem atirar nem levar tiro)
-const GERA = "Gera Raio", GERA_COST = 7, GERA_STOCK = 5, GERA_R = 5, GERA_DMG = 30, GERA_LANCES = 9, GERA_RANGE = 7, GERA_THROW = 20; // área maior; 9 lances ≈ 30 s de jogo (7,5 s na tela em 4x); o técnico mira até GERA_THROW % do mapa
+const GERA = "Gera Raio", GERA_COST = 7, GERA_STOCK = 5, GERA_R = 5, GERA_DMG = 30, GERA_MIN_HITS = 1, GERA_MAX_HITS = 3, GERA_LANCES = 9, GERA_RANGE = 7, GERA_THROW = 20; // área maior; 9 lances ≈ 30 s de jogo (7,5 s na tela em 4x); o técnico mira até GERA_THROW % do mapa
 const FRESH_REV_EXP = 1.8; // revivido acabou de pousar (1º lance no chão): mais fácil de derrubar
 const AHEAD_BONUS = .2; // time que já está dentro da próxima safe (jogou adiantado): +20% no tiro e menos exposto
 const RADIO_COST = 2, RADIO_BONUS = .2, RADIO_MAX = 2; // rádio: 2 moedas, mostra a safe depois da próxima e deixa o time 20% mais forte no tiro até o fim da queda (soma: 2 rádios = 40%); compra a qualquer momento, até 2 por queda
@@ -1780,6 +1780,9 @@ function queda(r, c, want = {}) {
         x.lastHit = ev.length;
         for (const pl of x.up.slice()) {
           if (!alive.includes(x) || alive.length < 2) break;
+          // cada raio tira 30; cada jogador leva de 1 a 3 raios por área (30-90 de dano no total)
+          const hit = (area.hits ||= new Map()).get(pl) || { n: 0, cap: GERA_MIN_HITS + Math.floor(Math.random() * (GERA_MAX_HITS - GERA_MIN_HITS + 1)) };
+          area.hits.set(pl, hit); if (hit.n >= hit.cap) continue; hit.n++;
           const dmg = GERA_DMG, hp = (x.hp.get(pl) ?? 200) - dmg;
           if (hp <= 0) { x.hp.set(pl, 0); knock(x, area.team, 0, 0, pl, area.holder, GERA, dmg, dmg); }
           else x.hp.set(pl, hp);
