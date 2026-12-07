@@ -25,9 +25,12 @@ app.use((req, res, next) => {
   next();
 });
 app.use(express.static(PUB, {setHeaders(res, file) {
-  if (/\.(png|webp|jpe?g|woff2?|ttf)$/i.test(file)) res.setHeader("Cache-Control", "public, max-age=86400");
+  const f = file.replace(/\\/g, "/");
+  if (/\.(woff2?|ttf)$/i.test(f)) res.setHeader("Cache-Control", "public, max-age=31536000, immutable"); // fontes nunca mudam
+  else if (/photos\//i.test(f)) res.setHeader("Cache-Control", "public, max-age=86400"); // fotos de jogadores podem trocar: revalida em 1 dia
+  else if (/\.(png|webp|jpe?g)$/i.test(f)) res.setHeader("Cache-Control", "public, max-age=2592000"); // mapas, logos e ícones mudam raramente: 30 dias (menos egress para quem volta)
   // Código sempre confere com o servidor: depois de um deploy ninguém fica preso na versão antiga.
-  else if (/\.(js|html|css)$/i.test(file)) res.setHeader("Cache-Control", "no-cache");
+  else if (/\.(js|html|css)$/i.test(f)) res.setHeader("Cache-Control", "no-cache");
 }}));
 const nz = s => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().replace(/[^A-Z0-9]/g, "");
 let catalogJson;
@@ -1249,6 +1252,7 @@ const FORCE_RANGE = 6;   // % do mapa: dois times assim tão perto trocam tiro (
 const FLEE_CHANCE = .4;  // ...a não ser o time com 1 só jogador de pé, que pode fugir e depois tentar salvar na loja
 const GAS_HP_DMG = [0, 8, 18, 34, 58, 85, 110]; // dano real de HP por lance fora da safe (fases 1 a 7, estilo Free Fire)
 const GAS_STACK = 3; // o gás acumula quando o time insiste em ficar fora da safe
+const SAFE_HEAL = 8, SAFE_HEAL_CAP = 150, SAFE_HEAL_GAS_WAIT = 4; // cura passiva na safe: +HP/lance até SAFE_HEAL_CAP (sem kit não enche); só volta SAFE_HEAL_GAS_WAIT lances depois de sair do gás, pra tankar gás deixar sequela
 const FLEE_REVIVE = .7;  // chance de revive de quem fugiu (o normal é .33), se tiver loja perto e 4 moedas
 const FIGHT_RANGE = 6.2; // % do mapa: quanto maior, mais longe os times brigam
 const KILL_RANGE = 8; // % do mapa: alcance de abate (~80m); de mais longe não mata (era 13,5)
@@ -1705,17 +1709,18 @@ function queda(r, c, want = {}) {
       const distOut = Math.hypot(at.x - zc.x, at.y - zc.y) - zr;
       if (distOut <= 0.4) {
         team.gasT = 0;
-        // Dentro da safe e fora de trocação recente: recuperação leve de HP com kits
-        if (ev.length - (team.lastHit || -99) >= 5) {
+        // Dentro da safe, fora de trocação recente E alguns lances depois de sair do gás: recuperação leve com kits.
+        // O teto fica abaixo de 200 (sem kit o time não enche a vida), então tankar gás deixa sequela até o fim da queda.
+        if (ev.length - (team.lastHit || -99) >= 5 && ev.length - (team.lastGas || -99) >= SAFE_HEAL_GAS_WAIT) {
           for (const p of team.up) {
             const cur = team.hp.get(p) ?? 200;
-            if (cur < 200) team.hp.set(p, Math.min(200, cur + 8));
+            if (cur < SAFE_HEAL_CAP) team.hp.set(p, Math.min(SAFE_HEAL_CAP, cur + SAFE_HEAL));
           }
         }
         continue;
       }
       if (zp < .2) continue; // fase 1: safe ainda aberta (não dá dano letal)
-      team.gasT = (team.gasT || 0) + 1; // lances seguidos no gás
+      team.gasT = (team.gasT || 0) + 1; team.lastGas = ev.length; // lances seguidos no gás
       const baseDmg = GAS_HP_DMG[ph - 1] || 0;
       if (!baseDmg) continue;
       const stackMul = 1 + Math.min(1.5, (team.gasT - 1) / GAS_STACK * 0.45) + Math.min(0.35, distOut * 0.015);
@@ -1826,8 +1831,8 @@ function queda(r, c, want = {}) {
       });
       (want.radio?.[id] || []).forEach(({ at, ph, pre }, j) => {
         if (at > ev.length || doneReq.has("a" + id + ":" + j)) return;
-        if (pre) { // encomendado: compra no primeiro lance em que o time tiver moedas
-          if (zoneP() >= .6) { doneReq.add("a" + id + ":" + j); return; }
+        if (pre) { // encomendado: compra no primeiro lance em que o time tiver 2 moedas (como diz o botão)
+          if (zoneP() >= .85) { doneReq.add("a" + id + ":" + j); return; } // só desiste bem no fim, quando o rádio já não ajuda
           if (!team.up.length || upCoins(team) < RADIO_COST) return;
           ph = Math.min(4, Math.floor(Math.min(1, ev.length / expected) * 5));
         }
