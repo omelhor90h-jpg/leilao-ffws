@@ -1,6 +1,6 @@
 // Leilão FFWS online: o servidor manda em tudo (relógio, lances, trocas, campeonato).
 const express = require("express"), http = require("http"), fs = require("fs"), path = require("path");
-const { randomBytes, createHash, timingSafeEqual } = require("node:crypto");
+const { randomBytes, createHash, createHmac, timingSafeEqual } = require("node:crypto");
 const { Server } = require("socket.io");
 const PUB = path.join(__dirname, "public"), THEMES = require("./data/themes.json"), DATA = {};
 for (const id of Object.keys(THEMES)) DATA[id] = require(`./data/${id}.json`);
@@ -2330,47 +2330,54 @@ function runPlay(r) {
   const ms = br ? brMs(c) : 650; // mapa: 4x ou 6x no relógio da partida (o anfitrião escolhe)
   c.live={n:s.n,ids:br?stageIds(c,s):null,map:result.map,exp:result.exp,drops:result.drops,rots:result.rots,zone:result.zone,stores:result.stores,loot:result.loot,lootUps:result.lootUps,initWeapons:result.initWeapons,coins:result.coins,pickups:result.pickups,ground:result.ground,lootWeaponStats:result.lootWeaponStats,lootPicks:result.lootPicks,barr:result.barr,barrPicks:result.barrPicks,hearts:result.hearts,holds:result.holds,engPairs:result.engPairs,detours:result.detours,rotCuts:result.rotCuts,radioPicks:result.radioPicks,geraPicks:result.geraPicks,geraAreas:result.geraAreas,cs:br?undefined:cs,roundMs:CS_ROUND_MS,gapMs:CS_GAP_MS,ev,ms,w:br?slowW(ev):undefined,start:Date.now()}; push(r);
   io.to(r.code).emit("feed", { n: s.n, ev, ms });
+  // o que a queda ao vivo precisa para terminar ou ser refeita fica em c.liveCtx (dá para salvar e retomar numa versão nova do servidor)
+  c.liveCtx = { si: c.si, br, priorKills: [...priorKills], result, snap, seed, want, lineup, cs };
+  armLive(r);
+}
+// liga o fim da queda ao vivo e as ações do técnico no meio dela a partir de c.liveCtx
+function armLive(r) {
+  const c = r.ch, x = c.liveCtx, s = c.S[x.si], br = x.br, priorKills = new Map(x.priorKills);
   const finish = () => {
     if (!rooms[r.code] || r.ch != c) return;
     if (c.last) c.hist.unshift({ ...c.last, ev: br ? roundHighlights(c.last.ev) : c.last.ev });
-    c.live=null; c.liveT=null; c.liveMvp=null; c.liveAct = null; c.last = { n: s.n, day: s.day, ...result };
+    c.live=null; c.liveCtx=null; c.liveT=null; c.liveMvp=null; c.liveAct = null; c.last = { n: s.n, day: s.day, ...x.result };
     c.si++; c.busy = 0;
     if (c.si >= c.S.length) awardNextAuctionBonus(r);
-    try { recordResults(r,priorKills,result,br?[]:cs); } catch(error){console.error("Falha ao salvar ranking",error.message)}
+    try { recordResults(r,priorKills,x.result,br?[]:x.cs); } catch(error){console.error("Falha ao salvar ranking",error.message)}
     push(r);
     if (c.auto && c.autoDay != null && c.S[c.si]?.day !== c.autoDay) { c.auto = 0; c.autoDay = null; push(r); } // "simular o dia": para no fim do dia
     if (c.auto && c.si < c.S.length) c.nextTimer = setTimeout(() => { if (r.ch === c && c.auto) play(r); }, 15000);
   };
-  c.liveDone = finish; c.liveTimer = setTimeout(finish, (br ? liveUnits(c.live) * ms : Math.max(0, ...ev.map(e => e.at || 0))) + 3000);
+  c.liveDone = finish; clearTimeout(c.liveTimer); c.liveTimer = setTimeout(finish, Math.max(0, (br ? liveUnits(c.live) * c.live.ms : Math.max(0, ...c.live.ev.map(e => e.at || 0))) + 3000 - (Date.now() - c.live.start)));
   // botão "abrir barracão": refaz a queda com a mesma semente; tudo antes do lance do clique sai igual
   // ações do técnico no meio da queda (abrir barracão, rádio): refaz a queda com a mesma semente; tudo antes do lance do clique sai igual
-  const exp = result.exp || Math.max(1, Math.round((stageIds(c, s)?.length || r.teams.length) * 4));
+  const exp = x.result.exp || Math.max(1, Math.round((stageIds(c, s)?.length || r.teams.length) * 4));
   c.liveAct = br ? (tid, kind, o) => {
     const live = c.live; if (!live || live.n !== s.n) return false;
     const at = Math.floor(liveClock(live, Date.now() - live.start)) + 1, ph = Math.min(4, Math.floor(Math.min(1, at / exp) * 5));
     if (at >= live.ev.length || live.ev.some((e, k) => k < at && e.t === "out" && e.team === tid)) return false; // acabou ou o time já saiu
     if (kind === "barr") return false; // barracão abre sozinho quando o time passa por cima
     if (kind === "radio") {
-      if ((live.radioPicks || []).filter(x => x[1] === tid).length >= RADIO_MAX || (want.radio[tid] || []).some(a => a.at >= at)) return false; // até 2 rádios por queda
-      (want.radio[tid] ||= []).push({ at, ph });
+      if ((live.radioPicks || []).filter(x => x[1] === tid).length >= RADIO_MAX || (x.want.radio[tid] || []).some(a => a.at >= at)) return false; // até 2 rádios por queda
+      (x.want.radio[tid] ||= []).push({ at, ph });
     } else if (kind === "gera") {
       const n = (live.geraPicks || []).filter(x => x[0] < at).length;
-      if (n >= GERA_STOCK || (live.geraPicks || []).some(x => x[1] === tid && x[0] < at) || (want.gera[tid] || []).length) return false; // 1 por time, 5 por queda
-      (want.gera[tid] ||= []).push({ at });
+      if (n >= GERA_STOCK || (live.geraPicks || []).some(x => x[1] === tid && x[0] < at) || (x.want.gera[tid] || []).length) return false; // 1 por time, 5 por queda
+      (x.want.gera[tid] ||= []).push({ at });
     } else if (kind === "geraUse") {
       const has = (live.geraPicks || []).some(x => x[1] === tid && x[0] < at), used = live.ev.some((e, k) => k < at && e.t === "raio" && e.team === tid);
-      if (!has || used || (want.geraUse[tid] || []).some(a => a.at >= at)) return false;
-      (want.geraUse[tid] ||= []).push(o && Number.isFinite(o.x) ? { at, x: o.x, y: o.y } : { at });
+      if (!has || used || (x.want.geraUse[tid] || []).some(a => a.at >= at)) return false;
+      (x.want.geraUse[tid] ||= []).push(o && Number.isFinite(o.x) ? { at, x: o.x, y: o.y } : { at });
     } else return false;
-    Object.assign(c, structuredClone(snap));
-    const now = r.teams.map(t => t.p); r.teams.forEach((t, i) => { t.p = lineup[i] || t.p; });
-    try { result = quedaSeeded(r, c, seed, want); } finally { r.teams.forEach((t, i) => { t.p = now[i]; }); }
-    Object.assign(live, { ev: result.ev, w: slowW(result.ev), lootUps: result.lootUps, pickups: result.pickups, lootPicks: result.lootPicks, barrPicks: result.barrPicks, holds: result.holds, engPairs: result.engPairs, detours: result.detours, radioPicks: result.radioPicks, geraPicks: result.geraPicks, geraAreas: result.geraAreas, rotCuts: result.rotCuts });
+    Object.assign(c, structuredClone(x.snap));
+    const now = r.teams.map(t => t.p); r.teams.forEach((t, i) => { t.p = x.lineup[i] || t.p; });
+    try { x.result = quedaSeeded(r, c, x.seed, x.want); } finally { r.teams.forEach((t, i) => { t.p = now[i]; }); }
+    Object.assign(live, { ev: x.result.ev, w: slowW(x.result.ev), lootUps: x.result.lootUps, pickups: x.result.pickups, lootPicks: x.result.lootPicks, barrPicks: x.result.barrPicks, holds: x.result.holds, engPairs: x.result.engPairs, detours: x.result.detours, radioPicks: x.result.radioPicks, geraPicks: x.result.geraPicks, geraAreas: x.result.geraAreas, rotCuts: x.result.rotCuts });
     clearTimeout(c.liveTimer); c.liveTimer = setTimeout(finish, Math.max(0, liveUnits(live) * live.ms + 3000 - (Date.now() - live.start)));
-    if (kind === "barr") return result.barrPicks.some(([k, t, j]) => t === tid && j === o && k >= at);
-    if (kind === "radio") return result.radioPicks.some(([k, t]) => t === tid && k >= at);
-    if (kind === "gera") { const ok = result.geraPicks.some(([k, t]) => t === tid && k >= at); if (!ok) delete want.gera[tid]; return ok; }
-    if (kind === "geraUse") { const ok = result.ev.some((e, k) => k >= at && e.t === "raio" && e.team === tid); if (!ok) want.geraUse[tid].pop(); return ok; }
+    if (kind === "barr") return x.result.barrPicks.some(([k, t, j]) => t === tid && j === o && k >= at);
+    if (kind === "radio") return x.result.radioPicks.some(([k, t]) => t === tid && k >= at);
+    if (kind === "gera") { const ok = x.result.geraPicks.some(([k, t]) => t === tid && k >= at); if (!ok) delete x.want.gera[tid]; return ok; }
+    if (kind === "geraUse") { const ok = x.result.ev.some((e, k) => k >= at && e.t === "raio" && e.team === tid); if (!ok) x.want.geraUse[tid].pop(); return ok; }
     return true;
   } : null;
 }
@@ -2620,6 +2627,7 @@ io.on("connection", s => {
   });
   // sandbox: termina o leilão na hora (para gravar vídeo): o que não foi leiloado vira sobra e completa os times
   s.on("needFull", () => { s.data.sent = {}; const x = ctx(); if (x) emitState(s, x.r, x.m); }); // o navegador perdeu a cópia: manda tudo de novo
+  s.on("sandboxHandoff", async () => { if (!SANDBOX_MODE) return; io.emit("serverUpdate"); await handOff(); process.exit(0); }); // sandbox: testa a passagem das salas (salva em disco e desliga)
   s.on("sandboxSkipAuction", () => {
     const r = SANDBOX_MODE && host(); if (!r || r.st !== "auction" || r.sob) return;
     clearInterval(r.iv); clearTimeout(r.to);
@@ -2908,11 +2916,86 @@ io.on("connection", s => {
     push(r);
   });
 });
+// ---------- passagem das salas para a versão nova (atualização sem parar a partida) ----------
+// Na troca de versão o Railway liga a nova, manda o tráfego para ela e avisa a antiga com SIGTERM. A antiga congela os
+// cronômetros, empacota as salas (com Map/Set e referências) e manda para a nova; os jogadores reconectam e voltam à mesma sala.
+const HANDOFF_KEY = process.env.HANDOFF_KEY || process.env.ADMIN_PASSWORD || (SANDBOX_MODE ? "sandbox" : "");
+const handoffSig = body => createHmac("sha256", HANDOFF_KEY).update(body).digest("hex");
+const HANDOFF_FILE = path.join(storeDir, "handoff.json");
+function packState(root) {
+  const ids = new Map(); let n = 0;
+  const enc = v => {
+    if (v === null || typeof v !== "object") return typeof v === "function" || typeof v === "symbol" || typeof v === "bigint" ? undefined : v;
+    const cn = v.constructor?.name; if (cn === "Timeout" || cn === "Immediate" || cn === "Socket" || cn === "Server") return undefined;
+    if (ids.has(v)) return { $r: ids.get(v) };
+    const id = n++; ids.set(v, id);
+    if (Array.isArray(v)) return { $i: id, $a: v.map(x => { const e = enc(x); return e === undefined ? null : e; }) };
+    if (v instanceof Map) return { $i: id, $m: [...v].map(([k, x]) => [enc(k), enc(x)]) };
+    if (v instanceof Set) return { $i: id, $s: [...v].map(enc) };
+    if (v instanceof Date) return { $i: id, $d: +v };
+    const o = {}; for (const k in v) { const e = enc(v[k]); if (e !== undefined) o[k] = e; } return { $i: id, $o: o };
+  };
+  return enc(root);
+}
+function unpackState(p) {
+  const ids = [];
+  const dec = v => {
+    if (v === null || typeof v !== "object") return v;
+    if ("$r" in v) return ids[v.$r];
+    if ("$a" in v) { const a = ids[v.$i] = []; for (const x of v.$a) a.push(dec(x)); return a; }
+    if ("$m" in v) { const m = ids[v.$i] = new Map(); for (const [k, x] of v.$m) m.set(dec(k), dec(x)); return m; }
+    if ("$s" in v) { const st = ids[v.$i] = new Set(); for (const x of v.$s) st.add(dec(x)); return st; }
+    if ("$d" in v) return ids[v.$i] = new Date(v.$d);
+    const o = ids[v.$i] = {}; for (const k in v.$o) o[k] = dec(v.$o[k]); return o;
+  };
+  return dec(p);
+}
+function stopRoomTimers(r) {
+  clearInterval(r.iv); clearTimeout(r.to); clearTimeout(r.poll?.timer);
+  const c = r.ch; if (c) { clearTimeout(c.liveTimer); clearTimeout(c.nextTimer); clearTimeout(c.pickTimer); clearInterval(c.draftIv); (botTimers.get(c) || []).forEach(clearTimeout); }
+  for (const m of r.members) clearTimeout(m.grace);
+}
+// religa os cronômetros de uma sala recebida (os horários de fim são absolutos, então continuam de onde pararam)
+function rearmRoom(r) {
+  const now = Date.now();
+  for (const m of r.members) { const old = m.sid; m.grace = setTimeout(() => { if (m.sid === old && r.members.includes(m)) removeMember(r, m); }, 5 * 60 * 1000); }
+  if (r.st === "auction") { r.iv = setInterval(() => tick(r), 100); if (!r.cur && !r.lots) r.to = setTimeout(() => next(r), 1000); }
+  if (r.st === "sobras" && r.poll) r.poll.timer = setTimeout(() => updatePoll(r, true), Math.max(0, r.poll.end - now));
+  const c = r.st === "champ" && r.ch; if (!c) return;
+  if (c.live && c.liveCtx) armLive(r); else if (c.live) { c.live = null; c.busy = 0; }
+  if (c.pick) c.pickTimer = setTimeout(() => endPick(r, c), Math.max(0, c.pick.until - now));
+  if (c.draft) c.draftIv = setInterval(() => draftTick(r, c), 400);
+  if (c.auto && !c.live && !c.pick && !c.busy && c.si < c.S.length) c.nextTimer = setTimeout(() => { if (r.ch === c && c.auto) play(r); }, 15000);
+}
+function adoptRooms(data) {
+  let n = 0;
+  for (const [code, r] of Object.entries(data?.rooms || {})) { if (rooms[code]) continue; rooms[code] = r; try { rearmRoom(r); n++; } catch (e) { delete rooms[code]; console.error("sala", code, "não voltou:", e.message); } }
+  return n;
+}
+function packRooms() { for (const r of Object.values(rooms)) stopRoomTimers(r); return JSON.stringify(packState({ at: Date.now(), rooms })); }
+app.post("/api/handoff", express.text({ type: "*/*", limit: "64mb" }), (req, res) => {
+  if (!HANDOFF_KEY) return res.sendStatus(404);
+  const body = typeof req.body === "string" ? req.body : "", sig = String(req.get("x-handoff") || ""), want = handoffSig(body);
+  if (sig.length !== want.length || !timingSafeEqual(Buffer.from(sig), Buffer.from(want))) return res.sendStatus(403);
+  try { const n = adoptRooms(unpackState(JSON.parse(body))); console.log("Salas recebidas da versão anterior:", n); res.json({ ok: true, rooms: n }); }
+  catch (e) { console.error("handoff inválido:", e.message); res.sendStatus(400); }
+});
+async function handOff() {
+  if (!Object.keys(rooms).length) return;
+  const body = packRooms();
+  try { fs.mkdirSync(storeDir, { recursive: true }); fs.writeFileSync(HANDOFF_FILE, body); } catch {}
+  const url = process.env.HANDOFF_URL || (process.env.RAILWAY_PUBLIC_DOMAIN ? `https://${process.env.RAILWAY_PUBLIC_DOMAIN}/api/handoff` : null);
+  if (!url || !HANDOFF_KEY) return;
+  try { const res = await fetch(url, { method: "POST", headers: { "content-type": "text/plain", "x-handoff": handoffSig(body) }, body, signal: AbortSignal.timeout(8000) }); console.log("Salas enviadas para a versão nova:", res.status, await res.text()); }
+  catch (e) { console.error("Não deu para enviar as salas:", e.message); }
+}
+// ao ligar: se a versão anterior deixou as salas em disco há pouco (mesmo disco/volume), retoma
+try { const st = fs.statSync(HANDOFF_FILE); if (Date.now() - st.mtimeMs < 3 * 60 * 1000) console.log("Salas retomadas do disco:", adoptRooms(unpackState(JSON.parse(fs.readFileSync(HANDOFF_FILE, "utf8"))))); fs.rmSync(HANDOFF_FILE, { force: true }); } catch {}
 if (require.main === module) {
   schedulePollEnd();
   srv.listen(process.env.PORT || 3000, () => console.log("Leilão FFWS no ar na porta " + (process.env.PORT || 3000)));
   // atualização: o Railway avisa com SIGTERM; avisa os jogadores e só fecha depois de alguns segundos (a versão nova já está no ar)
-  process.once("SIGTERM", () => { io.emit("serverUpdate"); setTimeout(() => process.exit(0), 8000).unref(); });
+  process.once("SIGTERM", async () => { io.emit("serverUpdate"); await handOff(); setTimeout(() => process.exit(0), 1500).unref(); });
 } else {
   module.exports = { DATA, fill, mkBR, mkChamp, quedaSeeded, prepStage, stageIds, clsPlan, PHASES, C9_PROFILES, BR_WEAPONS, safeSpot, series, draftAuto, teamPlayersView, evaluateWeaponForPlayer, rollBagWeapons, chooseFromBackpack, weaponStatInfo, str, startAuction, runAuction, award, swapTrade };
 }
