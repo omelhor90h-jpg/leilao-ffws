@@ -307,12 +307,12 @@ function chatAdd(r, entry) { r.chat = [...(r.chat || []), {...entry, time: Date.
 // (eventos, loot, moedas...) só vão quando mudam (mesma referência = já enviado para este socket). O cliente reaproveita a cópia anterior.
 function emitState(socket, r, m) {
   const o = view(r, m), ch = o.ch, sent = socket.data.sent ||= {};
-  if (sent.room !== r.code) { sent.room = r.code; sent.last = undefined; sent.live = null; sent.liveN = null; }
+  if (sent.room !== r.code) { sent.room = r.code; sent.last = undefined; sent.live = null; sent.liveRef = null; sent.liveN = null; }
   if (ch) {
     if (ch.last && ch.last === sent.last) ch.last = { same: 1 }; else sent.last = ch.last;
     if (ch.live) {
       const raw = r.ch.live, same = [];
-      if (sent.liveRef !== raw) { sent.liveRef = raw; sent.live = {}; }
+      if (sent.liveRef !== raw || !sent.live) { sent.liveRef = raw; sent.live = {}; }
       for (const k in raw) { const v = raw[k]; if (v && typeof v === "object") { if (sent.live[k] === v) { same.push(k); delete ch.live[k]; } else sent.live[k] = v; } }
       if (same.length) ch.liveSame = same;
     } else { sent.liveRef = null; sent.live = null; }
