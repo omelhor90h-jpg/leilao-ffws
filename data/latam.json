@@ -129,7 +129,8 @@
       "fl": "brazil",
       "role": "BOMBER",
       "igl": true,
-      "alt": "RUSHER"
+      "alt": "RUSHER",
+      "note": "🏆 Campeões do FFWS LATAM 2026"
     },
     {
       "n": "GAMEZK1NG",
@@ -137,35 +138,40 @@
       "r": 98,
       "fl": "chile",
       "role": "RUSHER",
-      "igl": true
+      "igl": true,
+      "note": "🏆 Campeões do FFWS LATAM 2026"
     },
     {
       "n": "DELLA",
       "team": "LYON",
       "r": 92,
       "fl": "argentina",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "note": "🏆 Campeões do FFWS LATAM 2026"
     },
     {
       "n": "JOKER",
       "team": "LYON",
       "r": 98,
       "fl": "chile",
-      "role": "SNIPER"
+      "role": "SNIPER",
+      "note": "🏆 Campeões do FFWS LATAM 2026"
     },
     {
       "n": "JOACOZD",
       "team": "LYON",
       "r": 96,
       "fl": "chile",
-      "role": "SNIPER"
+      "role": "SNIPER",
+      "note": "🏆 Campeões do FFWS LATAM 2026"
     },
     {
       "n": "TURBO",
       "team": "LYON",
       "r": 91,
       "fl": "chile",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "note": "🏆 Campeões do FFWS LATAM 2026"
     },
     {
       "n": "ISAIASZXX",
@@ -1052,7 +1058,8 @@
       "n": "BENJA",
       "team": "LYON",
       "r": 98,
-      "fl": "argentina"
+      "fl": "argentina",
+      "note": "🏆 Campeões do FFWS LATAM 2026"
     },
     {
       "n": "HIDE",

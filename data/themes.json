@@ -13,5 +13,10 @@
   },
   "legends": {
     "name": "FFWS Legends"
+  },
+  "ffcm": {
+    "name": "FFCM Brasil 2026 · 2º Split",
+    "mode": "4v4",
+    "locked": true
   }
 }

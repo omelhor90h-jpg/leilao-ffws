@@ -114,14 +114,14 @@
     {
       "n": "IGOR7",
       "team": "INFLUENCE RAGE",
-      "r": 89,
+      "r": 90,
       "fl": "brazil",
       "role": "SNIPER"
     },
     {
       "n": "NEPOIGN",
       "team": "INFLUENCE RAGE",
-      "r": 84,
+      "r": 88,
       "fl": "brazil",
       "role": "RUSHER"
     },
@@ -225,38 +225,43 @@
     {
       "n": "BUTZIN",
       "team": "FLUXO W7M",
-      "r": 89,
+      "r": 92,
       "fl": "brazil",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "note": "🏆 Campeões do FFWS Globals 2026 e FFWS Brazil 2026"
     },
     {
       "n": "MT7",
       "team": "FLUXO W7M",
       "r": 95,
       "fl": "brazil",
-      "role": "SNIPER"
+      "role": "SNIPER",
+      "note": "🏆 Campeões do FFWS Globals 2026 e FFWS Brazil 2026"
     },
     {
       "n": "GIUH",
       "team": "FLUXO W7M",
-      "r": 91,
+      "r": 93,
       "fl": "brazil",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "note": "🏆 Campeões do FFWS Globals 2026 e FFWS Brazil 2026"
     },
     {
       "n": "PROXX7",
       "team": "FLUXO W7M",
       "r": 83,
       "fl": "brazil",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "note": "🏆 Campeões do FFWS Globals 2026 e FFWS Brazil 2026"
     },
     {
       "n": "BOPS",
       "team": "FLUXO W7M",
-      "r": 90,
+      "r": 93,
       "fl": "brazil",
       "role": "BOMBER",
-      "igl": 1
+      "igl": 1,
+      "note": "🏆 Campeões do FFWS Globals 2026 e FFWS Brazil 2026"
     },
     {
       "n": "PETER",
@@ -603,7 +608,8 @@
       "n": "LUUKING",
       "team": "FLUXO W7M",
       "r": 96,
-      "fl": "brazil"
+      "fl": "brazil",
+      "note": "🏆 Campeões do FFWS Globals 2026 e FFWS Brazil 2026"
     },
     {
       "n": "JOKER",
@@ -683,7 +689,8 @@
       "n": "RENAN",
       "team": "FLUXO W7M",
       "r": 96,
-      "fl": "brazil"
+      "fl": "brazil",
+      "note": "🏆 Campeões do FFWS Globals 2026 e FFWS Brazil 2026"
     },
     {
       "n": "JHAN",

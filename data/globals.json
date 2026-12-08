@@ -128,28 +128,32 @@
       "role": "RUSHER",
       "r": 91,
       "fl": "chile",
-      "igl": 1
+      "igl": 1,
+      "note": "🏆 Campeões do FFWS LATAM 2026"
     },
     {
       "n": "JOKER",
       "team": "LYON",
       "role": "SNIPER",
       "r": 87,
-      "fl": "chile"
+      "fl": "chile",
+      "note": "🏆 Campeões do FFWS LATAM 2026"
     },
     {
       "n": "DELLA",
       "team": "LYON",
       "role": "RUSHER",
       "r": 83,
-      "fl": "argentina"
+      "fl": "argentina",
+      "note": "🏆 Campeões do FFWS LATAM 2026"
     },
     {
       "n": "JOACOZD",
       "team": "LYON",
       "role": "SNIPER",
       "r": 87,
-      "fl": "chile"
+      "fl": "chile",
+      "note": "🏆 Campeões do FFWS LATAM 2026"
     },
     {
       "n": "HAAXSZ",
@@ -158,7 +162,8 @@
       "r": 80,
       "fl": "brazil",
       "igl": 1,
-      "alt": "RUSHER"
+      "alt": "RUSHER",
+      "note": "🏆 Campeões do FFWS LATAM 2026"
     },
     {
       "n": "SNEAKY",
@@ -553,7 +558,8 @@
       "r": 89,
       "photo": "/globals/players/JOENA.webp",
       "fl": "thailand",
-      "igl": 1
+      "igl": 1,
+      "alt": "RUSHER/SNIPER"
     },
     {
       "n": "MOSHI",
@@ -668,7 +674,7 @@
       "n": "ABAY",
       "team": "RRQ",
       "role": "RUSHER",
-      "r": 89,
+      "r": 90,
       "fl": "indonesia"
     },
     {
@@ -997,35 +1003,40 @@
       "role": "BOMBER",
       "r": 95,
       "fl": "brazil",
-      "igl": 1
+      "igl": 1,
+      "note": "🏆 Campeões do FFWS Globals 2026 e FFWS Brazil 2026"
     },
     {
       "n": "BUTZIN",
       "team": "FLUXO W7M",
       "role": "RUSHER",
       "r": 95,
-      "fl": "brazil"
+      "fl": "brazil",
+      "note": "🏆 Campeões do FFWS Globals 2026 e FFWS Brazil 2026"
     },
     {
       "n": "GIUH",
       "team": "FLUXO W7M",
       "role": "RUSHER",
       "r": 93,
-      "fl": "brazil"
+      "fl": "brazil",
+      "note": "🏆 Campeões do FFWS Globals 2026 e FFWS Brazil 2026"
     },
     {
       "n": "MT7",
       "team": "FLUXO W7M",
       "role": "SNIPER",
       "r": 92,
-      "fl": "brazil"
+      "fl": "brazil",
+      "note": "🏆 Campeões do FFWS Globals 2026 e FFWS Brazil 2026"
     },
     {
       "n": "PROXX7",
       "team": "FLUXO W7M",
       "role": "RUSHER",
       "r": 80,
-      "fl": "brazil"
+      "fl": "brazil",
+      "note": "🏆 Campeões do FFWS Globals 2026 e FFWS Brazil 2026"
     }
   ],
   "coaches": [
@@ -1034,7 +1045,8 @@
       "team": "LYON",
       "r": 82,
       "photo": "/globals/coaches/BENJA.webp",
-      "fl": "argentina"
+      "fl": "argentina",
+      "note": "🏆 Campeões do FFWS LATAM 2026"
     },
     {
       "n": "ATIQUR RAHMAN",
@@ -1138,7 +1150,8 @@
       "team": "FLUXO W7M",
       "r": 96,
       "photo": "/globals/coaches/LUUKING.webp",
-      "fl": "brazil"
+      "fl": "brazil",
+      "note": "🏆 Campeões do FFWS Globals 2026 e FFWS Brazil 2026"
     },
     {
       "n": "JOKER",
@@ -1186,7 +1199,8 @@
       "n": "RENAN",
       "team": "FLUXO W7M",
       "r": 94,
-      "fl": "brazil"
+      "fl": "brazil",
+      "note": "🏆 Campeões do FFWS Globals 2026 e FFWS Brazil 2026"
     },
     {
       "n": "VT",
