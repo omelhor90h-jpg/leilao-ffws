@@ -1250,7 +1250,7 @@ function chrome(){localizeControls();renderSitePoll();document.title={pt:"Leilã
 $("#top").innerHTML=`<img src="${th()==="inicio"?"/img/brand/leilao-ffws-logo-192.png":th()==="ffcm"?`/img/themes/ffcm/${mode==="light"?"black":"white"}.png`:th()==="laff"?"/laff/logo.png":`/img/themes/${th()==="globals"?"inicio":th()}/${mode=="dark"?"white":"black"}.webp${th()==="legends"?"?v=4":""}`}" alt="${m.name||"FFWS"}"><h1>${tr("title")}</h1>${!S?`<nav class="mural-nav"><a href="#jogar" data-mural-jump>${ui("Jogar")}</a><a href="#salas" data-mural-jump>${tr("open_rooms")}</a><a href="#rankBox" data-mural-jump>${ui("Ranking")}</a></nav>`:""}<div class="ctl">${!S?`<button id="adminOpen">Admin</button>`:""}<select id="lg" aria-label="${ui("Idioma")}">${[["pt","PT"],["en","EN"],["es","ES"]].map(([v,n])=>`<option value="${v}" ${v==lang?"selected":""}>${n}</option>`).join("")}</select><button id="md" aria-label="${tr(mode=="dark"?"o_light":"o_dark")}">${mode=="dark"?"☀":"☾"}</button></div>`;
 if($("#adminOpen"))$("#adminOpen").onclick=()=>$("#adminDialog").showModal();$("#lg").onchange=e=>{lang=e.target.value;ls.set("lang",lang);chrome();render()};$("#md").onclick=()=>{mode=mode=="dark"?"light":"dark";ls.set("mode",mode);chrome()}}
 // ---------- rede ----------
-fetch("/api/data").then(r=>r.json()).then(d=>{DT=d;const ffcmChoice=document.querySelector('[data-champ="ffcm"]');ffcmChoice.disabled=d.themes?.ffcm?.locked!==false;if(!ffcmChoice.disabled)ffcmChoice.querySelector("small").textContent="Clash Squad · 4v4";chrome();render()});
+fetch("/api/data").then(r=>r.json()).then(d=>{DT=d;if(DT.themes?.[catalogTheme]?.locked){catalogTheme="br";ls.set("catalogTheme",catalogTheme);}const ffcmChoice=document.querySelector('[data-champ="ffcm"]');ffcmChoice.disabled=d.themes?.ffcm?.locked!==false;if(!ffcmChoice.disabled)ffcmChoice.querySelector("small").textContent="Clash Squad · 4v4";chrome();render()});
 socket.on("state",s=>{
   clearTimeout(resumeTimer);resumeAttempts=0;
   const previous=S;
@@ -1882,7 +1882,7 @@ function homeGuide(){
     </section>
     <section class="guide-topic" id="catalogBox" ${visibility("catalogBox")} aria-label="${ui("Cartas disponíveis")}">
       <div class="guide-content"><div class="catalog-tools">
-        <select id="catalogTheme" aria-label="${ui("Região")}">${Object.entries(DT.themes).map(([id,x])=>`<option value="${id}" ${id===catalogTheme?"selected":""}>${x.name}</option>`).join("")}</select>
+        <select id="catalogTheme" aria-label="${ui("Região")}">${Object.entries(DT.themes).filter(([,theme])=>!theme.locked).map(([id,x])=>`<option value="${id}" ${id===catalogTheme?"selected":""}>${x.name}</option>`).join("")}</select>
         <select id="catalogRole" aria-label="${ui("Função")}"></select>
         <input id="catalogSearch" aria-label="${ui("Pesquisar nome, equipe ou função")}" placeholder="${ui("Pesquisar nome, equipe ou função")}">
       </div><div id="homeCatalog" class="catalog"></div></div>
