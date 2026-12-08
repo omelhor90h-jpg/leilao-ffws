@@ -41,12 +41,13 @@ app.get("/api/data", (q, r) => { // fotos: public/photos/<tema>/{jogadores,coach
   if (catalogJson) return responseBody(q, r, catalogJson);
   const photos = {};
   for (const id in THEMES) {
+    if (THEMES[id].locked) continue;
     photos[id] = { p: {}, c: {}, a: {} };
     for (const [k, dir] of [["p", "jogadores"], ["c", "coaches"], ["a", "analistas"]]) {
       try { fs.readdirSync(path.join(PUB, "photos", id, dir)).forEach(f => { if (/\.(png|jpe?g|webp)$/i.test(f)) photos[id][k][nz(path.parse(f).name)] = `/photos/${id}/${dir}/${encodeURIComponent(f)}`; }); } catch {}
     }
   }
-  catalogJson = {body:Buffer.from(JSON.stringify({ themes: THEMES, teams: Object.fromEntries(Object.entries(DATA).map(([id, d]) => [id, d.teams])), photos, catalog: Object.fromEntries(Object.entries(DATA).map(([id,d])=>[id, [["p",d.players],["c",d.coaches],["a",d.analysts]].flatMap(([k,items])=>items.map(({n,team,role,fl,photo,igl,iglAlt,alt,note,r})=>({n,team,k,photo,role:role||(k==="c"?"COACH":"ANALISTA"),fl,igl,iglAlt,alt,note,r}))) ])) }))};
+  catalogJson = {body:Buffer.from(JSON.stringify({ themes: THEMES, teams: Object.fromEntries(Object.entries(DATA).map(([id, d]) => [id, d.teams])), photos, catalog: Object.fromEntries(Object.entries(DATA).filter(([id]) => !THEMES[id].locked).map(([id,d])=>[id, [["p",d.players],["c",d.coaches],["a",d.analysts]].flatMap(([k,items])=>items.map(({n,team,role,fl,photo,igl,iglAlt,alt,note,r})=>({n,team,k,photo,role:role||(k==="c"?"COACH":"ANALISTA"),fl,igl,iglAlt,alt,note,r}))) ])) }))};
   responseBody(q, r, catalogJson);
 });
 
@@ -2334,7 +2335,8 @@ app.get("/api/person", (req, res) => {
   const query = String(req.query.theme || ""), club = String(req.query.club || "");
   const k = String(req.query.k || "p"), name = String(req.query.name || "").trim();
   if (!["p", "c", "a"].includes(k) || !name || name.length > 100) return res.status(404).json({error:"person"});
-  const themes = Object.hasOwn(DATA, query) ? [query] : Object.keys(DATA);
+  if (Object.hasOwn(THEMES, query) && THEMES[query].locked) return res.status(404).json({error:"person"});
+  const themes = Object.hasOwn(DATA, query) ? [query] : Object.keys(DATA).filter(id => !THEMES[id].locked);
   const coachRows = Object.values(site.coachRanking || {});
   const allPlayerRows = Object.values(site.playerRanking || {});
   const picks = Object.values(site.playerPicks || {});
