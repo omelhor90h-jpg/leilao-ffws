@@ -2438,14 +2438,15 @@ function pickDone(r, c) {
   const ids = stageIds(c, c.S[c.si]), humans = r.teams.filter(t => t.sid && (!ids || ids.includes(t.id)));
   if (humans.length && humans.every(t => c.drops?.[t.id] && c.ready?.[t.id])) endPick(r, c);
 }
-// Velocidade do mapa da queda: ajustada ao mesmo ritmo dinâmico de produção (4x = 840 ms, 6x = 560 ms por lance).
-const brMs = c => c.speed === 6 ? 560 : 840;
+// Cada lance dura 3360 ms no relógio do mapa. O multiplicador determina a duração real.
+const BR_SPEEDS = [2, 3, 4, 6];
+const brMs = c => 3360 / (c.speed || 4);
 // End game um pouco mais lento: com poucos times vivos cada lance dura um pouco mais (mesmos pesos no mapa e no killfeed).
 const slowW = ev => { let alive = new Set(ev.filter(e => e.t === "out").map(e => e.team)).size + 1; return ev.map(e => { const w = alive <= 2 ? 1.4 : alive === 3 ? 1.25 : alive === 4 ? 1.1 : 1; if (e.t === "out") alive--; return w; }); };
 const liveUnits = live => live.w ? live.w.reduce((a, b) => a + b, 0) : live.ev.length;
-// Muda a velocidade (4x ou 6x); vale na hora, até no meio da queda: mantém os lances já mostrados e reagenda o fim.
+// A mudança no meio da queda mantém os lances já mostrados e reagenda o fim.
 function setSpeed(r, v) {
-  if (r.st != "champ" || (v !== 4 && v !== 6)) return false;
+  if (r.st != "champ" || !BR_SPEEDS.includes(v)) return false;
   const c = r.ch; if (c.mode !== "br" || (c.speed || 4) === v) return false;
   c.speed = v;
   const live = c.live;
@@ -2482,7 +2483,7 @@ function runPlay(r) {
     ev.push({ t: "s", a, b, wa: q.wa, wb: q.wb, gs: q.gs, bo: x.bo, at: br ? undefined : at - CS_GAP_MS + 1 });
   });
   if (!br) { ev.forEach(e => e.at ??= 0); ev.sort((x, y) => x.at - y.at); }
-  const ms = br ? brMs(c) : 650; // mapa: 4x ou 6x no relógio da partida (o anfitrião escolhe)
+  const ms = br ? brMs(c) : 650;
   c.live={n:s.n,winner:result.winner,ids:br?stageIds(c,s):null,map:result.map,exp:result.exp,drops:result.drops,rots:result.rots,zone:result.zone,stores:result.stores,loot:result.loot,lootUps:result.lootUps,initWeapons:result.initWeapons,coins:result.coins,pickups:result.pickups,ground:result.ground,lootWeaponStats:result.lootWeaponStats,lootPicks:result.lootPicks,barr:result.barr,barrPicks:result.barrPicks,hearts:result.hearts,holds:result.holds,engPairs:result.engPairs,detours:result.detours,rotCuts:result.rotCuts,radioPicks:result.radioPicks,geraPicks:result.geraPicks,geraAreas:result.geraAreas,cs:br?undefined:cs,roundMs:CS_ROUND_MS,gapMs:CS_GAP_MS,ev,ms,w:br?slowW(ev):undefined,start:Date.now()};
   // o que a queda ao vivo precisa para terminar ou ser refeita fica em c.liveCtx (dá para salvar e retomar numa versão nova do servidor)
   c.liveCtx = { si: c.si, br, priorKills: [...priorKills], result, snap, seed, want, lineup, cs };

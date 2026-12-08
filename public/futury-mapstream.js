@@ -10,7 +10,8 @@
 (function () {
   "use strict";
 
-  const speedOf = s => s?.ch?.speed === 6 ? 6 : 4;
+  const SPEEDS = [2, 3, 4, 6];
+  const speedOf = s => SPEEDS.includes(s?.ch?.speed) ? s.ch.speed : 4;
   const MAX_HP = 200;
   const CALL_RADIUS = 9;
   const COIN_REACH = 5;
@@ -47,7 +48,7 @@
   const style = document.createElement("style");
   style.textContent = `
 #ftMapstream{padding:0;overflow:hidden;background:#0b0f19;border-color:rgba(255,255,255,.1)}
-.ms-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid rgba(255,255,255,.08);font-size:11px;font-weight:800;color:rgba(255,255,255,.86);letter-spacing:.04em;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01))}
+.ms-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid rgba(255,255,255,.08);font-size:11px;font-weight:800;color:rgba(255,255,255,.86);letter-spacing:.04em;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01))}
 .ms-head .live{color:#34d399;white-space:nowrap}.ms-head .plan{color:#fbbf24;white-space:nowrap}
 .ms-speed{display:inline-flex;gap:4px;margin-left:auto;align-items:center}
 .ms-speed button{padding:2px 8px;font-size:11px;font-weight:800;border-radius:6px;background:#161e2e;color:#cbd5e1;border:1px solid rgba(148,163,184,.25);cursor:pointer;line-height:1.3}
@@ -448,7 +449,7 @@
     return out;
   }
   function drawSpeed(s) {
-    const v = speedOf(s), html = s.host ? `<span>⏩</span>${[4, 6].map(x => `<button type="button" data-speed="${x}" aria-pressed="${x === v}" title="${esc(t_("Velocidade do mapa"))}">${x}x</button>`).join("")}` : `<b>⏩ ${v}x</b>`;
+    const v = speedOf(s), html = s.host ? `<span>⏩</span>${SPEEDS.map(x => `<button type="button" data-speed="${x}" aria-pressed="${x === v}" title="${esc(t_("Velocidade do mapa"))}">${x}x</button>`).join("")}` : `<b>⏩ ${v}x</b>`;
     setHTML(view.speed, "speed", html);
   }
   document.addEventListener("click", e => { const b = e.target.closest?.(".ms-speed [data-speed]"); if (b) socket.emit("speed", +b.dataset.speed); });
