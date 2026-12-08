@@ -24,6 +24,8 @@ app.use((req, res, next) => {
   }
   next();
 });
+const { publicText, responseBody } = require("./http-transfer");
+app.use(publicText(PUB));
 app.use(express.static(PUB, {setHeaders(res, file) {
   const f = file.replace(/\\/g, "/");
   if (/\.(woff2?|ttf)$/i.test(f)) res.setHeader("Cache-Control", "public, max-age=31536000, immutable"); // fontes nunca mudam
@@ -36,7 +38,7 @@ const nz = s => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpp
 let catalogJson;
 app.get("/api/data", (q, r) => { // fotos: public/photos/<tema>/{jogadores,coaches,analistas}/NOME.png
   r.type("json").set("Cache-Control","no-cache"); // sempre confere (ETag): foto ou carta nova aparece na hora
-  if (catalogJson) return r.send(catalogJson);
+  if (catalogJson) return responseBody(q, r, catalogJson);
   const photos = {};
   for (const id in THEMES) {
     photos[id] = { p: {}, c: {}, a: {} };
@@ -44,14 +46,15 @@ app.get("/api/data", (q, r) => { // fotos: public/photos/<tema>/{jogadores,coach
       try { fs.readdirSync(path.join(PUB, "photos", id, dir)).forEach(f => { if (/\.(png|jpe?g|webp)$/i.test(f)) photos[id][k][nz(path.parse(f).name)] = `/photos/${id}/${dir}/${encodeURIComponent(f)}`; }); } catch {}
     }
   }
-  catalogJson = JSON.stringify({ themes: THEMES, teams: Object.fromEntries(Object.entries(DATA).map(([id, d]) => [id, d.teams])), photos, catalog: Object.fromEntries(Object.entries(DATA).map(([id,d])=>[id, [["p",d.players],["c",d.coaches],["a",d.analysts]].flatMap(([k,items])=>items.map(({n,team,role,fl,photo,igl,iglAlt,alt,note,r})=>({n,team,k,photo,role:role||(k==="c"?"COACH":"ANALISTA"),fl,igl,iglAlt,alt,note,r}))) ])) });
-  r.send(catalogJson);
+  catalogJson = {body:Buffer.from(JSON.stringify({ themes: THEMES, teams: Object.fromEntries(Object.entries(DATA).map(([id, d]) => [id, d.teams])), photos, catalog: Object.fromEntries(Object.entries(DATA).map(([id,d])=>[id, [["p",d.players],["c",d.coaches],["a",d.analysts]].flatMap(([k,items])=>items.map(({n,team,role,fl,photo,igl,iglAlt,alt,note,r})=>({n,team,k,photo,role:role||(k==="c"?"COACH":"ANALISTA"),fl,igl,iglAlt,alt,note,r}))) ])) }))};
+  responseBody(q, r, catalogJson);
 });
 
 const SOB_ROUNDS = 5, SOB_PER_ROUND = 4, SOB_MS = 15000; // Multileilão: 5 rodadas de 4 cartas ao mesmo tempo, 15 s fixos por rodada
 const MAPS = ["Bermuda", "Kalahari", "Nexterra", "Solara"], rooms = Object.create(null), MAXT = 12;
 const storeDir = process.env.FFWS_DATA_DIR || path.join(__dirname, "var");
 const storeFile = path.join(storeDir, "site.json");
+const { profileKey, rememberBest, profileStats } = require("./profile-stats");
 let site = { notice: null, overrides: {}, feedback: [], poll: null };
 if (fs.existsSync(storeFile)) site = { ...site, ...JSON.parse(fs.readFileSync(storeFile, "utf8")) };
 for (const k of ["playerKills", "teamKills"]) if (site.records?.[k] && site.records[k].mode !== "br") delete site.records[k]; // recordes de abates numa queda: os antigos também contavam a série inteira do 4v4
@@ -319,8 +322,16 @@ function chatAdd(r, entry) { r.chat = [...(r.chat || []), {...entry, time: Date.
 // (eventos, loot, moedas...) só vão quando mudam (mesma referência = já enviado para este socket). O cliente reaproveita a cópia anterior.
 function emitState(socket, r, m) {
   const o = view(r, m), ch = o.ch, sent = socket.data.sent ||= {};
-  if (sent.room !== r.code) { sent.room = r.code; sent.last = undefined; sent.live = null; sent.liveRef = null; sent.liveN = null; }
+  if (sent.room !== r.code) { sent.room = r.code; sent.last = undefined; sent.live = null; sent.liveRef = null; sent.liveN = null; sent.hist = undefined; sent.histFirst = undefined; sent.histLength = undefined; }
   if (ch) {
+    if (socket.handshake.auth?.historyDelta === true && Array.isArray(ch.hist)) {
+      const history = ch.hist;
+      const same = sent.hist === history && sent.histFirst === history[0] && sent.histLength === history.length;
+      sent.hist = history;
+      sent.histFirst = history[0];
+      sent.histLength = history.length;
+      if (same && history.length) { delete ch.hist; ch.histSame = true; }
+    }
     if (ch.last && ch.last === sent.last) ch.last = { same: 1 }; else sent.last = ch.last;
     if (ch.live) {
       const raw = r.ch.live, same = [];
@@ -539,7 +550,12 @@ function award(r, c) {
   if (coach && !it.fictional) { // recorde: lance mais caro (geral e por modo: mapa aberto / 4v4)
     const mk = r.cfg.mode === "4v4" ? "4v4" : "br", rec = { v: p, name: it.n, club: it.team, kind: it.k, coach: coach.name, team: by.name, theme: r.cfg.theme, at: Date.now() }, old = site.records || {};
     const top = p > (old.topBid?.v || 0), topM = p > (old.byMode?.[mk]?.topBid?.v || 0);
-    if (top || topM) saveSite({ ...site, records: { ...old, ...(top ? { topBid: rec } : {}), byMode: { ...(old.byMode || {}), [mk]: { ...(old.byMode?.[mk] || {}), ...(topM ? { topBid: rec } : {}) } } } });
+    const profileBests = {...site.profileBests};
+    const keys = [profileKey("c", coach.name)];
+    if (it.k === "p") keys.push(profileKey("p", it.n, r.cfg.theme, it.team));
+    if (!coach.hideMoney) for (const key of keys) rememberBest(profileBests, key, "topBid", {...rec, mode: mk});
+    const changed = keys.some(key => profileBests[key] !== site.profileBests?.[key]);
+    if (top || topM || changed) saveSite({ ...site, profileBests, records: { ...old, ...(top ? { topBid: rec } : {}), byMode: { ...(old.byMode || {}), [mk]: { ...(old.byMode?.[mk] || {}), ...(topM ? { topBid: rec } : {}) } } } });
   }
   return { id: ++r.sid, n: it.n, to: by.name, p, out: gone ? gone.n : null };
 }
@@ -2208,26 +2224,33 @@ function recordResults(r,prior,result,cs=[]){
     table[key]=row;
   }
   r.ovrProgress ||= Object.create(null);
-  const rec={...(site.records||{})},at=Date.now(),theme0=r.cfg.theme,beat=(k,v,data)=>{if(v>0&&v>(rec[k]?.v||0))rec[k]={v,...data,theme:theme0,at}}; // recordes do site
+  const rec = {...site.records}, profileBests = {...site.profileBests};
+  const at = Date.now(), theme0 = r.cfg.theme;
+  function markResult(globalKey, personalKey, v, data, member) {
+    const mark = {v, ...data, theme: theme0, at};
+    if (member && v > (rec[globalKey]?.v || 0)) rec[globalKey] = mark;
+    if (data.name) rememberBest(profileBests, profileKey("p", data.name, theme0, data.club), personalKey, mark);
+    if (member) rememberBest(profileBests, profileKey("c", member.name), personalKey, mark);
+  }
   for (const team of r.teams) {
     const member=r.members.find(m=>m.tid===team.id&&!m.spectator);
     let kills=0;
     for(const p of team.p){
       const id=team.id+":"+p.id, gain=(c.mvp.get(id)?.kills||0)-(prior.get(id)||0);
       kills+=gain;
-      if(member&&!p.fictional&&c.mode==="br")beat("playerKills",gain,{mode:"br",name:p.n,club:p.team,coach:member.name,team:team.name});
+      if(!p.fictional&&c.mode==="br")markResult("playerKills","playerDrop",gain,{mode:"br",name:p.n,club:p.team,coach:member?.name,team:team.name},member);
       if(!p.fictional&&gain>=3){
         const key=JSON.stringify([r.cfg.theme,p.team,p.n]);
         r.ovrProgress[key]=Math.min(5,(r.ovrProgress[key]||0)+1);
         if(p.r<98)p.r++;
       }
     }
-    if(!member)continue;
-    if(c.mode==="br")beat("teamKills",kills,{mode:"br",coach:member.name,team:team.name}); // "numa queda": só Battle Royale (no 4v4 a rodada é uma série inteira)
+    if(member&&c.mode==="br")markResult("teamKills","teamDrop",kills,{mode:"br",coach:member.name,team:team.name},member); // "numa queda": só Battle Royale (no 4v4 a rodada é uma série inteira)
     // 4v4: recordes por partida (cada mapa da série), contando os abates dos rounds dela (a safe não dá abate)
     for(const x of cs)[x.a,x.b].forEach((id,side)=>{if(id!==team.id)return;for(const g of x.games){const k=[0,0,0,0];for(const rd of g.rounds)for(const kl of rd.kills)if(!kl.z&&kl.ks===side&&k[kl.k]!=null)k[kl.k]++;
-      team.p.slice(0,4).forEach((p,i)=>{if(!p.fictional)beat("csPlayerKills",k[i],{mode:"4v4",name:p.n,club:p.team,coach:member.name,team:team.name,map:g.map})});
-      beat("csTeamKills",k[0]+k[1]+k[2]+k[3],{mode:"4v4",coach:member.name,team:team.name,map:g.map})}});
+      team.p.slice(0,4).forEach((p,i)=>{if(!p.fictional)markResult("csPlayerKills","playerMatch",k[i],{mode:"4v4",name:p.n,club:p.team,coach:member?.name,team:team.name,map:g.map},member)});
+      if(member)markResult("csTeamKills","teamMatch",k[0]+k[1]+k[2]+k[3],{mode:"4v4",coach:member.name,team:team.name,map:g.map},member)}});
+    if(!member)continue;
     const name=member.name;
     const key=JSON.stringify([name.toLowerCase()]);
     const row={...(coaches[key]||{name,kills:0,booyahs:0,titles:0})};
@@ -2239,7 +2262,7 @@ function recordResults(r,prior,result,cs=[]){
     const mk=c.mode==="4v4"?"4v4":"br",pm={...(row.byMode?.[mk]||{kills:0,booyahs:0,titles:0})};pm.kills+=kills;pm.booyahs+=Number(team.id===booyah);pm.titles+=Number(team.id===winner);
     row.byMode={...(row.byMode||{}),[mk]:pm};coaches[key]=row;
   }
-  saveSite({...site,playerRanking:table,coachRanking:coaches,records:rec});
+  saveSite({...site,playerRanking:table,coachRanking:coaches,records:rec,profileBests});
 }
 app.get("/api/futury",(req,res)=>{
   const roster=DATA.laff;
@@ -2262,41 +2285,44 @@ app.get("/api/records",(req,res)=>{const top=(rows,k)=>rows.filter(p=>p[k]>0).so
       return [mk,{topBid:site.records?.byMode?.[mk]?.topBid||null,coachTitles:one(top(co2,"titles"),"titles"),coachKills:one(top(co2,"kills"),"kills"),coachBooyahs:one(top(co2,"booyahs"),"booyahs"),playerTotal:one(top(pl2,"kills"),"kills")}]}))})});
 app.get("/api/coach-ranking",(req,res)=>res.set("Cache-Control","no-store").json(Object.values(site.coachRanking||{}).map(p=>({...p,futury:ftNickBadge(p.name),badges:rankBadges(p.name)}))));
 // perfil de uma pessoa: carta do elenco + carreira (abates/booyahs/títulos) + vezes escolhido + recordes que ela detém
-app.get("/api/person",(req,res)=>{
-  const q=String(req.query.theme||""),k=String(req.query.k||"p"),name=String(req.query.name||"");
-  const pool=k==="c"?"coaches":k==="a"?"analysts":"players";
-  const themes=q&&DATA[q]?[q]:Object.keys(DATA); let theme=null,person=null;
-  for(const t of themes){const hit=DATA[t][pool].find(x=>x.n===name);if(hit){theme=t;person=hit;break;}}
-  let out;
-  if(person){
-    out={name:person.n,club:person.team,theme,k,role:person.role||(k==="c"?"COACH":k==="a"?"ANALISTA":null),r:person.r??null,igl:!!person.igl,fl:person.fl||null,futury:ftNickBadge(person.n),badges:rankBadges(person.n)};
-    if(k==="p"){
-      const pr=Object.values(site.playerRanking||{}).find(p=>p.name===name&&p.club===person.team&&p.theme===theme);
-      out.career=pr?{kills:pr.kills||0,booyahs:pr.booyahs||0,titles:pr.titles||0,byMode:pr.byMode||{}}:null;
-      out.picks=site.playerPicks?.[theme+":"+name+":"+(person.team||"")]?.picks||0;
-    }else{
-      const cr=Object.values(site.coachRanking||{}).find(p=>p.name===name);
-      out.career=cr?{kills:cr.kills||0,booyahs:cr.booyahs||0,titles:cr.titles||0,byMode:cr.byMode||{},byTheme:cr.byTheme||{}}:null;
-    }
-  }else{ // fora do elenco (ex.: técnico humano pelo nick): monta o perfil pelo ranking
-    const rk=k==="c"?Object.values(site.coachRanking||{}).find(p=>p.name===name)
-                    :Object.values(site.playerRanking||{}).find(p=>p.name===name&&(!q||p.theme===q));
-    if(!rk) return res.status(404).set("Cache-Control","no-store").json({error:"person"});
-    out={name:rk.name,club:rk.club||null,theme:rk.theme||(q&&DATA[q]?q:null),k,role:k==="c"?"COACH":k==="a"?"ANALISTA":null,r:null,igl:false,fl:null,futury:ftNickBadge(name),badges:rankBadges(name),
-      career:{kills:rk.kills||0,booyahs:rk.booyahs||0,titles:rk.titles||0,byMode:rk.byMode||{},byTheme:rk.byTheme||{}}};
-    if(k==="p")out.picks=0;
+app.get("/api/person", (req, res) => {
+  res.set("Cache-Control", "no-store");
+  const query = String(req.query.theme || ""), club = String(req.query.club || "");
+  const k = String(req.query.k || "p"), name = String(req.query.name || "").trim();
+  if (!["p", "c", "a"].includes(k) || !name || name.length > 100) return res.status(404).json({error:"person"});
+  const themes = Object.hasOwn(DATA, query) ? [query] : Object.keys(DATA);
+  const coachRows = Object.values(site.coachRanking || {});
+  const allPlayerRows = Object.values(site.playerRanking || {});
+  const picks = Object.values(site.playerPicks || {});
+  const sameNick = row => row.name.normalize("NFC").toLowerCase() === name.normalize("NFC").toLowerCase();
+  const pool = {p:"players", c:"coaches", a:"analysts"}[k];
+  const coach = k === "c" && !club ? coachRows.find(sameNick) : null;
+  let person = null, theme = null;
+  if (!coach) for (const id of themes) {
+    const hit = DATA[id][pool].find(row => row.n === name && (!club || row.team === club));
+    if (hit) { person = hit; theme = id; break; }
   }
-  const R=site.records||{},recs=[],held=(rk,label)=>{const x=R[rk];if(x&&x.name===name)recs.push({label,v:x.v,theme:x.theme});};
-  held("playerKills","Mais abates numa queda");
-  if(R.byMode?.["4v4"]?.topBid?.name===name)recs.push({label:"Lance mais caro (4v4)",v:R.byMode["4v4"].topBid.v,money:true});
-  if(R.topBid?.name===name)recs.push({label:"Lance mais caro do leilão",v:R.topBid.v,money:true});
-  out.records=recs;
-  // posição no ranking geral (entre quem tem o stat > 0)
-  const careerRows=k==="c"?Object.values(site.coachRanking||{}):Object.values(site.playerRanking||{}).filter(inRoster);
-  const cc=out.career||{},posOf=key=>{const v=cc[key]||0;return v>0?careerRows.filter(x=>(x[key]||0)>v).length+1:null;};
-  out.rankPos={kills:posOf("kills"),booyahs:posOf("booyahs"),titles:posOf("titles")};
-  out.pool=careerRows.filter(x=>(x.kills||0)>0).length;
-  res.set("Cache-Control","no-store").json(out);
+  const player = k === "p" ? allPlayerRows.find(row => row.name === name &&
+    (theme ? row.theme === theme && row.club === person.team : themes.includes(row.theme) && (!club || row.club === club))) : null;
+  if (!person && !player && k !== "c") return res.status(404).json({error:"person"});
+  const row = coach || player;
+  const display = row?.name || person?.n || name;
+  const out = {
+    k, name:display, club:person?.team || player?.club || null, theme:theme || player?.theme || null,
+    role:person?.role || (k === "c" ? "COACH" : k === "a" ? "ANALISTA" : null),
+    r:person?.r ?? null, photo:person?.photo || null, igl:!!person?.igl, fl:person?.fl || null,
+    futury:ftNickBadge(display), badges:rankBadges(display),
+    career:row ? {kills:row.kills || 0, booyahs:row.booyahs || 0, titles:row.titles || 0,
+      byMode:row.byMode || {}, byTheme:row.byTheme || {}} : null
+  };
+  if (k === "p") {
+    out.picks = picks.find(p => p.name === display && p.theme === out.theme && p.club === out.club)?.picks || 0;
+    if (out.career && out.theme) {
+      const {kills, booyahs, titles} = out.career;
+      out.career.byTheme = {[out.theme]: {kills, booyahs, titles}};
+    }
+  }
+  res.json({...out, ...profileStats(site, out, coachRows, allPlayerRows.filter(inRoster), picks.filter(inRoster))});
 });
 // saúde do servidor: o Railway só troca para a versão nova quando ela responde aqui; o script de publicação usa "live" para esperar as partidas acabarem
 // erros que escapam de uma sala não derrubam o servidor inteiro: registra e segue
@@ -2541,15 +2567,17 @@ io.on("connection", s => {
     chatAdd(r, { system: true, name: m.name, text: "{0} entrou na sala." });
     s.join(r.code);
     s.data.room = r.code;
-    s.emit("session", { code: r.code, token: m.token });
+    s.emit("session", { code: r.code, token: m.token, spectator: !!m.spectator });
     electHost(r);
     push(r);
   };
   s.on("resume", (payload) => {
     if (ctx()) return;
+    if (handingOff) return s.emit("resumeFailed", "pending");
     const { code, token } = payload || {};
     const r = typeof code === "string" && rooms[code];
     const m = r && typeof token === "string" && r.members.find(x => x.token === token);
+    if (!r) return s.emit("resumeFailed", "pending");
     if (!m) return s.emit("resumeFailed", "expired");
     if (io.sockets.sockets.has(m.sid)) return s.emit("resumeFailed", "active");
     const old = m.sid;
@@ -2557,10 +2585,10 @@ io.on("connection", s => {
     m.sid = s.id;
     if (r.host === old) r.host = s.id;
     const t = r.teams[m.tid];
-    if (t) t.sid = s.id;
+    if (t && !m.spectator) t.sid = s.id;
     s.join(r.code);
     s.data.room = r.code;
-    s.emit("session", { code: r.code, token: m.token });
+    s.emit("session", { code: r.code, token: m.token, spectator: !!m.spectator });
     electHost(r);
     push(r);
   });
@@ -2773,6 +2801,7 @@ io.on("connection", s => {
       const t = availableTeam(r); if (!t) return s.emit("err", "full");
       m.spectator = false; claimTeam(r, m, t);
     }
+    s.emit("session", { code: r.code, token: m.token, spectator: false });
     chatAdd(r, { system: true, name: m.name, text: "{0} saiu do modo espectador e virou técnico." });
     push(r);
   });
@@ -2999,6 +3028,7 @@ io.on("connection", s => {
 const HANDOFF_KEY = process.env.HANDOFF_KEY || process.env.ADMIN_PASSWORD || (SANDBOX_MODE ? "sandbox" : "");
 const handoffSig = body => createHmac("sha256", HANDOFF_KEY).update(body).digest("hex");
 const HANDOFF_FILE = path.join(storeDir, "handoff.json");
+let handingOff = false;
 function packState(root) {
   const ids = new Map(); let n = 0;
   const enc = v => {
@@ -3052,6 +3082,7 @@ function adoptRooms(data) {
 function packRooms() { for (const r of Object.values(rooms)) stopRoomTimers(r); return JSON.stringify(packState({ at: Date.now(), rooms })); }
 app.post("/api/handoff", express.text({ type: "*/*", limit: "64mb" }), (req, res) => {
   if (!HANDOFF_KEY) return res.sendStatus(404);
+  if (handingOff) return res.sendStatus(503);
   const body = typeof req.body === "string" ? req.body : "", sig = String(req.get("x-handoff") || ""), want = handoffSig(body);
   if (sig.length !== want.length || !timingSafeEqual(Buffer.from(sig), Buffer.from(want))) return res.sendStatus(403);
   try { const n = adoptRooms(unpackState(JSON.parse(body))); console.log("Salas recebidas da versão anterior:", n); res.json({ ok: true, rooms: n }); }
@@ -3059,12 +3090,23 @@ app.post("/api/handoff", express.text({ type: "*/*", limit: "64mb" }), (req, res
 });
 async function handOff() {
   if (!Object.keys(rooms).length) return;
+  handingOff = true;
   const body = packRooms();
   try { fs.mkdirSync(storeDir, { recursive: true }); fs.writeFileSync(HANDOFF_FILE, body); } catch {}
   const url = process.env.HANDOFF_URL || (process.env.RAILWAY_PUBLIC_DOMAIN ? `https://${process.env.RAILWAY_PUBLIC_DOMAIN}/api/handoff` : null);
   if (!url || !HANDOFF_KEY) return;
-  try { const res = await fetch(url, { method: "POST", headers: { "content-type": "text/plain", "x-handoff": handoffSig(body) }, body, signal: AbortSignal.timeout(8000) }); console.log("Salas enviadas para a versão nova:", res.status, await res.text()); }
-  catch (e) { console.error("Não deu para enviar as salas:", e.message); }
+  const signature = handoffSig(body);
+  for (let attempt=0; attempt<3; attempt++) {
+    try {
+      const res = await fetch(url, {method:"POST",headers:{"content-type":"text/plain","x-handoff":signature},body,signal:AbortSignal.timeout(2500)});
+      if (res.ok) { console.log("Salas enviadas para a versao nova:", await res.text()); return; }
+      await res.body?.cancel();
+      if (res.status < 500) { console.error("Handoff recusado:", res.status); return; }
+    } catch (error) {
+      console.error("Handoff:", error.message);
+    }
+    if (attempt < 2) await new Promise(resolve => setTimeout(resolve, 750));
+  }
 }
 // ao ligar: se a versão anterior deixou as salas em disco há pouco (mesmo disco/volume), retoma
 try { const st = fs.statSync(HANDOFF_FILE); if (Date.now() - st.mtimeMs < 3 * 60 * 1000) console.log("Salas retomadas do disco:", adoptRooms(unpackState(JSON.parse(fs.readFileSync(HANDOFF_FILE, "utf8"))))); fs.rmSync(HANDOFF_FILE, { force: true }); } catch {}
