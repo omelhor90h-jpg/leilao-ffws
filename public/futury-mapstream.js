@@ -25,7 +25,7 @@
   const KIT_CHANCE = 12;
   const KIT_MAX = 3;
   const MAX_ROT = 10;
-  const RADIO_COST = 2, RADIO_MAX = 2, GERA_COST = 7, GERA_STOCK = 5, GERA_R = 5, GERA_THROW = 20; // mesmos valores do servidor (área do raio e alcance da mira) // Gera Raio: 7 moedas, só os 5 primeiros times de cada queda
+  const RADIO_COST = 2, RADIO_MAX = 2, GERA_COST = 7, GERA_STOCK = 5, GERA_PER_TEAM = 2, GERA_R = 5, GERA_THROW = 20; // mesmos valores do servidor (área do raio e alcance da mira) // Gera Raio: 7 moedas, só os 5 primeiros times de cada queda
   let liveMsg = null;
   const MAP_IMAGES = { bermuda: "/maps/bermuda.webp?v=2", kalahari: "/maps/kalahari.webp?v=2", purgatorio: "/maps/purgatorio.webp?v=2", nexterra: "/maps/nexterra.webp?v=2", solara: "/maps/solara.webp?v=2" };
   const MAP_LABEL = { bermuda: "Bermuda", kalahari: "Kalahari", purgatorio: "Purgatório", nexterra: "Nexterra", solara: "Solara" };
@@ -358,8 +358,17 @@
         s.ch.rots = { ...(s.ch.rots || {}), [s.me]: list };
         socket.emit("drop", { kind: "rotUndo" });
       } else if (b.dataset.pick === "radio") {
-        s.ch.preRadio = !s.ch.preRadio;
-        socket.emit("drop", { kind: "radio" });
+        b.disabled = true;
+        const round = s.ch.si;
+        socket.timeout(5000).emit("drop", {kind:"radio", round, enabled:!s.ch.preRadio}, (error, result) => {
+          const current = state();
+          b.disabled = false;
+          if (!current?.ch?.pick || current.ch.si !== round) return;
+          if (error || !result?.ok) { window.alert(t_("Não foi possível encomendar o rádio.")); return; }
+          current.ch.preRadio = result.enabled;
+          renderPlan(current, true);
+        });
+        return;
       } else if (b.dataset.pick === "ready") {
         s.ch.ready = { ...(s.ch.ready || {}), [s.me]: true };
         socket.emit("drop", { kind: "ready" });
@@ -1245,21 +1254,27 @@
     const myOut = live.ev.slice(0, due).some(e => e.t === "out" && e.team === s.me);
     const meOn = s.me >= 0 && !s.spectator && !ended && !myOut && teams.some(t => t.id === s.me);
     if (meOn) {
-      const radioN = (live.radioPicks || []).filter(r => r[1] === s.me).length, radioNow = radioN >= RADIO_MAX;
+      const orders = (live.radioPicks || []).filter(r => r[1] === s.me && r[0] <= due);
+      const radioN = orders.length, radioNow = radioN >= RADIO_MAX;
+      const preRadioMsg = s.ch.preRadio ? t_(orders.some(r=>r[4]) ? "Rádio da encomenda comprado" :
+        zp >= .85 ? "Encomenda do rádio encerrada" : "Rádio encomendado: aguardando 2 moedas") : "";
       const coins = coinsAt(live, s.me, due).total;
       const msg = liveMsg && liveMsg.until > Date.now() ? liveMsg.text : "";
       view.help.hidden = false;
-      const geraMine = (live.geraPicks || []).find(x => x[1] === s.me && x[0] <= due), geraUsed = live.ev.slice(0, due).some(e => e.t === "raio" && e.team === s.me);
-      const geraBusy = (live.geraAreas || []).some(([a, b]) => a <= due && due <= b);
-      const geraLeft = GERA_STOCK - (live.geraPicks || []).filter(x => x[0] <= due).length;
+      const purchases = (live.geraPicks || []).filter(pick => pick[0] <= due);
+      const bought = purchases.filter(pick => pick[1] === s.me).length;
+      const used = live.ev.slice(0, due).filter(event => event.t === "raio" && event.team === s.me).length;
+      const held = Math.max(0, bought - used);
+      const geraMine = held > 0;
+      const geraUsed = bought >= GERA_PER_TEAM && !held;
+      const geraLeft = Math.max(0, GERA_STOCK - purchases.length);
       const areaLive = ar => ar[0] <= tNow && tNow <= ar[1], secsLeft = ar => Math.max(0, Math.ceil((evReal(live, ar[1]) - evReal(live, tNow)) / 1000));
       const myArea = (live.geraAreas || []).find(ar => ar[5] === s.me && areaLive(ar));
       const enemyArea = (live.geraAreas || []).find(ar => ar[5] !== s.me && areaLive(ar) && [...pos].some(([k, p]) => k.startsWith(s.me + "|") && Math.hypot(p.x - ar[2], p.y - ar[3]) <= ar[4] + .6));
       const gCard = (st, title, sub, attrs = "disabled", bar = null) => `<button type="button" class="ms-gera-card st-${st}" ${attrs}><span class="ic">⚡</span><span class="tx"><b>${esc(title)}</b><small>${esc(sub)}</small></span>${bar != null ? `<span class="bar"><i style="width:${Math.round(bar * 100)}%"></i></span>` : ""}${attrs === "disabled" ? "" : "<kbd>G</kbd>"}</button>`;
       const geraBtn = myArea ? gCard("live", t_("Seu raio está caindo"), secsLeft(myArea) + "s", "disabled", clamp((myArea[1] - tNow) / Math.max(1, myArea[1] - myArea[0]), 0, 1))
-        : geraUsed ? gCard("used", t_("Raio usado"), t_("1 por queda"))
+        : geraUsed ? gCard("used", t_("Raio usado"), t_("Limite do time atingido"))
         : geraMine ? (geraAim ? gCard("aim", t_("Mirando…"), t_("clique no mapa · G cancela"), 'data-live="geraUse"')
-          : geraBusy ? gCard("busy", t_("Raio guardado"), t_("espere o outro raio acabar"))
           : gCard("ready", t_("USAR GERA RAIO"), t_("pronto · aperte G"), 'data-live="geraUse"'))
         : geraLeft <= 0 ? gCard("out", t_("Gera Raio esgotado"), t_("os 5 já foram vendidos"))
         : coins < GERA_COST ? gCard("poor", t_("Gera Raio") + " · " + GERA_COST + "🪙", t_("faltam {0}🪙", GERA_COST - coins) + " · " + t_("restam {0}", geraLeft) + "/" + GERA_STOCK)
@@ -1269,8 +1284,8 @@
       const hudTxt = enemyArea ? ""
         : myArea ? "⚡ " + t_("Seu raio está caindo") + " · " + secsLeft(myArea) + "s"
         : !geraMine || geraUsed ? "" : geraAim ? "🎯 " + t_("Clique no mapa onde o raio vai cair") + " · G " + t_("cancela")
-        : geraBusy ? "⚡ " + t_("Gera Raio pronto: espere o raio que está no mapa acabar") : "⚡ " + t_("SEU TIME TEM GERA RAIO") + " · " + t_("aperte G ou clique aqui");
-      const hudSt = enemyArea ? "danger" : myArea ? "live" : geraAim ? "aim" : geraBusy ? "busy" : "";
+        : "⚡ " + t_("SEU TIME TEM GERA RAIO") + " · " + t_("aperte G ou clique aqui");
+      const hudSt = enemyArea ? "danger" : myArea ? "live" : geraAim ? "aim" : "";
       if (!view.geraHud) {
         const h = view.geraHud = document.createElement("div"); h.className = "ms-gera-hud"; h.hidden = true;
         const go = e => { e.stopPropagation(); e.preventDefault(); if (["busy", "danger", "live"].some(k => h.classList.contains(k))) return; view.help.querySelector('[data-live="geraUse"]:not([disabled])')?.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, button: 0 })); };
@@ -1279,7 +1294,7 @@
       }
       view.geraHud.hidden = !hudTxt;
       if (hudTxt) { if (view.geraHud.textContent !== hudTxt) view.geraHud.textContent = hudTxt; for (const k of ["busy", "aim", "danger", "live"]) view.geraHud.classList.toggle(k, hudSt === k); }
-      setHTML(view.help, "help", `<span class="ms-tabs"><button type="button" data-live="radio" ${radioNow || coins < RADIO_COST ? "disabled" : ""} title="${esc(t_("Mostra a próxima safe só para o seu time e deixa ele 20% mais forte até o fim da queda"))}">📻 ${esc(t_("Rádio"))} (${RADIO_COST}🪙)${radioN ? " " + radioN + "/" + RADIO_MAX : ""} <kbd>R</kbd></button>${geraBtn}</span>${msg ? `<span>${esc(t_(msg))}</span>` : ""}`);
+      setHTML(view.help, "help", `<span class="ms-tabs"><button type="button" data-live="radio" ${radioNow || coins < RADIO_COST ? "disabled" : ""} title="${esc(t_("Mostra a próxima safe só para o seu time e deixa ele 20% mais forte até o fim da queda"))}">📻 ${esc(t_("Rádio"))} (${RADIO_COST}🪙)${radioN ? " " + radioN + "/" + RADIO_MAX : ""} <kbd>R</kbd></button>${geraBtn}${held && bought < GERA_PER_TEAM && geraLeft && coins >= GERA_COST ? `<button type="button" data-live="gera">${esc(t_("Comprar segundo raio"))}</button>` : ""}<span class="meta-pill">${esc(t_("Estoque"))} ${geraLeft}/${GERA_STOCK} · ${esc(t_("Comprados pelo time"))} ${bought}/${GERA_PER_TEAM}</span></span>${msg ? `<span>${esc(t_(msg))}</span>` : preRadioMsg ? `<span>${esc(preRadioMsg)}</span>` : ""}`);
     } else {
       view.help.hidden = true;
       if (view.geraHud) view.geraHud.hidden = true;
@@ -1311,7 +1326,8 @@
       const t = byId(s, elim.team);
       setHTML(view.elim, "elim", `<span class="lg">${logo(t)}</span><span><b>${esc(t?.name || "")}</b> ${esc(t_("foi eliminado"))}</span><span class="pl">#${elim.place}${elim.kills != null ? " · 🎯 " + elim.kills : ""}${elim.points != null ? " · +" + ((elim.points || 0) + (elim.kills || 0)) + " pts" : ""}</span>${s.ch?.T?.[elim.team]?.p != null ? `<span class="tot">${esc(t_("Geral"))}: <b>${s.ch.T[elim.team].p + (elim.points || 0) + (elim.kills || 0)} pts</b></span>` : ""}`);
     }
-    const win = ended ? live.ev.find(e => e.t === "b") : null;
+    const winner = live.winner ?? live.ev.find(e => e.t === "b")?.team;
+    const win = ended && winner != null ? {team:winner} : null;
     view.banner.hidden = !win;
     view.banner.classList.toggle("win", !!win);
     if (win) { const wt = teams.find(t => t.id === win.team) || byId(s, win.team); setHTML(view.banner, "banner", `<span class="lg">${logo(wt)}</span><b>BOOYAH!</b><span class="tn">${esc(wt?.name || "")}</span>`); }

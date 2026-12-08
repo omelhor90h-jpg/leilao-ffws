@@ -421,7 +421,8 @@
       "r": 97,
       "fl": "thailand",
       "igl": 1,
-      "photo": "/globals/players/JOENA.webp"
+      "photo": "/globals/players/JOENA.webp",
+      "alt": "RUSHER/SNIPER"
     },
     {
       "n": "MOSHI",
@@ -453,7 +454,8 @@
       "r": 97,
       "fl": "brazil",
       "igl": 1,
-      "photo": "/photos/globals/jogadores/BOPS.png"
+      "photo": "/photos/globals/jogadores/BOPS.png",
+      "note": "🏆 Campeões do FFWS Globals 2026 e FFWS Brazil 2026"
     },
     {
       "n": "GIUH",
@@ -461,7 +463,8 @@
       "role": "RUSHER",
       "r": 96,
       "fl": "brazil",
-      "photo": "/photos/globals/jogadores/GIUH.png"
+      "photo": "/photos/globals/jogadores/GIUH.png",
+      "note": "🏆 Campeões do FFWS Globals 2026 e FFWS Brazil 2026"
     },
     {
       "n": "BUTZIN",
@@ -469,7 +472,8 @@
       "role": "RUSHER",
       "r": 96,
       "fl": "brazil",
-      "photo": "/photos/globals/jogadores/BUTZIN.png"
+      "photo": "/photos/globals/jogadores/BUTZIN.png",
+      "note": "🏆 Campeões do FFWS Globals 2026 e FFWS Brazil 2026"
     },
     {
       "n": "MT7",
@@ -477,7 +481,8 @@
       "role": "SNIPER",
       "r": 96,
       "fl": "brazil",
-      "photo": "/photos/globals/jogadores/MT7.png"
+      "photo": "/photos/globals/jogadores/MT7.png",
+      "note": "🏆 Campeões do FFWS Globals 2026 e FFWS Brazil 2026"
     },
     {
       "n": "D_LONG",
@@ -561,7 +566,8 @@
       "role": "RUSHER",
       "r": 95,
       "fl": "brazil",
-      "photo": "/photos/globals/jogadores/PROXX7.png"
+      "photo": "/photos/globals/jogadores/PROXX7.png",
+      "note": "🏆 Campeões do FFWS Globals 2026 e FFWS Brazil 2026"
     },
     {
       "n": "DUTZZ",
@@ -629,7 +635,8 @@
       "role": "SNIPER",
       "r": 94,
       "fl": "chile",
-      "photo": "/photos/globals/jogadores/JOKER.png"
+      "photo": "/photos/globals/jogadores/JOKER.png",
+      "note": "🏆 Campeões do FFWS LATAM 2026"
     },
     {
       "n": "MAAL",
@@ -664,6 +671,7 @@
       "n": "CAUAN7",
       "team": "LOUD",
       "role": "RUSHER",
+      "igl": 1,
       "r": 94,
       "fl": "brazil"
     },
@@ -688,7 +696,8 @@
       "r": 94,
       "fl": "chile",
       "igl": 1,
-      "photo": "/photos/globals/jogadores/GAMEZKING.png"
+      "photo": "/photos/globals/jogadores/GAMEZKING.png",
+      "note": "🏆 Campeões do FFWS LATAM 2026"
     },
     {
       "n": "BARA",
@@ -834,7 +843,8 @@
       "role": "SNIPER",
       "r": 92,
       "fl": "chile",
-      "photo": "/photos/globals/jogadores/JOACOZD.png"
+      "photo": "/photos/globals/jogadores/JOACOZD.png",
+      "note": "🏆 Campeões do FFWS LATAM 2026"
     },
     {
       "n": "NAMELESS",
@@ -1285,7 +1295,8 @@
       "role": "RUSHER",
       "r": 86,
       "fl": "chile",
-      "photo": "/photos/latam/jogadores/TURBO.webp"
+      "photo": "/photos/latam/jogadores/TURBO.webp",
+      "note": "🏆 Campeões do FFWS LATAM 2026"
     },
     {
       "n": "JAPA",
@@ -1483,7 +1494,8 @@
       "team": "LYON",
       "r": 98,
       "fl": "argentina",
-      "photo": "/globals/coaches/BENJA.webp"
+      "photo": "/globals/coaches/BENJA.webp",
+      "note": "🏆 Campeões do FFWS LATAM 2026"
     },
     {
       "n": "JOKER",
@@ -1504,7 +1516,8 @@
       "team": "FLUXO W7M",
       "r": 96,
       "photo": "/globals/coaches/LUUKING.webp",
-      "fl": "brazil"
+      "fl": "brazil",
+      "note": "🏆 Campeões do FFWS Globals 2026 e FFWS Brazil 2026"
     },
     {
       "n": "KIRA",
@@ -1749,7 +1762,8 @@
       "team": "FLUXO W7M",
       "r": 96,
       "fl": "brazil",
-      "photo": "/photos/br/analistas/RENAN.webp"
+      "photo": "/photos/br/analistas/RENAN.webp",
+      "note": "🏆 Campeões do FFWS Globals 2026 e FFWS Brazil 2026"
     },
     {
       "n": "JAYA",

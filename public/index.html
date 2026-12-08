@@ -127,6 +127,8 @@ table{width:100%;border-collapse:collapse}td,th{padding:6px 8px;text-align:left;
 .mvp-table-wrap{overflow:auto;max-height:480px}.mvp-table{width:100%;text-align:left;margin:0}
 .mvp-table th,.mvp-table td{padding:8px}.mvp-table thead{position:sticky;top:0;background:var(--k2)}
 .mvp-table tbody tr:first-child td{font-weight:900;color:var(--yt)}
+.mvp-inline{margin-top:12px;padding-top:9px;border-top:1px solid rgba(255,255,255,.08)}
+.mvp-inline .mvp-help{margin:6px 0 0;font-size:11px}
 .champ-table tr[data-follow]{cursor:pointer}.champ-table tr[data-follow]:hover{background:rgba(255,255,255,.07)}
 
 .podium{isolation:isolate;padding-top:clamp(22px,5vw,48px)}
@@ -353,6 +355,24 @@ button.go:hover:not(:disabled){filter:brightness(1.06);transform:translateY(-1px
  .feed{max-height:200px;font-size:.82rem}
 }
 :is(td,.tm) .room-badges{flex-wrap:nowrap;flex:none;gap:3px;margin-inline-start:6px;vertical-align:middle}:is(td,.tm) .room-chip{font-size:.6rem;padding:0 6px;line-height:1.5;box-shadow:none}:is(td,.tm) .room-chip.team{font-size:0;gap:0;padding:1px 3px}:is(td,.tm) .room-chip img{height:14px;width:auto}:is(td,.tm) .room-badges .ft-special-badge{font-size:.6rem;padding:0 6px}
+
+/* Selos dos técnicos na sala de espera. */
+.lobby-grid .tm-who { min-width: 0; }
+.lobby-grid .tm-who .room-badges { flex-wrap: wrap; flex: 0 1 auto; gap: 5px; }
+.lobby-grid .tm-who .room-chip,
+.lobby-grid .tm-who .ft-special-badge {
+  font-size: .78rem;
+  font-weight: 800;
+  line-height: 1.3;
+  padding: 3px 8px;
+}
+.lobby-grid .tm-who .room-chip.team { font-size: 0; padding: 2px 5px; }
+.lobby-grid .tm-who .room-chip img,
+.lobby-grid .tm-who .ft-chip-logo { width: 21px; height: 21px; object-fit: contain; }
+.lobby-grid .tm-who .room-chip.team img { width: 24px; height: 24px; }
+
+html[data-theme="ffcm"], .home-grid:has(.home-champ[data-quick-theme="ffcm"][aria-pressed="true"]) { --y:#f472b6; --yt:#f9a8d4; --accent2:#ec4899; }
+html[data-mode="light"][data-theme="ffcm"] { --yt:#a21c64; --ta:rgba(244,114,182,.25); }
 </style><style id="auc-fit">
 /* Leilão: a lista de técnicos usa a altura que sobra ao lado do lance e rola dentro (sem buraco embaixo do lance) */
 .auc-row>.stage{position:static}
@@ -489,6 +509,27 @@ body:has(.mural-cover:not([hidden])) #top h1 { display: none; }
     animation: mural-scroll var(--mural-speed) linear infinite var(--mural-direction) !important;
   }
 }
+
+#auctionSaleStamps {
+  position: fixed; z-index: 30; inset: auto 12px max(16px, env(safe-area-inset-bottom)) 12px;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; pointer-events: none;
+}
+.auction-sold {
+  position: relative; display: grid; place-items: center; isolation: isolate;
+  min-height: 96px; width: min(190px, 43vw); padding: 10px;
+  border: 1px solid #ffba00; border-radius: 9px; overflow: hidden;
+  background: #211728; color: #fff; text-align: center;
+}
+.auction-sold .as-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: .27; z-index: -1; }
+.auction-sold .as-team img { display: block; width: 29px; height: 29px; object-fit: contain; }
+html[data-mode="light"] .auction-sold .as-team .lg-d,
+html:not([data-mode="light"]) .auction-sold .as-team .lg-l { display: none; }
+.auction-sold .as-stamp {
+  color: #ffba00; background: #171018e6; border: 3px solid currentColor; padding: 0 7px;
+  font: 900 clamp(16px, 4vw, 24px)/1.25 GFF, sans-serif; letter-spacing: .06em;
+  rotate: -8deg; animation: ar-stamp .45s cubic-bezier(.2,1.4,.4,1);
+}
+.auction-sold strong { font: 700 13px GFF, sans-serif; overflow-wrap: anywhere; }
 </style><link rel="stylesheet" href="/profile-view.css?v=gff"><script defer src="/profile-view.js"></script></head><body><main><div class="top" id="top"></div><section class="mural-cover" hidden aria-labelledby="muralTitle"><div class="mural-wall" aria-hidden="true"><div class="mural-track"><div class="mural-row"><div class="mural-card"><img class="mural-team" src="/img/logos/br/rush-gaming.webp" alt=""><img class="mural-portrait" src="/photos/br/jogadores/PROZIN.webp" alt=""><span class="ar-bid"></span><span class="ar-stamp"></span><div class="mural-caption"><b>PROZIN</b><small>BOMBER</small></div></div><div class="mural-card"><img class="mural-team" src="/img/logos/br/civis.webp" alt=""><img class="mural-portrait" src="/photos/br/jogadores/DESTROI7.webp" alt=""><span class="ar-bid"></span><span class="ar-stamp"></span><div class="mural-caption"><b>DESTROI7</b><small>BOMBER</small></div></div><div class="mural-card"><img class="mural-team" src="/img/logos/br/fluxo-w7m.webp" alt=""><img class="mural-portrait" src="/photos/br/jogadores/BUTZIN.webp" alt=""><span class="ar-bid"></span><span class="ar-stamp"></span><div class="mural-caption"><b>BUTZIN</b><small>RUSHER</small></div></div><div class="mural-card"><img class="mural-team" src="/img/logos/br/cpt-vox.webp" alt=""><img class="mural-portrait" src="/photos/br/jogadores/BAD9.webp" alt=""><span class="ar-bid"></span><span class="ar-stamp"></span><div class="mural-caption"><b>BAD9</b><small>RUSHER</small></div></div><div class="mural-card"><img class="mural-team" src="/img/logos/br/afrogames.webp" alt=""><img class="mural-portrait" src="/photos/br/jogadores/PETER.webp" alt=""><span class="ar-bid"></span><span class="ar-stamp"></span><div class="mural-caption"><b>PETER</b><small>RUSHER</small></div></div><div class="mural-card"><img class="mural-team" src="/img/logos/br/rush-gaming.webp" alt=""><img class="mural-portrait" src="/photos/br/jogadores/MITINX.webp" alt=""><span class="ar-bid"></span><span class="ar-stamp"></span><div class="mural-caption"><b>MITINX</b><small>RUSHER</small></div></div><div class="mural-card"><img class="mural-team" src="/img/logos/br/rush-gaming.webp" alt=""><img class="mural-portrait" src="/photos/br/jogadores/BLACK02.webp" alt=""><span class="ar-bid"></span><span class="ar-stamp"></span><div class="mural-caption"><b>BLACK02</b><small>RUSHER</small></div></div><div class="mural-card"><img class="mural-team" src="/img/logos/br/influence-rage.webp" alt=""><img class="mural-portrait" src="/photos/br/jogadores/NEPOIGN.webp" alt=""><span class="ar-bid"></span><span class="ar-stamp"></span><div class="mural-caption"><b>NEPOIGN</b><small>RUSHER</small></div></div></div><div class="mural-row"><div class="mural-card"><img class="mural-team" src="/img/logos/br/rush-gaming.webp" alt=""><img class="mural-portrait" src="/photos/br/jogadores/PROZIN.webp" alt=""><span class="ar-bid"></span><span class="ar-stamp"></span><div class="mural-caption"><b>PROZIN</b><small>BOMBER</small></div></div><div class="mural-card"><img class="mural-team" src="/img/logos/br/civis.webp" alt=""><img class="mural-portrait" src="/photos/br/jogadores/DESTROI7.webp" alt=""><span class="ar-bid"></span><span class="ar-stamp"></span><div class="mural-caption"><b>DESTROI7</b><small>BOMBER</small></div></div><div class="mural-card"><img class="mural-team" src="/img/logos/br/fluxo-w7m.webp" alt=""><img class="mural-portrait" src="/photos/br/jogadores/BUTZIN.webp" alt=""><span class="ar-bid"></span><span class="ar-stamp"></span><div class="mural-caption"><b>BUTZIN</b><small>RUSHER</small></div></div><div class="mural-card"><img class="mural-team" src="/img/logos/br/cpt-vox.webp" alt=""><img class="mural-portrait" src="/photos/br/jogadores/BAD9.webp" alt=""><span class="ar-bid"></span><span class="ar-stamp"></span><div class="mural-caption"><b>BAD9</b><small>RUSHER</small></div></div><div class="mural-card"><img class="mural-team" src="/img/logos/br/afrogames.webp" alt=""><img class="mural-portrait" src="/photos/br/jogadores/PETER.webp" alt=""><span class="ar-bid"></span><span class="ar-stamp"></span><div class="mural-caption"><b>PETER</b><small>RUSHER</small></div></div><div class="mural-card"><img class="mural-team" src="/img/logos/br/rush-gaming.webp" alt=""><img class="mural-portrait" src="/photos/br/jogadores/MITINX.webp" alt=""><span class="ar-bid"></span><span class="ar-stamp"></span><div class="mural-caption"><b>MITINX</b><small>RUSHER</small></div></div><div class="mural-card"><img class="mural-team" src="/img/logos/br/rush-gaming.webp" alt=""><img class="mural-portrait" src="/photos/br/jogadores/BLACK02.webp" alt=""><span class="ar-bid"></span><span class="ar-stamp"></span><div class="mural-caption"><b>BLACK02</b><small>RUSHER</small></div></div><div class="mural-card"><img class="mural-team" src="/img/logos/br/influence-rage.webp" alt=""><img class="mural-portrait" src="/photos/br/jogadores/NEPOIGN.webp" alt=""><span class="ar-bid"></span><span class="ar-stamp"></span><div class="mural-caption"><b>NEPOIGN</b><small>RUSHER</small></div></div></div></div><div class="mural-track"><div class="mural-row"><div class="mural-card"><img class="mural-team" src="/img/logos/br/alpha7.webp" alt=""><img class="mural-portrait" src="/photos/br/jogadores/JNMVP7.webp" alt=""><span class="ar-bid"></span><span class="ar-stamp"></span><div class="mural-caption"><b>JNMVP7</b><small>RUSHER</small></div></div><div class="mural-card"><img class="mural-team" src="/img/logos/br/fluxo-w7m.webp" alt=""><img class="mural-portrait" src="/photos/br/jogadores/BOPS.webp" alt=""><span class="ar-bid"></span><span class="ar-stamp"></span><div class="mural-caption"><b>BOPS</b><small>BOMBER</small></div></div><div class="mural-card"><img class="mural-team" src="/img/logos/br/afrogames.webp" alt=""><img class="mural-portrait" src="/photos/br/jogadores/BRABOXX7.webp" alt=""><span class="ar-bid"></span><span class="ar-stamp"></span><div class="mural-caption"><b>BRABOXX7</b><small>RUSHER</small></div></div><div class="mural-card"><img class="mural-team" src="/img/logos/br/sx-tet-2.webp" alt=""><img class="mural-portrait" src="/photos/br/jogadores/YATO7.webp" alt=""><span class="ar-bid"></span><span class="ar-stamp"></span><div class="mural-caption"><b>YATO7</b><small>RUSHER</small></div></div><div class="mural-card"><img class="mural-team" src="/img/logos/br/loops.webp" alt=""><img class="mural-portrait" src="/photos/br/jogadores/VITIN9.webp" alt=""><span class="ar-bid"></span><span class="ar-stamp"></span><div class="mural-caption"><b>VITIN9</b><small>RUSHER</small></div></div><div class="mural-card"><img class="mural-team" src="/img/logos/br/los.webp" alt=""><img class="mural-portrait" src="/photos/br/jogadores/RAONE7.webp" alt=""><span class="ar-bid"></span><span class="ar-stamp"></span><div class="mural-caption"><b>RAONE7</b><small>BOMBER</small></div></div><div class="mural-card"><img class="mural-team" src="/img/logos/br/civis.webp" alt=""><img class="mural-portrait" src="/photos/br/jogadores/NEYWP.webp" alt=""><span class="ar-bid"></span><span class="ar-stamp"></span><div class="mural-caption"><b>NEYWP</b><small>SNIPER</small></div></div><div class="mural-card"><img class="mural-team" src="/img/logos/br/los.webp" alt=""><img class="mural-portrait" src="/photos/br/jogadores/GENERAL.webp" alt=""><span class="ar-bid"></span><span class="ar-stamp"></span><div class="mural-caption"><b>GENERAL!</b><small>RUSHER</small></div></div></div><div class="mural-row"><div class="mural-card"><img class="mural-team" src="/img/logos/br/alpha7.webp" alt=""><img class="mural-portrait" src="/photos/br/jogadores/JNMVP7.webp" alt=""><span class="ar-bid"></span><span class="ar-stamp"></span><div class="mural-caption"><b>JNMVP7</b><small>RUSHER</small></div></div><div class="mural-card"><img class="mural-team" src="/img/logos/br/fluxo-w7m.webp" alt=""><img class="mural-portrait" src="/photos/br/jogadores/BOPS.webp" alt=""><span class="ar-bid"></span><span class="ar-stamp"></span><div class="mural-caption"><b>BOPS</b><small>BOMBER</small></div></div><div class="mural-card"><img class="mural-team" src="/img/logos/br/afrogames.webp" alt=""><img class="mural-portrait" src="/photos/br/jogadores/BRABOXX7.webp" alt=""><span class="ar-bid"></span><span class="ar-stamp"></span><div class="mural-caption"><b>BRABOXX7</b><small>RUSHER</small></div></div><div class="mural-card"><img class="mural-team" src="/img/logos/br/sx-tet-2.webp" alt=""><img class="mural-portrait" src="/photos/br/jogadores/YATO7.webp" alt=""><span class="ar-bid"></span><span class="ar-stamp"></span><div class="mural-caption"><b>YATO7</b><small>RUSHER</small></div></div><div class="mural-card"><img class="mural-team" src="/img/logos/br/loops.webp" alt=""><img class="mural-portrait" src="/photos/br/jogadores/VITIN9.webp" alt=""><span class="ar-bid"></span><span class="ar-stamp"></span><div class="mural-caption"><b>VITIN9</b><small>RUSHER</small></div></div><div class="mural-card"><img class="mural-team" src="/img/logos/br/los.webp" alt=""><img class="mural-portrait" src="/photos/br/jogadores/RAONE7.webp" alt=""><span class="ar-bid"></span><span class="ar-stamp"></span><div class="mural-caption"><b>RAONE7</b><small>BOMBER</small></div></div><div class="mural-card"><img class="mural-team" src="/img/logos/br/civis.webp" alt=""><img class="mural-portrait" src="/photos/br/jogadores/NEYWP.webp" alt=""><span class="ar-bid"></span><span class="ar-stamp"></span><div class="mural-caption"><b>NEYWP</b><small>SNIPER</small></div></div><div class="mural-card"><img class="mural-team" src="/img/logos/br/los.webp" alt=""><img class="mural-portrait" src="/photos/br/jogadores/GENERAL.webp" alt=""><span class="ar-bid"></span><span class="ar-stamp"></span><div class="mural-caption"><b>GENERAL!</b><small>RUSHER</small></div></div></div></div><div class="mural-track"><div class="mural-row"><div class="mural-card"><img class="mural-team" src="/img/logos/br/civis.webp" alt=""><img class="mural-portrait" src="/photos/br/jogadores/HENRY10.webp" alt=""><span class="ar-bid"></span><span class="ar-stamp"></span><div class="mural-caption"><b>HENRY10</b><small>RUSHER</small></div></div><div class="mural-card"><img class="mural-team" src="/img/logos/br/sx-tet-2.webp" alt=""><img class="mural-portrait" src="/photos/br/jogadores/ISACKSR.webp" alt=""><span class="ar-bid"></span><span class="ar-stamp"></span><div class="mural-caption"><b>ISACKSR</b><small>BOMBER</small></div></div><div class="mural-card"><img class="mural-team" src="/img/logos/br/alpha7.webp" alt=""><img class="mural-portrait" src="/photos/br/jogadores/BRISA7.webp" alt=""><span class="ar-bid"></span><span class="ar-stamp"></span><div class="mural-caption"><b>BRISA7</b><small>RUSHER</small></div></div><div class="mural-card"><img class="mural-team" src="/img/logos/br/fluxo-w7m.webp" alt=""><img class="mural-portrait" src="/photos/br/jogadores/MT7.webp" alt=""><span class="ar-bid"></span><span class="ar-stamp"></span><div class="mural-caption"><b>MT7</b><small>SNIPER</small></div></div><div class="mural-card"><img class="mural-team" src="/img/logos/br/influence-rage.webp" alt=""><img class="mural-portrait" src="/photos/br/jogadores/IGOR7.webp" alt=""><span class="ar-bid"></span><span class="ar-stamp"></span><div class="mural-caption"><b>IGOR7</b><small>SNIPER</small></div></div><div class="mural-card"><img class="mural-team" src="/img/logos/br/influence-rage.webp" alt=""><img class="mural-portrait" src="/photos/br/jogadores/LIPPE.webp" alt=""><span class="ar-bid"></span><span class="ar-stamp"></span><div class="mural-caption"><b>LIPPE!</b><small>BOMBER</small></div></div><div class="mural-card"><img class="mural-team" src="/img/logos/br/intz.webp" alt=""><img class="mural-portrait" src="/photos/br/jogadores/GUS.webp" alt=""><span class="ar-bid"></span><span class="ar-stamp"></span><div class="mural-caption"><b>GUS</b><small>BOMBER</small></div></div><div class="mural-card"><img class="mural-team" src="/img/logos/br/loud-snickers.webp" alt=""><img class="mural-portrait" src="/photos/br/jogadores/GUAXA.webp" alt=""><span class="ar-bid"></span><span class="ar-stamp"></span><div class="mural-caption"><b>GUAXA</b><small>SNIPER</small></div></div></div><div class="mural-row"><div class="mural-card"><img class="mural-team" src="/img/logos/br/civis.webp" alt=""><img class="mural-portrait" src="/photos/br/jogadores/HENRY10.webp" alt=""><span class="ar-bid"></span><span class="ar-stamp"></span><div class="mural-caption"><b>HENRY10</b><small>RUSHER</small></div></div><div class="mural-card"><img class="mural-team" src="/img/logos/br/sx-tet-2.webp" alt=""><img class="mural-portrait" src="/photos/br/jogadores/ISACKSR.webp" alt=""><span class="ar-bid"></span><span class="ar-stamp"></span><div class="mural-caption"><b>ISACKSR</b><small>BOMBER</small></div></div><div class="mural-card"><img class="mural-team" src="/img/logos/br/alpha7.webp" alt=""><img class="mural-portrait" src="/photos/br/jogadores/BRISA7.webp" alt=""><span class="ar-bid"></span><span class="ar-stamp"></span><div class="mural-caption"><b>BRISA7</b><small>RUSHER</small></div></div><div class="mural-card"><img class="mural-team" src="/img/logos/br/fluxo-w7m.webp" alt=""><img class="mural-portrait" src="/photos/br/jogadores/MT7.webp" alt=""><span class="ar-bid"></span><span class="ar-stamp"></span><div class="mural-caption"><b>MT7</b><small>SNIPER</small></div></div><div class="mural-card"><img class="mural-team" src="/img/logos/br/influence-rage.webp" alt=""><img class="mural-portrait" src="/photos/br/jogadores/IGOR7.webp" alt=""><span class="ar-bid"></span><span class="ar-stamp"></span><div class="mural-caption"><b>IGOR7</b><small>SNIPER</small></div></div><div class="mural-card"><img class="mural-team" src="/img/logos/br/influence-rage.webp" alt=""><img class="mural-portrait" src="/photos/br/jogadores/LIPPE.webp" alt=""><span class="ar-bid"></span><span class="ar-stamp"></span><div class="mural-caption"><b>LIPPE!</b><small>BOMBER</small></div></div><div class="mural-card"><img class="mural-team" src="/img/logos/br/intz.webp" alt=""><img class="mural-portrait" src="/photos/br/jogadores/GUS.webp" alt=""><span class="ar-bid"></span><span class="ar-stamp"></span><div class="mural-caption"><b>GUS</b><small>BOMBER</small></div></div><div class="mural-card"><img class="mural-team" src="/img/logos/br/loud-snickers.webp" alt=""><img class="mural-portrait" src="/photos/br/jogadores/GUAXA.webp" alt=""><span class="ar-bid"></span><span class="ar-stamp"></span><div class="mural-caption"><b>GUAXA</b><small>SNIPER</small></div></div></div></div></div><div class="mural-content"><h1 id="muralTitle">Leilão FFWS</h1><p id="muralSubtitle">R$ 100 pra cada técnico</p><a href="#jogar" data-mural-jump>Jogar</a><a href="#rankBox" data-mural-jump>Ranking</a></div><button class="mural-motion" type="button" id="muralMotion">Pausar animação</button></section><div id="notice" class="panel" style="display:none;margin-bottom:12px;border-left-color:var(--p)"></div><section id="sitePoll" class="panel site-poll" hidden aria-label="ENQUETE FUTURY" data-ui-aria-label="ENQUETE FUTURY"></section><div id="roomToolbar" class="room-toolbar" style="display:none"><span id="roomRole"></span><button id="takeSeat" type="button" hidden><span class="ui-label" data-ui="Entrar como técnico">Entrar como técnico</span></button><button id="leaveRoom" type="button"><span class="ui-label" data-ui="Sair da sala">Sair da sala</span></button></div><button id="ftProfile" type="button">Perfil</button><button id="ftSignIn" type="button" hidden>Entrar</button><div id="ftBanner" hidden></div><dialog id="ftEntry" aria-labelledby="ftEntryTitle"><button type="button" id="ftClose" aria-label="Fechar" title="Fechar">✕</button><header class="ft-entry-hero"><div><img class="ft-brand" src="/futury/logo.png" alt="FUTURY"><h2 id="ftEntryTitle">Entre no Leilão FFWS</h2><p>FUTURY — Patrocinadora Oficial do Leilão FFWS</p></div><img src="/futury/mascote-natal.png" alt=""></header><div class="ft-entry-options"><section class="ft-panel" id="ftPanelFt"><h3>Conta FUTURY</h3><p>Acesso exclusivo para membros da organização.</p><button type="button" class="ft-pick" data-ft="ft">Entrar com conta FUTURY</button><form id="ftLogin"><label>Nick <input name="nick" autocomplete="username" required></label><label>Senha <input name="password" type="password" autocomplete="current-password" required></label><label><input id="ftShow" type="checkbox"> Mostrar senha</label><label>Código de ativação, se for o primeiro acesso <input name="code" autocomplete="off"></label><div id="ftNew" hidden><p id="ftNewText">Bem-vindo à FUTURY! Por questões de segurança, você precisa alterar sua senha antes de continuar.</p><label>Nova senha <input name="next" type="password" minlength="12" autocomplete="new-password"></label><label>Confirme <input name="confirmation" type="password" minlength="12" autocomplete="new-password"></label><meter id="ftStrength" max="16" value="0"></meter></div><button id="ftEnter">Entrar</button></form></section><section class="ft-panel" id="ftGuestPanel"><h3>Convidados</h3><p>Jogue sem conta, só com o seu nick.</p><form id="ftGuest"><label>Seu nick <input maxlength="18" required></label><button>Entrar como convidado</button></form></section><section class="ft-panel" id="ftPanelSp"><h3>Login especial</h3><p>Para as contas de Colaborador, Idealizador e CEO.</p><button type="button" class="ft-pick" data-ft="sp">Usar login especial</button></section></div><section id="ftMe" hidden><div class="ft-me-head"><span class="ft-me-avatar" id="ftMeAvatar" aria-hidden="true"></span><div><small>Conectado como</small><strong id="ftMeName"></strong><span id="ftMeLogin"></span></div></div><div id="ftAnalystBadges" class="ft-account-actions"></div><form id="ftRename" hidden><label>Nome que aparece no site <input name="name" maxlength="18" required></label><button>Salvar nome</button></form><div class="ft-me-actions"><button id="myFFWSProfile" type="button">Meu desempenho</button><button id="ftChange" type="button" hidden>Alterar senha</button><button id="ftLogout" type="button" hidden>Sair da conta</button></div></section><p id="ftStatus" role="status"></p></dialog><div id="v"></div><details class="panel ft-page" id="ftPage"><summary>FUTURY</summary><div id="ftContent"></div></details><section id="extras" hidden class="panel"><details id="chatBox"><summary data-ui="Chat da sala">Chat da sala</summary><div id="matchChatLog" role="log"></div><form id="matchForm"><input id="matchText" data-ui-placeholder="Digite uma mensagem" data-ui-aria-label="Digite uma mensagem" maxlength="300" required><button data-ui="Enviar">Enviar</button></form></details></section><details class="panel" id="rankBox"><summary><span class="rank-title"><span aria-hidden="true">🏆</span> <span data-ui="Rankings">Rankings</span></span></summary><div class="rank-head"><div class="rank-tabs" role="group" aria-label="Rankings"><button type="button" data-rank="coach" aria-pressed="true" data-ui="Técnicos">Técnicos</button><button type="button" data-rank="player" aria-pressed="false" data-ui="Jogadores">Jogadores</button><button type="button" data-rank="records" aria-pressed="false" data-ui="Recordes">Recordes</button></div><div class="rank-sort" role="group"><button type="button" data-sort="kills" aria-pressed="true" data-ui="Abates">Abates</button><button type="button" data-sort="booyahs" aria-pressed="false">Booyahs</button><button type="button" data-sort="titles" aria-pressed="false" data-ui="Títulos">Títulos</button></div></div><label class="rank-champ"><span data-ui="Campeonato">Campeonato</span><select id="rankChamp"><option value="" data-ui="Todos">Todos</option></select></label><div id="rankRows" aria-live="polite"></div></details><footer class="site-footer"><a class="support-btn" href="https://livepix.gg/leilaoffws" target="_blank" rel="noopener noreferrer"><span class="ui-label" data-ui="💚 Apoiar com Pix">💚 Apoiar com Pix</span></a><a href="https://www.instagram.com/leilao_ffws/" target="_blank" rel="noopener noreferrer">Instagram · @leilao_ffws</a><span><span class="ui-label" data-ui="Créditos · pedroW">Créditos · pedroW</span></span><a href="https://www.instagram.com/pedro.analyst/" target="_blank" rel="noopener noreferrer">Instagram · @pedro.analyst</a><a href="https://x.com/pedroo7w" target="_blank" rel="noopener noreferrer">X · @pedroo7w</a><button id="feedbackOpen" type="button"><span class="ui-label" data-ui="Enviar feedback">Enviar feedback</span></button></footer></main>
 <dialog id="personModal" aria-labelledby="pmName"><form method="dialog" class="pm-close"><button aria-label="Fechar" data-ui-aria-label="Fechar">✕</button></form><div id="pmBody"></div></dialog>
 <dialog id="feedbackDialog" aria-labelledby="feedbackTitle"><h2 id="feedbackTitle"><span class="ui-label" data-ui="Enviar feedback">Enviar feedback</span></h2><form id="feedbackForm" class="site-fields"><label><span class="ui-label" data-ui="Nick (opcional)">Nick (opcional)</span><input id="feedbackName" maxlength="40"></label><label><span class="ui-label" data-ui="Mensagem">Mensagem</span><textarea id="feedbackMessage" required maxlength="1200"></textarea></label><button class="go"><span class="ui-label" data-ui="Enviar">Enviar</span></button></form><p id="feedbackStatus" role="status"></p><form method="dialog"><button><span class="ui-label" data-ui="Fechar">Fechar</span></button></form></dialog>
@@ -501,7 +542,7 @@ body:has(.mural-cover:not([hidden])) #top h1 { display: none; }
 <small id="adminPollHelp"><span class="ui-label" data-ui="Digite de 2 a 5 opções, uma por linha.">Digite de 2 a 5 opções, uma por linha.</span></small>
 <button type="submit"><span class="ui-label" data-ui="Publicar enquete">Publicar enquete</span></button>
 </form><p id="adminPollStatus" role="status"></p></section><h3 style="margin-top:18px"><span class="ui-label" data-ui="OVR dos jogadores">OVR dos jogadores</span></h3><form id="ovrForm" class="site-fields"><label><span class="ui-label" data-ui="Região">Região</span><select id="ovrTheme"><option value="br"><span class="ui-label" data-ui="Brasil">Brasil</span></option><option value="latam">LATAM</option><option value="globals">FFWS Global Finals</option><option value="legends">FFWS Legends</option><option value="laff">LAFF 2026 Split 2</option></select></label><label><span class="ui-label" data-ui="Jogador">Jogador</span><select id="ovrPlayer" required></select></label><label>OVR<input id="ovrRating" type="number" min="1" max="100" step="1" required></label><button><span class="ui-label" data-ui="Salvar OVR">Salvar OVR</span></button></form><h3><span class="ui-label" data-ui="Pico de jogadores">Pico de jogadores</span></h3><div id="adminPeaks" class="small"></div><h3><span class="ui-label" data-ui="Feedbacks recebidos">Feedbacks recebidos</span></h3><div id="feedbackInbox"></div></div><p id="adminStatus" role="status" aria-live="polite"></p><footer class="admin-foot"><span class="ui-label" data-ui="♧ Ambiente restrito e protegido">♧ Ambiente restrito e protegido</span></footer></dialog><dialog id="availableDialog"><h3><span class="ui-label" data-ui="Cartas disponíveis">Cartas disponíveis</span></h3><div id="availableList"></div><form method="dialog"><button><span class="ui-label" data-ui="Fechar">Fechar</span></button></form></dialog>
-<dialog id="createDialog"><form method="dialog" class="admin-close"><button aria-label="Fechar" data-ui-aria-label="Fechar">×</button></form><h2><span class="ui-label" data-ui="Criar sala">Criar sala</span></h2><p><span class="ui-label" data-ui="Escolha o campeonato que deseja disputar.">Escolha o campeonato que deseja disputar.</span></p><button class="champ-choice on" data-champ="br"><img src="/img/flags/brazil.webp" alt="Brasil"><span>FFWS-BR<small>Free Fire World Series Brasil</small></span></button><button class="champ-choice" data-champ="latam"><img id="latamChoiceLogo" src="/img/themes/latam/white.webp" alt="FFWS-LATAM"><span>FFWS-LATAM<small>Free Fire World Series Latinoamérica</small></span></button><button type="button" class="champ-choice" data-champ="globals"><img src="/img/themes/inicio/white.webp" alt=""><span>FFWS Global Finals<small>Free Fire World Series Global Finals</small></span></button><button type="button" class="champ-choice" data-champ="legends"><img src="/img/themes/legends/white.webp?v=4" alt=""><span>FFWS Legends<small>Lendas de todas as épocas</small></span></button><button type="button" class="champ-choice" data-champ="laff"><img src="/laff/logo.png" alt=""><span>LAFF 2026 Split 2<small>Liga Ascensão de Free Fire</small></span></button><div class="room-fields"><label><span class="ui-label" data-ui="Nome da sala">Nome da sala</span><input id="roomName" maxlength="18" placeholder="Minha sala" data-ui-placeholder="Minha sala"></label><label><span class="ui-label" data-ui="Modo">Modo</span><select id="roomMode"><option value="4v4">4v4</option><option value="br">Battle Royale</option></select></label><label><span class="ui-label" data-ui="Formato">Formato</span><select id="roomFmt"></select></label><button type="button" data-format-info="roomFmt"><span class="ui-label" data-ui="Saiba mais">Saiba mais</span></button><label><span class="ui-label" data-ui="Equipes">Equipes</span><select id="roomTotal"></select></label><label><input type="checkbox" id="roomOpen"> Sala pública</label><p id="roomSummary" class="small"></p></div><button class="go" id="createConfirm"><span class="ui-label" data-ui="Confirmar e criar sala">Confirmar e criar sala</span></button></dialog><script src="/socket.io/socket.io.js"></script>
+<dialog id="createDialog"><form method="dialog" class="admin-close"><button aria-label="Fechar" data-ui-aria-label="Fechar">×</button></form><h2><span class="ui-label" data-ui="Criar sala">Criar sala</span></h2><p><span class="ui-label" data-ui="Escolha o campeonato que deseja disputar.">Escolha o campeonato que deseja disputar.</span></p><button class="champ-choice" data-champ="ffcm" disabled><img src="/img/themes/ffcm/white.png" alt=""><span>FFCM<small>Bloqueado</small></span></button><button class="champ-choice on" data-champ="br"><img src="/img/flags/brazil.webp" alt="Brasil"><span>FFWS-BR<small>Free Fire World Series Brasil</small></span></button><button class="champ-choice" data-champ="latam"><img id="latamChoiceLogo" src="/img/themes/latam/white.webp" alt="FFWS-LATAM"><span>FFWS-LATAM<small>Free Fire World Series Latinoamérica</small></span></button><button type="button" class="champ-choice" data-champ="globals"><img src="/img/themes/inicio/white.webp" alt=""><span>FFWS Global Finals<small>Free Fire World Series Global Finals</small></span></button><button type="button" class="champ-choice" data-champ="legends"><img src="/img/themes/legends/white.webp?v=4" alt=""><span>FFWS Legends<small>Lendas de todas as épocas</small></span></button><button type="button" class="champ-choice" data-champ="laff"><img src="/laff/logo.png" alt=""><span>LAFF 2026 Split 2<small>Liga Ascensão de Free Fire</small></span></button><div class="room-fields"><label><span class="ui-label" data-ui="Nome da sala">Nome da sala</span><input id="roomName" maxlength="18" placeholder="Minha sala" data-ui-placeholder="Minha sala"></label><label><span class="ui-label" data-ui="Modo">Modo</span><select id="roomMode"><option value="4v4">4v4</option><option value="br">Battle Royale</option></select></label><label><span class="ui-label" data-ui="Formato">Formato</span><select id="roomFmt"></select></label><button type="button" data-format-info="roomFmt"><span class="ui-label" data-ui="Saiba mais">Saiba mais</span></button><label><span class="ui-label" data-ui="Equipes">Equipes</span><select id="roomTotal"></select></label><label><input type="checkbox" id="roomOpen"> Sala pública</label><p id="roomSummary" class="small"></p></div><button class="go" id="createConfirm"><span class="ui-label" data-ui="Confirmar e criar sala">Confirmar e criar sala</span></button></dialog><script src="/socket.io/socket.io.js"></script>
 <script>
 const UI_TEXT = {
  "Mapa esquemático da queda":{"en":"Round schematic map","es":"Mapa esquemático de la caída"},
@@ -1205,11 +1246,11 @@ const paid=x=>x&&x.paid!=null?` · <span class="paid">R$ ${x.paid}</span>`:"";
 function mineOut(t){const tile=(x,slot,label)=>x?`<div class="tile out-pick ${t.out===slot?"out-sel":""}" data-out="${slot}" role="button" tabindex="0" title="${ui("Marcar para troca")}"><div class="ph">${photo(x)}</div><div><small>${label}</small><b>${fl(x)}${playerName(x)}</b>${typeof slot==="number"?`<small>${x.role}${paid(x)}</small>`:x.paid!=null?`<small>${paid(x).slice(3)}</small>`:""}</div><span class="rt">${ov(x)}</span>${t.out===slot?`<span class="out-tag">⇄ ${ui("Troca")}</span>`:""}</div>`:`<div class="tile empty"><div class="ph"></div><div><small>${label}</small></div></div>`;
 return `<div class="tiles">${Array.from({length:5},(_,i)=>tile(t.p[i],i,i<4?tr("starter"):tr("reserve"))).join("")}${tile(t.c,"c",tr("coach"))}${tile(t.a,"a",tr("analyst"))}</div>`}
 // ---------- chrome (cabeçalho, tema, idioma) ----------
-function chrome(){localizeControls();renderSitePoll();document.title={pt:"Leilão FFWS",en:"FFWS Auction",es:"Subasta FFWS"}[lang];const m=DT.themes[th()]||{};document.documentElement.dataset.mode=mode;document.documentElement.dataset.theme=th();document.documentElement.lang=lang;document.body.style.backgroundImage=th()==="laff"?"url(/laff/bg.png)":`url(/img/themes/${th()==="globals"?"inicio":th()}/bg.jpg${th()==="legends"?"?v=5":""})`;
-$("#top").innerHTML=`<img src="${th()==="inicio"?"/img/brand/leilao-ffws-logo-192.png":th()==="laff"?"/laff/logo.png":`/img/themes/${th()==="globals"?"inicio":th()}/${mode=="dark"?"white":"black"}.webp${th()==="legends"?"?v=4":""}`}" alt="${m.name||"FFWS"}"><h1>${tr("title")}</h1>${!S?`<nav class="mural-nav"><a href="#jogar" data-mural-jump>${ui("Jogar")}</a><a href="#salas" data-mural-jump>${tr("open_rooms")}</a><a href="#rankBox" data-mural-jump>${ui("Ranking")}</a></nav>`:""}<div class="ctl">${!S?`<button id="adminOpen">Admin</button>`:""}<select id="lg" aria-label="${ui("Idioma")}">${[["pt","PT"],["en","EN"],["es","ES"]].map(([v,n])=>`<option value="${v}" ${v==lang?"selected":""}>${n}</option>`).join("")}</select><button id="md" aria-label="${tr(mode=="dark"?"o_light":"o_dark")}">${mode=="dark"?"☀":"☾"}</button></div>`;
+function chrome(){localizeControls();renderSitePoll();document.title={pt:"Leilão FFWS",en:"FFWS Auction",es:"Subasta FFWS"}[lang];const m=DT.themes[th()]||{};document.documentElement.dataset.mode=mode;document.documentElement.dataset.theme=th();document.documentElement.lang=lang;document.body.style.backgroundImage=th()==="ffcm"?"url(/img/themes/ffcm/bg.png)":th()==="laff"?"url(/laff/bg.png)":`url(/img/themes/${th()==="globals"?"inicio":th()}/bg.jpg${th()==="legends"?"?v=5":""})`;
+$("#top").innerHTML=`<img src="${th()==="inicio"?"/img/brand/leilao-ffws-logo-192.png":th()==="ffcm"?`/img/themes/ffcm/${mode==="light"?"black":"white"}.png`:th()==="laff"?"/laff/logo.png":`/img/themes/${th()==="globals"?"inicio":th()}/${mode=="dark"?"white":"black"}.webp${th()==="legends"?"?v=4":""}`}" alt="${m.name||"FFWS"}"><h1>${tr("title")}</h1>${!S?`<nav class="mural-nav"><a href="#jogar" data-mural-jump>${ui("Jogar")}</a><a href="#salas" data-mural-jump>${tr("open_rooms")}</a><a href="#rankBox" data-mural-jump>${ui("Ranking")}</a></nav>`:""}<div class="ctl">${!S?`<button id="adminOpen">Admin</button>`:""}<select id="lg" aria-label="${ui("Idioma")}">${[["pt","PT"],["en","EN"],["es","ES"]].map(([v,n])=>`<option value="${v}" ${v==lang?"selected":""}>${n}</option>`).join("")}</select><button id="md" aria-label="${tr(mode=="dark"?"o_light":"o_dark")}">${mode=="dark"?"☀":"☾"}</button></div>`;
 if($("#adminOpen"))$("#adminOpen").onclick=()=>$("#adminDialog").showModal();$("#lg").onchange=e=>{lang=e.target.value;ls.set("lang",lang);chrome();render()};$("#md").onclick=()=>{mode=mode=="dark"?"light":"dark";ls.set("mode",mode);chrome()}}
 // ---------- rede ----------
-fetch("/api/data").then(r=>r.json()).then(d=>{DT=d;chrome();render()});
+fetch("/api/data").then(r=>r.json()).then(d=>{DT=d;const ffcmChoice=document.querySelector('[data-champ="ffcm"]');ffcmChoice.disabled=d.themes?.ffcm?.locked!==false;if(!ffcmChoice.disabled)ffcmChoice.querySelector("small").textContent="Clash Squad · 4v4";chrome();render()});
 socket.on("state",s=>{
   clearTimeout(resumeTimer);resumeAttempts=0;
   const previous=S;
@@ -1223,6 +1264,7 @@ socket.on("state",s=>{
   if(s.ch?.liveSame){const pl=previous?.code===s.code?previous?.ch?.live:null;if(!pl||s.ch.liveSame.some(k=>!(k in pl))){socket.emit("needFull");return}for(const k of s.ch.liveSame)s.ch.live[k]=pl[k];delete s.ch.liveSame}
   if(s.ch?.live)s.ch.live.start=Date.now()-s.ch.live.elapsed;
   S=s;
+  showAuctionSales(previous, s);
   if((!previous||s.st==="lobby")&&s.cfg.mode){cf.md=s.cfg.mode;cf.fm=s.cfg.fmt;}
   if(s.st!="champ"){showTbl=false;celebrated=false;}
   if(!Object.keys(DT.themes).length)return;
@@ -1359,6 +1401,8 @@ $("#adminLogout").onclick=()=>{socket.emit("adminLogout");adminUI(false)};
 socket.on("adminSaved",ok=>{uiStatus("#adminStatus",ok?"Alteração salva.":"Não foi possível salvar. Confira os campos.")});
 function renderInbox(items) {
   const box=$("#feedbackInbox"), ago=d=>{const m=Math.round((Date.now()-d)/6e4);if(m<1)return ui("agora");if(m<60)return m+" min";const h=Math.round(m/60);if(h<24)return h+" h";const dd=Math.round(h/24);return dd+" d"};
+  const previousSearch = box.querySelector(".fb-search")?.value || "";
+  const previousScroll = box.querySelector(".fb-list")?.scrollTop || 0;
   const head=document.createElement("div");head.className="fb-head";
   const count=document.createElement("span");count.className="fb-count";count.textContent=items.length;
   const search=document.createElement("input");search.type="search";search.placeholder=ui("Buscar nos feedbacks");search.className="fb-search";
@@ -1374,12 +1418,32 @@ function renderInbox(items) {
     top.append(who,when);
     const p=document.createElement("p");p.textContent=item.message;
     const body=document.createElement("div");body.append(top,p);
+    if (item.id) {
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "fb-delete";
+      remove.textContent = ui("Apagar feedback");
+      remove.onclick = () => {
+        if (!window.confirm(ui("Apagar este feedback?"))) return;
+        remove.disabled = true;
+        socket.timeout(8000).emit("adminDeleteFeedback", item.id, (error, ok) => {
+          remove.disabled = false;
+          if ($("#adminDialog").classList.contains("admin-signed-in")) {
+            uiStatus("#adminStatus", !error && ok ? "Feedback apagado." : "Não foi possível apagar o feedback.");
+          }
+        });
+      };
+      body.append(remove);
+    }
     card.append(av,body);card.dataset.q=(name+" "+item.message).toLowerCase();
     return card;
   });
   list.replaceChildren(...(cards.length?cards:[Object.assign(document.createElement("p"),{className:"small",textContent:ui("Nenhum feedback recebido.")})]));
   search.oninput=()=>{const q=search.value.trim().toLowerCase();cards.forEach(c=>c.hidden=!!q&&!c.dataset.q.includes(q))};
   box.replaceChildren(head,list);
+  search.value = previousSearch;
+  search.oninput();
+  list.scrollTop = previousScroll;
 }
 function updateRating() {
   $("#ovrRating").value=adminPlayers[$("#ovrTheme").value]?.[$("#ovrPlayer").value]?.r??"";
@@ -1436,7 +1500,7 @@ socket.on("serverUpdate",()=>{
  d.innerHTML=`<div class="su-ic">⚡</div><div class="su-tx"><b>${ui("Nova versão do Leilão FFWS")}</b><small>${busy?ui("Termine sua partida e recarregue para ver as novidades."):ui("Recarregando em")+` <span id="suN">10</span>s`}</small></div><button type="button" class="su-go">${ui("Recarregar")}</button><button type="button" class="su-x" aria-label="${ui("Fechar")}">✕</button>`;
  document.body.appendChild(d);d.querySelector(".su-go").onclick=()=>location.reload();d.querySelector(".su-x").onclick=()=>{clearInterval(t);d.remove()};
  let n=10,t=busy?0:setInterval(()=>{n--;const e=document.getElementById("suN");if(e)e.textContent=n;if(n<=0){clearInterval(t);location.reload()}},1000)});
-socket.on("err",c=>alert(c==="laff_locked"?ui("O LAFF será liberado em breve."):tr("e_"+c)));
+socket.on("err",c=>alert(c==="theme_locked"?ui("Este campeonato está bloqueado."):c==="roster"?ui("Cada time precisa de quatro jogadores reais para começar."):c==="laff_locked"?ui("O LAFF será liberado em breve."):tr("e_"+c)));
 const sessionKey="ffwsSession";
 function readSession(storage, key=sessionKey){
   try{
@@ -1516,39 +1580,106 @@ let retriesExhausted=false;
 socket.io.on("reconnect_failed",()=>{retriesExhausted=true});
 socket.on("connect",()=>{retriesExhausted=false});
 window.addEventListener("online",reconnectWhenVisible);
+let roomSessionReplaced = false;
+socket.on("sessionReplaced", () => {
+  roomSessionReplaced = true;
+  clearTimeout(resumeTimer);
+  try { sessionStorage.removeItem(sessionKey); } catch {}
+  roomSession = null;
+});
 function reconnectWhenVisible(){
+  if (roomSessionReplaced) return;
   if(document.visibilityState==="visible"&&!socket.connected&&(!socket.active||retriesExhausted)){retriesExhausted=false;socket.connect()}
 }
 document.addEventListener("visibilitychange",reconnectWhenVisible);
 window.addEventListener("pageshow",reconnectWhenVisible);
-socket.on("disconnect",()=>{votePending=false;renderSitePoll();clearTimeout(resumeTimer);resumeAttempts=0;adminUI(false);$("#leaveRoom").disabled=true;$("#v").innerHTML=`<div class="panel"><h2>${tr("lost_h")}</h2><p>${tr("lost_p")}</p></div>`});
+socket.on("disconnect", () => {
+  votePending = false;
+  renderSitePoll();
+  clearTimeout(resumeTimer);
+  resumeAttempts = 0;
+  adminUI(false);
+  $("#leaveRoom").disabled = true;
+  $("#roomResumeStatus")?.remove();
+  const heading = document.createElement("h2");
+  const message = document.createElement("p");
+  heading.textContent = roomSessionReplaced ? ui("Sessão retomada em outra aba") : tr("lost_h");
+  message.textContent = roomSessionReplaced ? ui("Continue na aba que retomou a partida.") : tr("lost_p");
+  const panel = document.createElement("div");
+  panel.className = "panel";
+  panel.append(heading, message);
+  $("#v").replaceChildren(panel);
+});
 let playbackTimer;
-function restoreFeed(){
+function restoreFeed() {
   clearInterval(playbackTimer);
-  const c=S?.ch,f=$("#fd");
-  if(!c||!f)return;
-  const dim=e=>{if(e.t==="out")document.querySelector('[data-br-team="'+e.team+'"]')?.classList.add("eliminated")};
-  if(!c.live){(c.last?.ev||[]).forEach(dim);return}
-  let i=0;f.replaceChildren();
-  const liveTable=c.mode==="br"?$("#liveRoundStats"):null;
-  const stats=S.teams.map(t=>({id:t.id,rank:"—",kills:0,revives:0,placement:0,points:0}));
-  function updateRound(event,idx){
-    if(event.t==="k"&&stats[event.kt]){stats[event.kt].kills++;stats[event.kt].points++} // toda derrubada por tiro é abate (como no placar)
-    if(event.t==="revive")stats[event.team].revives++;
-    if(event.t==="out"||event.t==="b"){
-      const row=stats[event.team];
-      row.rank=event.t==="b"?1:event.place;
-      row.placement=event.points||0;
-      row.points=row.kills+row.placement;
+  const feed = $("#fd"), roundTable = $("#liveRoundStats");
+  if (!feed) return;
+  if (!S?.ch?.live) {
+    for (const event of S?.ch?.last?.ev || []) {
+      if (event.t === "out") $("#brOverallTable [data-br-team='" + event.team + "']")?.classList.add("eliminated");
+    }
+    return;
+  }
+  let events, cursor = 0, stats;
+  function draw() {
+    const c = S?.ch, live = c?.live;
+    if (!feed.isConnected || !live) return clearInterval(playbackTimer);
+    // Um radio ou gerador pode substituir os eventos sem recriar a tela.
+    const reset = events !== live.ev;
+    if (reset) {
+      events = live.ev;
+      cursor = 0;
+      const ids = live.ids || S.teams.map(team => team.id);
+      stats = new Map(ids.map(id => [id, {id, rank:"-", kills:0, revives:0, placement:0, points:0}]));
+      feed.replaceChildren();
+      $$("#brOverallTable [data-br-team]").forEach(row => row.classList.remove("eliminated"));
+    }
+    const elapsed = Date.now() - live.start;
+    const progress = c.mode === "br" && window.ffwsEvClock ? window.ffwsEvClock(live, elapsed) : elapsed / live.ms;
+    const due = events[0]?.at != null ? events.filter(event => event.at <= elapsed).length
+      : Math.min(events.length, Math.max(0, Math.floor(progress)));
+    const changed = reset || cursor < due;
+    while (cursor < due) {
+      const index = cursor++;
+      const event = events[index];
+      if (event.t === "move") continue;
+      const row = stats.get(event.t === "k" ? event.kt : event.team);
+      if (row) {
+        if (event.t === "k") row.kills++;
+        if (event.t === "revive") row.revives++;
+        if (event.t === "out" || event.t === "b") {
+          row.rank = event.t === "b" ? 1 : event.place;
+          row.placement = event.points || 0;
+        }
+        row.points = row.kills + row.placement;
+      }
+      feed.insertAdjacentHTML("beforeend", evH(event).replace("<p", `<p data-ev="${index}"`));
+    }
+    if (!changed) return;
+    feed.scrollTop = feed.scrollHeight;
+    if (c.mode !== "br") return;
+    if (due === events.length && live.winner != null && stats.has(live.winner)) {
+      for (const row of stats.values()) if (row.id === live.winner) { row.rank = 1; row.points = row.kills + row.placement; }
+    }
+    const rows = [...stats.values()].sort((a,b) => (Number(a.rank)||0) - (Number(b.rank)||0) || b.points - a.points);
+    if (roundTable) roundTable.innerHTML = roundStats({n:live.n,stats:rows});
+    const overall = $("#brOverallTable");
+    if (overall) {
+      const projected = Object.fromEntries(Object.entries(c.T).map(([id, base]) => {
+        const round = stats.get(Number(id));
+        if (!round) return [id, base];
+        return [id, {...base, p:base.p + round.points, k:base.k + round.kills,
+          place:(base.place || 0) + round.placement, w:base.w + Number(round.rank === 1)}];
+      }));
+      overall.innerHTML = brStandings(projected, S, {eliminated:rows.filter(row => row.rank > 1).map(row => row.id)});
     }
   }
-  const paint=()=>{if(liveTable)liveTable.innerHTML=roundStats({n:c.live.n,stats:[...stats].sort((a,b)=>(Number(a.rank)||0)-(Number(b.rank)||0)||b.points-a.points)});};
-  paint();
-  function draw(){const el=Date.now()-c.live.start,due=c.live.ev[0]?.at!=null?c.live.ev.filter(e=>e.at<=el).length:Math.min(c.live.ev.length,Math.max(0,Math.floor(window.ffwsEvClock?ffwsEvClock(c.live,el):el/c.live.ms)));const changed=i<due;while(i<due){const e=c.live.ev[i++];if(e.t==="move")continue;updateRound(e,i-1);f.insertAdjacentHTML("beforeend",evH(e).replace("<p",`<p data-ev="${i-1}"`));dim(e);f.scrollTop=f.scrollHeight}if(changed)paint();if(i===c.live.ev.length)clearInterval(playbackTimer)}
-  draw();if(i===c.live.ev.length)return;playbackTimer=setInterval(()=>{if(!f.isConnected)return clearInterval(playbackTimer);draw()},160)
+  draw();
+  playbackTimer = setInterval(draw, 160);
 }
 socket.on("feed",()=>{if(S?.ch?.live)restoreFeed()});
-let chosenChamp="br", quickSel="inicio"; const roomForm=()=>{const m=$("#roomMode").value,f=$("#roomFmt"),old=f.value,t=$("#roomTotal"),n=+t.value||8,cap=()=>Math.min($("#roomFmt").value==="cf"?24:12,DT.teams[chosenChamp]?.length||12);let max=cap();f.innerHTML=(m==="br"?[["pc","Pontos corridos"],["cr","Champion Rush"],["cf","Classificatória + Final"]]:[["liga","Pontos corridos"],["copa","Mata-mata"],["misto","Grupos + mata-mata"]]).map(([v,l])=>`<option value="${v}">${ui(l)}</option>`).join("");if([...f.options].some(o=>o.value===old))f.value=old;max=cap();t.innerHTML=Array.from({length:max-(f.value==="misto"?4:2)+1},(_,i)=>`<option>${i+(f.value==="misto"?4:2)}</option>`).join("");t.value=Math.max(f.value==="misto"?4:2,Math.min(n,max));$("#roomSummary").textContent=`${chosenChamp.toUpperCase()} · ${ui("{0} equipes",t.value)} · ${f.selectedOptions[0].textContent} · ${ui("5 jogadores, coach e analista")}`;}; ["#roomMode","#roomFmt","#roomTotal"].forEach(id=>$(id).onchange=roomForm); $$("[data-champ]").forEach(b=>b.onclick=()=>{chosenChamp=b.dataset.champ; $$("[data-champ]").forEach(x=>x.classList.toggle("on",x===b));roomForm()}); $("#createConfirm").onclick=()=>{ $("#createDialog").close(); socket.emit("create",{name:uname,open:$("#roomOpen").checked,theme:chosenChamp,total:+$("#roomTotal").value,mode:$("#roomMode").value,fmt:$("#roomFmt").value,roomName:$("#roomName").value})};
+let chosenChamp="br", quickSel="inicio"; const roomForm=()=>{const mode=$("#roomMode"),f=$("#roomFmt");const csOnly=chosenChamp==="ffcm";mode.disabled=csOnly;if(csOnly)mode.value="4v4";const m=mode.value,old=f.value,t=$("#roomTotal"),n=+t.value||8,cap=()=>Math.min($("#roomFmt").value==="cf"?24:12,DT.teams[chosenChamp]?.length||12,Math.floor((DT.catalog?.[chosenChamp]?.filter(card=>card.k==="p").length||48)/4));let max=cap();f.innerHTML=(m==="br"?[["pc","Pontos corridos"],["cr","Champion Rush"],["cf","Classificatória + Final"]]:[["liga","Pontos corridos"],["copa","Mata-mata"],["misto","Grupos + mata-mata"]]).map(([v,l])=>`<option value="${v}">${ui(l)}</option>`).join("");if([...f.options].some(o=>o.value===old))f.value=old;max=cap();t.innerHTML=Array.from({length:max-(f.value==="misto"?4:2)+1},(_,i)=>`<option>${i+(f.value==="misto"?4:2)}</option>`).join("");t.value=Math.max(f.value==="misto"?4:2,Math.min(n,max));$("#roomSummary").textContent=`${chosenChamp.toUpperCase()} · ${ui("{0} equipes",t.value)} · ${f.selectedOptions[0].textContent} · ${ui("5 jogadores, coach e analista")}`;}; ["#roomMode","#roomFmt","#roomTotal"].forEach(id=>$(id).onchange=roomForm); $$("[data-champ]").forEach(b=>b.onclick=()=>{chosenChamp=b.dataset.champ; $$("[data-champ]").forEach(x=>x.classList.toggle("on",x===b));roomForm()}); $("#createConfirm").onclick=()=>{ $("#createDialog").close(); socket.emit("create",{name:uname,open:$("#roomOpen").checked,theme:chosenChamp,total:+$("#roomTotal").value,mode:$("#roomMode").value,fmt:$("#roomFmt").value,roomName:$("#roomName").value})};
 
 function renderExtras(){
  const playing=S&&S.st!=="lobby";
@@ -1675,6 +1806,7 @@ const render=()=>{
 $("#leaveRoom").onclick=()=>socket.emit("leaveRoom");
 $("#takeSeat").onclick=()=>socket.emit("takeSeat");
 function returnHome(){
+  clearAuctionStamps();
   clearTimeout(resumeTimer);
   resumeAttempts=0;
   try{sessionStorage.removeItem(sessionKey)}catch{}
@@ -1771,11 +1903,12 @@ const q=new URLSearchParams(location.search).get("sala")?.toUpperCase().match(/^
 $("#v").innerHTML=`<div class="home-grid"><section class="panel home-card" id="jogar"><h2>${tr("home_h")}</h2><p>${tr("home_p")}</p><div class="home-form">
 <label for="nm">${tr("yourname")}<input id="nm" maxlength="18" value="${uname.replace(/[<>&"']/g,"")}" placeholder="Seu nick"></label>
 <div><small class="small" style="display:block;margin-bottom:5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em">${ui("Campeonato")}</small><div id="homeChamps" class="home-champs" role="group" aria-label="${ui("Campeonato")}">
-<button type="button" class="home-champ" data-quick-theme="inicio" aria-pressed="${quickSel==="inicio"}"><img src="/img/brand/leilao-ffws-logo-192.png" alt=""><strong>${ui("Início")}</strong><small>${ui("Tema inicial")}</small></button>
+<button type="button" class="home-champ" data-quick-theme="ffcm" aria-pressed="${quickSel==="ffcm"}"><img src="/img/themes/ffcm/white.png" alt=""><strong>FFCM</strong><small>${DT.themes?.ffcm?.locked!==false?ui("Bloqueado · 4v4"):"Clash Squad · 4v4"}</small></button>
 <button type="button" class="home-champ" data-quick-theme="globals" aria-pressed="${quickSel==="globals"}"><img src="/img/themes/inicio/white.webp" alt=""><strong>FFWS Global</strong><small>Mundial · 24</small></button>
 <button type="button" class="home-champ" data-quick-theme="br" aria-pressed="${quickSel==="br"}"><img src="/img/themes/br/white.webp" alt=""><strong>FFWS-BR</strong><small>Brasil · 14</small></button>
 <button type="button" class="home-champ" data-quick-theme="laff" aria-pressed="${quickSel==="laff"}"><img src="/laff/logo.png" alt=""><strong>LAFF</strong><small>Split 2 · 24</small></button>
 <button type="button" class="home-champ" data-quick-theme="latam" aria-pressed="${quickSel==="latam"}"><img src="/img/themes/latam/white.webp" alt=""><strong>FFWS LATAM</strong><small>LATAM · 24</small></button>
+
 <button type="button" class="home-champ" data-quick-theme="legends" aria-pressed="${quickSel==="legends"}"><img src="/img/themes/legends/white.webp?v=4" alt=""><strong>Legends</strong><small>FFWS · ${ui("Lendas")}</small></button>
 </div></div>
 <div class="home-cta-row"><button class="go" id="cr">${tr("create")}</button><label class="check-public"><input type="checkbox" id="oc" ${openChk?"checked":""}> ${tr("open_chk")}</label></div>
@@ -1841,7 +1974,7 @@ $("#nm").oninput=nm;$("#oc").onchange=e=>openChk=e.target.checked;
 const syncQuickTheme=tid=>{quickSel=tid;if(tid!=="inicio")chosenChamp=tid;document.documentElement.dataset.theme=tid;$$("#homeChamps [data-quick-theme]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.quickTheme===tid)));$$(".champ-choice").forEach(b=>b.classList.toggle("on",b.dataset.champ===tid));const sbSel=$("#sbTheme");if(sbSel&&[...sbSel.options].some(o=>o.value===tid))sbSel.value=tid;};
 $$("#homeChamps [data-quick-theme]").forEach(b=>b.onclick=()=>syncQuickTheme(b.dataset.quickTheme));
 if($("#sbTheme"))$("#sbTheme").onchange=e=>{if(["globals","br","laff"].includes(e.target.value))syncQuickTheme(e.target.value);};
-$("#cr").onclick=()=>{nm();$("#latamChoiceLogo").src=`/img/themes/latam/${mode==="dark"?"white":"black"}.webp`;$("#roomOpen").checked=openChk;$$(".champ-choice").forEach(b=>b.classList.toggle("on",b.dataset.champ===chosenChamp));roomForm();$("#createDialog").showModal()};$("#jn").onclick=()=>joinRoom($("#cd").value,nm());$("#watch").onclick=()=>joinRoom($("#cd").value,nm(),true);
+$("#cr").onclick=()=>{if(DT.themes?.[chosenChamp]?.locked){window.alert(ui("Este campeonato está bloqueado."));return;}nm();$("#latamChoiceLogo").src=`/img/themes/latam/${mode==="dark"?"white":"black"}.webp`;$("#roomOpen").checked=openChk;$$(".champ-choice").forEach(b=>b.classList.toggle("on",b.dataset.champ===chosenChamp));roomForm();$("#createDialog").showModal()};$("#jn").onclick=()=>joinRoom($("#cd").value,nm());$("#watch").onclick=()=>joinRoom($("#cd").value,nm(),true);
 fetch("/api/sandbox").then(r=>r.json()).then(d=>{if(!d?.sandbox)return;const box=$("#sandboxBox");if(box)box.hidden=false;const btn=$("#sbPlay");if(btn)btn.onclick=()=>{const n=nm().trim()||"Você";socket.emit("sandboxQuickBR",{name:n,theme:$("#sbTheme")?.value||chosenChamp||"globals",q:3});};}).catch(()=>{});
 $("#or").onclick=e=>{const b=e.target.closest("[data-j]");if(b)joinRoom(b.dataset.j,nm(),b.hasAttribute("data-watch"))};if(socket.connected)socket.volatile.emit("list")}
 setInterval(()=>{if(!S&&$("#or"))if(socket.connected)socket.volatile.emit("list")},4000);
@@ -1850,7 +1983,7 @@ socket.on("kicked",()=>{returnHome();alert(ui("Você foi removido da sala pelo l
 function lobby(){const draft=$("#chatInput")?.value||"", focused=document.activeElement?.id==="chatInput";const s=S,people=s.members.filter(m=>!m.spectator),n=people.length,rd=people.filter(m=>m.ready&&m.connected),mi=s.mi,mym=s.members[mi]||{};
 const missing=people.filter(m=>!m.ready||!m.connected).map(m=>m.name).join(", "),allr=rd.length==n,canForce=!allr&&rd.length>n/2;
 $("#v").innerHTML=`<div class="lobby-grid"><div class="panel lobby-invite"><h2>${s.cfg.roomName||tr("room",s.code)}</h2><p class="small">${ui("Código")}: ${s.code}</p><p class="small">${tr("share")}</p><input id="lk" readonly value="${location.origin}/?sala=${s.code}" style="width:100%"><p><button id="cp">${tr("copy")}</button></p><h3>${tr("members",n)}</h3>${s.members.map((m,i)=>`<div class="tm"><span class="tl">${lg(m.logo)}</span><span class="tm-who"><b class="tm-name">${m.name}</b>${roomBadges(m)}${[m.spectator&&ui("Espectador"),!m.connected&&ui("Reconectando"),m.host&&tr("leader")].filter(Boolean).map(x=>`<small class="tm-st">${x}</small>`).join("")}</span><span class="${m.ready?"ready":"wait"}">${m.ready?"✓":"…"}</span>${s.host&&i!==mi&&!m.spectator&&m.connected?`<button class="kick-btn lead-btn" data-lead="${i}">${ui("Passar líder")}</button>`:""}${s.host&&i!==mi?`<button class="kick-btn" data-kick="${i}">${ui("Remover")}</button>`:""}</div>`).join("")}<h3 style="margin-top:12px">${tr("badge")}</h3><div class="logos">${TL().map(t=>{const o=s.members.findIndex(m=>m.logo==t.n);return`<button data-l="${t.n}" aria-label="${t.n}" class="${o==mi?"on":""}" ${s.spectator||(o>=0&&o!=mi)?"disabled":""}>${lg(t.n)}</button>`}).join("")}</div></div>
-<div class="panel lobby-settings"><h3>${tr("config")}</h3>${s.host?`<p><label>${tr("theme")} <select id="th">${Object.entries(DT.themes).map(([id,x])=>`<option value="${id}" ${id==s.cfg.theme?"selected":""}>${x.name}</option>`).join("")}</select></label></p><p><label>Modalidade <select id="lm"><option value="br" ${s.cfg.mode==="br"?"selected":""}>Battle Royale</option><option value="4v4" ${s.cfg.mode!=="br"?"selected":""}>4v4 · Clash Squad</option></select></label></p><p><label>Formato <select id="lf">${(s.cfg.mode==="br"?[["pc","Pontos corridos"],["cr","Champion Rush"],["cf","Classificatória + Final"]]:[["liga","Pontos corridos"],["copa","Mata-mata"],["misto","Grupos + mata-mata"]]).map(([v,l])=>`<option value="${v}" ${s.cfg.fmt===v?"selected":""}>${ui(l)}</option>`).join("")}</select></label></p>${s.cfg.mode==="br"&&s.cfg.fmt==="cr"?"":`<p><label>${ui("Rodadas (dias)")} <select id="ldn">${Array.from({length:s.cfg.fmt==="cf"?16:10},(_,i)=>`<option ${i+1==(s.cfg.days||1)?"selected":""}>${i+1}</option>`).join("")}</select></label></p>`}${s.cfg.mode==="br"&&s.cfg.fmt!=="cr"?`<p><label>${ui((s.cfg.days||1)>1||s.cfg.fmt==="cf"?"Quedas por dia":"Quedas")} <select id="lqn">${Array.from({length:24},(_,i)=>`<option ${i+1==(s.cfg.q||6)?"selected":""}>${i+1}</option>`).join("")}</select></label></p>`:""}${s.cfg.fmt==="cf"?`<p><label>${ui("Final")} <select id="lfin">${Object.entries(FIN_NAMES).map(([v,l])=>`<option value="${v}" ${(s.cfg.fin||"wb")===v?"selected":""}>${ui(l)}</option>`).join("")}</select></label></p><p><label>${ui("Vagas na final")} <select id="lcls">${[["top12","12 primeiros direto"],["rep","6 direto + repescagem (LAFF)"],["mundial","Fase 2 com potes + Last Chance (Mundial)"],["latam","4 direto + playoffs + repescagem (LATAM)"]].map(([v,l])=>`<option value="${v}" ${(s.cfg.cls||"top12")===v?"selected":""}>${ui(l)}</option>`).join("")}</select></label></p>`:""}<p><label>${tr("total")} <select id="tt">${Array.from({length:Math.min(s.cfg.fmt==="cf"?24:12,DT.teams[s.cfg.theme]?.length||12)-Math.max(2,n)+1},(_,i)=>Math.max(2,n)+i).map(x=>`<option ${x==s.cfg.total?"selected":""}>${x}</option>`).join("")}</select></label></p><p><label><input type="checkbox" id="ho" ${s.cfg.hideOver?"checked":""}> ${tr("hide")}</label></p><p><label><input type="checkbox" id="op" ${s.cfg.open?"checked":""}> ${tr("open_room")}</label></p>`:`<p>${(DT.themes[s.cfg.theme]||{}).name} · ${s.cfg.total} (${s.cfg.total-n} bots) · ${fmtSummary(s.cfg)}</p>`}
+<div class="panel lobby-settings"><h3>${tr("config")}</h3>${s.host?`<p><label>${tr("theme")} <select id="th">${Object.entries(DT.themes).map(([id,x])=>`<option value="${id}" ${id==s.cfg.theme?"selected":""} ${x.locked?"disabled":""}>${x.name}</option>`).join("")}</select></label></p><p><label>Modalidade <select id="lm"><option value="br" ${s.cfg.mode==="br"?"selected":""}>Battle Royale</option><option value="4v4" ${s.cfg.mode!=="br"?"selected":""}>4v4 · Clash Squad</option></select></label></p><p><label>Formato <select id="lf">${(s.cfg.mode==="br"?[["pc","Pontos corridos"],["cr","Champion Rush"],["cf","Classificatória + Final"]]:[["liga","Pontos corridos"],["copa","Mata-mata"],["misto","Grupos + mata-mata"]]).map(([v,l])=>`<option value="${v}" ${s.cfg.fmt===v?"selected":""}>${ui(l)}</option>`).join("")}</select></label></p>${s.cfg.mode==="br"&&s.cfg.fmt==="cr"?"":`<p><label>${ui("Rodadas (dias)")} <select id="ldn">${Array.from({length:s.cfg.fmt==="cf"?16:10},(_,i)=>`<option ${i+1==(s.cfg.days||1)?"selected":""}>${i+1}</option>`).join("")}</select></label></p>`}${s.cfg.mode==="br"&&s.cfg.fmt!=="cr"?`<p><label>${ui((s.cfg.days||1)>1||s.cfg.fmt==="cf"?"Quedas por dia":"Quedas")} <select id="lqn">${Array.from({length:24},(_,i)=>`<option ${i+1==(s.cfg.q||6)?"selected":""}>${i+1}</option>`).join("")}</select></label></p>`:""}${s.cfg.fmt==="cf"?`<p><label>${ui("Final")} <select id="lfin">${Object.entries(FIN_NAMES).map(([v,l])=>`<option value="${v}" ${(s.cfg.fin||"wb")===v?"selected":""}>${ui(l)}</option>`).join("")}</select></label></p><p><label>${ui("Vagas na final")} <select id="lcls">${[["top12","12 primeiros direto"],["rep","6 direto + repescagem (LAFF)"],["mundial","Fase 2 com potes + Last Chance (Mundial)"],["latam","4 direto + playoffs + repescagem (LATAM)"]].map(([v,l])=>`<option value="${v}" ${(s.cfg.cls||"top12")===v?"selected":""}>${ui(l)}</option>`).join("")}</select></label></p>`:""}<p><label>${tr("total")} <select id="tt">${Array.from({length:Math.min(s.cfg.fmt==="cf"?24:12,DT.teams[s.cfg.theme]?.length||12)-Math.max(2,n)+1},(_,i)=>Math.max(2,n)+i).map(x=>`<option ${x==s.cfg.total?"selected":""}>${x}</option>`).join("")}</select></label></p><p><label><input type="checkbox" id="ho" ${s.cfg.hideOver?"checked":""}> ${tr("hide")}</label></p><p><label><input type="checkbox" id="op" ${s.cfg.open?"checked":""}> ${tr("open_room")}</label></p>`:`<p>${(DT.themes[s.cfg.theme]||{}).name} · ${s.cfg.total} (${s.cfg.total-n} bots) · ${fmtSummary(s.cfg)}</p>`}
 <p><button type="button" data-format-info="lf">${ui("Saiba mais")}</button></p><div class="lobby-summary"><b>${ui("{0} equipes",s.cfg.total)} · ${s.cfg.mode==="br"?"Battle Royale":"4v4"}</b><p class="small">${ui("4 titulares + 1 reserva + 1 coach + 1 analista")}</p><p class="small">${tr("ready_n",rd.length,n)}</p></div><p><button id="rd" ${s.spectator?"hidden":""} class="${mym.ready?"on":""}">${mym.ready?"✓ "+tr("ready_on"):tr("ready_btn")}</button></p>${s.spectator?"":`<p><label><input type="checkbox" id="hm" ${mym.hideMoney?"checked":""}> ${ui("Esconder meu saldo dos outros técnicos")}</label></p>`}${s.host?`<p><button class="go" id="st" ${allr?"":"disabled"}>${tr("start_a")}</button></p>${allr?"":`<p><button id="forceStart" ${canForce?"":"disabled"}>${tr("force_start")}</button></p><p class="small">${tr("missing",missing)}</p>${canForce?"":`<p class="small">${tr("e_majority")}</p>`}`}`:`<p class="small">${tr("wait_leader")}</p>`}</div><div class="panel lobby-chat"><h3>${ui("Chat da sala")}</h3><div id="chatLog" role="log" aria-live="polite"></div><form id="chatForm"><input id="chatInput" maxlength="300" placeholder="${ui("Digite uma mensagem")}" autocomplete="off"><button type="submit">${ui("Enviar")}</button></form></div></div>`;
 const log=$("#chatLog");for(const m of s.chat||[]){const line=document.createElement("div");line.className=m.system?"chat-system":"chat-line";if(!m.system){const badge=document.createElement("span");badge.className="tl";badge.innerHTML=lg(m.logo);line.append(badge);}const txt=document.createElement("span");txt.textContent=m.system?ui(m.text,m.name):m.name+": "+m.text;line.append(txt);if(!m.system)txt.insertAdjacentHTML("beforeend",roomBadges(m));const time=document.createElement("small");time.textContent=new Date(m.time).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});line.append(time);log.append(line);}log.scrollTop=log.scrollHeight;$("#chatInput").value=draft;if(focused)$("#chatInput").focus({preventScroll:true});$("#chatForm").onsubmit=e=>{e.preventDefault();const input=$("#chatInput"),v=input.value.trim();if(v){socket.emit("chat",v);input.value="";}};$$("[data-lead]").forEach(b=>b.onclick=()=>{const m=s.members[+b.dataset.lead];if(m&&confirm(ui("Passar a liderança da sala para {0}?",m.name)))socket.emit("lead",m.id)});$$("[data-kick]").forEach(b=>b.onclick=()=>{const m=s.members[+b.dataset.kick];if(m&&confirm(ui("Remover {0} da sala?",m.name)))socket.emit("kick",m.id)});
 $("#cp").onclick=async()=>{$("#lk").select();try{if(navigator.clipboard)await navigator.clipboard.writeText($("#lk").value);else if(!document.execCommand("copy"))throw Error();$("#cp").textContent=ui("Link copiado!")}catch{$("#cp").textContent=ui("Selecione e copie o link")}};$("#rd").onclick=()=>socket.emit("ready");if($("#hm"))$("#hm").onchange=e=>socket.emit("hideMoney",e.target.checked);$$("[data-l]").forEach(b=>b.onclick=()=>socket.emit("badge",b.dataset.l));
@@ -1944,9 +2077,9 @@ const sameBidPress=(e,b)=>{if(!e||e.detail===0)return true;const ok=bidPressK===
 const lotBidTo=(i,a)=>{const l=S?.lots?.[i];if(l&&a>l.bid&&a<=l.room)socket.emit("bid",{lot:i,round:S.sobRound,amount:a})};
 function lotsHTML(s,me){const salesH=(s.sales||[]).length?`<div class="lot-sales">${s.sales.map(x=>`<span>${x.to?ui("{0} → {1} por R$ {2}",x.n,x.to,x.p):ui("{0} ficou sem lance",x.n)}</span>`).join("")}</div>`:"";
  if(!s.lots)return `<h3>${tr("sob_title")} · ${ui("Rodada {0} de {1}",s.sobRound||1,s.sobRounds||5)}</h3>${salesH}<p class="small">${tr("next_item")}</p>`;
- return `<h3>${tr("sob_title")} · ${ui("Rodada {0} de {1}",s.sobRound||1,s.sobRounds||5)} · ${ui("{0} cartas ao mesmo tempo",s.lots.length)}</h3><div class="bar"><i id="tb" style="width:${Math.min(100,s.lotLeft/150)}%"></i></div><div>${tr("time")}: <b id="ts">${Math.ceil(s.lotLeft/1000)}</b>s · ${ui("o tempo não aumenta com lances")}</div>
+ return `<h3>${tr("sob_title")} · ${ui("Rodada {0} de {1}",s.sobRound||1,s.sobRounds||5)} · ${ui("{0} cartas ao mesmo tempo",s.lots.length)}</h3><p class="small">${ui("Passe nos lotes que você não quer disputar. A rodada termina quando ninguém puder cobrir.")}</p>
  <div class="lots">${s.lots.map(l=>{const by=l.by!=null?s.teams[l.by]:null,mineB=l.by==s.me,ps=l.pass.includes(s.me),canTake=!!me&&(elig(me,l.it)||outFits(me,l.it)),ok=!!me&&canTake&&!mineB&&!ps&&l.room>l.bid;
-  const it=l.it;return `<div class="lot ${mineB?"lead":""}" style="--c:${RC[it.role]||"#888"}"><div class="lot-card"><div class="ph">${photo(it)}</div><div><b>${fl(it)}${playerName(it)}</b><small>${role(it)}</small><small>${lg(it.team)} ${it.team||""}</small>${it.note?`<small class="note">✦ ${String(it.note).replace(/[&<>"]/g,"")}</small>`:""}</div><span class="rt">${ov(it)}</span></div><div class="lot-price">R$ ${l.bid}<small>${by?(mineB?ui("Você está ganhando"):by.name):ui("Sem lance")}</small></div>${me?`<label class="lot-in"><span>${mineB?ui("Espere alguém cobrir"):ps?tr("passed"):!canTake?ui("Vaga cheia: marque uma carta do seu time para troca."):l.room<=l.bid?ui("Sem saldo ou vaga para cobrir."):ui("Seu lance (R$ {0} a {1})",l.bid+1,l.room)}</span><input type="number" inputmode="numeric" data-lin="${s.sobRound}:${l.i}" data-lot="${l.i}" min="${l.bid+1}" max="${l.room}" enterkeyhint="send" placeholder="${ok?ui("Digite o valor"):"—"}" ${!ok?"disabled":""}></label>${ok?`<div class="lot-bids">${[1,5,10].filter(k=>l.bid+k<=l.room).map(k=>`<button type="button" data-lb="${l.i}:${l.bid+k}">+${k}</button>`).join("")}<button type="button" data-lgo="${l.i}">${ui("Dar lance")}</button></div>`:""}`:""}</div>`}).join("")}</div>${salesH}<div id="bidFeed" role="log"></div>`}
+  const it=l.it;return `<div class="lot ${mineB?"lead":""}" style="--c:${RC[it.role]||"#888"}"><div class="lot-card"><div class="ph">${photo(it)}</div><div><b>${fl(it)}${playerName(it)}</b><small>${role(it)}</small><small>${lg(it.team)} ${it.team||""}</small>${it.note?`<small class="note">✦ ${String(it.note).replace(/[&<>"]/g,"")}</small>`:""}</div><span class="rt">${ov(it)}</span></div><div class="lot-price">R$ ${l.bid}<small>${by?(mineB?ui("Você está ganhando"):by.name):ui("Sem lance")}</small></div>${me?`<label class="lot-in"><span>${mineB?ui("Espere alguém cobrir"):ps?tr("passed"):!canTake?ui("Vaga cheia: marque uma carta do seu time para troca."):l.room<=l.bid?ui("Sem saldo ou vaga para cobrir."):ui("Seu lance (R$ {0} a {1})",l.bid+1,l.room)}</span><input type="number" inputmode="numeric" data-lin="${s.sobRound}:${l.i}" data-lot="${l.i}" min="${l.bid+1}" max="${l.room}" enterkeyhint="send" placeholder="${ok?ui("Digite o valor"):"—"}" ${!ok?"disabled":""}></label>${ok?`<div class="lot-bids">${[1,5,10].filter(k=>l.bid+k<=l.room).map(k=>`<button type="button" data-lb="${l.i}:${l.bid+k}">+${k}</button>`).join("")}<button type="button" data-lgo="${l.i}">${ui("Dar lance")}</button></div>`:""}${!mineB && !ps && !me.bot ? `<button type="button" data-lpass="${l.i}">${ui("Passar lote")}</button>`:""}`:""}</div>`}).join("")}</div>${salesH}<div id="bidFeed" role="log"></div>`}
 // Pinta o leilão sem apagar o bloco "Meu time" quando ele não mudou: assim a lista de formação/estilo/moedas aberta não fecha a cada lance
 let aucTeamHTML=null;
 function aucPaint(h){const v=$("#v"),tpl=document.createElement("template");tpl.innerHTML=h;
@@ -1963,6 +2096,54 @@ function aucPaint(h){const v=$("#v"),tpl=document.createElement("template");tpl.
 const soloDone=s=>s&&s.me>=0&&!s.spectator&&s.teams?.[s.me]?.n===7&&s.teams.filter(t=>!t.bot).length===1;
 const skipBtn=s=>soloDone(s)?`<button type="button" class="go skip-game" data-skip-game>⏭ ${ui("Time completo: pular e ir para o jogo")}</button>`:"";
 document.addEventListener("click",e=>{if(e.target.closest?.("[data-skip-game]"))socket.emit("skipToGame")});
+let auctionStampTimer;
+function clearAuctionStamps() {
+ clearTimeout(auctionStampTimer);
+ $("#auctionSaleStamps")?.remove();
+}
+function showAuctionSales(previous, state) {
+ if (state.st !== "auction" || previous?.code !== state.code) return clearAuctionStamps();
+ if (previous.st !== "auction") return;
+ const previousSales = new Set([previous.sale, ...(previous.sales || [])].filter(Boolean).map(sale => sale.id));
+ const sales = (state.sob && state.sales?.length ? state.sales : [state.sale])
+   .filter(sale => sale?.to && !previousSales.has(sale.id));
+ if (!sales.length) return;
+ clearAuctionStamps();
+ const tray = document.createElement("div");
+ tray.id = "auctionSaleStamps";
+ tray.setAttribute("role", "status");
+ const cards = [previous.cur?.it, ...(previous.lots || []).map(lot => lot.it)].filter(Boolean);
+ for (const sale of sales) {
+   const tile = document.createElement("div");
+   tile.className = "auction-sold";
+   const card = cards.find(item => sale.cardId ? item.id === sale.cardId : item.n === sale.n);
+   const theme = state.cfg.theme;
+   const portrait = card?.photo || (card && DT.photos[theme]?.[card.k]?.[nz(card.n)]);
+   if (portrait) {
+     const img = document.createElement("img");
+     img.className = "as-photo";
+     img.alt = "";
+     img.src = portrait;
+     tile.append(img);
+   }
+   const teamLogo = sale.teamLogo || state.teams.find(team => team.name === sale.to)?.logo;
+   if (teamLogo) {
+     const crest = document.createElement("span");
+     crest.className = "as-team";
+     crest.innerHTML = lg(teamLogo, theme);
+     tile.append(crest);
+   }
+   const stamp = document.createElement("span");
+   stamp.className = "as-stamp";
+   stamp.textContent = ({pt:"VENDIDO",en:"SOLD",es:"VENDIDO"})[lang] || "VENDIDO";
+   const label = document.createElement("strong");
+   label.textContent = sale.n + " · " + sale.to;
+   tile.append(stamp, label);
+   tray.append(tile);
+ }
+ document.body.append(tray);
+ auctionStampTimer = setTimeout(clearAuctionStamps, 2200);
+}
 function auc(){const s=S,c=s.cur,me=s.teams[s.me];t0=Date.now();if(s.idx!=lastIdx){lastIdx=s.idx;lastBid=null}
 let h=s.sob&&!c?`<div class="row auc-row"><div class="panel stage lots-stage">${lotsHTML(s,me)}`:`<div class="row auc-row"><div class="panel stage"><h3>${s.sob?tr("sob_title")+" · "+ui("Rodada {0} de {1}",s.sobRound||1,s.sobRounds||5)+" · ":""}${c?(s.sob?tr("item_of",(s.idx-1)%(s.sobPer||4)+1,s.sobPer||4):tr("item_of",s.idx,s.n)):tr("next_item")}</h3><div class="sale ${s.sale&&s.sale.id!=seenSale?"new":""}">${s.sale?(s.sale.to?tr("last_sale",s.sale.n,s.sale.to,s.sale.p)+(s.sale.out?" · ⇄ "+ui("{0} foi para as sobras",s.sale.out):""):tr("unsold",s.sale.n)):""}</div>`;if(s.sale)seenSale=s.sale.id;
 h=skipBtn(s)+h;
@@ -1971,7 +2152,7 @@ if(me&&watching(s.cfg.theme,it))h+=`<p class="watch-alert" role="status">★ ${u
 h+=card(it)+`<div class="price ${lastBid!==null&&c.bid!==lastBid?"bump":""}" id="pr">R$ ${c.bid}</div><div id="bidFeed" role="log"></div><div class="bar"><i id="tb" style="width:${Math.min(100,c.left/100)}%"></i></div><div>${tr("time")}: <b id="ts">${Math.ceil(c.left/1000)}</b>s</div>${me?`<div class="bids">${[[1,1],[5,2],[10,3]].map(([k,n])=>`<button data-b="${c.bid+k}" data-k="+${k}" ${can(c.bid+k)?"disabled":""}>+${k}<kbd>${n}</kbd></button>`).join("")}<button data-b="${me.mb}" data-k="all" ${!ok||me.mb<=c.bid?"disabled":""}>${tr("all",me.mb)}<kbd>T</kbd></button><button id="pp" data-k="pass" ${!ok?"disabled":""}>${ps?tr("passed"):tr("pass")}<kbd>P</kbd></button></div>
 <div class="cust"><input id="cv" type="number" min="${c.bid+1}" max="${me.mb}" placeholder="${tr("custom")}" ${!ok?"disabled":""}><button id="cb" ${!ok?"disabled":""}>${tr("bid_btn")}</button></div><div class="small">${tr("keys")}</div>${!canTake?`<small>${s.sob?ui("Vaga cheia: clique em uma carta do seu time (mesma função) para colocá-la na troca."):tr("slot_full")}</small>`:s.sob&&!elig(me,it)?`<small class="out-note">⇄ ${ui("Se você ganhar, {0} sai do seu time e vai para as sobras.",(it.k=="p"?me.p[me.out]:me[it.k])?.n||"")}</small>`:!mineB&&!ps&&me.mb<=c.bid?`<small>${ui("Saldo insuficiente para cobrir o lance atual.")}</small>`:""}`:""}`;lastBid=c.bid}
 h+=`</div><div class="panel">${me?`<div class="my-team-box"><h3>${tr("my_team")} <small class="small">R$ ${me.budget}</small> ${perSlot(me)}</h3>${s.sob?mineOut(me):mine(me,true)}<p class="small">${s.sob?ui("Multileilão: clique em uma carta do seu time para marcá-la para troca. Se você ganhar a carta em leilão, a marcada sai do seu time e vai para as sobras."):tr("swap_hint")}</p></div>`:""}<h3 style="margin-top:12px">${tr("techs")}</h3><p class="small">${ui("Clique em um técnico para ver o time dele.")}</p><div class="tm-list"><div class="tm-scroll">${s.teams.map(t=>{const row=`<span class="tl">${lg(t.logo)}</span>${t.name}${roomBadges(t)}${t.bot?"":`<small class="small"> · ${tr("human")}</small>`}<small class="small">${t.n}/7${c&&c.pass.includes(t.id)?" · "+tr("passed_tag"):""}</small><span>${t.budget==null?"—":"R$ "+t.budget}${perSlot(t)}</span>`;return t.id==s.me?`<div class="tm me">${row}</div>`:`<details class="tm-team" data-team="${t.id}" ${openTeams.has(t.id)?"open":""}><summary class="tm">${row}</summary><div class="tm-roster">${mine(t,true).replace(/ data-i="\d+"/g,"")}</div></details>`}).join("")}</div></div></div></div>`;
-const oldBar=$("#tb"), oldTime=$("#ts"), oldInput=$("#cv"), oldValue=oldInput?.value, focused=document.activeElement===oldInput, lotVals={}, lotFocus=document.activeElement?.dataset?.lin;$$("[data-lin]").forEach(x=>lotVals[x.dataset.lin]=x.value);aucPaint(h);$$("[data-lin]").forEach(x=>{if(lotVals[x.dataset.lin]&&!x.disabled)x.value=lotVals[x.dataset.lin];if(x.dataset.lin===lotFocus&&!x.disabled)x.focus({preventScroll:true})});if(oldBar&&$("#tb")){ $("#tb").replaceWith(oldBar); oldBar.style.width=Math.min(100,c?c.left/100:s.lotLeft/150)+"%"; }if(oldTime&&$("#ts")){ $("#ts").replaceWith(oldTime); oldTime.textContent=Math.ceil((c?c.left:s.lotLeft)/1000); }if($("#cv")&&oldValue!=null){$("#cv").value=oldValue;if(focused)$("#cv").focus({preventScroll:true})}$$(".tm-team").forEach(d=>d.ontoggle=()=>d.open?openTeams.add(+d.dataset.team):openTeams.delete(+d.dataset.team));$$("[data-out]").forEach(b=>b.onclick=b.onkeydown=e=>{if(e.type==="keydown"&&e.key!=="Enter"&&e.key!==" ")return;const v=b.dataset.out;socket.emit("sobOut",v==="c"||v==="a"?v:+v)});$$("[data-b]").forEach(b=>b.onclick=e=>{if(sameBidPress(e,b))bidTo(+b.dataset.b)});$$("[data-lin]").forEach(x=>x.onkeydown=e=>{if(e.key!=="Enter")return;e.preventDefault();lotBidTo(+x.dataset.lot,Math.floor(+x.value));x.value=""});$$("[data-lb]").forEach(x=>x.onclick=()=>{const[i,v]=x.dataset.lb.split(":");lotBidTo(+i,+v)});$$("[data-lgo]").forEach(x=>x.onclick=()=>{const inp=$(`[data-lot="${x.dataset.lgo}"]`);if(inp&&inp.value){lotBidTo(+x.dataset.lgo,Math.floor(+inp.value));inp.value=""}});if($("#pp"))$("#pp").onclick=e=>{if(sameBidPress(e,$("#pp")))passCard()};
+const oldBar=$("#tb"), oldTime=$("#ts"), oldInput=$("#cv"), oldValue=oldInput?.value, focused=document.activeElement===oldInput, lotVals={}, lotFocus=document.activeElement?.dataset?.lin;$$("[data-lin]").forEach(x=>lotVals[x.dataset.lin]=x.value);aucPaint(h);$$("[data-lin]").forEach(x=>{if(lotVals[x.dataset.lin]&&!x.disabled)x.value=lotVals[x.dataset.lin];if(x.dataset.lin===lotFocus&&!x.disabled)x.focus({preventScroll:true})});if(oldBar&&$("#tb")){ $("#tb").replaceWith(oldBar); oldBar.style.width=Math.min(100,c.left/100)+"%"; }if(oldTime&&$("#ts")){ $("#ts").replaceWith(oldTime); oldTime.textContent=Math.ceil(c.left/1000); }if($("#cv")&&oldValue!=null){$("#cv").value=oldValue;if(focused)$("#cv").focus({preventScroll:true})}$$(".tm-team").forEach(d=>d.ontoggle=()=>d.open?openTeams.add(+d.dataset.team):openTeams.delete(+d.dataset.team));$$("[data-out]").forEach(b=>b.onclick=b.onkeydown=e=>{if(e.type==="keydown"&&e.key!=="Enter"&&e.key!==" ")return;const v=b.dataset.out;socket.emit("sobOut",v==="c"||v==="a"?v:+v)});$$("[data-b]").forEach(b=>b.onclick=e=>{if(sameBidPress(e,b))bidTo(+b.dataset.b)});$$("[data-lin]").forEach(x=>x.onkeydown=e=>{if(e.key!=="Enter")return;e.preventDefault();lotBidTo(+x.dataset.lot,Math.floor(+x.value));x.value=""});$$("[data-lb]").forEach(x=>x.onclick=()=>{const[i,v]=x.dataset.lb.split(":");lotBidTo(+i,+v)});$$("[data-lpass]").forEach(button=>button.onclick=()=>socket.emit("pass",{lot:+button.dataset.lpass,round:s.sobRound}));$$("[data-lgo]").forEach(x=>x.onclick=()=>{const inp=$(`[data-lot="${x.dataset.lgo}"]`);if(inp&&inp.value){lotBidTo(+x.dataset.lgo,Math.floor(+inp.value));inp.value=""}});if($("#pp"))$("#pp").onclick=e=>{if(sameBidPress(e,$("#pp")))passCard()};
 if($("#cb")){const go=()=>{bidTo(Math.floor(+$("#cv").value));$("#cv").value=""};$("#cb").onclick=go;$("#cv").onkeydown=e=>{if(e.key=="Enter")go()}}const bidFeed=$("#bidFeed");
 if(bidFeed){
  for(const entry of (c||s).bids||[]){
@@ -1983,7 +2164,7 @@ if(bidFeed){
  bidFeed.scrollTop=bidFeed.scrollHeight;
 }
 bindSwap()}
-setInterval(()=>{if(S&&S.st=="auction"&&(S.cur||S.lots)&&$("#tb")){const l=Math.max(0,(S.cur?S.cur.left:S.lotLeft)-(Date.now()-t0));$("#tb").style.width=Math.min(100,l/(S.cur?100:150))+"%";$("#ts").textContent=Math.ceil(l/1000)}},100);
+setInterval(()=>{if(S&&S.st=="auction"&&S.cur&&$("#tb")){const l=Math.max(0,S.cur.left-(Date.now()-t0));$("#tb").style.width=Math.min(100,l/100)+"%";$("#ts").textContent=Math.ceil(l/1000)}},100);
 // ---------- sobras ----------
 function updatePollClock(){
   const el=$("#voteClock");
@@ -2151,7 +2332,8 @@ function dayTable(c){const rounds=[c.last,...(c.hist||[])].filter(x=>x?.stats&&x
  return `<details class="cf-cls" open><summary>${ui("Tabela do dia")} ${day} · ${list.length} ${ui(list.length===1?"queda":"quedas")}</summary><div class="champ-table-scroll"><table class="champ-table"><tr><th>#</th><th>${tr("tech")}</th><th class="num">${tr("pts")}</th><th class="num">${tr("kills")}</th><th class="num">${tr("booyahs")}</th></tr>${rows.map((o,i)=>`<tr class="${o.id===S.me?"me":""}"><td>${i+1}</td><td><span class=tl style=display:inline-block;vertical-align:middle;margin-right:5px>${lg(S.teams[o.id].logo)}</span>${tn(o.id)}</td><td class="num">${o.p}</td><td class="num">${o.k}</td><td class="num">${o.b}</td></tr>`).join("")}</table></div></details>`}
 function restNow(c){if(!c.ids||!String(c.S[c.si]||"").includes("Classificatória"))return"";const out=Object.keys(c.T).map(Number).filter(id=>!c.ids.includes(id));return out.length?`<p class="small">💤 ${ui("Folgam nesta queda")}: ${out.map(tn).join(", ")}</p>`:""}
 function roundTimeline(round){
-  const winner=round.ev.find(e=>e.t==="b");
+  const officialWinner=round.winner ?? round.stats?.find(row=>row.rank===1)?.id;
+  const winner=officialWinner==null?round.ev.find(e=>e.t==="b"):{team:officialWinner};
   const highlights=round.ev.filter((e,i)=>e.t!=="k"||(round.ev[i+1]?.t==="out"&&round.ev[i+1].place===2));
   return `<details data-round="${round.n}"><summary><b>${sn(round.n)}</b> · ${winner?tr("ev_b",tn(winner.team)):""}</summary>${roundStats(round)}<ol class="feed round-events">${highlights.map(e=>`<li>${e.t==="k"?`<strong>${ui("Jogada decisiva")}</strong>`:""}${evH(e)}</li>`).join("")}</ol></details>`;
 }
@@ -2159,12 +2341,14 @@ function mvpPanel(c,top){
   if(!c.mvp?.length)return "";
   const list=top?c.mvp.slice(0,top):c.mvp;
   const br=c.mode==="br";
-  return `<section class="panel mvp-panel" aria-labelledby="mvpTitle">
-    <h2 id="mvpTitle">${ui("Ranking de MVP")}</h2>
-    <p class="small">${ui(br?"Mais abates. Em caso de empate, mais revives.":"Mais abates nas rodadas simuladas.")}</p>
-    <div class="champ-table-scroll"><table class="champ-table mvp-table"><thead><tr>
+  const inline=!!top;
+  const title=ui("Ranking de MVP");
+  return `<section class="${inline?"mvp-inline":"panel mvp-panel"}" aria-labelledby="mvpTitle">
+    ${inline?`<h3 id="mvpTitle">${title}</h3>`:`<h2 id="mvpTitle">${title}</h2>`}
+    <div class="champ-table-scroll"><table class="champ-table${inline?"":" mvp-table"}" aria-labelledby="mvpTitle"><thead><tr>
       <th scope="col">#</th><th scope="col">${ui("Jogador")}</th><th scope="col">${tr("other_team")}</th><th scope="col" class="num">${tr("kills")}</th>${br?`<th scope="col" class="num">${ui("Revives")}</th>`:""}
     </tr></thead><tbody>${list.map(p=>`<tr data-follow="${p.team}" data-br-team="${p.team}" class="${p.team===S?.me?"me":""}"><td>${p.rank}</td><td>${playerName(p)}</td><td>${tn(p.team)}</td><td class="num">${p.kills}</td>${br?`<td class="num">${p.revives}</td>`:""}</tr>`).join("")}</tbody></table></div>
+    <p class="small mvp-help">${ui(br?"Mais abates. Em caso de empate, mais revives.":"Mais abates nas rodadas simuladas.")}</p>
   </section>`;
 }
 function myTeamTotalKills(me){
@@ -2173,8 +2357,12 @@ function myTeamTotalKills(me){
 }
 function renderMyChampTeam(me,c,compactDock){
  const tot=myTeamTotalKills(me);
- return `<div class="br-dock-head"><h3><span class="tl" style="width:20px;height:20px;display:inline-block">${lg(me.logo)}</span> ${me.name} · ${tr("sub_h")}</h3><span class="br-team-kills" id="myTeamKillsTotal">🎯 ${tot} ${ui("abates")}</span></div>${mine(me,false,compactDock)}<p class="small" style="margin:6px 0 0">${c.busy?ui("Aguarde o fim da queda / Wait for round end")+" · "+ui("Trocas valem na próxima queda"):tr("swap_hint")}${c.auto&&!c.busy?" · "+ui("15s para a próxima queda / next round"):""}</p>`;
+ return `<div class="br-dock-head"><h3><span class="tl" style="width:20px;height:20px;display:inline-block">${lg(me.logo)}</span> ${me.name} · ${tr("sub_h")}</h3><span class="br-team-kills" id="myTeamKillsTotal">🎯 ${tot} ${ui("abates")}</span></div>${mine(me,false,compactDock)}<p class="small" style="margin:6px 0 0">${c.busy?ui("Aguarde o fim da queda / Wait for round end")+" · "+ui("Trocas valem na próxima queda"):tr("swap_hint")}${c.auto&&!c.busy?" · "+`<span data-next-round>${ui("Próxima em {0}s", Math.max(0,Math.ceil((c.nextAt-Date.now())/1000)))}</span>`:""}</p>`;
 }
+setInterval(()=>{
+ const nextAt=S?.ch?.nextAt;
+ if(nextAt) document.querySelectorAll("[data-next-round]").forEach(el=>{el.textContent=ui("Próxima em {0}s",Math.max(0,Math.ceil((nextAt-Date.now())/1000)));});
+},250);
 function patchChamp(){
  if(!S||S.st!=="champ")return false;
  const s=S,c=s.ch,done=c.si>=c.S.length,me=s.me>=0?s.teams[s.me]:null;
@@ -2189,9 +2377,14 @@ function patchChamp(){
  }
  return !!(myBox||actBox);
 }
+function brStandings(T, s, {eliminated=[]}={}) {
+ const c = s.ch, rushCol=c.fmt=="cr"||(c.fmt=="cf"&&c.fin&&c.finFmt!="pc");
+ const teamCell = id => `<td><span class="tl" style="display:inline-block;vertical-align:middle;margin-right:5px">${lg(s.teams[id].logo)}</span>${tn(id)}${roomBadges(s.teams[id])}${T[id]?.act?" ⚡":""}</td>`;
+ return `<div class="champ-table-scroll"><table class="champ-table"><tr><th>#</th><th>${tr("tech")}</th><th class="num">${tr("pts")}</th><th class="num">${tr("place")}</th><th class="num">${tr("kills")}</th><th class="num">${tr("booyahs")}</th>${rushCol?`<th class="num">${tr("rush")}</th>`:""}</tr>${Object.keys(T).map(Number).sort((x,y)=>T[y].p-T[x].p||T[y].w-T[x].w||T[y].k-T[x].k).map((id,i)=>`<tr data-br-team="${id}" class="${id==s.me?"me":""}${eliminated.includes(id)?" eliminated":""}${c.cuts?.includes(i+1)&&i+1<Object.keys(T).length?" cut":""}"><td>${i+1}</td>${teamCell(id)}<td class="num">${T[id].p}</td><td class="num">${T[id].place||0}</td><td class="num">${T[id].k}</td><td class="num">${T[id].w}</td>${rushCol?`<td class="num">${T[id].act?tr("act_in",T[id].act):T[id].p+"/"+(c.rushPts||110)}</td>`:""}</tr>`).join("")}</table></div>`;
+}
 function champ(){const s=S,c=s.ch,done=c.si>=c.S.length,T=c.T,rk=ids=>ids.slice().sort((x,y)=>T[y].p-T[x].p||(T[y].mw-T[y].ml)-(T[x].mw-T[x].ml)||(T[y].rw-T[y].rl)-(T[x].rw-T[x].rl)),row=id=>`<td>${"<span class=tl style=display:inline-block;vertical-align:middle;margin-right:5px>"+lg(s.teams[id].logo)+"</span>"}${tn(id)}${roomBadges(s.teams[id])}${T[id]?.act?" 👑":""}</td>`;
 const tb=ids=>`<table><tr><th>#</th><th>${tr("tech")}</th><th class="num">${tr("pts")}</th><th class="num">${tr("wl")}</th><th class="num">${tr("rounds")}</th></tr>${rk(ids).map((id,i)=>`<tr data-br-team="${id}" class="${id==s.me?"me":""}"><td>${i+1}</td>${row(id)}<td class="num">${T[id].p}</td><td class="num">${T[id].sw}-${T[id].sl}</td><td class="num">${T[id].rw}-${T[id].rl}</td></tr>`).join("")}</table>`;
-const rushCol=c.fmt=="cr"||(c.fmt=="cf"&&c.fin&&c.finFmt!="pc"),bt=()=>`<div class="champ-table-scroll"><table class="champ-table"><tr><th>#</th><th>${tr("tech")}</th><th class="num">${tr("pts")}</th><th class="num">${tr("place")}</th><th class="num">${tr("kills")}</th><th class="num">${tr("booyahs")}</th>${rushCol?`<th class="num">${tr("rush")}</th>`:""}</tr>${Object.keys(T).map(Number).sort((x,y)=>T[y].p-T[x].p||T[y].w-T[x].w||T[y].k-T[x].k).map((id,i)=>`<tr data-br-team="${id}" class="${id==s.me?"me":""}${c.cuts?.includes(i+1)&&i+1<Object.keys(T).length?" cut":""}"><td>${i+1}</td>${row(id)}<td class="num">${T[id].p}</td><td class="num">${T[id].place||0}</td><td class="num">${T[id].k}</td><td class="num">${T[id].w}</td>${rushCol?`<td class="num">${T[id].act?tr("act_in",T[id].act):T[id].p+"/"+(c.rushPts||110)}</td>`:""}</tr>`).join("")}</table></div>`;
+const bt=()=>brStandings(T,s);
 if(done&&!showTbl){document.body.classList.remove("br-stage");const ch=s.teams[c.champ],x=T[c.champ],st=c.mode=="br"?tr("st_br",x.p,x.k,x.w)+(x.act?tr("st_rush",x.act):""):(x.sw+x.sl?tr("st_4",x.sw,x.sl,x.rw,x.rl):"");
 $("#v").innerHTML=`<div class="panel podium"><header class="champion-hero"><div class="crown">${tr("champion")}</div><div class="champ-head"><div class="champion-crest"><div class="clogo tl">${lg(ch.logo)}</div></div><h2 class="cname">${ch.name}</h2></div>${c.champ==s.me?`<p class="win">${tr("you_champ")}</p>`:""}<p class="small">${st}</p></header><div class="champion-roster"><h3>${tr("squad_champ")}</h3><div class="grid">${ch.p.map(card).join("")}${ch.c?card(ch.c):""}${ch.a?card(ch.a):""}</div></div><p><button id="vt">${tr("view_table")}</button> ${s.nextBudgetBonus?`<small>${ui("Você ganhou R$ {0} extras para o próximo leilão nesta sala.",s.nextBudgetBonus)}</small>`:""} ${s.host?`<button class="go" id="nw">${tr("back_lobby")}</button>`:""}</p></div>${mvpPanel(c)}`;
 celebrateChampion($(".podium"));$("#vt").onclick=()=>{showTbl=true;champ()};if($("#nw"))$("#nw").onclick=()=>socket.emit("again");return}
@@ -2208,7 +2401,7 @@ if(useBroadcast){
    <div class="br-left-sec">${actionsHTML}${restNow(c)}</div>
    <div class="br-left-scroll">
     <div class="br-tabs" role="tablist">${[["tabela",ui("Tabela")],["queda",ui("Queda")],["feed",ui("Feed")],["hist",ui("Histórico")]].map(([k,l])=>`<button type="button" role="tab" data-ctab="${k}" aria-selected="${champTab===k}">${l}</button>`).join("")}</div>
-    <div class="br-left-sec br-tabpanel" data-ctabp="tabela" ${champTab==="tabela"?"":"hidden"}><h3><span>${tr("t_"+c.fmt)}</span><span>${sn(c.S[c.si])}</span></h3>${cfPanel(c)}${bt()}</div>
+    <div class="br-left-sec br-tabpanel" data-ctabp="tabela" ${champTab==="tabela"?"":"hidden"}><h3><span>${tr("t_"+c.fmt)}</span><span>${sn(c.S[c.si])}</span></h3>${cfPanel(c)}<div id="brOverallTable">${bt()}</div></div>
     <div class="br-left-sec br-tabpanel" data-ctabp="queda" ${champTab==="queda"?"":"hidden"}><h3>${ui("Estatísticas da queda")}</h3><div id="liveRoundStats">${!c.live?roundStats(c.last):""}</div>${!done&&c.mvp?.some(p=>p.kills)?mvpPanel(c,10):""}</div>
     <div class="br-left-sec br-tabpanel" data-ctabp="feed" ${champTab==="feed"?"":"hidden"}><div class="feed" id="fd">${c.last?c.last.ev.map(evH).join(""):""}</div></div>
     <div class="br-left-sec br-tabpanel" data-ctabp="hist" ${champTab==="hist"?"":"hidden"}><section class="round-history">${withDays(c,[c.last,...c.hist].filter(Boolean),roundTimeline)||`<p class="small">${ui("O histórico aparece ao terminar a primeira queda.")}</p>`}</section></div>
@@ -2443,4 +2636,4 @@ renderFutury();home();
   let seen=false;try{seen=!!localStorage.getItem("introVideoSeen")}catch{}
   if(!seen)addEventListener("load",()=>setTimeout(openIntroVideo,500));
 })();
-</script><script src="/futury-mapstream.js?v=20261207e"></script><script src="/futury-cs.js?v=20261206f"></script></body></html>
+</script><script src="/futury-mapstream.js?v=20261208-ffcm"></script><script src="/futury-cs.js?v=20261206f"></script></body></html>
