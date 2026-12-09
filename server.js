@@ -2693,9 +2693,10 @@ const brDay = (t = Date.now()) => new Date(t).toLocaleDateString("sv-SE", { time
 const nowCounts = () => { const rs = Object.values(rooms); return { online: io.engine.clientsCount, playing: rs.reduce((n, r) => n + r.members.filter(m => !m.spectator && io.sockets.sockets.has(m.sid)).length, 0), rooms: rs.length }; };
 const INSIGHT_INTERVAL = 5 * 60 * 1000;
 const insightMetrics = ["online", "playing", "rooms"];
+const ADMIN_METRICS_ROOM = "admin:metrics";
 let peakDirty = false, peakSaved = 0;
-function trackPeak() {
-  const at = Date.now(), c = nowCounts(), day = brDay(at);
+function trackPeak(at = Date.now()) {
+  const c = nowCounts(), day = brDay(at);
   const peaks = site.peaks || {}, d = { online: 0, playing: 0, rooms: 0, ...peaks[day] };
   if (site.dailyInsights?.day !== day) site.dailyInsights = { day, samples: {} };
   const samples = site.dailyInsights.samples;
@@ -2707,13 +2708,23 @@ function trackPeak() {
   }
   let up = false;
   for (const k of insightMetrics) if (c[k] > d[k]) { d[k] = c[k]; d[k + "At"] = at; up = true; }
-  if (!up) return;
+  if (!up) return c;
   peaks[day] = d;
   site.peaks = Object.fromEntries(Object.keys(peaks).sort().slice(-90).map(k => [k, peaks[k]])); // guarda 90 dias
   peakDirty = true;
+  return c;
 }
+const adminMetrics = (day, now) => ({ day, now, peak: site.peaks?.[day] || null });
+let lastAdminMetrics;
 setInterval(() => {
-  trackPeak();
+  const at = Date.now(), now = trackPeak(at);
+  if (io.sockets.adapter.rooms.has(ADMIN_METRICS_ROOM)) {
+    const metrics = adminMetrics(brDay(at), now), stamp = JSON.stringify(metrics);
+    if (stamp !== lastAdminMetrics) {
+      lastAdminMetrics = stamp;
+      io.to(ADMIN_METRICS_ROOM).emit("adminMetrics", metrics);
+    }
+  }
   if (peakDirty && Date.now() - peakSaved >= 60000) {
     peakSaved = Date.now();
     try { saveSite({ ...site }); peakDirty = false; }
@@ -2804,17 +2815,27 @@ io.on("connection", s => {
     s.data.admin = !limited && !!adminNick && !!adminPassword &&
       typeof nick === "string" && nick.length <= 128 && typeof password === "string" && password.length <= 1024 &&
       timingSafeEqual(digest(nick), digest(adminNick)) && timingSafeEqual(digest(password), digest(adminPassword));
+    if (!s.data.admin) s.leave(ADMIN_METRICS_ROOM);
     s.emit("adminResult", s.data.admin);
     if (s.data.admin) s.emit("adminData", { notice: activeNotice(), feedback: site.feedback, players: adminPlayers(), peaks: site.peaks || {}, now: nowCounts() });
   });
-  s.on("adminLogout", () => { s.data.admin = false; });
+  s.on("adminLogout", () => { s.data.admin = false; s.leave(ADMIN_METRICS_ROOM); });
+  s.on("adminMetricsLive", enabled => {
+    if (!s.data.admin) return;
+    if (enabled !== true) { s.leave(ADMIN_METRICS_ROOM); return; }
+    if (s.rooms.has(ADMIN_METRICS_ROOM)) return;
+    s.join(ADMIN_METRICS_ROOM);
+    lastAdminMetrics = undefined;
+    const at = Date.now(), now = trackPeak(at);
+    s.emit("adminMetrics", { ...adminMetrics(brDay(at), now), history: site.peaks || {} });
+  });
   s.on("adminDailyInsights", ack => {
     if (typeof ack !== "function") return;
     if (!s.data.admin) return ack({ ok: false });
-    trackPeak();
+    const generatedAt = Date.now(), now = trackPeak(generatedAt);
     const { day, samples } = site.dailyInsights;
     ack({ ok: true, day, samples: Object.entries(samples).map(([at, values]) => [Number(at), ...values]),
-      peaks: site.peaks?.[day] || {}, generatedAt: Date.now() });
+      peaks: site.peaks?.[day] || {}, now, generatedAt });
   });
   let pollVoter;
   function sendSelection() {
