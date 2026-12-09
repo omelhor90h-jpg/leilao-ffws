@@ -55,11 +55,12 @@ app.get("/api/data", (q, r) => { // fotos: public/photos/<tema>/{jogadores,coach
   responseBody(q, r, catalogJson);
 });
 
-const SOB_ROUNDS = 5, SOB_PER_ROUND = 4, SQUAD_MS = 90_000;
+const SOB_ROUNDS = 5, SOB_PER_ROUND = 4, SOB_MS = 15_000, SQUAD_MS = 90_000;
 const MAPS = ["Bermuda", "Kalahari", "Nexterra", "Solara"], rooms = Object.create(null), MAXT = 12;
 const storeDir = process.env.FFWS_DATA_DIR || path.join(__dirname, "var");
 const storeFile = path.join(storeDir, "site.json");
 const publicRankingCache = new Map();
+const rankOrderCache = new Map();
 const { profileKey, rememberBest, profileStats, careerModes } = require("./profile-stats");
 let site = { notice: null, overrides: {}, feedback: [], poll: null };
 if (fs.existsSync(storeFile)) site = { ...site, ...JSON.parse(fs.readFileSync(storeFile, "utf8")) };
@@ -75,6 +76,7 @@ function saveSite(next) {
   fs.renameSync(storeFile + ".tmp", storeFile);
   site = next;
   publicRankingCache.clear();
+  rankOrderCache.clear();
 }
 // "jogador mais escolhido": conta cada vez que um jogador real é arrematado num leilão. Salva com atraso (junta várias vendas num só write).
 let pickDirty = false, pickTimer = null;
@@ -307,7 +309,7 @@ function view(r, m) {
     o.cur = c && { it: blind(c.it), bids:r.bidFeed, bid: c.bid, by: c.by ? c.by.id : null, left: Math.max(0, c.end - Date.now()), pass: [...c.pass] };
     o.idx = r.idx; o.n = r.queue.length; o.sale = r.sale; o.sob = !!r.sob; if (r.sob) Object.assign(o, { sobRound: r.round || 1, sobRounds: Math.max(1, Math.ceil(r.queue.length / SOB_PER_ROUND)), sobPer: SOB_PER_ROUND, sales: r.sales || [] });
     const me = r.teams[m.tid];
-    if (r.lots) Object.assign(o, { lots: r.lots.map(l => ({ i: l.i, it: blind(l.it), bid: l.bid, by: l.by ? l.by.id : null, pass: [...l.pass], room: me ? lotRoom(r, me, l) : 0 })), bids: r.bidFeed });
+    if (r.lots) Object.assign(o, { lots: r.lots.map(l => ({ i: l.i, it: blind(l.it), bid: l.bid, by: l.by ? l.by.id : null, pass: [...l.pass], room: me ? lotRoom(r, me, l) : 0 })), bids: r.bidFeed, lotLeft: Math.max(0, r.lotEnd - Date.now()) });
   }
   if (r.st == "sobras") {
     o.left = r.left.map(blind);
@@ -566,7 +568,7 @@ function nextLots(r) {
   }
   if (!lots.length) { clearInterval(r.iv); r.lots = null; return finishRoster(r, "auction"); }
   (r.offeredCards ||= []).push(...lots.map(lot => lot.it.id));
-  Object.assign(r, { round: (r.round || 0) + 1, lots, cur: null, bidFeed: [] });
+  Object.assign(r, { round: (r.round || 0) + 1, lots, lotEnd: Date.now() + SOB_MS, cur: null, bidFeed: [] });
   push(r);
 }
 // quanto o técnico pode dar neste lote, contando o que ele já lidera nos outros (vaga e dinheiro)
@@ -597,6 +599,7 @@ function lotBid(r, t, l, a) {
   pushLots(r, l);
 }
 function tickLots(r) {
+  if (Date.now() >= r.lotEnd) return closeLots(r);
   if (Math.random() < .25) { // bots: escolhem um lote e cobrem, ou passam
     const l = R(r.lots), b = l && R(r.teams.filter(t => !t.sid && l.by !== t && !l.pass.has(t.id) && canBid(t, l.it)));
     if (b) { const m = Math.min(Math.round(botVal(b, l.it) * (l.it.igl && b.iglReq ? (b.p.some(p => p.igl) ? .7 : 1.5) : 1)), lotRoom(r, b, l)); if (l.bid + 1 <= m) lotBid(r, b, l, l.bid + (l.bid + 2 <= m && Math.random() < .3 ? 2 : 1)); else l.pass.add(b.id); }
@@ -610,7 +613,10 @@ function tickLots(r) {
     const committed = r.lots.reduce((sum, item) => sum + (item.by === team ? item.bid : 0), 0);
     return team.budget - committed > lot.bid;
   }))) return;
-  const lots = r.lots; r.lots = null; r.sales = [];
+  closeLots(r);
+}
+function closeLots(r) {
+  const lots = r.lots; r.lots = null; r.lotEnd = null; r.sales = [];
   for (const l of lots) r.sales.push(award(r, l));
   r.sale = r.sales.at(-1);
   push(r); r.to = setTimeout(() => next(r), 2500);
@@ -2326,8 +2332,16 @@ function awardNextAuctionBonus(r) {
     if (eligible[index]) eligible[index].nextBudgetBonus = bonus;
   });
 }
+function weekStart(at = Date.now()) {
+  const date = new Date(brDay(at) + "T00:00:00Z");
+  date.setUTCDate(date.getUTCDate() - (date.getUTCDay() + 6) % 7);
+  return date.toISOString().slice(0, 10);
+}
 function recordResults(r,prior,result,cs=[]){
   const c=r.ch,table={...(site.playerRanking||{})}, coaches={...(site.coachRanking||{})};
+  const at = Date.now(), week = weekStart(at), theme0 = r.cfg.theme;
+  const previousWeek = site.weeklyRanking?.week === week ? site.weeklyRanking : {};
+  const weeklyPlayers = { ...previousWeek.players }, weeklyCoaches = { ...previousWeek.coaches };
   const mk = c.mode === "br" ? "br" : "4v4";
   const winner=c.si>=c.S.length?champion(r):null;
   const booyah=result.winner ?? result.stats?.find(row => row.rank === 1)?.id;
@@ -2336,15 +2350,16 @@ function recordResults(r,prior,result,cs=[]){
     const key=JSON.stringify([r.cfg.theme,p.team,p.n]),id=team.id+":"+p.id;
     const row={...(table[key]||{name:p.n,club:p.team,theme:r.cfg.theme,kills:0,booyahs:0,titles:0})};
     const gainP=(c.mvp.get(id)?.kills||0)-(prior.get(id)||0), byMode=careerModes(row), pm={...(byMode[mk]||{kills:0,booyahs:0,titles:0})};
+    const booyahs = Number(team.id===booyah&&index<4), titles = Number(team.id===winner);
     row.kills+=gainP;pm.kills+=gainP;
-    if(team.id===booyah&&index<4){row.booyahs++;pm.booyahs++}
-    if(team.id===winner){row.titles++;pm.titles++}
+    row.booyahs+=booyahs;pm.booyahs+=booyahs;
+    row.titles+=titles;pm.titles+=titles;
     row.byMode={...byMode,[mk]:pm};
     table[key]=row;
+    weeklyPlayers[key] = addRankTotals(weeklyPlayers[key], { name: p.n, club: p.team, theme: theme0 }, gainP, booyahs, titles);
   }
   r.ovrProgress ||= Object.create(null);
   const rec = {...site.records}, profileBests = {...site.profileBests};
-  const at = Date.now(), theme0 = r.cfg.theme;
   function markResult(globalKey, personalKey, v, data, member) {
     const mark = {v, ...data, theme: theme0, at};
     if (member && v > (rec[globalKey]?.v || 0)) rec[globalKey] = mark;
@@ -2381,8 +2396,17 @@ function recordResults(r,prior,result,cs=[]){
     row.byTheme={...(row.byTheme||{}),[theme]:part};
     const pm={...(byMode[mk]||{kills:0,booyahs:0,titles:0})};pm.kills+=kills;pm.booyahs+=Number(team.id===booyah);pm.titles+=Number(team.id===winner);
     row.byMode={...byMode,[mk]:pm};row.ffcmModeFixed=true;coaches[key]=row;
+    const booyahs = Number(team.id===booyah), titles = Number(team.id===winner);
+    const weekly = addRankTotals(weeklyCoaches[key], { name }, kills, booyahs, titles);
+    weekly.byTheme = { ...weekly.byTheme, [theme]: addRankTotals(weekly.byTheme?.[theme], {}, kills, booyahs, titles) };
+    weeklyCoaches[key] = weekly;
   }
-  saveSite({...site,playerRanking:table,coachRanking:coaches,records:rec,profileBests});
+  saveSite({...site,playerRanking:table,coachRanking:coaches,records:rec,profileBests,
+    weeklyRanking:{week,players:weeklyPlayers,coaches:weeklyCoaches}});
+}
+function addRankTotals(previous = {}, identity, kills, booyahs, titles) {
+  return { ...previous, ...identity, kills: (previous.kills || 0) + kills,
+    booyahs: (previous.booyahs || 0) + booyahs, titles: (previous.titles || 0) + titles };
 }
 app.get("/api/futury",(req,res)=>{
   const roster=DATA.laff;
@@ -2407,6 +2431,53 @@ const ftNickBadge=name=>{const k=String(name||"").normalize("NFC").toLowerCase()
 // Selos da conta no ranking (CEO, função especial, times), iguais aos da sala; procura a conta pelo nick
 const ftAccountByNick=name=>{const k=String(name||"").normalize("NFC").toLowerCase(),all={...Object.fromEntries(futuryMembers.map(m=>[m.nick.normalize("NFC").toLowerCase(),m])),...(site.futuryAccounts||{})};return all[k]||Object.values(all).find(x=>x.display&&x.display.normalize("NFC").toLowerCase()===k)||null};
 const rankBadges=name=>{const a=ftAccountByNick(name);if(!a?.nick)return null;const {ownerRole,profileTeams,special}=futuryAuth.publicAccount(a);return ownerRole||special||profileTeams?.length?{ownerRole,profileTeams,special,futuryRole:a.role}:null};
+const rankMetrics = ["kills", "booyahs", "titles"];
+const rankPageSize = 50;
+app.get("/api/ranking", (req, res) => {
+  const { group = "coach", sort = "kills", theme = "", page: requested = "1" } = req.query;
+  if (!["coach", "player"].includes(group) || !rankMetrics.includes(sort) ||
+      typeof theme !== "string" || (theme && !Object.hasOwn(THEMES, theme)) ||
+      typeof requested !== "string" || !/^\d{1,6}$/.test(requested) || Number(requested) < 1) return res.sendStatus(400);
+
+  const at = Date.now(), week = weekStart(at);
+  const current = site.weeklyRanking?.week === week ? site.weeklyRanking : {};
+  const orderKey = [week, group, sort, theme].join(":");
+  let ordered = rankOrderCache.get(orderKey);
+  if (!ordered) {
+    const source = Object.values((group === "coach" ? current.coaches : current.players) || {});
+    const rows = group === "player" ? source.filter(row => (!theme || row.theme === theme) && inRoster(row))
+      : theme ? source.filter(row => row.byTheme?.[theme]).map(row => ({ ...row, ...row.byTheme[theme] })) : source;
+    const difference = (a, b, key) => (b[key] || 0) - (a[key] || 0);
+    const totalsDifference = (a, b) => rankMetrics.reduce((result, key) => result || difference(a, b, key), 0);
+    let pos = 0;
+    const entries = rows.filter(row => row[sort] > 0).sort((a, b) => difference(a, b, sort) || totalsDifference(a, b) || a.name.localeCompare(b.name, "pt-BR"));
+    ordered = entries.map((row, index) => {
+      if (!index || totalsDifference(entries[index - 1], row)) pos = index + 1;
+      return { row, pos };
+    });
+    rankOrderCache.set(orderKey, ordered);
+  }
+
+  const pages = Math.max(1, Math.ceil(ordered.length / rankPageSize));
+  const page = Math.min(pages, Number(requested)), offset = (page - 1) * rankPageSize;
+  const pageKey = "/api/ranking:" + orderKey + ":" + page;
+  let cached = publicRankingCache.get(pageKey);
+  if (!cached) {
+    const rows = ordered.slice(offset, offset + rankPageSize).map(({row, pos}) => ({
+      pos, name: row.name, kills: row.kills || 0, booyahs: row.booyahs || 0, titles: row.titles || 0,
+      ...(group === "player" ? { theme: row.theme, club: row.club }
+        : { futury: ftNickBadge(row.name) || undefined, badges: rankBadges(row.name) || undefined })
+    }));
+    cached = { body: Buffer.from(JSON.stringify({ rows, page, pages, week })) };
+    if (publicRankingCache.size >= 96) publicRankingCache.delete(publicRankingCache.keys().next().value);
+    publicRankingCache.set(pageKey, cached);
+  }
+  // O cache do ranking é curto. Perto da virada, expira junto com a semana em Brasília.
+  const remaining = Math.floor((Date.parse(week + "T03:00:00Z") + 7 * 86400000 - at) / 1000);
+  const maxAge = Math.max(0, Math.min(30, remaining));
+  res.type("json").set("Cache-Control", `public, max-age=${Math.min(15, maxAge)}, s-maxage=${maxAge}`);
+  return responseBody(req, res, cached);
+});
 // recordes do site: os de queda/leilão ficam guardados; os de carreira saem dos rankings
 app.get("/api/records",(req,res)=>{const top=(rows,k)=>rows.filter(p=>p[k]>0).sort((a,b)=>b[k]-a[k])[0],co=Object.values(site.coachRanking||{}).map(rankedByMode),pl=Object.values(site.playerRanking||{}).filter(inRoster).map(rankedByMode),one=(p,k)=>p?{v:p[k],name:p.name,club:p.club,theme:p.theme}:null;
   const pk=Object.values(site.playerPicks||{}).filter(inRoster);
@@ -2966,13 +3037,13 @@ io.on("connection", s => {
     while (r.idx < r.queue.length) r.left.push(r.queue[r.idx++]);
     finishRoster(r, "cards");
   });
-  // jogando sozinho contra bots: com o time completo, o técnico pode pular o resto do leilão/votação e ir para o jogo
+  // Jogando sozinho contra bots, o técnico pode seguir com os quatro titulares e a comissão.
   s.on("skipToGame", () => {
     const x = ctx(); if (!x) return; const { r, m } = x, t = r.teams[m.tid];
-    if (!t || t.sid !== s.id || !["auction", "sobras"].includes(r.st) || filled(t) !== 7 || r.teams.some(o => o !== t && o.sid)) return;
+    if (!t || t.sid !== s.id || !["auction", "sobras"].includes(r.st) || t.p.length < 4 || !t.c || !t.a || r.teams.some(o => o !== t && o.sid)) return;
     clearInterval(r.iv); clearTimeout(r.to); if (r.poll?.timer) clearTimeout(r.poll.timer); r.poll = null;
     if (r.cur) r.left.push(r.cur.it); r.cur = null;
-    if (r.lots) { for (const l of r.lots) r.left.push(l.it); r.lots = null; }
+    if (r.lots) { for (const l of r.lots) r.left.push(l.it); r.lots = null; r.lotEnd = null; }
     while (r.queue && r.idx < r.queue.length) r.left.push(r.queue[r.idx++]);
     finishRoster(r, "cards");
   });
@@ -3092,7 +3163,7 @@ io.on("connection", s => {
     const x = ctx(); if (!x) return; const { r, m } = x, c = r.cur, t = r.teams[m.tid];
     if (r.lots && payload?.lot != null) { // Multileilão: lance num dos 4 lotes da rodada
       const l = r.lots[payload.lot], amount = Math.floor(+payload.amount);
-      if (r.st != "auction" || !l || !t || payload.round !== r.round || !(amount > l.bid) || amount > lotRoom(r, t, l) || !canBid(t, l.it) || l.by == t || l.pass.has(t.id)) return;
+      if (r.st != "auction" || Date.now() >= r.lotEnd || !l || !t || payload.round !== r.round || !(amount > l.bid) || amount > lotRoom(r, t, l) || !canBid(t, l.it) || l.by == t || l.pass.has(t.id)) return;
       return lotBid(r, t, l, amount);
     }
     const request = payload && typeof payload === "object";
@@ -3103,7 +3174,7 @@ io.on("connection", s => {
   });
   s.on("pass", payload => {
     const x = ctx(); if (!x) return; const { r, m } = x, c = r.cur, t = r.teams[m.tid];
-    if (r.lots && payload?.lot != null) { const l = r.lots[payload.lot]; if (l && t && payload.round === r.round && l.by != t && !l.pass.has(t.id)) { l.pass.add(t.id); pushLots(r, null, t); } return; }
+    if (r.lots && payload?.lot != null) { const l = r.lots[payload.lot]; if (Date.now() < r.lotEnd && l && t && payload.round === r.round && l.by != t && !l.pass.has(t.id)) { l.pass.add(t.id); pushLots(r, null, t); } return; }
     if (r.st != "auction" || !c || !t || c.by == t || !mayBid(r, t, c.it) || (payload && !matchesCard(r, payload))) return;
     if (c.pass.has(t.id)) return;
     c.pass.add(t.id); pushBid(r);
@@ -3300,7 +3371,11 @@ function stopRoomTimers(r) {
 function rearmRoom(r) {
   const now = Date.now();
   for (const m of r.members) { const old = m.sid; m.grace = setTimeout(() => { if (m.sid === old && r.members.includes(m)) removeMember(r, m); }, 5 * 60 * 1000); }
-  if (r.st === "auction") { r.iv = setInterval(() => tick(r), 100); if (!r.cur && !r.lots) r.to = setTimeout(() => next(r), 1000); }
+  if (r.st === "auction") {
+    if (r.lots) r.lotEnd ||= now + SOB_MS;
+    r.iv = setInterval(() => tick(r), 100);
+    if (!r.cur && !r.lots) r.to = setTimeout(() => next(r), 1000);
+  }
   if (r.st === "sobras" && r.poll) r.poll.timer = setTimeout(() => updatePoll(r, true), Math.max(0, r.poll.end - now));
   if (r.st === "squad") { r.squadEnd ||= now + SQUAD_MS; armSquad(r); }
   const c = r.st === "champ" && r.ch; if (!c) return;

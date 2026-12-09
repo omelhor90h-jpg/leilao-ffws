@@ -1279,6 +1279,7 @@ socket.on("state",s=>{
   if(s.ch?.liveSame){const pl=previous?.code===s.code?previous?.ch?.live:null;if(!pl||s.ch.liveSame.some(k=>!(k in pl))){socket.emit("needFull");return}for(const k of s.ch.liveSame)s.ch.live[k]=pl[k];delete s.ch.liveSame}
   if(s.ch?.live)s.ch.live.start=Date.now()-s.ch.live.elapsed;
   if(s.squadEnd)s.squadClockDeadline=performance.now()+(s.squadLeft??Math.max(0,s.squadEnd-Date.now()));
+  if(Number.isFinite(s.lotLeft))s.lotClockDeadline=performance.now()+s.lotLeft;
   S=s;
   showAuctionSales(previous, s);
   if((!previous||s.st==="lobby")&&s.cfg.mode){cf.md=s.cfg.mode;cf.fm=s.cfg.fmt;}
@@ -1773,22 +1774,27 @@ socket.on("matchChat",m=>{if(!S)return;S.chat=[...(S.chat||[]),m].slice(-40);con
 $("#matchForm").onsubmit=e=>{e.preventDefault();const input=$("#matchText");if(input.value.trim())socket.emit("chat",input.value);input.value=""};
 let rankMode="coach",rankKey="kills",rankRequest=0;
 function fillRankChamps(){const sel=$("#rankChamp");if(!sel||sel.options.length>1||!DT.themes)return;for(const [id,x] of Object.entries(DT.themes))sel.add(new Option(x.name,id))}
-async function loadRanking(){
+async function loadRanking(page=1){
  if(!$("#rankBox").open)return;
  const rec=rankMode==="records";$$("#rankBox .rank-sort,#rankBox .rank-champ").forEach(x=>x.style.display=rec?"none":"");if(rec)return loadRecords();
  fillRankChamps();const box=$("#rankRows"),request=++rankRequest,mode=rankMode,key=rankKey,champ=$("#rankChamp").value;
  const note=text=>{const d=document.createElement("div");d.className="rank-empty";d.textContent=text;box.replaceChildren(d)};
  if(!box.childElementCount)note(ui("Carregando…"));
- try{const response=await fetch("/api/"+mode+"-ranking");if(!response.ok)throw Error();const rows=await response.json();if(request!==rankRequest)return;
+ try{const params=new URLSearchParams({group:mode,sort:key,theme:champ,page});
+  const response=await fetch("/api/ranking?"+params);if(!response.ok)throw Error();
+  const {rows,page:current,pages,week}=await response.json();if(request!==rankRequest)return;
   const keys=["kills","booyahs","titles"],labels={kills:ui("Abates"),booyahs:"Booyahs",titles:ui("Títulos")};
-  const scoped=!champ?rows:mode==="player"?rows.filter(p=>p.theme===champ):rows.filter(p=>p.byTheme?.[champ]).map(p=>({...p,...p.byTheme[champ]}));
-  const list=scoped.filter(p=>p[key]>0).sort((a,b)=>b[key]-a[key]||keys.reduce((d,k)=>d||(b[k]||0)-(a[k]||0),0)||a.name.localeCompare(b.name));
-  if(!list.length)return note(ui("Nenhum resultado registrado."));
+  const weekLabel=document.createElement("p");weekLabel.className="small";
+  const start=new Date(week+"T12:00:00Z"),end=new Date(start.getTime()+6*86400000);
+  const dates=new Intl.DateTimeFormat(lang,{day:"2-digit",month:"2-digit",timeZone:"UTC"});
+  const period={pt:"Semana",en:"Week",es:"Semana"}[lang];
+  weekLabel.textContent=`${period} ${dates.format(start)} – ${dates.format(end)}`;
+  if(!rows.length){note(ui("Nenhum resultado registrado."));box.prepend(weekLabel);return;}
   const ol=document.createElement("ol");ol.className="rank-list";
   const head=document.createElement("li");head.className="rank-row labels";head.setAttribute("aria-hidden","true");
   head.innerHTML=`<span class="rank-pos">#</span><span>${ui(mode==="player"?"Jogador":"Técnico")}</span>`+keys.map(k=>`<span class="rank-num${k===key?" on":""}">${labels[k]}</span>`).join("");
   ol.append(head);
-  let pos=0;list.forEach((p,i)=>{if(!i||keys.some(k=>(list[i-1][k]||0)!==(p[k]||0)))pos=i+1;
+  rows.forEach(p=>{const {pos}=p;
    const li=document.createElement("li");li.className="rank-row clickable"+(pos<=3?" top"+pos:"");
    li.tabIndex=0;li.setAttribute("role","button");li.title=ui("Ver perfil");
    const openIt=()=>openPerson(mode==="player"?"p":"c",p.name,mode==="player"?p.theme:"",mode==="player"?p.club:"");
@@ -1800,7 +1806,19 @@ async function loadRanking(){
    who.append(name);if(mode==="player"&&p.club){const club=document.createElement("small");club.textContent=p.club+(!champ&&DT.themes?.[p.theme]?" · "+DT.themes[p.theme].name:"");who.append(club)}
    li.append(n,who,...keys.map(k=>{const v=document.createElement("span");v.className="rank-num"+(k===key?" on":"");v.textContent=p[k]||0;v.title=labels[k];return v}));
    ol.append(li)});
-  box.replaceChildren(ol)}catch{if(request===rankRequest)note(ui("Classificação indisponível."))}
+  box.replaceChildren(weekLabel,ol);
+  if(pages>1){
+   const controls=document.createElement("div");controls.className="rank-head";
+   const previous=document.createElement("button"),next=document.createElement("button"),status=document.createElement("span");
+   const labels={pt:["Anterior","Próxima","Página"],en:["Previous","Next","Page"],es:["Anterior","Siguiente","Página"]}[lang];
+   [previous.textContent,next.textContent]=labels;
+   previous.type=next.type="button";
+   previous.disabled=current===1;next.disabled=current===pages;
+   previous.onclick=()=>loadRanking(current-1);next.onclick=()=>loadRanking(current+1);
+   status.textContent=`${labels[2]} ${current} / ${pages}`;
+   controls.append(previous,status,next);box.append(controls);
+  }
+ }catch{if(request===rankRequest)note(ui("Classificação indisponível."))}
 }
 // recordes do site: cartões com o recorde, quem fez e quando
 let recMode="br"; // aba de recordes: mapa aberto ou 4v4
@@ -1827,7 +1845,7 @@ async function loadRecords(){const box=$("#rankRows"),request=++rankRequest;
 }
 $$("[data-rank]").forEach(button=>button.onclick=()=>{rankMode=button.dataset.rank;$$("[data-rank]").forEach(x=>x.setAttribute("aria-pressed",String(x===button)));loadRanking()});
 $$("[data-sort]").forEach(button=>button.onclick=()=>{rankKey=button.dataset.sort;$$("[data-sort]").forEach(x=>x.setAttribute("aria-pressed",String(x===button)));loadRanking()});
-$("#rankBox").ontoggle=loadRanking;$("#rankChamp").onchange=loadRanking;
+$("#rankBox").ontoggle=()=>loadRanking();$("#rankChamp").onchange=()=>loadRanking();
 // Perfil de uma pessoa: foto, carreira (abates/booyahs/títulos), por modo, vezes escolhido e recordes que ela detém.
 let profileRequest;
 $("#personModal").addEventListener("close", () => {
@@ -2144,10 +2162,11 @@ const openTeams=new Set();
 let bidPressK=null;document.addEventListener("pointerdown",e=>{bidPressK=e.target.closest?.(".bids [data-k]")?.dataset.k??null},true);
 const sameBidPress=(e,b)=>{if(!e||e.detail===0)return true;const ok=bidPressK===b.dataset.k;bidPressK=null;return ok};
 // Multileilão: as 4 cartas da rodada lado a lado, 15 s fixos, lance em qualquer uma (room = quanto eu posso dar nela)
-const lotBidTo=(i,a)=>{const l=S?.lots?.[i];if(l&&a>l.bid&&a<=l.room)socket.emit("bid",{lot:i,round:S.sobRound,amount:a})};
+const lotSeconds=s=>Math.max(0,Math.ceil((s.lotClockDeadline-performance.now())/1000));
+const lotBidTo=(i,a)=>{const l=S?.lots?.[i];if(l&&(!S.lotClockDeadline||lotSeconds(S)>0)&&a>l.bid&&a<=l.room)socket.emit("bid",{lot:i,round:S.sobRound,amount:a})};
 function lotsHTML(s,me){const salesH=(s.sales||[]).length?`<div class="lot-sales">${s.sales.map(x=>`<span>${x.to?ui("{0} → {1} por R$ {2}",x.n,x.to,x.p):ui("{0} ficou sem lance",x.n)}</span>`).join("")}</div>`:"";
  if(!s.lots)return `<h3>${tr("sob_title")} · ${ui("Rodada {0} de {1}",s.sobRound||1,s.sobRounds||5)}</h3>${salesH}<p class="small">${tr("next_item")}</p>`;
- return `<h3>${tr("sob_title")} · ${ui("Rodada {0} de {1}",s.sobRound||1,s.sobRounds||5)} · ${ui("{0} cartas ao mesmo tempo",s.lots.length)}</h3><p class="small">${ui("Passe nos lotes que você não quer disputar. A rodada termina quando ninguém puder cobrir.")}</p>
+ return `<h3>${tr("sob_title")} · ${ui("Rodada {0} de {1}",s.sobRound||1,s.sobRounds||5)} · ${ui("{0} cartas ao mesmo tempo",s.lots.length)}</h3>${s.lotClockDeadline?`<div>${tr("time")} <strong id="lotClock" role="timer">${lotSeconds(s)} s</strong></div>`:""}
  <div class="lots">${s.lots.map(l=>{const by=l.by!=null?s.teams[l.by]:null,mineB=l.by==s.me,ps=l.pass.includes(s.me),canTake=!!me&&(elig(me,l.it)||outFits(me,l.it)),ok=!!me&&canTake&&!mineB&&!ps&&l.room>l.bid;
   const it=l.it;return `<div class="lot ${mineB?"lead":""}" style="--c:${RC[it.role]||"#888"}"><div class="lot-card"><div class="ph">${photo(it)}</div><div><b>${fl(it)}${playerName(it)}</b><small>${role(it)}</small><small>${lg(it.team)} ${it.team||""}</small>${it.note?`<small class="note">✦ ${String(it.note).replace(/[&<>"]/g,"")}</small>`:""}</div><span class="rt">${ov(it)}</span></div><div class="lot-price">R$ ${l.bid}<small>${by?(mineB?ui("Você está ganhando"):by.name):ui("Sem lance")}</small></div>${me?`<label class="lot-in"><span>${mineB?ui("Espere alguém cobrir"):ps?tr("passed"):!canTake?ui("Vaga cheia: marque uma carta do seu time para troca."):l.room<=l.bid?ui("Sem saldo ou vaga para cobrir."):ui("Seu lance (R$ {0} a {1})",l.bid+1,l.room)}</span><input type="number" inputmode="numeric" data-lin="${s.sobRound}:${l.i}" data-lot="${l.i}" min="${l.bid+1}" max="${l.room}" enterkeyhint="send" placeholder="${ok?ui("Digite o valor"):"—"}" ${!ok?"disabled":""}></label>${ok?`<div class="lot-bids">${[1,5,10].filter(k=>l.bid+k<=l.room).map(k=>`<button type="button" data-lb="${l.i}:${l.bid+k}">+${k}</button>`).join("")}<button type="button" data-lgo="${l.i}">${ui("Dar lance")}</button></div>`:""}${!mineB && !ps && !me.bot ? `<button type="button" data-lpass="${l.i}">${ui("Passar lote")}</button>`:""}`:""}</div>`}).join("")}</div>${salesH}<div id="bidFeed" role="log"></div>`}
 // Pinta o leilão sem apagar o bloco "Meu time" quando ele não mudou: assim a lista de formação/estilo/moedas aberta não fecha a cada lance
@@ -2163,8 +2182,8 @@ function aucPaint(h){const v=$("#v"),tpl=document.createElement("template");tpl.
   let before=true;for(const n of [...newPanels[1].childNodes]){if(n===newBox){before=false;continue}before?right.insertBefore(n,oldBox):right.appendChild(n)}
  }else{v.innerHTML="";v.appendChild(tpl.content);aucTeamHTML=v.querySelector(".my-team-box")?.innerHTML??null}
  const sc=v.querySelector(".tm-scroll");if(sc)sc.scrollTop=scroll}
-const soloDone=s=>s&&s.me>=0&&!s.spectator&&s.teams?.[s.me]?.n===7&&s.teams.filter(t=>!t.bot).length===1;
-const skipBtn=s=>soloDone(s)?`<button type="button" class="go skip-game" data-skip-game>⏭ ${ui("Time completo: pular e ir para o jogo")}</button>`:"";
+const soloDone=s=>{const team=s?.teams?.[s.me];return team&&!s.spectator&&team.p.length>=4&&team.c&&team.a&&s.teams.filter(t=>!t.bot).length===1;};
+const skipBtn=s=>soloDone(s)?`<button type="button" class="go skip-game" data-skip-game>⏭ ${ui("Pular para os elencos")}</button>`:"";
 document.addEventListener("click",e=>{if(e.target.closest?.("[data-skip-game]"))socket.emit("skipToGame")});
 let auctionStampTimer;
 function clearAuctionStamps() {
@@ -2234,7 +2253,13 @@ if(bidFeed){
  bidFeed.scrollTop=bidFeed.scrollHeight;
 }
 bindSwap()}
-setInterval(()=>{if(S&&S.st=="auction"&&S.cur&&$("#tb")){const l=Math.max(0,S.cur.left-(Date.now()-t0));$("#tb").style.width=Math.min(100,l/100)+"%";$("#ts").textContent=Math.ceil(l/1000)}},100);
+setInterval(()=>{
+ if(S?.st!=="auction")return;
+ const clock=$("#lotClock");
+ if(clock){const label=lotSeconds(S)+" s";if(clock.textContent!==label)clock.textContent=label;return;}
+ const bar=$("#tb");
+ if(S.cur&&bar){const left=Math.max(0,S.cur.left-(Date.now()-t0));bar.style.width=Math.min(100,left/100)+"%";$("#ts").textContent=Math.ceil(left/1000);}
+},100);
 // ---------- sobras ----------
 function updatePollClock(){
   const el=$("#voteClock");
