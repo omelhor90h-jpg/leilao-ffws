@@ -1209,7 +1209,7 @@ const nz=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCas
 const hue=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))%360,7);
 
 
-const socket=io({auth:{bidUpdates:true,compactBids:true,lotUpdates:true,teamsDelta:true,historyDelta:true,champFieldsDelta:true},reconnectionAttempts:12,reconnectionDelayMax:30000});let S=null,DT={themes:{},teams:{},photos:{}},ROOMS=[],sel=-1,showTbl=false,t0=0,lastBid=null,lastIdx=0,seenSale=0,trd={i:0,to:null,j:0},cf={md:"4v4",fm:"liga",q:6,days:1},uname=ls.get("ffwsTechnicianNick",""),openChk=false,champTab="tabela";
+const socket=io({auth:{bidUpdates:true,compactBids:true,lotUpdates:true,teamsDelta:true,historyDelta:true,historyAppend:true,liveTails:true,champFieldsDelta:true},reconnectionAttempts:12,reconnectionDelayMax:30000});let S=null,DT={themes:{},teams:{},photos:{}},ROOMS=[],sel=-1,showTbl=false,t0=0,lastBid=null,lastIdx=0,seenSale=0,trd={i:0,to:null,j:0},cf={md:"4v4",fm:"liga",q:6,days:1},uname=ls.get("ffwsTechnicianNick",""),openChk=false,champTab="tabela";
 let homeTheme="inicio", catalogTheme=ls.get("catalogTheme","br"), catalogTerm="", catalogRole="";
 let guideOpen=false, guideSection="";
 const guideTopics=[["guideFormats","Formatos"],["catalogBox","Cartas disponíveis"],["guidePlay","Como jogar"],["guideRewards","OVR e dinheiro"],["guideMap","Mapa da queda (BR)"]];
@@ -1253,6 +1253,14 @@ function chrome(){localizeControls();renderSitePoll();document.title={pt:"Leilã
 $("#top").innerHTML=`<img src="${th()==="inicio"?"/img/brand/leilao-ffws-logo-192.png":th()==="ffcm"?`/img/themes/ffcm/${mode==="light"?"black":"white"}.png`:th()==="laff"?"/laff/logo.png":`/img/themes/${th()==="globals"?"inicio":th()}/${mode=="dark"?"white":"black"}.webp${th()==="legends"?"?v=4":""}`}" alt="${m.name||"FFWS"}"><h1>${tr("title")}</h1>${!S?`<nav class="mural-nav"><a href="#jogar" data-mural-jump>${ui("Jogar")}</a><a href="#salas" data-mural-jump>${tr("open_rooms")}</a><a href="#rankBox" data-mural-jump>${ui("Ranking")}</a></nav>`:""}<div class="ctl">${!S?`<button id="adminOpen">Admin</button>`:""}<select id="lg" aria-label="${ui("Idioma")}">${[["pt","PT"],["en","EN"],["es","ES"]].map(([v,n])=>`<option value="${v}" ${v==lang?"selected":""}>${n}</option>`).join("")}</select><button id="md" aria-label="${tr(mode=="dark"?"o_light":"o_dark")}">${mode=="dark"?"☀":"☾"}</button></div>`;
 if($("#adminOpen"))$("#adminOpen").onclick=openAdminDialog;$("#lg").onchange=e=>{lang=e.target.value;ls.set("lang",lang);chrome();render()};$("#md").onclick=()=>{mode=mode=="dark"?"light":"dark";ls.set("mode",mode);chrome()}}
 // ---------- rede ----------
+function restoreLiveTails(target, previous, tails) {
+  for (const [key, [length, prefix, list]] of Object.entries(tails)) {
+    const base = previous?.[key];
+    if (!Array.isArray(base) || base.length !== length || prefix > length) return false;
+    target[key] = base.slice(0, prefix).concat(list);
+  }
+  return true;
+}
 fetch("/api/data").then(r=>r.json()).then(d=>{DT=d;if(DT.themes?.[catalogTheme]?.locked){catalogTheme="br";ls.set("catalogTheme",catalogTheme);}const ffcmChoice=document.querySelector('[data-champ="ffcm"]');ffcmChoice.disabled=d.themes?.ffcm?.locked!==false;if(!ffcmChoice.disabled)ffcmChoice.querySelector("small").textContent="Clash Squad · 4v4";chrome();render()});
 socket.on("state",s=>{
   clearTimeout(resumeTimer);resumeAttempts=0;
@@ -1274,9 +1282,21 @@ socket.on("state",s=>{
     s.ch.hist = previous.ch.hist;
     delete s.ch.histSame;
   }
+  if (s.ch?.histNew) {
+    const [length, rounds] = s.ch.histNew;
+    const prior = previous?.code === s.code ? previous.ch?.hist : null;
+    if (!Array.isArray(prior) || prior.length !== length) { socket.emit("needFull"); return; }
+    s.ch.hist = rounds.concat(prior);
+    delete s.ch.histNew;
+  }
   // o servidor não repete o que já mandou: reaproveita a cópia anterior (se não tiver, pede tudo de novo)
   if(s.ch?.last?.same){if(previous?.ch&&previous.code===s.code&&previous.ch.last)s.ch.last=previous.ch.last;else{socket.emit("needFull");return}}
   if(s.ch?.liveSame){const pl=previous?.code===s.code?previous?.ch?.live:null;if(!pl||s.ch.liveSame.some(k=>!(k in pl))){socket.emit("needFull");return}for(const k of s.ch.liveSame)s.ch.live[k]=pl[k];delete s.ch.liveSame}
+  if (s.ch?.liveTails) {
+    const prior = previous?.code === s.code ? previous.ch?.live : null;
+    if (prior?.n !== s.ch.live.n || !restoreLiveTails(s.ch.live, prior, s.ch.liveTails)) { socket.emit("needFull"); return; }
+    delete s.ch.liveTails;
+  }
   if(s.ch?.live)s.ch.live.start=Date.now()-s.ch.live.elapsed;
   if(s.squadEnd)s.squadClockDeadline=performance.now()+(s.squadLeft??Math.max(0,s.squadEnd-Date.now()));
   if(Number.isFinite(s.lotLeft))s.lotClockDeadline=performance.now()+s.lotLeft;
@@ -1303,7 +1323,11 @@ socket.on("squadStrengths",list=>{
   if(typeof patchSquadStrengths==="function")patchSquadStrengths();
 });
 socket.on("livePatch",p=>{
-  if(S?.st==="champ"&&S.ch?.live&&S.ch.live.n===p.n){Object.assign(S.ch.live,p);}
+  const live = S?.st === "champ" ? S.ch?.live : null;
+  if (!live || live.n !== p.n) return;
+  const { liveTails, ...patch } = p;
+  if (liveTails && !restoreLiveTails(patch, live, liveTails)) { socket.emit("needFull"); return; }
+  Object.assign(live, patch);
 });
 socket.on("bidUpdate",u=>{
   if(Array.isArray(u)){

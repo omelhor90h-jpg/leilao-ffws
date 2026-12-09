@@ -351,6 +351,33 @@ function omitUnchangedChampFields(ch, previous) {
   if (same.length) ch.fieldsSame = same;
   return fields;
 }
+const livePrefixes = new WeakMap();
+function sharedLivePrefix(before, after) {
+  if (!Array.isArray(before) || !Array.isArray(after) || before.length < 12 || after.length < 12) return 0;
+  let matches = livePrefixes.get(before);
+  if (!matches) { matches = new WeakMap(); livePrefixes.set(before, matches); }
+  if (matches.has(after)) return matches.get(after);
+  let length = 0;
+  while (length < before.length && length < after.length &&
+    (before[length] === after[length] || JSON.stringify(before[length]) === JSON.stringify(after[length]))) length++;
+  matches.set(after, length);
+  return length;
+}
+function compactLiveFields(payload, raw, sent, useTails) {
+  if (sent.liveRef !== raw || !sent.live) { sent.liveRef = raw; sent.live = {}; }
+  const same = [], tails = {};
+  for (const [key, value] of Object.entries(payload)) {
+    if (!value || typeof value !== "object") continue;
+    const before = sent.live[key];
+    sent.live[key] = value;
+    if (before === value) { same.push(key); delete payload[key]; continue; }
+    const prefix = useTails ? sharedLivePrefix(before, value) : 0;
+    if (prefix < 6) continue;
+    tails[key] = [before.length, prefix, value.slice(prefix)];
+    delete payload[key];
+  }
+  return { same, tails };
+}
 function emitState(socket, r, m) {
   const o = view(r, m), ch = o.ch, sent = socket.data.sent ||= {};
   if (sent.room !== r.code) { sent.room = r.code; sent.last = undefined; sent.live = null; sent.liveRef = null; sent.liveN = null; sent.hist = undefined; sent.histFirst = undefined; sent.histLength = undefined; sent.champFields = undefined; }
@@ -371,17 +398,22 @@ function emitState(socket, r, m) {
     if (socket.handshake.auth?.historyDelta === true && Array.isArray(ch.hist)) {
       const history = ch.hist;
       const same = sent.hist === history && sent.histFirst === history[0] && sent.histLength === history.length;
+      const appended = sent.hist === history && sent.histLength > 0 && history.length > sent.histLength &&
+        history[history.length - sent.histLength] === sent.histFirst;
+      if (same && history.length) { delete ch.hist; ch.histSame = true; }
+      else if (appended && socket.handshake.auth?.historyAppend === true) {
+        ch.histNew = [sent.histLength, history.slice(0, history.length - sent.histLength)];
+        delete ch.hist;
+      }
       sent.hist = history;
       sent.histFirst = history[0];
       sent.histLength = history.length;
-      if (same && history.length) { delete ch.hist; ch.histSame = true; }
     }
     if (ch.last && ch.last === sent.last) ch.last = { same: 1 }; else sent.last = ch.last;
     if (ch.live) {
-      const raw = r.ch.live, same = [];
-      if (sent.liveRef !== raw || !sent.live) { sent.liveRef = raw; sent.live = {}; }
-      for (const k in raw) { const v = raw[k]; if (v && typeof v === "object") { if (sent.live[k] === v) { same.push(k); delete ch.live[k]; } else sent.live[k] = v; } }
+      const { same, tails } = compactLiveFields(ch.live, r.ch.live, sent, socket.handshake.auth?.liveTails === true);
       if (same.length) ch.liveSame = same;
+      if (Object.keys(tails).length) ch.liveTails = tails;
     } else { sent.liveRef = null; sent.live = null; }
   } else { sent.champFields = undefined; }
   socket.emit("state", o);
@@ -433,7 +465,18 @@ const emitLivePatch = (r, exceptM) => {
   for (const m of r.members) {
     if (m === exceptM) continue;
     const socket = io.sockets.sockets.get(m.sid);
-    if (socket) socket.emit("livePatch", patch);
+    if (!socket) continue;
+    const sent = socket.data.sent;
+    if (sent?.liveRef !== l) { socket.emit("livePatch", patch); continue; }
+    if (socket.handshake.auth?.liveTails !== true) {
+      for (const [key, value] of Object.entries(patch)) if (value && typeof value === "object") sent.live[key] = value;
+      socket.emit("livePatch", patch);
+      continue;
+    }
+    const delta = { ...patch };
+    const { tails } = compactLiveFields(delta, l, sent, true);
+    if (Object.keys(tails).length) delta.liveTails = tails;
+    socket.emit("livePatch", delta);
   }
 };
 function pushBid(r, entry) {
@@ -2308,8 +2351,11 @@ function queda(r, c, want = {}) {
 }
 function champion(r) { const c = r.ch; if (c.mode == "br") return c.win ?? brRank(c)[0]; const l = c.S[c.S.length - 1].gs; return c.fmt == "liga" ? rank(c, c.gr[0])[0] : c.W[l[l.length - 1].id]; }
 function roundHighlights(events) {
-  return events.filter((event, index) => event.t !== "move") .filter((event, index, events) => event.t !== "k" ||
+  return events.filter(event => event.t !== "move").filter((event, index, events) => event.t !== "k" ||
     (events[index + 1]?.t === "out" && events[index + 1].place === 2));
+}
+function roundSummary({ n, day, winner, stats, ev }, highlights = false) {
+  return { n, day, winner, stats, ev: highlights ? roundHighlights(ev) : ev.filter(event => event.t !== "move") };
 }
 function awardNextAuctionBonus(r) {
   const c = r.ch;
@@ -2651,8 +2697,8 @@ function armLive(r) {
   const c = r.ch, x = c.liveCtx, s = c.S[x.si], br = x.br, priorKills = new Map(x.priorKills);
   const finish = () => {
     if (!rooms[r.code] || r.ch != c) return;
-    if (c.last) c.hist.unshift({ ...c.last, ev: br ? roundHighlights(c.last.ev) : c.last.ev });
-    c.live=null; c.liveCtx=null; c.liveT=null; c.liveMvp=null; c.liveAct = null; c.last = { n: s.n, day: s.day, ...x.result };
+    if (c.last) c.hist.unshift(roundSummary(c.last, br));
+    c.live=null; c.liveCtx=null; c.liveT=null; c.liveMvp=null; c.liveAct = null; c.last = roundSummary({ n: s.n, day: s.day, ...x.result });
     c.si++; c.busy = 0;
     if (c.si >= c.S.length) awardNextAuctionBonus(r);
     try { recordResults(r,priorKills,x.result,br?[]:x.cs); } catch(error){console.error("Falha ao salvar ranking",error.message)}
@@ -3379,6 +3425,8 @@ function rearmRoom(r) {
   if (r.st === "sobras" && r.poll) r.poll.timer = setTimeout(() => updatePoll(r, true), Math.max(0, r.poll.end - now));
   if (r.st === "squad") { r.squadEnd ||= now + SQUAD_MS; armSquad(r); }
   const c = r.st === "champ" && r.ch; if (!c) return;
+  if (c.last) c.last = roundSummary(c.last);
+  if (c.hist?.length) c.hist = c.hist.map(round => roundSummary(round));
   if (c.live && c.liveCtx) armLive(r); else if (c.live) { c.live = null; c.busy = 0; }
   if (c.pick) c.pickTimer = setTimeout(() => endPick(r, c), Math.max(0, c.pick.until - now));
   if (c.draft) c.draftIv = setInterval(() => draftTick(r, c), 400);
