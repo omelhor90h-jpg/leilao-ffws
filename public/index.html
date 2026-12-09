@@ -1209,7 +1209,7 @@ const nz=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCas
 const hue=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))%360,7);
 
 
-const socket=io({auth:{bidUpdates:true,historyDelta:true,champFieldsDelta:true},reconnectionAttempts:12,reconnectionDelayMax:30000});let S=null,DT={themes:{},teams:{},photos:{}},ROOMS=[],sel=-1,showTbl=false,t0=0,lastBid=null,lastIdx=0,seenSale=0,trd={i:0,to:null,j:0},cf={md:"4v4",fm:"liga",q:6,days:1},uname=ls.get("ffwsTechnicianNick",""),openChk=false,champTab="tabela";
+const socket=io({auth:{bidUpdates:true,compactBids:true,lotUpdates:true,teamsDelta:true,historyDelta:true,champFieldsDelta:true},reconnectionAttempts:12,reconnectionDelayMax:30000});let S=null,DT={themes:{},teams:{},photos:{}},ROOMS=[],sel=-1,showTbl=false,t0=0,lastBid=null,lastIdx=0,seenSale=0,trd={i:0,to:null,j:0},cf={md:"4v4",fm:"liga",q:6,days:1},uname=ls.get("ffwsTechnicianNick",""),openChk=false,champTab="tabela";
 let homeTheme="inicio", catalogTheme=ls.get("catalogTheme","br"), catalogTerm="", catalogRole="";
 let guideOpen=false, guideSection="";
 const guideTopics=[["guideFormats","Formatos"],["catalogBox","Cartas disponíveis"],["guidePlay","Como jogar"],["guideRewards","OVR e dinheiro"],["guideMap","Mapa da queda (BR)"]];
@@ -1257,6 +1257,12 @@ fetch("/api/data").then(r=>r.json()).then(d=>{DT=d;if(DT.themes?.[catalogTheme]?
 socket.on("state",s=>{
   clearTimeout(resumeTimer);resumeAttempts=0;
   const previous=S;
+  if(s.teamsDelta){
+    if(previous?.code!==s.code||previous.st!==s.st||!previous.teams){socket.emit("needFull");return;}
+    s.teams=previous.teams.slice();
+    for(const team of s.teamsDelta)s.teams[team.id]=team;
+    delete s.teamsDelta;
+  }
   if (s.ch?.fieldsSame) {
     const prior = previous?.code === s.code ? previous.ch : null;
     if (!prior || s.ch.fieldsSame.some(key => !Object.hasOwn(prior, key))) { socket.emit("needFull"); return; }
@@ -1272,6 +1278,7 @@ socket.on("state",s=>{
   if(s.ch?.last?.same){if(previous?.ch&&previous.code===s.code&&previous.ch.last)s.ch.last=previous.ch.last;else{socket.emit("needFull");return}}
   if(s.ch?.liveSame){const pl=previous?.code===s.code?previous?.ch?.live:null;if(!pl||s.ch.liveSame.some(k=>!(k in pl))){socket.emit("needFull");return}for(const k of s.ch.liveSame)s.ch.live[k]=pl[k];delete s.ch.liveSame}
   if(s.ch?.live)s.ch.live.start=Date.now()-s.ch.live.elapsed;
+  if(s.squadEnd)s.squadClockDeadline=performance.now()+(s.squadLeft??Math.max(0,s.squadEnd-Date.now()));
   S=s;
   showAuctionSales(previous, s);
   if((!previous||s.st==="lobby")&&s.cfg.mode){cf.md=s.cfg.mode;cf.fm=s.cfg.fmt;}
@@ -1282,7 +1289,7 @@ socket.on("state",s=>{
     if(s.st==="champ" && !showTbl && previous.ch?.si===s.ch?.si && !!previous.ch?.live===!!s.ch?.live && !!previous.ch?.busy===!!s.ch?.busy && (previous.ch?.champ!=null)===(s.ch?.champ!=null) && !!previous.ch?.draft===!!s.ch?.draft){
       if(typeof patchChamp==="function"&&patchChamp())return;
     }
-    if(s.st==="squad" && previous.postMode===s.postMode && !s.spectator && !previous.spectator){
+    if(s.st==="squad" && previous.code===s.code && previous.postMode===s.postMode && previous.host===s.host && !s.spectator && !previous.spectator){
       if(typeof patchSquad==="function"&&patchSquad())return;
     }
   }
@@ -1298,9 +1305,28 @@ socket.on("livePatch",p=>{
   if(S?.st==="champ"&&S.ch?.live&&S.ch.live.n===p.n){Object.assign(S.ch.live,p);}
 });
 socket.on("bidUpdate",u=>{
+  if(Array.isArray(u)){
+    const [code,idx,sob,bid,by,left,pass,hasEntry]=u;
+    const it=S?.cur?.it,team=S?.teams?.[by];
+    const entry=hasEntry&&it&&team?{ name:team.name,amount:bid,card:it.n,fictional:!!it.fictional }:null;
+    u={code,idx,sob,bid,by,left,pass,entry};
+  }
   if(S?.st!=="auction" || !S.cur || u.code!==S.code || u.idx!==S.idx || u.sob!==!!S.sob)return;
   if(u.entry)S.cur.bids=[...(S.cur.bids||[]),u.entry].slice(-50);
   Object.assign(S.cur,{bid:u.bid,by:u.by,pass:u.pass,left:u.left});
+  if(Object.keys(DT.themes).length)auc();
+});
+socket.on("lotUpdate",([code,round,prices,limits,passed,bidLot])=>{
+  if(S?.st!=="auction"||S.code!==code||S.sobRound!==round||S.lots?.length!==prices.length)return;
+  S.lots.forEach((lot,i)=>{
+    [lot.bid,lot.by]=prices[i];
+    lot.room=limits?.[i]??0;
+    lot.pass=passed?.[i]?[S.me]:[];
+  });
+  if(bidLot!==null){
+    const lot=S.lots[bidLot],team=S.teams[lot.by],it=lot.it;
+    S.bids=[...(S.bids||[]),{name:team.name,amount:lot.bid,card:it.n,fictional:!!it.fictional}].slice(-50);
+  }
   if(Object.keys(DT.themes).length)auc();
 });
 socket.on("rooms",r=>{ROOMS=r;const o=$("#or");if(o)o.innerHTML=orHTML()});
@@ -2259,23 +2285,47 @@ function patchSquad(){
  stBox.innerHTML=squadStrengthsHTML(s);
  const offBox=$("#squadOffers");
  if(offBox){offBox.innerHTML=squadOffersHTML(s,me);$$("[data-o]").forEach(b=>b.onclick=()=>socket.emit("tradeans",{id:+b.dataset.o,ok:!!b.dataset.ok}));}
+ updateSquadClock();
  return true;
+}
+const squadClockLabels = {
+  pt: ["Tempo para organizar o elenco", "Começar agora"],
+  en: ["Time to organize your roster", "Start now"],
+  es: ["Tiempo para organizar el plantel", "Empezar ahora"]
+};
+let squadClockTimer;
+function squadClockHTML(s){
+  if(!s.squadEnd)return "";
+  const [label,start]=squadClockLabels[lang];
+  return `<div class="panel" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px"><b>${label}</b><strong id="squadClock" role="timer" aria-label="${label}" style="font-size:24px;font-variant-numeric:tabular-nums"></strong>${s.host&&!s.spectator?`<button class="go" id="gc">${start}</button>`:""}</div>`;
+}
+function updateSquadClock(){
+  clearTimeout(squadClockTimer);
+  if(S?.st!=="squad"||!S.squadEnd)return;
+  const clock=$("#squadClock");
+  if(!clock)return;
+  const left=Math.max(0,S.squadClockDeadline-performance.now());
+  const seconds=Math.ceil(left/1000);
+  const time=String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0");
+  if(clock.textContent!==time)clock.textContent=time;
+  if(seconds>0)squadClockTimer=setTimeout(updateSquadClock,left-(seconds-1)*1000);
 }
 function squad(){
 if(S.spectator){
-  $("#v").innerHTML='<div class="sq-grid">'+S.teams.map(sqTeam).join("")+'</div>';
+  $("#v").innerHTML=squadClockHTML(S)+'<div class="sq-grid">'+S.teams.map(sqTeam).join("")+'</div>';
+  updateSquadClock();
   return;
 }
-const s=S,me=s.teams[s.me],N=s.teams.length,others=s.teams.filter(x=>x.id!=s.me);
+const s=S,me=s.teams[s.me],others=s.teams.filter(x=>x.id!=s.me);
 if(trd.to==null||!others.some(x=>x.id==trd.to))trd.to=others[0]&&others[0].id;const tt=s.teams[trd.to],kind=typeof trd.i==="number"?"p":trd.i;
-$("#v").innerHTML=`<div class="post-layout">${s.postResult?`<p class="panel small" role="status">${ui(postResults[s.postResult])}</p>`:""}<div class="post-grid"><section class="panel roster-card" id="squadMyTeam"><h2>${tr("strength",me.name,me.s==null?"?":me.s)}</h2><p class="small">${tr("swap_hint")} ${tr("bonus_hint")}</p>${mine(me,true)}</section><div class="post-layout">
+$("#v").innerHTML=`<div class="post-layout">${squadClockHTML(s)}${s.postResult?`<p class="panel small" role="status">${ui(postResults[s.postResult])}</p>`:""}<div class="post-grid"><section class="panel roster-card" id="squadMyTeam"><h2>${tr("strength",me.name,me.s==null?"?":me.s)}</h2><p class="small">${tr("swap_hint")} ${tr("bonus_hint")}</p>${mine(me,true)}</section><div class="post-layout">
 ${s.postMode==="trade"?`<section class="panel trade-card"><h2>${tr("trades")}</h2>${others.length?`<div class="trade-fields"><label>${ui("Sua carta")}<select id="t1">${tradeOptions(me,trd.i)}</select></label><label>${tr("other_team")}<select id="t2">${others.map(x=>`<option value="${x.id}" ${x.id==trd.to?"selected":""}>${x.name}</option>`).join("")}</select></label><label>${ui("Carta da outra equipe")}<select id="t3">${tradeOptions(tt,kind==="p"?trd.j:kind,kind)}</select></label>${tradePreview(me,tt,kind==="p"?me.p[trd.i]:me[kind],kind==="p"?tt.p[trd.j]:tt[kind])}<button class="go" id="tp">${tr("propose")}</button></div>`:""}
 <div id="squadOffers">${squadOffersHTML(s,me)}</div></section>`:""}
 <section class="panel roster-card"><div id="squadStrengths">${squadStrengthsHTML(s)}</div>
-<p><b>${fmtSummary(s.cfg)}</b> <button type="button" data-format-info="noFmt">${ui("Saiba mais")}</button></p><p class="small">${ui("O formato foi escolhido no lobby.")}</p>${s.host?`<button class="go" id="gc" ${N<2?"disabled":""}>${tr("start_c")}</button>`:`<p class="small">${tr("wait_fmt")}</p>`}</section></div></div></div>`;
-bindSwap();const re=()=>render();$("#t1")&&($("#t1").onchange=e=>{const slot=e.target.value;trd.i=slot==="c"||slot==="a"?slot:Number(slot);trd.j=0;re();$("#t1").focus()});$("#t3")&&($("#t3").onchange=e=>{trd.j=kind==="p"?+e.target.value:0;re();$("#t3").focus()});$("#t2")&&($("#t2").onchange=e=>{trd.to=+e.target.value;trd.j=0;re();$("#t2").focus()});$("#tp")&&($("#tp").onclick=()=>socket.emit("trade",{i:trd.i,to:trd.to,j:kind==="p"?trd.j:kind}));
+<p><b>${fmtSummary(s.cfg)}</b> <button type="button" data-format-info="noFmt">${ui("Saiba mais")}</button></p><p class="small">${ui("O formato foi escolhido no lobby.")}</p></section></div></div></div>`;
+updateSquadClock();bindSwap();const re=()=>render();$("#t1")&&($("#t1").onchange=e=>{const slot=e.target.value;trd.i=slot==="c"||slot==="a"?slot:Number(slot);trd.j=0;re();$("#t1").focus()});$("#t3")&&($("#t3").onchange=e=>{trd.j=kind==="p"?+e.target.value:0;re();$("#t3").focus()});$("#t2")&&($("#t2").onchange=e=>{trd.to=+e.target.value;trd.j=0;re();$("#t2").focus()});$("#tp")&&($("#tp").onclick=()=>socket.emit("trade",{i:trd.i,to:trd.to,j:kind==="p"?trd.j:kind}));
 $$("[data-o]").forEach(b=>b.onclick=()=>socket.emit("tradeans",{id:+b.dataset.o,ok:!!b.dataset.ok}));
-if(s.host)$("#gc").onclick=()=>socket.emit("champ",{})}
+if($("#gc"))$("#gc").onclick=()=>socket.emit("champ")}
 // ---------- campeonato ----------
 let celebrated=false;
 function celebrateChampion(podium){

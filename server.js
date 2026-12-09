@@ -25,14 +25,18 @@ app.use((req, res, next) => {
   next();
 });
 const { publicText, responseBody } = require("./http-transfer");
+const { imagensLeves } = require("./imagens-leves");
+function assetCacheControl(file) {
+  if (/\.(woff2?|ttf)$/i.test(file)) return "public, max-age=31536000, immutable";
+  if (/photos\//i.test(file)) return "public, max-age=86400";
+  if (/\.(png|webp|jpe?g)$/i.test(file)) return "public, max-age=2592000";
+  if (/\.(js|html|css)$/i.test(file)) return "no-cache";
+}
+app.use(imagensLeves(PUB, assetCacheControl));
 app.use(publicText(PUB));
 app.use(express.static(PUB, {setHeaders(res, file) {
-  const f = file.replace(/\\/g, "/");
-  if (/\.(woff2?|ttf)$/i.test(f)) res.setHeader("Cache-Control", "public, max-age=31536000, immutable"); // fontes nunca mudam
-  else if (/photos\//i.test(f)) res.setHeader("Cache-Control", "public, max-age=86400"); // fotos de jogadores podem trocar: revalida em 1 dia
-  else if (/\.(png|webp|jpe?g)$/i.test(f)) res.setHeader("Cache-Control", "public, max-age=2592000"); // mapas, logos e ícones mudam raramente: 30 dias (menos egress para quem volta)
-  // Código sempre confere com o servidor: depois de um deploy ninguém fica preso na versão antiga.
-  else if (/\.(js|html|css)$/i.test(f)) res.setHeader("Cache-Control", "no-cache");
+  const cacheControl = assetCacheControl(path.relative(PUB, file).replace(/\\/g, "/"));
+  if (cacheControl) res.setHeader("Cache-Control", cacheControl);
 }}));
 const nz = s => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().replace(/[^A-Z0-9]/g, "");
 let catalogJson;
@@ -51,10 +55,11 @@ app.get("/api/data", (q, r) => { // fotos: public/photos/<tema>/{jogadores,coach
   responseBody(q, r, catalogJson);
 });
 
-const SOB_ROUNDS = 5, SOB_PER_ROUND = 4;
+const SOB_ROUNDS = 5, SOB_PER_ROUND = 4, SQUAD_MS = 90_000;
 const MAPS = ["Bermuda", "Kalahari", "Nexterra", "Solara"], rooms = Object.create(null), MAXT = 12;
 const storeDir = process.env.FFWS_DATA_DIR || path.join(__dirname, "var");
 const storeFile = path.join(storeDir, "site.json");
+const publicRankingCache = new Map();
 const { profileKey, rememberBest, profileStats } = require("./profile-stats");
 let site = { notice: null, overrides: {}, feedback: [], poll: null };
 if (fs.existsSync(storeFile)) site = { ...site, ...JSON.parse(fs.readFileSync(storeFile, "utf8")) };
@@ -69,6 +74,7 @@ function saveSite(next) {
   fs.writeFileSync(storeFile + ".tmp", JSON.stringify(next), { mode: 0o600 });
   fs.renameSync(storeFile + ".tmp", storeFile);
   site = next;
+  publicRankingCache.clear();
 }
 // "jogador mais escolhido": conta cada vez que um jogador real é arrematado num leilão. Salva com atraso (junta várias vendas num só write).
 let pickDirty = false, pickTimer = null;
@@ -308,8 +314,11 @@ function view(r, m) {
     o.poolCount = (r.pool || []).length;
     o.poll = { ...pollTally(r), end: r.poll.end, mine: r.poll.votes.get(m.token) };
   }
-  if (r.st == "squad") { o.postMode = r.postMode; o.postResult = r.postResult; }
   if (r.st == "squad") {
+    o.postMode = r.postMode;
+    o.postResult = r.postResult;
+    o.squadEnd = r.squadEnd || null;
+    o.squadLeft = r.squadEnd ? Math.max(0, r.squadEnd - Date.now()) : null;
     const find = (id, cardId) => {
       const t = r.teams[id], item = tradeCard(t, tradeSlot(t, cardId));
       return item?.k === "p" ? hp(t, item) : hs(t, item);
@@ -343,6 +352,18 @@ function omitUnchangedChampFields(ch, previous) {
 function emitState(socket, r, m) {
   const o = view(r, m), ch = o.ch, sent = socket.data.sent ||= {};
   if (sent.room !== r.code) { sent.room = r.code; sent.last = undefined; sent.live = null; sent.liveRef = null; sent.liveN = null; sent.hist = undefined; sent.histFirst = undefined; sent.histLength = undefined; sent.champFields = undefined; }
+  const deltaTeams = (o.st === "auction" || o.st === "champ") && socket.handshake.auth?.teamsDelta === true;
+  const serializedTeams = deltaTeams ? o.teams.map(team => JSON.stringify(team)) : null;
+  if (deltaTeams && sent.teamsRoom === r.code && sent.teamsStage === o.st && sent.teams?.length === o.teams.length) {
+    const changed = o.teams.filter((_, i) => serializedTeams[i] !== sent.teams[i]);
+    if (changed.length < o.teams.length) {
+      o.teamsDelta = changed;
+      delete o.teams;
+    }
+  }
+  sent.teamsRoom = r.code;
+  sent.teamsStage = o.st;
+  sent.teams = serializedTeams;
   if (ch) {
     if (socket.handshake.auth?.champFieldsDelta === true) sent.champFields = omitUnchangedChampFields(ch, sent.champFields);
     if (socket.handshake.auth?.historyDelta === true && Array.isArray(ch.hist)) {
@@ -415,11 +436,14 @@ const emitLivePatch = (r, exceptM) => {
 };
 function pushBid(r, entry) {
   const c = r.cur;
-  const update = { code:r.code, idx:r.idx, sob:!!r.sob, entry, bid:c.bid, by:c.by?.id ?? null, pass:[...c.pass], left:Math.max(0,c.end-Date.now()) };
+  const by = c.by?.id ?? null, pass = [...c.pass], left = Math.max(0, c.end - Date.now());
+  const compact = [r.code, r.idx, !!r.sob, c.bid, by, left, pass, !!entry];
+  const update = { code:r.code, idx:r.idx, sob:!!r.sob, entry, bid:c.bid, by, pass, left };
   for (const m of r.members) {
     const socket = io.sockets.sockets.get(m.sid);
     if (!socket) continue;
-    if (socket.handshake.auth?.bidUpdates === true) socket.emit("bidUpdate",update);
+    if (socket.handshake.auth?.compactBids === true) socket.emit("bidUpdate", compact);
+    else if (socket.handshake.auth?.bidUpdates === true) socket.emit("bidUpdate",update);
     else emitState(socket, r, m);
   }
 }
@@ -504,10 +528,26 @@ function updatePoll(r, expired = false) {
   if (!queue.length) return finishRoster(r, r.teams.every(t => filled(t) === 7) ? "full" : "cards");
   return runAuction(r);
 }
+function startSquadChamp(r, socket) {
+  if (r.st !== "squad") return;
+  const N = r.teams.length, { mode, fmt } = r.cfg;
+  const q = r.cfg.q || 6, D = mode === "br" && fmt === "cr" ? 1 : r.cfg.days || 1;
+  if (r.teams.some(t => t.p.filter(p => !p.fictional).length < 4)) { socket?.emit("err", "roster"); return; }
+  if (!FMTS[mode]?.includes(fmt) || N < (fmt === "misto" ? 4 : 2)) { socket?.emit("err", "format"); return; }
+  r.ch = mode === "br" ? mkBR(r, fmt, q, D, r.cfg.fin, r.cfg.cls) : mkChamp(r, fmt, Math.min(10, D));
+  clearTimeout(r.to); r.to = null; r.squadEnd = null;
+  r.st = "champ"; push(r);
+}
+function armSquad(r) {
+  clearTimeout(r.to);
+  r.to = setTimeout(() => { if (rooms[r.code] === r && r.st === "squad") startSquadChamp(r); }, Math.max(0, r.squadEnd - Date.now()));
+}
 function finishRoster(r, result) {
   r.postResult = result;
   fill(r);
   r.st = "squad";
+  r.squadEnd = Date.now() + SQUAD_MS;
+  armSquad(r);
   push(r);
 }
 function bid(r, t, a) { const c = r.cur; c.bid = a; c.by = t; c.end = Math.max(c.end, Date.now() + 4000);
@@ -537,11 +577,24 @@ function lotRoom(r, t, l) {
   if (other.filter(x => x.it.k === kind).length >= free + swap) return 0;
   return Math.max(0, t.budget - other.reduce((sum, x) => sum + x.bid, 0));
 }
+function pushLots(r, bidLot, passedBy) {
+  const prices = r.lots.map(lot => [lot.bid, lot.by?.id ?? null]);
+  for (const member of r.members) {
+    const socket = io.sockets.sockets.get(member.sid);
+    if (!socket) continue;
+    if (socket.handshake.auth?.lotUpdates !== true) { emitState(socket, r, member); continue; }
+    if (passedBy && passedBy.id !== member.tid) continue;
+    const team = r.teams[member.tid];
+    const limits = team ? r.lots.map(lot => lotRoom(r, team, lot)) : null;
+    const passed = team ? r.lots.map(lot => lot.pass.has(team.id) ? 1 : 0) : null;
+    socket.emit("lotUpdate", [r.code, r.round, prices, limits, passed, bidLot?.i ?? null]);
+  }
+}
 function lotBid(r, t, l, a) {
   l.bid = a; l.by = t;
   (r.bidFeed ||= []).push({ name: t.name, amount: a, card: l.it.n, fictional: !!l.it.fictional });
   if (r.bidFeed.length > 50) r.bidFeed.shift();
-  push(r);
+  pushLots(r, l);
 }
 function tickLots(r) {
   if (Math.random() < .25) { // bots: escolhem um lote e cobrem, ou passam
@@ -2335,7 +2388,16 @@ app.get("/api/futury",(req,res)=>{
 });
 // Só jogadores que ainda estão nos elencos (quem saiu dos dados some do ranking, mas o histórico fica salvo)
 const inRoster=p=>DATA[p.theme]?.players.some(x=>x.n===p.name&&x.team===p.club);
-app.get("/api/player-ranking",(req,res)=>res.set("Cache-Control","no-store").json(Object.values(site.playerRanking||{}).filter(inRoster)));
+function publicRanking(req, res, build) {
+  let cached = publicRankingCache.get(req.path);
+  if (!cached) {
+    cached = { body: Buffer.from(JSON.stringify(build())) };
+    publicRankingCache.set(req.path, cached);
+  }
+  res.type("json").set("Cache-Control", "public, no-cache");
+  return responseBody(req, res, cached);
+}
+app.get("/api/player-ranking",(req,res)=>publicRanking(req,res,()=>Object.values(site.playerRanking||{}).filter(inRoster)));
 // Selo FUTURY no ranking segue a conta (pelo nick), não só quem estava logado quando a partida acabou.
 const ftNickBadge=name=>{const k=String(name||"").normalize("NFC").toLowerCase(),all={...Object.fromEntries(futuryMembers.map(m=>[m.nick.normalize("NFC").toLowerCase(),m])),...(site.futuryAccounts||{})},a=all[k]||Object.values(all).find(x=>x.display&&x.display.normalize("NFC").toLowerCase()===k);return !!a&&!a.custom&&a.badge!==false}; // selo FT só de quem tem (pedroW não: ele usa os selos de CEO e dos times)
 // Selos da conta no ranking (CEO, função especial, times), iguais aos da sala; procura a conta pelo nick
@@ -2347,7 +2409,7 @@ app.get("/api/records",(req,res)=>{const top=(rows,k)=>rows.filter(p=>p[k]>0).so
   res.set("Cache-Control","no-store").json({...(site.records||{}),coachTitles:one(top(co,"titles"),"titles"),coachKills:one(top(co,"kills"),"kills"),coachBooyahs:one(top(co,"booyahs"),"booyahs"),playerTotal:one(top(pl,"kills"),"kills"),mostPicked:one(top(pk,"picks"),"picks"),
     modes:Object.fromEntries(["br","4v4"].map(mk=>{const co2=co.map(p=>({...p,...(p.byMode?.[mk]||{kills:0,booyahs:0,titles:0})})),pl2=pl.map(p=>({...p,...(p.byMode?.[mk]||{kills:0,booyahs:0,titles:0})}));
       return [mk,{topBid:site.records?.byMode?.[mk]?.topBid||null,coachTitles:one(top(co2,"titles"),"titles"),coachKills:one(top(co2,"kills"),"kills"),coachBooyahs:one(top(co2,"booyahs"),"booyahs"),playerTotal:one(top(pl2,"kills"),"kills")}]}))})});
-app.get("/api/coach-ranking",(req,res)=>res.set("Cache-Control","no-store").json(Object.values(site.coachRanking||{}).map(p=>({...p,futury:ftNickBadge(p.name),badges:rankBadges(p.name)}))));
+app.get("/api/coach-ranking",(req,res)=>publicRanking(req,res,()=>Object.values(site.coachRanking||{}).map(p=>({...p,futury:ftNickBadge(p.name),badges:rankBadges(p.name)}))));
 // perfil de uma pessoa: carta do elenco + carreira (abates/booyahs/títulos) + vezes escolhido + recordes que ela detém
 app.get("/api/person", (req, res) => {
   res.set("Cache-Control", "no-store");
@@ -2988,7 +3050,7 @@ io.on("connection", s => {
   });
   s.on("pass", payload => {
     const x = ctx(); if (!x) return; const { r, m } = x, c = r.cur, t = r.teams[m.tid];
-    if (r.lots && payload?.lot != null) { const l = r.lots[payload.lot]; if (l && t && payload.round === r.round && l.by != t && !l.pass.has(t.id)) { l.pass.add(t.id); push(r); } return; }
+    if (r.lots && payload?.lot != null) { const l = r.lots[payload.lot]; if (l && t && payload.round === r.round && l.by != t && !l.pass.has(t.id)) { l.pass.add(t.id); pushLots(r, null, t); } return; }
     if (r.st != "auction" || !c || !t || c.by == t || !mayBid(r, t, c.it) || (payload && !matchesCard(r, payload))) return;
     if (c.pass.has(t.id)) return;
     c.pass.add(t.id); pushBid(r);
@@ -3080,14 +3142,7 @@ io.on("connection", s => {
     pushTeams(r, [f.from, f.to]);
     if (swapped) emitSquadStrengths(r, null);
   });
-  s.on("champ", o => {
-    const r = host(); if (!r || r.st != "squad") return; const N = r.teams.length;
-    const { mode, fmt } = r.cfg, q = r.cfg.q || 6, D = mode == "br" && fmt == "cr" ? 1 : r.cfg.days || 1; // formato, dias e quedas vêm do lobby
-    const ok = FMTS[mode]?.includes(fmt) && N >= (fmt == "misto" ? 4 : 2);
-    if (r.teams.some(t => t.p.filter(player => !player.fictional).length < 4)) return s.emit("err", "roster");
-    if (!ok) return s.emit("err", "format");
-    r.ch = mode == "br" ? mkBR(r, fmt, q, D, r.cfg.fin, r.cfg.cls) : mkChamp(r, fmt, Math.min(10, D)); r.st = "champ"; push(r);
-  });
+  s.on("champ", () => { const r = host(); if (r) startSquadChamp(r, s); });
   s.on("play", () => { const r = host(); if (r && r.st == "champ") play(r); });
   s.on("speed", v => { const r = host(); if (r && setSpeed(r, v)) push(r); }); // anfitrião muda a velocidade do mapa
   s.on("draft", id => { // picks e bans: o técnico escolhe na vez do time dele
@@ -3194,6 +3249,7 @@ function rearmRoom(r) {
   for (const m of r.members) { const old = m.sid; m.grace = setTimeout(() => { if (m.sid === old && r.members.includes(m)) removeMember(r, m); }, 5 * 60 * 1000); }
   if (r.st === "auction") { r.iv = setInterval(() => tick(r), 100); if (!r.cur && !r.lots) r.to = setTimeout(() => next(r), 1000); }
   if (r.st === "sobras" && r.poll) r.poll.timer = setTimeout(() => updatePoll(r, true), Math.max(0, r.poll.end - now));
+  if (r.st === "squad") { r.squadEnd ||= now + SQUAD_MS; armSquad(r); }
   const c = r.st === "champ" && r.ch; if (!c) return;
   if (c.live && c.liveCtx) armLive(r); else if (c.live) { c.live = null; c.busy = 0; }
   if (c.pick) c.pickTimer = setTimeout(() => endPick(r, c), Math.max(0, c.pick.until - now));
