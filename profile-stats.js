@@ -2,6 +2,25 @@ const metrics = ["kills", "booyahs", "titles"];
 const modes = ["br", "4v4"];
 const nickname = value => String(value || "").normalize("NFC").toLowerCase();
 
+function careerModes(row) {
+  // Jogadores são armazenados por campeonato. O FFCM só aceita 4v4.
+  if (row.theme === "ffcm") {
+    return { "4v4": Object.fromEntries(metrics.map(key => [key, row[key] || 0])) };
+  }
+  const stored = row.byMode || {};
+  const ffcm = row.byTheme?.ffcm;
+  if (row.ffcmModeFixed || !ffcm || !metrics.some(key => ffcm[key] > 0)) return stored;
+
+  // As partidas antigas do FFCM foram registradas como Mapa aberto.
+  const br = { ...stored.br }, clashSquad = { ...stored["4v4"] };
+  for (const key of metrics) {
+    const missing = Math.max(0, (ffcm[key] || 0) - (clashSquad[key] || 0));
+    br[key] = Math.max(0, (br[key] || 0) - missing);
+    clashSquad[key] = (clashSquad[key] || 0) + missing;
+  }
+  return { ...stored, ...(stored.br ? { br } : {}), "4v4": clashSquad };
+}
+
 function profileKey(kind, name, theme, club) {
   return JSON.stringify(kind === "c" ? ["c", nickname(name)] : ["p", theme, club || "", name]);
 }
@@ -71,4 +90,4 @@ function profileStats(site, person, coachRows, playerRows, pickRows) {
   };
 }
 
-module.exports = { profileKey, rememberBest, profileStats };
+module.exports = { profileKey, rememberBest, profileStats, careerModes };

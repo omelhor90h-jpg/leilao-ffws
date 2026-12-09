@@ -60,7 +60,7 @@ const MAPS = ["Bermuda", "Kalahari", "Nexterra", "Solara"], rooms = Object.creat
 const storeDir = process.env.FFWS_DATA_DIR || path.join(__dirname, "var");
 const storeFile = path.join(storeDir, "site.json");
 const publicRankingCache = new Map();
-const { profileKey, rememberBest, profileStats } = require("./profile-stats");
+const { profileKey, rememberBest, profileStats, careerModes } = require("./profile-stats");
 let site = { notice: null, overrides: {}, feedback: [], poll: null };
 if (fs.existsSync(storeFile)) site = { ...site, ...JSON.parse(fs.readFileSync(storeFile, "utf8")) };
 site.feedback = (site.feedback || []).map(item => item.id ? item : { ...item, id: randomBytes(16).toString("hex") });
@@ -753,7 +753,7 @@ function teamPlayersView(r, c, tid) {
   });
 }
 function mkChamp(r, fmt, days = 1) {
-  const c = { fmt, mvp: new Map(), si: 0, W: {}, L: {}, hist: [], last: null, gr: [], T: {}, busy: 0 };
+  const c = { mode: "4v4", fmt, mvp: new Map(), si: 0, W: {}, L: {}, hist: [], last: null, gr: [], T: {}, busy: 0 };
   r.teams.forEach(t => c.T[t.id] = { p: 0, sw: 0, sl: 0, rw: 0, rl: 0, mw: 0, ml: 0 });
   const ids = sh(r.teams.map(t => t.id)), N = ids.length, S = []; let id = 0;
   const g = (a, b, bo, t) => ({ id: ++id, a, b, bo, t });
@@ -2328,17 +2328,18 @@ function awardNextAuctionBonus(r) {
 }
 function recordResults(r,prior,result,cs=[]){
   const c=r.ch,table={...(site.playerRanking||{})}, coaches={...(site.coachRanking||{})};
+  const mk = c.mode === "br" ? "br" : "4v4";
   const winner=c.si>=c.S.length?champion(r):null;
   const booyah=result.winner ?? result.stats?.find(row => row.rank === 1)?.id;
   for(const team of r.teams)for(const [index,p] of team.p.entries()){
     if(p.fictional)continue;
     const key=JSON.stringify([r.cfg.theme,p.team,p.n]),id=team.id+":"+p.id;
     const row={...(table[key]||{name:p.n,club:p.team,theme:r.cfg.theme,kills:0,booyahs:0,titles:0})};
-    const gainP=(c.mvp.get(id)?.kills||0)-(prior.get(id)||0),mk=c.mode==="4v4"?"4v4":"br",pm={...(row.byMode?.[mk]||{kills:0,booyahs:0,titles:0})};
+    const gainP=(c.mvp.get(id)?.kills||0)-(prior.get(id)||0), byMode=careerModes(row), pm={...(byMode[mk]||{kills:0,booyahs:0,titles:0})};
     row.kills+=gainP;pm.kills+=gainP;
     if(team.id===booyah&&index<4){row.booyahs++;pm.booyahs++}
     if(team.id===winner){row.titles++;pm.titles++}
-    row.byMode={...(row.byMode||{}),[mk]:pm};
+    row.byMode={...byMode,[mk]:pm};
     table[key]=row;
   }
   r.ovrProgress ||= Object.create(null);
@@ -2372,13 +2373,14 @@ function recordResults(r,prior,result,cs=[]){
     const name=member.name;
     const key=JSON.stringify([name.toLowerCase()]);
     const row={...(coaches[key]||{name,kills:0,booyahs:0,titles:0})};
+    const byMode=careerModes(row);
     if(memberBadge(member))row.futury=true;
     row.kills+=kills;row.booyahs+=Number(team.id===booyah);row.titles+=Number(team.id===winner);
     const theme=r.cfg.theme,part={...(row.byTheme?.[theme]||{kills:0,booyahs:0,titles:0})};
     part.kills+=kills;part.booyahs+=Number(team.id===booyah);part.titles+=Number(team.id===winner);
     row.byTheme={...(row.byTheme||{}),[theme]:part};
-    const mk=c.mode==="4v4"?"4v4":"br",pm={...(row.byMode?.[mk]||{kills:0,booyahs:0,titles:0})};pm.kills+=kills;pm.booyahs+=Number(team.id===booyah);pm.titles+=Number(team.id===winner);
-    row.byMode={...(row.byMode||{}),[mk]:pm};coaches[key]=row;
+    const pm={...(byMode[mk]||{kills:0,booyahs:0,titles:0})};pm.kills+=kills;pm.booyahs+=Number(team.id===booyah);pm.titles+=Number(team.id===winner);
+    row.byMode={...byMode,[mk]:pm};row.ffcmModeFixed=true;coaches[key]=row;
   }
   saveSite({...site,playerRanking:table,coachRanking:coaches,records:rec,profileBests});
 }
@@ -2398,19 +2400,20 @@ function publicRanking(req, res, build) {
   res.type("json").set("Cache-Control", "public, no-cache");
   return responseBody(req, res, cached);
 }
-app.get("/api/player-ranking",(req,res)=>publicRanking(req,res,()=>Object.values(site.playerRanking||{}).filter(inRoster)));
+const rankedByMode = ({ffcmModeFixed, ...row}) => ({ ...row, byMode: careerModes({ ...row, ffcmModeFixed }) });
+app.get("/api/player-ranking",(req,res)=>publicRanking(req,res,()=>Object.values(site.playerRanking||{}).filter(inRoster).map(rankedByMode)));
 // Selo FUTURY no ranking segue a conta (pelo nick), não só quem estava logado quando a partida acabou.
 const ftNickBadge=name=>{const k=String(name||"").normalize("NFC").toLowerCase(),all={...Object.fromEntries(futuryMembers.map(m=>[m.nick.normalize("NFC").toLowerCase(),m])),...(site.futuryAccounts||{})},a=all[k]||Object.values(all).find(x=>x.display&&x.display.normalize("NFC").toLowerCase()===k);return !!a&&!a.custom&&a.badge!==false}; // selo FT só de quem tem (pedroW não: ele usa os selos de CEO e dos times)
 // Selos da conta no ranking (CEO, função especial, times), iguais aos da sala; procura a conta pelo nick
 const ftAccountByNick=name=>{const k=String(name||"").normalize("NFC").toLowerCase(),all={...Object.fromEntries(futuryMembers.map(m=>[m.nick.normalize("NFC").toLowerCase(),m])),...(site.futuryAccounts||{})};return all[k]||Object.values(all).find(x=>x.display&&x.display.normalize("NFC").toLowerCase()===k)||null};
 const rankBadges=name=>{const a=ftAccountByNick(name);if(!a?.nick)return null;const {ownerRole,profileTeams,special}=futuryAuth.publicAccount(a);return ownerRole||special||profileTeams?.length?{ownerRole,profileTeams,special,futuryRole:a.role}:null};
 // recordes do site: os de queda/leilão ficam guardados; os de carreira saem dos rankings
-app.get("/api/records",(req,res)=>{const top=(rows,k)=>rows.filter(p=>p[k]>0).sort((a,b)=>b[k]-a[k])[0],co=Object.values(site.coachRanking||{}),pl=Object.values(site.playerRanking||{}).filter(inRoster),one=(p,k)=>p?{v:p[k],name:p.name,club:p.club,theme:p.theme}:null;
+app.get("/api/records",(req,res)=>{const top=(rows,k)=>rows.filter(p=>p[k]>0).sort((a,b)=>b[k]-a[k])[0],co=Object.values(site.coachRanking||{}).map(rankedByMode),pl=Object.values(site.playerRanking||{}).filter(inRoster).map(rankedByMode),one=(p,k)=>p?{v:p[k],name:p.name,club:p.club,theme:p.theme}:null;
   const pk=Object.values(site.playerPicks||{}).filter(inRoster);
   res.set("Cache-Control","no-store").json({...(site.records||{}),coachTitles:one(top(co,"titles"),"titles"),coachKills:one(top(co,"kills"),"kills"),coachBooyahs:one(top(co,"booyahs"),"booyahs"),playerTotal:one(top(pl,"kills"),"kills"),mostPicked:one(top(pk,"picks"),"picks"),
     modes:Object.fromEntries(["br","4v4"].map(mk=>{const co2=co.map(p=>({...p,...(p.byMode?.[mk]||{kills:0,booyahs:0,titles:0})})),pl2=pl.map(p=>({...p,...(p.byMode?.[mk]||{kills:0,booyahs:0,titles:0})}));
       return [mk,{topBid:site.records?.byMode?.[mk]?.topBid||null,coachTitles:one(top(co2,"titles"),"titles"),coachKills:one(top(co2,"kills"),"kills"),coachBooyahs:one(top(co2,"booyahs"),"booyahs"),playerTotal:one(top(pl2,"kills"),"kills")}]}))})});
-app.get("/api/coach-ranking",(req,res)=>publicRanking(req,res,()=>Object.values(site.coachRanking||{}).map(p=>({...p,futury:ftNickBadge(p.name),badges:rankBadges(p.name)}))));
+app.get("/api/coach-ranking",(req,res)=>publicRanking(req,res,()=>Object.values(site.coachRanking||{}).map(rankedByMode).map(p=>({...p,futury:ftNickBadge(p.name),badges:rankBadges(p.name)}))));
 // perfil de uma pessoa: carta do elenco + carreira (abates/booyahs/títulos) + vezes escolhido + recordes que ela detém
 app.get("/api/person", (req, res) => {
   res.set("Cache-Control", "no-store");
@@ -2441,7 +2444,7 @@ app.get("/api/person", (req, res) => {
     r:person?.r ?? null, photo:person?.photo || null, igl:!!person?.igl, fl:person?.fl || null,
     futury:ftNickBadge(display), badges:rankBadges(display),
     career:row ? {kills:row.kills || 0, booyahs:row.booyahs || 0, titles:row.titles || 0,
-      byMode:row.byMode || {}, byTheme:row.byTheme || {}} : null
+      byMode:careerModes(row), byTheme:row.byTheme || {}} : null
   };
   if (k === "p") {
     out.picks = picks.find(p => p.name === display && p.theme === out.theme && p.club === out.club)?.picks || 0;
