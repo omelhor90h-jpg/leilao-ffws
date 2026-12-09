@@ -1209,7 +1209,7 @@ const nz=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCas
 const hue=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))%360,7);
 
 
-const socket=io({auth:{bidUpdates:true,historyDelta:true},reconnectionAttempts:12,reconnectionDelayMax:30000});let S=null,DT={themes:{},teams:{},photos:{}},ROOMS=[],sel=-1,showTbl=false,t0=0,lastBid=null,lastIdx=0,seenSale=0,trd={i:0,to:null,j:0},cf={md:"4v4",fm:"liga",q:6,days:1},uname=ls.get("ffwsTechnicianNick",""),openChk=false,champTab="tabela";
+const socket=io({auth:{bidUpdates:true,historyDelta:true,champFieldsDelta:true},reconnectionAttempts:12,reconnectionDelayMax:30000});let S=null,DT={themes:{},teams:{},photos:{}},ROOMS=[],sel=-1,showTbl=false,t0=0,lastBid=null,lastIdx=0,seenSale=0,trd={i:0,to:null,j:0},cf={md:"4v4",fm:"liga",q:6,days:1},uname=ls.get("ffwsTechnicianNick",""),openChk=false,champTab="tabela";
 let homeTheme="inicio", catalogTheme=ls.get("catalogTheme","br"), catalogTerm="", catalogRole="";
 let guideOpen=false, guideSection="";
 const guideTopics=[["guideFormats","Formatos"],["catalogBox","Cartas disponíveis"],["guidePlay","Como jogar"],["guideRewards","OVR e dinheiro"],["guideMap","Mapa da queda (BR)"]];
@@ -1257,6 +1257,12 @@ fetch("/api/data").then(r=>r.json()).then(d=>{DT=d;if(DT.themes?.[catalogTheme]?
 socket.on("state",s=>{
   clearTimeout(resumeTimer);resumeAttempts=0;
   const previous=S;
+  if (s.ch?.fieldsSame) {
+    const prior = previous?.code === s.code ? previous.ch : null;
+    if (!prior || s.ch.fieldsSame.some(key => !Object.hasOwn(prior, key))) { socket.emit("needFull"); return; }
+    for (const key of s.ch.fieldsSame) s.ch[key] = prior[key];
+    delete s.ch.fieldsSame;
+  }
   if (s.ch?.histSame) {
     if (previous?.code !== s.code || !Array.isArray(previous.ch?.hist)) { socket.emit("needFull"); return; }
     s.ch.hist = previous.ch.hist;

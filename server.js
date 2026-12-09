@@ -322,10 +322,29 @@ function view(r, m) {
 function chatAdd(r, entry) { r.chat = [...(r.chat || []), {...entry, time: Date.now()}].slice(-80); }
 // Envia o estado sem repetir o que o navegador já tem: o resultado da última queda e as partes grandes da queda ao vivo
 // (eventos, loot, moedas...) só vão quando mudam (mesma referência = já enviado para este socket). O cliente reaproveita a cópia anterior.
+const CHAMP_REUSABLE_FIELDS = [
+  "S", "T", "mvp", "nextZone", "nextStores", "nextCoins",
+  "nextLoot", "lootWeaponStats", "nextBarr", "nextHearts"
+];
+function omitUnchangedChampFields(ch, previous) {
+  const fields = new Map();
+  const same = [];
+  for (const key of CHAMP_REUSABLE_FIELDS) {
+    if (ch[key] === undefined) continue;
+    const serialized = JSON.stringify(ch[key]);
+    fields.set(key, serialized);
+    if (previous?.get(key) !== serialized) continue;
+    delete ch[key];
+    same.push(key);
+  }
+  if (same.length) ch.fieldsSame = same;
+  return fields;
+}
 function emitState(socket, r, m) {
   const o = view(r, m), ch = o.ch, sent = socket.data.sent ||= {};
-  if (sent.room !== r.code) { sent.room = r.code; sent.last = undefined; sent.live = null; sent.liveRef = null; sent.liveN = null; sent.hist = undefined; sent.histFirst = undefined; sent.histLength = undefined; }
+  if (sent.room !== r.code) { sent.room = r.code; sent.last = undefined; sent.live = null; sent.liveRef = null; sent.liveN = null; sent.hist = undefined; sent.histFirst = undefined; sent.histLength = undefined; sent.champFields = undefined; }
   if (ch) {
+    if (socket.handshake.auth?.champFieldsDelta === true) sent.champFields = omitUnchangedChampFields(ch, sent.champFields);
     if (socket.handshake.auth?.historyDelta === true && Array.isArray(ch.hist)) {
       const history = ch.hist;
       const same = sent.hist === history && sent.histFirst === history[0] && sent.histLength === history.length;
@@ -341,7 +360,7 @@ function emitState(socket, r, m) {
       for (const k in raw) { const v = raw[k]; if (v && typeof v === "object") { if (sent.live[k] === v) { same.push(k); delete ch.live[k]; } else sent.live[k] = v; } }
       if (same.length) ch.liveSame = same;
     } else { sent.liveRef = null; sent.live = null; }
-  }
+  } else { sent.champFields = undefined; }
   socket.emit("state", o);
 }
 const push = r => r.members.forEach(m => {

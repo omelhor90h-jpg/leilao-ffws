@@ -1,6 +1,9 @@
 "use strict";
 const traffic = {};
+const IMAGE_PATH_LIMIT = 512;
+let imagePaths;
 function reset() {
+  imagePaths = new Map();
   Object.assign(traffic, {http:{}, socketEvents:{}, socketInBytes:0, connections:0, httpLimited:0, socketLimited:0, notModified:0});
 }
 reset();
@@ -22,7 +25,15 @@ function observeHttp(req,res,next) {
       return original.call(this,chunk,encoding,...rest);
     };
   }
-  res.once("close",()=>{record(traffic.http,category,n);if(res.statusCode===304)traffic.notModified++});
+  res.once("close", () => {
+    record(traffic.http, category, n);
+    if (res.statusCode === 304) traffic.notModified++;
+    if (category === "images" && n > 0 && /^image\//i.test(String(res.getHeader("content-type") || ""))) {
+      const known = imagePaths.get(path);
+      if (known) { known.count++; known.bytes += n; }
+      else if (imagePaths.size < IMAGE_PATH_LIMIT && path.length <= 240) imagePaths.set(path, {count:1, bytes:n});
+    }
+  });
   next();
 }
 function observeEngine(conn) {
@@ -36,7 +47,9 @@ function observeEngine(conn) {
 }
 function reportTraffic(rooms,clients){
   const {rss,heapUsed}=process.memoryUsage();
-  console.log(JSON.stringify({event:"ffws_traffic",at:new Date().toISOString(),uptimeSec:Math.round(process.uptime()),rooms,clients,rss,heapUsed,...traffic}));
+  const topImages = [...imagePaths].sort((a,b) => b[1].bytes - a[1].bytes).slice(0,10)
+    .map(([path, metrics]) => ({path, ...metrics}));
+  console.log(JSON.stringify({event:"ffws_traffic",at:new Date().toISOString(),uptimeSec:Math.round(process.uptime()),rooms,clients,rss,heapUsed,...traffic,topImages}));
   reset();
 }
 module.exports={traffic,observeHttp,observeEngine,reportTraffic};
