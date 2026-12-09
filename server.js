@@ -1907,7 +1907,7 @@ function queda(r, c, want = {}) {
   }
   // joga o Gera Raio: bots miram no inimigo mais perto (até maxD % do mapa); o técnico escolhe o ponto (aim), limitado a GERA_THROW do time
   function throwGera(team, maxD, aim) {
-    if (!team.gera?.length || !team.up.length) return false;
+    if (geraLive.length || !team.gera?.length || !team.up.length) return false;
     const at = posAt(team); let foe = null, fd = Infinity, p;
     if (aim) {
       const dx = aim.x - at.x, dy = aim.y - at.y, d = Math.hypot(dx, dy);
@@ -1930,11 +1930,12 @@ function queda(r, c, want = {}) {
   }
   // bots jogam sozinhos numa troca (trocando tiro agora) ou no fim da partida; no time do técnico, quem joga é ele (botão)
   function geraThrow() {
+    if (geraLive.length) return;
     const late = zoneP() >= .75 || alive.length <= 4;
     for (const team of alive.slice()) {
-      if (!team.gera?.length || team.t.sid || geraLive.some(area => area.team === team)) continue;
+      if (!team.gera?.length || team.t.sid) continue;
       const id = team.t.id, fight = ev.length - (team.lastHit || -99) <= 2 || engPairs.some(e => e[1] >= ev.length - 1 && (e[2] === id || e[3] === id));
-      if (fight || late) throwGera(team, GERA_RANGE * (fight ? 1 : 1.4));
+      if ((fight || late) && throwGera(team, GERA_RANGE * (fight ? 1 : 1.4))) return;
     }
   }
   // área do raio: quem está dentro perde vida a cada lance; quem zera cai (o abate é de quem jogou)
@@ -2602,9 +2603,11 @@ function armLive(r) {
       if (purchases.length >= GERA_STOCK || purchases.filter(pick => pick[1] === tid).length >= GERA_PER_TEAM) return false;
       (x.want.gera[tid] ||= []).push({ at });
     } else if (kind === "geraUse") {
+      if ((live.geraAreas || []).some(([start, end]) => start <= at && at < end) ||
+        Object.values(x.want.geraUse).some(orders => orders.some(order => (order.launchAt ?? order.at) >= at))) return false;
       const bought = (live.geraPicks || []).filter(pick => pick[1] === tid && pick[0] <= at).length;
       const used = live.ev.slice(0, at).filter(event => event.t === "raio" && event.team === tid).length;
-      if (bought <= used || (x.want.geraUse[tid] || []).some(order => order.at >= at)) return false;
+      if (bought <= used) return false;
       (x.want.geraUse[tid] ||= []).push(o && Number.isFinite(o.x) ? { at, x: o.x, y: o.y } : { at });
     } else return false;
     const original = Object.fromEntries(Object.keys(x.snap).map(key => [key,c[key]]));
@@ -2627,6 +2630,9 @@ function armLive(r) {
       Object.assign(c, original);
       x.want[kind][tid].pop();
       return false;
+    }
+    if (kind === "geraUse") {
+      x.want.geraUse[tid].at(-1).launchAt = result.geraAreas.findLast(area => area[5] === tid)[0];
     }
     x.result = result;
     Object.assign(live, { winner:x.result.winner, ev: x.result.ev, w: slowW(x.result.ev), lootUps: x.result.lootUps, pickups: x.result.pickups, lootPicks: x.result.lootPicks, barrPicks: x.result.barrPicks, holds: x.result.holds, engPairs: x.result.engPairs, detours: x.result.detours, radioPicks: x.result.radioPicks, geraPicks: x.result.geraPicks, geraAreas: x.result.geraAreas, rotCuts: x.result.rotCuts });
@@ -2682,11 +2688,22 @@ const memberBadge=m=>!!m&&((account)=>!!account&&!account.custom&&account.badge!
 // e salas abertas. Confere a cada 10 s e na hora que alguém entra; grava no site.json no máximo 1x por minuto.
 const brDay = (t = Date.now()) => new Date(t).toLocaleDateString("sv-SE", { timeZone: "America/Sao_Paulo" });
 const nowCounts = () => { const rs = Object.values(rooms); return { online: io.engine.clientsCount, playing: rs.reduce((n, r) => n + r.members.filter(m => !m.spectator && io.sockets.sockets.has(m.sid)).length, 0), rooms: rs.length }; };
+const INSIGHT_INTERVAL = 5 * 60 * 1000;
+const insightMetrics = ["online", "playing", "rooms"];
 let peakDirty = false, peakSaved = 0;
 function trackPeak() {
-  const c = nowCounts(), day = brDay(), peaks = site.peaks || {}, d = { online: 0, playing: 0, rooms: 0, ...peaks[day] };
+  const at = Date.now(), c = nowCounts(), day = brDay(at);
+  const peaks = site.peaks || {}, d = { online: 0, playing: 0, rooms: 0, ...peaks[day] };
+  if (site.dailyInsights?.day !== day) site.dailyInsights = { day, samples: {} };
+  const samples = site.dailyInsights.samples;
+  const bucket = Math.floor(at / INSIGHT_INTERVAL) * INSIGHT_INTERVAL;
+  const sample = insightMetrics.map((key, i) => Math.max(c[key], samples[bucket]?.[i] ?? 0));
+  if (!samples[bucket] || sample.some((value, i) => value !== samples[bucket][i])) {
+    samples[bucket] = sample;
+    peakDirty = true;
+  }
   let up = false;
-  for (const k of ["online", "playing", "rooms"]) if (c[k] > d[k]) { d[k] = c[k]; d[k + "At"] = Date.now(); up = true; }
+  for (const k of insightMetrics) if (c[k] > d[k]) { d[k] = c[k]; d[k + "At"] = at; up = true; }
   if (!up) return;
   peaks[day] = d;
   site.peaks = Object.fromEntries(Object.keys(peaks).sort().slice(-90).map(k => [k, peaks[k]])); // guarda 90 dias
@@ -2694,7 +2711,11 @@ function trackPeak() {
 }
 setInterval(() => {
   trackPeak();
-  if (peakDirty && Date.now() - peakSaved >= 60000) { peakDirty = false; peakSaved = Date.now(); try { saveSite({ ...site }); } catch {} }
+  if (peakDirty && Date.now() - peakSaved >= 60000) {
+    peakSaved = Date.now();
+    try { saveSite({ ...site }); peakDirty = false; }
+    catch (error) { console.error("Falha ao gravar os insights do dia:", error.message); }
+  }
 }, 10000).unref?.();
 io.on("connection", s => {
   setTimeout(trackPeak, 0);
@@ -2784,6 +2805,14 @@ io.on("connection", s => {
     if (s.data.admin) s.emit("adminData", { notice: activeNotice(), feedback: site.feedback, players: adminPlayers(), peaks: site.peaks || {}, now: nowCounts() });
   });
   s.on("adminLogout", () => { s.data.admin = false; });
+  s.on("adminDailyInsights", ack => {
+    if (typeof ack !== "function") return;
+    if (!s.data.admin) return ack({ ok: false });
+    trackPeak();
+    const { day, samples } = site.dailyInsights;
+    ack({ ok: true, day, samples: Object.entries(samples).map(([at, values]) => [Number(at), ...values]),
+      peaks: site.peaks?.[day] || {}, generatedAt: Date.now() });
+  });
   let pollVoter;
   function sendSelection() {
     if (site.poll && pollVoter) s.emit("pollSelection", {

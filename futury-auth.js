@@ -7,8 +7,7 @@ const key=name=>name.normalize("NFC").toLowerCase();
 const temporary=a=>key(a.nick)==="pedrow"&&a.profileTeams?.length?"CEO":key(a.nick)==="dav"?"Colaborador":key(a.nick)==="lucas9"?"Idealizador":a.custom?a.nick+"-"+(a.tag||"FT"):a.nick+"-FT"; // conta criada no painel: NICK-TAG (ex.: WF9-INF); sem tag, NICK-FT
 // nick = nome que aparece no site (display, se a conta especial trocou); login = nick de entrar, que nunca muda
 let teamLookup=()=>null; // (tag, nomes...) => {role, logo} do time com essa tag; o servidor preenche
-const NO_BADGE=new Set(["lucas9"]); // contas sem selo nenhum (pedido do dono do site)
-const specialOf=a=>{const k=key(a.nick);if(a.badge===false||NO_BADGE.has(k))return null;if(k==="dav")return {role:"Colaborador",tag:""};if(!a.custom)return null;const hit=teamLookup(a.tag,a.display||a.nick,a.nick)||{};return {role:hit.role||a.role||"Membro",tag:(a.tag||hit.tag||"").toUpperCase(),logo:hit.logo||null};};
+const specialOf=a=>{const k=key(a.nick);if(k==="lucas9")return a.idealizadorBadge===false?null:{role:"Idealizador",tag:""};if(a.badge===false)return null;if(k==="dav")return {role:"Colaborador",tag:""};if(!a.custom)return null;const hit=teamLookup(a.tag,a.display||a.nick,a.nick)||{};return {role:hit.role||a.role||"Membro",tag:(a.tag||hit.tag||"").toUpperCase(),logo:hit.logo||null};};
 const canRename=a=>!!a.custom||["dav","lucas9","pedrow"].includes(key(a.nick));
 const publicAccount=a=>({nick:a.display||a.nick,login:a.nick,rename:canRename(a),role:a.role,photo:a.photo,active:a.active,first:!a.password,last:a.last||null,badge:!a.custom&&a.badge!==false,profileTeams:a.profileTeams||[],ownerRole:key(a.nick)==="pedrow"&&a.profileTeams?.length?"CEO":null,special:specialOf(a)});
 module.exports=function install(socket,read,save,members,limited,onIdentity){
@@ -57,7 +56,10 @@ module.exports=function install(socket,read,save,members,limited,onIdentity){
     if(action==="reset"){a.tagPw=true;code=token();a.activation=hash(code);a.active=true;delete a.password;a.sessions={};}
     else if(action==="disable"){a.active=false;delete a.activation;a.sessions={};}
     else if(action==="revoke"){a.sessions={};}
-    else if(action==="badge"){a.badge=badge===true;}
+    else if(action==="badge"){
+      if(key(a.nick)==="lucas9")a.idealizadorBadge=badge===true;
+      else a.badge=badge===true;
+    }
     else throw Error();
     persist(all);
     return {code,account:publicAccount(a)};

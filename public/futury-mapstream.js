@@ -312,10 +312,13 @@
     view.map.addEventListener("click", onMapClick);
     view.map.addEventListener("mouseleave", () => { view.aimPt = null; });
     aimNow = () => { // liga a mira já no ponto onde o mouse está (ou no centro do mapa)
+      const live = state()?.ch?.live;
+      if (!live || activeGera(live, evClock(live, Date.now() - live.start))) return false;
       geraAim = true; view.map.classList.add("pick"); view.map.style.cursor = "crosshair";
       const box = view.map.getBoundingClientRect(), m = lastMouse, inside = m && m.x >= box.left && m.x <= box.right && m.y >= box.top && m.y <= box.bottom;
       view.aimPt = inside ? { sx: (m.x - box.left) / box.width * 100, sy: (m.y - box.top) / box.height * 100 } : { sx: 50, sy: 50 };
       liveMsg = { text: "Clique no mapa onde o raio vai cair.", until: Date.now() + 15000 };
+      return true;
     };
     view.map.addEventListener("mousemove", e => {
       { const box = view.map.getBoundingClientRect(); view.aimPt = { sx: (e.clientX - box.left) / box.width * 100, sy: (e.clientY - box.top) / box.height * 100 }; }
@@ -335,7 +338,7 @@
       if (k === "geraUse") { if (geraAim) { geraAim = false; view.map.classList.remove("pick"); view.map.style.cursor = ""; liveMsg = null; } else aimNow(); return; }
       const GERA_MSG = { gera: ["Gera Raio comprado! Use numa troca ou no fim da partida.", "Não deu para comprar: sem moedas ou os 5 já foram vendidos."], geraUse: ["Raio lançado!", "Nenhum inimigo perto ou já tem um raio no mapa."] };
       socket.emit("liveAct", k === "barr" ? { kind: "barr", i: +b.dataset.i } : { kind: GERA_MSG[k] ? k : "radio" }, ok => {
-        if (k === "gera" && ok) { aimNow(); liveMsg = { text: "Gera Raio comprado! Clique no mapa onde o raio vai cair.", until: Date.now() + 15000 }; return; } // comprou: já abre a mira
+        if (k === "gera" && ok && aimNow()) { liveMsg = { text: "Gera Raio comprado! Clique no mapa onde o raio vai cair.", until: Date.now() + 15000 }; return; }
         liveMsg = { text: GERA_MSG[k] ? GERA_MSG[k][ok ? 0 : 1] : ok ? (k === "barr" ? "Barracão aberto!" : "Rádio comprado: a próxima safe aparece em amarelo.") : (k === "barr" ? "Não deu para abrir: longe, sem moedas ou outro time chegou antes." : "Não deu para comprar o rádio."), until: Date.now() + 3500 };
       });
     };
@@ -924,6 +927,7 @@
 
   const evClock = (live, el) => { const w = live.w, u = el / live.ms; if (!w) return u; let a = 0; for (let i = 0; i < w.length; i++) { if (u < a + w[i]) return i + (u - a) / w[i]; a += w[i]; } return w.length + (u - a); };
   const evReal = (live, t) => { const w = live.w; if (!w) return t * live.ms; let a = 0, i = 0; for (; i < w.length && i + 1 <= t; i++) a += w[i]; return (a + (t - i) * (w[i] || 1)) * live.ms; };
+  const activeGera = (live, tick) => live.geraAreas?.find(([start, end]) => start <= tick && tick < end);
   window.ffwsEvClock = evClock;
 
   let lastDomPaint = 0, lastDomDue = -1, dueCache = null;
@@ -958,7 +962,7 @@
     const ds = getDueSets(live, due, coinTeam);
 
     // posições 60 FPS
-    const tNow = tN, pos = new Map(), holds = new Map(), spots = new Map(teams.map((t, idx) => {
+    const tNow = tN, geraArea = activeGera(live, tNow), pos = new Map(), holds = new Map(), spots = new Map(teams.map((t, idx) => {
       const sp = teamSpot(t, idx, live, tNow, exp), h = heartHold(live, t.id, tNow);
       if (!h) return [t.id, sp];
       if (h.on) holds.set(t.id, h);
@@ -1150,8 +1154,8 @@
       }
       // Gera Raio: círculo vermelho onde o raio dá dano (só um por vez no mapa) + etiqueta "RAIO DE <time>" por cima de tudo (DOM)
       let geraTag = null;
-      for (const [a, b, gx, gy, gr, gt] of live.geraAreas || []) {
-        if (tNow < a || tNow > b) continue;
+      if (geraArea) {
+        const [, , gx, gy, gr, gt] = geraArea;
         const [gSx, gSy] = worldToScreen(gx, gy, zx, zy, zs), rad = Math.max(6, (gr / 100) * zs * W), pulse = .5 + .5 * Math.sin((nowMs || performance.now()) / 110);
         ctx.beginPath(); ctx.arc(gSx, gSy, rad, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(239,68,68,${.28 + .1 * pulse})`; ctx.fill();
@@ -1269,13 +1273,15 @@
       const geraMine = held > 0;
       const geraUsed = bought >= GERA_PER_TEAM && !held;
       const geraLeft = Math.max(0, GERA_STOCK - purchases.length);
-      const areaLive = ar => ar[0] <= tNow && tNow <= ar[1], secsLeft = ar => Math.max(0, Math.ceil((evReal(live, ar[1]) - evReal(live, tNow)) / 1000));
-      const myArea = (live.geraAreas || []).find(ar => ar[5] === s.me && areaLive(ar));
-      const enemyArea = (live.geraAreas || []).find(ar => ar[5] !== s.me && areaLive(ar) && [...pos].some(([k, p]) => k.startsWith(s.me + "|") && Math.hypot(p.x - ar[2], p.y - ar[3]) <= ar[4] + .6));
+      const secsLeft = ar => Math.max(0, Math.ceil((evReal(live, ar[1]) - evReal(live, tNow)) / 1000));
+      const myArea = geraArea?.[5] === s.me ? geraArea : null;
+      const enemyArea = geraArea && !myArea && [...pos].some(([k, p]) => k.startsWith(s.me + "|") && Math.hypot(p.x - geraArea[2], p.y - geraArea[3]) <= geraArea[4] + .6) ? geraArea : null;
+      if (geraArea && geraAim) { geraAim = false; view.map.classList.remove("pick"); view.map.style.cursor = ""; liveMsg = null; }
       const gCard = (st, title, sub, attrs = "disabled", bar = null) => `<button type="button" class="ms-gera-card st-${st}" ${attrs}><span class="ic">⚡</span><span class="tx"><b>${esc(title)}</b><small>${esc(sub)}</small></span>${bar != null ? `<span class="bar"><i style="width:${Math.round(bar * 100)}%"></i></span>` : ""}${attrs === "disabled" ? "" : "<kbd>G</kbd>"}</button>`;
       const geraBtn = myArea ? gCard("live", t_("Seu raio está caindo"), secsLeft(myArea) + "s", "disabled", clamp((myArea[1] - tNow) / Math.max(1, myArea[1] - myArea[0]), 0, 1))
         : geraUsed ? gCard("used", t_("Raio usado"), t_("Limite do time atingido"))
-        : geraMine ? (geraAim ? gCard("aim", t_("Mirando…"), t_("clique no mapa · G cancela"), 'data-live="geraUse"')
+        : geraMine ? (geraArea ? gCard("ready", t_("Raio guardado"), t_("espere o outro raio acabar"))
+          : geraAim ? gCard("aim", t_("Mirando…"), t_("clique no mapa · G cancela"), 'data-live="geraUse"')
           : gCard("ready", t_("USAR GERA RAIO"), t_("pronto · aperte G"), 'data-live="geraUse"'))
         : geraLeft <= 0 ? gCard("out", t_("Gera Raio esgotado"), t_("os 5 já foram vendidos"))
         : coins < GERA_COST ? gCard("poor", t_("Gera Raio") + " · " + GERA_COST + "🪙", t_("faltam {0}🪙", GERA_COST - coins) + " · " + t_("restam {0}", geraLeft) + "/" + GERA_STOCK)
@@ -1284,7 +1290,7 @@
       const enemyName = enemyArea ? String(byId(s, enemyArea[5])?.name || "").toUpperCase() : "";
       const hudTxt = enemyArea ? ""
         : myArea ? "⚡ " + t_("Seu raio está caindo") + " · " + secsLeft(myArea) + "s"
-        : !geraMine || geraUsed ? "" : geraAim ? "🎯 " + t_("Clique no mapa onde o raio vai cair") + " · G " + t_("cancela")
+        : !geraMine || geraUsed ? "" : geraArea ? "⚡ " + t_("Raio guardado") + " · " + t_("espere o outro raio acabar") : geraAim ? "🎯 " + t_("Clique no mapa onde o raio vai cair") + " · G " + t_("cancela")
         : "⚡ " + t_("SEU TIME TEM GERA RAIO") + " · " + t_("aperte G ou clique aqui");
       const hudSt = enemyArea ? "danger" : myArea ? "live" : geraAim ? "aim" : "";
       if (!view.geraHud) {
