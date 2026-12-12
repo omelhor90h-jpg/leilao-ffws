@@ -1,6 +1,26 @@
 {
   "br": {
-    "name": "FFWS-BR"
+    "name": "FFWS-BR 26.2"
+  },
+  "br1": {
+    "name": "FFWS-BR 26.1",
+    "official": { "total": 16, "days": 20, "q": 6, "fin": "wb", "cls": "top12", "groupCount": 4, "finalMax": 16 }
+  },
+  "copa": {
+    "name": "COPA FF 2026",
+    "official": { "total": 24, "days": 6, "q": 6, "fin": "wb", "cls": "rep", "finalMax": 16 }
+  },
+  "sea": {
+    "name": "FFWS SEA Fall 2026",
+    "official": { "total": 18, "days": 6, "q": 6, "fin": "cr", "cls": "asiaFall", "groupCount": 3, "pointRush": true }
+  },
+  "ffmic": {
+    "name": "FFMIC Fall 2026",
+    "official": { "total": 18, "days": 3, "q": 6, "fin": "cr", "cls": "asiaFall", "groupCount": 3, "pointRush": true }
+  },
+  "ffmai": {
+    "name": "FFMAI Fall 2026",
+    "official": { "total": 18, "days": 3, "q": 6, "fin": "cr", "cls": "top12", "groupCount": 3 }
   },
   "latam": {
     "name": "FFWS-LATAM"

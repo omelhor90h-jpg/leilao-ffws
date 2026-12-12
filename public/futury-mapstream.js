@@ -355,7 +355,7 @@
         const request = geraBuyRequest ||= {
           room: s.code, round: s.ch.si,
           requestId: Array.from(crypto.getRandomValues(new Uint8Array(16)), n => n.toString(16).padStart(2, "0")).join(""),
-          owned: (live.geraPicks || []).filter(pick => pick[1] === s.me).length
+          owned: Number(b.dataset.geraBought) || 0
         };
         request.waiting = true;
         request.until = Date.now() + 8000;
@@ -716,10 +716,26 @@
     if (!simCache || simCache.key !== cacheKey || simCache.ev !== live.ev || simCache.due > due) {
       const players = new Map(), callTeams = new Set();
       for (const t of teams) for (const p of starters(t)) players.set(t.id + "|" + p.n, { team: t.id, n: p.n, hp: MAX_HP, st: "alive", hit: -99, healing: false, kills: 0, kits: 0, kit: 0 });
-      simCache = { key: cacheKey, ev: live.ev, due: 0, players, callTeams, eliminated: new Set() };
+      const healthByTick = Array.isArray(live.healthTicks) ? new Map() : null;
+      for (const hit of live.healthTicks || []) {
+        if (!healthByTick.has(hit[0])) healthByTick.set(hit[0], []);
+        healthByTick.get(hit[0]).push(hit);
+      }
+      simCache = { key: cacheKey, ev: live.ev, due: 0, players, callTeams, eliminated: new Set(), healthByTick };
     }
-    const { players, callTeams, eliminated } = simCache;
+    const { players, callTeams, eliminated, healthByTick } = simCache;
     const P = (team, n) => players.get(team + "|" + n);
+    const applyHealthTicks = (mapPl, i, frac) => {
+      if (frac <= 0) return;
+      for (const [, team, name, hp, gas] of healthByTick.get(i) || []) {
+        const player = mapPl.get(team + "|" + name);
+        if (!player || player.st !== "alive") continue;
+        player.healing = hp > player.hp;
+        if (hp < player.hp) player.hit = i;
+        player.hp += (hp - player.hp) * frac;
+        player.gas ||= Boolean(gas);
+      }
+    };
     const applyHeal = (mapPl, i, rate) => {
       for (const p of mapPl.values()) {
         p.healing = false;
@@ -744,15 +760,20 @@
       }
     };
     for (let i = simCache.due; i < due; i++) {
-      for (const p of players.values()) if (p.st === "alive" && p.kits < KIT_MAX && seed(s.code, live.n, i, p.team, p.n, "kit") % 100 < KIT_CHANCE) p.kits++;
-      applyGas(players, i, 1);
-      applyHeal(players, i, HEAL_RATE);
+      if (healthByTick) {
+        for (const p of players.values()) { p.gas = false; p.healing = false; }
+        applyHealthTicks(players, i, 1);
+      } else {
+        for (const p of players.values()) if (p.st === "alive" && p.kits < KIT_MAX && seed(s.code, live.n, i, p.team, p.n, "kit") % 100 < KIT_CHANCE) p.kits++;
+        applyGas(players, i, 1);
+        applyHeal(players, i, HEAL_RATE);
+      }
       const e = live.ev[i], r = seed(s.code, live.n, i);
       if (e.t === "z") { const v = P(e.vt, e.vp); if (v) { v.hp = 0; v.st = "down"; v.hit = i; } }
       else if (e.t === "k") {
         const v = P(e.vt, e.vp); if (v) { v.hp = 0; v.st = "down"; v.hit = i; }
         const k = P(e.kt, e.kp); if (k) k.kills++;
-        if (k && k.st === "alive") { k.hp = Math.max(1, k.hp - (12 + r % 70)); k.hit = i; }
+        if (!healthByTick && k && k.st === "alive") { k.hp = Math.max(1, k.hp - (12 + r % 70)); k.hit = i; }
       } else if (e.t === "revive") {
         if (eliminated.has(e.team)) continue;
         const p = P(e.team, e.player); if (p) { p.st = "alive"; p.hp = 200; p.hit = i; } // revivido volta com a vida cheia (igual ao servidor)
@@ -768,14 +789,17 @@
 
     // Cópia leve para interpolação fracionária entre due e due+1 (dano real progressivo durante a trocação!)
     const out = new Map();
-    for (const [k, v] of players) out.set(k, { ...v, gas: false });
+    for (const [k, v] of players) out.set(k, { ...v, gas: healthByTick ? v.gas : false });
     const frac = clamp(tNow - due, 0, 1);
     if (due < live.ev.length && frac > 0) {
-      applyGas(out, due, frac);
-      applyHeal(out, due, Math.round(HEAL_RATE * frac));
+      if (healthByTick) applyHealthTicks(out, due, frac);
+      else {
+        applyGas(out, due, frac);
+        applyHeal(out, due, Math.round(HEAL_RATE * frac));
+      }
       // Progresso realista da rajada do evento atual (evita pular 200 -> 0 instantaneamente!)
       const nextEv = live.ev[due];
-      if (nextEv?.t === "k") {
+      if (nextEv?.t === "k" && (!healthByTick || nextEv.weapon !== "Gera Raio")) {
         const v = out.get(nextEv.vt + "|" + nextEv.vp);
         const k = out.get(nextEv.kt + "|" + nextEv.kp);
         const s1 = Math.min(v ? v.hp * 0.72 : 110, nextEv.s1 || 95);
@@ -786,7 +810,7 @@
           v.hp = Math.max(1, v.hp - drop);
           if (frac > 0.22) v.healing = false;
         }
-        if (k && k.st === "alive" && frac > 0.3) {
+        if (!healthByTick && k && k.st === "alive" && frac > 0.3) {
           const rSeed = seed(s.code, live.n, due);
           const chip = (12 + rSeed % 65) * smooth((frac - 0.3) / 0.55);
           k.hp = Math.max(1, k.hp - chip);
@@ -1388,12 +1412,13 @@
       const geraUsed = bought >= GERA_PER_TEAM && !held;
       const geraLeft = Math.max(0, GERA_STOCK - purchases.length);
       const myArea = geraArea?.[5] === s.me ? geraArea : null;
-      const canBuyDuringRay = myArea && bought < GERA_PER_TEAM && geraLeft > 0 && coins >= GERA_COST;
+      const canBuyRay = bought < GERA_PER_TEAM && geraLeft > 0 && coins >= GERA_COST;
       const enemyArea = geraArea && !myArea && [...pos].some(([k, p]) => k.startsWith(s.me + "|") && Math.hypot(p.x - geraArea[2], p.y - geraArea[3]) <= geraArea[4] + .6) ? geraArea : null;
       if (geraAim && (!held || geraArea)) { geraAim = false; view.map.classList.remove("pick"); view.map.style.cursor = ""; }
       const gCard = (st, title, sub, attrs = "disabled", bar = null) => `<button type="button" class="ms-gera-card st-${st}" ${attrs}><span class="ic">⚡</span><span class="tx"><b>${esc(title)}</b><small>${esc(sub)}</small></span>${bar != null ? `<span class="bar"><i style="width:${Math.round(bar * 100)}%"></i></span>` : ""}${attrs === "disabled" ? "" : `<kbd>${attrs.includes("geraUse") ? "E" : "G"}</kbd>`}</button>`;
+      const buyRay = gCard("buy", t_("Comprar Gera Raio") + " · " + GERA_COST + "🪙", t_("restam {0}", geraLeft) + "/" + GERA_STOCK + " · " + t_("aperte G"), 'data-live="gera" data-gera-bought="' + bought + '"');
       const geraBtn = !geraEnabled ? "" : geraBuying ? gCard("ready", t_("Confirmando compra…"), GERA_COST + "🪙")
-        : canBuyDuringRay ? gCard("buy", t_("Comprar Gera Raio") + " · " + GERA_COST + "🪙", t_("O segundo fica guardado até o primeiro acabar"), 'data-live="gera"')
+        : myArea && canBuyRay ? buyRay
         : myArea ? gCard("live", t_("Seu raio está caindo"), geraSecsLeft + "s", "disabled", clamp((myArea[1] - tNow) / Math.max(1, myArea[1] - myArea[0]), 0, 1))
         : geraUsed ? gCard("used", t_("Raio usado"), t_("Limite do time atingido"))
         : geraSending ? gCard("ready", t_("Enviando alvo…"), t_("Um raio por vez"))
@@ -1402,7 +1427,8 @@
           : gCard("ready", t_("USAR GERA RAIO"), t_("aperte E para mirar"), 'data-live="geraUse"'))
         : geraLeft <= 0 ? gCard("out", t_("Gera Raio esgotado"), t_("os 5 já foram vendidos"))
         : coins < GERA_COST ? gCard("poor", t_("Gera Raio") + " · " + GERA_COST + "🪙", t_("faltam {0}🪙", GERA_COST - coins) + " · " + t_("restam {0}", geraLeft) + "/" + GERA_STOCK)
-        : gCard("buy", t_("Comprar Gera Raio") + " · " + GERA_COST + "🪙", t_("restam {0}", geraLeft) + "/" + GERA_STOCK + " · " + t_("aperte G"), 'data-live="gera"');
+        : buyRay;
+      const buySecond = geraEnabled && !geraBuying && !myArea && geraMine && canBuyRay ? buyRay : "";
       // aviso grande no mapa: raio inimigo em cima do seu time > seu raio caindo > mirando > raio guardado
       const enemyName = enemyArea ? String(byId(s, enemyArea[5])?.name || "").toUpperCase() : "";
       const hudTxt = enemyArea ? ""
@@ -1419,7 +1445,7 @@
       }
       view.geraHud.hidden = !hudTxt;
       if (hudTxt) { if (view.geraHud.textContent !== hudTxt) view.geraHud.textContent = hudTxt; for (const k of ["busy", "aim", "danger", "live"]) view.geraHud.classList.toggle(k, hudSt === k); }
-      setHTML(view.help, "help", `<span class="ms-tabs"><button type="button" data-live="radio" ${radioNow || coins < RADIO_COST ? "disabled" : ""} title="${esc(t_("Mostra a próxima safe só para o seu time e deixa ele 20% mais forte até o fim da queda"))}">📻 ${esc(t_("Rádio"))} (${RADIO_COST}🪙)${radioN ? " " + radioN + "/" + RADIO_MAX : ""} <kbd>R</kbd></button>${geraBtn}${geraEnabled ? `<span class="meta-pill">${esc(t_("Estoque"))} ${geraLeft}/${GERA_STOCK} · ${esc(t_("Comprados pelo time"))} ${bought}/${GERA_PER_TEAM}</span>` : ""}</span>${msg ? `<span>${esc(t_(msg))}</span>` : ""}`);
+      setHTML(view.help, "help", `<span class="ms-tabs"><button type="button" data-live="radio" ${radioNow || coins < RADIO_COST ? "disabled" : ""} title="${esc(t_("Mostra a próxima safe só para o seu time e deixa ele 20% mais forte até o fim da queda"))}">📻 ${esc(t_("Rádio"))} (${RADIO_COST}🪙)${radioN ? " " + radioN + "/" + RADIO_MAX : ""} <kbd>R</kbd></button>${geraBtn}${buySecond}${geraEnabled ? `<span class="meta-pill">${esc(t_("Estoque"))} ${geraLeft}/${GERA_STOCK} · ${esc(t_("Comprados pelo time"))} ${bought}/${GERA_PER_TEAM}</span>` : ""}</span>${msg ? `<span>${esc(t_(msg))}</span>` : ""}`);
     } else {
       view.help.hidden = true;
       if (view.geraHud) view.geraHud.hidden = true;

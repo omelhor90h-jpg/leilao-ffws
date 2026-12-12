@@ -395,31 +395,52 @@ html[data-mode=light]:is([data-theme=br],[data-theme=globals]){--yt:#795700}
 #srvUpd .su-tx{display:flex;flex-direction:column;gap:2px;min-width:0}#srvUpd .su-tx b{font:900 14px/1.2 var(--game-font),sans-serif}#srvUpd .su-tx small{font-size:12px;color:#cbd5e1}
 #srvUpd .su-go{flex:none;border:0;border-radius:9px;padding:8px 14px;font-weight:900;cursor:pointer;color:#111;background:linear-gradient(180deg,#fde68a,var(--y,#f7c61a))}#srvUpd .su-go:hover{filter:brightness(1.08)}
 #srvUpd .su-x{flex:none;border:0;background:none;color:#94a3b8;font-size:14px;cursor:pointer;padding:4px}#srvUpd .su-x:hover{color:#fff}
-@keyframes suIn{from{opacity:0;transform:translate(-50%,-14px)}}.skip-game{display:block;width:100%;margin:0 0 10px;font-weight:900}html[data-theme=laff],.home-grid:has([data-quick-theme=laff][aria-pressed=true]){--y:#3b82f6;--yt:#93c5fd;--accent2:#60a5fa}
+@keyframes suIn{from{opacity:0;transform:translate(-50%,-14px)}}.skip-game{display:block;width:100%;margin:0 0 10px;font-weight:900}html[data-theme=laff],.home-grid:has([data-quick-theme=laff][aria-pressed=true]){--y:#1e40af;--yt:#93c5fd;--accent2:#60a5fa;--on-accent:#fff}
 html[data-mode=light][data-theme=laff],html[data-mode=light] .home-grid:has([data-quick-theme=laff][aria-pressed=true]){--yt:#1e40af}
+:where(html[data-theme=laff],.home-grid:has([data-quick-theme=laff][aria-pressed=true])) :is(button.go,button.on,.crown,.admin-access,#feedbackInbox .fb-count,.guide-buttons button[aria-expanded=true],.rank-tabs button[aria-pressed=true],.sub-btn:hover){color:var(--on-accent)}
+:where(html[data-theme=laff]) :is(.tile .paid,[data-watch][aria-pressed=true],.watch-alert,.lot-card .rt,.lot-price){color:var(--yt)}
 .top{padding:10px 14px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.015));border:1px solid var(--ln);backdrop-filter:blur(8px)}
 .panel{border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.22)}
 button.go{background:linear-gradient(135deg,var(--y),color-mix(in srgb,var(--y) 78%,#fff));color:#14110d;border:0;box-shadow:0 6px 18px color-mix(in srgb,var(--y) 28%,transparent);letter-spacing:.02em}
 button.go:hover:not(:disabled){filter:brightness(1.06);transform:translateY(-1px)}
-.home-champs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:2px 0 4px}
-.home-champ{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:10px 6px;border-radius:10px;background:rgba(255,255,255,.03);border:1px solid var(--ln);text-align:center;min-width:0;transition:border-color .15s,background .15s,transform .12s}
-.home-champ img{width:34px;height:34px;object-fit:contain;filter:drop-shadow(0 2px 6px rgba(0,0,0,.45))}
+.home-card .home-form{gap:18px;margin-top:16px}
+@media(min-width:851px){.home-grid{grid-template-columns:minmax(0,1.13fr) minmax(0,.87fr)}}
+#homeChamps{display:grid;gap:16px}
+.home-champ-tabs{display:flex;gap:6px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--ln)}
+.home-champ-tabs button{flex:1;padding:8px 12px;font-weight:700}
+.home-champ-tabs button[aria-pressed=true]{border-color:var(--y);background:color-mix(in srgb,var(--y) 13%,var(--b2));color:var(--yt)}
+.home-champ-pane:not([hidden]){display:grid;gap:14px}
+.home-region{display:flex;align-items:center;flex-wrap:wrap;gap:3px;color:var(--mut);font-size:10px;line-height:1.2}
+.home-champ .home-region img{width:14px;height:10px;object-fit:cover;border-radius:2px}
+.home-region span:last-child{margin-inline-start:2px}
+.home-champ-group h3{margin:0 0 8px;padding-left:9px;border-left:2px solid var(--y);font-size:.9rem;line-height:1.3}
+.home-champs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.home-champ{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:9px;min-height:66px;padding:9px;border-radius:10px;background:var(--b2);border:1px solid var(--ln);text-align:left;min-width:0;transition:border-color .15s,background .15s,transform .12s}
+.home-champ img{width:38px;height:38px;object-fit:contain;justify-self:center}
+.home-champ .nfa-emblem{width:37px;justify-self:center}
+.home-champ-label{display:grid;gap:4px;min-width:0}
+.home-split-picker{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:9px;border:1px solid var(--ln);border-left:2px solid var(--y);border-radius:9px;background:var(--k)}
+.home-split-picker button{justify-content:start;min-height:44px;text-align:left}
+.home-split-picker button[aria-pressed=true]{border-color:var(--y);color:var(--yt);background:color-mix(in srgb,var(--y) 16%,var(--k2))}
+.home-split-picker[hidden]{display:none}
+.home-champ[data-br-series][aria-expanded=true]{border-color:var(--y)}
+.home-champ[data-br-series] .home-champ-label strong::after{content:"⌄";margin-left:6px;color:var(--mut)}
 .ewc-brand-frame{position:relative;display:block;flex:none;overflow:hidden}
-.home-champ .ewc-brand-frame{width:min(108px,100%);height:48px}
+.home-champ .ewc-brand-frame{width:44px;height:38px;justify-self:center}
 .champ-choice .ewc-brand-frame{width:min(116px,28%);height:54px}
 :is(.home-champ,.champ-choice) .ewc-brand-frame img{position:absolute;left:50%;top:50%;width:218%;height:auto;max-width:none;transform:translate(-50%,-50%);object-fit:contain;filter:none}
-.home-champ strong{font-size:12px;line-height:1.1;color:var(--w);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.home-champ small{font-size:10px;color:var(--mut);line-height:1.1}
+.home-champ strong{font-size:13px;line-height:1.15;color:var(--w);overflow-wrap:anywhere}
+.home-champ small{font-size:11px;color:var(--mut);line-height:1.15}
 .home-champ[aria-pressed="true"]{border-color:var(--y);background:linear-gradient(180deg,color-mix(in srgb,var(--y) 16%,transparent),rgba(255,255,255,.03));box-shadow:0 0 0 1px color-mix(in srgb,var(--y) 45%,transparent)}
 .home-champ[data-quick-theme="br"][aria-pressed="true"]{border-color:#22c55e;box-shadow:0 0 0 1px rgba(34,197,94,.45)}
-.home-grid>.rooms-card{align-self:stretch}
+.home-grid>.rooms-card{display:grid;gap:10px;align-content:start}
+.home-grid>.rooms-card .join-fields{margin-top:8px}
 /* esquadrão (pós-leilão): as duas colunas com a mesma altura */
 .post-grid:has(#squadMyTeam){align-items:stretch}.post-grid:has(#squadMyTeam)>.post-layout{display:flex;flex-direction:column}.post-grid:has(#squadMyTeam)>.post-layout>section:last-child{flex:1}
 .home-champ[data-quick-theme="inicio"][aria-pressed="true"]{border-color:#f7c61a;box-shadow:0 0 0 1px rgba(247,198,26,.45)}.home-grid:has(.home-champ[data-quick-theme="inicio"][aria-pressed="true"]){--y:#f7c61a;--yt:#facc15}
 .home-champ[data-quick-theme="latam"][aria-pressed="true"]{border-color:#38bdf8;box-shadow:0 0 0 1px rgba(56,189,248,.45)}.home-champ[data-quick-theme="legends"][aria-pressed="true"]{border-color:#f59e0b;box-shadow:0 0 0 1px rgba(245,158,11,.45)}
 .home-grid:has(.home-champ[data-quick-theme="br"][aria-pressed="true"]){--y:#22c55e;--yt:#4ade80}.home-grid:has(.home-champ[data-quick-theme="latam"][aria-pressed="true"]){--y:#38bdf8;--yt:#7dd3fc}.home-grid:has(.home-champ[data-quick-theme="legends"][aria-pressed="true"]){--y:#f59e0b;--yt:#fbbf24}
-.home-cta-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.home-cta-row #cr{flex:1 1 160px;min-height:46px}
+.home-form #cr{justify-self:stretch;min-height:46px}
 .sb-card{margin-top:2px;padding:10px 12px;border-radius:10px;border:1px solid color-mix(in srgb,var(--accent2) 45%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--accent2) 12%,transparent),rgba(15,23,42,.55));display:grid;gap:7px}
 .sb-card[hidden]{display:none}
 .sb-card-hd{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--accent2)}
@@ -455,7 +476,8 @@ button.go:hover:not(:disabled){filter:brightness(1.06);transform:translateY(-1px
 .br-dock .tile-meta .kill-pill b{flex:none;display:inline;font-size:.72rem;overflow:visible;color:#fff}
 .br-dock .tile-meta .tile-wep{justify-content:center;font-size:.6rem;padding:1px 4px;overflow:hidden;text-overflow:ellipsis}
 .br-dock .tile .sub-btn{display:none}
-@media(max-width:520px){.home-champs{gap:6px}.home-champ{padding:8px 4px}.home-champ img{width:28px;height:28px}.home-champ strong{font-size:11px}}
+@media(max-width:520px){.home-champs{gap:7px}.home-champ{grid-template-columns:34px minmax(0,1fr);gap:7px;padding:8px}.home-champ img,.home-champ .nfa-emblem{width:30px;height:30px}.home-champ .ewc-brand-frame{width:34px}.home-champ strong{font-size:12px}}
+@media(max-width:340px){.home-champs{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1280px){
  .br-stage-grid{grid-template-columns:minmax(240px,280px) minmax(360px,1fr) minmax(290px,330px);gap:10px}
  .br-dock .tiles{grid-template-columns:repeat(auto-fit,minmax(104px,1fr))}
@@ -492,6 +514,20 @@ button.go:hover:not(:disabled){filter:brightness(1.06);transform:translateY(-1px
 .lobby-checks{display:flex;flex-wrap:wrap;gap:10px 16px}
 .lobby-checks label{display:inline-flex;flex-direction:row;align-items:center;gap:6px}
 #createDialog .room-fields label:has(select:disabled){display:none}
+#createDialog{width:min(550px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:clamp(17px,4vw,28px);overflow:auto}
+#createDialog h2{margin:0 34px 14px 0}
+.create-room-theme{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;padding:12px;border:1px solid var(--ln);border-left:3px solid var(--y);border-radius:8px;background:var(--b2)}
+.create-room-theme span{color:var(--yt);font-size:.8rem}
+#createDialog .create-room-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#createDialog .create-room-fields label{display:grid;justify-content:stretch;gap:5px;color:var(--mut);font-size:.8rem}
+#createDialog .create-room-fields label[hidden]{display:none}
+#createDialog .create-room-fields label:first-child,#createDialog .create-room-fields label:has(#createRoomPassword){grid-column:1/-1}
+#createDialog .create-room-fields :is(select,input:not([type=checkbox])){width:100%;max-width:none;min-width:0}
+#createDialog .create-room-fields .create-room-public{display:flex;justify-content:flex-start;align-items:center;gap:8px;grid-column:1/-1;color:var(--w)}
+.create-room-details{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:0 0 15px;padding-top:12px;border-top:1px solid var(--ln)}
+.create-room-details p{flex:1 1 220px;margin:0;line-height:1.4}
+#createConfirm{width:100%;min-height:44px}
+@media(max-width:390px){#createDialog .create-room-fields{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:470px){.lobby-fields{grid-template-columns:1fr}.lobby-grid .panel{padding:17px}}
 .lobby-grid .tm-who .room-badges { flex-wrap: wrap; flex: 0 1 auto; gap: 5px; }
 .lobby-grid .tm-who .room-chip,
@@ -769,9 +805,36 @@ html[data-mode="light"] .auction-sold .as-team:not(:has(.lg-l)) img {
 <output id="ftWindowCode" role="status"></output>
 <div id="ftAccountsDialogBody"></div>
 </dialog><dialog id="availableDialog"><h3><span class="ui-label" data-ui="Cartas disponíveis">Cartas disponíveis</span></h3><div id="availableList"></div><form method="dialog"><button><span class="ui-label" data-ui="Fechar">Fechar</span></button></form></dialog>
-<dialog id="createDialog"><form method="dialog" class="admin-close"><button aria-label="Fechar" data-ui-aria-label="Fechar">×</button></form><h2><span class="ui-label" data-ui="Criar sala">Criar sala</span></h2><p><span class="ui-label" data-ui="Escolha o campeonato que deseja disputar.">Escolha o campeonato que deseja disputar.</span></p><button class="champ-choice" data-champ="ffcm" disabled><img class="lg-d" src="/img/themes/ffcm/white.png" alt=""><img class="lg-l" src="/img/themes/ffcm/black.png" alt=""><span>FFCM-BR<small>Bloqueado</small></span></button><button class="champ-choice on" data-champ="br"><img class="lg-d" src="/img/themes/br/white.webp" alt=""><img class="lg-l" src="/img/themes/br/brand-light.webp" alt=""><span>FFWS-BR<small>Free Fire World Series Brasil</small></span></button><button class="champ-choice" data-champ="latam"><img class="lg-d" src="/img/themes/latam/white.webp" alt=""><img class="lg-l" src="/img/themes/latam/brand-light.webp" alt=""><span>FFWS-LATAM<small>Free Fire World Series Latinoamérica</small></span></button><button type="button" class="champ-choice" data-champ="globals"><img class="lg-d" src="/img/themes/inicio/white.webp" alt=""><img class="lg-l" src="/img/themes/inicio/brand-light.webp" alt=""><span>FFWS Global Finals<small>Free Fire World Series Global Finals</small></span></button><button type="button" class="champ-choice" data-champ="ewc"><span class="ewc-brand-frame"><img class="lg-d" src="/img/themes/ewc/card-dark.webp" alt=""><img class="lg-l" src="/img/themes/ewc/card-light.webp" alt=""></span><span>EWC 2026<small>Esports World Cup</small></span></button><button type="button" class="champ-choice" data-champ="nfa"><span class="nfa-emblem" aria-hidden="true"><span>NFA</span><span>LEGENDS</span></span><span>NFA Legends<small>Point Rush + Grande Final</small></span></button><button type="button" class="champ-choice" data-champ="legends"><img class="lg-d" src="/img/themes/legends/white.webp?v=4" alt=""><img class="lg-l" src="/img/themes/legends/black.webp?v=4" alt=""><span>FFWS Legends<small>Lendas de todas as épocas</small></span></button><button type="button" class="champ-choice" data-champ="laff"><img src="/laff/logo.png" alt=""><span>LAFF 2026 Split 2<small>Liga Ascensão de Free Fire</small></span></button><div class="room-fields"><label><span class="ui-label" data-ui="Nome da sala">Nome da sala</span><input id="roomName" maxlength="18" placeholder="Minha sala" data-ui-placeholder="Minha sala"></label><label><span class="ui-label" data-ui="Modo">Modo</span><select id="roomMode"><option value="4v4">4v4</option><option value="br">Battle Royale</option></select></label><label id="roomPrepField" style="display:none"><span class="ui-label" data-ui="Tempo para escolher a queda e a rota">Tempo para escolher a queda e a rota</span><select id="roomPickSeconds"><option value="30">30 s</option><option value="45">45 s</option><option value="60" selected>60 s</option></select></label><label><span class="ui-label" data-ui="Formato">Formato</span><select id="roomFmt"></select></label><button type="button" data-format-info="roomFmt"><span class="ui-label" data-ui="Saiba mais">Saiba mais</span></button><label><span class="ui-label" data-ui="Equipes">Equipes</span><select id="roomTotal"></select></label><label><input type="checkbox" id="roomOpen"> Sala pública</label><p id="roomSummary" class="small"></p></div><button class="go" id="createConfirm"><span class="ui-label" data-ui="Confirmar e criar sala">Confirmar e criar sala</span></button></dialog><script src="/socket.io/socket.io.js"></script>
+<dialog id="createDialog" aria-labelledby="createRoomTitle">
+  <form method="dialog" class="admin-close"><button aria-label="Fechar" data-ui-aria-label="Fechar">×</button></form>
+  <h2 id="createRoomTitle" data-ui="Configurar sala">Configurar sala</h2>
+  <div class="create-room-theme"><strong id="createRoomChamp"></strong><span id="createRoomMode"></span></div>
+  <div class="room-fields create-room-fields">
+    <label><span data-ui="Nome da sala">Nome da sala</span><input id="roomName" maxlength="18" placeholder="Minha sala" data-ui-placeholder="Minha sala"></label>
+    <label><span data-ui="Formato">Formato</span><select id="roomFmt"></select></label>
+    <label><span data-ui="Equipes">Equipes</span><select id="roomTotal"></select></label>
+    <label id="roomPrepField" hidden><span data-ui="Tempo de preparo">Tempo de preparo</span><select id="roomPickSeconds"><option value="30">30 s</option><option value="45">45 s</option><option value="60" selected>60 s</option></select></label>
+    <label class="create-room-public"><input type="checkbox" id="roomOpen"> <span data-ui="Sala pública">Sala pública</span></label>
+  </div>
+  <div class="create-room-details"><p id="roomSummary" class="small"></p><button type="button" data-format-info="roomFmt" data-ui="Saiba mais">Saiba mais</button></div>
+  <button class="go" id="createConfirm" data-ui="Confirmar e criar sala">Confirmar e criar sala</button>
+</dialog><script src="/socket.io/socket.io.js"></script>
 <script>
 const UI_TEXT = {
+  "Campeonatos Regionais":{"en":"Regional championships","es":"Campeonatos regionales"},
+  "Campeonatos":{"en":"Championships","es":"Campeonatos"},
+  "Índia":{"en":"India","es":"India"},
+  "América Latina":{"en":"Latin America","es":"América Latina"},
+  "Sudeste Asiático":{"en":"Southeast Asia","es":"Sudeste Asiático"},
+  "Ásia":{"en":"Asia","es":"Asia"},
+  "Mundial":{"en":"Global","es":"Mundial"},
+  "Campeonatos Nacionais":{en:"National Championships",es:"Campeonatos Nacionales"},
+  "Pré Temporada":{en:"Preseason",es:"Pretemporada"},
+  "Campeonatos Mundiais":{en:"World Championships",es:"Campeonatos Mundiales"},
+  "Configurar sala":{en:"Room settings",es:"Configurar sala"},
+  "Escolher split":{en:"Choose split",es:"Elegir split"},
+  "Formato oficial":{en:"Official format",es:"Formato oficial"},
+  "{0} dias de {1} quedas na classificatória":{en:"{0} qualifying days of {1} matches",es:"{0} días clasificatorios de {1} partidas"},
 "Senha da sala":{"en":"Room password","es":"Contraseña de la sala"},
 "Sala privada":{"en":"Private room","es":"Sala privada"},
 "Digite a senha para entrar ou assistir.":{"en":"Enter the password to join or watch.","es":"Introduce la contraseña para entrar o mirar."},
@@ -925,6 +988,7 @@ const UI_TEXT = {
   "fora da função":{"en":"out of position","es":"fuera de función"},
   "improvisando":{"en":"improvising","es":"improvisando"},
   "Improvisa de {0}":{"en":"Can also play {0}","es":"Improvisa de {0}"},
+  "Também joga de {0}":{"en":"Also plays {0}","es":"También juega de {0}"},
   "Picks e bans":{"en":"Picks and bans","es":"Picks y bans"},
   "Picks e bans prontos. O mapa já vai começar.":{"en":"Picks and bans done. The map starts soon.","es":"Picks y bans listos. El mapa empieza pronto."},
   "Trocar {0} por {1}":{"en":"Replace {0} with {1}","es":"Cambiar a {0} por {1}"},
@@ -1571,7 +1635,7 @@ const nz=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCas
 const hue=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))%360,7);
 
 
-const socket=io({auth:done=>done({ftToken:ls.get("ftToken",""),bidUpdates:true,compactBids:true,lotUpdates:true,teamsDelta:true,historyDelta:true,historyAppend:true,liveTails:true,champFieldsDelta:true}),reconnectionAttempts:12,reconnectionDelayMax:30000});let S=null,DT={themes:{},teams:{},photos:{}},ROOMS=[],sel=-1,showTbl=false,t0=0,lastBid=null,lastIdx=0,seenSale=0,trd={i:0,to:null,j:0},cf={md:"4v4",fm:"liga",q:6,days:1},uname=ls.get("ffwsTechnicianNick",""),openChk=false,champTab="tabela";
+const socket=io({auth:done=>done({ftToken:ls.get("ftToken",""),bidUpdates:true,compactBids:true,lotUpdates:true,teamsDelta:true,historyDelta:true,historyAppend:true,liveTails:true,champFieldsDelta:true}),reconnectionAttempts:12,reconnectionDelayMax:30000});let S=null,DT={themes:{},teams:{},photos:{}},ROOMS=[],sel=-1,showTbl=false,t0=0,lastBid=null,lastIdx=0,seenSale=0,trd={i:0,to:null,j:0},cf={md:"4v4",fm:"liga",q:6,days:1},uname=ls.get("ffwsTechnicianNick",""),champTab="tabela";
 let homeTheme="inicio", catalogTheme=ls.get("catalogTheme","br"), catalogTerm="", catalogRole="";
 let guideOpen=false, guideSection="";
 const guideTopics=[["guideFormats","Formatos"],["catalogBox","Cartas disponíveis"],["guidePlay","Como jogar"],["guideRewards","OVR e dinheiro"],["guideMap","Mapa da queda (BR)"]];
@@ -1593,7 +1657,9 @@ const photo=(i,theme=th())=>{const path=portraitPath(i,theme);const img=`<img lo
 const igl=i=>i.igl?` <span class="igl${i.iglAlt?" igl-alt":""}" title="${ui(i.iglAlt?"Improvisa de IGL":"Capitão (IGL)")}">IGL</span>`:"";
 // alt = função que o jogador improvisa (ex.: bomber que também joga de rush)
 const alt=i=>i.alt?`<span class="alt-role" title="${ui("Improvisa de {0}",i.alt)}">/${i.alt}</span>`:"";
-const role=i=>i.k==="p"&&i.role==="JOGADOR"?ui("Jogador"):i.k=="p"?`<span class="role-line"><img class="ri" src="/img/icons/${i.role}.webp" alt=""> ${i.role}${igl(i)}</span>${alt(i)}`:tr(i.k=="c"?"coach":"analyst");
+// role2 = função que o jogador joga de verdade (dupla função, não é improviso)
+const role2=i=>i.role2?`<span class="role2" title="${ui("Também joga de {0}",i.role2)}"> · ${i.role2}</span>`:"";
+const role=i=>i.k==="p"&&i.role==="JOGADOR"?ui("Jogador"):i.k=="p"?`<span class="role-line"><img class="ri" src="/img/icons/${i.role}.webp" alt=""> ${i.role}${role2(i)}${igl(i)}</span>${alt(i)}`:tr(i.k=="c"?"coach":"analyst");
 const ov=i=>i.r==null?"?":i.b>0?`${i.r-i.b} <span class="synergy-tag">+${i.b}</span>`:i.r,fl=i=>i.fl?`<img class="fl" src="/img/flags/${i.fl}.webp" alt="">`:"";
 const watchKey=(theme,i)=>"ffws.watch."+JSON.stringify([theme,i.k,i.team,i.n]);
 const watching=(theme,i)=>localStorage.getItem(watchKey(theme,i))==="1";
@@ -1601,7 +1667,7 @@ function watchButton(i,theme,index){
   const marked=watching(theme,i);
   return `<button type="button" data-watch="${index}" aria-pressed="${marked}" aria-label="${ui("Observar carta")} · ${playerName(i)}">${marked?"★":"☆"}</button>`;
 }
-const catalogCard=(i,theme,index)=>`<div class="card ${ftCard(i,theme)}"><div class="ph">${photo(i,theme)}</div><div><b>${fl(i)}${playerName(i)}${theme==="ewc"?igl(i):""}</b><small>${i.team} · ${role(i)}</small>${(theme==="ewc"||theme==="nfa")&&i.note?`<small class="note">${String(i.note).replace(/[&<>"]/g,"")}</small>`:""}</div><span class="tl">${lg(i.team,theme)}</span>${watchButton(i,theme,index)}</div>`;
+const catalogCard=(i,theme,index)=>`<div class="card ${ftCard(i,theme)}"><div class="ph">${photo(i,theme)}</div><div><b>${fl(i)}${playerName(i)}</b><small>${i.team} · ${role(i)}</small>${(theme==="ewc"||theme==="nfa")&&i.note?`<small class="note">${String(i.note).replace(/[&<>"]/g,"")}</small>`:""}</div><span class="tl">${lg(i.team,theme)}</span>${watchButton(i,theme,index)}</div>`;
 const playerName=i=>i.fictional?ui("Fictício {0}",i.n.split(" ").at(-1)):i.n;
 const card=i=>`<div class="card ${ftCard(i)}" style="--c:${RC[i.role]}"><div class="ph">${photo(i)}</div><div><b>${fl(i)}${playerName(i)}</b><small>${role(i)} · ${i.team}</small>${i.note?`<small class="note">✦ ${String(i.note).replace(/[&<>"]/g,"")}</small>`:""}</div><span class="rt">${ov(i)}</span>${ftCard(i)?"":`<span class="tl">${lg(i.team)}</span>`}</div>`;
 // média de dinheiro por vaga que falta (saldo ÷ vagas abertas), com as vagas no title
@@ -1622,7 +1688,7 @@ const paid=x=>x&&x.paid!=null?` · <span class="paid">R$ ${x.paid}</span>`:"";
 function mineOut(t){const tile=(x,slot,label)=>x?`<div class="tile out-pick ${t.out===slot?"out-sel":""}" data-out="${slot}" role="button" tabindex="0" title="${ui("Marcar para troca")}"><div class="ph">${photo(x)}</div><div><small>${label}</small><b>${fl(x)}${playerName(x)}</b>${typeof slot==="number"?`<small>${x.role}${igl(x)}${paid(x)}</small>`:x.paid!=null?`<small>${paid(x).slice(3)}</small>`:""}</div><span class="rt">${ov(x)}</span>${t.out===slot?`<span class="out-tag">⇄ ${ui("Troca")}</span>`:""}</div>`:`<div class="tile empty"><div class="ph"></div><div><small>${label}</small></div></div>`;
 return `<div class="tiles">${Array.from({length:5},(_,i)=>tile(t.p[i],i,i<4?tr("starter"):tr("reserve"))).join("")}${tile(t.c,"c",tr("coach"))}${tile(t.a,"a",tr("analyst"))}</div>`}
 // ---------- chrome (cabeçalho, tema, idioma) ----------
-function chrome(){localizeControls();renderSitePoll();document.title={pt:"Leilão FFWS",en:"FFWS Auction",es:"Subasta FFWS"}[lang];document.documentElement.dataset.mode=mode;document.documentElement.dataset.theme=!S&&["ewc","nfa"].includes(quickSel)?quickSel:th();document.documentElement.lang=lang;document.body.style.backgroundImage=th()==="nfa"?"url(/img/themes/nfa/bg.webp)":th()==="ffcm"?"url(/img/themes/ffcm/bg.png)":th()==="laff"?"url(/laff/bg.png)":th()==="ewc"?mode==="light"?"url(/img/themes/ewc/bg-light.webp)":"url(/img/themes/ewc/mural.webp)":`url(/img/themes/${th()==="globals"?"inicio":th()}/bg.jpg${th()==="legends"?"?v=5":""})`;
+function chrome(){localizeControls();renderSitePoll();document.title={pt:"Leilão FFWS",en:"FFWS Auction",es:"Subasta FFWS"}[lang];document.documentElement.dataset.mode=mode;document.documentElement.dataset.theme=!S&&chosenChamp&&chosenChamp!=="ffcm"?chosenChamp:th();document.documentElement.lang=lang;document.body.style.backgroundImage=th()==="nfa"?"url(/img/themes/nfa/bg.webp)":th()==="ffcm"?"url(/img/themes/ffcm/bg.png)":th()==="laff"?"url(/laff/bg.png)":th()==="copa"?"url(/img/themes/copa/bg.webp)":th()==="br1"?"url(/img/themes/br/bg.jpg)":["sea","ffmic","ffmai"].includes(th())?"url(/img/themes/inicio/bg.jpg)":th()==="ewc"?mode==="light"?"url(/img/themes/ewc/bg-light.webp)":"url(/img/themes/ewc/mural.webp)":`url(/img/themes/${th()==="globals"?"inicio":th()}/bg.jpg${th()==="legends"?"?v=5":""})`;
 $("#top").innerHTML=`<img class="site-logo" src="/img/brand/leilao-ffws-logo-192.png" alt="Leilão FFWS"><h1>${tr("title")}</h1>${!S?`<nav class="mural-nav"><a href="#jogar" data-mural-jump>${ui("Jogar")}</a><a href="#salas" data-mural-jump>${tr("open_rooms")}</a><a href="#rankBox" data-mural-jump>${ui("Ranking")}</a></nav>`:""}<div class="ctl">${!S?`<button id="adminOpen">Admin</button>`:""}<select id="lg" aria-label="${ui("Idioma")}">${[["pt","PT"],["en","EN"],["es","ES"]].map(([v,n])=>`<option value="${v}" ${v==lang?"selected":""}>${n}</option>`).join("")}</select><button id="md" aria-label="${tr(mode=="dark"?"o_light":"o_dark")}">${mode=="dark"?"☀":"☾"}</button></div>`;
 if($("#adminOpen"))$("#adminOpen").onclick=openAdminDialog;$("#lg").onchange=e=>{lang=e.target.value;ls.set("lang",lang);chrome();render()};$("#md").onclick=()=>{mode=mode=="dark"?"light":"dark";ls.set("mode",mode);chrome()}}
 // ---------- rede ----------
@@ -1634,7 +1700,24 @@ function restoreLiveTails(target, previous, tails) {
   }
   return true;
 }
-fetch("/api/data").then(r=>r.json()).then(d=>{DT=d;if(DT.themes?.[catalogTheme]?.locked){catalogTheme="br";ls.set("catalogTheme",catalogTheme);}const ffcmChoice=document.querySelector('[data-champ="ffcm"]');ffcmChoice.disabled=d.themes?.ffcm?.locked!==false;if(!ffcmChoice.disabled)ffcmChoice.querySelector("small").textContent="Clash Squad · 4v4";chrome();render()});
+async function loadCatalog(){
+  for(let attempt=0;attempt<3;attempt++){
+    const response=await fetch("/api/data").catch(()=>null);
+    if(response?.ok){
+      DT=await response.json();
+      if(DT.themes?.[catalogTheme]?.locked){catalogTheme="br";ls.set("catalogTheme",catalogTheme);}
+      if($("#createDialog").open)roomForm();
+      chrome();
+      render();
+      return;
+    }
+    if(attempt===2 || (response && response.status!==429))return;
+    const retryAfter=response?.headers.get("Retry-After");
+    const delay=retryAfter?(/^[0-9]+$/.test(retryAfter)?Number(retryAfter)*1000:Date.parse(retryAfter)-Date.now()):0;
+    await new Promise(resolve=>setTimeout(resolve,Math.max(1000*(attempt+1),Math.min(60000,delay||0))));
+  }
+}
+loadCatalog().catch(error=>console.warn("Catálogo indisponível",error));
 socket.on("state",s=>{
   clearTimeout(resumeTimer);resumeAttempts=0;
   const previous=S;
@@ -2196,7 +2279,7 @@ function restoreFeed() {
   playbackTimer = setInterval(draw, 160);
 }
 socket.on("feed",()=>{if(S?.ch?.live)restoreFeed()});
-let chosenChamp="br", quickSel="inicio", previousRoomChamp;
+let chosenChamp="", quickSel="inicio", brSplitsOpen=false, homeChampTab="championships", previousRoomChamp;
 const createRoomPasswordLabel=document.createElement("label");
 createRoomPasswordLabel.innerHTML='<span class="ui-label" data-ui="Senha da sala">Senha da sala</span><input id="createRoomPassword" type="password" autocomplete="new-password" minlength="4" maxlength="64">';
 $("#roomOpen").closest("label").after(createRoomPasswordLabel);
@@ -2219,32 +2302,48 @@ const NFA_LABEL="NFA Legends";
 const NFA_RULES="Point Rush em 2 dias de 6 quedas. Os 6 primeiros e o time do MVP recebem bônus para a Grande Final de 10 quedas.";
 const FFCM_LABEL="FFCM-BR · 2º Split 2026";
 const FFCM_RULES="Dois grupos de quatro em BO3. Os dois primeiros de cada grupo vão à chave superior e os demais à inferior. G1 a G7 em BO3, G8 a G10 em BO5. Cada mapa vai até 6 rounds vencidos.";
+const OFFICIAL_ROOM_INFO={
+ br1:"Quatro grupos de 4. Top 12 na final. Champion Rush de 160 pontos, com até 16 quedas na final.",
+ copa:"Quatro grupos de 6. Top 6 direto e mais 6 pela repescagem. Final de até 16 quedas com Champion Rush de 160 pontos.",
+ sea:"Classificatória em três grupos. Segunda fase por potes. Point Rush e final em Champion Rush de 110 pontos.",
+ ffmic:"Modo a partir do Knockout de 18 equipes, com potes, Point Rush e Champion Rush de 110 pontos.",
+ ffmai:"Três grupos de 6 no evento principal. Top 12 na final com Champion Rush de 110 pontos."
+};
 function roomForm(){
  syncCreateRoomPassword();
- const mode=$("#roomMode"), fmt=$("#roomFmt"), total=$("#roomTotal");
- const nfa=chosenChamp==="nfa", ffcm=chosenChamp==="ffcm", newEwc=chosenChamp==="ewc"&&previousRoomChamp!==chosenChamp;
+ const fmt=$("#roomFmt"), total=$("#roomTotal");
+ const nfa=chosenChamp==="nfa", ffcm=chosenChamp==="ffcm", official=DT.themes[chosenChamp]?.official;
+ const officialDefault=(chosenChamp==="ewc"||official)&&previousRoomChamp!==chosenChamp;
  previousRoomChamp=chosenChamp;
- mode.disabled=ffcm||nfa;
- if(ffcm) mode.value="4v4";
- else if(nfa||newEwc) mode.value="br";
- $("#roomPrepField").style.display=mode.value==="br"?"":"none";
- const old=newEwc?"cf":fmt.value, count=+total.value||8;
- const formats=ffcm?[["misto",FFCM_LABEL]]:nfa?[["pc","Point Rush + Grande Final"]]:mode.value==="br"
-   ?[["pc","Pontos corridos"],["cr","Champion Rush"],["cf","Classificatória + Final"]]
-   :[["liga","Pontos corridos"],["copa","Mata-mata"],["misto","Grupos + mata-mata"]];
+ $("#createRoomChamp").textContent=DT.themes[chosenChamp]?.name||$(`[data-quick-theme="${chosenChamp}"] strong`)?.textContent||chosenChamp.toUpperCase();
+ $("#createRoomMode").textContent=ffcm?"Clash Squad · 4v4":"Battle Royale";
+ $("#roomPrepField").hidden=ffcm;
+ const old=officialDefault?"cf":fmt.value, count=+total.value||8;
+ const formats=ffcm?[["misto",FFCM_LABEL]]:nfa?[["pc","Point Rush + Grande Final"]]
+   :[["pc","Pontos corridos"],["cr","Champion Rush"],["cf",official?"Formato oficial":"Classificatória + Final"]];
  fmt.innerHTML=formats.map(([value,label])=>'<option value="'+value+'">'+ui(label)+'</option>').join("");
  if(formats.some(([value])=>value===old)) fmt.value=old;
- const ewc=chosenChamp==="ewc"&&fmt.value==="cf";
+ const ewc=chosenChamp==="ewc"&&fmt.value==="cf", fixedOfficial=official&&fmt.value==="cf";
  const max=Math.min(fmt.value==="cf"?24:12,DT.teams[chosenChamp]?.length||12,Math.floor((DT.catalog?.[chosenChamp]?.filter(card=>card.k==="p").length||48)/4));
  const min=nfa?12:ffcm?8:fmt.value==="misto"?4:2;
  fmt.disabled=ffcm||nfa;
- total.disabled=ffcm||ewc||nfa;
+ total.disabled=ffcm||ewc||nfa||!!fixedOfficial;
  total.innerHTML=Array.from({length:Math.max(1,max-min+1)},(_,i)=>'<option>'+(i+min)+'</option>').join("");
- total.value=nfa?12:ffcm?8:ewc?max:Math.max(min,Math.min(count,max));
+ total.value=nfa?12:ffcm?8:fixedOfficial?official.total:ewc?max:Math.max(min,Math.min(count,max));
  $("#roomSummary").textContent=nfa?NFA_LABEL+" · "+ui("{0} equipes",12)+" · "+ui(NFA_RULES):ffcm?ui(FFCM_LABEL)+" · "+ui("{0} equipes",8)+" · "+ui(FFCM_RULES)
    :ewc?ui("EWC 2026 · 2 grupos de 12 · Repescagem · Champion Rush a 90 pontos")
-   :[DT.themes[chosenChamp]?.name||chosenChamp.toUpperCase(),ui("{0} equipes",total.value),fmt.selectedOptions[0].textContent,ui("5 jogadores, coach e analista")].join(" · ");
-} ["#roomMode","#roomFmt","#roomTotal"].forEach(id=>$(id).onchange=roomForm); $$("[data-champ]").forEach(b=>b.onclick=()=>{chosenChamp=b.dataset.champ; $$("[data-champ]").forEach(x=>x.classList.toggle("on",x===b));roomForm()}); $("#createConfirm").onclick=()=>{ if(!$("#roomOpen").checked){validateRoomPasswordInput(createRoomPassword);if(!createRoomPassword.reportValidity())return;} const password=$("#roomOpen").checked?undefined:createRoomPassword.value; createRoomPassword.value=""; $("#createDialog").close(); socket.emit("create",{name:uname,open:$("#roomOpen").checked,password,theme:chosenChamp,total:+$("#roomTotal").value,mode:$("#roomMode").value,fmt:$("#roomFmt").value,roomName:$("#roomName").value,pickSeconds:+$("#roomPickSeconds").value})};
+   :fixedOfficial?[ui("{0} equipes",official.total),ui("{0} dias de {1} quedas na classificatória",official.days,official.q),ui(OFFICIAL_ROOM_INFO[chosenChamp])].join(" · ")
+   :[ui("{0} equipes",total.value),fmt.selectedOptions[0].textContent].join(" · ");
+}
+["#roomFmt","#roomTotal"].forEach(id=>$(id).onchange=roomForm);
+$("#createConfirm").onclick=()=>{
+ const open=$("#roomOpen").checked;
+ if(!open){validateRoomPasswordInput(createRoomPassword);if(!createRoomPassword.reportValidity())return;}
+ const password=open?undefined:createRoomPassword.value;
+ createRoomPassword.value="";
+ $("#createDialog").close();
+ socket.emit("create",{name:uname,open,password,theme:chosenChamp,total:+$("#roomTotal").value,fmt:$("#roomFmt").value,roomName:$("#roomName").value,pickSeconds:+$("#roomPickSeconds").value});
+};
 
 function renderExtras(){
  const playing=S&&S.st!=="lobby";
@@ -2554,7 +2653,7 @@ document.addEventListener("click",event=>{
   if(!info)return;
   const theme=S?.cfg.theme||chosenChamp;
   $("#formatTitle").textContent=ui(theme==="nfa"?NFA_LABEL:theme==="ffcm"?FFCM_LABEL:info[0]);
-  $("#formatDescription").textContent=theme==="nfa"?ui(NFA_RULES):theme==="ffcm"?ui(FFCM_RULES):fmt==="cf"&&theme==="ewc"
+  $("#formatDescription").textContent=theme==="nfa"?ui(NFA_RULES):theme==="ffcm"?ui(FFCM_RULES):fmt==="cf"&&OFFICIAL_ROOM_INFO[theme]?ui(OFFICIAL_ROOM_INFO[theme]):fmt==="cf"&&theme==="ewc"
     ? ui("EWC 2026 · 2 grupos de 12 · Repescagem · Champion Rush a 90 pontos")+". "+ui(formatDetails.cr[1],90)
     : ui(info[1],rushHelpPoints(theme));
   $("#formatDialog").showModal();
@@ -2685,25 +2784,62 @@ function homeGuide(){
     </section>
   </div></details>`;
 }
+const HOME_REGIONS={
+  br:["Brasil",["brazil"]],
+  india:["Índia",["india"]],
+  latam:["América Latina",["mexico","colombia","peru","argentina"]],
+  sea:["Sudeste Asiático",["indonesia","thailand","vietnam","malaysia"]],
+  asia:["Ásia",["india","indonesia","pakistan","thailand"]],
+  world:["Mundial",[]]
+};
+function homeRegion(key){
+  const [label,flags]=HOME_REGIONS[key];
+  return '<span class="home-region">'+(flags.length?flags.map(flag=>'<img src="/img/flags/'+flag+'.webp" alt="">').join(""):'<span aria-hidden="true">🌐</span>')+'<span>'+ui(label)+'</span></span>';
+}
 function home(){
 const q=new URLSearchParams(location.search).get("sala")?.toUpperCase().match(/^[A-Z]{4}$/)?.[0]||"";
-$("#v").innerHTML=`<div class="home-grid"><section class="panel home-card" id="jogar"><h2>${tr("home_h")}</h2><p>${tr("home_p")}</p><div class="home-form">
-<label for="nm">${tr("yourname")}<input id="nm" maxlength="18" value="${uname.replace(/[<>&"']/g,"")}" placeholder="Seu nick"></label>
-<div><small class="small" style="display:block;margin-bottom:5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em">${ui("Campeonato")}</small><div id="homeChamps" class="home-champs" role="group" aria-label="${ui("Campeonato")}">
-<button type="button" class="home-champ" data-quick-theme="ffcm" aria-pressed="${quickSel==="ffcm"}"><img class="lg-d" src="/img/themes/ffcm/white.png" alt=""><img class="lg-l" src="/img/themes/ffcm/black.png" alt=""><strong>FFCM-BR</strong><small>${DT.themes?.ffcm?.locked!==false?ui("Bloqueado · 4v4"):"Clash Squad · 4v4"}</small></button>
-<button type="button" class="home-champ" data-quick-theme="globals" aria-pressed="${quickSel==="globals"}"><img class="lg-d" src="/img/themes/inicio/white.webp" alt=""><img class="lg-l" src="/img/themes/inicio/brand-light.webp" alt=""><strong>FFWS Global</strong><small>Mundial · 24</small></button>
-<button type="button" class="home-champ" data-quick-theme="ewc" aria-pressed="${quickSel==="ewc"}"><span class="ewc-brand-frame"><img class="lg-d" src="/img/themes/ewc/card-dark.webp" alt=""><img class="lg-l" src="/img/themes/ewc/card-light.webp" alt=""></span><strong>EWC 2026</strong><small>Mundial · 24</small></button>
-<button type="button" class="home-champ" data-quick-theme="nfa" aria-pressed="${quickSel==="nfa"}"><span class="nfa-emblem" aria-hidden="true"><span>NFA</span><span>LEGENDS</span></span><strong>NFA Legends</strong><small>${ui("{0} equipes",DT.teams.nfa?.length||60)}</small></button>
-<button type="button" class="home-champ" data-quick-theme="br" aria-pressed="${quickSel==="br"}"><img class="lg-d" src="/img/themes/br/white.webp" alt=""><img class="lg-l" src="/img/themes/br/brand-light.webp" alt=""><strong>FFWS-BR</strong><small>Brasil · 14</small></button>
-<button type="button" class="home-champ" data-quick-theme="laff" aria-pressed="${quickSel==="laff"}"><img src="/laff/logo.png" alt=""><strong>LAFF</strong><small>Split 2 · 24</small></button>
-<button type="button" class="home-champ" data-quick-theme="latam" aria-pressed="${quickSel==="latam"}"><img class="lg-d" src="/img/themes/latam/white.webp" alt=""><img class="lg-l" src="/img/themes/latam/brand-light.webp" alt=""><strong>FFWS LATAM</strong><small>LATAM · 24</small></button>
-
-<button type="button" class="home-champ" data-quick-theme="legends" aria-pressed="${quickSel==="legends"}"><img class="lg-d" src="/img/themes/legends/white.webp?v=4" alt=""><img class="lg-l" src="/img/themes/legends/black.webp?v=4" alt=""><strong>Legends</strong><small>FFWS · ${ui("Lendas")}</small></button>
-</div></div>
-<div class="home-cta-row"><button class="go" id="cr">${tr("create")}</button><label class="check-public"><input type="checkbox" id="oc" ${openChk?"checked":""}> ${tr("open_chk")}</label></div>
+$("#v").innerHTML=`<div class="home-grid"><section class="panel home-card" id="jogar" aria-labelledby="homeCreateTitle"><h2 id="homeCreateTitle">${tr("create")}</h2><div class="home-form">
+<div id="homeChamps">
+<div class="home-champ-tabs" role="group" aria-label="${ui("Campeonatos")}">
+<button type="button" data-champ-tab="championships" aria-controls="homeChampionships" aria-pressed="${homeChampTab==="championships"}">${ui("Campeonatos")}</button>
+<button type="button" data-champ-tab="legends" aria-controls="homeLegends" aria-pressed="${homeChampTab==="legends"}">Legends</button>
+</div>
+<div class="home-champ-pane" id="homeChampionships" ${homeChampTab==="championships"?"":"hidden"}>
+<section class="home-champ-group" aria-labelledby="homeNational">
+<h3 id="homeNational">${ui("Campeonatos Nacionais")}</h3><div class="home-champs">
+<button type="button" class="home-champ" data-br-series aria-controls="brSplitPicker" aria-expanded="${brSplitsOpen}"><img class="lg-d" src="/img/themes/br/white.webp" alt=""><img class="lg-l" src="/img/themes/br/brand-light.webp" alt=""><span class="home-champ-label"><strong>FFWS-BR</strong><small>${ui("Escolher split")}</small>${homeRegion("br")}</span></button>
+<div id="brSplitPicker" class="home-split-picker" role="group" aria-label="${ui("Escolher split")}" ${brSplitsOpen?"":"hidden"}>
+<button type="button" data-quick-theme="br1" aria-pressed="${quickSel==="br1"}">Split 1 <small>· ${ui("{0} equipes",16)}</small></button>
+<button type="button" data-quick-theme="br" aria-pressed="${quickSel==="br"}">Split 2 <small>· ${ui("{0} equipes",14)}</small></button>
+</div>
+<button type="button" class="home-champ" data-quick-theme="ffcm" ${DT.themes?.ffcm?.locked!==false?"disabled":""} aria-pressed="${quickSel==="ffcm"}"><img class="lg-d" src="/img/themes/ffcm/white.png" alt=""><img class="lg-l" src="/img/themes/ffcm/black.png" alt=""><span class="home-champ-label"><strong>FFCM-BR</strong><small>${DT.themes?.ffcm?.locked!==false?ui("Bloqueado · 4v4"):"Clash Squad · 4v4"}</small>${homeRegion("br")}</span></button>
+<button type="button" class="home-champ" data-quick-theme="laff" aria-pressed="${quickSel==="laff"}"><img src="/laff/logo.png" alt=""><span class="home-champ-label"><strong>LAFF</strong><small>Split 2 · 24</small>${homeRegion("br")}</span></button>
+<button type="button" class="home-champ" data-quick-theme="ffmic" aria-pressed="${quickSel==="ffmic"}"><img src="/img/themes/ffmic/brand.webp" alt=""><span class="home-champ-label"><strong>FFMIC Fall</strong><small>${ui("{0} equipes",18)}</small>${homeRegion("india")}</span></button>
+</div></section>
+<section class="home-champ-group" aria-labelledby="homeRegional">
+<h3 id="homeRegional">${ui("Campeonatos Regionais")}</h3><div class="home-champs">
+<button type="button" class="home-champ" data-quick-theme="latam" aria-pressed="${quickSel==="latam"}"><img class="lg-d" src="/img/themes/latam/white.webp" alt=""><img class="lg-l" src="/img/themes/latam/brand-light.webp" alt=""><span class="home-champ-label"><strong>FFWS LATAM</strong><small>LATAM · 24</small>${homeRegion("latam")}</span></button>
+<button type="button" class="home-champ" data-quick-theme="sea" aria-pressed="${quickSel==="sea"}"><img class="lg-d" src="/img/themes/sea/brand.webp" alt=""><img class="lg-l" src="/img/themes/sea/brand-light.webp" alt=""><span class="home-champ-label"><strong>FFWS SEA Fall</strong><small>${ui("{0} equipes",18)}</small>${homeRegion("sea")}</span></button>
+<button type="button" class="home-champ" data-quick-theme="ffmai" aria-pressed="${quickSel==="ffmai"}"><img src="/img/themes/ffmai/brand.webp" alt=""><span class="home-champ-label"><strong>FFMAI Fall</strong><small>${ui("{0} equipes",18)}</small>${homeRegion("asia")}</span></button>
+</div></section>
+<section class="home-champ-group" aria-labelledby="homePreseason">
+<h3 id="homePreseason">${ui("Pré Temporada")}</h3><div class="home-champs">
+<button type="button" class="home-champ" data-quick-theme="copa" aria-pressed="${quickSel==="copa"}"><img src="/img/themes/copa/brand.webp" alt=""><span class="home-champ-label"><strong>COPA FF 2026</strong><small>${ui("{0} equipes",24)}</small>${homeRegion("br")}</span></button>
+</div></section>
+<section class="home-champ-group" aria-labelledby="homeWorld">
+<h3 id="homeWorld">${ui("Campeonatos Mundiais")}</h3><div class="home-champs">
+<button type="button" class="home-champ" data-quick-theme="globals" aria-pressed="${quickSel==="globals"}"><img class="lg-d" src="/img/themes/inicio/white.webp" alt=""><img class="lg-l" src="/img/themes/inicio/brand-light.webp" alt=""><span class="home-champ-label"><strong>FFWS Global</strong><small>${ui("{0} equipes",24)}</small>${homeRegion("world")}</span></button>
+<button type="button" class="home-champ" data-quick-theme="ewc" aria-pressed="${quickSel==="ewc"}"><span class="ewc-brand-frame"><img class="lg-d" src="/img/themes/ewc/card-dark.webp" alt=""><img class="lg-l" src="/img/themes/ewc/card-light.webp" alt=""></span><span class="home-champ-label"><strong>EWC 2026</strong><small>${ui("{0} equipes",24)}</small>${homeRegion("world")}</span></button>
+</div></section>
+</div>
+<div class="home-champ-pane" id="homeLegends" ${homeChampTab==="legends"?"":"hidden"}>
+<div class="home-champs"><button type="button" class="home-champ" data-quick-theme="nfa" aria-pressed="${quickSel==="nfa"}"><span class="nfa-emblem" aria-hidden="true"><span>NFA</span><span>LEGENDS</span></span><span class="home-champ-label"><strong>NFA Legends</strong><small>${ui("{0} equipes",DT.teams.nfa?.length||60)}</small>${homeRegion("br")}</span></button><button type="button" class="home-champ" data-quick-theme="legends" aria-pressed="${quickSel==="legends"}"><img class="lg-d" src="/img/themes/legends/white.webp?v=4" alt=""><img class="lg-l" src="/img/themes/legends/black.webp?v=4" alt=""><span class="home-champ-label"><strong>FFWS Legends</strong><small>${ui("Lendas")}</small>${homeRegion("world")}</span></button></div>
+</div>
+</div>
+<button class="go" id="cr" ${chosenChamp?"":"disabled"}>${tr("create")}</button>
 <div id="sandboxBox" class="sb-card" hidden><div class="sb-card-hd"><span>⚡ Modo Teste Rápido</span><span>12 Times · 60 FPS</span></div><div class="sb-card-row"><select id="sbTheme" aria-label="Tema de teste"><option value="globals">FFWS Global 2026</option><option value="ewc">EWC 2026</option><option value="br">FFWS Brasil</option><option value="laff">LAFF 2026</option><option value="latam">LATAM</option><option value="legends">Legends</option></select><button type="button" class="go" id="sbPlay">▶ Jogar BR Agora</button></div></div>
-<div class="join-fields"><label for="cd">${tr("code")}<input id="cd" maxlength="4" value="${q}" placeholder="ABCD"></label><button id="jn">${tr("join")}</button><button id="watch">${ui("Assistir")}</button></div>
-</div></section><section class="panel rooms-card" id="salas"><h2>${tr("open_rooms")}</h2><div id="or" class="public-rooms">${orHTML()}</div></section></div>${homeGuide()}`;
+</div></section><section class="panel rooms-card" id="salas"><h2>${tr("open_rooms")}</h2>
+<div id="or" class="public-rooms">${orHTML()}</div><div class="join-fields"><label for="cd">${tr("code")}<input id="cd" maxlength="4" value="${q}" placeholder="ABCD"></label><button id="jn">${tr("join")}</button><button id="watch">${ui("Assistir")}</button></div></section></div>${homeGuide()}`;
 const catalogRoleOf=card=>card.k==="p"?card.role:card.k;
 const catalogRoleLabel=key=>key==="c"?tr("coach"):key==="a"?tr("analyst"):key;
 function refreshCatalogRoles(){
@@ -2754,20 +2890,46 @@ $("#catalogTheme").onchange=e=>{
 };
 refreshCatalogRoles();
 refreshCatalog();
-const nm=()=>{
-  uname=$("#nm").value;
-  ls.set("ffwsTechnicianNick",uname);
-  return uname;
+const setBrSplits=open=>{
+ brSplitsOpen=open;
+ $("#brSplitPicker").hidden=!open;
+ $("[data-br-series]").setAttribute("aria-expanded",String(open));
 };
-$("#nm").oninput=nm;$("#oc").onchange=e=>openChk=e.target.checked;
-const syncQuickTheme=tid=>{quickSel=tid;if(tid!=="inicio")chosenChamp=tid;document.documentElement.dataset.theme=tid==="ffcm"?homeTheme:tid;$$("#homeChamps [data-quick-theme]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.quickTheme===tid)));$$(".champ-choice").forEach(b=>b.classList.toggle("on",b.dataset.champ===tid));const sbSel=$("#sbTheme");if(sbSel&&[...sbSel.options].some(o=>o.value===tid))sbSel.value=tid;};
+const resetQuickTheme=()=>{
+ quickSel="inicio"; chosenChamp="";
+ $("#cr").disabled=true;
+ document.documentElement.dataset.theme=homeTheme;
+ $$("#homeChamps [data-quick-theme][aria-pressed=true]").forEach(b=>b.setAttribute("aria-pressed","false"));
+};
+const syncChampTab=tab=>{
+ if(homeChampTab===tab)return;
+ homeChampTab=tab;
+ $("#homeChampionships").hidden=tab!=="championships";
+ $("#homeLegends").hidden=tab!=="legends";
+ $$("#homeChamps [data-champ-tab]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.champTab===tab)));
+ if(chosenChamp)resetQuickTheme();
+ setBrSplits(false);
+};
+$$("#homeChamps [data-champ-tab]").forEach(b=>b.onclick=()=>syncChampTab(b.dataset.champTab));
+const syncQuickTheme=tid=>{
+ quickSel=chosenChamp=tid;
+ document.documentElement.dataset.theme=tid==="ffcm"?homeTheme:tid;
+ setBrSplits(tid==="br"||tid==="br1");
+ $$("#homeChamps [data-quick-theme]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.quickTheme===tid)));
+ $("#cr").disabled=false;
+ const sbSel=$("#sbTheme");
+ if(sbSel&&[...sbSel.options].some(o=>o.value===tid))sbSel.value=tid;
+};
+$("[data-br-series]").onclick=()=>{
+ setBrSplits(!brSplitsOpen);
+ if(chosenChamp!=="br"&&chosenChamp!=="br1"||!brSplitsOpen)resetQuickTheme();
+};
 $$("#homeChamps [data-quick-theme]").forEach(b=>b.onclick=()=>syncQuickTheme(b.dataset.quickTheme));
-if($("#sbTheme"))$("#sbTheme").onchange=e=>{if(["globals","ewc","br","laff"].includes(e.target.value))syncQuickTheme(e.target.value);};
-$("#cr").onclick=()=>{if(DT.themes?.[chosenChamp]?.locked){window.alert(ui("Este campeonato está bloqueado."));return;}nm();$("#roomOpen").checked=openChk;$$(".champ-choice").forEach(b=>b.classList.toggle("on",b.dataset.champ===chosenChamp));roomForm();$("#createDialog").showModal()};$("#jn").onclick=()=>joinRoom($("#cd").value,nm());$("#watch").onclick=()=>joinRoom($("#cd").value,nm(),true);
+$("#cr").onclick=()=>{if(DT.themes?.[chosenChamp]?.locked){window.alert(ui("Este campeonato está bloqueado."));return;}roomForm();$("#createDialog").showModal()};$("#jn").onclick=()=>joinRoom($("#cd").value,uname);$("#watch").onclick=()=>joinRoom($("#cd").value,uname,true);
 fetch("/api/sandbox").then(r=>r.json()).then(d=>{
- if(!d?.sandbox)return;const box=$("#sandboxBox");if(box)box.hidden=false;const btn=$("#sbPlay");if(btn)btn.onclick=()=>{const n=nm().trim()||"Você";socket.emit("sandboxQuickBR",{name:n,theme:$("#sbTheme")?.value||chosenChamp||"globals",q:3});};
+ if(!d?.sandbox)return;const box=$("#sandboxBox");if(box)box.hidden=false;const btn=$("#sbPlay");if(btn)btn.onclick=()=>{const n=uname.trim()||"Você";socket.emit("sandboxQuickBR",{name:n,theme:$("#sbTheme")?.value||chosenChamp||"globals",q:3});};
 }).catch(()=>{});
-$("#or").onclick=e=>{const b=e.target.closest("[data-j]");if(b)joinRoom(b.dataset.j,nm(),b.hasAttribute("data-watch"))};if(socket.connected)socket.volatile.emit("list")}
+$("#or").onclick=e=>{const b=e.target.closest("[data-j]");if(b)joinRoom(b.dataset.j,uname,b.hasAttribute("data-watch"))};if(socket.connected)socket.volatile.emit("list")}
 setInterval(()=>{if(!S&&$("#or"))if(socket.connected)socket.volatile.emit("list")},4000);
 // ---------- lobby ----------
 socket.on("kicked",()=>{returnHome();alert(ui("Você foi removido da sala pelo líder."))});
@@ -2781,15 +2943,13 @@ document.addEventListener("click",event=>{
  if(button)socket.emit("startVote",{id:button.dataset.startVote,yes:button.getAttribute("aria-pressed")!=="true"});
 });
 function lobbyConfigHTML(c,n) {
- const br=c.mode==="br", fixedMode=["ffcm","nfa"].includes(c.theme), officialEwc=c.theme==="ewc"&&c.fmt==="cf";
+ const br=c.mode==="br", fixedMode=["ffcm","nfa"].includes(c.theme), officialEwc=c.fmt==="cf"&&(c.theme==="ewc"||Boolean(DT.themes[c.theme]?.official));
  const select=(id,label,items,current)=>items.length>1?`<label for="${id}"><span>${label}</span><select id="${id}">${items.map(([value,text])=>`<option value="${value}" ${String(value)===String(current)?"selected":""}>${text}</option>`).join("")}</select></label>`:"";
  const numbers=(min,max,label=String)=>Array.from({length:Math.max(0,max-min+1)},(_,i)=>[min+i,label(min+i)]);
- const modes=[["br","Battle Royale"],["4v4","4v4 · Clash Squad"]];
- const formats=br?[["pc","Pontos corridos"],["cr","Champion Rush"],["cf","Classificatória + Final"]]:[["liga","Pontos corridos"],["copa","Mata-mata"],["misto","Grupos + mata-mata"]];
+ const formats=br?[["pc","Pontos corridos"],["cr","Champion Rush"],["cf",DT.themes[c.theme]?.official?"Formato oficial":"Classificatória + Final"]]:[["liga","Pontos corridos"],["copa","Mata-mata"],["misto","Grupos + mata-mata"]];
  const themes=Object.entries(DT.themes).filter(([,x])=>!x.locked).map(([id,x])=>[id,x.name]);
  const groups=[
   select("th",tr("theme"),themes,c.theme),
-  fixedMode?"":select("lm",ui("Modalidade"),modes,c.mode),
   fixedMode?"":select("lf",ui("Formato"),formats.map(([k,v])=>[k,ui(v)]),c.fmt),
   fixedMode||officialEwc||c.fmt==="cr"?"":select("ldn",ui("Rodadas (dias)"),numbers(1,c.fmt==="cf"?16:10),c.days||1),
   !br||fixedMode||officialEwc||c.fmt==="cr"?"":select("lqn",ui(c.days>1||c.fmt==="cf"?"Quedas por dia":"Quedas"),numbers(1,24),c.q||6),
@@ -2831,7 +2991,7 @@ if(badgeSearch){
 const log=$("#chatLog");for(const m of s.chat||[]){const line=document.createElement("div");line.className=m.system?"chat-system":"chat-line";if(!m.system){const badge=document.createElement("span");badge.className="tl";badge.innerHTML=lg(m.logo);line.append(badge);}const txt=document.createElement("span");txt.textContent=m.system?ui(m.text,m.name):m.name+": "+m.text;line.append(txt);if(!m.system)txt.insertAdjacentHTML("beforeend",roomBadges(m));const time=document.createElement("small");time.textContent=new Date(m.time).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});line.append(time);log.append(line);}log.scrollTop=log.scrollHeight;$("#chatInput").value=draft;if(focused)$("#chatInput").focus({preventScroll:true});$("#chatForm").onsubmit=e=>{e.preventDefault();const input=$("#chatInput"),v=input.value.trim();if(v){socket.emit("chat",v);input.value="";}};$$("[data-lead]").forEach(b=>b.onclick=()=>{const m=s.members[+b.dataset.lead];if(m&&confirm(ui("Passar a liderança da sala para {0}?",m.name)))socket.emit("lead",m.id)});$$("[data-kick]").forEach(b=>b.onclick=()=>{const m=s.members[+b.dataset.kick];if(m&&confirm(ui("Remover {0} da sala?",m.name)))socket.emit("kick",m.id)});
 $("#cp").onclick=async()=>{$("#lk").select();try{if(navigator.clipboard)await navigator.clipboard.writeText($("#lk").value);else if(!document.execCommand("copy"))throw Error();$("#cp").textContent=ui("Link copiado!")}catch{$("#cp").textContent=ui("Selecione e copie o link")}};$("#rd").onclick=()=>socket.emit("ready");if($("#hm"))$("#hm").onchange=e=>socket.emit("hideMoney",e.target.checked);$$("[data-l]").forEach(b=>b.onclick=()=>socket.emit("badge",b.dataset.l));
 if(s.host){
- const configInputs={th:"theme",lm:"mode",lf:"fmt",ldn:"days",lqn:"q",lfin:"fin",lcls:"cls",tt:"total",bidSeconds:"bidSeconds",pickSeconds:"pickSeconds",geraEnabled:"geraEnabled",ho:"hideOver"};
+ const configInputs={th:"theme",lf:"fmt",ldn:"days",lqn:"q",lfin:"fin",lcls:"cls",tt:"total",bidSeconds:"bidSeconds",pickSeconds:"pickSeconds",geraEnabled:"geraEnabled",ho:"hideOver"};
  for(const [id,key] of Object.entries(configInputs)){
   const input=$("#"+id);if(!input)continue;
   input.onchange=()=>socket.emit("cfg",{[key]:input.type==="checkbox"?input.checked:["days","q","total","bidSeconds","pickSeconds"].includes(key)?+input.value:input.value});
@@ -3156,7 +3316,7 @@ const postResults={
 };
 // elencos para quem está assistindo: um card compacto por time (titulares, reserva e comissão, uma linha por carta)
 function sqTeam(t){const fm=t.form,fit=i=>i<4&&fm?.fit?.[i];
- const row=(p,i,label)=>p?`<div class="sq-row ${fit(i)&&fit(i)!=="ok"?"fit-"+fit(i):""}"><div class="ph">${photo(p)}</div><div class="sq-n"><b>${fl(p)}${playerName(p)}</b><small>${label||p.role}${alt(p)}${igl(p)}${fit(i)==="off"?" · "+ui("fora da função"):fit(i)==="alt"?" · "+ui("improvisando"):""}</small></div>${p.paid!=null?`<span class="paid">R$ ${p.paid}</span>`:""}<span class="rt">${ov(p)}</span></div>`:`<div class="sq-row empty">${ui("Vaga aberta")}</div>`;
+ const row=(p,i,label)=>p?`<div class="sq-row ${fit(i)&&fit(i)!=="ok"?"fit-"+fit(i):""}"><div class="ph">${photo(p)}</div><div class="sq-n"><b>${fl(p)}${playerName(p)}</b><small>${label||p.role}${role2(p)}${alt(p)}${igl(p)}${fit(i)==="off"?" · "+ui("fora da função"):fit(i)==="alt"?" · "+ui("improvisando"):""}</small></div>${p.paid!=null?`<span class="paid">R$ ${p.paid}</span>`:""}<span class="rt">${ov(p)}</span></div>`:`<div class="sq-row empty">${ui("Vaga aberta")}</div>`;
  const styN={adiantado:"Adiantado",atrasado:"Atrasado",agressivo:"Agressivo"}[t.sty]||"Misto";
  const status=!fm?"":fm.off||fm.alt?`<div class="sq-status bad">⚠ ${[fm.off?ui("{0} fora da função",fm.off):"",fm.alt?ui("{0} improvisando",fm.alt):""].filter(Boolean).join(", ")} (−${+(fm.off*4+fm.alt*1.5).toFixed(1)}% ${ui("de força")})</div>`:`<div class="sq-status">✓ ${ui("Todos os titulares na função")}</div>`;
  const spent=[...t.p,t.c,t.a].reduce((n,x)=>n+(x?.paid||0),0);
@@ -3861,4 +4021,4 @@ renderFutury();home();
   let seen=false;try{seen=!!localStorage.getItem("introVideoSeen")}catch{}
   if(!seen)addEventListener("load",()=>setTimeout(openIntroVideo,500));
 })();
-</script><script src="/futury-mapstream.js?v=20261212-preparo-afk"></script><script src="/futury-cs.js?v=20261209-lado-a"></script></body></html>
+</script><script src="/futury-mapstream.js?v=20261212-preparo-raio"></script><script src="/futury-cs.js?v=20261209-lado-a"></script></body></html>
