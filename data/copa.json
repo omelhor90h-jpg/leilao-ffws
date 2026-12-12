@@ -103,7 +103,8 @@
     {
       "n": "SIX EIGHT",
       "s": "SIX8",
-      "logo": "/img/themes/copa/teams/sixeight.webp"
+      "logo": "/img/themes/copa/teams/sixeight.webp",
+      "logoLight": "/img/themes/copa/teams/sixeight-light.webp"
     },
     {
       "n": "VIRTUS.PRO",
