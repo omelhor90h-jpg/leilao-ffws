@@ -66,6 +66,13 @@ table{width:100%;border-collapse:collapse}td,th{padding:6px 8px;text-align:left;
 .home-grid,.post-grid{display:grid;grid-template-columns:minmax(270px,.86fr) minmax(0,1.14fr);gap:16px;align-items:start}
 .home-card,.rooms-card,.roster-card,.trade-card,.vote-card{padding:clamp(15px,2.6vw,26px);min-width:0}
 .home-card h2,.rooms-card h2,.vote-card h2,.trade-card h2{margin:0 0 8px}.home-card p,.vote-card p{margin:6px 0 16px}
+.home-open-create{width:100%;min-height:50px;font-size:17px;margin-top:4px}
+.champ-dialog{border:none;border-radius:14px;padding:0;width:min(780px,94vw);max-height:88vh;background:var(--k2);color:var(--w);border-left:4px solid var(--y);overflow:auto}
+.champ-dialog::backdrop{background:rgba(0,0,0,.6)}
+.champ-dialog .champ-close{position:sticky;top:0;display:flex;justify-content:flex-end;margin:0;padding:8px 8px 0;background:var(--k2);z-index:3}
+.champ-dialog .champ-close button{background:var(--b2);color:var(--w);border:none;border-radius:50%;width:32px;height:32px;font-size:16px;cursor:pointer;line-height:1}
+.champ-dialog-h{margin:0 20px 6px;font-size:22px}
+.champ-dialog .home-form{padding:0 20px 20px}
 .home-form{display:grid;gap:13px}.home-form>label:not(.check-public),.trade-fields label{display:grid;gap:6px;font-size:13px;color:var(--mut)}
 .home-form input:not([type=checkbox]),.trade-fields select{width:100%;min-width:0}
 .home-form #cr{justify-self:start}.check-public{display:flex;align-items:center;gap:8px;font-size:13px}
@@ -2798,7 +2805,7 @@ function homeRegion(key){
 }
 function home(){
 const q=new URLSearchParams(location.search).get("sala")?.toUpperCase().match(/^[A-Z]{4}$/)?.[0]||"";
-$("#v").innerHTML=`<div class="home-grid"><section class="panel home-card" id="jogar" aria-labelledby="homeCreateTitle"><h2 id="homeCreateTitle">${tr("create")}</h2><div class="home-form">
+$("#v").innerHTML=`<div class="home-grid"><section class="panel home-card" id="jogar" aria-labelledby="homeCreateTitle"><h2 id="homeCreateTitle">${tr("create")}</h2><button type="button" class="go home-open-create" id="openCreate">${tr("create")}</button><dialog id="champDialog" class="champ-dialog"><form method="dialog" class="champ-close"><button aria-label="Fechar" data-ui-aria-label="Fechar">✕</button></form><h3 class="champ-dialog-h">${tr("create")}</h3><div class="home-form">
 <div id="homeChamps">
 <div class="home-champ-tabs" role="group" aria-label="${ui("Campeonatos")}">
 <button type="button" data-champ-tab="championships" aria-controls="homeChampionships" aria-pressed="${homeChampTab==="championships"}">${ui("Campeonatos")}</button>
@@ -2836,9 +2843,9 @@ $("#v").innerHTML=`<div class="home-grid"><section class="panel home-card" id="j
 <div class="home-champs"><button type="button" class="home-champ" data-quick-theme="nfa" aria-pressed="${quickSel==="nfa"}"><span class="nfa-emblem" aria-hidden="true"><span>NFA</span><span>LEGENDS</span></span><span class="home-champ-label"><strong>NFA Legends</strong><small>${ui("{0} equipes",DT.teams.nfa?.length||60)}</small>${homeRegion("br")}</span></button><button type="button" class="home-champ" data-quick-theme="legends" aria-pressed="${quickSel==="legends"}"><img class="lg-d" src="/img/themes/legends/white.webp?v=4" alt=""><img class="lg-l" src="/img/themes/legends/black.webp?v=4" alt=""><span class="home-champ-label"><strong>FFWS Legends</strong><small>${ui("Lendas")}</small>${homeRegion("world")}</span></button></div>
 </div>
 </div>
-<button class="go" id="cr" ${chosenChamp?"":"disabled"}>${tr("create")}</button>
+<button class="go" id="cr" ${chosenChamp?"":"disabled"}>${tr("create")}</button></div></dialog>
 <div id="sandboxBox" class="sb-card" hidden><div class="sb-card-hd"><span>⚡ Modo Teste Rápido</span><span>12 Times · 60 FPS</span></div><div class="sb-card-row"><select id="sbTheme" aria-label="Tema de teste"><option value="globals">FFWS Global 2026</option><option value="ewc">EWC 2026</option><option value="br">FFWS Brasil</option><option value="laff">LAFF 2026</option><option value="latam">LATAM</option><option value="legends">Legends</option></select><button type="button" class="go" id="sbPlay">▶ Jogar BR Agora</button></div></div>
-</div></section><section class="panel rooms-card" id="salas"><h2>${tr("open_rooms")}</h2>
+</section><section class="panel rooms-card" id="salas"><h2>${tr("open_rooms")}</h2>
 <div id="or" class="public-rooms">${orHTML()}</div><div class="join-fields"><label for="cd">${tr("code")}<input id="cd" maxlength="4" value="${q}" placeholder="ABCD"></label><button id="jn">${tr("join")}</button><button id="watch">${ui("Assistir")}</button></div></section></div>${homeGuide()}`;
 const catalogRoleOf=card=>card.k==="p"?card.role:card.k;
 const catalogRoleLabel=key=>key==="c"?tr("coach"):key==="a"?tr("analyst"):key;
@@ -2925,7 +2932,8 @@ $("[data-br-series]").onclick=()=>{
  if(chosenChamp!=="br"&&chosenChamp!=="br1"||!brSplitsOpen)resetQuickTheme();
 };
 $$("#homeChamps [data-quick-theme]").forEach(b=>b.onclick=()=>syncQuickTheme(b.dataset.quickTheme));
-$("#cr").onclick=()=>{if(DT.themes?.[chosenChamp]?.locked){window.alert(ui("Este campeonato está bloqueado."));return;}roomForm();$("#createDialog").showModal()};$("#jn").onclick=()=>joinRoom($("#cd").value,uname);$("#watch").onclick=()=>joinRoom($("#cd").value,uname,true);
+$("#openCreate").onclick=()=>$("#champDialog")?.showModal();
+$("#cr").onclick=()=>{if(DT.themes?.[chosenChamp]?.locked){window.alert(ui("Este campeonato está bloqueado."));return;}$("#champDialog")?.close();roomForm();$("#createDialog").showModal()};$("#jn").onclick=()=>joinRoom($("#cd").value,uname);$("#watch").onclick=()=>joinRoom($("#cd").value,uname,true);
 fetch("/api/sandbox").then(r=>r.json()).then(d=>{
  if(!d?.sandbox)return;const box=$("#sandboxBox");if(box)box.hidden=false;const btn=$("#sbPlay");if(btn)btn.onclick=()=>{const n=uname.trim()||"Você";socket.emit("sandboxQuickBR",{name:n,theme:$("#sbTheme")?.value||chosenChamp||"globals",q:3});};
 }).catch(()=>{});
