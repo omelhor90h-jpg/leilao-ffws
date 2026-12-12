@@ -16,7 +16,7 @@ function clockLabel(minutes) {
   return String(Math.floor(minutes / 60)).padStart(2, "0") + ":" + String(minutes % 60).padStart(2, "0");
 }
 
-export function drawDailyInsights(canvas, { day, peaks, samples, generatedAt, now }, logo) {
+export function drawDailyInsights(canvas, { day, peaks, samples, generatedAt, lastObservedAt = generatedAt, now, archived }, logo) {
   canvas.width = 1080;
   canvas.height = 1920;
   const ctx = canvas.getContext("2d");
@@ -53,10 +53,10 @@ export function drawDailyInsights(canvas, { day, peaks, samples, generatedAt, no
   const brandX = logo?.naturalWidth ? 157 : 60;
   if (logo?.naturalWidth) ctx.drawImage(logo, 60, 51, 80, 80);
   text("LEILÃO FFWS ONLINE", brandX, 103, 34, colors.text, 900);
-  text("INSIGHTS DO DIA", 60, 220, 76, colors.gold, 900);
+  text("RELATÓRIO DIÁRIO", 60, 220, 76, colors.gold, 900);
   text(day.split("-").reverse().join("/") + "  ·  Horário de Brasília", 64, 270, 30, colors.text, 700);
 
-  const latest = minuteOfDay(generatedAt);
+  const latest = minuteOfDay(lastObservedAt);
   const left = 154, right = 962;
   const points = samples.map(([at, ...values]) => ({ at, minute: minuteOfDay(at), values })).sort((a, b) => a.at - b.at);
   const recordedPeaks = metrics.map(({ key }) => peaks[key + "At"]).filter(Boolean).map(minuteOfDay);
@@ -90,7 +90,7 @@ export function drawDailyInsights(canvas, { day, peaks, samples, generatedAt, no
     text(numbers.format(peak), 96, top + 156, 60, colors.gold, 900);
     const peakWidth = ctx.measureText(numbers.format(peak)).width;
     if (peakAt) text("às " + clock.format(peakAt), 115 + peakWidth, top + 153, 27, colors.text, 700);
-    text("AGORA", right, top + 99, 23, colors.muted, 700, "right");
+    text(archived ? "ÚLTIMA LEITURA" : "AGORA", right, top + 99, 23, colors.muted, 700, "right");
     text(now ? numbers.format(now[key]) : "—", right, top + 153, 48, colors.text, 700, "right");
 
     ctx.fillStyle = "#17130f";
@@ -121,7 +121,7 @@ export function drawDailyInsights(canvas, { day, peaks, samples, generatedAt, no
   line(60, 1662, 1020, 1662, colors.border, 2);
   text("Picos observados em intervalos de 5 minutos.", 64, 1714, 26, colors.text, 700);
   text("Lacunas indicam períodos sem coleta.", 64, 1752, 25, colors.muted);
-  text("Conectados incluem espectadores · Gerado às " + clock.format(generatedAt), 64, 1791, 24, colors.muted);
+  text("Conectados incluem espectadores · Última coleta às " + clock.format(lastObservedAt), 64, 1791, 24, colors.muted);
 }
 
 export async function downloadDailyInsights(report) {

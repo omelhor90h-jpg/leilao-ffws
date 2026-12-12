@@ -125,7 +125,7 @@
     {
       "n": "HAAXSZ",
       "team": "LYON",
-      "r": 92,
+      "r": 93,
       "fl": "brazil",
       "role": "BOMBER",
       "igl": true,
@@ -135,7 +135,7 @@
     {
       "n": "GAMEZK1NG",
       "team": "LYON",
-      "r": 98,
+      "r": 99,
       "fl": "chile",
       "role": "RUSHER",
       "igl": true,
@@ -144,7 +144,7 @@
     {
       "n": "DELLA",
       "team": "LYON",
-      "r": 92,
+      "r": 93,
       "fl": "argentina",
       "role": "RUSHER",
       "note": "🏆 Campeões do FFWS LATAM 2026"
@@ -152,7 +152,7 @@
     {
       "n": "JOKER",
       "team": "LYON",
-      "r": 98,
+      "r": 99,
       "fl": "chile",
       "role": "SNIPER",
       "note": "🏆 Campeões do FFWS LATAM 2026"
@@ -160,7 +160,7 @@
     {
       "n": "JOACOZD",
       "team": "LYON",
-      "r": 96,
+      "r": 97,
       "fl": "chile",
       "role": "SNIPER",
       "note": "🏆 Campeões do FFWS LATAM 2026"
@@ -168,7 +168,7 @@
     {
       "n": "TURBO",
       "team": "LYON",
-      "r": 91,
+      "r": 92,
       "fl": "chile",
       "role": "RUSHER",
       "note": "🏆 Campeões do FFWS LATAM 2026"
@@ -176,27 +176,27 @@
     {
       "n": "ISAIASZXX",
       "team": "HNS ESPORT",
-      "r": 82,
+      "r": 83,
       "fl": "argentina",
       "role": "BOMBER"
     },
     {
       "n": "SOUZA",
       "team": "HNS ESPORT",
-      "r": 84,
+      "r": 85,
       "fl": "chile",
       "role": "RUSHER"
     },
     {
       "n": "ISAIAS",
       "team": "HNS ESPORT",
-      "r": 89,
+      "r": 90,
       "fl": "ecuador",
       "role": "SNIPER",
       "igl": true
     },
     {
-      "r": 83,
+      "r": 84,
       "n": "YUREM",
       "team": "HNS ESPORT",
       "fl": "ecuador",
@@ -205,49 +205,49 @@
     {
       "n": "PIEROXY",
       "team": "HNS ESPORT",
-      "r": 78,
+      "r": 79,
       "fl": "peru",
       "role": "RUSHER"
     },
     {
       "n": "GUTIZADA",
       "team": "ROW ESPORTS",
-      "r": 76,
+      "r": 77,
       "fl": "argentina",
       "role": "RUSHER"
     },
     {
       "n": "KEOZADA",
       "team": "ROW ESPORTS",
-      "r": 73,
+      "r": 74,
       "fl": "argentina",
       "role": "RUSHER"
     },
     {
       "n": "CRISTO",
       "team": "ROW ESPORTS",
-      "r": 71,
+      "r": 72,
       "fl": "colombia",
       "role": "SNIPER"
     },
     {
       "n": "SANTU",
       "team": "ROW ESPORTS",
-      "r": 72,
+      "r": 73,
       "fl": "argentina",
       "role": "RUSHER"
     },
     {
       "n": "IMA",
       "team": "ROW ESPORTS",
-      "r": 70,
+      "r": 71,
       "fl": "argentina",
       "role": "RUSHER"
     },
     {
       "n": "CARDENAS",
       "team": "ROW ESPORTS",
-      "r": 73,
+      "r": 74,
       "fl": "colombia",
       "role": "BOMBER",
       "igl": true
@@ -255,21 +255,21 @@
     {
       "n": "DARK10",
       "team": "NOVA LEGIÓN",
-      "r": 89,
+      "r": 90,
       "fl": "colombia",
       "role": "BOMBER"
     },
     {
       "n": "SEBAS",
       "team": "NOVA LEGIÓN",
-      "r": 93,
+      "r": 94,
       "fl": "colombia",
       "role": "RUSHER"
     },
     {
       "n": "STRIKE",
       "team": "NOVA LEGIÓN",
-      "r": 96,
+      "r": 97,
       "fl": "brazil",
       "role": "SNIPER",
       "igl": true
@@ -277,21 +277,21 @@
     {
       "n": "CARLXS",
       "team": "NOVA LEGIÓN",
-      "r": 90,
+      "r": 91,
       "fl": "mexico",
       "role": "RUSHER"
     },
     {
       "n": "JAIRITOP",
       "team": "NOVA LEGIÓN",
-      "r": 78,
+      "r": 79,
       "fl": "mexico",
       "role": "RUSHER"
     },
     {
       "n": "MAXI",
       "team": "LEVIATÁN",
-      "r": 93,
+      "r": 94,
       "fl": "argentina",
       "role": "BOMBER",
       "igl": true
@@ -299,54 +299,54 @@
     {
       "n": "JOTA",
       "team": "LEVIATÁN",
-      "r": 92,
+      "r": 93,
       "fl": "chile",
       "role": "RUSHER"
     },
     {
       "n": "FAQ7",
       "team": "LEVIATÁN",
-      "r": 88,
+      "r": 89,
       "fl": "argentina",
       "role": "RUSHER"
     },
     {
       "n": "PACO07",
       "team": "LEVIATÁN",
-      "r": 93,
+      "r": 94,
       "fl": "mexico",
       "role": "SNIPER"
     },
     {
       "n": "RODRI",
       "team": "LEVIATÁN",
-      "r": 84,
+      "r": 85,
       "fl": "argentina",
       "role": "SNIPER"
     },
     {
       "n": "BEJOTA",
       "team": "LEVIATÁN",
-      "r": 88,
+      "r": 89,
       "fl": "argentina",
       "role": "RUSHER"
     },
     {
       "n": "IZUKO",
       "team": "ALL GLORY GAMERHOOD",
-      "r": 72,
+      "r": 73,
       "fl": "chile",
       "role": "BOMBER"
     },
     {
       "n": "TRIX",
       "team": "ALL GLORY GAMERHOOD",
-      "r": 82,
+      "r": 83,
       "fl": "ecuador",
       "role": "RUSHER"
     },
     {
-      "r": 75,
+      "r": 76,
       "n": "HUGOO",
       "team": "ALL GLORY GAMERHOOD",
       "fl": "mexico",
@@ -355,7 +355,7 @@
     {
       "n": "STRIKS",
       "team": "ALL GLORY GAMERHOOD",
-      "r": 83,
+      "r": 84,
       "fl": "mexico",
       "role": "SNIPER",
       "igl": true
@@ -363,14 +363,14 @@
     {
       "n": "KOES",
       "team": "ALL GLORY GAMERHOOD",
-      "r": 79,
+      "r": 80,
       "fl": "colombia",
       "role": "RUSHER"
     },
     {
       "n": "CHIX",
       "team": "9Z TEAM",
-      "r": 90,
+      "r": 91,
       "fl": "chile",
       "role": "SNIPER",
       "igl": true
@@ -378,63 +378,63 @@
     {
       "n": "PINGUI",
       "team": "9Z TEAM",
-      "r": 88,
+      "r": 89,
       "fl": "colombia",
       "role": "RUSHER"
     },
     {
       "n": "NICOZADA",
       "team": "9Z TEAM",
-      "r": 90,
+      "r": 91,
       "fl": "chile",
       "role": "RUSHER"
     },
     {
       "n": "CHRIS",
       "team": "9Z TEAM",
-      "r": 72,
+      "r": 73,
       "fl": "mexico",
       "role": "BOMBER"
     },
     {
       "n": "SEBASBBY",
       "team": "9Z TEAM",
-      "r": 79,
+      "r": 80,
       "fl": "mexico",
       "role": "RUSHER"
     },
     {
       "n": "CHARLY",
       "team": "MÍA CORP",
-      "r": 67,
+      "r": 68,
       "fl": "mexico",
       "role": "BOMBER"
     },
     {
       "n": "KARMITA",
       "team": "MÍA CORP",
-      "r": 73,
+      "r": 74,
       "fl": "mexico",
       "role": "RUSHER"
     },
     {
       "n": "ENZITO",
       "team": "MÍA CORP",
-      "r": 79,
+      "r": 80,
       "fl": "paraguay",
       "role": "RUSHER"
     },
     {
       "n": "MUSLIM",
       "team": "MÍA CORP",
-      "r": 80,
+      "r": 81,
       "fl": "mexico",
       "role": "SNIPER"
     },
     {
       "n": "PELON7",
       "team": "MÍA CORP",
-      "r": 71,
+      "r": 72,
       "fl": "mexico",
       "role": "SNIPER",
       "igl": true
@@ -442,12 +442,12 @@
     {
       "n": "DAVIDMVP",
       "team": "MÍA CORP",
-      "r": 68,
+      "r": 69,
       "fl": "colombia",
       "role": "RUSHER"
     },
     {
-      "r": 84,
+      "r": 85,
       "n": "JUAN7",
       "team": "CACM ESPORTS",
       "fl": "colombia",
@@ -456,21 +456,21 @@
     {
       "n": "FLOKI",
       "team": "CACM ESPORTS",
-      "r": 88,
+      "r": 89,
       "fl": "colombia",
       "role": "RUSHER"
     },
     {
       "n": "ROLDAN",
       "team": "CACM ESPORTS",
-      "r": 84,
+      "r": 85,
       "fl": "argentina",
       "role": "RUSHER"
     },
     {
       "n": "SMOKE",
       "team": "CACM ESPORTS",
-      "r": 92,
+      "r": 93,
       "fl": "chile",
       "role": "SNIPER",
       "igl": true
@@ -478,42 +478,42 @@
     {
       "n": "LEXXO9",
       "team": "CACM ESPORTS",
-      "r": 87,
+      "r": 88,
       "fl": "argentina",
       "role": "RUSHER"
     },
     {
       "n": "ESTEBAN",
       "team": "BLUE CHEESE",
-      "r": 84,
+      "r": 85,
       "fl": "chile",
       "role": "RUSHER"
     },
     {
       "n": "JOSTIN",
       "team": "BLUE CHEESE",
-      "r": 81,
+      "r": 82,
       "fl": "ecuador",
       "role": "BOMBER"
     },
     {
       "n": "STU",
       "team": "BLUE CHEESE",
-      "r": 88,
+      "r": 89,
       "fl": "peru",
       "role": "SNIPER"
     },
     {
       "n": "NARANJO",
       "team": "BLUE CHEESE",
-      "r": 80,
+      "r": 81,
       "fl": "colombia",
       "role": "RUSHER"
     },
     {
       "n": "KROWA",
       "team": "BLUE CHEESE",
-      "r": 76,
+      "r": 77,
       "fl": "argentina",
       "role": "BOMBER",
       "igl": true
@@ -521,7 +521,7 @@
     {
       "n": "MOLINA",
       "team": "ESTORM DRK",
-      "r": 88,
+      "r": 89,
       "fl": "argentina",
       "role": "SNIPER",
       "igl": true
@@ -529,35 +529,35 @@
     {
       "n": "KINN",
       "team": "ESTORM DRK",
-      "r": 89,
+      "r": 90,
       "fl": "chile",
       "role": "RUSHER"
     },
     {
       "n": "MACUIN",
       "team": "ESTORM DRK",
-      "r": 80,
+      "r": 81,
       "fl": "colombia",
       "role": "SNIPER"
     },
     {
       "n": "MATYZN",
       "team": "ESTORM DRK",
-      "r": 80,
+      "r": 81,
       "fl": "chile",
       "role": "RUSHER"
     },
     {
       "n": "JOACO",
       "team": "ESTORM DRK",
-      "r": 87,
+      "r": 88,
       "fl": "chile",
       "role": "RUSHER"
     },
     {
       "n": "NACHOZD",
       "team": "LMG ESPORT",
-      "r": 79,
+      "r": 80,
       "fl": "argentina",
       "role": "SNIPER",
       "igl": true
@@ -565,40 +565,40 @@
     {
       "n": "PLAYERJK",
       "team": "LMG ESPORT",
-      "r": 81,
+      "r": 82,
       "fl": "cuba",
       "role": "SNIPER"
     },
     {
       "n": "NICKO",
       "team": "LMG ESPORT",
-      "r": 68,
+      "r": 69,
       "fl": "chile",
       "role": "BOMBER"
     },
     {
       "n": "MOSCA",
       "team": "LMG ESPORT",
-      "r": 76,
+      "r": 77,
       "fl": "el-salvador",
       "role": "RUSHER"
     },
     {
       "n": "FURY",
       "team": "LMG ESPORT",
-      "r": 72,
+      "r": 73,
       "fl": "dominican-republic",
       "role": "RUSHER"
     },
     {
       "n": "VIDALAO",
       "team": "LMG ESPORT",
-      "r": 74,
+      "r": 75,
       "fl": "mexico",
       "role": "BOMBER"
     },
     {
-      "r": 96,
+      "r": 97,
       "n": "BNLXXY",
       "team": "GUNDYNASTY",
       "fl": "argentina",
@@ -608,7 +608,7 @@
     {
       "n": "ANDREXZ",
       "team": "GUNDYNASTY",
-      "r": 85,
+      "r": 86,
       "fl": "colombia",
       "role": "BOMBER",
       "igl": true
@@ -616,28 +616,28 @@
     {
       "n": "DAVID444",
       "team": "GUNDYNASTY",
-      "r": 95,
+      "r": 96,
       "fl": "dominican-republic",
       "role": "RUSHER"
     },
     {
       "n": "RUSHFXP",
       "team": "GUNDYNASTY",
-      "r": 92,
+      "r": 93,
       "fl": "chile",
       "role": "RUSHER"
     },
     {
       "n": "LUKKZ7",
       "team": "GUNDYNASTY",
-      "r": 83,
+      "r": 84,
       "fl": "argentina",
       "role": "SNIPER"
     },
     {
       "n": "CHUCKY",
       "team": "INFINITY",
-      "r": 80,
+      "r": 81,
       "fl": "brazil",
       "role": "BOMBER",
       "igl": true
@@ -645,35 +645,35 @@
     {
       "n": "POVEDA",
       "team": "INFINITY",
-      "r": 91,
+      "r": 92,
       "fl": "colombia",
       "role": "RUSHER"
     },
     {
       "n": "DAVID9",
       "team": "INFINITY",
-      "r": 93,
+      "r": 94,
       "fl": "colombia",
       "role": "RUSHER"
     },
     {
       "n": "PABLOO98",
       "team": "INFINITY",
-      "r": 91,
+      "r": 92,
       "fl": "mexico",
       "role": "SNIPER"
     },
     {
       "n": "VIXOBBY",
       "team": "INFINITY",
-      "r": 87,
+      "r": 88,
       "fl": "chile",
       "role": "RUSHER"
     },
     {
       "n": "QLUSO",
       "team": "QUISQUEYA FD",
-      "r": 75,
+      "r": 76,
       "fl": "argentina",
       "role": "BOMBER",
       "igl": true
@@ -681,35 +681,35 @@
     {
       "n": "ELITE",
       "team": "QUISQUEYA FD",
-      "r": 89,
+      "r": 90,
       "fl": "argentina",
       "role": "SNIPER"
     },
     {
       "n": "PIPE",
       "team": "QUISQUEYA FD",
-      "r": 88,
+      "r": 89,
       "fl": "colombia",
       "role": "RUSHER"
     },
     {
       "n": "KRIPPY",
       "team": "QUISQUEYA FD",
-      "r": 82,
+      "r": 83,
       "fl": "peru",
       "role": "SNIPER"
     },
     {
       "n": "JUANITO",
       "team": "QUISQUEYA FD",
-      "r": 76,
+      "r": 77,
       "fl": "colombia",
       "role": "RUSHER"
     },
     {
       "n": "LOPESXL",
       "team": "BLOODY BROTHERS",
-      "r": 87,
+      "r": 88,
       "fl": "brazil",
       "role": "SNIPER",
       "igl": true
@@ -717,49 +717,49 @@
     {
       "n": "SHYRO",
       "team": "BLOODY BROTHERS",
-      "r": 84,
+      "r": 85,
       "fl": "colombia",
       "role": "BOMBER"
     },
     {
       "n": "VEGATHK",
       "team": "BLOODY BROTHERS",
-      "r": 84,
+      "r": 85,
       "fl": "colombia",
       "role": "RUSHER"
     },
     {
       "n": "VENE",
       "team": "BLOODY BROTHERS",
-      "r": 85,
+      "r": 86,
       "fl": "venezuela",
       "role": "RUSHER"
     },
     {
       "n": "WASON",
       "team": "BLOODY BROTHERS",
-      "r": 76,
+      "r": 77,
       "fl": "mexico",
       "role": "SNIPER"
     },
     {
       "n": "MINIBUE",
       "team": "FUEGO",
-      "r": 71,
+      "r": 72,
       "fl": "mexico",
       "role": "RUSHER"
     },
     {
       "n": "CARLXS10",
       "team": "FUEGO",
-      "r": 74,
+      "r": 75,
       "fl": "guatemala",
       "role": "RUSHER"
     },
     {
       "n": "YIDAN",
       "team": "FUEGO",
-      "r": 74,
+      "r": 75,
       "fl": "mexico",
       "role": "SNIPER",
       "igl": true
@@ -767,35 +767,35 @@
     {
       "n": "YONIS9",
       "team": "FUEGO",
-      "r": 68,
+      "r": 69,
       "fl": "mexico",
       "role": "SNIPER"
     },
     {
       "n": "MINIMI",
       "team": "FUEGO",
-      "r": 75,
+      "r": 76,
       "fl": "mexico",
       "role": "RUSHER"
     },
     {
       "n": "HACKSIÑO",
       "team": "FUEGO",
-      "r": 71,
+      "r": 72,
       "fl": "mexico",
       "role": "RUSHER"
     },
     {
       "n": "LEITO",
       "team": "CHILL ESPORTS",
-      "r": 78,
+      "r": 79,
       "fl": "argentina",
       "role": "RUSHER"
     },
     {
       "n": "SASKARY",
       "team": "CHILL ESPORTS",
-      "r": 85,
+      "r": 86,
       "fl": "colombia",
       "role": "SNIPER",
       "igl": true
@@ -803,82 +803,82 @@
     {
       "n": "SICA",
       "team": "CHILL ESPORTS",
-      "r": 76,
+      "r": 77,
       "fl": "uruguay",
       "role": "RUSHER"
     },
     {
       "n": "EÑE",
       "team": "CHILL ESPORTS",
-      "r": 78,
+      "r": 79,
       "fl": "venezuela",
       "role": "SNIPER"
     },
     {
       "n": "BELTRAN7",
       "team": "CHILL ESPORTS",
-      "r": 70,
+      "r": 71,
       "fl": "argentina",
       "role": "SNIPER"
     },
     {
       "n": "ALZATE",
       "team": "CHILL ESPORTS",
-      "r": 74,
+      "r": 75,
       "fl": "colombia",
       "role": "RUSHER"
     },
     {
       "n": "NOVA9",
       "team": "DOCELUNAS",
-      "r": 85,
+      "r": 86,
       "fl": "mexico",
       "role": "SNIPER"
     },
     {
       "n": "LITOY7",
       "team": "DOCELUNAS",
-      "r": 80,
+      "r": 81,
       "fl": "mexico",
       "role": "RUSHER"
     },
     {
       "n": "FAROXTHK",
       "team": "DOCELUNAS",
-      "r": 84,
+      "r": 85,
       "fl": "colombia",
       "role": "RUSHER"
     },
     {
       "n": "NAMELESS",
       "team": "DOCELUNAS",
-      "r": 84,
+      "r": 85,
       "fl": "dominican-republic",
       "role": "RUSHER"
     },
     {
       "n": "SANTYNP7",
       "team": "DOCELUNAS",
-      "r": 88,
+      "r": 89,
       "fl": "colombia",
       "role": "SNIPER"
     },
     {
       "n": "AGUZ",
       "team": "NF E-SPORT",
-      "r": 90,
+      "r": 91,
       "fl": "argentina",
       "role": "BOMBER"
     },
     {
       "n": "FER",
       "team": "NF E-SPORT",
-      "r": 90,
+      "r": 91,
       "fl": "paraguay",
       "role": "RUSHER"
     },
     {
-      "r": 90,
+      "r": 91,
       "n": "BRAZYLYQ",
       "team": "NF E-SPORT",
       "fl": "uruguay",
@@ -887,103 +887,103 @@
     {
       "n": "N1NJA",
       "team": "NF E-SPORT",
-      "r": 84,
+      "r": 85,
       "fl": "chile",
       "role": "RUSHER"
     },
     {
       "n": "ARXN7",
       "team": "NF E-SPORT",
-      "r": 81,
+      "r": 82,
       "fl": "peru",
       "role": "SNIPER"
     },
     {
       "n": "BOTIZZ+",
       "team": "LUCK SQUAD",
-      "r": 80,
+      "r": 81,
       "fl": "mexico",
       "role": "RUSHER"
     },
     {
       "n": "XBER",
       "team": "LUCK SQUAD",
-      "r": 79,
+      "r": 80,
       "fl": "mexico",
       "role": "SNIPER"
     },
     {
       "n": "GIMHZX",
       "team": "LUCK SQUAD",
-      "r": 70,
+      "r": 71,
       "fl": "mexico",
       "role": "RUSHER"
     },
     {
       "n": "JUAN",
       "team": "LUCK SQUAD",
-      "r": 80,
+      "r": 81,
       "fl": "colombia",
       "role": "RUSHER"
     },
     {
       "n": "OMAARZD",
       "team": "LUCK SQUAD",
-      "r": 67,
+      "r": 68,
       "fl": "mexico",
       "role": "BOMBER"
     },
     {
       "n": "PONIZIN",
       "team": "LUCK SQUAD",
-      "r": 72,
+      "r": 73,
       "fl": "colombia",
       "role": "RUSHER"
     },
     {
       "n": "WAWUL",
       "team": "LOL ESPORTS",
-      "r": 70,
+      "r": 71,
       "fl": "nicaragua",
       "role": "RUSHER"
     },
     {
       "n": "TILINZNN",
       "team": "LOL ESPORTS",
-      "r": 76,
+      "r": 77,
       "fl": "venezuela",
       "role": "RUSHER"
     },
     {
       "n": "FRXNN25",
       "team": "LOL ESPORTS",
-      "r": 81,
+      "r": 82,
       "fl": "venezuela",
       "role": "RUSHER"
     },
     {
       "n": "XTEP",
       "team": "LOL ESPORTS",
-      "r": 75,
+      "r": 76,
       "fl": "nicaragua",
       "role": "RUSHER"
     },
     {
       "n": "KEYZ",
       "team": "LOL ESPORTS",
-      "r": 72,
+      "r": 73,
       "fl": "nicaragua",
       "role": "SNIPER"
     },
     {
       "n": "CANELO7",
       "team": "BVS",
-      "r": 80,
+      "r": 81,
       "fl": "peru",
       "role": "SNIPER"
     },
     {
-      "r": 75,
+      "r": 76,
       "n": "ENZOO10",
       "team": "BVS",
       "fl": "argentina",
@@ -992,26 +992,26 @@
     {
       "n": "FRANN.",
       "team": "BVS",
-      "r": 75,
+      "r": 76,
       "fl": "chile",
       "role": "RUSHER"
     },
     {
       "n": "TIZI7!",
       "team": "BVS",
-      "r": 72,
+      "r": 73,
       "fl": "argentina",
       "role": "BOMBER"
     },
     {
       "n": "MATYYZN7",
       "team": "BVS",
-      "r": 80,
+      "r": 81,
       "fl": "chile",
       "role": "SNIPER"
     },
     {
-      "r": 73,
+      "r": 74,
       "n": "ALDHXR7",
       "team": "NYRAX STE",
       "fl": "peru",
@@ -1020,35 +1020,35 @@
     {
       "n": "KEYROX",
       "team": "NYRAX STE",
-      "r": 80,
+      "r": 81,
       "fl": "peru",
       "role": "RUSHER"
     },
     {
       "n": "AVICII",
       "team": "NYRAX STE",
-      "r": 73,
+      "r": 74,
       "fl": "bolivia",
       "role": "RUSHER"
     },
     {
       "n": "FULL",
       "team": "NYRAX STE",
-      "r": 76,
+      "r": 77,
       "fl": "chile",
       "role": "RUSHER"
     },
     {
       "n": "JUANX",
       "team": "NYRAX STE",
-      "r": 79,
+      "r": 80,
       "fl": "peru",
       "role": "RUSHER"
     },
     {
       "n": "PAVÓN",
       "team": "NYRAX STE",
-      "r": 80,
+      "r": 81,
       "fl": "spain",
       "role": "SNIPER"
     }
@@ -1057,98 +1057,98 @@
     {
       "n": "BENJA",
       "team": "LYON",
-      "r": 98,
+      "r": 99,
       "fl": "argentina",
       "note": "🏆 Campeões do FFWS LATAM 2026"
     },
     {
       "n": "HIDE",
       "team": "HNS ESPORT",
-      "r": 85,
+      "r": 86,
       "fl": "mexico"
     },
     {
       "n": "TATO",
       "team": "ROW ESPORTS",
-      "r": 71,
+      "r": 72,
       "fl": "costa-rica"
     },
     {
       "n": "KIRA",
       "team": "NOVA LEGIÓN",
-      "r": 95,
+      "r": 96,
       "fl": "colombia"
     },
     {
       "n": "LUKAS",
       "team": "LEVIATÁN",
-      "r": 93,
+      "r": 94,
       "fl": "argentina"
     },
     {
       "n": "MILBRA",
       "team": "ALL GLORY GAMERHOOD",
-      "r": 76,
+      "r": 77,
       "fl": "colombia"
     },
     {
       "n": "MARIANO",
       "team": "9Z TEAM",
-      "r": 87,
+      "r": 88,
       "fl": "argentina"
     },
     {
       "n": "ANDY",
       "team": "MÍA CORP",
-      "r": 72,
+      "r": 73,
       "fl": "costa-rica"
     },
     {
       "n": "MAVERICK",
       "team": "CACM ESPORTS",
-      "r": 91,
+      "r": 92,
       "fl": "ecuador"
     },
     {
       "n": "ZAZA",
       "team": "BLUE CHEESE",
-      "r": 82,
+      "r": 83,
       "fl": "colombia"
     },
     {
       "n": "ALCA",
       "team": "ESTORM DRK",
-      "r": 89,
+      "r": 90,
       "fl": "ecuador"
     },
     {
       "n": "LUIS",
       "team": "LMG ESPORT",
-      "r": 75,
+      "r": 76,
       "fl": "venezuela"
     },
     {
       "n": "SULLIVAN",
       "team": "GUNDYNASTY",
-      "r": 97,
+      "r": 98,
       "fl": "ecuador"
     },
     {
       "n": "RASHID",
       "team": "INFINITY",
-      "r": 92,
+      "r": 93,
       "fl": "brazil"
     },
     {
       "n": "SOFIA",
       "team": "QUISQUEYA FD",
-      "r": 83,
+      "r": 84,
       "fl": "mexico"
     },
     {
       "n": "MUFASA",
       "team": "BLOODY BROTHERS",
-      "r": 88,
+      "r": 89,
       "fl": "venezuela"
     }
   ],
@@ -1156,49 +1156,49 @@
     {
       "n": "STUNX",
       "team": "HNS ESPORT",
-      "r": 85,
+      "r": 86,
       "fl": "ecuador"
     },
     {
       "n": "GALLARDO",
       "team": "ALL GLORY GAMERHOOD",
-      "r": 76,
+      "r": 77,
       "fl": "mexico"
     },
     {
       "n": "MCFLY",
       "team": "CACM ESPORTS",
-      "r": 91,
+      "r": 92,
       "fl": "mexico"
     },
     {
       "n": "GM",
       "team": "BLUE CHEESE",
-      "r": 82,
+      "r": 83,
       "fl": "peru"
     },
     {
       "n": "ANDY",
       "team": "LMG ESPORT",
-      "r": 75,
+      "r": 76,
       "fl": "colombia"
     },
     {
       "n": "ANDRW",
       "team": "GUNDYNASTY",
-      "r": 97,
+      "r": 98,
       "fl": "colombia"
     },
     {
       "n": "PAN",
       "team": "QUISQUEYA FD",
-      "r": 83,
+      "r": 84,
       "fl": "mexico"
     },
     {
       "n": "SEBAS",
       "team": "BLOODY BROTHERS",
-      "r": 88,
+      "r": 89,
       "fl": "colombia"
     }
   ]

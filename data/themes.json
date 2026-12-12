@@ -8,6 +8,15 @@
   "globals": {
     "name": "FFWS Global Finals"
   },
+  "ewc": {
+    "name": "EWC 2026"
+  },
+  "nfa": {
+    "name": "NFA Legends",
+    "mode": "br",
+    "iglRequired": false,
+    "formation": false
+  },
   "laff": {
     "name": "LAFF 2026 Split 2"
   },

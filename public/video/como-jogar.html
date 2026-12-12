@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Leilão FFWS — vídeo "Como jogar"</title>
+<link rel="icon" type="image/png" href="/img/brand/leilao-ffws-logo-64.png">
 <style>
 @font-face{font-family:GFF;src:url(/fonts/gff-latin-regular.ttf);font-weight:400}
 @font-face{font-family:GFF;src:url(/fonts/gff-latin-bold.ttf);font-weight:700}
@@ -31,7 +32,7 @@ const DUR = 47.5; // segundos
 const c = document.getElementById("c"), x = c.getContext("2d", { alpha: false });
 let W = 1080, H = 1920, t0 = performance.now(), rec = null;
 const IMG = {}, SRC = {
-  bg: "/futury/mobile.jpg", ffws: "/img/themes/inicio/white.webp", br: "/img/themes/br/white.webp", latam: "/img/themes/latam/white.webp",
+  bg: "/futury/mobile.jpg", site: "/img/brand/leilao-ffws-logo-512.png", ffws: "/img/themes/inicio/white.webp", br: "/img/themes/br/white.webp", latam: "/img/themes/latam/white.webp",
   laff: "/laff/logo.png", legends: "/img/themes/legends/white.webp", futury: "/futury/logo.png", masc: "/futury/mascote-natal.png",
   map: "/maps/bermuda.webp", p1: "/photos/br/jogadores/NICKZ.webp", p2: "/photos/br/jogadores/BZP.webp", p3: "/photos/br/jogadores/GUAXA.webp",
   p4: "/photos/br/jogadores/RAONE7.webp", p5: "/photos/br/jogadores/GENERAL.webp", loud: "/img/logos/br/loud-snickers.webp", joker: "/photos/br/coaches/JOKER.webp", los: "/img/logos/br/los.webp", intz: "/img/logos/br/intz.webp", fluxo: "/img/logos/br/fluxo-w7m.webp", solid: "/img/logos/br/team-solid.webp", alpha: "/img/logos/br/alpha7.webp"
@@ -114,7 +115,7 @@ function bgLayer(t) {
 function sHook(t) { // 0–3.6
   const v = life(t, 0, 3.6, .35); if (!v) return; x.save(); x.globalAlpha = v;
   const cy = H / 2;
-  img(IMG.ffws, W / 2, cy - 330, 380 * back(t / .6), 260);
+  img(IMG.site, W / 2, cy - 330, 380 * back(t / .6), 260);
   txt(T("MONTE SEU TIME"), W / 2, cy - 90, 104 * back((t - .3) / .5), { c: CREAM });
   txt(T("DOS SONHOS"), W / 2, cy + 20, 104 * back((t - .5) / .5), { c: Y });
   txt(T("do Free Fire competitivo"), W / 2, cy + 120, 50, { w: 700, al: clamp((t - .9) / .4) });
@@ -412,7 +413,7 @@ function sCta(t) { // 30.5–34
   const a = 44; if (t < a) return;
   x.save(); x.globalAlpha = clamp((t - a) / .4);
   const cy = H / 2 - (H > 1500 ? 120 : 90);
-  img(IMG.ffws, W / 2, cy - 260, 300 * back((t - a) / .5), 200);
+  img(IMG.site, W / 2, cy - 260, 300 * back((t - a) / .5), 200);
   txt(T("JOGUE GRÁTIS"), W / 2, cy - 60, 100, { c: CREAM });
   txt(T("COM OS AMIGOS"), W / 2, cy + 40, 100, { c: Y });
   const k = back((t - a - .5) / .4); x.save(); x.translate(W / 2, cy + 175); x.scale(k, k);

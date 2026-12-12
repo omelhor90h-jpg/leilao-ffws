@@ -45,8 +45,15 @@
 #ftCS .cs-pl .nm{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#ftCS .cs-pl .k{color:#fde68a;font-weight:900;text-align:right}
 #ftCS .cs-pl .eq{grid-column:1/-1;color:rgba(255,255,255,.65);font-size:10px;display:flex;gap:6px;flex-wrap:wrap}#ftCS .cs-pl .eq b{color:#facc15}
 #ftCS .cs-pl.dead{opacity:.45}#ftCS .cs-pl.dead .nm{text-decoration:line-through}
+#ftCS .cs-hp{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px;color:#dce8dc;font-variant-numeric:tabular-nums}
+#ftCS .cs-hp-track{height:4px;background:#343845;border-radius:4px;overflow:hidden}
+#ftCS .cs-hp-track i{display:block;height:100%;background:var(--hp-color)}
+#ftCS .cs-team-side{color:#e4c777;font-size:10px;white-space:nowrap}
 #ftCS .cs-win{position:absolute;left:50%;top:12%;transform:translateX(-50%);z-index:6;max-width:94%;width:max-content;box-sizing:border-box;padding:8px 14px;border-radius:12px;background:linear-gradient(90deg,#14532d,#052e16);border:1px solid #4ade80;color:#fff;font-size:13px;font-weight:800;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;pointer-events:none}
 #ftCS .cs-win[hidden]{display:none}#ftCS .cs-win .lg{width:24px;height:24px;display:grid;place-items:center}#ftCS .cs-win .lg img{width:100%;height:100%;object-fit:contain}
+#ftCS .cs-win.cs-map-win{inset:50% auto auto 50%;transform:translate(-50%,-50%);width:min(85%,420px);padding:clamp(12px,3vw,26px);display:grid;justify-items:center;gap:5px;text-align:center;color:#fff4ce;background:radial-gradient(ellipse at top,#624411,#1c1309 78%);border:2px solid #ffc94c;box-shadow:0 10px 35px #000c,0 0 22px #ffc94c55}
+#ftCS .cs-map-win .lg{width:clamp(30px,7vw,60px);height:clamp(30px,7vw,60px)}#ftCS .cs-map-win strong{font:900 clamp(19px,5vw,42px)/1 var(--game-font, GFF),sans-serif;color:#ffd056}#ftCS .cs-map-win .cs-winner-name{font-size:clamp(14px,3vw,24px);overflow-wrap:anywhere}#ftCS .cs-map-win .cs-winner-score{font-size:clamp(13px,2.5vw,18px)}
+#ftCS .cs-win.cs-map-win[hidden]{display:none}
 @media(max-width:600px){#ftCS .cs-tabs{padding:4px 6px}#ftCS .cs-tabs button{font-size:10px;padding:2px 6px}#ftCS .cs-score{font-size:20px}#ftCS .cs-pl{font-size:10px}#ftCS .cs-pl .eq{font-size:9.5px}}
 `;
   document.head.append(style);
@@ -91,6 +98,7 @@
     return { list, end: t - live.gapMs };
   }
   function where(live, sr, el) {
+    el = Math.max(0, el - (sr.offset || 0));
     const tl = timeline(live, sr);
     let cur = tl.list[0];
     for (const x of tl.list) if (x.start <= el) cur = x;
@@ -98,7 +106,7 @@
     return { ...cur, f, done: el >= tl.end, gap: f >= 1 && !(el >= tl.end) };
   }
   // placar de mapas da série até agora
-  const mapsWon = (sr, gi, finished) => sr.games.slice(0, gi + (finished ? 1 : 0)).reduce((acc, g) => (acc[g.ra > g.rb ? 0 : 1]++, acc), [0, 0]);
+  const mapsWon = (sr, gi, finished) => sr.games.slice(0, gi + (finished ? 1 : 0)).reduce((acc, g) => (acc[g.ra > g.rb ? 0 : 1]++, acc), [...(sr.scoreBefore || [0, 0])]);
 
   // posição de cada jogador: nasce no lado do time e anda até o meio da área
   function spot(map, rd, ti, k, f) {
@@ -111,11 +119,14 @@
   }
 
   let lastCsDom = 0;
+  let lastLivePairs = "";
   function render(s, live, nowMs) {
     const el = Date.now() - live.start, series = live.cs;
+    const pairs = [s.code, ...series.map(x => `${x.a}:${x.b}`)].join("|");
+    if (pairs !== lastLivePairs) { lastLivePairs = pairs; pick = null; }
     if (pick == null || !series[pick]) { const mine = series.findIndex(x => x.a === s.me || x.b === s.me); pick = mine >= 0 ? mine : 0; }
     const sr = series[pick], at = where(live, sr, el), g = sr.games[at.gi], rd = g.rounds[at.ri], f = at.f, map = g.map;
-    const key = pick + "|" + at.gi + "|" + live.start;
+    const key = [sr.a,sr.b,sr.mapNo,at.gi,live.start+(sr.offset||0)].join("|");
     if (built !== key) { build(map); built = key; }
     const teams = [s.teams?.[sr.a], s.teams?.[sr.b]];
     view.mapName.textContent = MAP_LABEL[map] || map;
@@ -206,16 +217,21 @@
     // fim do round / da série
     const won = mapsWon(sr, at.gi, f >= 1 && at.ri === g.rounds.length - 1);
     let banner = "";
-    if (at.done) { const w = won[0] > won[1] ? 0 : 1; banner = `<span class="lg">${logo(teams[w])}</span><span>${esc(teams[w]?.name || "")} ${esc(t_("venceu a série"))} ${won[0]}-${won[1]}</span>`; }
+    const seriesDone = at.done && Math.max(...won) > sr.bo / 2;
+    if (at.done) {
+      const w = g.ra > g.rb ? 0 : 1;
+      banner = `<span class="lg">${logo(teams[w])}</span><strong>${esc(t_("VENCEU O MAPA"))}</strong><span class="cs-winner-name">${esc(teams[w]?.name || "")}</span><span class="cs-winner-score">${g.ra}–${g.rb} · ${esc(t_("Série"))} ${won[0]}–${won[1]}</span>`;
+    }
     else if (f >= .97) {
       const lastOfMap = at.ri === g.rounds.length - 1;
       banner = `<span class="lg">${logo(teams[rd.win])}</span><span>${esc(teams[rd.win]?.name || "")} ${esc(lastOfMap ? t_("venceu o mapa") : t_("venceu o round {0}", rd.n))} · ${rd.sc[0]}-${rd.sc[1]}</span>`;
     }
+    view.win.classList.toggle("cs-map-win", at.done);
     view.win.hidden = !banner; setHTML(view.win, "win", banner);
 
     // lado esquerdo: mapa, round, placar
-    const phaseLabel = { buy: t_("COMPRA"), fight: t_("COMBATE"), end: at.done ? t_("SÉRIE ENCERRADA") : t_("FIM DO ROUND") }[phase];
-    setHTML(view.side, "side", `<span class="k">${esc(t_("MAPA {0}/{1}", at.gi + 1, sr.bo))}</span><span class="v" style="font-size:16px">${esc(MAP_LABEL[map] || map)}</span>
+    const phaseLabel = { buy: t_("COMPRA"), fight: t_("COMBATE"), end: seriesDone ? t_("SÉRIE ENCERRADA") : at.done ? t_("FIM DO MAPA") : t_("FIM DO ROUND") }[phase];
+    setHTML(view.side, "side", `<span class="k">${esc(t_("MAPA {0}/{1}", sr.mapNo ?? at.gi + 1, sr.bo))}</span><span class="v" style="font-size:16px">${esc(MAP_LABEL[map] || map)}</span>
       <span class="k">${esc(t_("ROUND {0}", rd.n))}</span><small>📍 ${esc(rd.pn)}</small>
       <div class="cs-score"><span class="a">${scoreNow[0]}</span><i>:</i><span class="b">${scoreNow[1]}</span></div>
       <small>☠️ ${esc(t_("Fora da safe: {0} de dano por segundo", SAFE_DPS))}</small>
@@ -224,8 +240,14 @@
 
     // lado direito: cada time com o que comprou
     const mapKills = (ti, k) => g.rounds.slice(0, at.ri).reduce((n, x) => n + x.kills.filter(y => y.ks === ti && y.k === k).length, 0) + shown.filter(y => y.ks === ti && y.k === k).length;
-    setHTML(view.teams, "teams", [0, 1].map(ti => `<div class="ms-team" style="--c:${SIDE_COLOR[ti]}"><div class="top"><span class="lg">${logo(teams[ti])}</span><span class="nm">${esc(teams[ti]?.name || "")}</span><span class="tk">${scoreNow[ti]}</span></div>` +
-      rd.buy[ti].map((p, k) => `<div class="cs-pl${dead.has(ti + "|" + k) ? " dead" : ""}"><span class="nm">${esc(p.n)}</span><span class="k">${mapKills(ti, k) ? "🎯" + mapKills(ti, k) : ""}</span>` +
+    const health = (ti, k) => {
+      const hit = rd.kills.find(x => 1 - x.ks === ti && x.v === k);
+      const hp = !hit ? 200 : f >= hit.t ? 0 : f >= hit.ht ? hit.hp * (live.hpMax === 200 ? 1 : 2) : 200;
+      const color = hp <= 60 ? "#f87171" : hp <= 120 ? "#fbbf24" : "#4ade80";
+      return `<span class="cs-hp" style="--hp-color:${color}"><span class="cs-hp-track" aria-hidden="true"><i style="width:${hp / 2}%"></i></span><span>${hp} HP</span></span>`;
+    };
+    setHTML(view.teams, "teams", [0, 1].map(ti => `<div class="ms-team" style="--c:${SIDE_COLOR[ti]}"><div class="top"><span class="lg">${logo(teams[ti])}</span><span class="nm">${esc(teams[ti]?.name || "")}</span><span class="cs-team-side">${esc(t_(ti === rd.side ? "Lado A" : "Lado B"))}</span><span class="tk">${scoreNow[ti]}</span></div>` +
+      rd.buy[ti].map((p, k) => `<div class="cs-pl${dead.has(ti + "|" + k) ? " dead" : ""}"><span class="nm">${esc(p.n)}</span><span class="k">${mapKills(ti, k) ? "🎯" + mapKills(ti, k) : ""}</span>${health(ti, k)}` +
         `<span class="eq">${p.ch ? `${charPic(p.ch, "sm")}${esc(CHAR_NAME[p.ch] || p.ch)} · ` : ""}🔫 ${esc(p.w || t_("Pistola"))}${p.c ? " · 🦺" : ""}${p.h ? " · ⛑️" : ""}${p.g ? " · 🧊" : ""} · <b>🪙 ${p.$}</b></span></div>`).join("") + `</div>`).join(""));
   }
 
@@ -244,6 +266,9 @@
 #ftDraft .dr-side{border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:8px;border-top:3px solid var(--c)}
 #ftDraft .dr-side b{display:block;margin-bottom:4px}#ftDraft .dr-side .ban{color:#f87171;font-size:12px;margin-bottom:4px}
 #ftDraft .dr-side .pk{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12px;padding:3px 0;border-top:1px solid rgba(255,255,255,.06)}#ftDraft .dr-side .pk span{opacity:.7}
+#ftDraft .dr-side [data-dsub]{padding:3px 7px;margin-left:auto;font-size:11px;flex:none}
+#ftDraft .dr-side [data-dskill]{padding:2px 5px;font-size:11px;text-align:left}
+#ftDraft .dr-side [data-dskill][aria-pressed="true"]{background:#fbbf24;color:#1c1300}
 #ftDraft .dr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px}
 #ftDraft .dr-grid button{display:flex;gap:7px;align-items:center;text-align:left;padding:6px 7px;border-radius:8px;background:#111827;color:#e5e7eb;border:1px solid #334155;cursor:pointer;font-size:11px;line-height:1.3}
 #ftDraft .dr-grid button b{font-size:13px;display:block}#ftDraft .dr-grid button i{font-style:normal;color:#fde68a}
@@ -251,32 +276,63 @@
 #ftDraft .dr-grid.go button:not(:disabled):hover{border-color:#fbbf24;background:#1f2937}
 @media(max-width:600px){#ftDraft .dr-sides{grid-template-columns:1fr}}`;
   document.head.append(dstyle);
-  let dsec = null, dpick = null;
+  let dsec = null, dpick = null, draftMap = "", skillSlot = null;
   document.addEventListener("click", e => {
-    const t = e.target.closest?.("#ftDraft [data-dtab]"); if (t) { dpick = +t.dataset.dtab; return; }
-    const b = e.target.closest?.("#ftDraft [data-char]"); if (b && !b.disabled) socket.emit("draft", b.dataset.char);
+    const t = e.target.closest?.("#ftDraft [data-dtab]"); if (t) { dpick = +t.dataset.dtab; skillSlot = null; return; }
+    const sub = e.target.closest?.("#ftDraft [data-dsub]");
+    if (sub) { socket.emit("swap", {i:+sub.dataset.dsub, j:4}); return; }
+    const b = e.target.closest?.("#ftDraft [data-char]");
+    const draft = state()?.ch?.draft, current = draft?.list[dpick];
+    const ready = e.target.closest?.("#ftDraft [data-dready]");
+    if (ready && current && !ready.disabled) {
+      socket.emit("csReady", {stage:draft.stage, mapNo:current.mapNo});
+      return;
+    }
+    const skill = e.target.closest?.("#ftDraft [data-dskill]");
+    if (skill && current) {
+      const slot = +skill.dataset.dskill;
+      if (skillSlot != null && skillSlot !== slot) {
+        socket.emit("draftSwap", {stage:draft.stage, mapNo:current.mapNo, i:skillSlot, j:slot});
+        skillSlot = null;
+      } else skillSlot = skillSlot === slot ? null : slot;
+      return;
+    }
+    if (b && !b.disabled && current && +b.dataset.step === current.step) {
+      socket.emit("draft", {id:b.dataset.char, stage:draft.stage, mapNo:current.mapNo, step:current.step});
+    }
   });
   function renderDraft(s, dr) {
     if (!dsec || !dsec.isConnected) { dsec = document.createElement("section"); dsec.id = "ftDraft"; dsec.className = "panel"; document.getElementById("v").insertAdjacentElement("afterend", dsec); }
     dsec.hidden = false;
     for (const x of dr.chars) { CHAR_NAME[x.id] = x.n; CHAR_PIC[x.id] = x.p; }
     const mine = dr.list.findIndex(d => d.a === s.me || d.b === s.me);
+    const key = [s.code, dr.stage, ...dr.list.map(d => `${d.a}:${d.b}:${d.mapNo}`)].join("|");
+    if (key !== draftMap) { draftMap = key; dpick = null; skillSlot = null; }
     if (dpick == null || !dr.list[dpick]) dpick = mine >= 0 ? mine : 0;
     const d = dr.list[dpick], name = id => dr.chars.find(x => x.id === id)?.n || id, team = i => s.teams?.[i];
     const cur = dr.order[d.step], turnTeam = cur ? (cur[0] ? d.b : d.a) : null, myTurn = cur && turnTeam === s.me && !s.spectator;
     const used = new Set([...d.bans.flat(), ...d.picks.flat()]);
-    const side = (ti, id) => { const t = team(id), starters = (t?.p || []).slice(0, 4);
+    const side = (ti, id) => { const t = team(id), starters = (t?.p || []).slice(0, 4), reserve = t?.p?.[4], mine = id === s.me && !s.spectator, canSub = mine && reserve, canSwapSkill = mine && d.picks[ti].length > 1;
+      const skill = (char, k) => {
+        if (!char) return "…";
+        const label = charPic(char) + " " + esc(name(char));
+        return canSwapSkill ? `<button type="button" data-dskill="${k}" aria-pressed="${k === skillSlot}" title="${esc(t_("Trocar habilidade"))}">${label}</button>` : label;
+      };
       return `<div class="dr-side" style="--c:${ti ? "#f87171" : "#38bdf8"}"><b>${esc(t?.name || "")}</b><div class="ban">🚫 ${d.bans[ti].map(id => charPic(id, "sm") + esc(name(id))).join(", ") || "—"}</div>` +
-        [0, 1, 2, 3].map(k => `<div class="pk"><span>${esc(starters[k]?.n || "Jogador " + (k + 1))}</span><b>${d.picks[ti][k] ? charPic(d.picks[ti][k]) + " " + esc(name(d.picks[ti][k])) : "…"}</b></div>`).join("") + "</div>"; };
-    const turn = dr.done || !cur ? `✅ ${esc(t_("Picks e bans prontos. A rodada já vai começar."))}` :
+        [0, 1, 2, 3].map(k => `<div class="pk"><span>${esc(starters[k]?.n || "Jogador " + (k + 1))}</span><b>${skill(d.picks[ti][k], k)}</b>${canSub && starters[k] ? `<button type="button" data-dsub="${k}" aria-label="${esc(t_("Trocar {0} por {1}", starters[k].n, reserve.n))}">⇄ Sub</button>` : ""}</div>`).join("") +
+        (canSub ? `<small>${esc(t_("Reserva"))} · ${esc(reserve.n)}</small>` : "") +
+        (canSwapSkill ? `<p class="small">${esc(t_("Selecione duas habilidades para trocar."))}</p>` : "") + "</div>"; };
+    const turn = dr.done || !cur ? `✅ ${esc(t_("Picks e bans prontos. O mapa já vai começar."))}` :
       `${myTurn ? "👉 " : ""}${esc(t_("Vez de {0}: {1}", team(turnTeam)?.name || "", cur[1] === "ban" ? t_("banir 1") : t_("escolher 1")))} · ${Math.ceil(d.left / 1000)}s`;
     const html = `<h3>⚔️ ${esc(t_("Picks e bans"))} · ${esc(team(d.a)?.name || "")} x ${esc(team(d.b)?.name || "")}</h3>` +
+      (d.map ? `<small>${esc(t_("MAPA {0}/{1}", d.mapNo, d.bo))} · ${esc(MAP_LABEL[d.map] || d.map)}</small>` : "") +
       (dr.list.length > 1 ? `<div class="dr-tabs">${dr.list.map((x, i) => `<button type="button" data-dtab="${i}" aria-pressed="${i === dpick}">${esc(team(x.a)?.name || "")} x ${esc(team(x.b)?.name || "")}</button>`).join("")}</div>` : "") +
       `<div class="dr-turn${myTurn ? " me" : ""}">${turn}</div>` +
+      (!cur && !s.spectator && (d.a === s.me || d.b === s.me) ? `<button type="button" data-dready ${d.ready?"disabled":""}>${esc(t_(d.ready?"Pronto para jogar":"Começar mapa"))}</button>` : "") +
       `<div class="dr-sides">${side(0, d.a)}${side(1, d.b)}</div>` +
       `<small>${esc(t_("Ordem: A bane, B bane, A escolhe 1, B escolhe 2, A escolhe 2, B escolhe 2, A escolhe 1. A 1ª escolha vai para o 1º titular, e assim por diante."))}</small>` +
       `<div class="dr-grid${myTurn ? " go" : ""}" style="margin-top:8px">${dr.chars.map(x => { const ban = d.bans.flat().includes(x.id), pk = d.picks.flat().includes(x.id);
-        return `<button type="button" data-char="${x.id}" class="${ban ? "ban" : pk ? "pick" : ""}" ${!myTurn || used.has(x.id) ? "disabled" : ""}>${charPic(x.id, "big")}<span><b>${esc(x.n)}</b>${x.h ? `<i>${esc(x.h)}</i><br>` : ""}${esc(x.d)} · +${Math.round(x.b * 100)}%</span></button>`; }).join("")}</div>`;
+        return `<button type="button" data-char="${x.id}" data-step="${d.step}" class="${ban ? "ban" : pk ? "pick" : ""}" ${!myTurn || used.has(x.id) ? "disabled" : ""}>${charPic(x.id, "big")}<span><b>${esc(x.n)}</b>${x.h ? `<i>${esc(x.h)}</i><br>` : ""}${esc(x.d)} · +${Math.round(x.b * 100)}%</span></button>`; }).join("")}</div>`;
     if (dsec.dataset.html !== html) { dsec.dataset.html = html; dsec.innerHTML = html; }
   }
   function frame(nowMs) {

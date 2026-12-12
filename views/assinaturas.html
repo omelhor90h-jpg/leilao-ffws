@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#14101b">
+  <title>Assinaturas · Leilão FFWS</title>
+  <link rel="icon" href="/img/brand/leilao-ffws-logo-64.png">
+  <style>
+    @font-face{font-family:GFF;src:url(/fonts/gff-latin-regular.ttf);font-weight:400;font-display:swap}
+    @font-face{font-family:GFF;src:url(/fonts/gff-latin-bold.ttf);font-weight:700;font-display:swap}
+    @font-face{font-family:GFF;src:url(/fonts/gff-latin-black.ttf);font-weight:900;font-display:swap}
+    :root{color-scheme:dark;--bg:#14101b;--text:#fff7e8;--muted:#c8bbca;--gold:#ffd264;--purple:#e2b9ff}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.5 GFF,system-ui,sans-serif}
+    button,a{font:inherit} a{color:inherit} button{cursor:pointer}
+    a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+    .wrap{width:min(1040px,calc(100% - 40px));margin-inline:auto}
+    .site-header{background:#100d15;border-bottom:1px solid #ffffff1c}
+    .site-header .wrap{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:inline-flex;align-items:center;gap:10px;font-weight:900;text-decoration:none}
+    .brand img{width:40px;height:40px;object-fit:contain}
+    .preview{font-size:.83rem;color:var(--muted)}
+    .hero{background:linear-gradient(90deg,#130e1bed,#181020c7),url(/futury/desktop.jpg) center 44%/cover;border-bottom:1px solid #c892ff43}
+    .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:30px;padding-block:36px 39px}
+    h1,h2,p{margin:0}
+    h1{font-size:clamp(2.9rem,7vw,5.25rem);line-height:.96;letter-spacing:-.035em;font-weight:900}
+    h1::after{content:"";display:block;width:58px;height:4px;margin-top:17px;background:var(--gold)}
+    .hero p{margin-top:14px;max-width:43ch;color:var(--muted);font-size:1.08rem}
+    .hero-logo{width:clamp(110px,18vw,198px);height:auto;filter:drop-shadow(0 10px 22px #100716)}
+    .plans{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding-block:25px}
+    .plan{--accent:var(--gold);--ink:#201405;display:flex;flex-direction:column;min-width:0;padding:24px;border:1px solid #74572a;border-top:2px solid var(--accent);border-radius:13px;background:linear-gradient(150deg,#2a221d,#1c1720 65%)}
+    .plus{--accent:var(--purple);--ink:#251136;border-color:#74508f;border-top-color:var(--accent);background:linear-gradient(150deg,#342244,#23182e 65%)}
+    .plan h2{font-size:1.45rem;font-weight:900}
+    .price{display:flex;align-items:baseline;gap:7px;margin-top:2px;color:var(--muted)}
+    .price strong{font-size:clamp(2.4rem,5vw,3.4rem);line-height:1.12;font-weight:900;color:var(--accent)}
+    .plan ul{list-style:none;padding:16px 0 0;margin:17px 0 18px;border-top:1px solid #ffffff23}
+    .plan li{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}
+    .plan li::before{content:"✓";color:var(--accent);font-weight:700}
+    .plan .included{font-weight:700;color:var(--accent)}
+    .plan h3{margin:0;font-size:1rem}
+    .plan .prizes{display:grid;gap:3px;margin:8px 0 18px;padding-top:10px}
+    .plan .prizes li{justify-content:space-between;align-items:center;margin:0}
+    .plan .prizes li::before{content:none}
+    .prizes strong{color:var(--accent)}
+    .condition{margin:0 0 16px;color:var(--muted);font-size:.82rem}
+    .plan-action,.close-plan{display:block;margin-top:auto;width:100%;border:0;border-radius:7px;padding:10px 12px;text-align:center;text-decoration:none;background:var(--accent);color:var(--ink);font-weight:900}
+    .plan-action:hover,.close-plan:hover{filter:brightness(1.08)}
+    .steps{padding:19px 0 25px;border-top:1px solid #ffffff24}
+    .steps h2{font-size:1.23rem}
+    .steps p{margin-top:4px;color:var(--muted);max-width:76ch}
+    dialog{--accent:var(--gold);--ink:#201405;width:min(430px,calc(100% - 32px));padding:23px;color:var(--text);border:1px solid #8f6db1;border-radius:13px;background:#251932}
+    dialog::backdrop{background:#0b080dd9}
+    dialog p{margin:10px 0 17px;color:var(--muted)}
+    dialog strong{color:var(--accent)}
+    #pix-test{display:grid;gap:9px;margin-bottom:14px}
+    #pix-test[hidden],#test-invoice[hidden],#test-check[hidden]{display:none}
+    #pix-test label{display:grid;gap:4px}
+    #pix-test input{width:100%;padding:8px;border:1px solid #ac83c7;border-radius:6px;background:#1c1428;color:var(--text);font:inherit}
+    #pix-test button{margin-top:4px;padding:8px;border:1px solid var(--accent);border-radius:6px;background:transparent;color:var(--accent);font-weight:700}
+    #pix-test a{color:var(--accent)}
+    #test-result{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+    #informar-nick{margin-block:0 28px;padding:20px;border:1px solid #74508f;border-radius:13px;background:#251932;scroll-margin-top:16px}
+    #informar-nick h2{margin-bottom:10px}
+    #support-claim{display:grid;gap:10px;max-width:500px}
+    #support-claim label{display:grid;gap:3px}
+    #support-claim :is(input,select){width:100%;border:1px solid #ac83c7;border-radius:6px;background:#1c1428;color:var(--text);font:inherit;padding:8px}
+    #support-claim button{justify-self:start;border:0;border-radius:7px;padding:9px 13px;background:var(--gold);color:#201405;font-weight:900}
+    #claim-status:empty{display:none}
+    @media(max-width:620px){
+      .wrap{width:calc(100% - 30px)}
+      .hero{background-image:linear-gradient(90deg,#130e1bed,#181020c7),url(/futury/mobile.jpg)}
+      .hero .wrap{gap:12px;padding-block:30px}
+      .hero-logo{width:clamp(58px,17vw,110px)}
+      h1{font-size:clamp(2rem,9vw,3.4rem)}
+      .plans{grid-template-columns:1fr;gap:14px;padding-block:18px}
+      .plan{padding:18px}
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/img/brand/leilao-ffws-logo-64.png" alt="">Leilão FFWS</a>
+      <span class="preview">{{pageStatus}}</span>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div class="wrap">
+        <div>
+          <h1 id="title">Assinaturas</h1>
+          <p>Apoie o Leilão FFWS e escolha os benefícios da sua conta especial.</p>
+        </div>
+        <img class="hero-logo" src="/img/brand/leilao-ffws-logo-192.png" width="192" height="192" alt="">
+      </div>
+    </section>
+    <section class="wrap plans" aria-label="Comparar planos">
+      <article class="plan" aria-labelledby="supporter">
+        <h2 id="supporter">Apoiador</h2>
+        <p class="price"><strong>{{supporterPrice}}</strong><span>/ mês</span></p>
+        <ul>
+          <li>Selo APOIADOR no perfil, nas salas e no ranking</li>
+          <li>Moldura exclusiva no perfil</li>
+          <li>Ranking mensal exclusivo dos técnicos Apoiadores</li>
+        </ul>
+        {{supporterPrizes}}
+        {{supporterAction}}
+      </article>
+      <article class="plan plus" aria-labelledby="plus">
+        <h2 id="plus">Apoiador Plus</h2>
+        <p class="price"><strong>{{plusPrice}}</strong><span>/ mês</span></p>
+        <ul>
+          <li class="included">Selo APOIADOR e moldura exclusiva no perfil</li>
+          <li>Novidades mensais por e-mail</li>
+          <li>Acesso antecipado a novidades em teste</li>
+          <li>Ranking mensal exclusivo dos técnicos Plus</li>
+        </ul>
+        {{plusPrizes}}
+        {{plusAction}}
+      </article>
+    </section>
+    <section class="wrap steps" aria-labelledby="access">
+      <h2 id="access">Como será o acesso</h2>
+      <p>{{accessCopy}}</p>
+      <p class="condition">{{prizeNote}}</p>
+    </section>
+    <section id="informar-nick" class="wrap" data-claims="{{claimEnabled}}" aria-labelledby="claim-title" hidden>
+      <h2 id="claim-title">Já paguei · Informar meu nick</h2>
+      <form id="support-claim">
+        <label>Nick no Leilão FFWS <input name="nick" required maxlength="18" autocomplete="nickname"></label>
+        <label>E-mail usado no pagamento <input name="email" type="email" required maxlength="254" autocomplete="email"></label>
+        <label>Plano pago <select name="plan" required><option value="">Selecione</option><option value="supporter">Apoiador</option><option value="plus">Apoiador Plus</option></select></label>
+        <button type="submit">Enviar para conferência</button>
+        <p id="claim-status" role="status"></p>
+      </form>
+    </section>
+  </main>
+  <dialog id="plan-details" aria-labelledby="detail-title">
+    <h2 id="detail-title"></h2>
+    <p><strong id="detail-price"></strong> por mês via Pix.</p>
+    <p id="preview-only">A cobrança está em preparação. Você está vendo uma prévia dos planos.</p>
+    <form id="pix-test" data-sandbox="{{sandboxCheckout}}" hidden>
+      <a href="https://sandbox.asaas.com/customerConfigIntegrations/index" target="_blank" rel="noopener noreferrer">Abrir integrações do Asaas Sandbox</a>
+      <label>Chave de API do Sandbox <input name="key" type="password" autocomplete="off" spellcheck="false" maxlength="512" required></label>
+      <label>E-mail próprio ou ID do cliente de teste <input name="customer" autocomplete="off" spellcheck="false" maxlength="254" required></label>
+      <button type="submit">Gerar Pix de teste</button>
+      <button type="button" id="test-check" hidden>Verificar pagamento</button>
+      <a id="test-invoice" hidden target="_blank" rel="noopener noreferrer">Abrir cobrança no Asaas</a>
+      <p id="test-result" role="status" aria-live="polite"></p>
+    </form>
+    <form method="dialog"><button class="close-plan">Fechar</button></form>
+  </dialog>
+  <script>
+    const details = document.querySelector("#plan-details");
+    const pixForm = document.querySelector("#pix-test");
+    const pixEnabled = pixForm.dataset.sandbox === "enabled";
+    const status = document.querySelector("#test-result");
+    const invoice = document.querySelector("#test-invoice");
+    const check = document.querySelector("#test-check");
+    const create = pixForm.querySelector('button[type="submit"]');
+    const claimSection = document.querySelector("#informar-nick");
+    const claimForm = document.querySelector("#support-claim");
+    claimSection.hidden = claimSection.dataset.claims !== "enabled";
+    if (!claimSection.hidden) {
+      const planField = claimForm.elements.plan;
+      const selectedPlan = new URLSearchParams(location.search).get("plano");
+      if (selectedPlan === "supporter" || selectedPlan === "plus") planField.value = selectedPlan;
+      const jump = document.createElement("a");
+      jump.href = "#informar-nick";
+      jump.textContent = "Já paguei · Informar meu nick";
+      document.querySelector(".steps").append(jump);
+      for (const link of document.querySelectorAll("a.plan-action[data-plan]")) link.addEventListener("click", () => { planField.value = link.dataset.plan; });
+      claimForm.addEventListener("submit", async event => {
+        event.preventDefault();
+        const button = claimForm.querySelector("button");
+        const notice = document.querySelector("#claim-status");
+        button.disabled = true;
+        notice.textContent = "Enviando…";
+        try {
+          const response = await fetch("/api/support/claim", {
+            method:"POST",headers:{"Content-Type":"application/json"},
+            body:JSON.stringify(Object.fromEntries(new FormData(claimForm)))
+          });
+          if (!response.ok) throw Error();
+          claimForm.reset();
+          notice.textContent = "Recebemos seu pedido. A equipe vai conferir o Pix com o e-mail informado.";
+        } catch {
+          notice.textContent = "Não foi possível enviar. Confira o nick, o e-mail e o plano escolhido.";
+        } finally {
+          button.disabled = false;
+        }
+      });
+    }
+    let selected;
+    pixForm.hidden = !pixEnabled;
+    document.querySelector("#preview-only").hidden = pixEnabled;
+    async function runTest(action) {
+      if (!pixForm.reportValidity()) return;
+      const key = pixForm.elements.key.value.trim();
+      const customer = pixForm.elements.customer.value.trim();
+      const storageKey = "ffws-asaas-test:" + selected;
+      let ticket = sessionStorage.getItem(storageKey);
+      if (!ticket) {
+        ticket = Array.from(crypto.getRandomValues(new Uint8Array(16)), byte => byte.toString(16).padStart(2,"0")).join("");
+        sessionStorage.setItem(storageKey,ticket);
+      }
+      create.disabled = check.disabled = true;
+      status.textContent = "Consultando o Asaas Sandbox…";
+      try {
+        const response = await fetch("/api/support/sandbox",{
+          method:"POST",headers:{"Content-Type":"application/json"},
+          body:JSON.stringify({key,customer,plan:selected,ticket,action})
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "Não foi possível consultar o Asaas.");
+        check.hidden = false;
+        if (result.invoiceUrl) { invoice.href = result.invoiceUrl; invoice.hidden = false; }
+        if (result.status === "received") {
+          status.textContent = [
+            "Pix confirmado. O selo está ativo na conta de teste.",
+            "Login: " + result.nick, "Senha temporária: " + result.temporary,
+            "Código de ativação: " + result.code, "Use Login especial na página inicial."
+          ].join("\n");
+        } else {
+          status.textContent = result.status === "awaitingInvoice"
+            ? "Assinatura criada. Aguarde o Asaas gerar a cobrança e clique em Verificar pagamento."
+            : "Confirme o pagamento na cobrança do painel Sandbox e depois clique em Verificar pagamento.";
+        }
+      } catch (error) {
+        status.textContent = error.message;
+      } finally {
+        create.disabled = check.disabled = false;
+      }
+    }
+    pixForm.addEventListener("submit", event => { event.preventDefault(); runTest("create"); });
+    check.addEventListener("click", () => runTest("check"));
+    for (const plan of document.querySelectorAll(".plan")) {
+      const button = plan.querySelector("button[data-plan]");
+      if (!button) continue;
+      if (pixEnabled) button.textContent = "Testar Pix · " + plan.querySelector("h2").textContent;
+      button.addEventListener("click", () => {
+        selected = button.dataset.plan;
+        status.textContent = "";
+        invoice.hidden = true;
+        check.hidden = !sessionStorage.getItem("ffws-asaas-test:" + selected);
+        details.querySelector("#detail-title").textContent = plan.querySelector("h2").textContent;
+        details.querySelector("#detail-price").textContent = plan.querySelector(".price strong").textContent;
+        details.showModal();
+      });
+    }
+  </script>
+</body>
+</html>

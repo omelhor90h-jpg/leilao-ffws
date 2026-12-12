@@ -71,6 +71,12 @@
 .ms-overlay{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
 .ms-map.pick{cursor:crosshair}
 .ms-map.rot{cursor:alias}
+.ms-radio-status{position:absolute;inset:auto auto 10px 10px;z-index:6;max-width:calc(100% - 20px);padding:5px 9px;border:1px solid #93c5fd;border-radius:7px;background:#0f172a;color:#eff6ff;font-size:11px;font-weight:800;pointer-events:none}
+.ms-radio-status[data-state=active]{border-color:#fde047;color:#fde047}
+.ms-radio-status[hidden]{display:none}
+.ms-leaders{position:absolute;right:10px;bottom:10px;z-index:5;display:grid;gap:5px;max-width:calc(100% - 20px);pointer-events:none}
+.ms-leader{background:#101827ed;border:1px solid #a98939;border-radius:8px;color:#fff;padding:5px 9px;font-size:11px;box-shadow:0 3px 10px #0008}
+.ms-leader b{color:#fde68a}
 .ms-store,.ms-mark,.ms-loot,.ms-drop,.ms-p{position:absolute;left:0;top:0;will-change:transform}
 .ms-store{font-size:11px;line-height:1;width:18px;height:18px;display:grid;place-items:center;border-radius:50%;background:rgba(10,14,24,.78);border:1px solid rgba(255,255,255,.35);opacity:.82;pointer-events:none}
 .ms-store.hot{opacity:1;border-color:#4ade80;box-shadow:0 0 0 3px rgba(74,222,128,.35),0 0 12px #4ade80}
@@ -150,7 +156,7 @@
 .ms-gera-hud{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:45;padding:8px 14px;border-radius:10px;font:900 13px/1.2 sans-serif;letter-spacing:.02em;white-space:nowrap;color:#111;background:linear-gradient(90deg,#facc15,#fb923c);box-shadow:0 0 0 2px rgba(0,0,0,.45),0 0 18px rgba(250,204,21,.6);cursor:pointer;animation:msGeraPulse 1.2s ease-in-out infinite}
 .ms-gera-hud[hidden]{display:none}
 .ms-gera-hud.busy{background:#334155;color:#fde68a;animation:none;cursor:default}
-.ms-gera-hud.aim{background:#ef4444;color:#fff;animation:none}
+.ms-gera-hud.aim{background:#ef4444;color:#fff;animation:none;pointer-events:none}
 @keyframes msGeraPulse{50%{box-shadow:0 0 0 2px rgba(0,0,0,.45),0 0 32px rgba(250,204,21,.95);transform:translateX(-50%) scale(1.04)}}
 .ms-gera-hud.danger{background:#b91c1c;color:#fff;animation:msGeraDanger .6s ease-in-out infinite;cursor:default}
 .ms-gera-hud.live{background:linear-gradient(90deg,#7c3aed,#c026d3);color:#fff;animation:none;cursor:default}
@@ -247,7 +253,7 @@
 
     const slots = getSlots();
     const headHTML = `<div class="ms-head"><span>MAPSTREAM 2D · ${esc(MAP_LABEL[mapId] || mapId)}</span><span class="ms-speed"></span><span class="${newMode === "live" ? "live" : "plan"}">${newMode === "live" ? "● " + esc(t_("PARTIDA SIMULADA")) : "● " + esc(t_("ESCOLHA DE QUEDA"))}</span></div>`;
-    const mapInnerHTML = `<div class="ms-map"><div class="ms-world"><img class="bg" alt="" decoding="async" src="${MAP_IMAGES[mapId] || MAP_IMAGES.bermuda}"></div><canvas class="ms-fx"></canvas><div class="ms-overlay"><div class="ms-ground"></div><div class="ms-marks"></div><div class="ms-stores"></div><div class="ms-layer"></div></div><div class="ms-ticker"></div><div class="ms-banner" hidden></div><div class="ms-elim" hidden></div></div>`;
+    const mapInnerHTML = `<div class="ms-map"><div class="ms-world"><img class="bg" alt="" decoding="async" src="${MAP_IMAGES[mapId] || MAP_IMAGES.bermuda}"></div><canvas class="ms-fx"></canvas><div class="ms-overlay"><div class="ms-ground"></div><div class="ms-marks"></div><div class="ms-stores"></div><div class="ms-layer"></div></div><div class="ms-ticker"></div><div class="ms-banner" hidden></div><div class="ms-elim" hidden></div><div class="ms-radio-status" role="status" hidden></div></div>`;
 
     if (slots) {
       mountedInSlots = true;
@@ -303,6 +309,7 @@
       };
     }
 
+    view.radioStatus = view.map.querySelector(".ms-radio-status");
     measureMap();
     if (typeof ResizeObserver !== "undefined") {
       mapRO = new ResizeObserver(() => measureMap());
@@ -312,8 +319,8 @@
     view.map.addEventListener("click", onMapClick);
     view.map.addEventListener("mouseleave", () => { view.aimPt = null; });
     aimNow = () => { // liga a mira já no ponto onde o mouse está (ou no centro do mapa)
-      const live = state()?.ch?.live;
-      if (!live || activeGera(live, evClock(live, Date.now() - live.start))) return false;
+      const s = state(), live = s?.ch?.live;
+      if (!live || s.cfg.geraEnabled === false || geraSending || activeGera(live, evClock(live, Date.now() - live.start))) return false;
       geraAim = true; view.map.classList.add("pick"); view.map.style.cursor = "crosshair";
       const box = view.map.getBoundingClientRect(), m = lastMouse, inside = m && m.x >= box.left && m.x <= box.right && m.y >= box.top && m.y <= box.bottom;
       view.aimPt = inside ? { sx: (m.x - box.left) / box.width * 100, sy: (m.y - box.top) / box.height * 100 } : { sx: 50, sy: 50 };
@@ -333,51 +340,64 @@
     // ação já no apertar (pointerdown): a barra é redesenhada a cada lance (moedas mudam) e um "click" inteiro às vezes se perdia → tinha que clicar 2 vezes
     let liveBusy = 0;
     const liveBtn = b => {
-      if (!b || b.disabled || Date.now() - liveBusy < 350) return; liveBusy = Date.now();
+      if (!b || b.disabled) return;
       const k = b.dataset.live;
-      if (k === "geraUse") { if (geraAim) { geraAim = false; view.map.classList.remove("pick"); view.map.style.cursor = ""; liveMsg = null; } else aimNow(); return; }
-      const GERA_MSG = { gera: ["Gera Raio comprado! Use numa troca ou no fim da partida.", "Não deu para comprar: sem moedas ou os 5 já foram vendidos."], geraUse: ["Raio lançado!", "Nenhum inimigo perto ou já tem um raio no mapa."] };
-      socket.emit("liveAct", k === "barr" ? { kind: "barr", i: +b.dataset.i } : { kind: GERA_MSG[k] ? k : "radio" }, ok => {
-        if (k === "gera" && ok && aimNow()) { liveMsg = { text: "Gera Raio comprado! Clique no mapa onde o raio vai cair.", until: Date.now() + 15000 }; return; }
-        liveMsg = { text: GERA_MSG[k] ? GERA_MSG[k][ok ? 0 : 1] : ok ? (k === "barr" ? "Barracão aberto!" : "Rádio comprado: a próxima safe aparece em amarelo.") : (k === "barr" ? "Não deu para abrir: longe, sem moedas ou outro time chegou antes." : "Não deu para comprar o rádio."), until: Date.now() + 3500 };
+      if (k !== "gera" && Date.now() - liveBusy < 350) return;
+      liveBusy = Date.now();
+      if (k === "geraUse") {
+        if (geraAim) cancelGeraAim();
+        else aimNow();
+        return;
+      }
+      if (k === "gera") {
+        const s = state(), live = s?.ch?.live;
+        if (!live || geraBuyRequest?.waiting) return;
+        const request = geraBuyRequest ||= {
+          room: s.code, round: s.ch.si,
+          requestId: Array.from(crypto.getRandomValues(new Uint8Array(16)), n => n.toString(16).padStart(2, "0")).join(""),
+          owned: (live.geraPicks || []).filter(pick => pick[1] === s.me).length
+        };
+        request.waiting = true;
+        request.until = Date.now() + 8000;
+        b.disabled = true;
+        const { room, round, requestId } = request;
+        socket.timeout(8000).emit("liveAct", { kind: "gera", room, round, requestId }, (error, ok) => {
+          if (geraBuyRequest !== request || !sameGeraRound(state(), request)) return;
+          if (!error && ok) return; // a confirmação só libera o botão quando a compra aparece no mapa
+          if (error) request.waiting = false;
+          else geraBuyRequest = null;
+          liveMsg = { text: error ? "Compra sem confirmação. Toque novamente para conferir."
+            : "Compra recusada. Confira o saldo, o estoque e se o time ainda está vivo.", until: Date.now() + 3500 };
+        });
+        return;
+      }
+      socket.emit("liveAct", k === "barr" ? { kind: "barr", i: +b.dataset.i } : { kind: "radio" }, ok => {
+        liveMsg = { text: ok ? (k === "barr" ? "Barracão aberto!" : "Rádio comprado: a próxima safe aparece em amarelo.") : (k === "barr" ? "Não deu para abrir: longe, sem moedas ou outro time chegou antes." : "Não deu para comprar o rádio."), until: Date.now() + 3500 };
       });
     };
     view.help.addEventListener("pointerdown", e => { if (e.button === 0) liveBtn(e.target.closest("[data-live]")); });
     view.help.addEventListener("click", e => { if (e.detail === 0) liveBtn(e.target.closest("[data-live]")); }); // teclado (Enter/Espaço)
-    // atalhos: G = Gera Raio (compra; se já tem, liga/desliga a mira), R = rádio
-    // o mapa é remontado a cada troca de tela: um ouvinte só no documento (antes cada remontagem somava outro e o G ligava e desligava a mira na mesma hora)
+    // O ouvinte único no documento usa a ação da tela montada no momento.
     onKey = e => {
-      if (e.ctrlKey || e.metaKey || e.altKey || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName) || e.target.isContentEditable || view.help.hidden) return;
-      const k = e.code === "KeyG" ? "g" : e.code === "KeyR" ? "r" : (e.key || "").toLowerCase();
-      if (k === "g" && geraAim) { e.preventDefault(); geraAim = false; view.map.classList.remove("pick"); view.map.style.cursor = ""; liveMsg = null; return; } // G de novo cancela a mira
-      const b = k === "g" ? view.help.querySelector('[data-live="geraUse"]:not([disabled]), [data-live="gera"]:not([disabled])') : k === "r" ? view.help.querySelector('[data-live="radio"]:not([disabled])') : null;
+      if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName) || e.target.isContentEditable || view.help.hidden) return;
+      const k = ["KeyG", "KeyE", "KeyR"].includes(e.code) ? e.code.slice(-1).toLowerCase() : (e.key || "").toLowerCase();
+      if (geraAim && k === "escape") { e.preventDefault(); cancelGeraAim(); return; }
+      if (geraAim && k === "e") { e.preventDefault(); return; }
+      const action = k === "g" ? "gera" : k === "e" ? "geraUse" : k === "r" ? "radio" : null;
+      const b = action && view.help.querySelector(`[data-live="${action}"]:not([disabled])`);
       if (b) { e.preventDefault(); liveBusy = 0; liveBtn(b); }
     };
     if (!keyBound) { keyBound = true; document.addEventListener("keydown", e => onKey?.(e)); document.addEventListener("pointermove", e => { lastMouse = { x: e.clientX, y: e.clientY }; }, { passive: true }); }
     view.help.addEventListener("click", e => {
       const b = e.target.closest("[data-pick]"); if (!b || b.disabled) return;
-      const s = state(); if (!s) return;
+      const s = state(); if (!canPick(s) || planOrder) return;
       if (b.dataset.pick === "undo") {
-        const list = [...(s.ch.rots?.[s.me] || [])]; list.pop();
-        s.ch.rots = { ...(s.ch.rots || {}), [s.me]: list };
-        socket.emit("drop", { kind: "rotUndo" });
+        sendPlan(s, { kind: "rotUndo" });
       } else if (b.dataset.pick === "radio") {
-        b.disabled = true;
-        const round = s.ch.si;
-        socket.timeout(5000).emit("drop", {kind:"radio", round, enabled:!s.ch.preRadio}, (error, result) => {
-          const current = state();
-          b.disabled = false;
-          if (!current?.ch?.pick || current.ch.si !== round) return;
-          if (error || !result?.ok) { window.alert(t_("Não foi possível encomendar o rádio.")); return; }
-          current.ch.preRadio = result.enabled;
-          renderPlan(current, true);
-        });
-        return;
+        sendPlan(s, { kind: "radio", enabled: !s.ch.preRadio });
       } else if (b.dataset.pick === "ready") {
-        s.ch.ready = { ...(s.ch.ready || {}), [s.me]: true };
-        socket.emit("drop", { kind: "ready" });
-      } else pickMode = b.dataset.pick;
-      renderPlan(s, true);
+        if (s.ch.pick) sendPlan(s, { kind: "ready" });
+      }
     });
   }
 
@@ -401,47 +421,87 @@
 
   // ---------- escolha de queda ----------
   function canPick(s) {
-    return !!(s && s.st === "champ" && s.ch?.mode === "br" && s.ch.pick && !s.ch.live && !s.spectator && s.me >= 0 && (!s.ch.ids || s.ch.ids.includes(s.me)));
+    const c = s?.ch;
+    return !!(s?.st === "champ" && c?.mode === "br" && c.nextMap && !c.live &&
+      (c.pick || (!c.busy && !c.auto)) && !s.spectator && s.me >= 0 && (!c.ids || c.ids.includes(s.me)));
   }
-  let pickMode = "drop", pickLeft = null, pickT0 = 0, geraAim = false, lastMouse = null, aimNow = () => {}, onKey = null, keyBound = false;
+  let pickMode = "drop", pickLeft = null, pickT0 = 0, geraAim = false, geraSending = false, lastMouse = null, aimNow = () => {}, onKey = null, keyBound = false;
+  let geraBuyRequest = null;
+  const sameGeraRound = (s, request) => !!s?.ch?.live && s.code === request.room && s.ch.si === request.round;
+  let planOrder = null, planWarning = null;
+  const samePlan = (s, order) => s?.code === order.room && s?.ch?.si === order.round;
+  function sendPlan(s, payload) {
+    const order = { room: s.code, round: s.ch.si };
+    planWarning = null;
+    planOrder = order;
+    renderPlan(s, true);
+    socket.timeout(5000).emit("drop", { ...payload, ...order }, (error, result) => {
+      if (planOrder !== order) return;
+      planOrder = null;
+      const current = state();
+      if (!canPick(current) || !samePlan(current, order)) return;
+      if (!error && result?.ok && payload.kind === "radio") {
+        current.ch.preRadio = result.enabled;
+        current.ch.radioSafe = result.radioSafe;
+      }
+      if (error || !result?.ok) planWarning = { ...order, until: Date.now() + 4000 };
+      renderPlan(current, true);
+    });
+  }
   function pickRemaining(c) {
     if (!c.pick) { pickLeft = null; return 0; }
     if (c.pick.left !== pickLeft) { pickLeft = c.pick.left; pickT0 = Date.now(); }
     return Math.max(0, pickLeft - (Date.now() - pickT0));
   }
-  const mapPoint = event => { const box = view.map.getBoundingClientRect(); return { x: clamp((event.clientX - box.left) / box.width * 100, 5, 95), y: clamp((event.clientY - box.top) / box.height * 100, 5, 95) }; };
+  const mapPoint = event => {
+    const box = view.map.getBoundingClientRect();
+    const pct = (pos, edge, size) => +clamp((pos - edge) / size * 100, 5, 95).toFixed(2);
+    return { x: pct(event.clientX, box.left, box.width), y: pct(event.clientY, box.top, box.height) };
+  };
   function deadWarn(p) {
     const el = document.createElement("div");
     el.style.cssText = `position:absolute;left:${p.x}%;top:${p.y}%;transform:translate(-50%,-120%);z-index:40;pointer-events:none;background:rgba(127,29,29,.92);color:#fff;border:1px solid #f87171;border-radius:6px;padding:3px 8px;font-size:11px;font-weight:800;white-space:nowrap`;
     el.textContent = "🚫 " + t_("Zona morta: escolha um lugar no chão");
     view.map.appendChild(el); el.animate([{ opacity: 1 }, { opacity: 1, offset: .7 }, { opacity: 0 }], { duration: 1500, fill: "forwards" }).onfinish = () => el.remove();
   }
+  function cancelGeraAim() {
+    geraAim = false;
+    view.map.classList.remove("pick");
+    view.map.style.cursor = "";
+    liveMsg = null;
+  }
+
+  function fireGeraAt(point) {
+    const s = state();
+    const round = s?.ch?.live?.n;
+    if (!geraAim || !point || !round || geraSending) return;
+    const z = view.camZ || { zs: 1, zx: 0, zy: 0 };
+    const x = clamp((point.sx - z.zx) / z.zs, 0, 100);
+    const y = clamp((point.sy - z.zy) / z.zs, 0, 100);
+    cancelGeraAim();
+    geraSending = true;
+    socket.timeout(8000).emit("liveAct", { kind: "geraUse", x: +x.toFixed(1), y: +y.toFixed(1) }, (error, result) => {
+      geraSending = false;
+      if (state()?.ch?.live?.n !== round || state()?.code !== s.code) return;
+      const text = error ? "O servidor não confirmou o raio. Confira o mapa."
+        : result ? "Raio lançado!" : "O raio não pôde sair neste lance. Confira se o mapa está livre.";
+      liveMsg = { text, until: Date.now() + 3500 };
+    });
+  }
+
   function onMapClick(event) {
     const s = state();
-    if (geraAim) { // Gera Raio: o clique escolhe onde cai (posição do mapa, descontando o zoom da câmera)
-      geraAim = false; view.map.classList.remove("pick"); view.map.style.cursor = "";
-      const box = view.map.getBoundingClientRect(), z = view.camZ || { zs: 1, zx: 0, zy: 0 };
-      const sx = (event.clientX - box.left) / box.width * 100, sy = (event.clientY - box.top) / box.height * 100;
-      const x = clamp((sx - z.zx) / z.zs, 0, 100), y = clamp((sy - z.zy) / z.zs, 0, 100);
-      socket.emit("liveAct", { kind: "geraUse", x: +x.toFixed(1), y: +y.toFixed(1) }, ok => { liveMsg = { text: ok ? "Raio lançado!" : "Não deu: já tem um raio no mapa ou a queda acabou.", until: Date.now() + 3500 }; });
+    if (geraAim) {
+      const box = view.map.getBoundingClientRect();
+      fireGeraAt({ sx: (event.clientX - box.left) / box.width * 100, sy: (event.clientY - box.top) / box.height * 100 });
       return;
     }
-    if (!mode?.startsWith("plan") || !canPick(s)) return;
-    const { x, y } = mapPoint(event);
-    if (isDead(s.ch.nextMap, { x, y })) return deadWarn({ x, y });
-    const mine = s.ch.drops?.[s.me];
-    if (pickMode === "drop" && mine) pickMode = "rot";
-    if (pickMode === "drop") {
-      s.ch.drops = { ...(s.ch.drops || {}), [s.me]: { x, y } };
-      socket.emit("drop", { x: +x.toFixed(1), y: +y.toFixed(1) });
-      pickMode = "rot";
-    } else {
-      const list = s.ch.rots?.[s.me] || [];
-      if (list.length >= MAX_ROT) return;
-      s.ch.rots = { ...(s.ch.rots || {}), [s.me]: [...list, { x, y }] };
-      socket.emit("drop", { x: +x.toFixed(1), y: +y.toFixed(1), kind: "rot" });
-    }
-    renderPlan(s, true);
+    if (!mode?.startsWith("plan") || !canPick(s) || planOrder) return;
+    const point = mapPoint(event);
+    if (isDead(s.ch.nextMap, point)) return deadWarn(point);
+    const hasDrop = !!s.ch.drops?.[s.me];
+    if (hasDrop && (s.ch.rots?.[s.me]?.length || 0) >= MAX_ROT) return;
+    sendPlan(s, { ...point, kind: hasDrop ? "rot" : "drop" });
   }
   function clashes(teams, drops) {
     const out = [];
@@ -497,6 +557,18 @@
       ctx.stroke();
       ctx.restore();
     }
+    if (c.radioSafe) {
+      const { x, y, d } = c.radioSafe;
+      ctx.save();
+      ctx.setLineDash([7, 4]);
+      ctx.strokeStyle = "#fde047";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.arc(x / 100 * W, y / 100 * H, d / 200 * W, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+    const mapFont = document.documentElement.dataset.theme === "ewc" ? "EWCGear" : "GFF";
     // Rotas escolhidas
     for (const t of teams) {
       if (!drops[t.id] || !rots[t.id]?.length) continue;
@@ -517,11 +589,20 @@
         ctx.fillStyle = "rgba(0,0,0,0.72)";
         ctx.beginPath(); ctx.arc(px, py, 7, 0, Math.PI * 2); ctx.fill();
         ctx.strokeStyle = color(t.id); ctx.lineWidth = 1.5; ctx.stroke();
-        ctx.fillStyle = "#fff"; ctx.font = "800 9px GFF, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillStyle = "#fff"; ctx.font = "800 9px " + mapFont + ", sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
         ctx.fillText(String(idx + 1), px, py + 0.5);
       });
       ctx.restore();
     }
+  }
+
+  function showRadioStatus(label, state = "order") {
+    const status = view.radioStatus;
+    status.hidden = !label;
+    if (!label) return;
+    const text = "📻 " + t_(label);
+    if (status.textContent !== text) status.textContent = text;
+    if (status.dataset.state !== state) status.dataset.state = state;
   }
 
   function renderPlan(s, force = false) {
@@ -532,7 +613,8 @@
     const c = s.ch, teams = inQueda(s), drops = c.drops || {}, rots = c.rots || {};
     const pairs = clashes(teams, drops), hot = new Set(pairs.flat().map(t => t.id));
     const picking = canPick(s), left = pickRemaining(c), myDrop = drops[s.me];
-    if (!c.pick) pickMode = "drop"; else if (myDrop && pickMode === "drop") pickMode = "rot";
+    showRadioStatus(picking && c.radioSafe ? "Segunda safe revelada" : "", "active");
+    pickMode = myDrop ? "rot" : "drop";
     view.map.classList.toggle("pick", picking);
     view.map.classList.toggle("rot", picking && pickMode === "rot");
     view.ticker.innerHTML = "";
@@ -558,13 +640,20 @@
 
     view.help.hidden = false;
     const me = byId(s, s.me);
-    const tabs = picking ? `<span class="ms-tabs"><button type="button" data-pick="drop" aria-pressed="${pickMode === "drop"}" ${myDrop ? "disabled" : ""}>📍 ${esc(t_("Queda"))}${myDrop ? " ✓" : ""}</button><button type="button" data-pick="rot" aria-pressed="${pickMode === "rot"}">🧭 ${esc(t_("Rotação"))} ${myRot.length}/${MAX_ROT}</button>${myRot.length ? `<button type="button" data-pick="undo">↩ ${esc(t_("Desfazer"))}</button>` : ""}<button type="button" data-pick="radio" aria-pressed="${!!s.ch.preRadio}" title="${esc(t_("Compra o rádio sozinho assim que o time tiver 2 moedas na queda"))}">📻 ${esc(t_(s.ch.preRadio ? "Rádio encomendado" : "Encomendar rádio"))}</button>${myDrop ? `<button type="button" data-pick="ready" class="ready" ${ready[s.me] ? "disabled" : ""}>✓ ${esc(t_(ready[s.me] ? "Pronto!" : "Pronto"))}</button>` : ""}</span> ` : "";
+    if (planOrder && (!picking || !samePlan(s, planOrder))) planOrder = null;
+    const pending = planOrder ? "disabled" : "";
+    const radioEnabled = !!myDrop && !!(c.radioEligible || c.preRadio);
+    const radioLabel = !myDrop ? "Marque a queda para encomendar o rádio"
+      : radioEnabled ? "Revela a segunda safe e desconta 2 moedas no pouso" : "A call precisa ter 2 moedas";
+    const radioButton = `<button type="button" data-pick="radio" aria-pressed="${!!c.preRadio}" ${radioEnabled ? pending : "disabled"} title="${esc(t_(radioLabel))}">📻 ${esc(t_(c.preRadio ? "Rádio encomendado" : "Encomendar rádio"))}</button>${radioEnabled ? "" : `<small>${esc(t_(radioLabel))}</small>`}`;
+    const tabs = picking ? `<span class="ms-tabs"><button type="button" data-pick="drop" aria-pressed="${pickMode === "drop"}" ${myDrop || planOrder ? "disabled" : ""}>📍 ${esc(t_("Queda"))}${myDrop ? " ✓" : ""}</button><button type="button" data-pick="rot" aria-pressed="${pickMode === "rot"}" ${myDrop ? pending : "disabled"}>🧭 ${esc(t_("Rotação"))} ${myRot.length}/${MAX_ROT}</button>${myRot.length ? `<button type="button" data-pick="undo" ${pending}>↩ ${esc(t_("Desfazer"))}</button>` : ""}${radioButton}${myDrop && c.pick ? `<button type="button" data-pick="ready" class="ready" aria-keyshortcuts="Q" ${ready[s.me] || planOrder ? "disabled" : ""}>✓ ${esc(t_(ready[s.me] ? "Pronto!" : "Pronto"))}${ready[s.me] ? "" : " <kbd>Q</kbd>"}</button>` : ""}</span> ` : "";
     setHTML(view.help, "help", tabs + `<span>` + (picking
       ? (pickMode === "drop"
         ? esc(t_("Clique no mapa para escolher onde {0} cai.", me?.name || ""))
-        : esc(t_("Marque a rotação de {0} (até {1}) e clique em Pronto.", me?.name || "", MAX_ROT)))
+        : esc(t_(c.pick ? "Marque a rotação de {0} (até {1}) e clique em Pronto." : "Marque a rotação de {0} (até {1}) antes do início.", me?.name || "", MAX_ROT)))
       : c.pick ? esc(t_("Os técnicos estão escolhendo a queda e a rotação."))
-      : esc(t_("Quando o líder iniciar a queda, todos têm tempo para escolher queda e rotação."))) + `</span>` +
+      : esc(t_("Aguardando o início da queda."))) + `</span>` +
+      (planWarning && samePlan(s, planWarning) && Date.now() < planWarning.until ? `<span class="warn" role="status">${esc(t_("A alteração da rota não foi confirmada. Tente novamente."))}</span>` : "") +
       (pairs.length ? ` <span class="warn">⚔️ ${esc(t_("Quebra de call"))}: ${pairs.map(([a, b]) => esc(a.name) + " x " + esc(b.name)).join(" · ")}</span>` : ""));
   }
 
@@ -624,12 +713,12 @@
     const teams = inQueda(s, live);
     const exp = live.exp || Math.max(1, teams.length * 5);
     const cacheKey = `${s.code}|${live.n}|${live.start}|${live.ev.length}`;
-    if (!simCache || simCache.key !== cacheKey || simCache.due > due) {
+    if (!simCache || simCache.key !== cacheKey || simCache.ev !== live.ev || simCache.due > due) {
       const players = new Map(), callTeams = new Set();
       for (const t of teams) for (const p of starters(t)) players.set(t.id + "|" + p.n, { team: t.id, n: p.n, hp: MAX_HP, st: "alive", hit: -99, healing: false, kills: 0, kits: 0, kit: 0 });
-      simCache = { key: cacheKey, due: 0, players, callTeams };
+      simCache = { key: cacheKey, ev: live.ev, due: 0, players, callTeams, eliminated: new Set() };
     }
-    const { players, callTeams } = simCache;
+    const { players, callTeams, eliminated } = simCache;
     const P = (team, n) => players.get(team + "|" + n);
     const applyHeal = (mapPl, i, rate) => {
       for (const p of mapPl.values()) {
@@ -665,10 +754,13 @@
         const k = P(e.kt, e.kp); if (k) k.kills++;
         if (k && k.st === "alive") { k.hp = Math.max(1, k.hp - (12 + r % 70)); k.hit = i; }
       } else if (e.t === "revive") {
+        if (eliminated.has(e.team)) continue;
         const p = P(e.team, e.player); if (p) { p.st = "alive"; p.hp = 200; p.hit = i; } // revivido volta com a vida cheia (igual ao servidor)
       } else if (e.t === "hr") {
+        if (eliminated.has(e.team)) continue;
         (e.players || []).forEach((n, j) => { const p = P(e.team, n); if (p) { p.st = "alive"; p.hp = 200; p.hit = i; } });
       } else if (e.t === "out") {
+        eliminated.add(e.team);
         for (const p of players.values()) if (p.team === e.team) { p.st = "dead"; p.hp = 0; }
       } else if (e.t === "call") e.teams.forEach(id => callTeams.add(id));
     }
@@ -948,6 +1040,7 @@
     return dueCache;
   }
   function renderLive(s, live, nowMs) {
+    if (geraBuyRequest && !sameGeraRound(s, geraBuyRequest)) geraBuyRequest = null;
     const teams = inQueda(s, live), z = live.zone || { x: 50, y: 50 };
     const exp = live.exp || Math.max(1, teams.length * 5);
     const total = evReal(live, live.ev.length), elapsed = clamp(Date.now() - live.start, 0, total), tN = evClock(live, elapsed);
@@ -955,6 +1048,11 @@
     const ended = due >= live.ev.length;
     const { players, callTeams } = simulate(s, live, due, tN);
     const zp = Math.max(0, tN / exp), dia = zoneDiameter(zp, z.d), zc = zoneAt(z, zp);
+    const myOut = live.ev.slice(0, due).some(e => e.t === "out" && e.team === s.me);
+    const meOn = s.me >= 0 && !s.spectator && !ended && !myOut && teams.some(t => t.id === s.me);
+    const orders = meOn ? (live.radioPicks || []).filter(([tick, team]) => team === s.me && tick <= due) : [];
+    const nextRadioSafe = ([tick]) => phaseEnd(Math.min(7, safePhase(tick / exp) + 1));
+    const radio = orders.findLast(order => zp < nextRadioSafe(order));
     formScale = clamp(dia / 30, .4, 1) * .8;
 
     const { out: atStore, hot } = storeOverrides(live, tN);
@@ -962,12 +1060,14 @@
     const ds = getDueSets(live, due, coinTeam);
 
     // posições 60 FPS
-    const tNow = tN, geraArea = activeGera(live, tNow), pos = new Map(), holds = new Map(), spots = new Map(teams.map((t, idx) => {
+    const geraEnabled = s.cfg.geraEnabled !== false;
+    const tNow = tN, geraArea = geraEnabled ? activeGera(live, tNow) : null, pos = new Map(), holds = new Map(), spots = new Map(teams.map((t, idx) => {
       const sp = teamSpot(t, idx, live, tNow, exp), h = heartHold(live, t.id, tNow);
       if (!h) return [t.id, sp];
       if (h.on) holds.set(t.id, h);
       return [t.id, { x: sp.x + (h.x - sp.x) * h.w, y: sp.y + (h.y - sp.y) * h.w }];
     }));
+    const geraSecsLeft = geraArea ? Math.max(0, Math.ceil((evReal(live, geraArea[1]) - elapsed) / 1000)) : 0;
 
     const fight = new Map();
     for (let i = Math.max(0, Math.floor(tNow) - 2); i < Math.min(live.ev.length, Math.floor(tNow) + 3); i++) {
@@ -1030,9 +1130,17 @@
       want = clamp(70 / Math.max(26, Math.max(...xs) - Math.min(...xs) + 10, Math.max(...ys) - Math.min(...ys) + 10), 1, 1.6); // zoom máximo menor: a imagem do mapa tem 1000 px e borrava ao aproximar demais
       cx = (Math.min(...xs) + Math.max(...xs)) / 2; cy = (Math.min(...ys) + Math.max(...ys)) / 2;
     }
-    if (geraAim) { want = 1; cx = 50; cy = 50; } // mirando o raio: mostra o mapa inteiro sem zoom para o clique cair exatamente onde o técnico toca
-    const cam = view.cam = view.cam && !ended ? view.cam : { zs: want, cx, cy }, ease = geraAim ? 1 : .12;
-    cam.zs += (want - cam.zs) * ease; cam.cx += (cx - cam.cx) * ease; cam.cy += (cy - cam.cy) * ease;
+    const cam = view.cam ||= { zs: want, cx, cy };
+    // A mira fica estável. Do primeiro raio em diante, a câmera pode aproximar,
+    // mas a mudança de posição dos sobreviventes não pode afastar o mapa.
+    if (geraArea) cam.noZoomOut = true;
+    if (!geraAim && !geraSending && !ended) {
+      const ease = .12;
+      const targetZoom = cam.noZoomOut ? Math.max(want, cam.zs) : want;
+      cam.zs += (targetZoom - cam.zs) * ease;
+      cam.cx += (cx - cam.cx) * ease;
+      cam.cy += (cy - cam.cy) * ease;
+    }
     const zs = cam.zs, zx = clamp(50 - cam.cx * zs, 100 - 100 * zs, 0), zy = clamp(50 - cam.cy * zs, 100 - 100 * zs, 0); view.camZ = { zs, zx, zy };
     view.world.style.transform = `translate3d(${(zx / 100 * mapW).toFixed(2)}px,${(zy / 100 * mapH).toFixed(2)}px,0) scale(${zs.toFixed(4)})`;
 
@@ -1160,7 +1268,7 @@
         ctx.beginPath(); ctx.arc(gSx, gSy, rad, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(239,68,68,${.28 + .1 * pulse})`; ctx.fill();
         ctx.strokeStyle = "#ef4444"; ctx.lineWidth = 2; ctx.stroke();
-        geraTag = { x: gSx, y: gSy - rad - 4, text: "⚡ " + t_("RAIO DE {0}", String(byId(s, gt)?.logo || byId(s, gt)?.name || "").toUpperCase()) };
+        geraTag = { x: gSx, y: gSy - rad - 4, text: "⚡ " + t_("RAIO DE {0}", String(byId(s, gt)?.logo || byId(s, gt)?.name || "").toUpperCase()) + " · " + geraSecsLeft + "s" };
       }
       if (geraAim && view.aimPt && s.me >= 0) {
         let cx = 0, cy = 0, n = 0;
@@ -1193,22 +1301,19 @@
         if (geraTag) { if (view.geraTag.textContent !== geraTag.text) view.geraTag.textContent = geraTag.text; view.geraTag.style.transform = `translate3d(${clamp(geraTag.x, 60, W - 60).toFixed(1)}px,${Math.max(22, geraTag.y).toFixed(1)}px,0) translate(-50%,-100%)`; }
       }
       // Safe do rádio (anel dourado tracejado)
-      const myOut = live.ev.slice(0, due).some(e => e.t === "out" && e.team === s.me);
-      const meOn = s.me >= 0 && !s.spectator && !ended && !myOut && teams.some(t => t.id === s.me);
-      if (meOn) {
-        const radioP = r => phaseEnd(Math.min(7, safePhase(r[0] / exp) + 1)); // rádio mostra só a próxima safe
-        const radio = (live.radioPicks || []).filter(r => r[1] === s.me && r[0] <= due && zp < radioP(r)).pop();
-        if (radio) {
-          const np = radioP(radio), nc = zoneAt(z, np), nd = zoneDiameter(np, z.d);
-          const [rSx, rSy] = worldToScreen(nc.x, nc.y, zx, zy, zs);
-          ctx.beginPath();
-          ctx.setLineDash([6, 4]);
-          ctx.strokeStyle = "#fde047";
-          ctx.lineWidth = 2;
-          ctx.arc(rSx, rSy, Math.max(1, (nd / 200) * zs * W), 0, Math.PI * 2);
-          ctx.stroke();
-          ctx.setLineDash([]);
-        }
+      if (radio) {
+        const np = nextRadioSafe(radio), nc = zoneAt(z, np), nd = zoneDiameter(np, z.d);
+        const [rSx, rSy] = worldToScreen(nc.x, nc.y, zx, zy, zs);
+        ctx.beginPath();
+        ctx.setLineDash([7, 5]);
+        ctx.arc(rSx, rSy, Math.max(1, (nd / 200) * zs * W), 0, Math.PI * 2);
+        ctx.strokeStyle = "#17130a";
+        ctx.lineWidth = 5;
+        ctx.stroke();
+        ctx.strokeStyle = "#fde047";
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+        ctx.setLineDash([]);
       }
       // Linhas de tiro: trocação em andamento (evento atual `due`) + últimos abates
       const curEv = due < live.ev.length ? live.ev[due] : null;
@@ -1251,48 +1356,61 @@
     // Atualização dos painéis HTML (~8 Hz para ver a vida drenar suavemente sem pesar o 60 FPS!)
     if (due === lastDomDue && nowMs - lastDomPaint < 120) return;
     lastDomDue = due; lastDomPaint = nowMs;
+    paintRoundLeaders(live, due, elapsed, ended);
 
     drawSpeed(s);
-    view.map.classList.remove("pick", "rot");
+    view.map.classList.toggle("pick", geraAim);
+    view.map.classList.remove("rot");
 
     // Rádio
-    const myOut = live.ev.slice(0, due).some(e => e.t === "out" && e.team === s.me);
-    const meOn = s.me >= 0 && !s.spectator && !ended && !myOut && teams.some(t => t.id === s.me);
+    const radioStatus = radio ? "Rádio ativo · próxima safe em amarelo"
+      : !meOn || !s.ch.preRadio ? ""
+      : orders.some(order => order[4]) ? "Rádio da encomenda comprado"
+      : "Rádio encomendado: aguardando 2 moedas";
+    showRadioStatus(radioStatus, radio ? "active" : "order");
     if (meOn) {
-      const orders = (live.radioPicks || []).filter(r => r[1] === s.me && r[0] <= due);
       const radioN = orders.length, radioNow = radioN >= RADIO_MAX;
-      const preRadioMsg = s.ch.preRadio ? t_(orders.some(r=>r[4]) ? "Rádio da encomenda comprado" :
-        zp >= .85 ? "Encomenda do rádio encerrada" : "Rádio encomendado: aguardando 2 moedas") : "";
-      const coins = coinsAt(live, s.me, due).total;
-      const msg = liveMsg && liveMsg.until > Date.now() ? liveMsg.text : "";
+      const wallet = coinsAt(live, s.me, due);
+      const coins = wallet.unassigned + [...players.values()].filter(p => p.team === s.me && p.st === "alive").reduce((sum, p) => sum + (wallet.per[p.n] || 0), 0);
       view.help.hidden = false;
       const purchases = (live.geraPicks || []).filter(pick => pick[0] <= due);
       const bought = purchases.filter(pick => pick[1] === s.me).length;
+      if (geraBuyRequest && bought > geraBuyRequest.owned) {
+        geraBuyRequest = null;
+        liveMsg = { text: "Gera Raio comprado por 7 moedas.", until: Date.now() + 3500 };
+      }
+      const geraBuying = !!geraBuyRequest?.waiting && Date.now() < geraBuyRequest.until;
+      if (geraBuyRequest) geraBuyRequest.waiting = geraBuying;
+      const msg = liveMsg && liveMsg.until > Date.now() ? liveMsg.text : "";
       const used = live.ev.slice(0, due).filter(event => event.t === "raio" && event.team === s.me).length;
       const held = Math.max(0, bought - used);
       const geraMine = held > 0;
       const geraUsed = bought >= GERA_PER_TEAM && !held;
       const geraLeft = Math.max(0, GERA_STOCK - purchases.length);
-      const secsLeft = ar => Math.max(0, Math.ceil((evReal(live, ar[1]) - evReal(live, tNow)) / 1000));
       const myArea = geraArea?.[5] === s.me ? geraArea : null;
+      const canBuyDuringRay = myArea && bought < GERA_PER_TEAM && geraLeft > 0 && coins >= GERA_COST;
       const enemyArea = geraArea && !myArea && [...pos].some(([k, p]) => k.startsWith(s.me + "|") && Math.hypot(p.x - geraArea[2], p.y - geraArea[3]) <= geraArea[4] + .6) ? geraArea : null;
-      if (geraArea && geraAim) { geraAim = false; view.map.classList.remove("pick"); view.map.style.cursor = ""; liveMsg = null; }
-      const gCard = (st, title, sub, attrs = "disabled", bar = null) => `<button type="button" class="ms-gera-card st-${st}" ${attrs}><span class="ic">⚡</span><span class="tx"><b>${esc(title)}</b><small>${esc(sub)}</small></span>${bar != null ? `<span class="bar"><i style="width:${Math.round(bar * 100)}%"></i></span>` : ""}${attrs === "disabled" ? "" : "<kbd>G</kbd>"}</button>`;
-      const geraBtn = myArea ? gCard("live", t_("Seu raio está caindo"), secsLeft(myArea) + "s", "disabled", clamp((myArea[1] - tNow) / Math.max(1, myArea[1] - myArea[0]), 0, 1))
+      if (geraAim && (!held || geraArea)) { geraAim = false; view.map.classList.remove("pick"); view.map.style.cursor = ""; }
+      const gCard = (st, title, sub, attrs = "disabled", bar = null) => `<button type="button" class="ms-gera-card st-${st}" ${attrs}><span class="ic">⚡</span><span class="tx"><b>${esc(title)}</b><small>${esc(sub)}</small></span>${bar != null ? `<span class="bar"><i style="width:${Math.round(bar * 100)}%"></i></span>` : ""}${attrs === "disabled" ? "" : `<kbd>${attrs.includes("geraUse") ? "E" : "G"}</kbd>`}</button>`;
+      const geraBtn = !geraEnabled ? "" : geraBuying ? gCard("ready", t_("Confirmando compra…"), GERA_COST + "🪙")
+        : canBuyDuringRay ? gCard("buy", t_("Comprar Gera Raio") + " · " + GERA_COST + "🪙", t_("O segundo fica guardado até o primeiro acabar"), 'data-live="gera"')
+        : myArea ? gCard("live", t_("Seu raio está caindo"), geraSecsLeft + "s", "disabled", clamp((myArea[1] - tNow) / Math.max(1, myArea[1] - myArea[0]), 0, 1))
         : geraUsed ? gCard("used", t_("Raio usado"), t_("Limite do time atingido"))
+        : geraSending ? gCard("ready", t_("Enviando alvo…"), t_("Um raio por vez"))
         : geraMine ? (geraArea ? gCard("ready", t_("Raio guardado"), t_("espere o outro raio acabar"))
-          : geraAim ? gCard("aim", t_("Mirando…"), t_("clique no mapa · G cancela"), 'data-live="geraUse"')
-          : gCard("ready", t_("USAR GERA RAIO"), t_("pronto · aperte G"), 'data-live="geraUse"'))
+          : geraAim ? gCard("aim", t_("Mirando…"), t_("Clique no mapa para disparar · Esc cancela"), 'data-live="geraUse"')
+          : gCard("ready", t_("USAR GERA RAIO"), t_("aperte E para mirar"), 'data-live="geraUse"'))
         : geraLeft <= 0 ? gCard("out", t_("Gera Raio esgotado"), t_("os 5 já foram vendidos"))
         : coins < GERA_COST ? gCard("poor", t_("Gera Raio") + " · " + GERA_COST + "🪙", t_("faltam {0}🪙", GERA_COST - coins) + " · " + t_("restam {0}", geraLeft) + "/" + GERA_STOCK)
         : gCard("buy", t_("Comprar Gera Raio") + " · " + GERA_COST + "🪙", t_("restam {0}", geraLeft) + "/" + GERA_STOCK + " · " + t_("aperte G"), 'data-live="gera"');
       // aviso grande no mapa: raio inimigo em cima do seu time > seu raio caindo > mirando > raio guardado
       const enemyName = enemyArea ? String(byId(s, enemyArea[5])?.name || "").toUpperCase() : "";
       const hudTxt = enemyArea ? ""
-        : myArea ? "⚡ " + t_("Seu raio está caindo") + " · " + secsLeft(myArea) + "s"
-        : !geraMine || geraUsed ? "" : geraArea ? "⚡ " + t_("Raio guardado") + " · " + t_("espere o outro raio acabar") : geraAim ? "🎯 " + t_("Clique no mapa onde o raio vai cair") + " · G " + t_("cancela")
-        : "⚡ " + t_("SEU TIME TEM GERA RAIO") + " · " + t_("aperte G ou clique aqui");
-      const hudSt = enemyArea ? "danger" : myArea ? "live" : geraAim ? "aim" : "";
+        : myArea ? "⚡ " + t_("Seu raio está caindo") + " · " + geraSecsLeft + "s"
+        : !geraMine || geraUsed ? "" : geraAim ? "🎯 " + t_("Clique no mapa para disparar · Esc cancela")
+        : geraArea ? "⚡ " + t_("Raio guardado") + " · " + t_("espere o outro raio acabar")
+        : "⚡ " + t_("SEU TIME TEM GERA RAIO") + " · " + t_("aperte E ou clique aqui");
+      const hudSt = enemyArea ? "danger" : myArea ? "live" : geraAim ? "aim" : geraArea ? "busy" : "";
       if (!view.geraHud) {
         const h = view.geraHud = document.createElement("div"); h.className = "ms-gera-hud"; h.hidden = true;
         const go = e => { e.stopPropagation(); e.preventDefault(); if (["busy", "danger", "live"].some(k => h.classList.contains(k))) return; view.help.querySelector('[data-live="geraUse"]:not([disabled])')?.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, button: 0 })); };
@@ -1301,10 +1419,11 @@
       }
       view.geraHud.hidden = !hudTxt;
       if (hudTxt) { if (view.geraHud.textContent !== hudTxt) view.geraHud.textContent = hudTxt; for (const k of ["busy", "aim", "danger", "live"]) view.geraHud.classList.toggle(k, hudSt === k); }
-      setHTML(view.help, "help", `<span class="ms-tabs"><button type="button" data-live="radio" ${radioNow || coins < RADIO_COST ? "disabled" : ""} title="${esc(t_("Mostra a próxima safe só para o seu time e deixa ele 20% mais forte até o fim da queda"))}">📻 ${esc(t_("Rádio"))} (${RADIO_COST}🪙)${radioN ? " " + radioN + "/" + RADIO_MAX : ""} <kbd>R</kbd></button>${geraBtn}${held && bought < GERA_PER_TEAM && geraLeft && coins >= GERA_COST ? `<button type="button" data-live="gera">${esc(t_("Comprar segundo raio"))}</button>` : ""}<span class="meta-pill">${esc(t_("Estoque"))} ${geraLeft}/${GERA_STOCK} · ${esc(t_("Comprados pelo time"))} ${bought}/${GERA_PER_TEAM}</span></span>${msg ? `<span>${esc(t_(msg))}</span>` : preRadioMsg ? `<span>${esc(preRadioMsg)}</span>` : ""}`);
+      setHTML(view.help, "help", `<span class="ms-tabs"><button type="button" data-live="radio" ${radioNow || coins < RADIO_COST ? "disabled" : ""} title="${esc(t_("Mostra a próxima safe só para o seu time e deixa ele 20% mais forte até o fim da queda"))}">📻 ${esc(t_("Rádio"))} (${RADIO_COST}🪙)${radioN ? " " + radioN + "/" + RADIO_MAX : ""} <kbd>R</kbd></button>${geraBtn}${geraEnabled ? `<span class="meta-pill">${esc(t_("Estoque"))} ${geraLeft}/${GERA_STOCK} · ${esc(t_("Comprados pelo time"))} ${bought}/${GERA_PER_TEAM}</span>` : ""}</span>${msg ? `<span>${esc(t_(msg))}</span>` : ""}`);
     } else {
       view.help.hidden = true;
       if (view.geraHud) view.geraHud.hidden = true;
+      if (geraAim) { geraAim = false; view.map.classList.remove("pick"); view.map.style.cursor = ""; }
     }
 
     // Ticker no mapa
@@ -1335,9 +1454,11 @@
     }
     const winner = live.winner ?? live.ev.find(e => e.t === "b")?.team;
     const win = ended && winner != null ? {team:winner} : null;
-    view.banner.hidden = !win;
+    const noBooyah = ended && live.winner === null;
+    view.banner.hidden = !win && !noBooyah;
     view.banner.classList.toggle("win", !!win);
     if (win) { const wt = teams.find(t => t.id === win.team) || byId(s, win.team); setHTML(view.banner, "banner", `<span class="lg">${logo(wt)}</span><b>BOOYAH!</b><span class="tn">${esc(wt?.name || "")}</span>`); }
+    else if (noBooyah) setHTML(view.banner, "banner", esc(t_("Queda sem Booyah")));
 
     // HUD da safe (coluna esquerda topo)
     const phase = safePhase(zp), phaseLeft = (evReal(live, phaseEnd(phase) * exp) - elapsed) * speedOf(s);
@@ -1367,11 +1488,18 @@
       return { t, list, up, out, kills: list.reduce((n, p) => n + p.kills, 0), ...(c => ({ coins: c.total, pc: c.per }))(coinsAt(live, t.id, due)) };
     }).sort((a, b) => a.out - b.out);
     const folT = follow != null ? teams.find(t => t.id === follow) : null;
-    const geraHold = new Set((live.geraPicks || []).filter(x => x[0] <= due && !live.ev.slice(0, due).some(e => e.t === "raio" && e.team === x[1])).map(x => x[1]));
+    const geraInventory = new Map();
+    for (const [at, team] of live.geraPicks || []) {
+      if (at <= due) geraInventory.set(team, (geraInventory.get(team) || 0) + 1);
+    }
+    for (let i = 0; i < due && i < live.ev.length; i++) {
+      const event = live.ev[i];
+      if (event.t === "raio") geraInventory.set(event.team, (geraInventory.get(event.team) || 0) - 1);
+    }
     setHTML(view.teams, "teams", `<div class="hd"><span>${esc(t_("Equipes"))}</span><span>${aliveTeams} ${esc(t_("vivas"))} · ${teams.length}</span></div>` +
       (folT ? `<div class="ms-follow">👁 ${esc(t_("Seguindo"))}: ${esc(folT.name)} <button type="button" data-unfollow>✕ ${esc(t_("Parar"))}</button></div>` : `<div class="ms-follow" style="opacity:.65">👁 ${esc(t_("Clique num time para seguir"))}</div>`) +
       rows.map(({ t, list, up, out, kills, coins, pc }) =>
-        `<div class="ms-team${out ? " out" : ""}${t.id === follow ? " fol" : ""}" data-follow="${t.id}" title="${esc(t_(t.id === follow ? "Parar de seguir" : "Seguir este time"))}" style="--c:${color(t.id)}"><div class="top"><span class="lg">${logo(t)}</span><span class="nm">${esc(t.name)}${callTeams.has(t.id) ? " ⚔️" : ""}${geraHold.has(t.id) && !out ? ` <span class="gera" title="${esc(t_("Tem Gera Raio guardado"))}">⚡</span>` : ""} <span class="eye">👁</span></span>${lootTag(lootNow(live, t.id, due))}<span class="co" title="${esc(t_("Moedas"))}">🪙${coins}</span><span class="tk" title="${esc(t_("Abates"))}">🎯${kills}</span><span class="ct">${up}/${list.length}</span></div>` +
+        `<div class="ms-team${out ? " out" : ""}${t.id === follow ? " fol" : ""}" data-follow="${t.id}" title="${esc(t_(t.id === follow ? "Parar de seguir" : "Seguir este time"))}" style="--c:${color(t.id)}"><div class="top"><span class="lg">${logo(t)}</span><span class="nm">${esc(t.name)}${callTeams.has(t.id) ? " ⚔️" : ""}${(geraInventory.get(t.id) || 0) > 0 && !out ? ` <span class="gera" title="${esc(t_("Tem Gera Raio guardado"))}">⚡</span>` : ""} <span class="eye">👁</span></span>${lootTag(lootNow(live, t.id, due))}<span class="co" title="${esc(t_("Moedas"))}">🪙${coins}</span><span class="tk" title="${esc(t_("Abates"))}">🎯${kills}</span><span class="ct">${up}/${list.length}</span></div>` +
         list.map(p => {
           const wp = wepMap[t.id + "|" + p.n];
           const wLabel = wp?.a || "—";
@@ -1379,6 +1507,25 @@
           const hpPct = clamp(p.hp / MAX_HP, 0, 1);
           return `<div class="ms-pl ${p.st}"><div class="pl-id"><span class="pl-nm">${esc(p.n)}</span><span class="wep" title="${esc(wTip)}">${esc(wLabel)}</span></div><span class="pk" title="${esc(t_("Abates"))}: ${p.kills} · ${esc(t_("Kits"))}: ${p.kits}"><span class="st-k${p.kills ? "" : " z"}">🎯${p.kills}</span>${p.kits && p.st !== "dead" ? `<span class="st-m">🩹${p.kits}</span>` : ""}${pc[p.n] && p.st !== "dead" ? `<span class="st-c">🪙${pc[p.n]}</span>` : ""}</span><span class="bar"><i style="transform:scaleX(${hpPct.toFixed(3)});background:${hpColor(p.hp)}"></i></span><b>${p.st === "down" ? "↓" : p.hp}</b></div>`;
         }).join("") + `</div>`).join(""));
+  }
+
+  function paintRoundLeaders(live, due, elapsed, ended) {
+    if (!view.leaders) {
+      view.leaders = document.createElement("div");
+      view.leaders.className = "ms-leaders";
+      view.leaders.setAttribute("aria-live", "polite");
+      view.map.append(view.leaders);
+    }
+    const recent = {};
+    for (const change of (ended ? [] : live.leaderChanges || [])) {
+      if (change.at > due) break;
+      recent[change.stat] = change;
+    }
+    const labels = { kills: "🎯 " + t_("Mais abates da queda"), damage: "💥 " + t_("Mais dano da queda") };
+    setHTML(view.leaders, "leaders", Object.values(recent)
+      .filter(change => elapsed - evReal(live, change.at) < 4300)
+      .map(change => `<div class="ms-leader">${esc(labels[change.stat])} · <b>${esc(typeof playerName === "function" ? playerName(change) : change.n)}</b> · ${change.value}</div>`)
+      .join(""));
   }
 
   const REVIVE_COST = 4, KILL_COINS = 2;
@@ -1394,11 +1541,11 @@
       const e = live.ev[i];
       if (e.t === "revive" && e.team === team) items.push([i, 1, () => { if (e.paid) { e.paid.forEach(([k, v]) => add(k, -v)); half(e.player); } else n -= e.cost ?? REVIVE_COST; }]);
       if (e.t === "hr" && e.team === team && live.pickups?.[0]?.[3]) items.push([i, 1, () => (e.players || []).forEach(half)]);
-      if (e.t === "k" && e.kt === team) items.push([i, 1, () => add(e.kp, KILL_COINS)]);
+      if (e.t === "k" && e.kt === team) items.push([i, 1, () => add(e.kp, e.coinGain ?? KILL_COINS)]);
     }
     items.sort((a, b) => a[0] - b[0] || a[1] - b[1]).forEach(x => x[2]());
     for (const k in per) per[k] = Math.max(0, per[k]);
-    return { total: Math.max(0, n + Object.values(per).reduce((a, b) => a + b, 0)), per };
+    return { total: Math.max(0, n + Object.values(per).reduce((a, b) => a + b, 0)), per, unassigned: Math.max(0, n) };
   }
 
   const ARSENAL = '<svg class="ars" viewBox="0 0 24 24" aria-hidden="true">' + [6.5, 12, 17.5].map(x => `<path d="M${x - 2.1} 20V11Q${x - 2.1} 7 ${x} 4Q${x + 2.1} 7 ${x + 2.1} 11V20Z" fill="#fbbf24" stroke="#78350f" stroke-width=".7"/><rect x="${x - 2.1}" y="16.5" width="4.2" height="3.5" fill="#b45309"/>`).join("") + '</svg>';
@@ -1443,7 +1590,7 @@
   const hpColor = hp => hp > 120 ? "#4ade80" : hp > 60 ? "#facc15" : "#f87171";
 
   // ---------- laço 60 FPS (requestAnimationFrame) ----------
-  let lastKey = "", perfSamples = [];
+  let lastKey = "", lastRoundKey = "", perfSamples = [];
   window.__msPerf = { avgJsMs: 0, maxJsMs: 0, frames: 0 };
   function frame(nowMs) {
     requestAnimationFrame(frame);
@@ -1455,17 +1602,25 @@
     if (!live && !planning) {
       if (section) section.hidden = true;
       lastKey = "";
+      lastRoundKey = "";
       return;
     }
+    if (!live) geraBuyRequest = null;
     const slots = getSlots();
     const wantsSlots = !!slots;
-    const key = (live ? "live|" + live.map + "|" + live.n + "|" + live.start : "plan|" + c.nextMap + "|" + c.si) + "|" + (wantsSlots ? "slots" : "solo");
+    // O relógio pode ser sincronizado várias vezes durante a mesma queda.
+    const stage = s.code + "|" + c.si;
+    const roundKey = live ? "live|" + stage + "|" + live.map + "|" + live.n : "plan|" + stage + "|" + c.nextMap;
+    const key = roundKey + "|" + (wantsSlots ? "slots" : "solo");
     const detached = !view?.map || !view.map.isConnected;
     if (lastKey !== key || detached || mountedInSlots !== wantsSlots) {
       const id = live ? live.map || "bermuda" : c.nextMap;
       const changed = lastMap && lastMap !== id;
+      const camera = live && lastRoundKey === roundKey ? view?.cam : null;
       build(live ? "live" : "plan", id);
+      if (camera) view.cam = camera;
       lastKey = key;
+      lastRoundKey = roundKey;
       if (changed) cityFade(id);
     }
     if (live) renderLive(s, live, nowMs);

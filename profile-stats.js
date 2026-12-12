@@ -52,6 +52,7 @@ function profileStats(site, person, coachRows, playerRows, pickRows) {
   for (const [source, id, kind, mode] of [
     ["playerKills", "playerDrop", "player", "br"],
     ["teamKills", "teamDrop", "team", "br"],
+    ["teamPoints", "teamPointsDrop", "team", "br"],
     ["csPlayerKills", "playerMatch", "player", "4v4"],
     ["csTeamKills", "teamMatch", "team", "4v4"],
     ["topBid", "topBid", "bid"]
@@ -81,7 +82,7 @@ function profileStats(site, person, coachRows, playerRows, pickRows) {
     records,
     best: Object.entries(best).map(([id, row]) => ({
       id, v: row.v, theme: row.theme, map: row.map, at: row.at, mode: row.mode,
-      player: isCoach && id !== "teamDrop" && id !== "teamMatch" ? row.name : undefined
+      player: isCoach && id !== "teamDrop" && id !== "teamPointsDrop" && id !== "teamMatch" ? row.name : undefined
     })),
     rankPos: Object.fromEntries(metrics.map(metric => {
       const v = person.career?.[metric] || 0;

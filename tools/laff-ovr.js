@@ -11,7 +11,7 @@ const teams = {};
 for (const r of csv("geral.csv")) { const n = r[3], q = +r[7]; if (n && q > 0) teams[teamOf(n)] = { ppq: +r[4] / q, kpq: +r[6] / q }; }
 // abates por jogador
 const rows = csv("stats.csv").filter(r => r[1] && /^\d+$/.test(r[2])).map(r => ({ nick: r[1], k: +r[2], team: teamOf(r[3]), q: +r[5] }));
-const manual = { "VST WILL7": "WILLPRODIGY", "CPX.2eni": "2N", "rojao": "ROJÃOWQ", "OUT.THEUS7": "THEUS7AWP", "VST Jvrawp7": "JVR", "TLR.rdzzking": "RDZKING", "AF4 dav1rcX!": "DAV1CRX", "CPX.Ruan.x77": "RUAN", "Shotzzrx": "SHOTZZXR", "DUX.R7xy": "R7", "BLG.Andrey": "ANDREY", "BLG.Andrade7": "ANDRADE7", "WILL7": "WILLPRODIGY", "R7xy": "R7", "rdzzking": "RDZKING", "2eni": "2N", "Ruan.x77": "RUAN", "FXZN7": "FXIS7", "PETERBOT": "PTERBOT", "hog.xl": "HOG.XL", "wlz.r7": "WLZ.R7", "ISO21": "ISOPOR21", "dav1rcX!": "DAV1CRX", "gn7.wp": "GN7", "AgaerriZ": "HRZ" };
+const manual = { "VST WILL7": "WILLPRODIGY", "CPX.2eni": "2N", "rojao": "ROJÃOWQ", "OUT.THEUS7": "THEUS7AWP", "VST Jvrawp7": "JVR", "TLR.rdzzking": "RDZKING", "AF4 dav1rcX!": "DAV1CRX", "CPX.Ruan.x77": "RUAN", "Shotzzrx": "SHOTZZXR", "DUX.R7xy": "R7", "BLG.Andrey": "ANDREY", "BLG.Andrade7": "ANDRADE7", "WILL7": "WILLPRODIGY", "R7xy": "R7", "rdzzking": "RDZKING", "2eni": "2N", "Ruan.x77": "RUAN", "FXZN7": "FXIS7", "PETERBOT": "PTERBOT", "hog.xl": "HOG.XL", "wlz.r7": "WLZ.R7", "ISO21": "ISOPOR21", "dav1rcX!": "DAV1CRX", "gn7.wp": "GN7", "AgaerriZ": "HRZ", "Knk!ng$": "KNKING" };
 const strip = n => n.replace(/^[A-Za-z0-9]{1,4}[. ]/, ""); // tira o prefixo do time (TLR., DUX., VST ...)
 const used = new Set(), matched = [], miss = [];
 for (const r of rows) {

@@ -55,16 +55,15 @@
     {
       "n": "TRAP",
       "team": "LOUD SNICKERS",
-      "r": 87,
+      "r": 93,
       "fl": "brazil",
       "role": "BOMBER",
-      "igl": 1,
       "photo": "/img/themes/ffcm/portraits/jogadores/TRAP.png"
     },
     {
       "n": "NICKZ",
       "team": "LOUD SNICKERS",
-      "r": 87,
+      "r": 94,
       "fl": "brazil",
       "role": "RUSHER",
       "photo": "/img/themes/ffcm/portraits/jogadores/NICKZ.png"
@@ -72,7 +71,7 @@
     {
       "n": "BZP",
       "team": "LOUD SNICKERS",
-      "r": 93,
+      "r": 99,
       "fl": "brazil",
       "role": "RUSHER",
       "photo": "/img/themes/ffcm/portraits/jogadores/BZP.png"
@@ -80,16 +79,15 @@
     {
       "n": "HAK",
       "team": "LOUD SNICKERS",
-      "r": 85,
+      "r": 94,
       "fl": "brazil",
       "role": "RUSHER",
-      "note": "Reserva",
       "photo": "/img/themes/ffcm/portraits/jogadores/HAK.png"
     },
     {
       "n": "MT7",
       "team": "FLUXO W7M",
-      "r": 80,
+      "r": 92,
       "fl": "brazil",
       "role": "SNIPER",
       "photo": "/img/themes/ffcm/portraits/jogadores/MT7.png",
@@ -101,14 +99,13 @@
       "r": 75,
       "fl": "brazil",
       "role": "BOMBER",
-      "igl": 1,
       "photo": "/img/themes/ffcm/portraits/jogadores/BOPS.png",
       "note": "🏆 Campeões do FFWS Globals 2026 e FFWS Brazil 2026"
     },
     {
       "n": "GIUH",
       "team": "FLUXO W7M",
-      "r": 83,
+      "r": 91,
       "fl": "brazil",
       "role": "RUSHER",
       "photo": "/img/themes/ffcm/portraits/jogadores/GIUH.png",
@@ -117,7 +114,7 @@
     {
       "n": "BUTZIN",
       "team": "FLUXO W7M",
-      "r": 81,
+      "r": 91,
       "fl": "brazil",
       "role": "RUSHER",
       "photo": "/img/themes/ffcm/portraits/jogadores/BUTZIN.png",
@@ -126,7 +123,7 @@
     {
       "n": "PROXX7",
       "team": "FLUXO W7M",
-      "r": 79,
+      "r": 85,
       "fl": "brazil",
       "role": "RUSHER",
       "note": "🏆 Campeões do FFWS Globals 2026 e FFWS Brazil 2026",
@@ -135,7 +132,7 @@
     {
       "n": "YAGO",
       "team": "LOS",
-      "r": 85,
+      "r": 91,
       "fl": "brazil",
       "role": "SNIPER",
       "photo": "/img/themes/ffcm/portraits/jogadores/YAGO.png"
@@ -143,7 +140,7 @@
     {
       "n": "RAONE7",
       "team": "LOS",
-      "r": 85,
+      "r": 90,
       "fl": "brazil",
       "role": "BOMBER",
       "photo": "/img/themes/ffcm/portraits/jogadores/RAONE7.png"
@@ -151,7 +148,7 @@
     {
       "n": "RIGBY245",
       "team": "LOS",
-      "r": 83,
+      "r": 90,
       "fl": "brazil",
       "role": "RUSHER",
       "photo": "/img/themes/ffcm/portraits/jogadores/RIGBY245.png"
@@ -162,22 +159,20 @@
       "r": 80,
       "fl": "brazil",
       "role": "RUSHER",
-      "igl": 1,
       "photo": "/img/themes/ffcm/portraits/jogadores/GENERAL!.png"
     },
     {
       "n": "MTSEXY.",
       "team": "LOS",
-      "r": 83,
+      "r": 89,
       "fl": "brazil",
       "role": "RUSHER",
-      "note": "Reserva",
       "photo": "/img/themes/ffcm/portraits/jogadores/MTSEXY..png"
     },
     {
       "n": "MOTOVEA",
       "team": "TEAM SOLID",
-      "r": 83,
+      "r": 77,
       "fl": "brazil",
       "role": "SNIPER",
       "photo": "/img/themes/ffcm/portraits/jogadores/MOTOVEA.png"
@@ -185,7 +180,7 @@
     {
       "n": "VITINXP",
       "team": "TEAM SOLID",
-      "r": 81,
+      "r": 77,
       "fl": "brazil",
       "role": "BOMBER",
       "photo": "/img/themes/ffcm/portraits/jogadores/VITINXP.png"
@@ -193,16 +188,15 @@
     {
       "n": "PITBULL",
       "team": "TEAM SOLID",
-      "r": 91,
+      "r": 81,
       "fl": "brazil",
       "role": "RUSHER",
-      "igl": 1,
       "photo": "/img/themes/ffcm/portraits/jogadores/PITBULL.png"
     },
     {
       "n": "OCULTO1",
       "team": "TEAM SOLID",
-      "r": 85,
+      "r": 81,
       "fl": "brazil",
       "role": "RUSHER",
       "photo": "/laff/silhueta.png"
@@ -210,7 +204,7 @@
     {
       "n": "ERICKING",
       "team": "RISE GAMING",
-      "r": 79,
+      "r": 78,
       "fl": "brazil",
       "role": "SNIPER",
       "photo": "/img/themes/ffcm/portraits/jogadores/ERICKING.png"
@@ -218,7 +212,7 @@
     {
       "n": "PROZIN",
       "team": "RISE GAMING",
-      "r": 83,
+      "r": 81,
       "fl": "brazil",
       "role": "BOMBER",
       "photo": "/img/themes/ffcm/portraits/jogadores/PROZIN.png"
@@ -226,25 +220,23 @@
     {
       "n": "TREVOR9",
       "team": "RISE GAMING",
-      "r": 79,
+      "r": 78,
       "fl": "brazil",
       "role": "RUSHER",
-      "igl": 1,
       "photo": "/img/themes/ffcm/portraits/jogadores/TREVOR9.png"
     },
     {
       "n": "BLACK02",
       "team": "RISE GAMING",
-      "r": 79,
+      "r": 76,
       "fl": "brazil",
       "role": "RUSHER",
-      "igl": 1,
       "photo": "/img/themes/ffcm/portraits/jogadores/BLACK02.png"
     },
     {
       "n": "NIKEBOY",
       "team": "ALPHA7",
-      "r": 91,
+      "r": 93,
       "fl": "brazil",
       "role": "SNIPER",
       "photo": "/img/themes/ffcm/portraits/jogadores/NIKEBOY.png"
@@ -255,13 +247,12 @@
       "r": 93,
       "fl": "brazil",
       "role": "BOMBER",
-      "igl": 1,
       "photo": "/img/themes/ffcm/portraits/jogadores/SAM7.png"
     },
     {
       "n": "MITOMVP",
       "team": "ALPHA7",
-      "r": 95,
+      "r": 98,
       "fl": "brazil",
       "role": "RUSHER",
       "photo": "/img/themes/ffcm/portraits/jogadores/MITOMVP.png"
@@ -269,7 +260,7 @@
     {
       "n": "JNMVP7",
       "team": "ALPHA7",
-      "r": 97,
+      "r": 98,
       "fl": "brazil",
       "role": "RUSHER",
       "photo": "/img/themes/ffcm/portraits/jogadores/JNMVP7.png"
@@ -277,7 +268,7 @@
     {
       "n": "IGOR7",
       "team": "INFLUENCE RAGE",
-      "r": 87,
+      "r": 83,
       "fl": "brazil",
       "role": "SNIPER",
       "photo": "/img/themes/ffcm/portraits/jogadores/IGOR7.png"
@@ -288,22 +279,20 @@
       "r": 81,
       "fl": "brazil",
       "role": "BOMBER",
-      "igl": 1,
       "photo": "/img/themes/ffcm/portraits/jogadores/LIPPE!.png"
     },
     {
       "n": "LYON",
       "team": "INFLUENCE RAGE",
-      "r": 85,
+      "r": 87,
       "fl": "brazil",
       "role": "RUSHER",
-      "igl": 1,
       "photo": "/img/themes/ffcm/portraits/jogadores/LYON.png"
     },
     {
       "n": "NEPOIGN",
       "team": "INFLUENCE RAGE",
-      "r": 87,
+      "r": 85,
       "fl": "brazil",
       "role": "RUSHER",
       "photo": "/img/themes/ffcm/portraits/jogadores/NEPOIGN.png"
@@ -314,13 +303,12 @@
       "r": 89,
       "fl": "brazil",
       "role": "RUSHER",
-      "note": "Reserva",
       "photo": "/laff/silhueta.png"
     },
     {
       "n": "STRIKEZK",
       "team": "RUSH GAMING",
-      "r": 93,
+      "r": 85,
       "fl": "brazil",
       "role": "SNIPER",
       "photo": "/img/themes/ffcm/portraits/jogadores/STRIKEZK.webp?v=20261209"
@@ -328,16 +316,15 @@
     {
       "n": "NANDOX",
       "team": "RUSH GAMING",
-      "r": 89,
+      "r": 81,
       "fl": "brazil",
       "role": "BOMBER",
-      "igl": 1,
       "photo": "/img/themes/ffcm/portraits/jogadores/NANDOX.png"
     },
     {
       "n": "MALA",
       "team": "RUSH GAMING",
-      "r": 93,
+      "r": 85,
       "fl": "brazil",
       "role": "RUSHER",
       "photo": "/img/themes/ffcm/portraits/jogadores/MALA.png"
@@ -345,7 +332,7 @@
     {
       "n": "MITINX",
       "team": "RUSH GAMING",
-      "r": 93,
+      "r": 83,
       "fl": "brazil",
       "role": "RUSHER",
       "photo": "/img/themes/ffcm/portraits/jogadores/MITINX.png"
@@ -355,14 +342,14 @@
     {
       "n": "JOKER",
       "team": "LOUD SNICKERS",
-      "r": 80,
+      "r": 97,
       "fl": "brazil",
       "photo": "/img/themes/ffcm/portraits/coachs/JOKER.png"
     },
     {
       "n": "LUUKING",
       "team": "FLUXO W7M",
-      "r": 80,
+      "r": 91,
       "fl": "brazil",
       "photo": "/img/themes/ffcm/portraits/coachs/LUUKING.png",
       "note": "🏆 Campeões do FFWS Globals 2026 e FFWS Brazil 2026"
@@ -370,65 +357,65 @@
     {
       "n": "LIPÃO",
       "team": "LOS",
-      "r": 80,
+      "r": 85,
       "fl": "brazil",
       "photo": "/img/themes/ffcm/portraits/coachs/LIP%C3%83O.png"
     },
     {
       "n": "PUTSGRILO",
       "team": "TEAM SOLID",
-      "r": 80,
+      "r": 74,
       "fl": "brazil",
       "photo": "/img/themes/ffcm/portraits/coachs/PUTSGRILO.png"
     },
     {
       "n": "RIBAS",
       "team": "RISE GAMING",
-      "r": 80,
+      "r": 73,
       "fl": "brazil",
       "photo": "/img/themes/ffcm/portraits/coachs/RIBAS.png"
     },
     {
       "n": "ABREU",
       "team": "RISE GAMING",
-      "r": 80,
+      "r": 73,
       "fl": "brazil",
       "photo": "/img/themes/ffcm/portraits/coachs/ABREU.png"
     },
     {
       "n": "QUEIROZ",
       "team": "ALPHA7",
-      "r": 80,
+      "r": 95,
       "fl": "brazil",
       "photo": "/img/themes/ffcm/portraits/coachs/QUEIROZ.png"
     },
     {
       "n": "WF9",
       "team": "INFLUENCE RAGE",
-      "r": 80,
+      "r": 82,
       "fl": "brazil",
       "photo": "/img/themes/ffcm/portraits/coachs/WF9.png"
     },
     {
       "n": "NITE",
       "team": "RUSH GAMING",
-      "r": 80,
+      "r": 79,
       "fl": "brazil",
-      "photo": "/img/themes/ffcm/portraits/coachs/NITE.png"
+      "photo": "/img/themes/ffcm/portraits/coachs/NITE7.webp"
     }
   ],
   "analysts": [
     {
       "n": "JHAN",
       "team": "LOUD SNICKERS",
-      "r": 80,
+      "r": 97,
       "fl": "brazil",
       "photo": "/img/themes/ffcm/portraits/analistas/JHAN.png"
     },
     {
       "n": "RENAN",
       "team": "FLUXO W7M",
-      "r": 80,
+      "r": 82,
       "fl": "brazil",
       "photo": "/img/themes/ffcm/portraits/analistas/RENAN.png",
       "note": "🏆 Campeões do FFWS Globals 2026 e FFWS Brazil 2026"
@@ -436,30 +423,30 @@
     {
       "n": "JAYA",
       "team": "LOS",
-      "r": 80,
+      "r": 85,
       "fl": "brazil",
       "photo": "/img/themes/ffcm/portraits/analistas/JAYA.png"
     },
     {
       "n": "CORREIA",
       "team": "TEAM SOLID",
-      "r": 80,
+      "r": 74,
       "fl": "brazil",
       "photo": "/img/themes/ffcm/portraits/analistas/CORREIA.png"
     },
     {
       "n": "PEDRO",
       "team": "INFLUENCE RAGE",
-      "r": 80,
+      "r": 82,
       "fl": "brazil",
       "photo": "/img/themes/ffcm/portraits/analistas/PEDRO.png"
     },
     {
       "n": "C9",
       "team": "RUSH GAMING",
-      "r": 80,
+      "r": 79,
       "fl": "brazil",
-      "photo": "/img/themes/ffcm/portraits/analistas/C9.png"
+      "photo": "/img/themes/ffcm/portraits/analistas/C9.webp"
     }
   ]
 }

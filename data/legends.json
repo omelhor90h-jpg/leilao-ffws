@@ -418,7 +418,7 @@
       "n": "JOENA",
       "team": "EVOS Phoenix",
       "role": "BOMBER",
-      "r": 97,
+      "r": 98,
       "fl": "thailand",
       "igl": 1,
       "photo": "/globals/players/JOENA.webp",
@@ -428,7 +428,7 @@
       "n": "MOSHI",
       "team": "Buriram United Esports",
       "role": "SNIPER",
-      "r": 97,
+      "r": 98,
       "fl": "thailand",
       "photo": "/globals/players/MOSHI.webp"
     },
@@ -436,7 +436,7 @@
       "n": "GETNA",
       "team": "EVOS Phoenix",
       "role": "RUSHER",
-      "r": 97,
+      "r": 98,
       "fl": "thailand",
       "photo": "/globals/players/GETNA777.webp"
     },
@@ -444,14 +444,14 @@
       "n": "THECRUZ",
       "team": "Phoenix Force",
       "role": "SNIPER",
-      "r": 97,
+      "r": 98,
       "fl": "thailand"
     },
     {
       "n": "BOPS",
       "team": "FLUXO W7M",
       "role": "BOMBER",
-      "r": 97,
+      "r": 98,
       "fl": "brazil",
       "igl": 1,
       "photo": "/photos/globals/jogadores/BOPS.png",
@@ -461,7 +461,7 @@
       "n": "GIUH",
       "team": "FLUXO W7M",
       "role": "RUSHER",
-      "r": 96,
+      "r": 97,
       "fl": "brazil",
       "photo": "/photos/globals/jogadores/GIUH.png",
       "note": "🏆 Campeões do FFWS Globals 2026 e FFWS Brazil 2026"
@@ -470,7 +470,7 @@
       "n": "BUTZIN",
       "team": "FLUXO W7M",
       "role": "RUSHER",
-      "r": 96,
+      "r": 97,
       "fl": "brazil",
       "photo": "/photos/globals/jogadores/BUTZIN.png",
       "note": "🏆 Campeões do FFWS Globals 2026 e FFWS Brazil 2026"
@@ -479,7 +479,7 @@
       "n": "MT7",
       "team": "FLUXO W7M",
       "role": "SNIPER",
-      "r": 96,
+      "r": 97,
       "fl": "brazil",
       "photo": "/photos/globals/jogadores/MT7.png",
       "note": "🏆 Campeões do FFWS Globals 2026 e FFWS Brazil 2026"
@@ -488,7 +488,7 @@
       "n": "D_LONG",
       "team": "EVOS Phoenix",
       "role": "RUSHER",
-      "r": 96,
+      "r": 97,
       "fl": "thailand",
       "photo": "/globals/coaches/DLONG.webp"
     },
@@ -496,7 +496,7 @@
       "n": "WASSANA",
       "team": "Buriram United Esports",
       "role": "RUSHER",
-      "r": 96,
+      "r": 97,
       "fl": "thailand",
       "photo": "/globals/players/WASSANA.webp"
     },
@@ -504,21 +504,21 @@
       "n": "REYYY",
       "team": "Lendas Indonésia",
       "role": "RUSHER",
-      "r": 96,
+      "r": 97,
       "fl": "indonesia"
     },
     {
       "n": "KERORO",
       "team": "Lendas Tailândia",
       "role": "RUSHER",
-      "r": 96,
+      "r": 97,
       "fl": "thailand"
     },
     {
       "n": "DEW",
       "team": "All Gamers Global",
       "role": "SNIPER",
-      "r": 96,
+      "r": 97,
       "fl": "thailand",
       "igl": 1,
       "photo": "/globals/players/DEW.webp"
@@ -527,14 +527,14 @@
       "n": "HOYSANG",
       "team": "Attack All Around",
       "role": "RUSHER",
-      "r": 96,
+      "r": 97,
       "fl": "thailand"
     },
     {
       "n": "GENERAL",
       "team": "LOS",
       "role": "RUSHER",
-      "r": 96,
+      "r": 97,
       "fl": "brazil",
       "igl": 1,
       "photo": "/photos/globals/jogadores/GENERAL.png"
@@ -543,28 +543,28 @@
       "n": "NANDO9",
       "team": "Lendas Brasil",
       "role": "SNIPER",
-      "r": 96,
+      "r": 97,
       "fl": "brazil"
     },
     {
       "n": "RAMBO",
       "team": "Phoenix Force",
       "role": "RUSHER",
-      "r": 95,
+      "r": 96,
       "fl": "thailand"
     },
     {
       "n": "JLX",
       "team": "Attack All Around",
       "role": "RUSHER",
-      "r": 95,
+      "r": 96,
       "fl": "thailand"
     },
     {
       "n": "PROXX7",
       "team": "FLUXO W7M",
       "role": "RUSHER",
-      "r": 95,
+      "r": 96,
       "fl": "brazil",
       "photo": "/photos/globals/jogadores/PROXX7.png",
       "note": "🏆 Campeões do FFWS Globals 2026 e FFWS Brazil 2026"
@@ -573,7 +573,7 @@
       "n": "DUTZZ",
       "team": "RRQ",
       "role": "BOMBER",
-      "r": 95,
+      "r": 96,
       "fl": "indonesia",
       "igl": 1,
       "photo": "/photos/globals/jogadores/DUTZZ.png"
@@ -582,14 +582,14 @@
       "n": "AIMGOD",
       "team": "Lendas Indonésia",
       "role": "RUSHER",
-      "r": 95,
+      "r": 96,
       "fl": "indonesia"
     },
     {
       "n": "ABAY",
       "team": "RRQ",
       "role": "RUSHER",
-      "r": 95,
+      "r": 96,
       "fl": "indonesia",
       "photo": "/photos/globals/jogadores/ABAY.png"
     },
@@ -597,14 +597,14 @@
       "n": "FOLKYY",
       "team": "Attack All Around",
       "role": "RUSHER",
-      "r": 95,
+      "r": 96,
       "fl": "thailand"
     },
     {
       "n": "SOYDELLA",
       "team": "Lendas Argentina",
       "role": "RUSHER",
-      "r": 95,
+      "r": 96,
       "fl": "argentina",
       "photo": "/photos/latam/jogadores/DELLA.webp"
     },
@@ -612,28 +612,28 @@
       "n": "ONFIRE",
       "team": "Lendas Tailândia",
       "role": "RUSHER",
-      "r": 95,
+      "r": 96,
       "fl": "thailand"
     },
     {
       "n": "MR05",
       "team": "Lendas Indonésia",
       "role": "RUSHER",
-      "r": 95,
+      "r": 96,
       "fl": "indonesia"
     },
     {
       "n": "SAM13",
       "team": "Lendas Indonésia",
       "role": "RUSHER",
-      "r": 95,
+      "r": 96,
       "fl": "indonesia"
     },
     {
       "n": "JOKER",
       "team": "LYON",
       "role": "SNIPER",
-      "r": 94,
+      "r": 95,
       "fl": "chile",
       "photo": "/photos/globals/jogadores/JOKER.png",
       "note": "🏆 Campeões do FFWS LATAM 2026"
@@ -642,7 +642,7 @@
       "n": "MAAL",
       "team": "Lendas Indonésia",
       "role": "SNIPER",
-      "r": 94,
+      "r": 95,
       "fl": "indonesia",
       "photo": "/photos/globals/jogadores/MAAL77.png"
     },
@@ -650,21 +650,21 @@
       "n": "18DEER",
       "team": "Lendas Indonésia",
       "role": "RUSHER",
-      "r": 94,
+      "r": 95,
       "fl": "indonesia"
     },
     {
       "n": "ONEMORE",
       "team": "Lendas Tailândia",
       "role": "SNIPER",
-      "r": 94,
+      "r": 95,
       "fl": "thailand"
     },
     {
       "n": "HAAX",
       "team": "Lendas Brasil",
       "role": "BOMBER",
-      "r": 94,
+      "r": 95,
       "fl": "brazil"
     },
     {
@@ -672,28 +672,28 @@
       "team": "LOUD",
       "role": "RUSHER",
       "igl": 1,
-      "r": 94,
+      "r": 95,
       "fl": "brazil"
     },
     {
       "n": "DEADGOD",
       "team": "Lendas Brasil",
       "role": "BOMBER",
-      "r": 94,
+      "r": 95,
       "fl": "brazil"
     },
     {
       "n": "MODESTIA",
       "team": "Lendas Brasil",
       "role": "BOMBER",
-      "r": 94,
+      "r": 95,
       "fl": "brazil"
     },
     {
       "n": "GAMEZKING",
       "team": "LYON",
       "role": "RUSHER",
-      "r": 94,
+      "r": 95,
       "fl": "chile",
       "igl": 1,
       "photo": "/photos/globals/jogadores/GAMEZKING.png",
@@ -703,49 +703,49 @@
       "n": "BARA",
       "team": "Lendas Indonésia",
       "role": "RUSHER",
-      "r": 94,
+      "r": 95,
       "fl": "indonesia"
     },
     {
       "n": "NODA",
       "team": "Lendas Brasil",
       "role": "RUSHER",
-      "r": 94,
+      "r": 95,
       "fl": "brazil"
     },
     {
       "n": "CARAMEL",
       "team": "Attack All Around",
       "role": "SNIPER",
-      "r": 93,
+      "r": 94,
       "fl": "thailand"
     },
     {
       "n": "COUGAR",
       "team": "Lendas Tailândia",
       "role": "RUSHER",
-      "r": 93,
+      "r": 94,
       "fl": "thailand"
     },
     {
       "n": "RASYAH",
       "team": "Lendas Indonésia",
       "role": "RUSHER",
-      "r": 93,
+      "r": 94,
       "fl": "indonesia"
     },
     {
       "n": "KOCEEL",
       "team": "Lendas Indonésia",
       "role": "SNIPER",
-      "r": 93,
+      "r": 94,
       "fl": "indonesia"
     },
     {
       "n": "GEDAY",
       "team": "ONIC",
       "role": "BOMBER",
-      "r": 93,
+      "r": 94,
       "fl": "indonesia",
       "photo": "/photos/globals/jogadores/GEDAY.png"
     },
@@ -753,21 +753,21 @@
       "n": "COZQ",
       "team": "Lendas Tailândia",
       "role": "SNIPER",
-      "r": 93,
+      "r": 94,
       "fl": "thailand"
     },
     {
       "n": "ABAAAX",
       "team": "Lendas Indonésia",
       "role": "RUSHER",
-      "r": 93,
+      "r": 94,
       "fl": "indonesia"
     },
     {
       "n": "BAROS",
       "team": "All Gamers Global",
       "role": "BOMBER",
-      "r": 93,
+      "r": 94,
       "fl": "thailand",
       "photo": "/globals/players/BAROS.webp"
     },
@@ -775,14 +775,14 @@
       "n": "PETER",
       "team": "Lendas Tailândia",
       "role": "RUSHER",
-      "r": 93,
+      "r": 94,
       "fl": "thailand"
     },
     {
       "n": "YAGO",
       "team": "LOS",
       "role": "SNIPER",
-      "r": 93,
+      "r": 94,
       "fl": "brazil",
       "photo": "/photos/globals/jogadores/YAGO.png"
     },
@@ -790,14 +790,14 @@
       "n": "RAZOR",
       "team": "Lendas Indonésia",
       "role": "BOMBER",
-      "r": 93,
+      "r": 94,
       "fl": "indonesia"
     },
     {
       "n": "SHIN",
       "team": "Lendas Vietnã",
       "role": "RUSHER",
-      "r": 93,
+      "r": 94,
       "fl": "vietnam",
       "photo": "/globals/coaches/SHIN.webp"
     },
@@ -805,35 +805,35 @@
       "n": "NOBRU",
       "team": "Corinthians",
       "role": "RUSHER",
-      "r": 92,
+      "r": 93,
       "fl": "brazil"
     },
     {
       "n": "BEO",
       "team": "Lendas Vietnã",
       "role": "RUSHER",
-      "r": 92,
+      "r": 93,
       "fl": "vietnam"
     },
     {
       "n": "LEGAELOTH",
       "team": "Lendas Indonésia",
       "role": "RUSHER",
-      "r": 92,
+      "r": 93,
       "fl": "indonesia"
     },
     {
       "n": "KRONOS",
       "team": "EVOS Phoenix",
       "role": "BOMBER",
-      "r": 92,
+      "r": 93,
       "fl": "brazil"
     },
     {
       "n": "SAIFA",
       "team": "All Gamers Global",
       "role": "RUSHER",
-      "r": 92,
+      "r": 93,
       "fl": "thailand",
       "photo": "/globals/players/SAIFA.webp"
     },
@@ -841,7 +841,7 @@
       "n": "JOACOZD",
       "team": "LYON",
       "role": "SNIPER",
-      "r": 92,
+      "r": 93,
       "fl": "chile",
       "photo": "/photos/globals/jogadores/JOACOZD.png",
       "note": "🏆 Campeões do FFWS LATAM 2026"
@@ -850,7 +850,7 @@
       "n": "NAMELESS",
       "team": "All Gamers Global",
       "role": "RUSHER",
-      "r": 92,
+      "r": 93,
       "fl": "thailand",
       "photo": "/globals/players/NAMELESS.webp"
     },
@@ -858,91 +858,91 @@
       "n": "KOJAAAA",
       "team": "Lendas Indonésia",
       "role": "BOMBER",
-      "r": 92,
+      "r": 93,
       "fl": "indonesia"
     },
     {
       "n": "STREET",
       "team": "Lendas Indonésia",
       "role": "SNIPER",
-      "r": 92,
+      "r": 93,
       "fl": "indonesia"
     },
     {
       "n": "NEO",
       "team": "Lendas Vietnã",
       "role": "RUSHER",
-      "r": 92,
+      "r": 93,
       "fl": "vietnam"
     },
     {
       "n": "DZARMARO",
       "team": "Lendas Rússia",
       "role": "RUSHER",
-      "r": 92,
+      "r": 93,
       "fl": "russia"
     },
     {
       "n": "BION",
       "team": "Lendas Indonésia",
       "role": "RUSHER",
-      "r": 91,
+      "r": 92,
       "fl": "indonesia"
     },
     {
       "n": "BLOODY",
       "team": "Lendas Vietnã",
       "role": "SNIPER",
-      "r": 91,
+      "r": 92,
       "fl": "vietnam"
     },
     {
       "n": "ARTEMIS",
       "team": "Lendas Vietnã",
       "role": "RUSHER",
-      "r": 91,
+      "r": 92,
       "fl": "vietnam"
     },
     {
       "n": "THAISON",
       "team": "Lendas Vietnã",
       "role": "RUSHER",
-      "r": 91,
+      "r": 92,
       "fl": "vietnam"
     },
     {
       "n": "ALRAEDY",
       "team": "EVOS Phoenix",
       "role": "BOMBER",
-      "r": 91,
+      "r": 92,
       "fl": "thailand"
     },
     {
       "n": "STOP",
       "team": "Lendas Tailândia",
       "role": "RUSHER",
-      "r": 91,
+      "r": 92,
       "fl": "thailand"
     },
     {
       "n": "LIMIT",
       "team": "Lendas Tailândia",
       "role": "RUSHER",
-      "r": 91,
+      "r": 92,
       "fl": "thailand"
     },
     {
       "n": "CARLOS",
       "team": "Lendas Equador",
       "role": "RUSHER",
-      "r": 91,
+      "r": 92,
       "fl": "ecuador"
     },
     {
       "n": "TEAMSR",
       "team": "All Gamers Global",
       "role": "RUSHER",
-      "r": 91,
+      "r": 92,
       "fl": "thailand",
       "photo": "/globals/players/TEAMSR.webp"
     },
@@ -950,7 +950,7 @@
       "n": "NERO",
       "team": "P Esports",
       "role": "BOMBER",
-      "r": 91,
+      "r": 92,
       "fl": "vietnam",
       "igl": 1,
       "photo": "/globals/players/NERO.webp"
@@ -959,14 +959,14 @@
       "n": "JOJOOO",
       "team": "Lendas Indonésia",
       "role": "BOMBER",
-      "r": 91,
+      "r": 92,
       "fl": "indonesia"
     },
     {
       "n": "WILL",
       "team": "Lendas Brasil",
       "role": "RUSHER",
-      "r": 90,
+      "r": 91,
       "fl": "brazil",
       "photo": "/laff/staff/WILL.png"
     },
@@ -974,7 +974,7 @@
       "n": "RAONE7",
       "team": "LOS",
       "role": "BOMBER",
-      "r": 90,
+      "r": 91,
       "fl": "brazil",
       "photo": "/photos/globals/jogadores/RAONE7.png"
     },
@@ -982,28 +982,28 @@
       "n": "ABU",
       "team": "Lendas Indonésia",
       "role": "RUSHER",
-      "r": 90,
+      "r": 91,
       "fl": "indonesia"
     },
     {
       "n": "KADYROV",
       "team": "Lendas Rússia",
       "role": "RUSHER",
-      "r": 90,
+      "r": 91,
       "fl": "russia"
     },
     {
       "n": "MERS1",
       "team": "Lendas Rússia",
       "role": "BOMBER",
-      "r": 90,
+      "r": 91,
       "fl": "russia"
     },
     {
       "n": "ERICK11",
       "team": "Magic Squad",
       "role": "RUSHER",
-      "r": 90,
+      "r": 91,
       "fl": "brazil",
       "photo": "/photos/br/jogadores/ERICK11.webp"
     },
@@ -1011,7 +1011,7 @@
       "n": "DRAXX7",
       "team": "LOOPS",
       "role": "RUSHER",
-      "r": 90,
+      "r": 91,
       "fl": "brazil",
       "photo": "/photos/br/jogadores/DRAXX7.webp"
     },
@@ -1019,7 +1019,7 @@
       "n": "GUAXA7",
       "team": "Lendas Brasil",
       "role": "SNIPER",
-      "r": 90,
+      "r": 91,
       "fl": "brazil",
       "photo": "/photos/br/jogadores/GUAXA.webp"
     },
@@ -1027,14 +1027,14 @@
       "n": "VINIZX",
       "team": "Lendas Brasil",
       "role": "BOMBER",
-      "r": 90,
+      "r": 91,
       "fl": "brazil"
     },
     {
       "n": "TRAP",
       "team": "LOUD",
       "role": "BOMBER",
-      "r": 90,
+      "r": 91,
       "fl": "brazil",
       "igl": 1,
       "photo": "/photos/globals/jogadores/TRAP.png"
@@ -1043,14 +1043,14 @@
       "n": "FUNKYM",
       "team": "Lendas Vietnã",
       "role": "RUSHER",
-      "r": 90,
+      "r": 91,
       "fl": "vietnam"
     },
     {
       "n": "LOST",
       "team": "LOOPS",
       "role": "RUSHER",
-      "r": 89,
+      "r": 90,
       "fl": "brazil",
       "igl": 1,
       "photo": "/laff/photos/LOOPS-LOST-2.png"
@@ -1059,7 +1059,7 @@
       "n": "HAK",
       "team": "LOUD",
       "role": "RUSHER",
-      "r": 89,
+      "r": 90,
       "fl": "brazil",
       "photo": "/photos/globals/jogadores/HAK.png"
     },
@@ -1067,7 +1067,7 @@
       "n": "NICKZ7",
       "team": "Lendas Brasil",
       "role": "RUSHER",
-      "r": 89,
+      "r": 90,
       "fl": "brazil",
       "photo": "/photos/br/jogadores/NICKZ.webp"
     },
@@ -1075,21 +1075,21 @@
       "n": "AZRIEL",
       "team": "Lendas Indonésia",
       "role": "SNIPER",
-      "r": 89,
+      "r": 90,
       "fl": "indonesia"
     },
     {
       "n": "OMBAAC",
       "team": "Lendas Indonésia",
       "role": "RUSHER",
-      "r": 89,
+      "r": 90,
       "fl": "indonesia"
     },
     {
       "n": "LBT",
       "team": "P Esports",
       "role": "RUSHER",
-      "r": 89,
+      "r": 90,
       "fl": "vietnam",
       "photo": "/globals/players/LBT.webp"
     },
@@ -1097,21 +1097,21 @@
       "n": "SMING",
       "team": "Lendas Tailândia",
       "role": "BOMBER",
-      "r": 89,
+      "r": 90,
       "fl": "thailand"
     },
     {
       "n": "NUNES",
       "team": "Lendas Brasil",
       "role": "SNIPER",
-      "r": 89,
+      "r": 90,
       "fl": "brazil"
     },
     {
       "n": "JOTA",
       "team": "LEVIATÁN",
       "role": "RUSHER",
-      "r": 89,
+      "r": 90,
       "fl": "chile",
       "photo": "/photos/latam/jogadores/JOTA.webp"
     },
@@ -1119,14 +1119,14 @@
       "n": "XPOZY",
       "team": "Lendas Tailândia",
       "role": "BOMBER",
-      "r": 89,
+      "r": 90,
       "fl": "thailand"
     },
     {
       "n": "DIAMOND",
       "team": "Lendas Tailândia",
       "role": "BOMBER",
-      "r": 89,
+      "r": 90,
       "fl": "thailand"
     },
     {
@@ -1134,7 +1134,7 @@
       "team": "P Esports",
       "role": "BOMBER",
       "alt": "RUSHER",
-      "r": 88,
+      "r": 89,
       "fl": "vietnam",
       "photo": "/globals/players/ALAN.webp"
     },
@@ -1142,35 +1142,35 @@
       "n": "JEISSON",
       "team": "Lendas Equador",
       "role": "RUSHER",
-      "r": 88,
+      "r": 89,
       "fl": "ecuador"
     },
     {
       "n": "DARKOL",
       "team": "Lendas Indonésia",
       "role": "SNIPER",
-      "r": 88,
+      "r": 89,
       "fl": "indonesia"
     },
     {
       "n": "PACMAN",
       "team": "Lendas Indonésia",
       "role": "RUSHER",
-      "r": 88,
+      "r": 89,
       "fl": "indonesia"
     },
     {
       "n": "CANO",
       "team": "Lendas Colômbia",
       "role": "SNIPER",
-      "r": 88,
+      "r": 89,
       "fl": "colombia"
     },
     {
       "n": "BZP10",
       "team": "Lendas Brasil",
       "role": "RUSHER",
-      "r": 88,
+      "r": 89,
       "fl": "brazil",
       "photo": "/photos/br/jogadores/BZP.webp"
     },
@@ -1178,14 +1178,14 @@
       "n": "DHIKZ",
       "team": "Lendas Indonésia",
       "role": "RUSHER",
-      "r": 88,
+      "r": 89,
       "fl": "indonesia"
     },
     {
       "n": "EASY",
       "team": "DUX INVICTUS",
       "role": "SNIPER",
-      "r": 88,
+      "r": 89,
       "fl": "brazil",
       "photo": "/laff/photos/DUX%20INVICTUS-EASY.png"
     },
@@ -1193,35 +1193,35 @@
       "n": "HENDER",
       "team": "Lendas Brasil",
       "role": "BOMBER",
-      "r": 88,
+      "r": 89,
       "fl": "brazil"
     },
     {
       "n": "LENNO",
       "team": "Lendas Brasil",
       "role": "BOMBER",
-      "r": 88,
+      "r": 89,
       "fl": "brazil"
     },
     {
       "n": "LOIRORJ",
       "team": "Lendas Brasil",
       "role": "RUSHER",
-      "r": 88,
+      "r": 89,
       "fl": "brazil"
     },
     {
       "n": "ERICKK",
       "team": "Lendas México",
       "role": "RUSHER",
-      "r": 87,
+      "r": 88,
       "fl": "mexico"
     },
     {
       "n": "QLUSO",
       "team": "QUISQUEYA FD",
       "role": "BOMBER",
-      "r": 87,
+      "r": 88,
       "fl": "argentina",
       "igl": 1,
       "photo": "/photos/latam/jogadores/QLUSO.webp"
@@ -1230,70 +1230,70 @@
       "n": "BRIAN",
       "team": "Lendas Vietnã",
       "role": "BOMBER",
-      "r": 87,
+      "r": 88,
       "fl": "vietnam"
     },
     {
       "n": "DOLPHIN",
       "team": "Lendas Vietnã",
       "role": "BOMBER",
-      "r": 87,
+      "r": 88,
       "fl": "vietnam"
     },
     {
       "n": "FIWGOD",
       "team": "Lendas Tailândia",
       "role": "RUSHER",
-      "r": 87,
+      "r": 88,
       "fl": "thailand"
     },
     {
       "n": "DACLOP",
       "team": "Lendas Vietnã",
       "role": "SNIPER",
-      "r": 87,
+      "r": 88,
       "fl": "vietnam"
     },
     {
       "n": "BINXU",
       "team": "Lendas Vietnã",
       "role": "RUSHER",
-      "r": 87,
+      "r": 88,
       "fl": "vietnam"
     },
     {
       "n": "KENZOO",
       "team": "Lendas Indonésia",
       "role": "BOMBER",
-      "r": 87,
+      "r": 88,
       "fl": "indonesia"
     },
     {
       "n": "VAJNIY",
       "team": "Lendas Rússia",
       "role": "SNIPER",
-      "r": 87,
+      "r": 88,
       "fl": "russia"
     },
     {
       "n": "FIXA",
       "team": "Corinthians",
       "role": "BOMBER",
-      "r": 87,
+      "r": 88,
       "fl": "brazil"
     },
     {
       "n": "IAMSOUZA",
       "team": "Lendas Indonésia",
       "role": "SNIPER",
-      "r": 87,
+      "r": 88,
       "fl": "indonesia"
     },
     {
       "n": "TURBO",
       "team": "LYON",
       "role": "RUSHER",
-      "r": 86,
+      "r": 87,
       "fl": "chile",
       "photo": "/photos/latam/jogadores/TURBO.webp",
       "note": "🏆 Campeões do FFWS LATAM 2026"
@@ -1302,126 +1302,126 @@
       "n": "JAPA",
       "team": "Corinthians",
       "role": "BOMBER",
-      "r": 86,
+      "r": 87,
       "fl": "brazil"
     },
     {
       "n": "WINGS",
       "team": "Lendas Indonésia",
       "role": "BOMBER",
-      "r": 86,
+      "r": 87,
       "fl": "indonesia"
     },
     {
       "n": "DARK",
       "team": "Lendas Vietnã",
       "role": "RUSHER",
-      "r": 86,
+      "r": 87,
       "fl": "vietnam"
     },
     {
       "n": "PIRES",
       "team": "Corinthians",
       "role": "RUSHER",
-      "r": 86,
+      "r": 87,
       "fl": "brazil"
     },
     {
       "n": "BAD",
       "team": "Lendas Chile",
       "role": "RUSHER",
-      "r": 86,
+      "r": 87,
       "fl": "chile"
     },
     {
       "n": "JOKERR",
       "team": "Lendas Indonésia",
       "role": "SNIPER",
-      "r": 86,
+      "r": 87,
       "fl": "indonesia"
     },
     {
       "n": "LEVELUP",
       "team": "Corinthians",
       "role": "RUSHER",
-      "r": 86,
+      "r": 87,
       "fl": "brazil"
     },
     {
       "n": "MAYBEE",
       "team": "Lendas Indonésia",
       "role": "SNIPER",
-      "r": 86,
+      "r": 87,
       "fl": "indonesia"
     },
     {
       "n": "THEGHOST",
       "team": "Lendas Vietnã",
       "role": "BOMBER",
-      "r": 86,
+      "r": 87,
       "fl": "vietnam"
     },
     {
       "n": "ITALO",
       "team": "Lendas Brasil",
       "role": "SNIPER",
-      "r": 86,
+      "r": 87,
       "fl": "brazil"
     },
     {
       "n": "PROTETAE",
       "team": "Lendas Tailândia",
       "role": "BOMBER",
-      "r": 85,
+      "r": 86,
       "fl": "thailand"
     },
     {
       "n": "OSAKA77",
       "team": "Lendas Tailândia",
       "role": "RUSHER",
-      "r": 85,
+      "r": 86,
       "fl": "thailand"
     },
     {
       "n": "IKAL",
       "team": "Lendas Indonésia",
       "role": "RUSHER",
-      "r": 85,
+      "r": 86,
       "fl": "indonesia"
     },
     {
       "n": "KIBA",
       "team": "Lendas Indonésia",
       "role": "RUSHER",
-      "r": 85,
+      "r": 86,
       "fl": "indonesia"
     },
     {
       "n": "POOKGOD",
       "team": "Attack All Around",
       "role": "RUSHER",
-      "r": 85,
+      "r": 86,
       "fl": "thailand"
     },
     {
       "n": "BANH",
       "team": "Lendas Vietnã",
       "role": "SNIPER",
-      "r": 85,
+      "r": 86,
       "fl": "vietnam"
     },
     {
       "n": "CHINOY",
       "team": "Lendas Tailândia",
       "role": "RUSHER",
-      "r": 85,
+      "r": 86,
       "fl": "thailand"
     },
     {
       "n": "FAQ7",
       "team": "LEVIATÁN",
       "role": "RUSHER",
-      "r": 85,
+      "r": 86,
       "fl": "argentina",
       "photo": "/photos/latam/jogadores/FAQ7.webp"
     },
@@ -1429,14 +1429,14 @@
       "n": "XPENSION",
       "team": "Lendas Tailândia",
       "role": "BOMBER",
-      "r": 85,
+      "r": 86,
       "fl": "thailand"
     },
     {
       "n": "PÃO7",
       "team": "LOOPS",
       "role": "SNIPER",
-      "r": 85,
+      "r": 86,
       "fl": "brazil",
       "photo": "/laff/photos/LOOPS-PAO7-2.png"
     },
@@ -1444,7 +1444,7 @@
       "n": "RIGBY245",
       "team": "LOS",
       "role": "RUSHER",
-      "r": 85,
+      "r": 86,
       "fl": "brazil",
       "photo": "/photos/globals/jogadores/RIGBY245.png"
     },
@@ -1452,7 +1452,7 @@
       "n": "NICKO",
       "team": "LMG ESPORT",
       "role": "BOMBER",
-      "r": 84,
+      "r": 85,
       "fl": "chile",
       "photo": "/photos/latam/jogadores/NICKO.webp"
     },
@@ -1460,21 +1460,21 @@
       "n": "POONGOD",
       "team": "Lendas Tailândia",
       "role": "RUSHER",
-      "r": 84,
+      "r": 85,
       "fl": "thailand"
     },
     {
       "n": "KAPOM",
       "team": "Lendas Tailândia",
       "role": "BOMBER",
-      "r": 84,
+      "r": 85,
       "fl": "thailand"
     },
     {
       "n": "R7",
       "team": "DUX INVICTUS",
       "role": "RUSHER",
-      "r": 86,
+      "r": 87,
       "fl": "brazil",
       "photo": "/laff/photos/DUX%20INVICTUS-R7.png"
     },
@@ -1482,7 +1482,7 @@
       "n": "SASKITO!",
       "team": "INFLUENCE RAGE",
       "role": "RUSHER",
-      "r": 80,
+      "r": 81,
       "fl": "brazil",
       "photo": "/photos/br/jogadores/SASKITO.webp",
       "note": "MAIOR KD DA WB"
@@ -1492,7 +1492,7 @@
     {
       "n": "BENJA",
       "team": "LYON",
-      "r": 98,
+      "r": 99,
       "fl": "argentina",
       "photo": "/globals/coaches/BENJA.webp",
       "note": "🏆 Campeões do FFWS LATAM 2026"
@@ -1500,21 +1500,21 @@
     {
       "n": "JOKER",
       "team": "LOUD",
-      "r": 97,
+      "r": 98,
       "fl": "brazil",
       "photo": "/globals/coaches/JOKER.webp"
     },
     {
       "n": "SULLIVAN",
       "team": "GunDynasty",
-      "r": 97,
+      "r": 98,
       "fl": "ecuador",
       "photo": "/globals/coaches/SULLIVAN.webp"
     },
     {
       "n": "LUUKING",
       "team": "FLUXO W7M",
-      "r": 96,
+      "r": 97,
       "photo": "/globals/coaches/LUUKING.webp",
       "fl": "brazil",
       "note": "🏆 Campeões do FFWS Globals 2026 e FFWS Brazil 2026"
@@ -1522,230 +1522,230 @@
     {
       "n": "KIRA",
       "team": "NOVA LEGIÓN",
-      "r": 95,
+      "r": 96,
       "fl": "colombia",
       "photo": "/globals/coaches/KIRA.webp"
     },
     {
       "n": "HOANGANH",
       "team": "P Esports",
-      "r": 94,
+      "r": 95,
       "photo": "/globals/coaches/HOANGANH.webp",
       "fl": "vietnam"
     },
     {
       "n": "LUKAS",
       "team": "LEVIATÁN",
-      "r": 93,
+      "r": 94,
       "fl": "argentina",
       "photo": "/photos/latam/coaches/LUKAS.webp"
     },
     {
       "n": "LIPÃO",
       "team": "LOS",
-      "r": 92,
+      "r": 93,
       "fl": "brazil",
       "photo": "/globals/coaches/LIPAO.webp"
     },
     {
       "n": "AVG",
       "team": "KBM! FDS",
-      "r": 89
+      "r": 90
     },
     {
       "n": "PUTSGRILO",
       "team": "TEAM SOLID",
-      "r": 89,
+      "r": 90,
       "fl": "brazil",
       "photo": "/photos/br/coaches/PUTSGRILO.webp"
     },
     {
       "n": "MUFASA",
       "team": "BLOODY BROTHERS",
-      "r": 88,
+      "r": 89,
       "fl": "venezuela",
       "photo": "/photos/latam/coaches/MUFASA.webp"
     },
     {
       "n": "MARIANO",
       "team": "9Z TEAM",
-      "r": 87,
+      "r": 88,
       "fl": "argentina",
       "photo": "/photos/latam/coaches/MARIANO.webp"
     },
     {
       "n": "PEPONLY",
       "team": "All Gamers Global",
-      "r": 87,
+      "r": 88,
       "photo": "/globals/coaches/PEPONLY.webp",
       "fl": "thailand"
     },
     {
       "n": "SDZIN",
       "team": "DUX INVICTUS",
-      "r": 87,
+      "r": 88,
       "photo": "/laff/staff/SDZIN.png"
     },
     {
       "n": "HIDE",
       "team": "HNS ESPORT",
-      "r": 85,
+      "r": 86,
       "fl": "mexico",
       "photo": "/photos/latam/coaches/HIDE.webp"
     },
     {
       "n": "RIBAS",
       "team": "RUSH GAMING",
-      "r": 84,
+      "r": 85,
       "fl": "brazil",
       "photo": "/photos/br/coaches/RIBAS.webp"
     },
     {
       "n": "NINJA",
       "team": "LOOPS",
-      "r": 83,
+      "r": 84,
       "photo": "/laff/staff/LOOPS-NINJA.png"
     },
     {
       "n": "SOFIA",
       "team": "QUISQUEYA FD",
-      "r": 83,
+      "r": 84,
       "fl": "mexico",
       "photo": "/photos/latam/coaches/SOFIA.webp"
     },
     {
       "n": "CAPGUI",
       "team": "INTZ",
-      "r": 82,
+      "r": 83,
       "fl": "brazil",
       "photo": "/photos/br/coaches/CAPGUI.webp"
     },
     {
       "n": "ZAZA",
       "team": "Blue Cheese",
-      "r": 82,
+      "r": 83,
       "fl": "colombia",
       "photo": "/photos/latam/coaches/ZAZA.webp"
     },
     {
       "n": "FROIS",
       "team": "PHOENIX HAWK",
-      "r": 81,
+      "r": 82,
       "photo": "/globals/coaches/FROIS.webp"
     },
     {
       "n": "4SURE",
       "team": "GOW",
-      "r": 80,
+      "r": 81,
       "photo": "/globals/coaches/4SURE.webp",
       "fl": "vietnam"
     },
     {
       "n": "ABREU",
       "team": "RISE GAMING",
-      "r": 80,
+      "r": 81,
       "fl": "brazil",
       "photo": "/photos/br/coaches/ABREU.webp"
     },
     {
       "n": "ADY",
       "team": "RRQ",
-      "r": 80,
+      "r": 81,
       "photo": "/globals/coaches/ADY.webp",
       "fl": "indonesia"
     },
     {
       "n": "CHRISJO",
       "team": "Bigetron by Vitality",
-      "r": 80,
+      "r": 81,
       "photo": "/globals/coaches/CHRISJO.webp",
       "fl": "indonesia"
     },
     {
       "n": "WANHEDA",
       "team": "MAZE",
-      "r": 80
+      "r": 81
     },
     {
       "n": "LZZ",
       "team": "CIVIS",
-      "r": 79,
+      "r": 80,
       "photo": "/laff/staff/LZZ.png"
     },
     {
       "n": "AFM",
       "team": "ONIC",
-      "r": 77,
+      "r": 78,
       "photo": "/globals/coaches/AFM.webp",
       "fl": "indonesia"
     },
     {
       "n": "MILBRA",
       "team": "ALL GLORY GAMERHOOD",
-      "r": 76,
+      "r": 77,
       "fl": "colombia",
       "photo": "/photos/latam/coaches/MILBRA.webp"
     },
     {
       "n": "LUIS",
       "team": "LMG ESPORT",
-      "r": 75,
+      "r": 76,
       "fl": "venezuela",
       "photo": "/photos/latam/coaches/LUIS.webp"
     },
     {
       "n": "MRALI",
       "team": "xProjekt",
-      "r": 75,
+      "r": 76,
       "photo": "/globals/coaches/MRALI.webp",
       "fl": "morocco"
     },
     {
       "n": "ANDY",
       "team": "MÍA CORP",
-      "r": 72,
+      "r": 73,
       "fl": "costa-rica",
       "photo": "/photos/latam/coaches/ANDY.webp"
     },
     {
       "n": "TATO",
       "team": "ROW ESPORTS",
-      "r": 71,
+      "r": 72,
       "fl": "costa-rica",
       "photo": "/photos/latam/coaches/TATO.webp"
     },
     {
       "n": "R3NZY",
       "team": "Horaa Esports",
-      "r": 69,
+      "r": 70,
       "photo": "/globals/coaches/R3NZY.webp",
       "fl": "nepal"
     },
     {
       "n": "BRN",
       "team": "Stellar Esport",
-      "r": 68,
+      "r": 69,
       "photo": "/globals/coaches/BRN.webp",
       "fl": "united-states"
     },
     {
       "n": "KYM",
       "team": "CIVIS",
-      "r": 66,
+      "r": 67,
       "fl": "brazil",
       "photo": "/photos/br/coaches/KYM.webp"
     },
     {
       "n": "NAIN",
       "team": "Total Winner Esports",
-      "r": 66,
+      "r": 67,
       "photo": "/globals/coaches/NAIN.webp",
       "fl": "pakistan"
     },
     {
       "n": "ATIQUR RAHMAN",
       "team": "PIRATE ESPORTS",
-      "r": 65,
+      "r": 66,
       "fl": "bangladesh"
     }
   ],
@@ -1753,14 +1753,14 @@
     {
       "n": "JHAN",
       "team": "LOUD",
-      "r": 97,
+      "r": 98,
       "fl": "brazil",
       "photo": "/photos/br/analistas/JHAN.webp"
     },
     {
       "n": "RENAN",
       "team": "FLUXO W7M",
-      "r": 96,
+      "r": 97,
       "fl": "brazil",
       "photo": "/photos/br/analistas/RENAN.webp",
       "note": "🏆 Campeões do FFWS Globals 2026 e FFWS Brazil 2026"
@@ -1768,96 +1768,96 @@
     {
       "n": "JAYA",
       "team": "LOS",
-      "r": 92,
+      "r": 93,
       "fl": "brazil",
       "photo": "/photos/br/analistas/JAYA.webp"
     },
     {
       "n": "MCFLY",
       "team": "CACM ESPORTS",
-      "r": 91,
+      "r": 92,
       "fl": "mexico",
       "photo": "/photos/latam/analistas/MCFLY.webp"
     },
     {
       "n": "CORREIA",
       "team": "TEAM SOLID",
-      "r": 89,
+      "r": 90,
       "fl": "brazil",
       "photo": "/photos/br/analistas/CORREIA.webp"
     },
     {
       "n": "VT",
       "team": "KBM! FDS",
-      "r": 89,
+      "r": 90,
       "photo": "/laff/staff/VT.png"
     },
     {
       "n": "ANDRW",
       "team": "GunDynasty",
-      "r": 85,
+      "r": 86,
       "fl": "colombia",
       "photo": "/photos/latam/analistas/ANDRW.webp"
     },
     {
       "n": "STUNX",
       "team": "HNS ESPORT",
-      "r": 85,
+      "r": 86,
       "fl": "ecuador",
       "photo": "/photos/latam/analistas/STUNX.webp"
     },
     {
       "n": "C9",
       "team": "RUSH GAMING",
-      "r": 84,
+      "r": 85,
       "fl": "brazil",
       "photo": "/photos/br/analistas/C9.webp"
     },
     {
       "n": "PAN",
       "team": "QUISQUEYA FD",
-      "r": 83,
+      "r": 84,
       "fl": "mexico",
       "photo": "/photos/latam/analistas/PAN.webp"
     },
     {
       "n": "GM",
       "team": "Blue Cheese",
-      "r": 82,
+      "r": 83,
       "fl": "peru",
       "photo": "/photos/latam/analistas/GM.webp"
     },
     {
       "n": "FRANK7",
       "team": "Lendas Brasil",
-      "r": 81,
+      "r": 82,
       "fl": "brazil",
       "photo": "/laff/staff/VASCO-FRANK7.png"
     },
     {
       "n": "LORENZ",
       "team": "RRQ",
-      "r": 78,
+      "r": 79,
       "fl": "indonesia"
     },
     {
       "n": "GALLARDO",
       "team": "ALL GLORY GAMERHOOD",
-      "r": 76,
+      "r": 77,
       "fl": "mexico",
       "photo": "/photos/latam/analistas/GALLARDO.webp"
     },
     {
       "n": "ANDY",
       "team": "LMG ESPORT",
-      "r": 75,
+      "r": 76,
       "fl": "colombia",
       "photo": "/photos/latam/analistas/ANDY.webp"
     },
     {
       "n": "VAIBHAV",
       "team": "ParadoX Gaming",
-      "r": 72,
+      "r": 73,
       "fl": "india"
     }
   ]

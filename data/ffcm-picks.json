@@ -1,0 +1,259 @@
+[
+  {
+    "day": 1,
+    "teams": ["SOLID","INF"],
+    "maps": [
+      {
+        "winner": "SOLID",
+        "picks": [
+          {"PITBULL":"morse","VITINXP":"xayne","MOTOVEA":"santino","OCULTO1":"chrono"},
+          {"LYON":"oscar","IGOR7":"iris","NEPOIGN":"koda","LIPPE!":"ignis"}
+        ]
+      },
+      {
+        "winner": "INF",
+        "picks": [
+          {"OCULTO1":"xayne","MOTOVEA":"santino","VITINXP":"ignis","PITBULL":"morse"},
+          {"OCULTO2":"chrono","NEPOIGN":"nero","IGOR7":"koda","LYON":"oscar"}
+        ]
+      },
+      {
+        "winner": "INF",
+        "picks": [
+          {"PITBULL":"iris","VITINXP":"chrono","MOTOVEA":"tatsuya","OCULTO1":"xayne"},
+          {"LYON":"oscar","IGOR7":"nero","NEPOIGN":"koda","OCULTO2":"ignis"}
+        ]
+      }
+    ]
+  },
+  {
+    "day": 1,
+    "teams": ["RISE","RUSH"],
+    "maps": [
+      {
+        "winner": "RUSH",
+        "picks": [
+          {"BLACK02":"ignis","PROZIN":"chrono","ERICKING":"koda","TREVOR9":"orion"},
+          {"NANDOX":"xayne","STRIKEZK":"iris","MITINX":"oscar","MALA":"kenta"}
+        ]
+      },
+      {
+        "winner": "RUSH",
+        "picks": [
+          {"TREVOR9":"ignis","ERICKING":"kassie","PROZIN":"koda","BLACK02":"tatsuya"},
+          {"MALA":"chrono","MITINX":"xayne","STRIKEZK":"nero","NANDOX":"a124"}
+        ]
+      }
+    ]
+  },
+  {
+    "day": 1,
+    "teams": ["FX","A7"],
+    "maps": [
+      {
+        "winner": "A7",
+        "picks": [
+          {"BOPS":"ray","BUTZIN":"ignis","GIUH":"orion","PROXX7":"chrono"},
+          {"NIKEBOY":"a124","SAM7":"kenta","JNMVP7":"koda","MITOMVP":"xayne"}
+        ]
+      },
+      {
+        "winner": "A7",
+        "picks": [
+          {"PROXX7":"tatsuya","GIUH":"xayne","BUTZIN":"iris","BOPS":"ray"},
+          {"MITOMVP":"oscar","JNMVP7":"koda","SAM7":"chrono","NIKEBOY":"a124"}
+        ]
+      }
+    ]
+  },
+  {
+    "day": 1,
+    "teams": ["LOUD","LOS"],
+    "maps": [
+      {
+        "winner": "LOUD",
+        "picks": [
+          {"TRAP":"chrono","BZP":"orion","NICKZ":"oscar","HAK":"koda"},
+          {"MTSEXY.":"xayne","YAGO":"ignis","RIGBY245":"iris","RAONE7":"kenta"}
+        ]
+      },
+      {
+        "winner": "LOS",
+        "picks": [
+          {"TRAP":"chrono","BZP":"orion","NICKZ":"oscar","HAK":"iris"},
+          {"MTSEXY.":"xayne","YAGO":"iris","RIGBY245":"tatsuya","RAONE7":"kenta"}
+        ]
+      },
+      {
+        "winner": "LOUD",
+        "picks": [
+          {"HAK":"xayne","NICKZ":"oscar","BZP":"chrono","TRAP":"nero"},
+          {"RAONE7":"ignis","RIGBY245":"kenta","YAGO":"iris","MTSEXY.":"orion"}
+        ]
+      }
+    ]
+  },
+  {
+    "day": 2,
+    "teams": ["RISE","LOUD"],
+    "maps": [
+      {
+        "winner": "LOUD",
+        "picks": [
+          {"BLACK02":"ignis","PROZIN":"koda","ERICKING":"morse","TREVOR9":"oscar"},
+          {"HAK":"iris","NICKZ":"kassie","BZP":"xayne","TRAP":"nero"}
+        ]
+      },
+      {
+        "winner": "LOUD",
+        "picks": [
+          {"TREVOR9":"ignis","ERICKING":"koda","PROZIN":"morse","BLACK02":"tatsuya"},
+          {"TRAP":"nero","BZP":"chrono","NICKZ":"oscar","HAK":"xayne"}
+        ]
+      }
+    ]
+  },
+  {
+    "day": 2,
+    "teams": ["INF","A7"],
+    "maps": [
+      {
+        "winner": "A7",
+        "picks": [
+          {"LIPPE!":"ignis","NEPOIGN":"orion","IGOR7":"nero","LYON":"chrono"},
+          {"NIKEBOY":"a124","SAM7":"kenta","JNMVP7":"koda","MITOMVP":"xayne"}
+        ]
+      },
+      {
+        "winner": "INF",
+        "picks": [
+          {"LIPPE!":"ignis","NEPOIGN":"tatsuya","IGOR7":"koda","LYON":"orion"},
+          {"NIKEBOY":"a124","SAM7":"kenta","JNMVP7":"xayne","MITOMVP":"oscar"}
+        ]
+      },
+      {
+        "winner": "A7",
+        "picks": [
+          {"LIPPE!":"ignis","NEPOIGN":"koda","IGOR7":"iris","LYON":"orion"},
+          {"NIKEBOY":"a124","SAM7":"chrono","JNMVP7":"kenta","MITOMVP":"xayne"}
+        ]
+      }
+    ]
+  },
+  {
+    "day": 2,
+    "teams": ["RUSH","LOS"],
+    "maps": [
+      {
+        "winner": "LOS",
+        "picks": [
+          {"MALA":"tatsuya","MITINX":"orion","STRIKEZK":"kassie","NANDOX":"a124"},
+          {"MTSEXY.":"chrono","YAGO":"ignis","RIGBY245":"koda","RAONE7":"kenta"}
+        ]
+      },
+      {
+        "winner": "LOS",
+        "picks": [
+          {"NANDOX":"xayne","STRIKEZK":"ray","MALA":"kenta","MITINX":"oscar"},
+          {"RIGBY245":"iris","RAONE7":"chrono","YAGO":"ignis","MTSEXY.":"orion"}
+        ]
+      }
+    ]
+  },
+  {
+    "day": 2,
+    "teams": ["SOLID","FX"],
+    "maps": [
+      {
+        "winner": "FX",
+        "picks": [
+          {"PITBULL":"koda","MOTOVEA":"nero","VITINXP":"chrono","OCULTO1":"orion"},
+          {"GIUH":"oscar","BUTZIN":"iris","MT7":"santino","PROXX7":"xayne"}
+        ]
+      },
+      {
+        "winner": "FX",
+        "picks": [
+          {"PITBULL":"morse","MOTOVEA":"chrono","VITINXP":"ignis","OCULTO1":"orion"},
+          {"GIUH":"oscar","BUTZIN":"koda","MT7":"santino","PROXX7":"xayne"}
+        ]
+      }
+    ]
+  },
+  {
+    "teams": ["INF", "FX"],
+    "maps": [
+      {
+        "winner": "FX",
+        "picks": [
+          {"LIPPE!":"ignis","NEPOIGN":"koda","LYON":"orion","IGOR7":"nero"},
+          {"GIUH":"chrono","BUTZIN":"oscar","MT7":"iris","PROXX7":"xayne"}
+        ]
+      },
+      {
+        "winner": "FX",
+        "picks": [
+          {"LIPPE!":"ignis","NEPOIGN":"tatsuya","LYON":"orion","IGOR7":"iris"},
+          {"GIUH":"chrono","BUTZIN":"oscar","MT7":"morse","PROXX7":"xayne"}
+        ]
+      }
+    ]
+  },
+  {
+    "teams": ["SOLID", "A7"],
+    "maps": [
+      {
+        "winner": "A7",
+        "picks": [
+          {"PITBULL":"koda","OCULTO1":"orion","MOTOVEA":"santino","VITINXP":"ignis"},
+          {"NIKEBOY":"a124","SAM7":"chrono","MITOMVP":"xayne","JNMVP7":"kenta"}
+        ]
+      },
+      {
+        "winner": "A7",
+        "picks": [
+          {"PITBULL":"koda","OCULTO1":"xayne","MOTOVEA":"santino","VITINXP":"chrono"},
+          {"NIKEBOY":"a124","SAM7":"ignis","MITOMVP":"oscar","JNMVP7":"tatsuya"}
+        ]
+      }
+    ]
+  },
+  {
+    "teams": ["LOUD", "RUSH"],
+    "maps": [
+      {
+        "winner": "LOUD",
+        "picks": [
+          {"TRAP":"nero","BZP":"orion","NICKZ":"tatsuya","HAK":"chrono"},
+          {"STRIKEZK":"iris","NANDOX":"koda","MALA":"oscar","MITINX":"xayne"}
+        ]
+      },
+      {
+        "winner": "LOUD",
+        "picks": [
+          {"TRAP":"nero","BZP":"chrono","NICKZ":"xayne","HAK":"koda"},
+          {"STRIKEZK":"iris","NANDOX":"ignis","MALA":"kenta","MITINX":"oscar"}
+        ]
+      }
+    ]
+  },
+  {
+    "teams": ["LOS", "RISE"],
+    "maps": [
+      {
+        "winner": "LOS",
+        "picks": [
+          {"RIGBY245":"kenta","YAGO":"iris","MTSEXY.":"chrono","RAONE7":"oscar"},
+          {"TREVOR9":"kassie","PROZIN":"koda","BLACK02":"ignis","ERICKING":"santino"}
+        ]
+      },
+      {
+        "winner": "LOS",
+        "picks": [
+          {"RIGBY245":"koda","YAGO":"iris","MTSEXY.":"chrono","RAONE7":"a124"},
+          {"TREVOR9":"ignis","PROZIN":"morse","BLACK02":"oscar","ERICKING":"santino"}
+        ]
+      }
+    ]
+  }
+]

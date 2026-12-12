@@ -2,6 +2,7 @@
   const labels = {
     kills: "Abates", booyahs: "Booyahs", titles: "Títulos", picks: "Vezes escolhido",
     playerDrop: "Abates numa queda", teamDrop: "Abates do time numa queda",
+    teamPointsDrop: "Mais pontos numa queda (time)",
     playerMatch: "Abates numa partida", teamMatch: "Abates do time numa partida",
     topBid: "Maior lance de arremate"
   };
@@ -9,10 +10,11 @@
     kills: "Mais abates na carreira", booyahs: "Mais booyahs na carreira",
     titles: "Mais títulos na carreira", picks: "Jogador mais escolhido",
     playerDrop: "Mais abates numa queda", teamDrop: "Mais abates do time numa queda",
+    teamPointsDrop: "Mais pontos numa queda (time)",
     playerMatch: "Mais abates numa partida", teamMatch: "Mais abates do time numa partida",
     topBid: "Lance mais caro do leilão"
   };
-  const icons = { playerDrop:"🎯", teamDrop:"💥", playerMatch:"🎯", teamMatch:"💥", topBid:"💰",
+  const icons = { playerDrop:"🎯", teamDrop:"💥", teamPointsDrop:"📈", playerMatch:"🎯", teamMatch:"💥", topBid:"💰",
     kills:"🎯", titles:"🏆", booyahs:"🍗", picks:"⭐" };
   const escape = v => String(v ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
   const metrics = ["kills", "booyahs", "titles"];
@@ -26,7 +28,7 @@
     const number = value => escape(nf.format(value || 0));
     const themeName = id => themes[id]?.name || id || "";
     const c = p.career || {};
-    const header = '<header class="pm-hero"><div class="pm-portrait">' + (portrait || '<span aria-hidden="true">' + escape(p.name.slice(0, 2).toUpperCase()) + '</span>') +
+    const header = '<header class="pm-hero"><div class="pm-portrait' + (p.badges?.supportPlan ? ' supporter-frame' : '') + '">' + (portrait || '<span aria-hidden="true">' + escape(p.name.slice(0, 2).toUpperCase()) + '</span>') +
       '</div><div><h2 id="pmName">' + escape(p.name) + badges + '</h2><p class="pm-sub">' +
       [p.club, p.role === "COACH" ? translate("Técnico") : p.role, themeName(p.theme), p.igl && "IGL"]
         .filter(Boolean).map(escape).join(" · ") + '</p></div>' +

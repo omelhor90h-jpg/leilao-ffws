@@ -7,6 +7,7 @@
 | `br` | FFWS-BR | 14 | 69 | 17 | 14 | 11 | `data/br.json` |
 | `latam` | FFWS-LATAM | 24 | 129 | 20 | 16 | 8 | `data/latam.json` |
 | `globals` | FFWS Global Finals | 24 | 120 | 27 | 20 | 5 | `data/globals.json` |
+| `ewc` | EWC 2026 | 24 | 120 | 0 | 15 | 4 | `data/ewc.json` |
 | `laff` | LAFF 2026 Split 2 | 24 | 127 | 25 | 22 | 26 | `data/laff.json` |
 | `legends` | FFWS Legends | 82 | 143 | 10 | 38 | 16 | `data/legends.json` |
 
@@ -18,6 +19,16 @@ Cada arquivo `data/<id>.json` contém `{ teams, players, coaches, analysts }`:
 - `teams`: `{ n, s, logo }` (`n` = nome completo, `s` = tag oficial, `logo` = caminho em `/img/logos/...` ou `/laff/logos/...`).
 - `players`: `{ n, team, role, r, fl?, photo?, igl?, iglAlt?, alt?, note? }` (`r` = OVR inteiro; `alt` = função improvisada, ex.: `BOMBER/RUSHER`; `igl: 1` ativa obrigatoriedade de IGL no tema).
 - `coaches` e `analysts`: `{ n, team, r, fl?, photo?, note? }`.
+
+## EWC 2026
+
+O catálogo usa os elencos e resultados da [Central Free Fire](https://centralfreefire.com.br/index.html#ewc-stats), com confirmação de vagas e fases pela [Liquipedia](https://liquipedia.net/freefire/Esports_World_Cup/2026). Jogadores identificados no catálogo de FFWS Global Finals reaproveitam país e função. As correções manuais de elenco têm prioridade sobre as fontes.
+
+O OVR individual combina percentis de abates (35%), dano (25%) e assistências (10%) por queda com o desempenho coletivo (30%). As taxas individuais usam 12 quedas na média do torneio como referência. O coletivo usa 60% da campanha anterior à final e 40% da final, com pontos por queda (55%), Booyahs por queda (20%) e posição média (25%) em cada recorte. A parcela da final vale zero para equipes eliminadas. O OVR da comissão vem integralmente do coletivo.
+
+Jogadores que disputaram a repescagem e ultrapassaram 19 quedas recebem um desconto de um ponto. Jogadores sem quedas disputadas recebem OVR 80. O tema usa retratos da galeria oficial, fotos do Global Finals e a silhueta do jogo, nessa ordem de prioridade.
+
+O preset Battle Royale usa dois grupos de 12, com seis quedas por grupo em cada um dos dois dias. As quatro melhores equipes de cada grupo avançam à final. Do 5º ao 10º lugar, as equipes jogam dez quedas na repescagem, que classifica as quatro melhores. Na final, atingir 90 pontos habilita a equipe a vencer com um Booyah em uma queda posterior.
 
 ## Pasta `data/overs/` — Base de cálculo e auditoria
 

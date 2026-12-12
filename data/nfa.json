@@ -1,0 +1,2295 @@
+{
+  "teams": [
+    {
+      "n": "B4stardos",
+      "s": "B4",
+      "logo": "/img/themes/nfa/teams/b4.webp"
+    },
+    {
+      "n": "PM Gaming",
+      "s": "PM",
+      "logo": "/img/themes/nfa/teams/pm.webp"
+    },
+    {
+      "n": "NOISE",
+      "s": "LOUD",
+      "logo": "/img/themes/nfa/teams/loud.webp"
+    },
+    {
+      "n": "Dollars",
+      "s": "EL",
+      "logo": "/img/themes/nfa/teams/dollars.webp"
+    },
+    {
+      "n": "FAZ O P",
+      "s": "paiN",
+      "logo": "/img/themes/nfa/teams/faz-o-p.webp",
+      "logoLight": "/img/themes/nfa/teams/faz-o-p-light.webp"
+    },
+    {
+      "n": "Dragões",
+      "s": "BD",
+      "logo": "/img/themes/nfa/teams/bd.webp"
+    },
+    {
+      "n": "Deuses",
+      "s": "DS",
+      "logo": "/img/themes/nfa/teams/ds.webp"
+    },
+    {
+      "n": "NSE Esports",
+      "s": "NSE",
+      "logo": "/img/themes/nfa/teams/nse.webp"
+    },
+    {
+      "n": "Crias",
+      "s": "RS",
+      "logo": "/img/themes/nfa/teams/rs.webp",
+      "logoLight": "/img/themes/nfa/teams/rs-light.webp"
+    },
+    {
+      "n": "Anarchy Sons",
+      "s": "AS",
+      "logo": "/img/themes/nfa/teams/as.webp"
+    },
+    {
+      "n": "Suicide Squad",
+      "s": "SS",
+      "logo": "/img/themes/nfa/teams/ss.webp"
+    },
+    {
+      "n": "Game Over",
+      "s": "GO",
+      "logo": "/img/themes/nfa/teams/go.webp"
+    },
+    {
+      "n": "Máfia BR",
+      "s": "MF",
+      "logo": "/img/themes/nfa/teams/mf.webp"
+    },
+    {
+      "n": "KaBuM!",
+      "s": "KBM",
+      "logo": "/img/themes/nfa/teams/kbm.webp"
+    },
+    {
+      "n": "4K Easy",
+      "s": "4KE",
+      "logo": "/img/themes/nfa/teams/4ke.webp"
+    },
+    {
+      "n": "INTZ",
+      "s": "INTZ",
+      "logo": "/img/logos/br/intz.webp"
+    },
+    {
+      "n": "STARS",
+      "s": "STR",
+      "logo": "/img/themes/nfa/teams/str.webp"
+    },
+    {
+      "n": "God E-Sports",
+      "s": "GOD",
+      "logo": "/img/themes/nfa/teams/god.webp"
+    },
+    {
+      "n": "AJF Esports",
+      "s": "AJF",
+      "logo": "/img/themes/nfa/teams/ajf.webp",
+      "logoLight": "/img/themes/nfa/teams/ajf-light.webp"
+    },
+    {
+      "n": "Flamengo MDL",
+      "s": "MDL",
+      "logo": "/img/themes/nfa/teams/mdl.webp"
+    },
+    {
+      "n": "Antisocial Team",
+      "s": "ANTI",
+      "logo": "/img/themes/nfa/teams/antisocial.webp"
+    },
+    {
+      "n": "Strong E-Sports",
+      "s": "STG",
+      "logo": "/img/themes/nfa/teams/stg.webp",
+      "logoLight": "/img/themes/nfa/teams/stg-light.webp"
+    },
+    {
+      "n": "Team Solid",
+      "s": "TS",
+      "logo": "/img/themes/ffcm/logos/solid.png",
+      "logoLight": "/img/themes/ffcm/logos/solid-light.png"
+    },
+    {
+      "n": "F99 Esports",
+      "s": "F99",
+      "logo": "/img/themes/nfa/teams/f99.webp"
+    },
+    {
+      "n": "Dothraki",
+      "s": "DTK",
+      "logo": "/img/themes/nfa/teams/dtk.webp"
+    },
+    {
+      "n": "Amazon Cripz",
+      "s": "ACZ",
+      "logo": "/img/themes/nfa/teams/acz.webp",
+      "logoLight": "/img/themes/nfa/teams/acz-light.webp"
+    },
+    {
+      "n": "São Paulo Esports",
+      "s": "SPFC",
+      "logo": "/img/themes/nfa/teams/spfc.webp"
+    },
+    {
+      "n": "Weed Revela",
+      "s": "WR",
+      "logo": "/img/themes/nfa/teams/wr.webp"
+    },
+    {
+      "n": "Alliance Esports",
+      "s": "ALL",
+      "logo": "/img/themes/nfa/teams/all.webp"
+    },
+    {
+      "n": "Anjos",
+      "s": "ANJ",
+      "logo": "/img/themes/nfa/teams/anj.webp"
+    },
+    {
+      "n": "Forsaken",
+      "s": "FSK",
+      "logo": "/img/themes/nfa/teams/fsk.webp"
+    },
+    {
+      "n": "Palestra e-Sports",
+      "s": "SEP",
+      "logo": "/img/themes/nfa/teams/sep.webp"
+    },
+    {
+      "n": "FURIA",
+      "s": "FUR",
+      "logo": "/img/themes/nfa/teams/fur.webp"
+    },
+    {
+      "n": "E1 Sports",
+      "s": "E1",
+      "logo": "/img/themes/nfa/teams/e1.webp"
+    },
+    {
+      "n": "Alien Gaming",
+      "s": "ALN",
+      "logo": "/img/themes/nfa/teams/aln.webp",
+      "logoLight": "/img/themes/nfa/teams/aln-light.webp"
+    },
+    {
+      "n": "RUSH Gaming",
+      "s": "RUSH",
+      "logo": "/img/themes/nfa/teams/rush.webp"
+    },
+    {
+      "n": "A Nova Stressed",
+      "s": "STD",
+      "logo": "/img/themes/nfa/teams/stressed.webp"
+    },
+    {
+      "n": "TerrorNET",
+      "s": "TN",
+      "logo": "/img/themes/nfa/teams/tn.webp"
+    },
+    {
+      "n": "Time Steluto",
+      "s": "STE"
+    },
+    {
+      "n": "Time Cerol",
+      "s": "CER"
+    },
+    {
+      "n": "Time Dantes",
+      "s": "TDAN"
+    },
+    {
+      "n": "Time Barbie",
+      "s": "BAR"
+    },
+    {
+      "n": "Time Black444",
+      "s": "B444"
+    },
+    {
+      "n": "Time Crusher",
+      "s": "CRU"
+    },
+    {
+      "n": "Time GS",
+      "s": "GS"
+    },
+    {
+      "n": "Time El Gato",
+      "s": "GATO"
+    },
+    {
+      "n": "Time Eltin",
+      "s": "ELT"
+    },
+    {
+      "n": "Time Weedzão",
+      "s": "WZ"
+    },
+    {
+      "n": "Time Racha",
+      "s": "RAC"
+    },
+    {
+      "n": "Time Guh",
+      "s": "GUH"
+    },
+    {
+      "n": "Team GB",
+      "s": "GB",
+      "logo": "/img/themes/nfa/teams/gb.webp"
+    },
+    {
+      "n": "Team GOD",
+      "s": "TGOD",
+      "logo": "/img/themes/nfa/teams/tgod.webp"
+    },
+    {
+      "n": "Team Galeroso",
+      "s": "GAL",
+      "logo": "/img/themes/nfa/teams/gal.webp"
+    },
+    {
+      "n": "Team GGEASY",
+      "s": "GGE",
+      "logo": "/img/themes/nfa/teams/gge.webp"
+    },
+    {
+      "n": "Team Price",
+      "s": "PRI",
+      "logo": "/img/themes/nfa/teams/pri.webp"
+    },
+    {
+      "n": "Team Coronel",
+      "s": "COR"
+    },
+    {
+      "n": "Team Buxexa",
+      "s": "BUX",
+      "logo": "/img/themes/nfa/teams/bux.webp"
+    },
+    {
+      "n": "Team Pfonn",
+      "s": "PFN",
+      "logo": "/img/themes/nfa/teams/pfn.webp"
+    },
+    {
+      "n": "Team Isa",
+      "s": "ISA",
+      "logo": "/img/themes/nfa/teams/isa.webp"
+    },
+    {
+      "n": "Team Aline",
+      "s": "ALI",
+      "logo": "/img/themes/nfa/teams/ali.webp"
+    }
+  ],
+  "players": [
+    {
+      "n": "Bak",
+      "team": "B4stardos",
+      "r": 99,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "F4K",
+      "team": "B4stardos",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Autoboot",
+      "team": "B4stardos",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Manel",
+      "team": "B4stardos",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "THHG",
+      "team": "B4stardos",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Rafis",
+      "team": "PM Gaming",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Geerty",
+      "team": "PM Gaming",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "StiqzL",
+      "team": "PM Gaming",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "YgorX",
+      "team": "PM Gaming",
+      "r": 90,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Jordan",
+      "team": "NOISE",
+      "r": 97,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Lzinn",
+      "team": "NOISE",
+      "r": 97,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Thurzin",
+      "team": "NOISE",
+      "r": 97,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Bradoock",
+      "team": "NOISE",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Lucca",
+      "team": "NOISE",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Mito",
+      "team": "Dollars",
+      "r": 99,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Ghost9",
+      "team": "Dollars",
+      "r": 98,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Complex",
+      "team": "Dollars",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "LeozinZK",
+      "team": "Dollars",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Luci",
+      "team": "FAZ O P",
+      "r": 99,
+      "fl": "brazil",
+      "role": "JOGADOR",
+      "photo": "/img/themes/nfa/portraits/faz-o-p/luci.webp"
+    },
+    {
+      "n": "Dantes",
+      "team": "FAZ O P",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Krawk",
+      "team": "FAZ O P",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Rekkon",
+      "team": "FAZ O P",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Guizinn",
+      "team": "FAZ O P",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Fubuki",
+      "team": "FAZ O P",
+      "r": 93,
+      "fl": "brazil",
+      "role": "JOGADOR",
+      "photo": "/img/themes/nfa/portraits/faz-o-p/fubuki.webp"
+    },
+    {
+      "n": "Splash",
+      "team": "Dragões",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "$craly",
+      "team": "Dragões",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Charada",
+      "team": "Dragões",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Leozex",
+      "team": "Dragões",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Irônico",
+      "team": "Dragões",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Brabo.PH",
+      "team": "Dragões",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Santos",
+      "team": "Deuses",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Finn",
+      "team": "Deuses",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Choq",
+      "team": "Deuses",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Rabelo",
+      "team": "Deuses",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "JOTAv",
+      "team": "NSE Esports",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Terror",
+      "team": "NSE Esports",
+      "r": 97,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Apela",
+      "team": "NSE Esports",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Flupy",
+      "team": "NSE Esports",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Higor",
+      "team": "NSE Esports",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Two9",
+      "team": "Crias",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "ManoMax",
+      "team": "Crias",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Yuri22",
+      "team": "Dollars",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR",
+      "photo": "/img/themes/nfa/portraits/dollars/yuri22.webp"
+    },
+    {
+      "n": "DaCRUZ",
+      "team": "Anarchy Sons",
+      "r": 96,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Dan_PD",
+      "team": "Anarchy Sons",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Lucas MB",
+      "team": "Anarchy Sons",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Kaiky",
+      "team": "Anarchy Sons",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Luciano",
+      "team": "Suicide Squad",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "TKSHY13",
+      "team": "Suicide Squad",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Guzao",
+      "team": "Suicide Squad",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Aquiles",
+      "team": "Suicide Squad",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "DG",
+      "team": "Suicide Squad",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "9VEX",
+      "team": "Suicide Squad",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Shottz",
+      "team": "Suicide Squad",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "JHx OP",
+      "team": "Suicide Squad",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Jubinha",
+      "team": "Game Over",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Will",
+      "team": "Game Over",
+      "r": 91,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Vege",
+      "team": "Game Over",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Yasuo",
+      "team": "Game Over",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Rael",
+      "team": "Game Over",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Zultra",
+      "team": "Máfia BR",
+      "r": 96,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Xaves",
+      "team": "Máfia BR",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "JapaBKR",
+      "team": "Máfia BR",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Tonhao",
+      "team": "Máfia BR",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "MulekeM4L",
+      "team": "Máfia BR",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Prozin",
+      "team": "KaBuM!",
+      "r": 85,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Nappon",
+      "team": "KaBuM!",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Ice",
+      "team": "KaBuM!",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Dust",
+      "team": "4K Easy",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "DR4X",
+      "team": "4K Easy",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "FLQP",
+      "team": "4K Easy",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "BreninX",
+      "team": "4K Easy",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Saldanha",
+      "team": "4K Easy",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Kroos",
+      "team": "INTZ",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Prince",
+      "team": "INTZ",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "L7",
+      "team": "INTZ",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Supreme",
+      "team": "INTZ",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Boss",
+      "team": "STARS",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Fixa",
+      "team": "STARS",
+      "r": 88,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Vilela",
+      "team": "STARS",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Minuzzi",
+      "team": "STARS",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Level Up",
+      "team": "God E-Sports",
+      "r": 87,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Pedro7",
+      "team": "God E-Sports",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Raphael",
+      "team": "God E-Sports",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "CaiioZR",
+      "team": "God E-Sports",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Pepão",
+      "team": "AJF Esports",
+      "r": 98,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "GiO",
+      "team": "AJF Esports",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Savitar",
+      "team": "AJF Esports",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Six9",
+      "team": "AJF Esports",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "BabuX",
+      "team": "AJF Esports",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Sacola",
+      "team": "Flamengo MDL",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Xauan",
+      "team": "Flamengo MDL",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Miguel",
+      "team": "Flamengo MDL",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Next",
+      "team": "Flamengo MDL",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Fenix7",
+      "team": "Antisocial Team",
+      "r": 93,
+      "fl": "brazil",
+      "role": "JOGADOR",
+      "photo": "/img/themes/nfa/portraits/team-antisocial/fenix7.webp"
+    },
+    {
+      "n": "MRC",
+      "team": "Antisocial Team",
+      "r": 92,
+      "fl": "brazil",
+      "role": "JOGADOR",
+      "photo": "/img/themes/nfa/portraits/team-antisocial/mrc.webp"
+    },
+    {
+      "n": "PDA7",
+      "team": "Antisocial Team",
+      "r": 88,
+      "fl": "brazil",
+      "role": "JOGADOR",
+      "photo": "/img/themes/nfa/portraits/team-antisocial/pda7.webp"
+    },
+    {
+      "n": "Muzi",
+      "team": "Antisocial Team",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR",
+      "photo": "/img/themes/nfa/portraits/team-antisocial/muzi.webp"
+    },
+    {
+      "n": "JNTREM",
+      "team": "Antisocial Team",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR",
+      "photo": "/img/themes/nfa/portraits/team-antisocial/jntrem.webp"
+    },
+    {
+      "n": "Kaduzera",
+      "team": "Strong E-Sports",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Endrick",
+      "team": "Strong E-Sports",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Santos11",
+      "team": "Strong E-Sports",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Pablo",
+      "team": "Strong E-Sports",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "SantosXX",
+      "team": "Team Solid",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "GBTREM",
+      "team": "Team Solid",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "MT",
+      "team": "Team Solid",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Guaxa7",
+      "team": "Team Solid",
+      "r": 91,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Trap",
+      "team": "Team Solid",
+      "r": 91,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Nickz7",
+      "team": "Team Solid",
+      "r": 90,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Tatu13",
+      "team": "Team Solid",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Mendes",
+      "team": "F99 Esports",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "ImJouh",
+      "team": "F99 Esports",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Raffa",
+      "team": "F99 Esports",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "vTN",
+      "team": "F99 Esports",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Venas",
+      "team": "F99 Esports",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Pelézin",
+      "team": "Dothraki",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Stronda",
+      "team": "Dothraki",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Imbad",
+      "team": "Dothraki",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Fallen5",
+      "team": "Dothraki",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Pitbull",
+      "team": "Dothraki",
+      "r": 93,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "RIKFFX",
+      "team": "Dothraki",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Tak",
+      "team": "Amazon Cripz",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "$hadow",
+      "team": "Amazon Cripz",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "KeviNN",
+      "team": "Amazon Cripz",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Marvzera",
+      "team": "Amazon Cripz",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Sanne7",
+      "team": "Amazon Cripz",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Mamuii",
+      "team": "Amazon Cripz",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "TeuzinJ",
+      "team": "Amazon Cripz",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Yato7",
+      "team": "São Paulo Esports",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "HoneyzL",
+      "team": "São Paulo Esports",
+      "r": 93,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Natany",
+      "team": "São Paulo Esports",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Goabe7",
+      "team": "São Paulo Esports",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Reei",
+      "team": "São Paulo Esports",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Nettin7",
+      "team": "Weed Revela",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "m4t",
+      "team": "Weed Revela",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "RaphaX",
+      "team": "Weed Revela",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Diekep",
+      "team": "Weed Revela",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Delrio",
+      "team": "Weed Revela",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "DDANTAS",
+      "team": "Alliance Esports",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Novimal",
+      "team": "Alliance Esports",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Kelven7",
+      "team": "Alliance Esports",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Veni7",
+      "team": "Alliance Esports",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "LX9",
+      "team": "Anjos",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "BOOTn",
+      "team": "Anjos",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "JoaozinX",
+      "team": "Anjos",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "K7",
+      "team": "Anjos",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Macrin",
+      "team": "Forsaken",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Rbtrem",
+      "team": "Forsaken",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Matos",
+      "team": "Forsaken",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "DN",
+      "team": "Forsaken",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Filipin",
+      "team": "Palestra e-Sports",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Coyot",
+      "team": "Palestra e-Sports",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Morazz",
+      "team": "Palestra e-Sports",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Anjox",
+      "team": "Palestra e-Sports",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "MariaKJ",
+      "team": "FURIA",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Medusa",
+      "team": "FURIA",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "MGL",
+      "team": "FURIA",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Raissa",
+      "team": "FURIA",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Wolfmal",
+      "team": "E1 Sports",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Dolynn",
+      "team": "E1 Sports",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Speed",
+      "team": "E1 Sports",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "ToddyN9",
+      "team": "E1 Sports",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "$ilva",
+      "team": "Alien Gaming",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Mini7",
+      "team": "Alien Gaming",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Bag",
+      "team": "Alien Gaming",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "MacroX",
+      "team": "RUSH Gaming",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "vn9.rlq",
+      "team": "RUSH Gaming",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "TETX9",
+      "team": "RUSH Gaming",
+      "r": 77,
+      "fl": "brazil",
+      "role": "JOGADOR",
+      "photo": "/img/themes/nfa/portraits/rush/tetx.webp"
+    },
+    {
+      "n": "LuckyX",
+      "team": "RUSH Gaming",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Shawm",
+      "team": "A Nova Stressed",
+      "r": 82,
+      "fl": "peru",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "LDZIN",
+      "team": "A Nova Stressed",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Thur",
+      "team": "A Nova Stressed",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Sniper",
+      "team": "A Nova Stressed",
+      "r": 92,
+      "fl": "brazil",
+      "role": "JOGADOR",
+      "photo": "/img/themes/nfa/portraits/a-nova-stressed/sniper.webp"
+    },
+    {
+      "n": "Sagaz",
+      "team": "TerrorNET",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "PKZNFFX",
+      "team": "TerrorNET",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Marechal",
+      "team": "TerrorNET",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Marquin7",
+      "team": "TerrorNET",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Denzel7",
+      "team": "TerrorNET",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Steluto",
+      "team": "Time Steluto",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "BOI77",
+      "team": "Time Steluto",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Moreno",
+      "team": "Time Steluto",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Cerol",
+      "team": "Time Cerol",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Rick!10F",
+      "team": "Time Cerol",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "AlisonXD",
+      "team": "Time Cerol",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Juruba",
+      "team": "Time Cerol",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Mathz",
+      "team": "Time Cerol",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Since",
+      "team": "Time Dantes",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Setinha77",
+      "team": "Time Dantes",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Ronald7",
+      "team": "Time Dantes",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Barbie",
+      "team": "Time Barbie",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Vinni",
+      "team": "Time Barbie",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Dabala",
+      "team": "Time Barbie",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "PH9",
+      "team": "Time Barbie",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Russin",
+      "team": "Time Barbie",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Caio",
+      "team": "Time Barbie",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Ale Maze",
+      "team": "Time Barbie",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Black444",
+      "team": "Time Black444",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Rusty",
+      "team": "Time Black444",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Kaio",
+      "team": "Time Black444",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Reni",
+      "team": "Time Black444",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Crusher",
+      "team": "Time Crusher",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Bagno7",
+      "team": "Time Crusher",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "MEC7",
+      "team": "Time Crusher",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "SheikZX",
+      "team": "Time Crusher",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "GS",
+      "team": "Time GS",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Ledzex",
+      "team": "Time GS",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Japexis8",
+      "team": "Time GS",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Hadzir",
+      "team": "Time GS",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "NotznXL",
+      "team": "Time GS",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "El Gato",
+      "team": "Time El Gato",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "TremB4la",
+      "team": "Time El Gato",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Gizao",
+      "team": "Time El Gato",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Eltin777",
+      "team": "Time Eltin",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "DilanB22",
+      "team": "Time Eltin",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Str0ng",
+      "team": "Time Eltin",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Weedzão",
+      "team": "Time Weedzão",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Shazan",
+      "team": "Time Weedzão",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Nervozo",
+      "team": "Time Weedzão",
+      "r": 95,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Fannop",
+      "team": "Time Weedzão",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "VHZIN",
+      "team": "Time Weedzão",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "FE4R",
+      "team": "Time Weedzão",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Racha",
+      "team": "Time Racha",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Frusty",
+      "team": "Time Racha",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Spider5",
+      "team": "Time Racha",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Fay",
+      "team": "Time Racha",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Denisf",
+      "team": "Time Racha",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Guh99",
+      "team": "Time Guh",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Akzin",
+      "team": "Time Guh",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Guido",
+      "team": "Time Guh",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "GB12",
+      "team": "Team GB",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Karllus",
+      "team": "Team GB",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "NzAO",
+      "team": "Team GB",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Vanquilha",
+      "team": "Team GB",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "God Wins",
+      "team": "Team GOD",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Astorga",
+      "team": "Team GOD",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Frazão 555",
+      "team": "Team GOD",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Coreaa",
+      "team": "Team GOD",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Galeroso",
+      "team": "Team Galeroso",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "GGEasy",
+      "team": "Team GGEASY",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Fury333",
+      "team": "Team GGEASY",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Elofast",
+      "team": "Team GGEASY",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Scarllet",
+      "team": "Team GGEASY",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Price",
+      "team": "Team Price",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Cabelin",
+      "team": "Team Price",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "PuLiSiC",
+      "team": "Team Price",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "CaioZiM",
+      "team": "Team Price",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Coronel",
+      "team": "Team Coronel",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Nathzinha",
+      "team": "Team Coronel",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Trem",
+      "team": "Team Coronel",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Dizkil",
+      "team": "Team Coronel",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Buxexa",
+      "team": "Team Buxexa",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Kinome",
+      "team": "Team Buxexa",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "VZ Martins",
+      "team": "Team Buxexa",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Pfonn",
+      "team": "Team Pfonn",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Rafah",
+      "team": "Team Pfonn",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Chrys",
+      "team": "Team Pfonn",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "IsaFFonti",
+      "team": "Team Isa",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Dedeof",
+      "team": "Team Isa",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Bellaxi$",
+      "team": "Team Isa",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Negret",
+      "team": "Team Isa",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Marulho",
+      "team": "Team Aline",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Uma Noob",
+      "team": "Team Aline",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Mirela",
+      "team": "Team Aline",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    },
+    {
+      "n": "Tami",
+      "team": "Team Aline",
+      "r": 82,
+      "fl": "brazil",
+      "role": "JOGADOR"
+    }
+  ],
+  "coaches": [
+    {
+      "n": "Frois",
+      "team": "NOISE",
+      "r": 80,
+      "fl": "brazil"
+    },
+    {
+      "n": "LIPÃO",
+      "team": "Dollars",
+      "r": 94,
+      "fl": "brazil"
+    },
+    {
+      "n": "Metebala",
+      "team": "FAZ O P",
+      "r": 92,
+      "fl": "brazil",
+      "photo": "/img/themes/nfa/portraits/faz-o-p/metebala.webp"
+    },
+    {
+      "n": "Visk",
+      "team": "Deuses",
+      "r": 80,
+      "fl": "brazil"
+    },
+    {
+      "n": "Avenger",
+      "team": "Crias",
+      "r": 80,
+      "fl": "brazil"
+    },
+    {
+      "n": "Knight",
+      "team": "Flamengo MDL",
+      "r": 80,
+      "fl": "brazil"
+    },
+    {
+      "n": "Abreuzin",
+      "team": "Flamengo MDL",
+      "r": 80,
+      "fl": "brazil"
+    },
+    {
+      "n": "Santiago",
+      "team": "Antisocial Team",
+      "r": 88,
+      "fl": "brazil",
+      "photo": "/img/themes/nfa/portraits/team-antisocial/santiago.webp"
+    },
+    {
+      "n": "Joker",
+      "team": "Team Solid",
+      "r": 80,
+      "fl": "brazil"
+    },
+    {
+      "n": "Jão",
+      "team": "F99 Esports",
+      "r": 80,
+      "fl": "brazil"
+    },
+    {
+      "n": "Allan",
+      "team": "São Paulo Esports",
+      "r": 80,
+      "fl": "brazil"
+    },
+    {
+      "n": "SobralXP",
+      "team": "Weed Revela",
+      "r": 80,
+      "fl": "brazil"
+    },
+    {
+      "n": "Nite7",
+      "team": "Alien Gaming",
+      "r": 80,
+      "fl": "brazil"
+    },
+    {
+      "n": "Celo",
+      "team": "RUSH Gaming",
+      "r": 80,
+      "fl": "brazil"
+    },
+    {
+      "n": "Klegi",
+      "team": "A Nova Stressed",
+      "r": 80,
+      "fl": "brazil"
+    },
+    {
+      "n": "4M",
+      "team": "TerrorNET",
+      "r": 80,
+      "fl": "brazil"
+    }
+  ],
+  "analysts": [
+    {
+      "n": "Nicolas7",
+      "team": "Dollars",
+      "r": 80,
+      "fl": "brazil"
+    },
+    {
+      "n": "Pereira",
+      "team": "FAZ O P",
+      "r": 80,
+      "fl": "brazil"
+    },
+    {
+      "n": "Borges",
+      "team": "Crias",
+      "r": 80,
+      "fl": "brazil"
+    },
+    {
+      "n": "Ninja7",
+      "team": "Antisocial Team",
+      "r": 88,
+      "fl": "brazil"
+    },
+    {
+      "n": "Jaya",
+      "team": "Team Solid",
+      "r": 80,
+      "fl": "brazil"
+    },
+    {
+      "n": "C9",
+      "team": "RUSH Gaming",
+      "r": 80,
+      "fl": "brazil"
+    },
+    {
+      "n": "Rak",
+      "team": "TerrorNET",
+      "r": 80,
+      "fl": "brazil"
+    }
+  ]
+}

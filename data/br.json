@@ -77,7 +77,7 @@
     {
       "n": "NEYWP",
       "team": "CIVIS",
-      "r": 72,
+      "r": 74,
       "fl": "brazil",
       "role": "SNIPER",
       "alt": "BOMBER/RUSHER"
@@ -85,28 +85,28 @@
     {
       "n": "HENRY10",
       "team": "CIVIS",
-      "r": 68,
+      "r": 70,
       "fl": "brazil",
       "role": "RUSHER"
     },
     {
       "n": "SOARESXJ",
       "team": "CIVIS",
-      "r": 66,
+      "r": 68,
       "fl": "brazil",
       "role": "RUSHER"
     },
     {
       "n": "HUGO7",
       "team": "CIVIS",
-      "r": 66,
+      "r": 68,
       "fl": "brazil",
       "role": "RUSHER"
     },
     {
       "n": "DESTROI7",
       "team": "CIVIS",
-      "r": 66,
+      "r": 68,
       "fl": "brazil",
       "role": "BOMBER",
       "igl": 1
@@ -114,21 +114,21 @@
     {
       "n": "IGOR7",
       "team": "INFLUENCE RAGE",
-      "r": 90,
+      "r": 92,
       "fl": "brazil",
       "role": "SNIPER"
     },
     {
       "n": "NEPOIGN",
       "team": "INFLUENCE RAGE",
-      "r": 88,
+      "r": 90,
       "fl": "brazil",
       "role": "RUSHER"
     },
     {
       "n": "LYON",
       "team": "INFLUENCE RAGE",
-      "r": 90,
+      "r": 92,
       "fl": "brazil",
       "role": "RUSHER",
       "igl": 1,
@@ -137,14 +137,14 @@
     {
       "n": "SASKITO!",
       "team": "INFLUENCE RAGE",
-      "r": 80,
+      "r": 82,
       "fl": "brazil",
       "role": "RUSHER"
     },
     {
       "n": "LIPPE!",
       "team": "INFLUENCE RAGE",
-      "r": 81,
+      "r": 83,
       "fl": "brazil",
       "role": "BOMBER",
       "igl": 1
@@ -152,28 +152,28 @@
     {
       "n": "JOÃO7",
       "team": "INTZ",
-      "r": 87,
+      "r": 89,
       "fl": "brazil",
       "role": "RUSHER"
     },
     {
       "n": "KAUÃXP",
       "team": "INTZ",
-      "r": 89,
+      "r": 91,
       "fl": "brazil",
       "role": "RUSHER"
     },
     {
       "n": "HONEYZL",
       "team": "INTZ",
-      "r": 91,
+      "r": 93,
       "fl": "brazil",
       "role": "SNIPER"
     },
     {
       "n": "GUS",
       "team": "INTZ",
-      "r": 88,
+      "r": 90,
       "fl": "brazil",
       "role": "BOMBER",
       "igl": 1
@@ -181,21 +181,21 @@
     {
       "n": "DRAXX7",
       "team": "LOOPS",
-      "r": 75,
+      "r": 77,
       "fl": "brazil",
       "role": "RUSHER"
     },
     {
       "n": "VITIN9",
       "team": "LOOPS",
-      "r": 70,
+      "r": 72,
       "fl": "brazil",
       "role": "RUSHER"
     },
     {
       "n": "IGUINMVP",
       "team": "LOOPS",
-      "r": 68,
+      "r": 70,
       "fl": "brazil",
       "role": "RUSHER",
       "igl": 1
@@ -203,21 +203,21 @@
     {
       "n": "LUAN7",
       "team": "LOOPS",
-      "r": 73,
+      "r": 75,
       "fl": "brazil",
       "role": "RUSHER"
     },
     {
       "n": "PÃO7",
       "team": "LOOPS",
-      "r": 80,
+      "r": 82,
       "fl": "brazil",
       "role": "SNIPER"
     },
     {
       "n": "STARK10",
       "team": "LOOPS",
-      "r": 72,
+      "r": 74,
       "fl": "brazil",
       "role": "BOMBER",
       "igl": 1
@@ -225,7 +225,7 @@
     {
       "n": "BUTZIN",
       "team": "FLUXO W7M",
-      "r": 92,
+      "r": 94,
       "fl": "brazil",
       "role": "RUSHER",
       "note": "🏆 Campeões do FFWS Globals 2026 e FFWS Brazil 2026"
@@ -233,7 +233,7 @@
     {
       "n": "MT7",
       "team": "FLUXO W7M",
-      "r": 95,
+      "r": 97,
       "fl": "brazil",
       "role": "SNIPER",
       "note": "🏆 Campeões do FFWS Globals 2026 e FFWS Brazil 2026"
@@ -241,7 +241,7 @@
     {
       "n": "GIUH",
       "team": "FLUXO W7M",
-      "r": 93,
+      "r": 95,
       "fl": "brazil",
       "role": "RUSHER",
       "note": "🏆 Campeões do FFWS Globals 2026 e FFWS Brazil 2026"
@@ -249,7 +249,7 @@
     {
       "n": "PROXX7",
       "team": "FLUXO W7M",
-      "r": 83,
+      "r": 85,
       "fl": "brazil",
       "role": "RUSHER",
       "note": "🏆 Campeões do FFWS Globals 2026 e FFWS Brazil 2026"
@@ -257,7 +257,7 @@
     {
       "n": "BOPS",
       "team": "FLUXO W7M",
-      "r": 93,
+      "r": 95,
       "fl": "brazil",
       "role": "BOMBER",
       "igl": 1,
@@ -266,7 +266,7 @@
     {
       "n": "PETER",
       "team": "AFROGAMES",
-      "r": 75,
+      "r": 77,
       "fl": "brazil",
       "role": "RUSHER",
       "igl": 1
@@ -274,70 +274,70 @@
     {
       "n": "DNSETZZ",
       "team": "AFROGAMES",
-      "r": 78,
+      "r": 80,
       "fl": "brazil",
       "role": "RUSHER"
     },
     {
       "n": "NIELFFX",
       "team": "AFROGAMES",
-      "r": 68,
+      "r": 70,
       "fl": "brazil",
       "role": "BOMBER"
     },
     {
       "n": "BRABOXX7",
       "team": "AFROGAMES",
-      "r": 71,
+      "r": 73,
       "fl": "brazil",
       "role": "RUSHER"
     },
     {
       "n": "SANT10$",
       "team": "AFROGAMES",
-      "r": 72,
+      "r": 74,
       "fl": "brazil",
       "role": "RUSHER"
     },
     {
       "n": "GBZINN7$",
       "team": "AFROGAMES",
-      "r": 78,
+      "r": 80,
       "fl": "brazil",
       "role": "SNIPER"
     },
     {
       "n": "LC777!",
       "team": "ALPHA7",
-      "r": 83,
+      "r": 85,
       "fl": "brazil",
       "role": "SNIPER"
     },
     {
       "n": "JNMVP7",
       "team": "ALPHA7",
-      "r": 88,
+      "r": 90,
       "fl": "brazil",
       "role": "RUSHER"
     },
     {
       "n": "BRISA7",
       "team": "ALPHA7",
-      "r": 79,
+      "r": 81,
       "fl": "brazil",
       "role": "RUSHER"
     },
     {
       "n": "MITOMVP",
       "team": "ALPHA7",
-      "r": 87,
+      "r": 89,
       "fl": "brazil",
       "role": "RUSHER"
     },
     {
       "n": "SAM7",
       "team": "ALPHA7",
-      "r": 85,
+      "r": 87,
       "fl": "brazil",
       "role": "BOMBER",
       "igl": 1
@@ -345,14 +345,14 @@
     {
       "n": "ÂNGELO7",
       "team": "CPT VOX",
-      "r": 75,
+      "r": 77,
       "fl": "brazil",
       "role": "BOMBER"
     },
     {
       "n": "GBTREM22",
       "team": "CPT VOX",
-      "r": 75,
+      "r": 77,
       "fl": "brazil",
       "role": "SNIPER",
       "igl": 1
@@ -360,14 +360,14 @@
     {
       "n": "BAD9",
       "team": "CPT VOX",
-      "r": 74,
+      "r": 76,
       "fl": "brazil",
       "role": "RUSHER"
     },
     {
       "n": "TREVOR9",
       "team": "CPT VOX",
-      "r": 82,
+      "r": 84,
       "fl": "brazil",
       "role": "RUSHER",
       "igl": 1,
@@ -376,7 +376,7 @@
     {
       "n": "GENERAL!",
       "team": "LOS",
-      "r": 88,
+      "r": 90,
       "fl": "brazil",
       "role": "RUSHER",
       "igl": 1
@@ -384,42 +384,42 @@
     {
       "n": "YAGO",
       "team": "LOS",
-      "r": 95,
+      "r": 97,
       "fl": "brazil",
       "role": "SNIPER"
     },
     {
       "n": "RAONE7",
       "team": "LOS",
-      "r": 93,
+      "r": 95,
       "fl": "brazil",
       "role": "BOMBER"
     },
     {
       "n": "MTSEXY.",
       "team": "LOS",
-      "r": 82,
+      "r": 84,
       "fl": "brazil",
       "role": "RUSHER"
     },
     {
       "n": "RIGBY245",
       "team": "LOS",
-      "r": 95,
+      "r": 97,
       "fl": "brazil",
       "role": "RUSHER"
     },
     {
       "n": "GUAXA",
       "team": "LOUD SNICKERS",
-      "r": 92,
+      "r": 94,
       "fl": "brazil",
       "role": "SNIPER"
     },
     {
       "n": "TRAP",
       "team": "LOUD SNICKERS",
-      "r": 96,
+      "r": 98,
       "fl": "brazil",
       "role": "BOMBER",
       "igl": 1
@@ -427,35 +427,35 @@
     {
       "n": "BZP",
       "team": "LOUD SNICKERS",
-      "r": 93,
+      "r": 95,
       "fl": "brazil",
       "role": "RUSHER"
     },
     {
       "n": "HAK",
       "team": "LOUD SNICKERS",
-      "r": 85,
+      "r": 87,
       "fl": "brazil",
       "role": "RUSHER"
     },
     {
       "n": "NICKZ",
       "team": "LOUD SNICKERS",
-      "r": 92,
+      "r": 94,
       "fl": "brazil",
       "role": "RUSHER"
     },
     {
       "n": "ERICK11",
       "team": "RISE GAMING",
-      "r": 83,
+      "r": 85,
       "fl": "brazil",
       "role": "RUSHER"
     },
     {
       "n": "NANDOX",
       "team": "RISE GAMING",
-      "r": 76,
+      "r": 78,
       "fl": "brazil",
       "role": "BOMBER",
       "igl": 1
@@ -463,49 +463,49 @@
     {
       "n": "KAKAZK",
       "team": "RISE GAMING",
-      "r": 88,
+      "r": 90,
       "fl": "brazil",
       "role": "SNIPER"
     },
     {
       "n": "MALA",
       "team": "RISE GAMING",
-      "r": 81,
+      "r": 83,
       "fl": "brazil",
       "role": "RUSHER"
     },
     {
       "n": "PROZIN",
       "team": "RUSH GAMING",
-      "r": 83,
+      "r": 85,
       "fl": "brazil",
       "role": "BOMBER"
     },
     {
       "n": "GUIMERLQ",
       "team": "RUSH GAMING",
-      "r": 89,
+      "r": 91,
       "fl": "brazil",
       "role": "RUSHER"
     },
     {
       "n": "ERICKING",
       "team": "RUSH GAMING",
-      "r": 85,
+      "r": 87,
       "fl": "brazil",
       "role": "SNIPER"
     },
     {
       "n": "MITINX",
       "team": "RUSH GAMING",
-      "r": 84,
+      "r": 86,
       "fl": "brazil",
       "role": "RUSHER"
     },
     {
       "n": "BLACK02",
       "team": "RUSH GAMING",
-      "r": 87,
+      "r": 89,
       "fl": "brazil",
       "role": "RUSHER",
       "igl": 1
@@ -513,14 +513,14 @@
     {
       "n": "NIKEBOY",
       "team": "SX TET",
-      "r": 83,
+      "r": 85,
       "fl": "brazil",
       "role": "SNIPER"
     },
     {
       "n": "ISACKSR",
       "team": "SX TET",
-      "r": 72,
+      "r": 74,
       "fl": "brazil",
       "role": "BOMBER",
       "igl": 1
@@ -528,28 +528,28 @@
     {
       "n": "FURIAZZ7",
       "team": "SX TET",
-      "r": 74,
+      "r": 76,
       "fl": "brazil",
       "role": "RUSHER"
     },
     {
       "n": "YATO7",
       "team": "SX TET",
-      "r": 75,
+      "r": 77,
       "fl": "brazil",
       "role": "RUSHER"
     },
     {
       "n": "REDXZZZ",
       "team": "SX TET",
-      "r": 73,
+      "r": 75,
       "fl": "brazil",
       "role": "RUSHER"
     },
     {
       "n": "WLIU",
       "team": "SX TET",
-      "r": 73,
+      "r": 75,
       "fl": "brazil",
       "role": "BOMBER",
       "igl": 1,
@@ -558,21 +558,21 @@
     {
       "n": "VITINXP",
       "team": "TEAM SOLID",
-      "r": 85,
+      "r": 87,
       "fl": "brazil",
       "role": "BOMBER"
     },
     {
       "n": "BYTE333",
       "team": "TEAM SOLID",
-      "r": 82,
+      "r": 84,
       "fl": "brazil",
       "role": "RUSHER"
     },
     {
       "n": "PITBULL",
       "team": "TEAM SOLID",
-      "r": 91,
+      "r": 93,
       "fl": "brazil",
       "role": "RUSHER",
       "igl": 1
@@ -580,7 +580,7 @@
     {
       "n": "MOTOVEA",
       "team": "TEAM SOLID",
-      "r": 89,
+      "r": 91,
       "fl": "brazil",
       "role": "SNIPER"
     }
@@ -589,86 +589,86 @@
     {
       "n": "KYM",
       "team": "CIVIS",
-      "r": 66,
+      "r": 68,
       "fl": "brazil"
     },
     {
       "n": "WF9",
       "team": "INFLUENCE RAGE",
-      "r": 87,
+      "r": 89,
       "fl": "brazil"
     },
     {
       "n": "CAPGUI",
       "team": "INTZ",
-      "r": 82,
+      "r": 84,
       "fl": "brazil"
     },
     {
       "n": "LUUKING",
       "team": "FLUXO W7M",
-      "r": 96,
+      "r": 98,
       "fl": "brazil",
       "note": "🏆 Campeões do FFWS Globals 2026 e FFWS Brazil 2026"
     },
     {
       "n": "JOKER",
       "team": "LOUD SNICKERS",
-      "r": 97,
+      "r": 99,
       "fl": "brazil"
     },
     {
       "n": "LIPÃO",
       "team": "LOS",
-      "r": 92,
+      "r": 94,
       "fl": "brazil"
     },
     {
       "n": "ABREU",
       "team": "RISE GAMING",
-      "r": 80,
+      "r": 82,
       "fl": "brazil"
     },
     {
       "n": "BRYANK1NG",
       "team": "CPT VOX",
-      "r": 78,
+      "r": 80,
       "fl": "brazil"
     },
     {
       "n": "AZAY",
       "team": "AFROGAMES",
-      "r": 71,
+      "r": 73,
       "fl": "brazil"
     },
     {
       "n": "PUTSGRILO",
       "team": "TEAM SOLID",
-      "r": 89,
+      "r": 91,
       "fl": "brazil"
     },
     {
       "n": "QUEIROZ",
       "team": "ALPHA7",
-      "r": 81,
+      "r": 83,
       "fl": "brazil"
     },
     {
       "n": "JOÃO PEDRO",
       "team": "SX TET",
-      "r": 75,
+      "r": 77,
       "fl": "brazil"
     },
     {
       "n": "RIBAS",
       "team": "RUSH GAMING",
-      "r": 84,
+      "r": 86,
       "fl": "brazil"
     },
     {
       "n": "NINJA",
       "team": "LOOPS",
-      "r": 68,
+      "r": 70,
       "fl": "brazil"
     }
   ],
@@ -676,68 +676,68 @@
     {
       "n": "PEDRO",
       "team": "INFLUENCE RAGE",
-      "r": 87,
+      "r": 89,
       "fl": "brazil"
     },
     {
       "n": "PEREIRA",
       "team": "INTZ",
-      "r": 82,
+      "r": 84,
       "fl": "brazil"
     },
     {
       "n": "RENAN",
       "team": "FLUXO W7M",
-      "r": 96,
+      "r": 98,
       "fl": "brazil",
       "note": "🏆 Campeões do FFWS Globals 2026 e FFWS Brazil 2026"
     },
     {
       "n": "JHAN",
       "team": "LOUD SNICKERS",
-      "r": 97,
+      "r": 99,
       "fl": "brazil"
     },
     {
       "n": "JAYA",
       "team": "LOS",
-      "r": 92,
+      "r": 94,
       "fl": "brazil"
     },
     {
       "n": "KING9",
       "team": "RISE GAMING",
-      "r": 80,
+      "r": 82,
       "fl": "brazil"
     },
     {
       "n": "NINJA7",
       "team": "AFROGAMES",
-      "r": 71,
+      "r": 73,
       "fl": "brazil"
     },
     {
       "n": "CORREIA",
       "team": "TEAM SOLID",
-      "r": 89,
+      "r": 91,
       "fl": "brazil"
     },
     {
       "n": "FRANK7",
       "team": "ALPHA7",
-      "r": 81,
+      "r": 83,
       "fl": "brazil"
     },
     {
       "n": "SANTOS",
       "team": "SX TET",
-      "r": 75,
+      "r": 77,
       "fl": "brazil"
     },
     {
       "n": "C9",
       "team": "RUSH GAMING",
-      "r": 84,
+      "r": 86,
       "fl": "brazil"
     }
   ]
