@@ -194,7 +194,8 @@
       "r": 76,
       "fl": "vietnam",
       "photo": "/img/themes/ewc/portraits/ts/hoangm.webp",
-      "role": "BOMBER"
+      "role": "BOMBER",
+      "igl": 1
     },
     {
       "n": "Shiryu",
