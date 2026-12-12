@@ -67,6 +67,13 @@ table{width:100%;border-collapse:collapse}td,th{padding:6px 8px;text-align:left;
 .home-card,.rooms-card,.roster-card,.trade-card,.vote-card{padding:clamp(15px,2.6vw,26px);min-width:0}
 .home-card h2,.rooms-card h2,.vote-card h2,.trade-card h2{margin:0 0 8px}.home-card p,.vote-card p{margin:6px 0 16px}
 .home-open-create{width:100%;min-height:50px;font-size:17px;margin-top:4px}
+.home-sub{margin:0 0 12px;color:var(--mut);font-size:14px}
+.home-champ-info{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:6px;max-height:min(52vh,460px);overflow:auto;overscroll-behavior:contain}
+.home-champ-info .hci{display:flex;align-items:center;gap:10px;background:var(--b2);border-radius:8px;padding:7px 10px;border-left:3px solid var(--y)}
+.home-champ-info .hci-txt{display:flex;flex-direction:column;min-width:0}
+.home-champ-info .hci-txt b{font-size:14px}
+.home-champ-info .hci-txt small{font-size:11px;color:var(--mut)}
+.home-champ-info .home-region{margin-left:auto;flex:none}
 .champ-dialog{border:none;border-radius:14px;padding:0;width:min(780px,94vw);max-height:88vh;background:var(--k2);color:var(--w);border-left:4px solid var(--y);overflow:auto}
 .champ-dialog::backdrop{background:rgba(0,0,0,.6)}
 .champ-dialog .champ-close{position:sticky;top:0;display:flex;justify-content:flex-end;margin:0;padding:8px 8px 0;background:var(--k2);z-index:3}
@@ -382,6 +389,17 @@ html[data-theme=nfa],.home-grid:has([data-quick-theme=nfa][aria-pressed=true]){-
 html[data-theme=nfa],[data-quick-theme=nfa],[data-champ=nfa],.mural-cover:has(.mural-wall[data-theme=nfa]){--game-font:"Barlow Condensed",system-ui,sans-serif}
 :is([data-quick-theme=nfa],[data-champ=nfa]){font-family:var(--game-font);min-height:78px}
 html[data-theme=nfa] body,html[data-theme=nfa] body.ft-home{background-image:url(/img/themes/nfa/bg.webp)!important;background-position:center 42%}
+html[data-theme=sea] body,html[data-theme=sea] body.ft-home{background-image:url(/img/themes/sea/bg.webp)!important;background-position:center top}
+html[data-theme=ffmic] body,html[data-theme=ffmic] body.ft-home{background-image:url(/img/themes/ffmic/bg.png)!important;background-position:center bottom}
+html[data-theme=ffmai] body,html[data-theme=ffmai] body.ft-home{background-image:url(/img/themes/ffmai/bg.webp)!important;background-position:center}
+html[data-theme=sea],.home-grid:has([data-quick-theme=sea][aria-pressed=true]){--y:#2b8ef0;--yt:#79b8f7;--accent2:#38bdf8}
+html[data-mode=light][data-theme=sea],html[data-mode=light] .home-grid:has([data-quick-theme=sea][aria-pressed=true]){--yt:#1e40af}
+html[data-theme=ffmic],.home-grid:has([data-quick-theme=ffmic][aria-pressed=true]){--y:#d89451;--yt:#f0b96a;--accent2:#c57e2f}
+html[data-mode=light][data-theme=ffmic],html[data-mode=light] .home-grid:has([data-quick-theme=ffmic][aria-pressed=true]){--yt:#8a5a1e}
+html[data-theme=ffmai],.home-grid:has([data-quick-theme=ffmai][aria-pressed=true]){--y:#e17f36;--yt:#f2a062;--accent2:#d9702a}
+html[data-mode=light][data-theme=ffmai],html[data-mode=light] .home-grid:has([data-quick-theme=ffmai][aria-pressed=true]){--yt:#a8521a}
+html[data-theme=copa],.home-grid:has([data-quick-theme=copa][aria-pressed=true]){--y:#d5537e;--yt:#f093b4;--accent2:#c74f79}
+html[data-mode=light][data-theme=copa],html[data-mode=light] .home-grid:has([data-quick-theme=copa][aria-pressed=true]){--yt:#a62a56}
 html[data-theme=nfa]:not([data-mode=light]) body:not(:has(.mural-cover:not([hidden])))::before{background:#130e14a0}
 html[data-theme=nfa][data-mode=light]{--yt:#ac1720}
 html[data-theme=nfa][data-mode=light] body::before{background:#fff6f2d0}
@@ -2805,7 +2823,9 @@ function homeRegion(key){
 }
 function home(){
 const q=new URLSearchParams(location.search).get("sala")?.toUpperCase().match(/^[A-Z]{4}$/)?.[0]||"";
-$("#v").innerHTML=`<div class="home-grid"><section class="panel home-card" id="jogar" aria-labelledby="homeCreateTitle"><h2 id="homeCreateTitle">${tr("create")}</h2><button type="button" class="go home-open-create" id="openCreate">${tr("create")}</button><dialog id="champDialog" class="champ-dialog"><form method="dialog" class="champ-close"><button aria-label="Fechar" data-ui-aria-label="Fechar">✕</button></form><h3 class="champ-dialog-h">${tr("create")}</h3><div class="home-form">
+const HOME_CHAMP_INFO=[["br","FFWS-BR","br",14,"2 splits"],["ffcm","FFCM-BR","br",0,"Clash Squad 4v4"],["laff","LAFF","br",24,"Split 2"],["ffmic","FFMIC Fall","india",18,""],["latam","FFWS LATAM","latam",24,""],["sea","FFWS SEA Fall","sea",18,""],["ffmai","FFMAI Fall","asia",18,""],["copa","COPA FF 2026","br",24,ui("Pré Temporada")],["globals","FFWS Global","world",24,ui("Mundial")],["ewc","EWC 2026","world",24,ui("Mundial")],["nfa","NFA Legends","br",0,"Legends"],["legends","FFWS Legends","world",0,"Legends"]];
+const champInfo=HOME_CHAMP_INFO.map(([t,name,region,n,extra])=>`<li class="hci"><span class="hci-txt"><b>${name}</b><small>${[n?ui("{0} equipes",n):"",extra].filter(Boolean).join(" · ")}</small></span>${homeRegion(region)}</li>`).join("");
+$("#v").innerHTML=`<div class="home-grid"><section class="panel home-card" id="jogar" aria-labelledby="homeCreateTitle"><h2 id="homeCreateTitle">${tr("create")}</h2><p class="home-sub">${ui("Monte seu elenco e dispute um leilão ao vivo com amigos. Campeonatos disponíveis:")}</p><ul class="home-champ-info">${champInfo}</ul><button type="button" class="go home-open-create" id="openCreate">${tr("create")}</button><dialog id="champDialog" class="champ-dialog"><form method="dialog" class="champ-close"><button aria-label="Fechar" data-ui-aria-label="Fechar">✕</button></form><h3 class="champ-dialog-h">${tr("create")}</h3><div class="home-form">
 <div id="homeChamps">
 <div class="home-champ-tabs" role="group" aria-label="${ui("Campeonatos")}">
 <button type="button" data-champ-tab="championships" aria-controls="homeChampionships" aria-pressed="${homeChampTab==="championships"}">${ui("Campeonatos")}</button>

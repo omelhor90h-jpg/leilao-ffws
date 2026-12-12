@@ -832,14 +832,16 @@
       "team": "SIX EIGHT",
       "r": 75,
       "fl": "brazil",
-      "role": "SUPPORT"
+      "role": "SUPPORT",
+      "photo": "/copa/photos/IGZ.webp"
     },
     {
       "n": "GHOST7",
       "team": "SIX EIGHT",
       "r": 78,
       "fl": "brazil",
-      "role": "BOMBER"
+      "role": "BOMBER",
+      "photo": "/copa/photos/GHOST7.webp"
     },
     {
       "n": "DENE10",
@@ -847,7 +849,7 @@
       "r": 78,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/laff/photos/MAZE-DENE10!.png"
+      "photo": "/copa/photos/DENE10.webp"
     },
     {
       "n": "KINGZJ",
@@ -855,21 +857,23 @@
       "r": 78,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/laff/photos/VISION%20STCZ-KINGZJ.png"
+      "photo": "/copa/photos/KINGZJ.webp"
     },
     {
       "n": "JOÃO",
       "team": "SIX EIGHT",
       "r": 78,
       "fl": "brazil",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "photo": "/copa/photos/JOAO.webp"
     },
     {
       "n": "PH10",
       "team": "SIX EIGHT",
       "r": 76,
       "fl": "brazil",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "photo": "/copa/photos/PH10.webp"
     },
     {
       "n": "NIKEBOY",
@@ -1000,7 +1004,7 @@
       "r": 90,
       "fl": "brazil",
       "role": "SUPPORT",
-      "photo": "/laff/photos/FURY%20UNITED-LUCASAWP.png"
+      "photo": "/copa/photos/LUCASAWP.webp"
     },
     {
       "n": "BAHIA",
@@ -1008,7 +1012,7 @@
       "r": 81,
       "fl": "brazil",
       "role": "BOMBER",
-      "photo": "/laff/photos/ANTISOCIAL%20TEAM-BAHIA.png"
+      "photo": "/copa/photos/BAHIA.webp"
     },
     {
       "n": "FURIAZZ7",
@@ -1016,7 +1020,7 @@
       "r": 78,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/photos/br/jogadores/FURIAZZ7.webp"
+      "photo": "/copa/photos/FURIAZZ7.webp"
     },
     {
       "n": "FNX",
@@ -1025,14 +1029,15 @@
       "fl": "brazil",
       "role": "RUSHER",
       "igl": true,
-      "photo": "/laff/photos/ANTISOCIAL%20TEAM-FNX.png"
+      "photo": "/copa/photos/FNX.webp"
     },
     {
       "n": "RICKB4",
       "team": "XLD Gaming",
       "r": 81,
       "fl": "brazil",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "photo": "/copa/photos/RICKB4.webp"
     }
   ],
   "coaches": [
