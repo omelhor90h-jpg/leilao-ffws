@@ -135,14 +135,15 @@
       "r": 87,
       "fl": "brazil",
       "role": "SUPPORT",
-      "photo": "/img/themes/copa/portraits/alfa34/nando9.webp"
+      "photo": "/img/themes/copa/portraits/alfa34/nando9-front.webp"
     },
     {
       "n": "CAUÃ9",
       "team": "Alfa 34",
       "r": 81,
       "fl": "brazil",
-      "role": "BOMBER"
+      "role": "BOMBER",
+      "photo": "/img/themes/br1/portraits/e1sports/drive-caua9.webp"
     },
     {
       "n": "MITIN",
@@ -150,14 +151,15 @@
       "r": 89,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/photos/br/jogadores/MITINX.webp"
+      "photo": "/img/themes/br1/portraits/rushgaming/drive-mitin.webp"
     },
     {
       "n": "NODA",
       "team": "Alfa 34",
       "r": 81,
       "fl": "brazil",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "photo": "/img/themes/copa/portraits/alfa34/noda-front.webp"
     },
     {
       "n": "PÃO7",
@@ -165,7 +167,7 @@
       "r": 93,
       "fl": "brazil",
       "role": "SUPPORT",
-      "photo": "/photos/br/jogadores/PAO7.webp"
+      "photo": "/img/themes/br1/portraits/e1sports/drive-pao7.webp"
     },
     {
       "n": "VITINXP",
@@ -173,7 +175,7 @@
       "r": 94,
       "fl": "brazil",
       "role": "BOMBER",
-      "photo": "/photos/br/jogadores/VITINXP.webp"
+      "photo": "/img/themes/br1/portraits/teamsolid/drive-vitinxp.webp"
     },
     {
       "n": "VITIN9",
@@ -181,7 +183,7 @@
       "r": 88,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/photos/br/jogadores/VITIN9.webp"
+      "photo": "/img/themes/br1/portraits/loopsesports/drive-vitin9.webp"
     },
     {
       "n": "LYON",
@@ -190,7 +192,7 @@
       "fl": "brazil",
       "role": "RUSHER",
       "igl": true,
-      "photo": "/photos/br/jogadores/LYON.webp"
+      "photo": "/img/themes/br1/portraits/e1sports/drive-lyon.webp"
     },
     {
       "n": "BOMBOM",
@@ -214,7 +216,7 @@
       "fl": "brazil",
       "role": "BOMBER",
       "igl": true,
-      "photo": "/photos/br/jogadores/DESTROI7.webp"
+      "photo": "/img/themes/br1/portraits/civis/drive-destroi7.webp"
     },
     {
       "n": "MASTER",
@@ -222,7 +224,7 @@
       "r": 81,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/laff/photos/KBM!%20FDS-MASTER.png"
+      "photo": "/img/themes/br1/portraits/civis/drive-master77.webp"
     },
     {
       "n": "KEVEN",
@@ -230,7 +232,7 @@
       "r": 79,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/laff/photos/TET-KEVEN.png"
+      "photo": "/img/themes/br1/portraits/civis/drive-keven7.webp"
     },
     {
       "n": "WILL PRODIGY",
@@ -238,7 +240,7 @@
       "r": 79,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/laff/photos/VISION%20STCZ-WILLPRODIGY.png"
+      "photo": "/img/themes/br1/portraits/civis/drive-willprodigy.webp"
     },
     {
       "n": "IGOR",
@@ -246,7 +248,7 @@
       "r": 90,
       "fl": "brazil",
       "role": "SUPPORT",
-      "photo": "/img/themes/br1/portraits/influencerage/igor7.webp"
+      "photo": "/img/themes/br1/portraits/influencerage/drive-igor7.webp"
     },
     {
       "n": "LIPPE",
@@ -255,21 +257,23 @@
       "fl": "brazil",
       "role": "BOMBER",
       "igl": true,
-      "photo": "/photos/br/jogadores/LIPPE.webp"
+      "photo": "/img/themes/br1/portraits/influencerage/drive-lippeir.webp"
     },
     {
       "n": "RAZURE",
       "team": "Influence Rage",
       "r": 87,
       "fl": "brazil",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "photo": "/img/themes/br1/portraits/influencerage/drive-razure.webp"
     },
     {
       "n": "JUCA",
       "team": "Influence Rage",
       "r": 83,
       "fl": "brazil",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "photo": "/img/themes/br1/portraits/e1sports/drive-juca10xl.webp"
     },
     {
       "n": "KAKAZK",
@@ -277,7 +281,7 @@
       "r": 93,
       "fl": "brazil",
       "role": "SUPPORT",
-      "photo": "/photos/br/jogadores/KAKAZK.webp"
+      "photo": "/img/themes/br1/portraits/risegaming/drive-kakazk.webp"
     },
     {
       "n": "STARK",
@@ -286,7 +290,7 @@
       "fl": "brazil",
       "role": "BOMBER",
       "igl": true,
-      "photo": "/photos/br/jogadores/STARK10.webp"
+      "photo": "/img/themes/br1/portraits/loopsesports/drive-stark.webp"
     },
     {
       "n": "JOAO7",
@@ -294,7 +298,7 @@
       "r": 85,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/photos/br/jogadores/JOAO7.webp"
+      "photo": "/img/themes/br1/portraits/intz/drive-joao7.webp"
     },
     {
       "n": "DRAXX",
@@ -302,7 +306,7 @@
       "r": 87,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/img/themes/br1/portraits/loops/draxx7.webp"
+      "photo": "/img/themes/br1/portraits/loopsesports/drive-draxx7.webp"
     },
     {
       "n": "LC777",
@@ -310,14 +314,15 @@
       "r": 96,
       "fl": "brazil",
       "role": "SUPPORT",
-      "photo": "/photos/br/jogadores/LC777.webp"
+      "photo": "/img/themes/br1/portraits/rushgaming/drive-lc777.webp"
     },
     {
       "n": "BRUNO7W",
       "team": "SX10",
       "r": 90,
       "fl": "brazil",
-      "role": "BOMBER"
+      "role": "BOMBER",
+      "photo": "/img/themes/br1/portraits/e1sports/drive-bruno7.webp"
     },
     {
       "n": "ITZKING",
@@ -325,7 +330,7 @@
       "r": 90,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/laff/photos/PHOENIX%20HAWK-ITZKING.png"
+      "photo": "/img/themes/br1/portraits/influencerage/drive-itzking.webp"
     },
     {
       "n": "YATO",
@@ -341,7 +346,7 @@
       "r": 94,
       "fl": "brazil",
       "role": "SUPPORT",
-      "photo": "/photos/br/jogadores/ERICKING.webp"
+      "photo": "/img/themes/br1/portraits/loopsesports/drive-ericking.webp"
     },
     {
       "n": "PROZIN",
@@ -349,7 +354,7 @@
       "r": 90,
       "fl": "brazil",
       "role": "BOMBER",
-      "photo": "/photos/br/jogadores/PROZIN.webp"
+      "photo": "/img/themes/br1/portraits/rushgaming/drive-prozin.webp"
     },
     {
       "n": "BLACK",
@@ -358,7 +363,7 @@
       "fl": "brazil",
       "role": "RUSHER",
       "igl": true,
-      "photo": "/photos/br/jogadores/BLACK02.webp"
+      "photo": "/img/themes/br1/portraits/rushgaming/drive-black.webp"
     },
     {
       "n": "GUIME",
@@ -366,7 +371,7 @@
       "r": 90,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/photos/br/jogadores/GUIMERLQ.webp"
+      "photo": "/img/themes/br1/portraits/rushgaming/drive-guimerlq.webp"
     },
     {
       "n": "MT7",
@@ -374,7 +379,7 @@
       "r": 97,
       "fl": "brazil",
       "role": "SUPPORT",
-      "photo": "/photos/br/jogadores/MT7.webp"
+      "photo": "/img/themes/br1/portraits/fluxow7m/drive-mt7.webp"
     },
     {
       "n": "BOPS",
@@ -383,7 +388,7 @@
       "fl": "brazil",
       "role": "BOMBER",
       "igl": true,
-      "photo": "/photos/br/jogadores/BOPS.webp"
+      "photo": "/img/themes/br1/portraits/fluxow7m/drive-bops.webp"
     },
     {
       "n": "GIUH",
@@ -391,7 +396,7 @@
       "r": 87,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/photos/br/jogadores/GIUH.webp"
+      "photo": "/img/themes/br1/portraits/fluxow7m/drive-giuh.webp"
     },
     {
       "n": "BUTZIN",
@@ -399,7 +404,7 @@
       "r": 96,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/photos/br/jogadores/BUTZIN.webp"
+      "photo": "/img/themes/br1/portraits/fluxow7m/drive-butzin.webp"
     },
     {
       "n": "PROXX7",
@@ -407,7 +412,7 @@
       "r": 89,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/photos/br/jogadores/PROXX7.webp"
+      "photo": "/img/themes/br1/portraits/fluxow7m/drive-proxx7.webp"
     },
     {
       "n": "ZETSU",
@@ -415,7 +420,7 @@
       "r": 81,
       "fl": "brazil",
       "role": "SUPPORT",
-      "photo": "/laff/photos/CIVIS-ZETSU.png"
+      "photo": "/img/themes/br1/portraits/vascoesports/drive-zetsu9.webp"
     },
     {
       "n": "BROTA",
@@ -430,7 +435,8 @@
       "team": "Vasco eSports",
       "r": 80,
       "fl": "brazil",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "photo": "/img/themes/br1/portraits/vascoesports/drive-bielgod.webp"
     },
     {
       "n": "CRUEL",
@@ -445,7 +451,7 @@
       "r": 95,
       "fl": "brazil",
       "role": "SUPPORT",
-      "photo": "/photos/br/jogadores/MOTOVEA.webp"
+      "photo": "/img/themes/br1/portraits/teamsolid/drive-motovea.webp"
     },
     {
       "n": "WLIU",
@@ -454,7 +460,7 @@
       "fl": "brazil",
       "role": "BOMBER",
       "igl": true,
-      "photo": "/photos/br/jogadores/WLIU.webp"
+      "photo": "/img/themes/br1/portraits/axs/drive-wliu.webp"
     },
     {
       "n": "PITBULL",
@@ -463,7 +469,7 @@
       "fl": "brazil",
       "role": "RUSHER",
       "igl": true,
-      "photo": "/photos/br/jogadores/PITBULL.webp"
+      "photo": "/img/themes/br1/portraits/teamsolid/drive-pitbull.webp"
     },
     {
       "n": "PETER",
@@ -472,7 +478,7 @@
       "fl": "brazil",
       "role": "RUSHER",
       "igl": true,
-      "photo": "/photos/br/jogadores/PETER.webp"
+      "photo": "/img/themes/br1/portraits/teamsolid/drive-peter.webp"
     },
     {
       "n": "BYTE",
@@ -480,7 +486,7 @@
       "r": 84,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/photos/br/jogadores/BYTE333.webp"
+      "photo": "/img/themes/br1/portraits/teamsolid/drive-byte333.webp"
     },
     {
       "n": "THEUS7",
@@ -519,7 +525,7 @@
       "r": 79,
       "fl": "brazil",
       "role": "SUPPORT",
-      "photo": "/laff/photos/REAL%20SD6-YOKO7.png"
+      "photo": "/img/themes/br1/portraits/civis/drive-msyoko7.webp"
     },
     {
       "n": "GOABE",
@@ -568,7 +574,7 @@
       "r": 90,
       "fl": "brazil",
       "role": "SUPPORT",
-      "photo": "/photos/br/jogadores/HONEYZL.webp"
+      "photo": "/img/themes/br1/portraits/intz/drive-honeyzl.webp"
     },
     {
       "n": "GUS",
@@ -577,7 +583,7 @@
       "fl": "brazil",
       "role": "BOMBER",
       "igl": true,
-      "photo": "/photos/br/jogadores/GUS.webp"
+      "photo": "/img/themes/br1/portraits/intz/drive-gus.webp"
     },
     {
       "n": "LUAN7",
@@ -585,7 +591,7 @@
       "r": 92,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/photos/br/jogadores/LUAN7.webp"
+      "photo": "/img/themes/br1/portraits/loopsesports/drive-luan7.webp"
     },
     {
       "n": "KAUÃNXP",
@@ -601,7 +607,7 @@
       "r": 83,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/laff/photos/PHOENIX%20HAWK-ROJ%C3%83OWQ.png"
+      "photo": "/img/themes/br1/portraits/vascoesports/drive-rojao.webp"
     },
     {
       "n": "POLLUX",
@@ -616,7 +622,8 @@
       "team": "Antisocial Team",
       "r": 84,
       "fl": "brazil",
-      "role": "BOMBER"
+      "role": "BOMBER",
+      "photo": "/img/themes/br1/portraits/vascoesports/drive-mts007.webp"
     },
     {
       "n": "GUTO",
@@ -695,7 +702,8 @@
       "team": "AXS",
       "r": 82,
       "fl": "brazil",
-      "role": "BOMBER"
+      "role": "BOMBER",
+      "photo": "/img/themes/br1/portraits/axs/drive-theus.webp"
     },
     {
       "n": "SOARES",
@@ -703,7 +711,7 @@
       "r": 75,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/photos/br/jogadores/SOARESXJ.webp"
+      "photo": "/img/themes/br1/portraits/axs/drive-soares.webp"
     },
     {
       "n": "RED",
@@ -718,7 +726,7 @@
       "r": 95,
       "fl": "brazil",
       "role": "SUPPORT",
-      "photo": "/photos/br/jogadores/GUAXA.webp"
+      "photo": "/img/themes/br1/portraits/loudsnickers/drive-guaxa.webp"
     },
     {
       "n": "TRAP",
@@ -727,7 +735,7 @@
       "fl": "brazil",
       "role": "BOMBER",
       "igl": true,
-      "photo": "/photos/br/jogadores/TRAP.webp"
+      "photo": "/img/themes/br1/portraits/loudsnickers/drive-trap.webp"
     },
     {
       "n": "NICKZ",
@@ -735,7 +743,7 @@
       "r": 88,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/photos/br/jogadores/NICKZ.webp"
+      "photo": "/img/themes/br1/portraits/loudsnickers/drive-nickz.webp"
     },
     {
       "n": "BZP",
@@ -743,7 +751,7 @@
       "r": 93,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/photos/br/jogadores/BZP.webp"
+      "photo": "/img/themes/br1/portraits/loudsnickers/drive-bzp.webp"
     },
     {
       "n": "HAK",
@@ -751,7 +759,7 @@
       "r": 89,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/photos/br/jogadores/HAK.webp"
+      "photo": "/img/themes/br1/portraits/loudsnickers/drive-hak.webp"
     },
     {
       "n": "LOPESXL",
@@ -769,14 +777,15 @@
       "fl": "brazil",
       "role": "BOMBER",
       "igl": true,
-      "photo": "/photos/br/jogadores/NANDOX.webp"
+      "photo": "/img/themes/br1/portraits/risegaming/drive-nandox.webp"
     },
     {
       "n": "ITALO",
       "team": "Rise Gaming",
       "r": 80,
       "fl": "brazil",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "photo": "/img/themes/br1/portraits/risegaming/drive-italo.webp"
     },
     {
       "n": "IGUIN",
@@ -785,7 +794,7 @@
       "fl": "brazil",
       "role": "RUSHER",
       "igl": true,
-      "photo": "/photos/br/jogadores/IGUINMVP.webp"
+      "photo": "/img/themes/br1/portraits/risegaming/drive-iguinmvp.webp"
     },
     {
       "n": "ERICK11",
@@ -793,7 +802,7 @@
       "r": 79,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/photos/br/jogadores/ERICK11.webp"
+      "photo": "/img/themes/br1/portraits/risegaming/drive-eric11.webp"
     },
     {
       "n": "GBTREM",
@@ -873,7 +882,7 @@
       "r": 94,
       "fl": "brazil",
       "role": "SUPPORT",
-      "photo": "/photos/br/jogadores/NIKEBOY.webp"
+      "photo": "/img/themes/br1/portraits/virtuspro/drive-nikeboy.webp"
     },
     {
       "n": "CAUAN7",
@@ -881,7 +890,8 @@
       "r": 88,
       "fl": "brazil",
       "role": "BOMBER",
-      "igl": true
+      "igl": true,
+      "photo": "/img/themes/br1/portraits/virtuspro/drive-cauan7.webp"
     },
     {
       "n": "LOST21",
@@ -889,7 +899,7 @@
       "r": 91,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/laff/photos/LOOPS-LOST-2.png"
+      "photo": "/img/themes/br1/portraits/virtuspro/drive-lost21.webp"
     },
     {
       "n": "MALA",
@@ -897,7 +907,7 @@
       "r": 81,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/photos/br/jogadores/MALA.webp"
+      "photo": "/img/themes/br1/portraits/virtuspro/drive-mala.webp"
     },
     {
       "n": "SHOTZZ",
@@ -905,7 +915,7 @@
       "r": 82,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/laff/photos/PHOENIX%20HAWK-SHOTZZXR.png"
+      "photo": "/img/themes/br1/portraits/virtuspro/drive-shotzzrx.webp"
     },
     {
       "n": "NEYAWP",
@@ -913,7 +923,7 @@
       "r": 89,
       "fl": "brazil",
       "role": "SUPPORT",
-      "photo": "/photos/br/jogadores/NEYWP.webp"
+      "photo": "/img/themes/br1/portraits/alpha7esports/drive-neyawp.webp"
     },
     {
       "n": "SAM7",
@@ -922,7 +932,7 @@
       "fl": "brazil",
       "role": "BOMBER",
       "igl": true,
-      "photo": "/photos/br/jogadores/SAM7.webp"
+      "photo": "/img/themes/br1/portraits/alpha7esports/drive-sam7.webp"
     },
     {
       "n": "BRISA",
@@ -930,7 +940,7 @@
       "r": 86,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/img/themes/br1/portraits/alpha7/brisa7.webp"
+      "photo": "/img/themes/br1/portraits/alpha7esports/drive-brisa7.webp"
     },
     {
       "n": "JNMVP",
@@ -938,7 +948,7 @@
       "r": 93,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/photos/br/jogadores/JNMVP7.webp"
+      "photo": "/img/themes/br1/portraits/alpha7esports/drive-jnmvp7.webp"
     },
     {
       "n": "MITOMVP",
@@ -946,7 +956,7 @@
       "r": 89,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/photos/br/jogadores/MITOMVP.webp"
+      "photo": "/img/themes/br1/portraits/alpha7esports/drive-mitomvp.webp"
     },
     {
       "n": "YAGO",
@@ -954,7 +964,7 @@
       "r": 93,
       "fl": "brazil",
       "role": "SUPPORT",
-      "photo": "/photos/br/jogadores/YAGO.webp"
+      "photo": "/img/themes/br1/portraits/los/drive-yago.webp"
     },
     {
       "n": "RAONE",
@@ -962,7 +972,7 @@
       "r": 93,
       "fl": "brazil",
       "role": "BOMBER",
-      "photo": "/photos/br/jogadores/RAONE7.webp"
+      "photo": "/img/themes/br1/portraits/los/drive-raone7.webp"
     },
     {
       "n": "RIGBY",
@@ -970,7 +980,7 @@
       "r": 95,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/photos/br/jogadores/RIGBY245.webp"
+      "photo": "/img/themes/br1/portraits/los/drive-rigby.webp"
     },
     {
       "n": "GENERAL",
@@ -979,7 +989,7 @@
       "fl": "brazil",
       "role": "RUSHER",
       "igl": true,
-      "photo": "/photos/br/jogadores/GENERAL.webp"
+      "photo": "/img/themes/br1/portraits/los/drive-genral.webp"
     },
     {
       "n": "MTSEXY",
@@ -987,7 +997,7 @@
       "r": 82,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/photos/br/jogadores/MTSEXY.webp"
+      "photo": "/img/themes/br1/portraits/los/drive-mtsexy.webp"
     },
     {
       "n": "LUCAS.AWP",
@@ -995,7 +1005,7 @@
       "r": 90,
       "fl": "brazil",
       "role": "SUPPORT",
-      "photo": "/copa/photos/LUCASAWP.webp"
+      "photo": "/img/themes/br1/portraits/civis/drive-lucasawp.webp"
     },
     {
       "n": "BAHIA",
@@ -1043,7 +1053,7 @@
       "team": "E1 Sports",
       "r": 88,
       "fl": "brazil",
-      "photo": "/photos/br/coaches/NINJA.webp"
+      "photo": "/img/themes/br1/portraits/e1sports/drive-coach.webp"
     },
     {
       "n": "CL7",

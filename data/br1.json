@@ -172,14 +172,16 @@
       "team": "E1 Sports",
       "r": 90,
       "fl": "brazil",
-      "role": "SNIPER"
+      "role": "SNIPER",
+      "photo": "/img/themes/br1/portraits/e1sports/drive-pao7.webp"
     },
     {
       "n": "CAUÃ",
       "team": "E1 Sports",
       "r": 82,
       "fl": "brazil",
-      "role": "BOMBER"
+      "role": "BOMBER",
+      "photo": "/img/themes/br1/portraits/e1sports/drive-caua9.webp"
     },
     {
       "n": "LYON",
@@ -187,21 +189,24 @@
       "r": 86,
       "fl": "brazil",
       "role": "RUSHER",
-      "igl": true
+      "igl": true,
+      "photo": "/img/themes/br1/portraits/e1sports/drive-lyon.webp"
     },
     {
       "n": "BRUNO7W",
       "team": "E1 Sports",
       "r": 85,
       "fl": "brazil",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "photo": "/img/themes/br1/portraits/e1sports/drive-bruno7.webp"
     },
     {
       "n": "JUCA10XL",
       "team": "E1 Sports",
       "r": 83,
       "fl": "brazil",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "photo": "/img/themes/br1/portraits/e1sports/drive-juca10xl.webp"
     },
     {
       "n": "LIPPE!",
@@ -225,7 +230,7 @@
       "team": "Influence Rage",
       "r": 85,
       "fl": "brazil",
-      "role": "SNIPER",
+      "role": "RUSHER",
       "photo": "/img/themes/br1/portraits/influencerage/drive-razure.webp"
     },
     {
@@ -282,7 +287,7 @@
       "team": "LOUD SNICKERS",
       "r": 96,
       "fl": "brazil",
-      "role": "SNIPER",
+      "role": "RUSHER",
       "photo": "/img/themes/br1/portraits/loudsnickers/drive-bzp.webp"
     },
     {
@@ -421,7 +426,7 @@
       "team": "INTZ",
       "r": 86,
       "fl": "brazil",
-      "role": "SNIPER",
+      "role": "RUSHER",
       "photo": "/img/themes/br1/portraits/intz/drive-kauaxp.webp"
     },
     {
@@ -446,7 +451,7 @@
       "team": "INTZ",
       "r": 90,
       "fl": "brazil",
-      "role": "RUSHER",
+      "role": "SNIPER",
       "photo": "/img/themes/br1/portraits/intz/drive-whiskyx.webp"
     },
     {
@@ -462,7 +467,8 @@
       "team": "Vasco eSports",
       "r": 75,
       "fl": "brazil",
-      "role": "BOMBER"
+      "role": "RUSHER",
+      "photo": "/img/themes/br1/portraits/vascoesports/drive-rojao.webp"
     },
     {
       "n": "ZETSU9",
@@ -477,7 +483,7 @@
       "team": "Vasco eSports",
       "r": 76,
       "fl": "brazil",
-      "role": "RUSHER",
+      "role": "BOMBER",
       "photo": "/img/themes/br1/portraits/vascoesports/drive-mts007.webp"
     },
     {
@@ -502,7 +508,7 @@
       "team": "AXS",
       "r": 77,
       "fl": "brazil",
-      "role": "BOMBER",
+      "role": "RUSHER",
       "photo": "/img/themes/br1/portraits/axs/drive-soares.webp"
     },
     {
@@ -651,7 +657,7 @@
       "team": "VIRTUS.PRO",
       "r": 84,
       "fl": "brazil",
-      "role": "SNIPER",
+      "role": "RUSHER",
       "photo": "/img/themes/br1/portraits/virtuspro/drive-mala.webp"
     },
     {
@@ -667,7 +673,7 @@
       "team": "Civis",
       "r": 76,
       "fl": "brazil",
-      "role": "SNIPER",
+      "role": "RUSHER",
       "photo": "/img/themes/br1/portraits/civis/drive-keven7.webp",
       "role2": "BOMBER"
     },
