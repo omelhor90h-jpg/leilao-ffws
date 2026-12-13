@@ -1,0 +1,851 @@
+{
+  "teams": [
+    {
+      "n": "LOUD",
+      "s": "LOUD",
+      "logo": "/img/themes/br1/teams/loud-snickers.png"
+    },
+    {
+      "n": "Alpha7 Esports",
+      "s": "A7",
+      "logo": "/img/themes/br1/teams/alpha7.webp",
+      "logoLight": "/img/themes/br1/teams/alpha7-light.webp"
+    },
+    {
+      "n": "Fluxo W7M",
+      "s": "FX",
+      "logo": "/img/themes/br1/teams/fluxow7m.webp"
+    },
+    {
+      "n": "Team Solid",
+      "s": "TS",
+      "logo": "/img/themes/br1/teams/teamsolid.webp",
+      "logoLight": "/img/themes/br1/teams/teamsolid-light.webp"
+    },
+    {
+      "n": "LOS",
+      "s": "LOS",
+      "logo": "/img/themes/br1/teams/los.webp"
+    },
+    {
+      "n": "Team Cauan7",
+      "s": "C7",
+      "logo": "/img/themes/br1/teams/cauan7.webp",
+      "logoLight": "/img/themes/br1/teams/cauan7-light.webp"
+    },
+    {
+      "n": "RISE Gaming",
+      "s": "RISE",
+      "logo": "/img/themes/br1/teams/risegaming.webp"
+    },
+    {
+      "n": "Civis",
+      "s": "CTZ",
+      "logo": "/img/themes/br1/teams/civis.webp"
+    },
+    {
+      "n": "E1 Sports",
+      "s": "E1",
+      "logo": "/img/themes/br1/teams/e1sports.webp"
+    },
+    {
+      "n": "Influence Rage",
+      "s": "INF",
+      "logo": "/img/themes/br1/teams/influencerage.webp"
+    },
+    {
+      "n": "RUSH Gaming",
+      "s": "RUSH",
+      "logo": "/img/themes/br1/teams/rushgaming.webp"
+    },
+    {
+      "n": "INTZ",
+      "s": "INTZ",
+      "logo": "/img/themes/br1/teams/intz.webp"
+    },
+    {
+      "n": "Vasco eSports",
+      "s": "VASCO",
+      "logo": "/img/themes/br1/teams/vascoesports.webp"
+    },
+    {
+      "n": "AXS",
+      "s": "AXS",
+      "logo": "/img/themes/br1/teams/axs.webp"
+    },
+    {
+      "n": "Loops Esports",
+      "s": "LOOPS",
+      "logo": "/img/themes/br1/teams/loops.webp"
+    },
+    {
+      "n": "Outplay Esports",
+      "s": "OUT",
+      "logo": "/img/themes/br1/teams/angelsoutplay.webp"
+    }
+  ],
+  "players": [
+    {
+      "n": "TRAP",
+      "team": "LOUD",
+      "r": 98,
+      "fl": "brazil",
+      "role": "BOMBER",
+      "photo": "/img/themes/br1/portraits/loudsnickers/drive-trap.webp"
+    },
+    {
+      "n": "NICKZ7",
+      "team": "LOUD",
+      "r": 96,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "photo": "/img/themes/br1/portraits/loudsnickers/drive-nickz.webp"
+    },
+    {
+      "n": "BZP10",
+      "team": "LOUD",
+      "r": 95,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "photo": "/img/themes/br1/portraits/loudsnickers/drive-bzp.webp"
+    },
+    {
+      "n": "GUAXA7",
+      "team": "LOUD",
+      "r": 93,
+      "fl": "brazil",
+      "role": "SNIPER",
+      "photo": "/img/themes/br1/portraits/loudsnickers/drive-guaxa.webp"
+    },
+    {
+      "n": "HAK",
+      "team": "LOUD",
+      "r": 90,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "photo": "/img/themes/br1/portraits/loudsnickers/drive-hak.webp"
+    },
+    {
+      "n": "JNMVP",
+      "team": "Alpha7 Esports",
+      "r": 94,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "photo": "/img/themes/br1/portraits/alpha7esports/drive-jnmvp7.webp"
+    },
+    {
+      "n": "MITOMVP",
+      "team": "Alpha7 Esports",
+      "r": 91,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "photo": "/img/themes/br1/portraits/alpha7esports/drive-mitomvp.webp"
+    },
+    {
+      "n": "SAM7",
+      "team": "Alpha7 Esports",
+      "r": 90,
+      "fl": "brazil",
+      "role": "BOMBER",
+      "photo": "/img/themes/br1/portraits/alpha7esports/drive-sam7.webp"
+    },
+    {
+      "n": "NEYWP",
+      "team": "Alpha7 Esports",
+      "r": 87,
+      "fl": "brazil",
+      "role": "SNIPER",
+      "photo": "/img/themes/br1/portraits/alpha7esports/drive-neyawp.webp"
+    },
+    {
+      "n": "BRISA7",
+      "team": "Alpha7 Esports",
+      "r": 85,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "photo": "/img/themes/br1/portraits/alpha7esports/drive-brisa7.webp"
+    },
+    {
+      "n": "MT7",
+      "team": "Fluxo W7M",
+      "r": 95,
+      "fl": "brazil",
+      "role": "SNIPER",
+      "photo": "/img/themes/br1/portraits/fluxow7m/drive-mt7.webp"
+    },
+    {
+      "n": "BUT",
+      "team": "Fluxo W7M",
+      "r": 93,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "photo": "/img/themes/br1/portraits/fluxow7m/drive-butzin.webp"
+    },
+    {
+      "n": "GIUH",
+      "team": "Fluxo W7M",
+      "r": 91,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "photo": "/img/themes/br1/portraits/fluxow7m/drive-giuh.webp"
+    },
+    {
+      "n": "BOPS",
+      "team": "Fluxo W7M",
+      "r": 90,
+      "fl": "brazil",
+      "role": "BOMBER",
+      "photo": "/img/themes/br1/portraits/fluxow7m/drive-bops.webp"
+    },
+    {
+      "n": "PROXX7",
+      "team": "Fluxo W7M",
+      "r": 86,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "photo": "/img/themes/br1/portraits/fluxow7m/drive-proxx7.webp"
+    },
+    {
+      "n": "PITBULL",
+      "team": "Team Solid",
+      "r": 93,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "photo": "/img/themes/br1/portraits/teamsolid/drive-pitbull.webp"
+    },
+    {
+      "n": "MOTOVEA7",
+      "team": "Team Solid",
+      "r": 91,
+      "fl": "brazil",
+      "role": "SNIPER",
+      "photo": "/img/themes/br1/portraits/teamsolid/drive-motovea.webp"
+    },
+    {
+      "n": "VITINXP",
+      "team": "Team Solid",
+      "r": 89,
+      "fl": "brazil",
+      "role": "BOMBER",
+      "photo": "/img/themes/br1/portraits/teamsolid/drive-vitinxp.webp"
+    },
+    {
+      "n": "BYTE333",
+      "team": "Team Solid",
+      "r": 84,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "photo": "/img/themes/br1/portraits/teamsolid/drive-byte333.webp"
+    },
+    {
+      "n": "RAONE7",
+      "team": "LOS",
+      "r": 93,
+      "fl": "brazil",
+      "role": "BOMBER",
+      "photo": "/img/themes/br1/portraits/los/drive-raone7.webp"
+    },
+    {
+      "n": "YAGO",
+      "team": "LOS",
+      "r": 92,
+      "fl": "brazil",
+      "role": "SNIPER",
+      "photo": "/img/themes/br1/portraits/los/drive-yago.webp"
+    },
+    {
+      "n": "RIGBY245",
+      "team": "LOS",
+      "r": 90,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "photo": "/img/themes/br1/portraits/los/drive-rigby.webp"
+    },
+    {
+      "n": "MTSEXY",
+      "team": "LOS",
+      "r": 85,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "photo": "/img/themes/br1/portraits/los/drive-mtsexy.webp"
+    },
+    {
+      "n": "GENERAL",
+      "team": "LOS",
+      "r": 82,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "photo": "/img/themes/br1/portraits/los/drive-genral.webp"
+    },
+    {
+      "n": "CAUAN7",
+      "team": "Team Cauan7",
+      "r": 89,
+      "fl": "brazil",
+      "role": "BOMBER",
+      "photo": "/img/themes/br1/portraits/virtuspro/drive-cauan7.webp"
+    },
+    {
+      "n": "NIKEBOY",
+      "team": "Team Cauan7",
+      "r": 88,
+      "fl": "brazil",
+      "role": "SNIPER",
+      "photo": "/img/themes/br1/portraits/virtuspro/drive-nikeboy.webp"
+    },
+    {
+      "n": "LOST",
+      "team": "Team Cauan7",
+      "r": 86,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "photo": "/img/themes/br1/portraits/virtuspro/drive-lost21.webp"
+    },
+    {
+      "n": "SHOTZZ",
+      "team": "Team Cauan7",
+      "r": 82,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "photo": "/img/themes/br1/portraits/virtuspro/drive-shotzzrx.webp"
+    },
+    {
+      "n": "KAKAZK",
+      "team": "RISE Gaming",
+      "r": 89,
+      "fl": "brazil",
+      "role": "SNIPER",
+      "photo": "/img/themes/br1/portraits/risegaming/drive-kakazk.webp"
+    },
+    {
+      "n": "ERICK11",
+      "team": "RISE Gaming",
+      "r": 86,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "photo": "/img/themes/br1/portraits/risegaming/drive-eric11.webp"
+    },
+    {
+      "n": "O MALA",
+      "team": "RISE Gaming",
+      "r": 83,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "photo": "/img/themes/br1/portraits/virtuspro/drive-mala.webp"
+    },
+    {
+      "n": "NANDOX",
+      "team": "RISE Gaming",
+      "r": 79,
+      "fl": "brazil",
+      "role": "BOMBER",
+      "photo": "/img/themes/br1/portraits/risegaming/drive-nandox.webp"
+    },
+    {
+      "n": "MASTER",
+      "team": "Civis",
+      "r": 83,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "photo": "/img/themes/br1/portraits/civis/drive-master77.webp"
+    },
+    {
+      "n": "YANN7AWP",
+      "team": "Civis",
+      "r": 82,
+      "fl": "brazil",
+      "role": "SNIPER",
+      "photo": "/img/themes/br1/portraits/axs/drive-yann7awp.webp"
+    },
+    {
+      "n": "HENRY",
+      "team": "Civis",
+      "r": 80,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "photo": "/laff/photos/LAFF-HENRY.png"
+    },
+    {
+      "n": "WILL7",
+      "team": "Civis",
+      "r": 78,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "photo": "/img/themes/br1/portraits/civis/drive-willprodigy.webp"
+    },
+    {
+      "n": "KEVEN7",
+      "team": "Civis",
+      "r": 76,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "photo": "/img/themes/br1/portraits/civis/drive-keven7.webp"
+    },
+    {
+      "n": "DESTROI7",
+      "team": "Civis",
+      "r": 75,
+      "fl": "brazil",
+      "role": "BOMBER",
+      "photo": "/img/themes/br1/portraits/civis/drive-destroi7.webp"
+    },
+    {
+      "n": "YOKO7",
+      "team": "Civis",
+      "r": 74,
+      "fl": "brazil",
+      "role": "SNIPER",
+      "photo": "/img/themes/br1/portraits/civis/drive-msyoko7.webp"
+    },
+    {
+      "n": "PÃO7",
+      "team": "E1 Sports",
+      "r": 85,
+      "fl": "brazil",
+      "role": "SNIPER",
+      "photo": "/img/themes/br1/portraits/e1sports/drive-pao7.webp"
+    },
+    {
+      "n": "PETERXL",
+      "team": "E1 Sports",
+      "r": 84,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "photo": "/img/themes/br1/portraits/teamsolid/drive-peter.webp"
+    },
+    {
+      "n": "THEUS",
+      "team": "E1 Sports",
+      "r": 79,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "photo": "/img/themes/br1/portraits/axs/drive-theus.webp"
+    },
+    {
+      "n": "SOARES",
+      "team": "E1 Sports",
+      "r": 76,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "photo": "/img/themes/br1/portraits/axs/drive-soares.webp"
+    },
+    {
+      "n": "IGOR7",
+      "team": "Influence Rage",
+      "r": 84,
+      "fl": "brazil",
+      "role": "SNIPER",
+      "photo": "/img/themes/br1/portraits/influencerage/drive-igor7.webp"
+    },
+    {
+      "n": "RAZURE",
+      "team": "Influence Rage",
+      "r": 82,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "photo": "/img/themes/br1/portraits/influencerage/drive-razure.webp"
+    },
+    {
+      "n": "LIPPE!",
+      "team": "Influence Rage",
+      "r": 80,
+      "fl": "brazil",
+      "role": "BOMBER",
+      "photo": "/img/themes/br1/portraits/influencerage/drive-lippeir.webp"
+    },
+    {
+      "n": "ITZKING",
+      "team": "Influence Rage",
+      "r": 78,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "photo": "/img/themes/br1/portraits/influencerage/drive-itzking.webp"
+    },
+    {
+      "n": "LC777",
+      "team": "RUSH Gaming",
+      "r": 87,
+      "fl": "brazil",
+      "role": "SNIPER",
+      "photo": "/img/themes/br1/portraits/rushgaming/drive-lc777.webp"
+    },
+    {
+      "n": "MITINX",
+      "team": "RUSH Gaming",
+      "r": 85,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "photo": "/img/themes/br1/portraits/rushgaming/drive-mitin.webp"
+    },
+    {
+      "n": "BLACK02",
+      "team": "RUSH Gaming",
+      "r": 83,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "photo": "/img/themes/br1/portraits/rushgaming/drive-black.webp"
+    },
+    {
+      "n": "GUIMERLQ",
+      "team": "RUSH Gaming",
+      "r": 81,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "photo": "/img/themes/br1/portraits/rushgaming/drive-guimerlq.webp"
+    },
+    {
+      "n": "PROZIN10",
+      "team": "RUSH Gaming",
+      "r": 80,
+      "fl": "brazil",
+      "role": "BOMBER",
+      "photo": "/img/themes/br1/portraits/rushgaming/drive-prozin.webp"
+    },
+    {
+      "n": "GUS",
+      "team": "INTZ",
+      "r": 86,
+      "fl": "brazil",
+      "role": "BOMBER",
+      "photo": "/img/themes/br1/portraits/intz/drive-gus.webp"
+    },
+    {
+      "n": "HONEY",
+      "team": "INTZ",
+      "r": 85,
+      "fl": "brazil",
+      "role": "SNIPER",
+      "photo": "/img/themes/br1/portraits/intz/drive-honeyzl.webp"
+    },
+    {
+      "n": "JOÃO7",
+      "team": "INTZ",
+      "r": 82,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "photo": "/img/themes/br1/portraits/intz/drive-joao7.webp"
+    },
+    {
+      "n": "KAUÃ7XP",
+      "team": "INTZ",
+      "r": 80,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "photo": "/img/themes/br1/portraits/intz/drive-kauaxp.webp"
+    },
+    {
+      "n": "LYON",
+      "team": "Vasco eSports",
+      "r": 84,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "photo": "/img/themes/br1/portraits/e1sports/drive-lyon.webp"
+    },
+    {
+      "n": "JucaW",
+      "team": "Vasco eSports",
+      "r": 79,
+      "fl": "brazil",
+      "role": ""
+    },
+    {
+      "n": "JapaZ7",
+      "team": "Vasco eSports",
+      "r": 78,
+      "fl": "brazil",
+      "role": ""
+    },
+    {
+      "n": "MTS007",
+      "team": "Vasco eSports",
+      "r": 76,
+      "fl": "brazil",
+      "role": "BOMBER",
+      "photo": "/img/themes/br1/portraits/vascoesports/drive-mts007.webp"
+    },
+    {
+      "n": "IGUINMVP",
+      "team": "AXS",
+      "r": 83,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "photo": "/img/themes/br1/portraits/risegaming/drive-iguinmvp.webp"
+    },
+    {
+      "n": "YANN7AWP",
+      "team": "AXS",
+      "r": 80,
+      "fl": "brazil",
+      "role": "SNIPER",
+      "photo": "/img/themes/br1/portraits/axs/drive-yann7awp.webp"
+    },
+    {
+      "n": "THEUS",
+      "team": "AXS",
+      "r": 79,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "photo": "/img/themes/br1/portraits/axs/drive-theus.webp"
+    },
+    {
+      "n": "ITALO",
+      "team": "AXS",
+      "r": 78,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "photo": "/img/themes/br1/portraits/risegaming/drive-italo.webp"
+    },
+    {
+      "n": "SOARES",
+      "team": "AXS",
+      "r": 75,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "photo": "/img/themes/br1/portraits/axs/drive-soares.webp"
+    },
+    {
+      "n": "Orochi7rlq",
+      "team": "AXS",
+      "r": 75,
+      "fl": "brazil",
+      "role": ""
+    },
+    {
+      "n": "Kalango7",
+      "team": "AXS",
+      "r": 74,
+      "fl": "brazil",
+      "role": ""
+    },
+    {
+      "n": "LUCASAWP",
+      "team": "Loops Esports",
+      "r": 84,
+      "fl": "brazil",
+      "role": "SNIPER",
+      "photo": "/img/themes/br1/portraits/civis/drive-lucasawp.webp"
+    },
+    {
+      "n": "DRAXX7",
+      "team": "Loops Esports",
+      "r": 82,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "photo": "/img/themes/br1/portraits/loopsesports/drive-draxx7.webp"
+    },
+    {
+      "n": "STARK7",
+      "team": "Loops Esports",
+      "r": 80,
+      "fl": "brazil",
+      "role": "BOMBER",
+      "photo": "/img/themes/br1/portraits/loopsesports/drive-stark.webp"
+    },
+    {
+      "n": "VITIN9",
+      "team": "Loops Esports",
+      "r": 78,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "photo": "/img/themes/br1/portraits/loopsesports/drive-vitin9.webp"
+    },
+    {
+      "n": "Wlz",
+      "team": "Outplay Esports",
+      "r": 80,
+      "fl": "brazil",
+      "role": ""
+    },
+    {
+      "n": "Jack",
+      "team": "Outplay Esports",
+      "r": 80,
+      "fl": "brazil",
+      "role": ""
+    },
+    {
+      "n": "NickzGoat",
+      "team": "Outplay Esports",
+      "r": 80,
+      "fl": "brazil",
+      "role": ""
+    },
+    {
+      "n": "ROCK7",
+      "team": "Outplay Esports",
+      "r": 80,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "photo": "/laff/photos/TET-ROCK7.png"
+    },
+    {
+      "n": "JotaV9",
+      "team": "Outplay Esports",
+      "r": 80,
+      "fl": "brazil",
+      "role": ""
+    }
+  ],
+  "coaches": [
+    {
+      "n": "JOKER",
+      "team": "LOUD",
+      "r": 94,
+      "photo": "/img/themes/br1/portraits/loudsnickers/drive-joker.webp"
+    },
+    {
+      "n": "QUEIROZ",
+      "team": "Alpha7 Esports",
+      "r": 92,
+      "photo": "/img/themes/br1/portraits/alpha7esports/drive-queiroz.webp"
+    },
+    {
+      "n": "LUUUKING",
+      "team": "Fluxo W7M",
+      "r": 90,
+      "photo": "/img/themes/br1/portraits/fluxow7m/drive-luuking.webp"
+    },
+    {
+      "n": "PUTSGRILO",
+      "team": "Team Solid",
+      "r": 88,
+      "photo": "/img/themes/br1/portraits/teamsolid/drive-putsgrilo.webp"
+    },
+    {
+      "n": "LIPÃO",
+      "team": "LOS",
+      "r": 86,
+      "photo": "/img/themes/br1/portraits/los/drive-lipao.webp"
+    },
+    {
+      "n": "FROIS",
+      "team": "Team Cauan7",
+      "r": 84,
+      "photo": "/img/themes/br1/portraits/virtuspro/drive-frois.webp"
+    },
+    {
+      "n": "ABREU",
+      "team": "RISE Gaming",
+      "r": 82,
+      "photo": "/img/themes/br1/portraits/risegaming/drive-abreu.webp"
+    },
+    {
+      "n": "CL7",
+      "team": "Civis",
+      "r": 80,
+      "photo": "/laff/staff/CL7.png"
+    },
+    {
+      "n": "NINJA",
+      "team": "E1 Sports",
+      "r": 78,
+      "photo": "/img/themes/br1/portraits/e1sports/drive-coach.webp"
+    },
+    {
+      "n": "WF9",
+      "team": "Influence Rage",
+      "r": 78,
+      "photo": "/img/themes/br1/portraits/influencerage/drive-wf.webp"
+    },
+    {
+      "n": "RIBAS",
+      "team": "RUSH Gaming",
+      "r": 78,
+      "photo": "/img/themes/br1/portraits/rushgaming/drive-ribas.webp"
+    },
+    {
+      "n": "PEREIRA",
+      "team": "INTZ",
+      "r": 78,
+      "photo": "/img/themes/br1/portraits/intz/drive-pereira.webp"
+    },
+    {
+      "n": "BUTTER",
+      "team": "Vasco eSports",
+      "r": 78,
+      "photo": "/img/themes/br1/portraits/vascoesports/drive-butter.webp"
+    },
+    {
+      "n": "VT",
+      "team": "Loops Esports",
+      "r": 78,
+      "photo": "/img/themes/br1/portraits/loopsesports/drive-vt.webp"
+    },
+    {
+      "n": "DOODLES",
+      "team": "Outplay Esports",
+      "r": 80,
+      "photo": "/img/themes/br1/portraits/angelsoutplay/drive-doodles.webp"
+    }
+  ],
+  "analysts": [
+    {
+      "n": "FRANK",
+      "team": "Alpha7 Esports",
+      "r": 90
+    },
+    {
+      "n": "RENAN",
+      "team": "Fluxo W7M",
+      "r": 88,
+      "photo": "/photos/br/analistas/RENAN.webp"
+    },
+    {
+      "n": "CORREIA",
+      "team": "Team Solid",
+      "r": 86,
+      "photo": "/img/themes/br1/portraits/axs/drive-correia.webp"
+    },
+    {
+      "n": "JAYA",
+      "team": "LOS",
+      "r": 84,
+      "photo": "/img/themes/br1/portraits/los/drive-jaya.webp"
+    },
+    {
+      "n": "K9",
+      "team": "Team Cauan7",
+      "r": 82
+    },
+    {
+      "n": "KING9",
+      "team": "RISE Gaming",
+      "r": 80,
+      "photo": "/photos/br/analistas/KING9.webp"
+    },
+    {
+      "n": "LZZ",
+      "team": "Civis",
+      "r": 78,
+      "photo": "/laff/staff/LZZ.png"
+    },
+    {
+      "n": "PEDRO",
+      "team": "Influence Rage",
+      "r": 76,
+      "photo": "/photos/br/analistas/PEDRO.webp"
+    },
+    {
+      "n": "C9",
+      "team": "RUSH Gaming",
+      "r": 76,
+      "photo": "/photos/br/analistas/C9.webp"
+    },
+    {
+      "n": "ALLAN",
+      "team": "INTZ",
+      "r": 76
+    },
+    {
+      "n": "TH",
+      "team": "Vasco eSports",
+      "r": 76
+    },
+    {
+      "n": "BRYAN",
+      "team": "Loops Esports",
+      "r": 76,
+      "photo": "/img/themes/br1/portraits/loopsesports/drive-bryanking.webp"
+    }
+  ]
+}

@@ -151,7 +151,8 @@
       "r": 89,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/img/themes/br1/portraits/rushgaming/drive-mitin.webp"
+      "photo": "/img/themes/br1/portraits/rushgaming/drive-mitin.webp",
+      "note": "🏅 MVP da Final"
     },
     {
       "n": "NODA",
@@ -363,7 +364,8 @@
       "fl": "brazil",
       "role": "RUSHER",
       "igl": true,
-      "photo": "/img/themes/br1/portraits/rushgaming/drive-black.webp"
+      "photo": "/img/themes/br1/portraits/rushgaming/drive-black.webp",
+      "note": "🏅 MVP da Fase de Grupos"
     },
     {
       "n": "GUIME",

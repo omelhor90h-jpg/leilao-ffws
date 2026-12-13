@@ -277,7 +277,7 @@
       "n": "YANN7AWP",
       "team": "KBM! FDS",
       "role": "SNIPER",
-      "r": 85,
+      "r": 88,
       "photo": "/laff/photos/KBM!%20FDS-YANN7AWP.png",
       "igl": 1
     },
@@ -285,21 +285,21 @@
       "n": "JUCA10XL",
       "team": "KBM! FDS",
       "role": "RUSHER",
-      "r": 85,
+      "r": 88,
       "photo": "/laff/photos/KBM!%20FDS-JUCA10XL.png"
     },
     {
       "n": "BOLACHA",
       "team": "KBM! FDS",
       "role": "RUSHER",
-      "r": 85,
+      "r": 88,
       "photo": "/laff/photos/KBM!%20FDS-BOLACHA.png"
     },
     {
       "n": "MASTER",
       "team": "KBM! FDS",
       "role": "RUSHER",
-      "r": 90,
+      "r": 93,
       "photo": "/laff/photos/KBM!%20FDS-MASTER.png"
     },
     {
@@ -745,7 +745,8 @@
       "team": "BELLIGOL",
       "role": "SNIPER",
       "r": 75,
-      "photo": "/laff/silhueta.png"
+      "photo": "/laff/silhueta.png",
+      "role2": "BOMBER"
     },
     {
       "n": "JNQR",
@@ -809,7 +810,7 @@
       "n": "LOBATO",
       "team": "DUX INVICTUS",
       "role": "RUSHER",
-      "r": 83,
+      "r": 87,
       "photo": "/laff/photos/DUX%20INVICTUS-LOBATO.png"
     },
     {

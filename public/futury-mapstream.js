@@ -74,9 +74,18 @@
 .ms-radio-status{position:absolute;inset:auto auto 10px 10px;z-index:6;max-width:calc(100% - 20px);padding:5px 9px;border:1px solid #93c5fd;border-radius:7px;background:#0f172a;color:#eff6ff;font-size:11px;font-weight:800;pointer-events:none}
 .ms-radio-status[data-state=active]{border-color:#fde047;color:#fde047}
 .ms-radio-status[hidden]{display:none}
-.ms-leaders{position:absolute;right:10px;bottom:10px;z-index:5;display:grid;gap:5px;max-width:calc(100% - 20px);pointer-events:none}
-.ms-leader{background:#101827ed;border:1px solid #a98939;border-radius:8px;color:#fff;padding:5px 9px;font-size:11px;box-shadow:0 3px 10px #0008}
-.ms-leader b{color:#fde68a}
+.ms-leaders{position:absolute;right:10px;bottom:10px;z-index:5;display:grid;gap:6px;width:min(230px,calc(100% - 20px));pointer-events:none}
+.ms-leader{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:8px;border:1px solid var(--award);border-radius:8px;background:#101827f5;color:#fff;padding:5px 8px;box-shadow:0 3px 10px #0008;--award:#facc15}
+.ms-leader.damage{--award:#fb923c}
+.ms-leader-portrait{width:34px;height:38px;object-fit:cover;object-position:center top;border-radius:4px;background:#0a0f18}
+.ms-leader-copy,.ms-leader-value{display:grid;gap:2px;line-height:1.1}
+.ms-leader-copy small{color:var(--award);font-size:10px;font-weight:800}
+.ms-leader-copy b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:#fff}
+.ms-leader-value{text-align:right;color:#cbd5e1;font-size:9px}
+.ms-leader-value b{color:var(--award);font-size:16px;font-variant-numeric:tabular-nums}
+.ms-elim-pin{position:absolute;left:0;top:0;z-index:7;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:2px solid #fca5a5;background:#521414;color:#fff;box-shadow:0 0 0 4px #450a0a9c;font-size:12px}
+.ms-elim-pin[hidden]{display:none}
+.ms-elim-pin b{position:absolute;bottom:calc(100% + 5px);left:50%;transform:translateX(-50%);width:max-content;max-width:110px;overflow:hidden;text-overflow:ellipsis;padding:3px 5px;background:#451419;color:#fff;border-radius:4px;font-size:10px}
 .ms-store,.ms-mark,.ms-loot,.ms-drop,.ms-p{position:absolute;left:0;top:0;will-change:transform}
 .ms-store{font-size:11px;line-height:1;width:18px;height:18px;display:grid;place-items:center;border-radius:50%;background:rgba(10,14,24,.78);border:1px solid rgba(255,255,255,.35);opacity:.82;pointer-events:none}
 .ms-store.hot{opacity:1;border-color:#4ade80;box-shadow:0 0 0 3px rgba(74,222,128,.35),0 0 12px #4ade80}
@@ -310,6 +319,10 @@
     }
 
     view.radioStatus = view.map.querySelector(".ms-radio-status");
+    view.elimPin = document.createElement("span");
+    view.elimPin.className = "ms-elim-pin";
+    view.elimPin.hidden = true;
+    view.layer.append(view.elimPin);
     measureMap();
     if (typeof ResizeObserver !== "undefined") {
       mapRO = new ResizeObserver(() => measureMap());
@@ -380,10 +393,10 @@
     // O ouvinte único no documento usa a ação da tela montada no momento.
     onKey = e => {
       if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName) || e.target.isContentEditable || view.help.hidden) return;
-      const k = ["KeyG", "KeyE", "KeyR"].includes(e.code) ? e.code.slice(-1).toLowerCase() : (e.key || "").toLowerCase();
+      const k = ["KeyG", "KeyE", "KeyR", "KeyC"].includes(e.code) ? e.code.slice(-1).toLowerCase() : (e.key || "").toLowerCase();
       if (geraAim && k === "escape") { e.preventDefault(); cancelGeraAim(); return; }
       if (geraAim && k === "e") { e.preventDefault(); return; }
-      const action = k === "g" ? "gera" : k === "e" ? "geraUse" : k === "r" ? "radio" : null;
+      const action = k === "g" ? "gera" : k === "e" ? "geraUse" : k === "r" ? "radio" : k === "c" ? "barr" : null;
       const b = action && view.help.querySelector(`[data-live="${action}"]:not([disabled])`);
       if (b) { e.preventDefault(); liveBusy = 0; liveBtn(b); }
     };
@@ -443,6 +456,11 @@
       if (!error && result?.ok && payload.kind === "radio") {
         current.ch.preRadio = result.enabled;
         current.ch.radioSafe = result.radioSafe;
+      }
+      // Mostra o "Pronto" na hora: aplica a queda localmente assim que o servidor confirma,
+      // sem esperar o próximo broadcast de estado (era isso que às vezes atrasava o botão).
+      if (!error && result?.ok && payload.kind === "drop" && current.me >= 0 && Number.isFinite(payload.x) && Number.isFinite(payload.y)) {
+        current.ch.drops = { ...(current.ch.drops || {}), [current.me]: { x: payload.x, y: payload.y } };
       }
       if (error || !result?.ok) planWarning = { ...order, until: Date.now() + 4000 };
       renderPlan(current, true);
@@ -678,12 +696,16 @@
   }
 
   function indexLive(live) {
-    if (live._idxLen === live.ev.length) return;
-    live._idxLen = live.ev.length;
+    if (live._indexedEvents === live.ev) return;
+    live._indexedEvents = live.ev;
     live._revives = [];
     live._hearts = [];
+    live._outs = [];
+    live._combat = [];
     for (let i = 0; i < live.ev.length; i++) {
       const e = live.ev[i];
+      if (e.t === "out") live._outs.push({ at: i + 1, event: e });
+      if (e.t === "k" || e.t === "z" || e.t === "raio" || e.t === "call") live._combat.push(i + 1);
       if (e.t === "revive" && e.store) live._revives.push({ i, e });
       else if (e.t === "hs") {
         let j = -1;
@@ -1147,12 +1169,17 @@
     let x0 = zc.x - dia / 2, x1 = zc.x + dia / 2, y0 = zc.y - dia / 2, y1 = zc.y + dia / 2;
     const mg = 5 - 2.5 * clamp((zp - .7) / .2, 0, 1);
     for (const [key, p] of pos) if (players.get(key)?.st !== "dead") { x0 = Math.min(x0, p.x - mg); x1 = Math.max(x1, p.x + mg); y0 = Math.min(y0, p.y - mg); y1 = Math.max(y1, p.y + mg); }
-    let want = clamp(Math.min(86 / dia, 94 / Math.max(x1 - x0, y1 - y0)), 1, 5.5), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+    const zoomCap = 5.5 + 2.5 * clamp((zp - .8) / .2, 0, 1); // última safe (zp alto): deixa aproximar mais
+    let want = clamp(Math.min(86 / dia, 94 / Math.max(x1 - x0, y1 - y0)), 1, zoomCap), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
     const fol = follow == null || ended ? [] : [...pos].filter(([k]) => k.startsWith(follow + "|") && players.get(k)?.st !== "dead").map(([, p]) => p);
     if (fol.length) {
       const xs = fol.map(p => p.x), ys = fol.map(p => p.y);
-      want = clamp(70 / Math.max(26, Math.max(...xs) - Math.min(...xs) + 10, Math.max(...ys) - Math.min(...ys) + 10), 1, 1.6); // zoom máximo menor: a imagem do mapa tem 1000 px e borrava ao aproximar demais
-      cx = (Math.min(...xs) + Math.max(...xs)) / 2; cy = (Math.min(...ys) + Math.max(...ys)) / 2;
+      // enquadra o time seguido JUNTO com a safe atual: a safe não some e o zoom acompanha o fechamento
+      // (antes usava só a caixa do time e ignorava a safe, o que às vezes deixava a câmera travada/pulando)
+      const bx0 = Math.min(Math.min(...xs), zc.x - dia / 2), bx1 = Math.max(Math.max(...xs), zc.x + dia / 2);
+      const by0 = Math.min(Math.min(...ys), zc.y - dia / 2), by1 = Math.max(Math.max(...ys), zc.y + dia / 2);
+      want = clamp(86 / Math.max(28, bx1 - bx0 + 8, by1 - by0 + 8), 1, 2.6); // cabe time + safe, sem aproximar a ponto de borrar
+      cx = (bx0 + bx1) / 2; cy = (by0 + by1) / 2;
     }
     const cam = view.cam ||= { zs: want, cx, cy };
     // A mira fica estável. Do primeiro raio em diante, a câmera pode aproximar,
@@ -1167,6 +1194,21 @@
     }
     const zs = cam.zs, zx = clamp(50 - cam.cx * zs, 100 - 100 * zs, 0), zy = clamp(50 - cam.cy * zs, 100 - 100 * zs, 0); view.camZ = { zs, zx, zy };
     view.world.style.transform = `translate3d(${(zx / 100 * mapW).toFixed(2)}px,${(zy / 100 * mapH).toFixed(2)}px,0) scale(${zs.toFixed(4)})`;
+    const lastCombat = live._combat.findLast(at => at <= due);
+    const calm = ended || (!activeEng.length && !geraArea && (lastCombat == null || elapsed - evReal(live, lastCombat) >= 1100));
+    const recentOut = calm && live._outs.findLast(({ at }) => at <= due && elapsed - evReal(live, at) < 6000);
+    const elim = recentOut ? recentOut.event : null;
+    view.elimPin.hidden = !elim;
+    if (elim) {
+      const team = byId(s, elim.team);
+      const spot = Number.isFinite(elim.x) && Number.isFinite(elim.y) ? elim
+        : team && (heartHold(live, team.id, recentOut.at) || teamSpot(team, teams.indexOf(team), live, recentOut.at, exp));
+      view.elimPin.hidden = !spot;
+      if (spot) {
+        setHTML(view.elimPin, "elimPin", `💀<b>${esc(team?.name || "")}</b>`);
+        setPos(view.elimPin, ...worldToScreen(spot.x, spot.y, zx, zy, zs));
+      }
+    }
 
     // reposiciona marcadores (GPU transform)
     curGroundList = live.ground || [];
@@ -1380,7 +1422,7 @@
     // Atualização dos painéis HTML (~8 Hz para ver a vida drenar suavemente sem pesar o 60 FPS!)
     if (due === lastDomDue && nowMs - lastDomPaint < 120) return;
     lastDomDue = due; lastDomPaint = nowMs;
-    paintRoundLeaders(live, due, elapsed, ended);
+    paintRoundLeaders(s, live, due, elapsed, ended, calm);
 
     drawSpeed(s);
     view.map.classList.toggle("pick", geraAim);
@@ -1404,7 +1446,7 @@
         return !ds.usedB.has(index) && distance <= BARR_REACH && (!best || distance < best.distance) ? {index,distance} : best;
       },null) : null;
       const barrReady = zp >= BARR_OPEN_PROGRESS && coins >= BARR_COST && nearbyBarr;
-      const barrButton = live.manualBarr ? `<button type="button" data-live="barr" data-i="${nearbyBarr?.index ?? -1}" ${barrReady?"":"disabled"} title="${esc(t_("Disponível perto de um barracão com 8 moedas, a partir do primeiro fechamento da safe."))}">📦 ${esc(t_("Abrir barracão"))} (${BARR_COST}🪙)</button>` : "";
+      const barrButton = live.manualBarr ? `<button type="button" data-live="barr" data-i="${nearbyBarr?.index ?? -1}" ${barrReady?"":"disabled"} title="${esc(t_("Disponível perto de um barracão com 8 moedas, a partir do primeiro fechamento da safe."))}">📦 ${esc(t_("Abrir barracão"))} (${BARR_COST}🪙) <kbd>C</kbd></button>` : "";
       const purchases = (live.geraPicks || []).filter(pick => pick[0] <= due);
       const bought = purchases.filter(pick => pick[1] === s.me).length;
       if (geraBuyRequest && bought > geraBuyRequest.owned) {
@@ -1479,8 +1521,6 @@
     }
     setHTML(view.ticker, "ticker", recent.join(""));
 
-    let elim = null;
-    for (let i = due - 1; i >= 0 && i >= due - 4; i--) { const e = live.ev[i]; if (e.t === "out" && tN - (i + 1) < 3) { elim = e; break; } }
     view.elim.hidden = !elim || ended;
     if (elim && !ended) {
       const t = byId(s, elim.team);
@@ -1543,11 +1583,14 @@
         }).join("") + `</div>`).join(""));
   }
 
-  function paintRoundLeaders(live, due, elapsed, ended) {
+  function paintRoundLeaders(s, live, due, elapsed, ended, calm) {
     if (!view.leaders) {
       view.leaders = document.createElement("div");
       view.leaders.className = "ms-leaders";
       view.leaders.setAttribute("aria-live", "polite");
+      view.leaders.addEventListener("error", ({ target }) => {
+        if (target instanceof HTMLImageElement && target.getAttribute("src") !== "/laff/silhueta.png") target.src = "/laff/silhueta.png";
+      }, true);
       view.map.append(view.leaders);
     }
     const recent = {};
@@ -1555,11 +1598,21 @@
       if (change.at > due) break;
       recent[change.stat] = change;
     }
-    const labels = { kills: "🎯 " + t_("Mais abates da queda"), damage: "💥 " + t_("Mais dano da queda") };
-    setHTML(view.leaders, "leaders", Object.values(recent)
-      .filter(change => elapsed - evReal(live, change.at) < 4300)
-      .map(change => `<div class="ms-leader">${esc(labels[change.stat])} · <b>${esc(typeof playerName === "function" ? playerName(change) : change.n)}</b> · ${change.value}</div>`)
-      .join(""));
+    const labels = { kills: t_("Mais abates da queda"), damage: t_("Mais dano da queda"), mvp: t_("MVP da queda") };
+    const shown = view.shownLeaders ||= {};
+    const cards = ended ? live.roundLeaders || [] : calm ? Object.values(recent).filter(change => {
+      if (elapsed - evReal(live, change.at) >= 12000) return false;
+      const key = `${change.at}|${change.team}|${change.n}|${change.value}`;
+      if (shown[change.stat]?.key !== key) shown[change.stat] = { key, at: elapsed };
+      return elapsed - shown[change.stat].at < 4300;
+    }) : [];
+    setHTML(view.leaders, "leaders", cards.map(change => {
+      const card = starters(byId(s, change.team)).find(p => p.n === change.n) || { k: "p", n: change.n };
+      const src = typeof portraitPath === "function" ? portraitPath(card, s.cfg.theme) : "/laff/silhueta.png";
+      const name = typeof playerName === "function" ? playerName(change) : change.n;
+      const unit = change.stat === "damage" ? t_("Dano causado") : t_("Abates");
+      return `<div class="ms-leader ${esc(change.stat)}"><img class="ms-leader-portrait" src="${esc(src)}" alt=""><span class="ms-leader-copy"><small>${esc(labels[change.stat])}</small><b>${esc(name)}</b></span><span class="ms-leader-value"><b>${esc(Number(change.value).toLocaleString(typeof lang === "string" ? lang : "pt-BR"))}</b>${esc(unit)}</span></div>`;
+    }).join(""));
   }
 
   const REVIVE_COST = 4, KILL_COINS = 2;
