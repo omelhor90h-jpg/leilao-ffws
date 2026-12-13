@@ -2,7 +2,7 @@
   "teams": [
     {
       "n": "Alfa 34",
-      "s": "A34",
+      "s": "AF",
       "logo": "/img/themes/copa/teams/alfa34.webp",
       "logoLight": "/img/themes/copa/teams/alfa34-light.webp"
     },
@@ -44,7 +44,7 @@
     },
     {
       "n": "Vasco eSports",
-      "s": "VASCO",
+      "s": "VG",
       "logo": "/img/themes/copa/teams/vascoesports.webp"
     },
     {
@@ -75,7 +75,7 @@
     },
     {
       "n": "DR3 PIT",
-      "s": "DP",
+      "s": "PIT",
       "logo": "/img/themes/copa/teams/dr3pit.webp",
       "logoLight": "/img/themes/copa/teams/dr3pit-light.webp"
     },
@@ -97,7 +97,7 @@
     },
     {
       "n": "MG7",
-      "s": "M",
+      "s": "MG7",
       "logo": "/img/themes/copa/teams/mg7.webp"
     },
     {
@@ -124,7 +124,7 @@
     },
     {
       "n": "XLD Gaming",
-      "s": "XG",
+      "s": "XLD",
       "logo": "/img/themes/copa/teams/xldgaming.webp"
     }
   ],

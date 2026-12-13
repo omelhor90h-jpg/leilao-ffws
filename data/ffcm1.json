@@ -51,7 +51,7 @@
     {
       "n": "Influence Rage",
       "s": "INF",
-      "logo": "/img/themes/br1/teams/influencerage.webp"
+      "logo": "/img/themes/ffcm/logos/inf.png"
     },
     {
       "n": "RUSH Gaming",
@@ -71,12 +71,13 @@
     {
       "n": "AXS",
       "s": "AXS",
-      "logo": "/img/themes/br1/teams/axs.webp"
+      "logo": "/img/themes/br1/teams/axsfusion.webp",
+      "logoLight": "/img/themes/br1/teams/axsfusion-light.webp"
     },
     {
       "n": "Loops Esports",
       "s": "LOOPS",
-      "logo": "/img/themes/br1/teams/loops.webp"
+      "logo": "/laff/logos/LOOPS.png"
     },
     {
       "n": "Outplay Esports",
