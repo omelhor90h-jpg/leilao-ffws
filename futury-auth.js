@@ -136,14 +136,16 @@ module.exports=function install(socket,read,save,members,limited,onIdentity,sand
   },true);
   reply("ftLogin",({nick,password,code,next,confirmation})=>{
     if(typeof nick!=="string"||typeof password!=="string"||Buffer.byteLength(password)>72)throw Error();
-    const all=accounts(),a=all[key(nick)];
+    const all=accounts(),login=key(nick.trim());
+    const aliases=Object.values(all).filter(account=>account.active&&account.display&&key(account.display)===login);
+    const a=Object.hasOwn(all,login)?all[login]:aliases.length===1?aliases[0]:null;
     if(!a?.active)throw Error();
     if(a.password){
       if(!bcrypt.compareSync(password,a.password))throw Error();
       return session(a,all);
     }
     if(password!==temporary(a)&&!(a.custom&&!a.tagPw&&password===a.role))throw Error(); // contas do painel criadas antes do NICK-TAG ainda entram com o cargo
-    if(typeof code!=="string"||hash(code)!==a.activation)throw Error();
+    if(typeof code!=="string"||hash(code.trim())!==a.activation)throw Error();
     if(next==null)return {change:true,account:publicAccount(a)};
     validate(a,next,confirmation);a.password=bcrypt.hashSync(next,10);delete a.activation;a.sessions={};
     return session(a,all);

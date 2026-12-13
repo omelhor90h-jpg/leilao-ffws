@@ -105,14 +105,14 @@
     {
       "n": "KUNAL",
       "team": "Revenant XSpark",
-      "r": 90,
+      "r": 94,
       "fl": "india",
       "role": "BOMBER"
     },
     {
       "n": "ARSH",
       "team": "Revenant XSpark",
-      "r": 90,
+      "r": 98,
       "fl": "india",
       "role": "RUSHER",
       "photo": "/img/themes/ffmic/portraits/revenantxspark/arsh.webp"
@@ -120,21 +120,21 @@
     {
       "n": "SOHAN",
       "team": "Revenant XSpark",
-      "r": 90,
+      "r": 99,
       "fl": "india",
       "role": "RUSHER"
     },
     {
       "n": "VINCENT",
       "team": "Revenant XSpark",
-      "r": 90,
+      "r": 95,
       "fl": "india",
       "role": "SNIPER"
     },
     {
       "n": "BLACK",
       "team": "Revenant XSpark",
-      "r": 90,
+      "r": 95,
       "fl": "india",
       "role": "RUSHER",
       "igl": true,
@@ -143,7 +143,7 @@
     {
       "n": "KD",
       "team": "Team Apex Gaming",
-      "r": 85,
+      "r": 97,
       "fl": "india",
       "role": "SNIPER",
       "igl": true,
@@ -152,7 +152,7 @@
     {
       "n": "SAHIL",
       "team": "Team Apex Gaming",
-      "r": 80,
+      "r": 93,
       "fl": "india",
       "role": "BOMBER",
       "photo": "/img/themes/ewc/portraits/tag/sahil.webp"
@@ -160,7 +160,7 @@
     {
       "n": "SHOTO",
       "team": "Team Apex Gaming",
-      "r": 89,
+      "r": 95,
       "fl": "india",
       "role": "RUSHER",
       "photo": "/img/themes/ewc/portraits/tag/shoto.webp"
@@ -168,7 +168,7 @@
     {
       "n": "WOLVIN",
       "team": "Team Apex Gaming",
-      "r": 82,
+      "r": 96,
       "fl": "india",
       "role": "RUSHER",
       "photo": "/img/themes/ewc/portraits/tag/wolvin.webp"
@@ -184,7 +184,7 @@
     {
       "n": "KOUSHIK",
       "team": "Clutza Esports",
-      "r": 88,
+      "r": 84,
       "fl": "india",
       "role": "BOMBER",
       "photo": "/img/themes/ffmic/portraits/clutzaesports/koushik.webp"
@@ -192,21 +192,21 @@
     {
       "n": "BULLY07",
       "team": "Clutza Esports",
-      "r": 88,
+      "r": 81,
       "fl": "india",
       "role": "SNIPER"
     },
     {
       "n": "KLAUS06",
       "team": "Clutza Esports",
-      "r": 88,
+      "r": 79,
       "fl": "india",
       "role": "RUSHER"
     },
     {
       "n": "SHUBH25",
       "team": "Clutza Esports",
-      "r": 88,
+      "r": 82,
       "fl": "india",
       "role": "RUSHER"
     },
@@ -221,7 +221,7 @@
     {
       "n": "ANUBHAV",
       "team": "NG Pros",
-      "r": 87,
+      "r": 83,
       "fl": "india",
       "role": "BOMBER"
     },
@@ -235,56 +235,56 @@
     {
       "n": "WHITEGHOST",
       "team": "NG Pros",
-      "r": 87,
+      "r": 88,
       "fl": "india",
       "role": "SNIPER"
     },
     {
       "n": "GOPUOP",
       "team": "NG Pros",
-      "r": 87,
+      "r": 86,
       "fl": "india",
       "role": "RUSHER"
     },
     {
       "n": "WILDFOX9",
       "team": "NG Pros",
-      "r": 87,
+      "r": 77,
       "fl": "india",
       "role": "RUSHER"
     },
     {
       "n": "YOGI",
       "team": "Godlike Esports",
-      "r": 85,
+      "r": 80,
       "fl": "india",
       "role": "SNIPER"
     },
     {
       "n": "ECO",
       "team": "Godlike Esports",
-      "r": 85,
+      "r": 82,
       "fl": "india",
       "role": "BOMBER"
     },
     {
       "n": "NANCY",
       "team": "Godlike Esports",
-      "r": 85,
+      "r": 87,
       "fl": "india",
       "role": "RUSHER"
     },
     {
       "n": "MARCO",
       "team": "Godlike Esports",
-      "r": 85,
+      "r": 92,
       "fl": "india",
       "role": "RUSHER"
     },
     {
       "n": "MANI7",
       "team": "Godlike Esports",
-      "r": 85,
+      "r": 87,
       "fl": "india",
       "role": "RUSHER"
     },
@@ -308,7 +308,7 @@
     {
       "n": "BLOOD14",
       "team": "TSG Pros",
-      "r": 80,
+      "r": 94,
       "fl": "india",
       "role": "RUSHER",
       "photo": "/photos/globals/jogadores/BLOOD14.png"
@@ -316,21 +316,21 @@
     {
       "n": "SOMI",
       "team": "TSG Pros",
-      "r": 90,
+      "r": 81,
       "fl": "india",
       "role": "RUSHER"
     },
     {
       "n": "ARJUNN",
       "team": "TSG Pros",
-      "r": 90,
+      "r": 89,
       "fl": "india",
       "role": "SNIPER"
     },
     {
       "n": "DAAFIQ",
       "team": "Resurrection Esports",
-      "r": 90,
+      "r": 88,
       "fl": "india",
       "role": "RUSHER",
       "photo": "/img/themes/ffmic/portraits/resurrectionesports/daafiq.webp"
@@ -338,7 +338,7 @@
     {
       "n": "ZIYAN",
       "team": "Resurrection Esports",
-      "r": 90,
+      "r": 94,
       "fl": "india",
       "role": "SNIPER",
       "photo": "/img/themes/ffmic/portraits/resurrectionesports/ziyan.webp"
@@ -346,7 +346,7 @@
     {
       "n": "SIDAK",
       "team": "Resurrection Esports",
-      "r": 90,
+      "r": 84,
       "fl": "india",
       "role": "BOMBER",
       "photo": "/img/themes/ffmic/portraits/resurrectionesports/sidak.webp"
@@ -362,7 +362,7 @@
     {
       "n": "KRISH",
       "team": "Resurrection Esports",
-      "r": 86,
+      "r": 90,
       "fl": "india",
       "role": "RUSHER",
       "photo": "/globals/players/KRISH.webp"
@@ -370,28 +370,28 @@
     {
       "n": "ANSHU26",
       "team": "4 ENDS",
-      "r": 81,
+      "r": 75,
       "fl": "india",
       "role": "BOMBER"
     },
     {
       "n": "ARYAN08",
       "team": "4 ENDS",
-      "r": 81,
+      "r": 74,
       "fl": "india",
       "role": "SNIPER"
     },
     {
       "n": "VEER17",
       "team": "4 ENDS",
-      "r": 81,
+      "r": 80,
       "fl": "india",
       "role": "RUSHER"
     },
     {
       "n": "PIYUSH17",
       "team": "4 ENDS",
-      "r": 81,
+      "r": 74,
       "fl": "india",
       "role": "RUSHER"
     },
@@ -405,7 +405,7 @@
     {
       "n": "SHANKY",
       "team": "Total Gaming Esports",
-      "r": 77,
+      "r": 90,
       "fl": "india",
       "role": "RUSHER",
       "photo": "/img/themes/ewc/portraits/tge/shanky.webp"
@@ -413,7 +413,7 @@
     {
       "n": "WOTA",
       "team": "Total Gaming Esports",
-      "r": 79,
+      "r": 98,
       "fl": "india",
       "role": "RUSHER",
       "photo": "/img/themes/ewc/portraits/tge/wota.webp"
@@ -421,7 +421,7 @@
     {
       "n": "MAFIA",
       "team": "Total Gaming Esports",
-      "r": 81,
+      "r": 98,
       "fl": "india",
       "role": "SNIPER",
       "photo": "/img/themes/ewc/portraits/tge/mafia.webp"
@@ -429,7 +429,7 @@
     {
       "n": "AZTEC",
       "team": "Total Gaming Esports",
-      "r": 76,
+      "r": 88,
       "fl": "india",
       "role": "BOMBER",
       "igl": true,
@@ -446,7 +446,7 @@
     {
       "n": "XDIVINE",
       "team": "Insane Power",
-      "r": 82,
+      "r": 79,
       "fl": "india",
       "role": "BOMBER",
       "photo": "/img/themes/ffmic/portraits/insanepower/xdivine.webp"
@@ -454,14 +454,14 @@
     {
       "n": "ROSHAN",
       "team": "Insane Power",
-      "r": 82,
+      "r": 78,
       "fl": "india",
       "role": "RUSHER"
     },
     {
       "n": "WETTY",
       "team": "Insane Power",
-      "r": 82,
+      "r": 75,
       "fl": "india",
       "role": "RUSHER"
     },
@@ -475,28 +475,28 @@
     {
       "n": "AAYUSH",
       "team": "Insane Power",
-      "r": 82,
+      "r": 87,
       "fl": "india",
       "role": "RUSHER"
     },
     {
       "n": "RYNOX14",
       "team": "Black Flag Army",
-      "r": 83,
+      "r": 77,
       "fl": "india",
       "role": "SNIPER"
     },
     {
       "n": "RODGER26",
       "team": "Black Flag Army",
-      "r": 83,
+      "r": 74,
       "fl": "india",
       "role": "BOMBER"
     },
     {
       "n": "ASKELAD",
       "team": "Black Flag Army",
-      "r": 83,
+      "r": 80,
       "fl": "india",
       "role": "RUSHER"
     },
@@ -510,7 +510,7 @@
     {
       "n": "EGG",
       "team": "Black Flag Army",
-      "r": 83,
+      "r": 86,
       "fl": "india",
       "role": "SNIPER"
     },
@@ -524,7 +524,7 @@
     {
       "n": "JACK07",
       "team": "S8UL Esports",
-      "r": 79,
+      "r": 91,
       "fl": "india",
       "role": "RUSHER",
       "photo": "/img/themes/ewc/portraits/s8ul/jack07.webp"
@@ -532,7 +532,7 @@
     {
       "n": "NOOR18",
       "team": "S8UL Esports",
-      "r": 77,
+      "r": 92,
       "fl": "india",
       "role": "RUSHER",
       "photo": "/img/themes/ewc/portraits/s8ul/noor18.webp"
@@ -540,7 +540,7 @@
     {
       "n": "TROLL",
       "team": "S8UL Esports",
-      "r": 86,
+      "r": 96,
       "fl": "india",
       "role": "SNIPER",
       "igl": true,
@@ -549,7 +549,7 @@
     {
       "n": "BUNNY",
       "team": "S8UL Esports",
-      "r": 77,
+      "r": 94,
       "fl": "india",
       "role": "RUSHER",
       "photo": "/img/themes/ewc/portraits/s8ul/bunny.webp"
@@ -557,21 +557,21 @@
     {
       "n": "TIGER",
       "team": "Nebula Esports",
-      "r": 81,
+      "r": 84,
       "fl": "india",
       "role": "SNIPER"
     },
     {
       "n": "SWARUP",
       "team": "Nebula Esports",
-      "r": 81,
+      "r": 78,
       "fl": "india",
       "role": "RUSHER"
     },
     {
       "n": "SPARK",
       "team": "Nebula Esports",
-      "r": 81,
+      "r": 78,
       "fl": "india",
       "role": "RUSHER"
     },
@@ -585,21 +585,21 @@
     {
       "n": "PATLUUU",
       "team": "Nebula Esports",
-      "r": 81,
+      "r": 74,
       "fl": "india",
       "role": "BOMBER"
     },
     {
       "n": "KID",
       "team": "Rackers Esports",
-      "r": 79,
+      "r": 76,
       "fl": "india",
       "role": "RUSHER"
     },
     {
       "n": "SHOBHIT13",
       "team": "Rackers Esports",
-      "r": 79,
+      "r": 80,
       "fl": "india",
       "role": "RUSHER"
     },
@@ -620,7 +620,7 @@
     {
       "n": "TANESH",
       "team": "Rackers Esports",
-      "r": 79,
+      "r": 76,
       "fl": "india",
       "role": "SNIPER"
     },
@@ -634,21 +634,21 @@
     {
       "n": "ADEEB",
       "team": "Desi Gamers Esports",
-      "r": 85,
+      "r": 95,
       "fl": "india",
       "role": "RUSHER"
     },
     {
       "n": "HASAN",
       "team": "Desi Gamers Esports",
-      "r": 85,
+      "r": 88,
       "fl": "india",
       "role": "RUSHER"
     },
     {
       "n": "SHOKOTRIX",
       "team": "Desi Gamers Esports",
-      "r": 85,
+      "r": 86,
       "fl": "india",
       "role": "SNIPER"
     },
@@ -662,105 +662,105 @@
     {
       "n": "RUDRA21",
       "team": "The W Squad",
-      "r": 82,
+      "r": 89,
       "fl": "india",
       "role": "RUSHER"
     },
     {
       "n": "BULLZ74",
       "team": "The W Squad",
-      "r": 82,
+      "r": 86,
       "fl": "india",
       "role": "SNIPER"
     },
     {
       "n": "ADITYA01",
       "team": "The W Squad",
-      "r": 82,
+      "r": 79,
       "fl": "india",
       "role": "RUSHER"
     },
     {
       "n": "WSPARK",
       "team": "The W Squad",
-      "r": 82,
+      "r": 74,
       "fl": "india",
       "role": "RUSHER"
     },
     {
       "n": "VISHAAL",
       "team": "The W Squad",
-      "r": 82,
+      "r": 77,
       "fl": "india",
       "role": "RUSHER"
     },
     {
       "n": "INSANE",
       "team": "LR7 Esports",
-      "r": 79,
+      "r": 88,
       "fl": "india",
       "role": "RUSHER"
     },
     {
       "n": "ARUP",
       "team": "LR7 Esports",
-      "r": 79,
+      "r": 76,
       "fl": "india",
       "role": "BOMBER"
     },
     {
       "n": "SUBHO",
       "team": "LR7 Esports",
-      "r": 79,
+      "r": 82,
       "fl": "india",
       "role": "RUSHER"
     },
     {
       "n": "YUNO",
       "team": "LR7 Esports",
-      "r": 79,
+      "r": 80,
       "fl": "india",
       "role": "RUSHER"
     },
     {
       "n": "ZAP",
       "team": "LR7 Esports",
-      "r": 79,
+      "r": 85,
       "fl": "india",
       "role": "SNIPER"
     },
     {
       "n": "PAWDI",
       "team": "Orangutan x Elite",
-      "r": 88,
+      "r": 94,
       "fl": "india",
       "role": "SNIPER"
     },
     {
       "n": "CROPSE",
       "team": "Orangutan x Elite",
-      "r": 88,
+      "r": 93,
       "fl": "india",
       "role": "RUSHER"
     },
     {
       "n": "PIKOLO",
       "team": "Orangutan x Elite",
-      "r": 88,
+      "r": 92,
       "fl": "india",
       "role": "BOMBER"
     },
     {
       "n": "SOUL",
       "team": "Orangutan x Elite",
-      "r": 88,
+      "r": 86,
       "fl": "india",
       "role": "RUSHER"
     },
     {
       "n": "JOHAN",
       "team": "Orangutan x Elite",
-      "r": 88,
+      "r": 86,
       "fl": "india",
       "role": "RUSHER"
     }

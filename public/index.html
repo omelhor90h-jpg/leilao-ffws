@@ -73,7 +73,7 @@ table{width:100%;border-collapse:collapse}td,th{padding:6px 8px;text-align:left;
 .home-champ-info .hci-txt{display:flex;flex-direction:column;min-width:0}
 .home-champ-info .hci-txt b{font-size:14px}
 .home-champ-info .hci-txt small{font-size:11px;color:var(--mut)}
-.home-champ-info .home-region{margin-left:auto;flex:none}
+.home-champ-info .home-region{margin-left:auto;flex:0 1 auto;min-width:0;justify-content:flex-end;text-align:right}
 .champ-dialog{border:none;border-radius:14px;padding:0;width:min(780px,94vw);max-height:88vh;background:var(--k2);color:var(--w);border-left:4px solid var(--y);overflow:auto}
 .champ-dialog::backdrop{background:rgba(0,0,0,.6)}
 .champ-dialog .champ-close{position:sticky;top:0;display:flex;justify-content:flex-end;margin:0;padding:8px 8px 0;background:var(--k2);z-index:3}
@@ -429,15 +429,21 @@ html[data-mode=light][data-theme=laff],html[data-mode=light] .home-grid:has([dat
 button.go{background:linear-gradient(135deg,var(--y),color-mix(in srgb,var(--y) 78%,#fff));color:#14110d;border:0;box-shadow:0 6px 18px color-mix(in srgb,var(--y) 28%,transparent);letter-spacing:.02em}
 button.go:hover:not(:disabled){filter:brightness(1.06);transform:translateY(-1px)}
 .home-card .home-form{gap:18px;margin-top:16px}
-@media(min-width:851px){.home-grid{grid-template-columns:minmax(0,1.13fr) minmax(0,.87fr)}}
+@media(min-width:851px){
+  .home-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+  .home-grid>.home-card{display:grid;grid-template-rows:auto auto 1fr auto}
+  .home-grid>.rooms-card{grid-template-rows:auto 1fr auto}
+  .home-grid .home-champ-info,.home-grid .public-rooms{align-self:start}
+}
 #homeChamps{display:grid;gap:16px}
 .home-champ-tabs{display:flex;gap:6px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--ln)}
 .home-champ-tabs button{flex:1;padding:8px 12px;font-weight:700}
 .home-champ-tabs button[aria-pressed=true]{border-color:var(--y);background:color-mix(in srgb,var(--y) 13%,var(--b2));color:var(--yt)}
 .home-champ-pane:not([hidden]){display:grid;gap:14px}
 .home-region{display:flex;align-items:center;flex-wrap:wrap;gap:3px;color:var(--mut);font-size:10px;line-height:1.2}
-.home-champ .home-region img{width:14px;height:10px;object-fit:cover;border-radius:2px}
+.home-champ .home-region img,.home-champ-info .home-region img{width:14px;height:10px;object-fit:cover;border-radius:2px}
 .home-region span:last-child{margin-inline-start:2px}
+.home-champion{display:block;font-size:10px;line-height:1.3;font-weight:700;color:var(--yt);overflow-wrap:anywhere}
 .home-champ-group h3{margin:0 0 8px;padding-left:9px;border-left:2px solid var(--y);font-size:.9rem;line-height:1.3}
 .home-champs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .home-champ{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:9px;min-height:66px;padding:9px;border-radius:10px;background:var(--b2);border:1px solid var(--ln);text-align:left;min-width:0;transition:border-color .15s,background .15s,transform .12s}
@@ -529,7 +535,10 @@ button.go:hover:not(:disabled){filter:brightness(1.06);transform:translateY(-1px
 .lobby-grid .tm-who { min-width: 0; }
 .lobby-invite .logos{grid-template-columns:repeat(auto-fill,minmax(61px,1fr))}
 .lobby-invite .logos button{display:grid;grid-template-rows:36px auto;justify-items:center;align-content:center;gap:4px;min-width:0;aspect-ratio:auto;min-height:64px;padding:5px 3px}
-.lobby-logo-art{display:grid;place-items:center;width:36px;height:36px}
+.lobby-logo-art{display:grid;grid-template:36px/minmax(0,36px);place-items:center;width:36px;height:36px}
+.lobby-logo-art>*{grid-area:1/1;min-width:0;min-height:0}
+.lobby-invite .lobby-logo-art img{width:100%;height:100%;max-width:36px;max-height:36px;object-fit:contain}
+.lobby-invite .logos button.on{background:var(--b2);color:var(--w);border-color:var(--y)}
 .lobby-logo-tag{max-width:100%;overflow-wrap:anywhere;font-size:.66rem;line-height:1.1;text-align:center}
 .lobby-settings-group{padding:13px 0;border-top:1px solid var(--ln)}
 .lobby-settings-group h4{margin:0 0 10px;color:var(--mut);font-size:.8rem;text-transform:uppercase;letter-spacing:.06em}
@@ -786,7 +795,7 @@ html[data-mode="light"] .auction-sold .as-team:not(:has(.lg-l)) img {
   #auctionSaleStamps:has(> :nth-child(2)) { grid-template-columns: repeat(2, minmax(0, min(calc(50% - 5px), 96px))); }
 }
 @media (prefers-reduced-motion: reduce) { .auction-sold .as-stamp { animation: none; } }
-</style><link rel="stylesheet" href="/profile-view.css?v=gff"><script defer src="/profile-view.js"></script></head><body><main><div class="top" id="top"></div><section class="mural-cover" hidden aria-labelledby="muralTitle"><div class="mural-wall" aria-hidden="true"></div><div class="mural-content"><span class="mural-champ" id="muralChampName">FFWS-BR</span><h1 id="muralTitle">Leilão FFWS</h1><p id="muralSubtitle">R$ 100 pra cada técnico</p><a href="#jogar" data-mural-jump>Jogar</a><a href="#rankBox" data-mural-jump>Ranking</a></div><button class="mural-motion" type="button" id="muralMotion">Pausar animação</button></section><div id="notice" class="panel" style="display:none;margin-bottom:12px;border-left-color:var(--p)"></div><section id="sitePoll" class="panel site-poll" hidden aria-label="ENQUETE FUTURY" data-ui-aria-label="ENQUETE FUTURY"></section><div id="roomToolbar" class="room-toolbar" style="display:none"><span id="roomRole"></span><button id="takeSeat" type="button" hidden><span class="ui-label" data-ui="Entrar como técnico">Entrar como técnico</span></button><button id="leaveRoom" type="button"><span class="ui-label" data-ui="Sair da sala">Sair da sala</span></button></div><div class="home-account-actions"><button id="ftProfile" type="button">Perfil</button><button id="ftSignIn" type="button" hidden>Entrar</button></div><div id="ftBanner" hidden></div><dialog id="ftEntry" aria-labelledby="ftEntryTitle"><button type="button" id="ftClose" aria-label="Fechar" title="Fechar">✕</button><header class="ft-entry-hero"><div><img class="ft-brand" src="/futury/logo.png" alt="FUTURY"><h2 id="ftEntryTitle">Entre no Leilão FFWS</h2><p>FUTURY — Patrocinadora Oficial do Leilão FFWS</p></div><img src="/futury/mascote-natal.png" alt=""></header><div class="ft-entry-options"><section class="ft-panel" id="ftPanelFt"><h3>Conta FUTURY</h3><p>Acesso exclusivo para membros da organização.</p><button type="button" class="ft-pick" data-ft="ft">Entrar com conta FUTURY</button><form id="ftLogin"><label>Nick <input name="nick" autocomplete="username" required></label><label>Senha <input name="password" type="password" autocomplete="current-password" required></label><label><input id="ftShow" type="checkbox"> Mostrar senha</label><label>Código de ativação, se for o primeiro acesso <input name="code" autocomplete="off"></label><div id="ftNew" hidden><p id="ftNewText">Bem-vindo à FUTURY! Por questões de segurança, você precisa alterar sua senha antes de continuar.</p><label>Nova senha <input name="next" type="password" minlength="12" autocomplete="new-password"></label><label>Confirme <input name="confirmation" type="password" minlength="12" autocomplete="new-password"></label><meter id="ftStrength" max="16" value="0"></meter></div><button id="ftEnter">Entrar</button></form></section><section class="ft-panel" id="ftGuestPanel"><h3>Convidados</h3><p>Jogue sem conta, só com o seu nick.</p><form id="ftGuest"><label>Seu nick <input maxlength="18" required></label><button>Entrar como convidado</button></form></section><section class="ft-panel" id="ftPanelSp"><h3>Login especial</h3><p>Para as contas de Colaborador, Idealizador e CEO.</p><button type="button" class="ft-pick" data-ft="sp">Usar login especial</button></section></div><section id="ftMe" hidden><div class="ft-me-head"><span class="ft-me-avatar" id="ftMeAvatar" aria-hidden="true"></span><div><small>Conectado como</small><strong id="ftMeName"></strong><span id="ftMeLogin"></span></div></div><div id="ftAnalystBadges" class="ft-account-actions"></div><form id="ftRename" hidden><label>Nome que aparece no site <input name="name" maxlength="18" required></label><button>Salvar nome</button></form><div class="ft-me-actions"><button id="myFFWSProfile" type="button">Meu desempenho</button><button id="ftChange" type="button" hidden>Alterar senha</button><button id="ftLogout" type="button" hidden>Sair da conta</button></div></section><p id="ftStatus" role="status"></p></dialog><div id="v"></div><details class="panel ft-page" id="ftPage"><summary>FUTURY</summary><div id="ftContent"></div></details><section id="extras" hidden class="panel"><details id="chatBox"><summary data-ui="Chat da sala">Chat da sala</summary><div id="matchChatLog" role="log"></div><form id="matchForm"><input id="matchText" data-ui-placeholder="Digite uma mensagem" data-ui-aria-label="Digite uma mensagem" maxlength="300" required><button data-ui="Enviar">Enviar</button></form></details></section><details class="panel" id="rankBox"><summary><span class="rank-title"><span aria-hidden="true">🏆</span> <span data-ui="Rankings">Rankings</span></span></summary><div class="rank-head"><div class="rank-tabs" role="group" aria-label="Rankings"><button type="button" data-rank="coach" aria-pressed="true" data-ui="Técnicos">Técnicos</button><button type="button" data-rank="player" aria-pressed="false" data-ui="Jogadores">Jogadores</button><button type="button" data-rank="records" aria-pressed="false" data-ui="Recordes">Recordes</button></div><div class="rank-sort" role="group"><button type="button" data-sort="kills" aria-pressed="true" data-ui="Abates">Abates</button><button type="button" data-sort="booyahs" aria-pressed="false">Booyahs</button><button type="button" data-sort="titles" aria-pressed="false" data-ui="Títulos">Títulos</button></div></div><label class="rank-champ"><span data-ui="Campeonato">Campeonato</span><select id="rankChamp"><option value="" data-ui="Todos">Todos</option></select></label><div id="rankRows" aria-live="polite"></div></details><footer class="site-footer"><a class="support-btn" href="https://wa.me/5521986093300" target="_blank" rel="noopener noreferrer">Assinar pelo WhatsApp</a><a class="support-btn" href="https://livepix.gg/leilaoffws" target="_blank" rel="noopener noreferrer"><span class="ui-label" data-ui="💚 Apoiar com Pix">💚 Apoiar com Pix</span></a><a href="https://www.instagram.com/leilao_ffws/" target="_blank" rel="noopener noreferrer">Instagram · @leilao_ffws</a><span><span class="ui-label" data-ui="Créditos · pedroW">Créditos · pedroW</span></span><a href="https://www.instagram.com/pedro.analyst/" target="_blank" rel="noopener noreferrer">Instagram · @pedro.analyst</a><a href="https://x.com/pedroo7w" target="_blank" rel="noopener noreferrer">X · @pedroo7w</a><button id="feedbackOpen" type="button"><span class="ui-label" data-ui="Enviar feedback">Enviar feedback</span></button></footer></main>
+</style><link rel="stylesheet" href="/profile-view.css?v=gff"><script defer src="/profile-view.js"></script></head><body><main><div class="top" id="top"></div><section class="mural-cover" hidden aria-labelledby="muralTitle"><div class="mural-wall" aria-hidden="true"></div><div class="mural-content"><span class="mural-champ" id="muralChampName">FFWS-BR</span><h1 id="muralTitle">Leilão FFWS</h1><p id="muralSubtitle">R$ 100 pra cada técnico</p><a href="#jogar" data-mural-jump>Jogar</a><a href="#rankBox" data-mural-jump>Ranking</a></div><button class="mural-motion" type="button" id="muralMotion">Pausar animação</button></section><div id="notice" class="panel" style="display:none;margin-bottom:12px;border-left-color:var(--p)"></div><section id="sitePoll" class="panel site-poll" hidden aria-label="ENQUETE FUTURY" data-ui-aria-label="ENQUETE FUTURY"></section><div id="roomToolbar" class="room-toolbar" style="display:none"><span id="roomRole"></span><button id="takeSeat" type="button" hidden><span class="ui-label" data-ui="Entrar como técnico">Entrar como técnico</span></button><button id="leaveRoom" type="button"><span class="ui-label" data-ui="Sair da sala">Sair da sala</span></button></div><div class="home-account-actions"><button id="ftProfile" type="button">Perfil</button><button id="ftSignIn" type="button" hidden>Entrar</button></div><div id="ftBanner" hidden></div><dialog id="ftEntry" aria-labelledby="ftEntryTitle"><button type="button" id="ftClose" aria-label="Fechar" title="Fechar">✕</button><header class="ft-entry-hero"><div><img class="ft-brand" src="/futury/logo.png" alt="FUTURY"><h2 id="ftEntryTitle">Entre no Leilão FFWS</h2><p>FUTURY — Patrocinadora Oficial do Leilão FFWS</p></div><img src="/futury/mascote-natal.png" alt=""></header><div class="ft-entry-options"><section class="ft-panel" id="ftPanelFt"><h3>Conta FUTURY</h3><p>Para membros da FUTURY e apoiadores com conta cadastrada.</p><button type="button" class="ft-pick" data-ft="ft">Entrar com conta FUTURY</button><form id="ftLogin"><label>Nick <input name="nick" autocomplete="username" required></label><label>Senha <input name="password" type="password" autocomplete="current-password" required></label><label><input id="ftShow" type="checkbox"> Mostrar senha</label><label>Código de ativação, se for o primeiro acesso <input name="code" autocomplete="off"></label><div id="ftNew" hidden><p id="ftNewText">Bem-vindo à FUTURY! Por questões de segurança, você precisa alterar sua senha antes de continuar.</p><label>Nova senha <input name="next" type="password" minlength="12" autocomplete="new-password"></label><label>Confirme <input name="confirmation" type="password" minlength="12" autocomplete="new-password"></label><meter id="ftStrength" max="16" value="0"></meter></div><button id="ftEnter">Entrar</button></form></section><section class="ft-panel" id="ftGuestPanel"><h3>Convidados</h3><p>Jogue sem conta, só com o seu nick.</p><form id="ftGuest"><label>Seu nick <input maxlength="18" required></label><button>Entrar como convidado</button></form></section><section class="ft-panel" id="ftPanelSp"><h3>Login especial</h3><p>Para as contas de Colaborador, Idealizador e CEO.</p><button type="button" class="ft-pick" data-ft="sp">Usar login especial</button></section></div><section id="ftMe" hidden><div class="ft-me-head"><span class="ft-me-avatar" id="ftMeAvatar" aria-hidden="true"></span><div><small>Conectado como</small><strong id="ftMeName"></strong><span id="ftMeLogin"></span></div></div><div id="ftAnalystBadges" class="ft-account-actions"></div><form id="ftRename" hidden><label>Nome que aparece no site <input name="name" maxlength="18" required></label><button>Salvar nome</button></form><div class="ft-me-actions"><button id="myFFWSProfile" type="button">Meu desempenho</button><button id="ftChange" type="button" hidden>Alterar senha</button><button id="ftLogout" type="button" hidden>Sair da conta</button></div></section><p id="ftStatus" role="status"></p></dialog><div id="v"></div><details class="panel ft-page" id="ftPage"><summary>FUTURY</summary><div id="ftContent"></div></details><section id="extras" hidden class="panel"><details id="chatBox"><summary data-ui="Chat da sala">Chat da sala</summary><div id="matchChatLog" role="log"></div><form id="matchForm"><input id="matchText" data-ui-placeholder="Digite uma mensagem" data-ui-aria-label="Digite uma mensagem" maxlength="300" required><button data-ui="Enviar">Enviar</button></form></details></section><details class="panel" id="rankBox"><summary><span class="rank-title"><span aria-hidden="true">🏆</span> <span data-ui="Rankings">Rankings</span></span></summary><div class="rank-head"><div class="rank-tabs" role="group" aria-label="Rankings"><button type="button" data-rank="coach" aria-pressed="true" data-ui="Técnicos">Técnicos</button><button type="button" data-rank="player" aria-pressed="false" data-ui="Jogadores">Jogadores</button><button type="button" data-rank="records" aria-pressed="false" data-ui="Recordes">Recordes</button></div><div class="rank-sort" role="group"><button type="button" data-sort="kills" aria-pressed="true" data-ui="Abates">Abates</button><button type="button" data-sort="booyahs" aria-pressed="false">Booyahs</button><button type="button" data-sort="titles" aria-pressed="false" data-ui="Títulos">Títulos</button></div></div><label class="rank-champ"><span data-ui="Campeonato">Campeonato</span><select id="rankChamp"><option value="" data-ui="Todos">Todos</option></select></label><div id="rankRows" aria-live="polite"></div></details><footer class="site-footer"><a class="support-btn" href="https://wa.me/5521986093300" target="_blank" rel="noopener noreferrer">Assinar pelo WhatsApp</a><a class="support-btn" href="https://livepix.gg/leilaoffws" target="_blank" rel="noopener noreferrer"><span class="ui-label" data-ui="💚 Apoiar com Pix">💚 Apoiar com Pix</span></a><a href="https://www.instagram.com/leilao_ffws/" target="_blank" rel="noopener noreferrer">Instagram · @leilao_ffws</a><span><span class="ui-label" data-ui="Créditos · pedroW">Créditos · pedroW</span></span><a href="https://www.instagram.com/pedro.analyst/" target="_blank" rel="noopener noreferrer">Instagram · @pedro.analyst</a><a href="https://x.com/pedroo7w" target="_blank" rel="noopener noreferrer">X · @pedroo7w</a><button id="feedbackOpen" type="button"><span class="ui-label" data-ui="Enviar feedback">Enviar feedback</span></button></footer></main>
 <dialog id="personModal" aria-labelledby="pmName"><form method="dialog" class="pm-close"><button aria-label="Fechar" data-ui-aria-label="Fechar">✕</button></form><div id="pmBody"></div></dialog>
 <dialog id="feedbackDialog" aria-labelledby="feedbackTitle"><h2 id="feedbackTitle"><span class="ui-label" data-ui="Enviar feedback">Enviar feedback</span></h2><form id="feedbackForm" class="site-fields"><label><span class="ui-label" data-ui="Nick (opcional)">Nick (opcional)</span><input id="feedbackName" maxlength="40"></label><label><span class="ui-label" data-ui="Mensagem">Mensagem</span><textarea id="feedbackMessage" required maxlength="1200"></textarea></label><button class="go"><span class="ui-label" data-ui="Enviar">Enviar</span></button></form><p id="feedbackStatus" role="status"></p><form method="dialog"><button><span class="ui-label" data-ui="Fechar">Fechar</span></button></form></dialog>
 <dialog id="formatDialog" aria-labelledby="formatTitle"><h2 id="formatTitle"></h2><p id="formatDescription"></p><form method="dialog"><button><span class="ui-label" data-ui="Fechar">Fechar</span></button></form></dialog><dialog id="adminDialog" aria-labelledby="adminTitle"><form method="dialog" class="admin-close"><button aria-label="Fechar" data-ui-aria-label="Fechar">×</button></form><header class="admin-head"><div class="admin-shield"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m8 12 3 3 5-6"/></svg></div><h2 id="adminTitle"><span class="ui-label" data-ui="PAINEL ADMINISTRATIVO">PAINEL ADMINISTRATIVO</span></h2><p><span class="ui-label" data-ui="Acesso exclusivo à administração do Leilão FFWS">Acesso exclusivo à administração do Leilão FFWS</span></p></header><form id="adminLoginBox"><div class="site-fields"><label><span class="ui-label" data-ui="Nick administrativo">Nick administrativo</span><input id="adminNick" autocomplete="username" maxlength="128" required></label></div><label for="adminPassword"><span class="ui-label" data-ui="Senha de acesso">Senha de acesso</span></label><div class="admin-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Digite sua senha" data-ui-placeholder="Digite sua senha" required><button type="button" id="adminToggle" aria-label="Mostrar senha" data-ui-aria-label="Mostrar senha" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div><button class="admin-access" id="adminLogin" type="submit"><span class="ui-label" data-ui="ACESSAR PAINEL">ACESSAR PAINEL</span> <span aria-hidden="true">→</span></button></form><div id="adminControls" hidden>
@@ -844,7 +853,8 @@ html[data-mode="light"] .auction-sold .as-team:not(:has(.lg-l)) img {
   <div class="create-room-details"><p id="roomSummary" class="small"></p><button type="button" data-format-info="roomFmt" data-ui="Saiba mais">Saiba mais</button></div>
   <button class="go" id="createConfirm" data-ui="Confirmar e criar sala">Confirmar e criar sala</button>
 </dialog><script src="/socket.io/socket.io.js"></script>
-<script>
+<script src="/site-locales.js?v=1"></script><script>
+const extraLocales=window.FFWS_LOCALES||{};
 const UI_TEXT = {
   "Campeonatos Regionais":{"en":"Regional championships","es":"Campeonatos regionales"},
   "Campeonatos":{"en":"Championships","es":"Campeonatos"},
@@ -1557,7 +1567,7 @@ function alignMural(){document.documentElement.style.setProperty("--scroll-gutte
 addEventListener("resize",alignMural);alignMural();
 document.addEventListener("click",event=>{const link=event.target.closest("[data-mural-jump]");if(!link)return;const dest=document.querySelector(link.hash);if(!dest)return;event.preventDefault();if(dest.id==="rankBox")dest.open=true;dest.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});});
 const muralMotionPreference=matchMedia("(prefers-reduced-motion: reduce)");let muralMotionChoice=null;
-function syncMuralMotion(){const cover=$(".mural-cover");if(!cover)return;const playing=muralMotionChoice??!muralMotionPreference.matches;const motionLabels={pt:["Iniciar animação","Pausar animação"],en:["Play animation","Pause animation"],es:["Iniciar animación","Pausar animación"]};cover.dataset.motion=playing?"playing":"paused";cover.toggleAttribute("data-motion-allowed",muralMotionChoice!==null);const b=$("#muralMotion");if(b)b.textContent=motionLabels[lang][Number(playing)];}
+function syncMuralMotion(){const cover=$(".mural-cover");if(!cover)return;const playing=muralMotionChoice??!muralMotionPreference.matches;const motionLabels={pt:["Iniciar animação","Pausar animação"],en:["Play animation","Pause animation"],es:["Iniciar animación","Pausar animación"]};cover.dataset.motion=playing?"playing":"paused";cover.toggleAttribute("data-motion-allowed",muralMotionChoice!==null);const b=$("#muralMotion");if(b)b.textContent=(motionLabels[lang]||[ui("Iniciar animação"),ui("Pausar animação")])[Number(playing)];}
 {const mm=$("#muralMotion");if(mm)mm.onclick=()=>{muralMotionChoice=!(muralMotionChoice??!muralMotionPreference.matches);syncMuralMotion();};}
 muralMotionPreference.addEventListener("change",syncMuralMotion);
 const muralThemes=()=>Object.entries(DT.themes).filter(([id,theme])=>!theme.locked && DT.catalog?.[id]?.some(card=>card.k==="p"));
@@ -1625,18 +1635,18 @@ function startMuralAuction(){const cover=$(".mural-cover");if(!cover)return;
   const syncVisibility=()=>cover.toggleAttribute("data-page-hidden",document.hidden);
   document.addEventListener("visibilitychange",syncVisibility);syncVisibility();
   if ("IntersectionObserver" in window) new IntersectionObserver(([entry]) => { cover.toggleAttribute("data-offscreen", !entry.isIntersecting); }).observe(cover);const messages={pt:["LANCE","VENDIDO"],en:["BID","SOLD"],es:["PUJA","VENDIDO"]};const active=new Map();let nextBidAt=0,clock=0,previousTime=performance.now();
- function showBid(card,state){const bid=card.querySelector(".ar-bid");card.classList.add("bidding");bid.textContent=messages[lang][0];bid.classList.remove("pop");void bid.offsetWidth;bid.classList.add("pop");state.bidsLeft--;state.deadline=clock+480;}
+ function showBid(card,state){const bid=card.querySelector(".ar-bid");card.classList.add("bidding");bid.textContent=(messages[lang]?.[0]||ui("LANCE"));bid.classList.remove("pop");void bid.offsetWidth;bid.classList.add("pop");state.bidsLeft--;state.deadline=clock+480;}
  function begin(card,quick){if(active.has(card))return;const state={bidsLeft:quick?1:3,sold:false};active.set(card,state);showBid(card,state);}
- function sell(card){const stamp=card.querySelector(".ar-stamp");const theme=card.closest(".mural-wall")?.dataset.theme;const teams=(DT.teams?.[theme]||[]).filter(t=>t.logo);const buyer=teams[Math.floor(Math.random()*teams.length)];const label=document.createElement("b");label.textContent=messages[lang][1];stamp.replaceChildren();if(buyer)stamp.insertAdjacentHTML("afterbegin",lg(buyer.n,theme));stamp.append(label);card.classList.replace("bidding","sold");}
+ function sell(card){const stamp=card.querySelector(".ar-stamp");const theme=card.closest(".mural-wall")?.dataset.theme;const teams=(DT.teams?.[theme]||[]).filter(t=>t.logo);const buyer=teams[Math.floor(Math.random()*teams.length)];const label=document.createElement("b");label.textContent=(messages[lang]?.[1]||ui("VENDIDO"));stamp.replaceChildren();if(buyer)stamp.insertAdjacentHTML("afterbegin",lg(buyer.n,theme));stamp.append(label);card.classList.replace("bidding","sold");}
  cover.addEventListener("click",event=>{const card=event.target.closest(".mural-card");if(card&&cover.dataset.motion==="playing")begin(card,true);});
  setInterval(()=>{const now=performance.now();const elapsed=now-previousTime;previousTime=now;if(cover.hidden||document.hidden||cover.dataset.motion!=="playing")return;const bounds=cover.getBoundingClientRect();if(bounds.bottom<0||bounds.top>=innerHeight)return;clock+=Math.min(elapsed,180);for(const[card,state]of active){if(!card.isConnected){active.delete(card);continue;}if(clock<state.deadline)continue;if(state.sold){card.classList.remove("sold");active.delete(card);}else if(state.bidsLeft){showBid(card,state);}else{sell(card);state.sold=true;state.deadline=clock+4200;}}if(clock<nextBidAt)return;const visible=[...cover.querySelectorAll(".mural-card")].filter(card=>{if(active.has(card))return false;const box=card.getBoundingClientRect();return box.left+box.width*.35>bounds.left+bounds.width*.38&&box.right<bounds.right+box.width*.1&&box.top+box.height*.3>Math.max(bounds.top,0)&&box.bottom-box.height*.3<Math.min(bounds.bottom,innerHeight);});if(visible.length)begin(visible[Math.floor(Math.random()*visible.length)]);nextBidAt=clock+(visible.length?1800:350);},120);}
 startMuralAuction();
 // ----- fim capa mural -----
 
 const ls={get:(k,d)=>{try{return localStorage.getItem(k)||d}catch{return d}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
-let lang=ls.get("lang",(navigator.language||"pt").slice(0,2));if(!L[lang])lang="pt";let mode=ls.get("mode","dark");
+let lang=ls.get("lang",(navigator.language||"pt").slice(0,2));if(!L[lang]&&!extraLocales[lang])lang="pt";let mode=ls.get("mode","dark");
 function ui(key,...args){
-  return (UI_TEXT[key]?.[lang]||key).replace(/\{(\d+)\}/g,(_,i)=>args[i]);
+  return (extraLocales[lang]?.ui[key]||UI_TEXT[key]?.[lang]||key).replace(/\{(\d+)\}/g,(_,i)=>args[i]);
 }
 function localizeControls(){
   document.querySelectorAll("[data-ui]").forEach(el=>{el.textContent=ui(el.dataset.ui)});
@@ -1654,8 +1664,8 @@ function uiStatus(selector,key){
   el.dataset.uiStatus=key;
   el.textContent=ui(key);
 }
-const tr=(k,...a)=>String(L[lang][k]??L.pt[k]??k).replace(/\{(\d)\}/g,(_,i)=>a[i]);
-const sn=s=>lang=="pt"?s:SN[lang].reduce((x,[a,b])=>x.split(a).join(b),s);
+const tr=(k,...a)=>String(extraLocales[lang]?.core[k]??L[lang]?.[k]??L.pt[k]??k).replace(/\{(\d)\}/g,(_,i)=>a[i]);
+const sn=s=>lang=="pt"?s:(SN[lang]||Object.entries(extraLocales[lang]?.stages||{})).reduce((x,[a,b])=>x.split(a).join(b),s);
 const nz=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().replace(/[^A-Z0-9]/g,"");
 const hue=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))%360,7);
 
@@ -1713,8 +1723,8 @@ const paid=x=>x&&x.paid!=null?` · <span class="paid">R$ ${x.paid}</span>`:"";
 function mineOut(t){const tile=(x,slot,label)=>x?`<div class="tile out-pick ${t.out===slot?"out-sel":""}" data-out="${slot}" role="button" tabindex="0" title="${ui("Marcar para troca")}"><div class="ph">${photo(x)}</div><div><small>${label}</small><b>${fl(x)}${playerName(x)}</b>${typeof slot==="number"?`<small>${x.role}${igl(x)}${paid(x)}</small>`:x.paid!=null?`<small>${paid(x).slice(3)}</small>`:""}</div><span class="rt">${ov(x)}</span>${t.out===slot?`<span class="out-tag">⇄ ${ui("Troca")}</span>`:""}</div>`:`<div class="tile empty"><div class="ph"></div><div><small>${label}</small></div></div>`;
 return `<div class="tiles">${Array.from({length:5},(_,i)=>tile(t.p[i],i,i<4?tr("starter"):tr("reserve"))).join("")}${tile(t.c,"c",tr("coach"))}${tile(t.a,"a",tr("analyst"))}</div>`}
 // ---------- chrome (cabeçalho, tema, idioma) ----------
-function chrome(){localizeControls();renderSitePoll();document.title={pt:"Leilão FFWS",en:"FFWS Auction",es:"Subasta FFWS"}[lang];document.documentElement.dataset.mode=mode;document.documentElement.dataset.theme=!S&&chosenChamp&&chosenChamp!=="ffcm"?chosenChamp:th();document.documentElement.lang=lang;document.body.style.backgroundImage=th()==="nfa"?"url(/img/themes/nfa/bg.webp)":th()==="ffcm"?"url(/img/themes/ffcm/bg.png)":th()==="laff"?"url(/laff/bg.png)":th()==="copa"?"url(/img/themes/copa/bg.webp)":th()==="br1"?"url(/img/themes/br/bg.jpg)":["sea","ffmic","ffmai"].includes(th())?"url(/img/themes/inicio/bg.jpg)":th()==="ewc"?mode==="light"?"url(/img/themes/ewc/bg-light.webp)":"url(/img/themes/ewc/mural.webp)":`url(/img/themes/${th()==="globals"?"inicio":th()}/bg.jpg${th()==="legends"?"?v=5":""})`;
-$("#top").innerHTML=`<img class="site-logo" src="/img/brand/leilao-ffws-logo-192.png" alt="Leilão FFWS"><h1>${tr("title")}</h1>${!S?`<nav class="mural-nav"><a href="#jogar" data-mural-jump>${ui("Jogar")}</a><a href="#salas" data-mural-jump>${tr("open_rooms")}</a><a href="#rankBox" data-mural-jump>${ui("Ranking")}</a></nav>`:""}<div class="ctl">${!S?`<button id="adminOpen">Admin</button>`:""}<select id="lg" aria-label="${ui("Idioma")}">${[["pt","PT"],["en","EN"],["es","ES"]].map(([v,n])=>`<option value="${v}" ${v==lang?"selected":""}>${n}</option>`).join("")}</select><button id="md" aria-label="${tr(mode=="dark"?"o_light":"o_dark")}">${mode=="dark"?"☀":"☾"}</button></div>`;
+function chrome(){localizeControls();renderSitePoll();document.title={pt:"Leilão FFWS",en:"FFWS Auction",es:"Subasta FFWS"}[lang]||ui("Leilão FFWS");document.documentElement.dataset.mode=mode;document.documentElement.dataset.theme=th();document.documentElement.lang=lang;document.body.style.backgroundImage=th()==="nfa"?"url(/img/themes/nfa/bg.webp)":th()==="ffcm"?"url(/img/themes/ffcm/bg.png)":th()==="laff"?"url(/laff/bg.png)":th()==="copa"?"url(/img/themes/copa/bg.webp)":["br1","yuta"].includes(th())?"url(/img/themes/br/bg.jpg)":["sea","ffmic","ffmai"].includes(th())?"url(/img/themes/inicio/bg.jpg)":th()==="ewc"?mode==="light"?"url(/img/themes/ewc/bg-light.webp)":"url(/img/themes/ewc/mural.webp)":`url(/img/themes/${th()==="globals"?"inicio":th()}/bg.jpg${th()==="legends"?"?v=5":""})`;
+$("#top").innerHTML=`<img class="site-logo" src="/img/brand/leilao-ffws-logo-192.png" alt="Leilão FFWS"><h1>${tr("title")}</h1>${!S?`<nav class="mural-nav"><a href="#jogar" data-mural-jump>${ui("Jogar")}</a><a href="#salas" data-mural-jump>${tr("open_rooms")}</a><a href="#rankBox" data-mural-jump>${ui("Ranking")}</a></nav>`:""}<div class="ctl">${!S?`<button id="adminOpen">Admin</button>`:""}<select id="lg" aria-label="${ui("Idioma")}">${[["pt","PT"],["en","EN"],["es","ES"],["hi","हिन्दी"],["th","ไทย"]].map(([v,n])=>`<option value="${v}" ${v==lang?"selected":""}>${n}</option>`).join("")}</select><button id="md" aria-label="${tr(mode=="dark"?"o_light":"o_dark")}">${mode=="dark"?"☀":"☾"}</button></div>`;
 if($("#adminOpen"))$("#adminOpen").onclick=openAdminDialog;$("#lg").onchange=e=>{lang=e.target.value;ls.set("lang",lang);chrome();render()};$("#md").onclick=()=>{mode=mode=="dark"?"light":"dark";ls.set("mode",mode);chrome()}}
 // ---------- rede ----------
 function restoreLiveTails(target, previous, tails) {
@@ -2427,7 +2437,7 @@ async function loadRanking(page=1){
   }else{
    const start=new Date(week+"T12:00:00Z"),end=new Date(start.getTime()+6*86400000);
    const dates=new Intl.DateTimeFormat(lang,{day:"2-digit",month:"2-digit",timeZone:"UTC"});
-   const period={pt:"Semana",en:"Week",es:"Semana"}[lang];
+   const period={pt:"Semana",en:"Week",es:"Semana"}[lang]||ui("Semana");
    weekLabel.textContent=`${period} ${dates.format(start)} – ${dates.format(end)}`;
   }
   const rankHeading=prizeLabel?[weekLabel,prizeLabel]:[weekLabel];
@@ -2461,7 +2471,7 @@ async function loadRanking(page=1){
   if(pages>1){
    const controls=document.createElement("div");controls.className="rank-head";
    const previous=document.createElement("button"),next=document.createElement("button"),status=document.createElement("span");
-   const labels={pt:["Anterior","Próxima","Página"],en:["Previous","Next","Page"],es:["Anterior","Siguiente","Página"]}[lang];
+   const labels={pt:["Anterior","Próxima","Página"],en:["Previous","Next","Page"],es:["Anterior","Siguiente","Página"]}[lang]||[ui("Anterior"),ui("Próxima"),ui("Página")];
    [previous.textContent,next.textContent]=labels;
    previous.type=next.type="button";
    previous.disabled=current===1;next.disabled=current===pages;
@@ -2747,8 +2757,15 @@ roomPasswordDialog.querySelector("form").onsubmit=event=>{
   roomPasswordDialog.close();
  });
 };
+function roomCode(value){
+ const text=String(value||"").trim();
+ try { return (new URL(text).searchParams.get("sala")||"").trim().toUpperCase(); }
+ catch { return text.toUpperCase(); }
+}
 function joinRoom(code,name,spectator=false,password){
- lastJoin={code:String(code||"").trim().toUpperCase(),name,spectator,password};
+ const cleaned=roomCode(code);
+ if(!/^[A-Z]{4}$/.test(cleaned)){window.alert(ui("Digite o código de quatro letras da sala."));return;}
+ lastJoin={code:cleaned,name,spectator,password};
  socket.emit("join",lastJoin);
 }
 socket.on("roomPasswordRequired",({code,incorrect})=>{
@@ -2821,46 +2838,55 @@ function homeRegion(key){
   const [label,flags]=HOME_REGIONS[key];
   return '<span class="home-region">'+(flags.length?flags.map(flag=>'<img src="/img/flags/'+flag+'.webp" alt="">').join(""):'<span aria-hidden="true">🌐</span>')+'<span>'+ui(label)+'</span></span>';
 }
+function homeChampion(theme){
+ const name=DT.themes?.[theme]?.champion;
+ const safe=name?.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+ return safe?'<span class="home-champion">🏆 '+ui("Campeão")+' · '+safe+'</span>':"";
+}
 function home(){
 const q=new URLSearchParams(location.search).get("sala")?.toUpperCase().match(/^[A-Z]{4}$/)?.[0]||"";
-const HOME_CHAMP_INFO=[["br","FFWS-BR","br",14,"2 splits"],["ffcm","FFCM-BR","br",0,"Clash Squad 4v4"],["laff","LAFF","br",24,"Split 2"],["ffmic","FFMIC Fall","india",18,""],["latam","FFWS LATAM","latam",24,""],["sea","FFWS SEA Fall","sea",18,""],["ffmai","FFMAI Fall","asia",18,""],["copa","COPA FF 2026","br",24,ui("Pré Temporada")],["globals","FFWS Global","world",24,ui("Mundial")],["ewc","EWC 2026","world",24,ui("Mundial")],["nfa","NFA Legends","br",0,"Legends"],["legends","FFWS Legends","world",0,"Legends"]];
-const champInfo=HOME_CHAMP_INFO.map(([t,name,region,n,extra])=>`<li class="hci"><span class="hci-txt"><b>${name}</b><small>${[n?ui("{0} equipes",n):"",extra].filter(Boolean).join(" · ")}</small></span>${homeRegion(region)}</li>`).join("");
+const HOME_CHAMP_INFO=[["yuta","Copa Yuta Elite","br",24,ui(DT.themes?.yuta?.locked!==false?"Em breve":"Amadores")],["br","FFWS-BR","br",14,"2 splits"],["ffcm","FFCM-BR","br",0,"Clash Squad 4v4"],["laff","LAFF","br",24,"Split 2"],["ffmic","FFMIC Fall","india",18,""],["latam","FFWS LATAM","latam",24,""],["sea","FFWS SEA Fall","sea",18,""],["ffmai","FFMAI Fall","asia",18,""],["copa","COPA FF 2026","br",24,ui("Pré Temporada")],["globals","FFWS Global","world",24,ui("Mundial")],["ewc","EWC 2026","world",24,ui("Mundial")],["nfa","NFA Legends","br",0,"Legends"],["legends","FFWS Legends","world",0,"Legends"]];
+const champInfo=HOME_CHAMP_INFO.map(([t,name,region,n,extra])=>`<li class="hci"><span class="hci-txt"><b>${name}</b><small>${[n?ui("{0} equipes",n):"",extra].filter(Boolean).join(" · ")}</small>${homeChampion(t)}</span>${homeRegion(region)}</li>`).join("");
 $("#v").innerHTML=`<div class="home-grid"><section class="panel home-card" id="jogar" aria-labelledby="homeCreateTitle"><h2 id="homeCreateTitle">${tr("create")}</h2><p class="home-sub">${ui("Monte seu elenco e dispute um leilão ao vivo com amigos. Campeonatos disponíveis:")}</p><ul class="home-champ-info">${champInfo}</ul><button type="button" class="go home-open-create" id="openCreate">${tr("create")}</button><dialog id="champDialog" class="champ-dialog"><form method="dialog" class="champ-close"><button aria-label="Fechar" data-ui-aria-label="Fechar">✕</button></form><h3 class="champ-dialog-h">${tr("create")}</h3><div class="home-form">
 <div id="homeChamps">
 <div class="home-champ-tabs" role="group" aria-label="${ui("Campeonatos")}">
 <button type="button" data-champ-tab="championships" aria-controls="homeChampionships" aria-pressed="${homeChampTab==="championships"}">${ui("Campeonatos")}</button>
 <button type="button" data-champ-tab="legends" aria-controls="homeLegends" aria-pressed="${homeChampTab==="legends"}">Legends</button>
+<button type="button" data-champ-tab="amateurs" aria-controls="homeAmateurs" aria-pressed="${homeChampTab==="amateurs"}">${ui("Amadores")}</button>
 </div>
 <div class="home-champ-pane" id="homeChampionships" ${homeChampTab==="championships"?"":"hidden"}>
 <section class="home-champ-group" aria-labelledby="homeNational">
 <h3 id="homeNational">${ui("Campeonatos Nacionais")}</h3><div class="home-champs">
 <button type="button" class="home-champ" data-br-series aria-controls="brSplitPicker" aria-expanded="${brSplitsOpen}"><img class="lg-d" src="/img/themes/br/white.webp" alt=""><img class="lg-l" src="/img/themes/br/brand-light.webp" alt=""><span class="home-champ-label"><strong>FFWS-BR</strong><small>${ui("Escolher split")}</small>${homeRegion("br")}</span></button>
 <div id="brSplitPicker" class="home-split-picker" role="group" aria-label="${ui("Escolher split")}" ${brSplitsOpen?"":"hidden"}>
-<button type="button" data-quick-theme="br1" aria-pressed="${quickSel==="br1"}">Split 1 <small>· ${ui("{0} equipes",16)}</small></button>
-<button type="button" data-quick-theme="br" aria-pressed="${quickSel==="br"}">Split 2 <small>· ${ui("{0} equipes",14)}</small></button>
+<button type="button" data-quick-theme="br1" aria-pressed="${quickSel==="br1"}">Split 1 <small>· ${ui("{0} equipes",16)}</small>${homeChampion("br1")}</button>
+<button type="button" data-quick-theme="br" aria-pressed="${quickSel==="br"}">Split 2 <small>· ${ui("{0} equipes",14)}</small>${homeChampion("br")}</button>
 </div>
 <button type="button" class="home-champ" data-quick-theme="ffcm" ${DT.themes?.ffcm?.locked!==false?"disabled":""} aria-pressed="${quickSel==="ffcm"}"><img class="lg-d" src="/img/themes/ffcm/white.png" alt=""><img class="lg-l" src="/img/themes/ffcm/black.png" alt=""><span class="home-champ-label"><strong>FFCM-BR</strong><small>${DT.themes?.ffcm?.locked!==false?ui("Bloqueado · 4v4"):"Clash Squad · 4v4"}</small>${homeRegion("br")}</span></button>
 <button type="button" class="home-champ" data-quick-theme="laff" aria-pressed="${quickSel==="laff"}"><img src="/laff/logo.png" alt=""><span class="home-champ-label"><strong>LAFF</strong><small>Split 2 · 24</small>${homeRegion("br")}</span></button>
-<button type="button" class="home-champ" data-quick-theme="ffmic" aria-pressed="${quickSel==="ffmic"}"><img src="/img/themes/ffmic/brand.webp" alt=""><span class="home-champ-label"><strong>FFMIC Fall</strong><small>${ui("{0} equipes",18)}</small>${homeRegion("india")}</span></button>
+<button type="button" class="home-champ" data-quick-theme="ffmic" aria-pressed="${quickSel==="ffmic"}"><img src="/img/themes/ffmic/brand.webp" alt=""><span class="home-champ-label"><strong>FFMIC Fall</strong><small>${ui("{0} equipes",18)}</small>${homeRegion("india")}${homeChampion("ffmic")}</span></button>
 </div></section>
 <section class="home-champ-group" aria-labelledby="homeRegional">
 <h3 id="homeRegional">${ui("Campeonatos Regionais")}</h3><div class="home-champs">
-<button type="button" class="home-champ" data-quick-theme="latam" aria-pressed="${quickSel==="latam"}"><img class="lg-d" src="/img/themes/latam/white.webp" alt=""><img class="lg-l" src="/img/themes/latam/brand-light.webp" alt=""><span class="home-champ-label"><strong>FFWS LATAM</strong><small>LATAM · 24</small>${homeRegion("latam")}</span></button>
-<button type="button" class="home-champ" data-quick-theme="sea" aria-pressed="${quickSel==="sea"}"><img class="lg-d" src="/img/themes/sea/brand.webp" alt=""><img class="lg-l" src="/img/themes/sea/brand-light.webp" alt=""><span class="home-champ-label"><strong>FFWS SEA Fall</strong><small>${ui("{0} equipes",18)}</small>${homeRegion("sea")}</span></button>
-<button type="button" class="home-champ" data-quick-theme="ffmai" aria-pressed="${quickSel==="ffmai"}"><img src="/img/themes/ffmai/brand.webp" alt=""><span class="home-champ-label"><strong>FFMAI Fall</strong><small>${ui("{0} equipes",18)}</small>${homeRegion("asia")}</span></button>
+<button type="button" class="home-champ" data-quick-theme="latam" aria-pressed="${quickSel==="latam"}"><img class="lg-d" src="/img/themes/latam/white.webp" alt=""><img class="lg-l" src="/img/themes/latam/brand-light.webp" alt=""><span class="home-champ-label"><strong>FFWS LATAM</strong><small>LATAM · 24</small>${homeRegion("latam")}${homeChampion("latam")}</span></button>
+<button type="button" class="home-champ" data-quick-theme="sea" aria-pressed="${quickSel==="sea"}"><img class="lg-d" src="/img/themes/sea/brand.webp" alt=""><img class="lg-l" src="/img/themes/sea/brand-light.webp" alt=""><span class="home-champ-label"><strong>FFWS SEA Fall</strong><small>${ui("{0} equipes",18)}</small>${homeRegion("sea")}${homeChampion("sea")}</span></button>
+<button type="button" class="home-champ" data-quick-theme="ffmai" aria-pressed="${quickSel==="ffmai"}"><img src="/img/themes/ffmai/brand.webp" alt=""><span class="home-champ-label"><strong>FFMAI Fall</strong><small>${ui("{0} equipes",18)}</small>${homeRegion("asia")}${homeChampion("ffmai")}</span></button>
 </div></section>
 <section class="home-champ-group" aria-labelledby="homePreseason">
 <h3 id="homePreseason">${ui("Pré Temporada")}</h3><div class="home-champs">
-<button type="button" class="home-champ" data-quick-theme="copa" aria-pressed="${quickSel==="copa"}"><img src="/img/themes/copa/brand.webp" alt=""><span class="home-champ-label"><strong>COPA FF 2026</strong><small>${ui("{0} equipes",24)}</small>${homeRegion("br")}</span></button>
+<button type="button" class="home-champ" data-quick-theme="copa" aria-pressed="${quickSel==="copa"}"><img src="/img/themes/copa/brand.webp" alt=""><span class="home-champ-label"><strong>COPA FF 2026</strong><small>${ui("{0} equipes",24)}</small>${homeRegion("br")}${homeChampion("copa")}</span></button>
 </div></section>
 <section class="home-champ-group" aria-labelledby="homeWorld">
 <h3 id="homeWorld">${ui("Campeonatos Mundiais")}</h3><div class="home-champs">
-<button type="button" class="home-champ" data-quick-theme="globals" aria-pressed="${quickSel==="globals"}"><img class="lg-d" src="/img/themes/inicio/white.webp" alt=""><img class="lg-l" src="/img/themes/inicio/brand-light.webp" alt=""><span class="home-champ-label"><strong>FFWS Global</strong><small>${ui("{0} equipes",24)}</small>${homeRegion("world")}</span></button>
-<button type="button" class="home-champ" data-quick-theme="ewc" aria-pressed="${quickSel==="ewc"}"><span class="ewc-brand-frame"><img class="lg-d" src="/img/themes/ewc/card-dark.webp" alt=""><img class="lg-l" src="/img/themes/ewc/card-light.webp" alt=""></span><span class="home-champ-label"><strong>EWC 2026</strong><small>${ui("{0} equipes",24)}</small>${homeRegion("world")}</span></button>
+<button type="button" class="home-champ" data-quick-theme="globals" aria-pressed="${quickSel==="globals"}"><img class="lg-d" src="/img/themes/inicio/white.webp" alt=""><img class="lg-l" src="/img/themes/inicio/brand-light.webp" alt=""><span class="home-champ-label"><strong>FFWS Global</strong><small>${ui("{0} equipes",24)}</small>${homeRegion("world")}${homeChampion("globals")}</span></button>
+<button type="button" class="home-champ" data-quick-theme="ewc" aria-pressed="${quickSel==="ewc"}"><span class="ewc-brand-frame"><img class="lg-d" src="/img/themes/ewc/card-dark.webp" alt=""><img class="lg-l" src="/img/themes/ewc/card-light.webp" alt=""></span><span class="home-champ-label"><strong>EWC 2026</strong><small>${ui("{0} equipes",24)}</small>${homeRegion("world")}${homeChampion("ewc")}</span></button>
 </div></section>
 </div>
 <div class="home-champ-pane" id="homeLegends" ${homeChampTab==="legends"?"":"hidden"}>
 <div class="home-champs"><button type="button" class="home-champ" data-quick-theme="nfa" aria-pressed="${quickSel==="nfa"}"><span class="nfa-emblem" aria-hidden="true"><span>NFA</span><span>LEGENDS</span></span><span class="home-champ-label"><strong>NFA Legends</strong><small>${ui("{0} equipes",DT.teams.nfa?.length||60)}</small>${homeRegion("br")}</span></button><button type="button" class="home-champ" data-quick-theme="legends" aria-pressed="${quickSel==="legends"}"><img class="lg-d" src="/img/themes/legends/white.webp?v=4" alt=""><img class="lg-l" src="/img/themes/legends/black.webp?v=4" alt=""><span class="home-champ-label"><strong>FFWS Legends</strong><small>${ui("Lendas")}</small>${homeRegion("world")}</span></button></div>
+</div>
+<div class="home-champ-pane" id="homeAmateurs" ${homeChampTab==="amateurs"?"":"hidden"}>
+<div class="home-champs"><button type="button" class="home-champ" data-quick-theme="yuta" aria-pressed="${quickSel==="yuta"}" ${DT.themes?.yuta?.locked!==false?"disabled":""}><span class="bd" aria-hidden="true">CY</span><span class="home-champ-label"><strong>Copa Yuta Elite</strong><small>${ui("{0} equipes",24)} ${DT.themes?.yuta?.locked!==false?"· "+ui("Em breve"):""}</small>${homeRegion("br")}</span></button></div>
 </div>
 </div>
 <button class="go" id="cr" ${chosenChamp?"":"disabled"}>${tr("create")}</button></div></dialog>
@@ -2925,7 +2951,6 @@ const setBrSplits=open=>{
 const resetQuickTheme=()=>{
  quickSel="inicio"; chosenChamp="";
  $("#cr").disabled=true;
- document.documentElement.dataset.theme=homeTheme;
  $$("#homeChamps [data-quick-theme][aria-pressed=true]").forEach(b=>b.setAttribute("aria-pressed","false"));
 };
 const syncChampTab=tab=>{
@@ -2933,6 +2958,7 @@ const syncChampTab=tab=>{
  homeChampTab=tab;
  $("#homeChampionships").hidden=tab!=="championships";
  $("#homeLegends").hidden=tab!=="legends";
+ $("#homeAmateurs").hidden=tab!=="amateurs";
  $$("#homeChamps [data-champ-tab]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.champTab===tab)));
  if(chosenChamp)resetQuickTheme();
  setBrSplits(false);
@@ -2940,7 +2966,6 @@ const syncChampTab=tab=>{
 $$("#homeChamps [data-champ-tab]").forEach(b=>b.onclick=()=>syncChampTab(b.dataset.champTab));
 const syncQuickTheme=tid=>{
  quickSel=chosenChamp=tid;
- document.documentElement.dataset.theme=tid==="ffcm"?homeTheme:tid;
  setBrSplits(tid==="br"||tid==="br1");
  $$("#homeChamps [data-quick-theme]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.quickTheme===tid)));
  $("#cr").disabled=false;
@@ -2957,6 +2982,10 @@ $("#cr").onclick=()=>{if(DT.themes?.[chosenChamp]?.locked){window.alert(ui("Este
 fetch("/api/sandbox").then(r=>r.json()).then(d=>{
  if(!d?.sandbox)return;const box=$("#sandboxBox");if(box)box.hidden=false;const btn=$("#sbPlay");if(btn)btn.onclick=()=>{const n=uname.trim()||"Você";socket.emit("sandboxQuickBR",{name:n,theme:$("#sbTheme")?.value||chosenChamp||"globals",q:3});};
 }).catch(()=>{});
+$("#cd").onpaste=event=>{
+ const code=roomCode(event.clipboardData?.getData("text"));
+ if(/^[A-Z]{4}$/.test(code)){event.preventDefault();event.currentTarget.value=code;}
+};
 $("#or").onclick=e=>{const b=e.target.closest("[data-j]");if(b)joinRoom(b.dataset.j,uname,b.hasAttribute("data-watch"))};if(socket.connected)socket.volatile.emit("list")}
 setInterval(()=>{if(!S&&$("#or"))if(socket.connected)socket.volatile.emit("list")},4000);
 // ---------- lobby ----------
@@ -3387,7 +3416,7 @@ const squadClockLabels = {
 let squadClockTimer;
 function squadClockHTML(s){
   if(!s.squadEnd)return "";
-  const [label,start]=squadClockLabels[lang];
+  const [label,start]=squadClockLabels[lang]||[ui("Tempo para organizar o elenco"),ui("Começar agora")];
   return `<div class="panel" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px"><b>${label}</b><strong id="squadClock" role="timer" aria-label="${label}" style="font-size:24px;font-variant-numeric:tabular-nums"></strong>${s.host&&!s.spectator?`<button class="go" id="gc">${start}</button>`:`<div id="startVoteSlot">${startVoteHTML(s)}</div>`}</div>`;
 }
 function updateSquadClock(){

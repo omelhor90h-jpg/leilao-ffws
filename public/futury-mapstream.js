@@ -855,7 +855,7 @@
     return best;
   }
 
-  const LOOT_PHASE = .08, TRAVEL_END = .60, BARR_COST = 8;
+  const LOOT_PHASE = .08, TRAVEL_END = .60, BARR_COST = 8, BARR_OPEN_PROGRESS = .2, BARR_REACH = 9;
   const SAFE_SPOT = { misto: .62, adiantado: .50, atrasado: .78, agressivo: .54 };
   const teamSectorAng = tid => (((+tid || 0) * 137.508) % 360) * Math.PI / 180;
   function safeSpot(z, p, from, sty, tid = null, map = null) {
@@ -1397,6 +1397,14 @@
       const wallet = coinsAt(live, s.me, due);
       const coins = wallet.unassigned + [...players.values()].filter(p => p.team === s.me && p.st === "alive").reduce((sum, p) => sum + (wallet.per[p.n] || 0), 0);
       view.help.hidden = false;
+      const living = [...pos].filter(([key]) => players.get(key)?.team === s.me && players.get(key)?.st === "alive");
+      const center = living.length && living.reduce((sum,[,p]) => ({x:sum.x+p.x/living.length,y:sum.y+p.y/living.length}),{x:0,y:0});
+      const nearbyBarr = center ? (live.barr || []).reduce((best,[x,y],index) => {
+        const distance = Math.hypot(x-center.x,y-center.y);
+        return !ds.usedB.has(index) && distance <= BARR_REACH && (!best || distance < best.distance) ? {index,distance} : best;
+      },null) : null;
+      const barrReady = zp >= BARR_OPEN_PROGRESS && coins >= BARR_COST && nearbyBarr;
+      const barrButton = live.manualBarr ? `<button type="button" data-live="barr" data-i="${nearbyBarr?.index ?? -1}" ${barrReady?"":"disabled"} title="${esc(t_("Disponível perto de um barracão com 8 moedas, a partir do primeiro fechamento da safe."))}">📦 ${esc(t_("Abrir barracão"))} (${BARR_COST}🪙)</button>` : "";
       const purchases = (live.geraPicks || []).filter(pick => pick[0] <= due);
       const bought = purchases.filter(pick => pick[1] === s.me).length;
       if (geraBuyRequest && bought > geraBuyRequest.owned) {
@@ -1445,7 +1453,7 @@
       }
       view.geraHud.hidden = !hudTxt;
       if (hudTxt) { if (view.geraHud.textContent !== hudTxt) view.geraHud.textContent = hudTxt; for (const k of ["busy", "aim", "danger", "live"]) view.geraHud.classList.toggle(k, hudSt === k); }
-      setHTML(view.help, "help", `<span class="ms-tabs"><button type="button" data-live="radio" ${radioNow || coins < RADIO_COST ? "disabled" : ""} title="${esc(t_("Mostra a próxima safe só para o seu time e deixa ele 20% mais forte até o fim da queda"))}">📻 ${esc(t_("Rádio"))} (${RADIO_COST}🪙)${radioN ? " " + radioN + "/" + RADIO_MAX : ""} <kbd>R</kbd></button>${geraBtn}${buySecond}${geraEnabled ? `<span class="meta-pill">${esc(t_("Estoque"))} ${geraLeft}/${GERA_STOCK} · ${esc(t_("Comprados pelo time"))} ${bought}/${GERA_PER_TEAM}</span>` : ""}</span>${msg ? `<span>${esc(t_(msg))}</span>` : ""}`);
+      setHTML(view.help, "help", `<span class="ms-tabs"><button type="button" data-live="radio" ${radioNow || coins < RADIO_COST ? "disabled" : ""} title="${esc(t_("Mostra a próxima safe só para o seu time e deixa ele 20% mais forte até o fim da queda"))}">📻 ${esc(t_("Rádio"))} (${RADIO_COST}🪙)${radioN ? " " + radioN + "/" + RADIO_MAX : ""} <kbd>R</kbd></button>${barrButton}${geraBtn}${buySecond}${geraEnabled ? `<span class="meta-pill">${esc(t_("Estoque"))} ${geraLeft}/${GERA_STOCK} · ${esc(t_("Comprados pelo time"))} ${bought}/${GERA_PER_TEAM}</span>` : ""}</span>${msg ? `<span>${esc(t_(msg))}</span>` : ""}`);
     } else {
       view.help.hidden = true;
       if (view.geraHud) view.geraHud.hidden = true;

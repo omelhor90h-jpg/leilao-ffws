@@ -8,7 +8,11 @@ const { Server } = require("socket.io");
 const MAX_OVR = 99;
 const MAX_EFFECTIVE_OVR = 103;
 const PUB = path.join(__dirname, "public"), THEMES = require("./data/themes.json"), DATA = {};
-for (const id of Object.keys(THEMES)) DATA[id] = require(`./data/${id}.json`);
+for (const id of Object.keys(THEMES)) {
+  DATA[id] = id === "yuta" && THEMES[id].locked
+    ? { teams: [], players: [], coaches: [], analysts: [] }
+    : require(`./data/${id}.json`);
+}
 let C9_PROFILES = {};
 try { C9_PROFILES = JSON.parse(fs.readFileSync(path.join(__dirname, "data/c9_profiles.json"), "utf8")).themes || {}; } catch {}
 const c9Player = (theme, name) => C9_PROFILES[theme]?.players?.[name] || null;
@@ -741,7 +745,7 @@ function updatePoll(r, expired = false) {
 }
 function squadStartError(r) {
   const N = r.teams.length, { mode, fmt } = r.cfg;
-  if (r.teams.some(t => t.p.filter(p => !p.fictional).length < 4)) return "roster";
+  if (r.teams.some(t => (mode === "4v4" ? t.p.length : t.p.filter(p => !p.fictional).length) < 4)) return "roster";
   if (!FMTS[mode]?.includes(fmt) || N < (fmt === "misto" ? 4 : 2)) return "format";
   return null;
 }
@@ -943,6 +947,9 @@ function fill(r) {
       id: "fictional:" + t.id + ":" + k + ":" + slot, k, n: "Fictício " + slot,
       team: club, role, r: rating, fictional: true
     });
+    if (r.cfg.mode === "4v4") {
+      while (t.p.length < 4) t.p.push(fictional("p", t.p.length + 1, "RUSHER"));
+    }
     if (!t.c) t.c = fictional("c", 6, "COACH");
     if (!t.a) t.a = fictional("a", 7, "ANALISTA");
     if (!t.arr) t.p.sort((a, b) => er(t, b) - er(t, a));
@@ -1751,6 +1758,7 @@ const BARRACKS = {
   solara: [[42.7,34.6],[68.8,33.7],[72,55.6],[17,63.3],[57.3,77]],
   nexterra: [[45.4,37.4],[72.9,41.4],[17,54.3],[44.2,63.5],[64.7,70.7]]
 };
+const BARR_OPEN_PROGRESS = .2;
 const BARR_WINDOW = 4; // lances que o pedido de abrir barracão (botão do técnico) vale
 const BARR_REACH = 9, BARR_BONUS = .1, BARR_COST = 8; // % do mapa para abrir (a bolinha do time, igual às moedas); +10% de força por barracão; moedas para abrir
 // Corações (pontos de revive): o time fica parado um tempo no coração e levanta todos os derrubados de uma vez, sem moedas.
@@ -2117,13 +2125,15 @@ function queda(r, c, want = {}) {
   }
   // barracões: o primeiro time que passa perto com 8 moedas abre e pega o loot
   const barrSpots = BARRACKS[map] || [], barrTaken = new Set(), barrPicks = [];
-  // abre sozinho quando o time passa por cima (todo time, com ou sem técnico; não tem mais botão)
-  const wants = () => true;
+  const barrOrders = want.barr || {};
+  const manualBarr = want.manualBarr === true;
+  const wants = (team, i) => !manualBarr || (zoneP() >= BARR_OPEN_PROGRESS && (!team.t.sid ||
+    (barrOrders[team.t.id] || []).some(order => order.i === i && order.at <= ev.length && ev.length < order.at + BARR_WINDOW)));
   function lootBarracks(team) {
     const at = posAt(team);
     barrSpots.forEach(([x, y], i) => {
       const d = Math.hypot(x - at.x, y - at.y);
-      const prio = coinPrio(team.t), need = BARR_COST + (prio === "salvar" ? REVIVE_COST_LATE : 0); // salvar: só abre se ainda sobrar para um revive
+      const prio = coinPrio(team.t), need = BARR_COST + (prio === "salvar" && (!manualBarr || !team.t.sid) ? REVIVE_COST_LATE : 0); // salvar: só abre se ainda sobrar para um revive
       if (barrTaken.has(i) || !wants(team, i) || upCoins(team) < need || d > BARR_REACH * (prio === "recursos" ? RES_REACH : 1) || alive.some(o => o !== team && wants(o, i) && upCoins(o) >= BARR_COST && Math.hypot(x - posAt(o).x, y - posAt(o).y) < d)) return; // se outro time com moedas está mais perto, ele abre
       barrTaken.add(i); const paid = pay(team, BARR_COST); team.power *= 1 + BARR_BONUS; barrPicks.push([ev.length, team.t.id, i, paid]);
       const stock = sh(BARRACKS_WEAPONS).slice(0, 2);
@@ -3448,7 +3458,7 @@ function runPlay(r) {
   const priorKills=new Map([...c.mvp].map(([id,p])=>[id,p.kills]));
   // guarda o que a queda muda, para poder refazer igual quando um técnico abre um barracão no meio
   const snap = c.mode == "br" ? structuredClone({ T: c.T, mvp: c.mvp, win: c.win, S: c.S, nextZone: c.nextZone, zoneHist: c.zoneHist, nextLoot: c.nextLoot, drops: c.drops, rots: c.rots, ready: c.ready }) : null;
-  const seed = Math.floor(Math.random() * 2 ** 31), want = { barr: {}, radio: {}, gera: {}, geraUse: {}, geraDirect: true, geraPulseVersion: 4 };
+  const seed = Math.floor(Math.random() * 2 ** 31), want = { barr: {}, manualBarr: true, radio: {}, gera: {}, geraUse: {}, geraDirect: true, geraPulseVersion: 4 };
   const s = c.S[c.si], br = c.mode === "br";
   const map = br ? mapFor(c.si + 1) : null;
   for (const [tid, on] of Object.entries(c.preRadio || {})) {
@@ -3472,7 +3482,7 @@ function runPlay(r) {
   });
   if (!br) { ev.forEach(e => e.at ??= 0); ev.sort((x, y) => x.at - y.at); }
   const ms = br ? brMs(c) : 650;
-  c.live={n:s.n,winner:result.winner,healthTicks:result.healthTicks,ids:br?stageIds(c,s):null,map:result.map,exp:result.exp,drops:result.drops,rots:result.rots,zone:result.zone,stores:result.stores,loot:result.loot,lootUps:result.lootUps,initWeapons:result.initWeapons,coins:result.coins,pickups:result.pickups,ground:result.ground,lootWeaponStats:result.lootWeaponStats,lootPicks:result.lootPicks,barr:result.barr,barrPicks:result.barrPicks,hearts:result.hearts,holds:result.holds,engPairs:result.engPairs,detours:result.detours,rotCuts:result.rotCuts,leaderChanges:result.leaderChanges,radioPicks:result.radioPicks,geraPicks:result.geraPicks,geraAreas:result.geraAreas,cs:br?undefined:cs,roundMs:CS_ROUND_MS,gapMs:CS_GAP_MS,ev,ms,w:br?slowW(ev):undefined,start:Date.now()};
+  c.live={n:s.n,winner:result.winner,healthTicks:result.healthTicks,ids:br?stageIds(c,s):null,map:result.map,exp:result.exp,drops:result.drops,rots:result.rots,zone:result.zone,stores:result.stores,loot:result.loot,lootUps:result.lootUps,initWeapons:result.initWeapons,coins:result.coins,pickups:result.pickups,ground:result.ground,lootWeaponStats:result.lootWeaponStats,lootPicks:result.lootPicks,barr:result.barr,manualBarr:want.manualBarr,barrPicks:result.barrPicks,hearts:result.hearts,holds:result.holds,engPairs:result.engPairs,detours:result.detours,rotCuts:result.rotCuts,leaderChanges:result.leaderChanges,radioPicks:result.radioPicks,geraPicks:result.geraPicks,geraAreas:result.geraAreas,cs:br?undefined:cs,roundMs:CS_ROUND_MS,gapMs:CS_GAP_MS,ev,ms,w:br?slowW(ev):undefined,start:Date.now()};
   // o que a queda ao vivo precisa para terminar ou ser refeita fica em c.liveCtx (dá para salvar e retomar numa versão nova do servidor)
   c.liveCtx = { si: c.si, br, priorKills: [...priorKills], result, snap, seed, want, lineup, teamsAtStart, cs };
   armLive(r);
@@ -3514,8 +3524,11 @@ function armLive(r) {
     if (at >= live.ev.length || live.ev.some((e, k) => k <= at && (e.t === "b" || (e.t === "out" && e.team === tid)))) return false;
     let geraOrderKey, geraBuyKey;
     const directGera = x.want.geraDirect || x.want.geraQueue;
-    if (kind === "barr") return false; // barracão abre sozinho quando o time passa por cima
-    if (kind === "radio") {
+    if (kind === "barr") {
+      if (!x.want.manualBarr || at < exp * BARR_OPEN_PROGRESS || !live.barr?.[o] ||
+          (live.barrPicks || []).some(([tick, , i]) => i === o && tick <= at)) return false;
+      (x.want.barr[tid] ||= []).push({at,i:o});
+    } else if (kind === "radio") {
       if ((live.radioPicks || []).filter(x => x[1] === tid).length >= RADIO_MAX || (x.want.radio[tid] || []).some(a => a.at >= at)) return false; // até 2 rádios por queda
       (x.want.radio[tid] ||= []).push({ at, ph });
     } else if (kind === "gera") {
@@ -3550,9 +3563,9 @@ function armLive(r) {
     } finally {
       r.teams = teams;
     }
-    const field = kind === "radio" ? "radioPicks" : kind === "gera" ? "geraPicks" : null;
+    const field = kind === "radio" ? "radioPicks" : kind === "gera" ? "geraPicks" : kind === "barr" ? "barrPicks" : null;
     const count = (items, match) => (items || []).filter(match).length;
-    const belongs = item => item[1] === tid;
+    const belongs = item => item[1] === tid && (kind !== "barr" || item[2] === o);
     const thrown = event => event.t === "raio" && event.team === tid;
     const eventKey = event => event?.t === "out" ? JSON.stringify({ ...event, kills: undefined })
       : event?.t === "k" ? JSON.stringify({ ...event, coinGain: undefined }) : JSON.stringify(event);
@@ -4356,7 +4369,7 @@ io.on("connection", s => {
     const x = ctx(); if (!x || !a || typeof a !== "object") return reply(false); const { r, m } = x, c = r.ch;
     if (r.st !== "champ" || c?.mode !== "br" || !c.live || !c.liveAct || m.spectator || !(m.tid >= 0)) return reply(false);
     let o = null;
-    if (a.kind === "barr") { if (!Number.isInteger(a.i) || !c.live.barr?.[a.i]) return; o = a.i; }
+    if (a.kind === "barr") { if (!Number.isInteger(a.i) || !c.live.barr?.[a.i]) return reply(false); o = a.i; }
     else if (!["radio", "gera", "geraUse"].includes(a.kind)) return;
     if (a.kind === "gera" && a.requestId !== undefined) {
       if (typeof a.requestId !== "string" || !/^[a-f0-9]{32}$/.test(a.requestId) || a.room !== r.code || a.round !== c.si) return reply(false);

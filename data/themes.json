@@ -1,35 +1,50 @@
 {
   "br": {
-    "name": "FFWS-BR 26.2"
+    "name": "FFWS-BR 26.2",
+    "champion": "FLUXO W7M"
   },
   "br1": {
     "name": "FFWS-BR 26.1",
+    "champion": "LOUD SNICKERS",
     "official": { "total": 16, "days": 20, "q": 6, "fin": "wb", "cls": "top12", "groupCount": 4, "finalMax": 16 }
   },
   "copa": {
     "name": "COPA FF 2026",
+    "champion": "Fluxo W7M",
     "official": { "total": 24, "days": 6, "q": 6, "fin": "wb", "cls": "rep", "finalMax": 16 }
   },
   "sea": {
     "name": "FFWS SEA Fall 2026",
+    "champion": "Bigetron by Vitality",
+    "iglRequired": false,
     "official": { "total": 18, "days": 6, "q": 6, "fin": "cr", "cls": "asiaFall", "groupCount": 3, "pointRush": true }
   },
   "ffmic": {
     "name": "FFMIC Fall 2026",
+    "champion": "Team Apex Gaming",
+    "iglRequired": false,
     "official": { "total": 18, "days": 3, "q": 6, "fin": "cr", "cls": "asiaFall", "groupCount": 3, "pointRush": true }
   },
   "ffmai": {
     "name": "FFMAI Fall 2026",
+    "champion": "GOW",
     "official": { "total": 18, "days": 3, "q": 6, "fin": "cr", "cls": "top12", "groupCount": 3 }
   },
   "latam": {
-    "name": "FFWS-LATAM"
+    "name": "FFWS-LATAM",
+    "champion": "LYON"
   },
   "globals": {
-    "name": "FFWS Global Finals"
+    "name": "FFWS Global Finals",
+    "champion": "FLUXO W7M"
   },
   "ewc": {
-    "name": "EWC 2026"
+    "name": "EWC 2026",
+    "champion": "LYON"
+  },
+  "yuta": {
+    "name": "Copa Yuta Elite",
+    "locked": true
   },
   "nfa": {
     "name": "NFA Legends",
