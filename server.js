@@ -281,10 +281,11 @@ const FMTS = { br: ["pc", "cr", "cf"], "4v4": ["liga", "copa", "misto"] }, FINS 
 const FFCM_CONFIG = { mode: "4v4", fmt: "misto", total: 8, days: 6 };
 const NFA_WORLD_CONFIG = { mode: "br", fmt: "pc", total: 12, days: 3, q: 6 };
 const filled = t => t.p.length + (t.c ? 1 : 0) + (t.a ? 1 : 0);
-const maxBid = t => t.budget - (t.sob ? 0 : 6 - filled(t)); // reserva R$ 1 por vaga que falta
+const rosterSize = t => t.noStaff ? 5 : 7;
+const maxBid = t => t.budget - (t.sob ? 0 : rosterSize(t) - 1 - filled(t)); // reserva R$ 1 por vaga que falta
 // IGL obrigatório (só nos temas que marcam IGL, t.iglReq): sem IGL até o 4º jogador, a última vaga só aceita IGL
 const needIgl = t => !!t.iglReq && t.p.length === 4 && !t.p.some(p => p.igl);
-const elig = (t, i) => i.k == "p" ? t.p.length < 5 && (!!i.igl || !needIgl(t)) : i.k == "c" ? !t.c : !t.a;
+const elig = (t, i) => i.k == "p" ? t.p.length < 5 && (!!i.igl || !needIgl(t)) : !t.noStaff && (i.k == "c" ? !t.c : !t.a);
 const keepsIgl = (team, slot, incoming) => !team.iglReq || !team.p[slot]?.igl || !!incoming.igl ||
   team.p.some((player, index) => index !== slot && player.igl);
 const ewcStartingIglRequired = r => r.cfg?.theme === "ewc" && r.cfg.mode === "br";
@@ -338,7 +339,7 @@ function botNeed(t) { // quantas de cada função ainda faltam para os 4 titular
   return need;
 }
 function botVal(b, i) {
-  const v = val(b, i), lvl = b.lvl ?? .7, missing = 7 - filled(b);
+  const v = val(b, i), lvl = b.lvl ?? .7, missing = rosterSize(b) - filled(b);
   let k = 1;
   if (i.k === "p" && !b.noFormation) {
     const need = botNeed(b), miss = Object.values(need).reduce((s, x) => s + Math.max(0, x), 0), free = 5 - b.p.length;
@@ -662,7 +663,8 @@ function startAuction(r) {
   r.teams = [...people.map((m, i) => (m.tid = i, { id: i, name: m.name, logo: m.logo, sid: m.sid, bonusBudget: m.nextBudgetBonus || 0 })),
     ...Array.from({ length: N - hum }, (_, i) => ({ id: hum + i, name: bots[i], logo: bots[i], ...newBot() }))]
     .map(t => ({ ...t, budget: 100 + (t.bonusBudget || 0), p: [], c: null, a: null, iglReq: useIgl ? 1 : 0,
-      ...(THEMES[r.cfg.theme].formation === false && { noFormation: true }) }));
+      ...(THEMES[r.cfg.theme].formation === false && { noFormation: true }),
+      ...(THEMES[r.cfg.theme].staff === false && { noStaff: true }) }));
   for (const member of people) delete member.nextBudgetBonus;
   // Cartas que não entram no leilão ficam em r.pool: elas voltam no Multileilão, se ele vencer a votação.
   const pool = [];
@@ -698,7 +700,7 @@ function next(r) {
     r.poll.timer = setTimeout(() => updatePoll(r, true), 30000);
     return push(r);
   }
-  finishRoster(r, r.teams.every(t => filled(t) === 7) ? "full" : "cards");
+  finishRoster(r, r.teams.every(t => filled(t) === rosterSize(t)) ? "full" : "cards");
 }
 function pollTally(r) {
   const people = participants(r);
@@ -740,7 +742,7 @@ function updatePoll(r, expired = false) {
   const queued = new Set(picked);
   Object.assign(r, { queue: picked, left: cards.filter(it => !queued.has(it)), pool: [],
     idx: 0, cur: null, sale: null, tk: 0, st: "auction", round: 0, lots: null, sales: null });
-  if (!queue.length) return finishRoster(r, r.teams.every(t => filled(t) === 7) ? "full" : "cards");
+  if (!queue.length) return finishRoster(r, r.teams.every(t => filled(t) === rosterSize(t)) ? "full" : "cards");
   return runAuction(r);
 }
 function squadStartError(r) {
@@ -798,7 +800,7 @@ function nextLots(r) {
 // quanto o técnico pode dar neste lote, contando o que ele já lidera nos outros (vaga e dinheiro)
 function lotRoom(r, t, l) {
   const other = (r.lots || []).filter(x => x.by === t && x !== l), kind = l.it.k;
-  const free = kind === "p" ? 5 - t.p.length : t[kind] ? 0 : 1;
+  const free = kind === "p" ? 5 - t.p.length : t.noStaff || t[kind] ? 0 : 1;
   const swap = t.out != null && (kind === "p" ? Number.isInteger(t.out) : t.out === kind) ? 1 : 0;
   if (other.filter(x => x.it.k === kind).length >= free + swap) return 0;
   return Math.max(0, t.budget - other.reduce((sum, x) => sum + x.bid, 0));
@@ -950,8 +952,10 @@ function fill(r) {
     if (r.cfg.mode === "4v4") {
       while (t.p.length < 4) t.p.push(fictional("p", t.p.length + 1, "RUSHER"));
     }
-    if (!t.c) t.c = fictional("c", 6, "COACH");
-    if (!t.a) t.a = fictional("a", 7, "ANALISTA");
+    if (THEMES[r.cfg.theme]?.staff !== false) {
+      if (!t.c) t.c = fictional("c", 6, "COACH");
+      if (!t.a) t.a = fictional("a", 7, "ANALISTA");
+    }
     if (!t.arr) t.p.sort((a, b) => er(t, b) - er(t, a));
     if (r.cfg.theme === "ewc") assignEwcCaptain(t);
     const ig = t.p.findIndex(p => p.igl); if (t.iglReq && ig >= 4) [t.p[3], t.p[ig]] = [t.p[ig], t.p[3]]; // o IGL sempre joga
@@ -1538,14 +1542,21 @@ const FINAL_N = 12, PAIRS = [[0, 1], [2, 3], [0, 2], [1, 3], [0, 3], [1, 2]];
 // sorteio dos grupos como na LAFF: 2 potes (metade mais forte e o resto), cada pote sorteado e distribuído em ordem cíclica A→B→C→D
 const teamPow = t => { const v = (t.p || []).map(p => p.r || 0); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : 0; };
 function potDraw(teams) { const o = teams.slice().sort((a, b) => teamPow(b) - teamPow(a)).map(t => t.id), h = Math.ceil(o.length / 2); return [...sh(o.slice(0, h)), ...sh(o.slice(h))]; }
-function clsPlan(teams, D, groupCount) {
+function clsPlan(teams, D, groupCount, reshuffleDays = 0) {
   const ids = teams.map(t => t.id), N = ids.length, o = N > 18 ? potDraw(teams) : sh(ids.slice());
   if (N <= FINAL_N) return { kind: "all", rounds: Array.from({ length: D }, () => ids.slice()) };
   if (groupCount) {
-    const groups = Array.from({ length: groupCount }, () => []);
-    potDraw(teams).forEach((id, i) => groups[i % groupCount].push(id));
-    const rest = Array.from({ length: D }, (_, day) => groups[day % groupCount]);
-    return { kind: "rest", groups, rest, rounds: rest.map(group => ids.filter(id => !group.includes(id))) };
+    const draw = () => {
+      const groups = Array.from({ length: groupCount }, () => []);
+      potDraw(teams).forEach((id, index) => groups[index % groupCount].push(id));
+      return groups;
+    };
+    let groups = draw();
+    const rest = Array.from({ length: D }, (_, day) => {
+      if (day && reshuffleDays && day % reshuffleDays === 0) groups = draw();
+      return groups[day % groupCount];
+    });
+    return { kind: "rest", groups: reshuffleDays ? undefined : groups, rest, rounds: rest.map(group => ids.filter(id => !group.includes(id))) };
   }
   if (N <= 18) { const R = N - FINAL_N, rest = Array.from({ length: D }, (_, d) => Array.from({ length: R }, (_, j) => o[(d * R + j) % N])); return { kind: "rest", order: o, rest, rounds: rest.map(x => ids.filter(i => !x.includes(i))) }; }
   const groups = [[], [], [], []]; o.forEach((id, i) => groups[i % 4].push(id)); groups.forEach(g => g.sort((a, b) => a - b));
@@ -1555,6 +1566,7 @@ function clsPlan(teams, D, groupCount) {
 const newT = () => ({ p: 0, place: 0, k: 0, w: 0, act: 0 });
 // Fases depois da classificatória ("cls"). Cada fase é um dia, começa do zero e pega times por faixa de colocação: [fase de origem, de, até).
 const PHASES = {
+  mena: { info: "As 12 primeiras vão ao Point Rush e à Grande Final. As equipes acumulam bônus semanais de classificação.", list: [] },
   top12: { info: "As 12 primeiras vão para a final, que começa do zero.", list: [] },
   rep: { info: "As 6 primeiras vão direto para a final; da 7ª à 18ª, para a repescagem. As outras saem.", list: [
     { key: "rep", name: "Repescagem", q: 6, info: "Começa do zero: em 6 quedas, as 6 primeiras completam a final.", from: [["cls", 6, 18]] }],
@@ -1622,6 +1634,12 @@ function mkBR(r, fmt, q, days = 1, fin = "wb", cls = "top12") { // "pc" = pontos
     if (officialSchedule) {
       c.tieLastPlace = true;
       c.unlimitedRush = !official.finalMax;
+      if (official.headstart) {
+        c.headstart = official.headstart;
+        c.weeklyDays = official.reshuffleDays;
+        c.weeklyStandings = {};
+        c.leagueBonuses = {};
+      }
     }
     const ewc = cls === "ewc" && r.teams.length === 24;
     c.cls = PHASES[cls] && r.teams.length > FINAL_N && (cls !== "ewc" || ewc) ? cls : "top12";
@@ -1636,7 +1654,7 @@ function mkBR(r, fmt, q, days = 1, fin = "wb", cls = "top12") { // "pc" = pontos
         for (let k = 1; k <= q; k++) c.S.push({ n: `Dia ${day} · ${name} · Queda ${(day - 1) * q + k}`, day, ph: key, ids: groups[i] });
       });
     } else {
-      const plan = clsPlan(r.teams, days, officialSchedule ? official.groupCount : undefined); c.plan = { kind: plan.kind, order: plan.order, rest: plan.rest, groups: plan.groups, pairs: plan.pairs };
+      const plan = clsPlan(r.teams, days, officialSchedule ? official.groupCount : undefined, officialSchedule ? official.reshuffleDays : 0); c.plan = { kind: plan.kind, order: plan.order, rest: plan.rest, groups: plan.groups, pairs: plan.pairs };
       plan.rounds.forEach((ids, i) => { for (let k = 1; k <= q; k++) c.S.push({ n: `Dia ${i + 1} · Classificatória · Queda ${k}`, day: i + 1, ids }); });
     }
     let d = days + 1; c.fin = null; c.finFmt = fin; c.tabs = {}; c.ranks = {}; c.phIds = {}; c.rep = c.cls === "rep" || ewc ? 1 : 0;
@@ -1651,7 +1669,7 @@ function mkBR(r, fmt, q, days = 1, fin = "wb", cls = "top12") { // "pc" = pontos
     }
     if (officialSchedule && official.finalMax && fin === "wb") c.rushLimit = official.finalMax - 6;
     if (fin == "wb") { for (let k = 1; k <= 6; k++) c.S.push({ n: `Dia ${d} · Final · Queda ${k}`, day: d, final: 1, ph: "final" }); d++; c.rushPts = 160; } // FFWS BR: sábado 6 quedas, domingo Champion Rush (160 pontos)
-    if (fin == "pc") for (let k = 1; k <= q; k++) c.S.push({ n: `Dia ${d} · Final · Queda ${k}`, day: d, final: 1, ph: "final" });
+    if (fin == "pc") for (let k = 1; k <= (officialSchedule ? official.finalRounds || q : q); k++) c.S.push({ n: `Dia ${d} · Final · Queda ${k}`, day: d, final: 1, ph: "final" });
     else { c.S.push({ n: `Dia ${d} · Final · Champion Rush · Queda 1`, day: d, final: 1, ph: "final", rush: 1 }); c.rushPts ||= PHASES[c.cls].rushPts || 110; }
     c.days = d;
   }
@@ -3496,9 +3514,26 @@ function completeRound(r, s, result, priorKills, seriesResults, br) {
   if (c.si >= c.S.length) awardNextAuctionBonus(r);
   try { recordResults(r, priorKills, result, seriesResults); } catch(error){console.error("Falha ao salvar ranking",error.message)}
   if (c.nfa && !s.final && c.S[c.si]?.final) startNfaFinal(c);
+  if (c.weeklyDays && !s.ph) {
+    for (const { id, rank, points, kills } of result.stats) {
+      const team = c.weeklyStandings[id] ||= newT();
+      team.p += points;
+      team.k += kills;
+      team.w += Number(rank === 1);
+      team.lastPlace = rank;
+    }
+    if (s.day % c.weeklyDays === 0 && s.day !== c.S[c.si]?.day) {
+      brRank({ T: c.weeklyStandings, tieLastPlace: true }).forEach((id, index) => {
+        const bonus = c.headstart[index] || 0;
+        c.T[id].p += bonus;
+        c.leagueBonuses[id] = (c.leagueBonuses[id] || 0) + bonus;
+      });
+      c.weeklyStandings = {};
+    }
+  }
   if (s.pointRush && !c.S[c.si]?.pointRush) {
-    const bonuses = [10, 7, 5, 3, 2, 1];
-    c.T = Object.fromEntries(brRank(c).map((id, i) => [id, { ...newT(), p: bonuses[i] || 0 }]));
+    const bonuses = c.headstart || [10, 7, 5, 3, 2, 1];
+    c.T = Object.fromEntries(brRank(c).map((id, i) => [id, { ...newT(), p: (bonuses[i] || 0) + (c.leagueBonuses?.[id] || 0) }]));
   }
   if (c.auto && c.autoDay != null && c.S[c.si]?.day !== c.autoDay) { c.auto = 0; c.autoDay = null; }
   if (c.auto && c.si < c.S.length) scheduleNextRound(r, c);
@@ -4164,7 +4199,7 @@ io.on("connection", s => {
     else if (r.cfg.fmt === "cf" && THEMES[r.cfg.theme].official) {
       const { days, q, fin, cls, total } = THEMES[r.cfg.theme].official;
       Object.assign(r.cfg, { days, q, fin, cls, total });
-    } else if (r.cfg.cls === "ewc" || r.cfg.cls === "asiaFall") {
+    } else if (r.cfg.cls === "ewc" || r.cfg.cls === "asiaFall" || r.cfg.cls === "mena") {
       if (r.cfg.fmt === "cf" && OFFICIAL_CF[r.cfg.theme]) Object.assign(r.cfg, OFFICIAL_CF[r.cfg.theme]);
       else r.cfg.cls = "top12";
     }

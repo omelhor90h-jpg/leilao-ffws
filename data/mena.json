@@ -1,0 +1,731 @@
+{
+  "teams": [
+    {
+      "n": "xProjekt",
+      "s": "XP",
+      "logo": "/img/logos/globals/902000040.png"
+    },
+    {
+      "n": "Clear Vision Esports",
+      "s": "CLVS",
+      "logo": "/img/themes/mena/clvs.webp"
+    },
+    {
+      "n": "WASK",
+      "s": "WASK",
+      "logo": "/img/themes/mena/wask.webp"
+    },
+    {
+      "n": "Al Ahli Esports",
+      "s": "AHL",
+      "logo": "/img/themes/ewc/teams/ahl-dark.webp",
+      "logoLight": "/img/themes/ewc/teams/ahl-light.webp"
+    },
+    {
+      "n": "DNA Esport",
+      "s": "DNA",
+      "logo": "/img/themes/mena/dna.webp"
+    },
+    {
+      "n": "HELL Esports",
+      "s": "HELL",
+      "logo": "/img/themes/mena/hell.webp"
+    },
+    {
+      "n": "Hunters E-Sports",
+      "s": "HUNT",
+      "logo": "/img/themes/mena/hunt.webp"
+    },
+    {
+      "n": "Joko Force",
+      "s": "JF",
+      "logo": "/img/themes/mena/jf.webp"
+    },
+    {
+      "n": "BAZ Esports",
+      "s": "BAZ",
+      "logo": "/img/themes/mena/baz.webp"
+    },
+    {
+      "n": "MCA Esports",
+      "s": "MCA",
+      "logo": "/img/themes/mena/mca.webp"
+    },
+    {
+      "n": "Alliance DZ",
+      "s": "AL",
+      "logo": "/img/themes/mena/al.webp"
+    },
+    {
+      "n": "Team Reds",
+      "s": "RED",
+      "logo": "/img/themes/mena/red.webp"
+    },
+    {
+      "n": "Seven Continents",
+      "s": "7C",
+      "logo": "/img/themes/mena/7c.webp"
+    },
+    {
+      "n": "Nexé Esports",
+      "s": "NEXE",
+      "logo": "/img/themes/mena/nexe.webp"
+    },
+    {
+      "n": "Wanted DZ",
+      "s": "WNT",
+      "logo": "/img/themes/mena/wnt.webp"
+    },
+    {
+      "n": "Super Stars",
+      "s": "SS",
+      "logo": "/img/themes/mena/ss.webp"
+    },
+    {
+      "n": "Unknown",
+      "s": "UKW"
+    },
+    {
+      "n": "Just Strong",
+      "s": "JS",
+      "logo": "/img/themes/mena/js.webp"
+    }
+  ],
+  "players": [
+    {
+      "n": "SKYITO",
+      "team": "xProjekt",
+      "r": 99,
+      "role": "RUSHER",
+      "fl": "morocco",
+      "photo": "/globals/players/SKYITOO.webp"
+    },
+    {
+      "n": "LBEHJA",
+      "team": "xProjekt",
+      "r": 99,
+      "role": "RUSHER",
+      "fl": "morocco",
+      "photo": "/globals/players/LBEHJAAA.webp"
+    },
+    {
+      "n": "POKIIX",
+      "team": "xProjekt",
+      "r": 99,
+      "role": "SNIPER",
+      "fl": "morocco",
+      "photo": "/globals/players/POOKIX.webp"
+    },
+    {
+      "n": "Z4CK",
+      "team": "xProjekt",
+      "r": 87,
+      "role": "BOMBER",
+      "fl": "morocco",
+      "photo": "/globals/players/Z4CK.webp"
+    },
+    {
+      "n": "PERUVI",
+      "team": "xProjekt",
+      "r": 88,
+      "role": "RIFLER",
+      "fl": "morocco",
+      "photo": "/globals/players/PERUU.webp"
+    },
+    {
+      "n": "LEONIMO",
+      "team": "Clear Vision Esports",
+      "r": 96,
+      "role": "RUSHER",
+      "fl": "morocco"
+    },
+    {
+      "n": "REDX",
+      "team": "Clear Vision Esports",
+      "r": 96,
+      "role": "SNIPER",
+      "fl": "algeria"
+    },
+    {
+      "n": "YOUNES",
+      "team": "Clear Vision Esports",
+      "r": 88,
+      "role": "BOMBER",
+      "fl": "morocco"
+    },
+    {
+      "n": "DOMIN",
+      "team": "Clear Vision Esports",
+      "r": 89,
+      "role": "SUPPORT",
+      "fl": "morocco"
+    },
+    {
+      "n": "XELOR",
+      "team": "Clear Vision Esports",
+      "r": 92,
+      "role": "RIFLER",
+      "fl": "morocco"
+    },
+    {
+      "n": "ALITAOX",
+      "team": "WASK",
+      "r": 95,
+      "role": "SNIPER",
+      "fl": "morocco"
+    },
+    {
+      "n": "LMECH",
+      "team": "WASK",
+      "r": 93,
+      "role": "RUSHER",
+      "fl": "morocco"
+    },
+    {
+      "n": "EVAN",
+      "team": "WASK",
+      "r": 91,
+      "role": "RUSHER",
+      "fl": "morocco"
+    },
+    {
+      "n": "J-SINER",
+      "team": "WASK",
+      "r": 85,
+      "role": "JOGADOR",
+      "fl": "morocco"
+    },
+    {
+      "n": "BOHATER",
+      "team": "WASK",
+      "r": 85,
+      "role": "RIFLER",
+      "fl": "morocco"
+    },
+    {
+      "n": "SIMOX",
+      "team": "Al Ahli Esports",
+      "r": 94,
+      "role": "RUSHER",
+      "fl": "algeria",
+      "photo": "/img/themes/ewc/portraits/ahl/simox.webp"
+    },
+    {
+      "n": "SIFOX",
+      "team": "Al Ahli Esports",
+      "r": 94,
+      "role": "RUSHER",
+      "fl": "algeria",
+      "photo": "/img/themes/ewc/portraits/ahl/sifoux.webp"
+    },
+    {
+      "n": "REMIND",
+      "team": "Al Ahli Esports",
+      "r": 93,
+      "role": "BOMBER",
+      "fl": "tunisia",
+      "photo": "/img/themes/ewc/portraits/ahl/remind.webp"
+    },
+    {
+      "n": "HAWK",
+      "team": "Al Ahli Esports",
+      "r": 90,
+      "role": "SNIPER",
+      "fl": "egypt",
+      "photo": "/img/themes/ewc/portraits/ahl/hawk.webp"
+    },
+    {
+      "n": "YASSER",
+      "team": "Al Ahli Esports",
+      "r": 87,
+      "role": "SUPPORT",
+      "fl": "algeria",
+      "photo": "/img/themes/ewc/portraits/ahl/yasser.webp"
+    },
+    {
+      "n": "GOATSAM",
+      "team": "DNA Esport",
+      "r": 94,
+      "role": "SNIPER",
+      "fl": "algeria"
+    },
+    {
+      "n": "PEDRI",
+      "team": "DNA Esport",
+      "r": 90,
+      "role": "RUSHER",
+      "fl": "algeria"
+    },
+    {
+      "n": "M7MD",
+      "team": "DNA Esport",
+      "r": 89,
+      "role": "RUSHER",
+      "fl": "algeria"
+    },
+    {
+      "n": "LEOO",
+      "team": "DNA Esport",
+      "r": 82,
+      "role": "BOMBER",
+      "fl": "algeria"
+    },
+    {
+      "n": "VICTOR",
+      "team": "DNA Esport",
+      "r": 87,
+      "role": "RUSHER",
+      "fl": "morocco"
+    },
+    {
+      "n": "HITHAM",
+      "team": "HELL Esports",
+      "r": 90,
+      "role": "BOMBER",
+      "fl": "egypt"
+    },
+    {
+      "n": "MUTE",
+      "team": "HELL Esports",
+      "r": 92,
+      "role": "RUSHER",
+      "fl": "egypt"
+    },
+    {
+      "n": "MOHAB",
+      "team": "HELL Esports",
+      "r": 88,
+      "role": "SUPPORT",
+      "fl": "egypt"
+    },
+    {
+      "n": "JERRY",
+      "team": "HELL Esports",
+      "r": 84,
+      "role": "RUSHER",
+      "fl": "egypt"
+    },
+    {
+      "n": "AHMED",
+      "team": "HELL Esports",
+      "r": 83,
+      "role": "SNIPER",
+      "fl": "egypt"
+    },
+    {
+      "n": "BAWS",
+      "team": "Hunters E-Sports",
+      "r": 92,
+      "role": "RUSHER",
+      "fl": "morocco"
+    },
+    {
+      "n": "SAITAMA",
+      "team": "Hunters E-Sports",
+      "r": 90,
+      "role": "SNIPER",
+      "fl": "morocco"
+    },
+    {
+      "n": "DOWLY",
+      "team": "Hunters E-Sports",
+      "r": 88,
+      "role": "BOMBER",
+      "fl": "morocco"
+    },
+    {
+      "n": "NEGAN",
+      "team": "Hunters E-Sports",
+      "r": 81,
+      "role": "RUSHER",
+      "fl": "morocco"
+    },
+    {
+      "n": "SYAZ",
+      "team": "Hunters E-Sports",
+      "r": 86,
+      "role": "RUSHER",
+      "fl": "morocco"
+    },
+    {
+      "n": "YA7YA",
+      "team": "Joko Force",
+      "r": 92,
+      "role": "SNIPER",
+      "fl": "morocco"
+    },
+    {
+      "n": "AMMAR",
+      "team": "Joko Force",
+      "r": 93,
+      "role": "RUSHER",
+      "fl": "egypt"
+    },
+    {
+      "n": "BIGBOSS",
+      "team": "Joko Force",
+      "r": 78,
+      "role": "BOMBER",
+      "fl": "morocco"
+    },
+    {
+      "n": "BRBRX",
+      "team": "Joko Force",
+      "r": 78,
+      "role": "RUSHER",
+      "fl": "morocco"
+    },
+    {
+      "n": "BLACKITO",
+      "team": "Joko Force",
+      "r": 87,
+      "role": "RUSHER",
+      "fl": "algeria"
+    },
+    {
+      "n": "DIAE7",
+      "team": "BAZ Esports",
+      "r": 93,
+      "role": "RUSHER",
+      "fl": "morocco"
+    },
+    {
+      "n": "MADANI",
+      "team": "BAZ Esports",
+      "r": 90,
+      "role": "SNIPER",
+      "fl": "morocco"
+    },
+    {
+      "n": "BRUSS",
+      "team": "BAZ Esports",
+      "r": 87,
+      "role": "RUSHER",
+      "fl": "algeria"
+    },
+    {
+      "n": "BAYOU",
+      "team": "BAZ Esports",
+      "r": 76,
+      "role": "BOMBER",
+      "fl": "morocco"
+    },
+    {
+      "n": "PAW",
+      "team": "BAZ Esports",
+      "r": 81,
+      "role": "RUSHER",
+      "fl": "morocco"
+    },
+    {
+      "n": "LIGHT",
+      "team": "MCA Esports",
+      "r": 88,
+      "role": "BOMBER",
+      "fl": "algeria"
+    },
+    {
+      "n": "WINNER",
+      "team": "MCA Esports",
+      "r": 87,
+      "role": "RUSHER",
+      "fl": "algeria"
+    },
+    {
+      "n": "KAS7",
+      "team": "MCA Esports",
+      "r": 91,
+      "role": "SNIPER",
+      "fl": "egypt"
+    },
+    {
+      "n": "ADEM",
+      "team": "MCA Esports",
+      "r": 79,
+      "role": "RUSHER",
+      "fl": "algeria"
+    },
+    {
+      "n": "G18",
+      "team": "MCA Esports",
+      "r": 83,
+      "role": "SUPPORT",
+      "fl": "algeria"
+    },
+    {
+      "n": "7ARBINTJ",
+      "team": "Alliance DZ",
+      "r": 85,
+      "role": "SNIPER",
+      "fl": "algeria"
+    },
+    {
+      "n": "VENOMILY",
+      "team": "Alliance DZ",
+      "r": 79,
+      "role": "BOMBER",
+      "fl": "algeria"
+    },
+    {
+      "n": "PALMER777",
+      "team": "Alliance DZ",
+      "r": 80,
+      "role": "RUSHER",
+      "fl": "algeria"
+    },
+    {
+      "n": "SPE7DX",
+      "team": "Alliance DZ",
+      "r": 82,
+      "role": "BOMBER",
+      "fl": "algeria"
+    },
+    {
+      "n": "LATIF",
+      "team": "Alliance DZ",
+      "r": 88,
+      "role": "RUSHER",
+      "fl": "algeria"
+    },
+    {
+      "n": "YSF",
+      "team": "Team Reds",
+      "r": 86,
+      "role": "SNIPER",
+      "fl": "tunisia"
+    },
+    {
+      "n": "JOHN",
+      "team": "Team Reds",
+      "r": 83,
+      "role": "RUSHER",
+      "fl": "tunisia"
+    },
+    {
+      "n": "LOKO",
+      "team": "Team Reds",
+      "r": 84,
+      "role": "BOMBER",
+      "fl": "tunisia"
+    },
+    {
+      "n": "STOURA",
+      "team": "Team Reds",
+      "r": 84,
+      "role": "RUSHER",
+      "fl": "tunisia"
+    },
+    {
+      "n": "MADI7",
+      "team": "Team Reds",
+      "r": 90,
+      "role": "BOMBER",
+      "fl": "morocco"
+    },
+    {
+      "n": "R3D",
+      "team": "Seven Continents",
+      "r": 90,
+      "role": "RUSHER",
+      "fl": "morocco"
+    },
+    {
+      "n": "TROJ4N",
+      "team": "Seven Continents",
+      "r": 81,
+      "role": "SNIPER",
+      "fl": "morocco"
+    },
+    {
+      "n": "ABDOOW",
+      "team": "Seven Continents",
+      "r": 76,
+      "role": "RUSHER",
+      "fl": "morocco"
+    },
+    {
+      "n": "BOYKA",
+      "team": "Seven Continents",
+      "r": 75,
+      "role": "SUPPORT",
+      "fl": "egypt"
+    },
+    {
+      "n": "CASPER",
+      "team": "Nexé Esports",
+      "r": 79,
+      "role": "RUSHER",
+      "fl": "morocco"
+    },
+    {
+      "n": "ZEEX",
+      "team": "Nexé Esports",
+      "r": 80,
+      "role": "SNIPER",
+      "fl": "morocco"
+    },
+    {
+      "n": "TADLAOUI",
+      "team": "Nexé Esports",
+      "r": 77,
+      "role": "SUPPORT",
+      "fl": "morocco"
+    },
+    {
+      "n": "AMINE",
+      "team": "Nexé Esports",
+      "r": 78,
+      "role": "RUSHER",
+      "fl": "algeria"
+    },
+    {
+      "n": "AYSAR",
+      "team": "Nexé Esports",
+      "r": 80,
+      "role": "RUSHER",
+      "fl": "morocco"
+    },
+    {
+      "n": "NIPO",
+      "team": "Wanted DZ",
+      "r": 88,
+      "role": "SNIPER",
+      "fl": "algeria"
+    },
+    {
+      "n": "LUANK1NG",
+      "team": "Wanted DZ",
+      "r": 79,
+      "role": "RUSHER",
+      "fl": "algeria"
+    },
+    {
+      "n": "SPAMV7",
+      "team": "Wanted DZ",
+      "r": 76,
+      "role": "RUSHER",
+      "fl": "algeria"
+    },
+    {
+      "n": "NADIE",
+      "team": "Wanted DZ",
+      "r": 74,
+      "role": "BOMBER",
+      "fl": "algeria"
+    },
+    {
+      "n": "FASTU",
+      "team": "Wanted DZ",
+      "r": 75,
+      "role": "RIFLER",
+      "fl": "algeria"
+    },
+    {
+      "n": "GUTS",
+      "team": "Super Stars",
+      "r": 84,
+      "role": "RUSHER",
+      "fl": "morocco"
+    },
+    {
+      "n": "BR7",
+      "team": "Super Stars",
+      "r": 82,
+      "role": "SNIPER",
+      "fl": "morocco"
+    },
+    {
+      "n": "PAPAY",
+      "team": "Super Stars",
+      "r": 73,
+      "role": "BOMBER",
+      "fl": "morocco"
+    },
+    {
+      "n": "CHL7",
+      "team": "Super Stars",
+      "r": 74,
+      "role": "BOMBER",
+      "fl": "morocco"
+    },
+    {
+      "n": "GARAX",
+      "team": "Super Stars",
+      "r": 73,
+      "role": "SUPPORT",
+      "fl": "morocco"
+    },
+    {
+      "n": "STAYY",
+      "team": "Unknown",
+      "r": 83,
+      "role": "RUSHER",
+      "fl": "tunisia"
+    },
+    {
+      "n": "3SBY",
+      "team": "Unknown",
+      "r": 77,
+      "role": "SNIPER",
+      "fl": "morocco"
+    },
+    {
+      "n": "YUNES",
+      "team": "Unknown",
+      "r": 75,
+      "role": "BOMBER",
+      "fl": "morocco"
+    },
+    {
+      "n": "ZIKO",
+      "team": "Unknown",
+      "r": 73,
+      "role": "RUSHER",
+      "fl": "morocco"
+    },
+    {
+      "n": "CROCO",
+      "team": "Unknown",
+      "r": 75,
+      "role": "RUSHER",
+      "fl": "morocco"
+    },
+    {
+      "n": "KILLER",
+      "team": "Just Strong",
+      "r": 77,
+      "role": "RUSHER",
+      "fl": "egypt"
+    },
+    {
+      "n": "SHIKO",
+      "team": "Just Strong",
+      "r": 76,
+      "role": "SNIPER",
+      "fl": "egypt"
+    },
+    {
+      "n": "FISHNO",
+      "team": "Just Strong",
+      "r": 75,
+      "role": "BOMBER",
+      "fl": "egypt"
+    },
+    {
+      "n": "KSH",
+      "team": "Just Strong",
+      "r": 73,
+      "role": "SNIPER",
+      "fl": "egypt"
+    },
+    {
+      "n": "SENSEI",
+      "team": "Just Strong",
+      "r": 72,
+      "role": "RUSHER",
+      "fl": "iraq"
+    }
+  ],
+  "coaches": [],
+  "analysts": []
+}

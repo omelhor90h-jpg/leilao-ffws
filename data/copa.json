@@ -134,7 +134,8 @@
       "team": "Alfa 34",
       "r": 87,
       "fl": "brazil",
-      "role": "SUPPORT"
+      "role": "SUPPORT",
+      "photo": "/img/themes/copa/portraits/alfa34/nando9.webp"
     },
     {
       "n": "CAUÃ9",
@@ -237,7 +238,6 @@
       "r": 79,
       "fl": "brazil",
       "role": "RUSHER",
-      "igl": true,
       "photo": "/laff/photos/VISION%20STCZ-WILLPRODIGY.png"
     },
     {
@@ -889,7 +889,6 @@
       "r": 91,
       "fl": "brazil",
       "role": "RUSHER",
-      "igl": true,
       "photo": "/laff/photos/LOOPS-LOST-2.png"
     },
     {

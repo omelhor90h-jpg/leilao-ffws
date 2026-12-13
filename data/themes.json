@@ -30,6 +30,13 @@
     "champion": "GOW",
     "official": { "total": 18, "days": 3, "q": 6, "fin": "cr", "cls": "top12", "groupCount": 3 }
   },
+  "mena": {
+    "name": "FFWS MENA Fall 2026",
+    "champion": "xProjekt",
+    "iglRequired": false,
+    "staff": false,
+    "official": { "total": 18, "days": 9, "q": 6, "fin": "pc", "cls": "mena", "groupCount": 3, "reshuffleDays": 3, "pointRush": true, "finalRounds": 8, "headstart": [5, 3, 2, 2, 1] }
+  },
   "latam": {
     "name": "FFWS-LATAM",
     "champion": "LYON"
