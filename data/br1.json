@@ -182,13 +182,6 @@
       "role": "BOMBER"
     },
     {
-      "n": "JUCAW",
-      "team": "E1 Sports",
-      "r": 82,
-      "fl": "brazil",
-      "role": "SNIPER"
-    },
-    {
       "n": "LYON",
       "team": "E1 Sports",
       "r": 86,
@@ -449,26 +442,12 @@
       "photo": "/img/themes/br1/portraits/intz/drive-honeyzl.webp"
     },
     {
-      "n": "WHISKY",
-      "team": "INTZ",
-      "r": 83,
-      "fl": "brazil",
-      "role": "SNIPER"
-    },
-    {
       "n": "WHISKYX",
       "team": "INTZ",
       "r": 90,
       "fl": "brazil",
       "role": "RUSHER",
       "photo": "/img/themes/br1/portraits/intz/drive-whiskyx.webp"
-    },
-    {
-      "n": "BAHIAZX",
-      "team": "Vasco eSports",
-      "r": 78,
-      "fl": "brazil",
-      "role": "RUSHER"
     },
     {
       "n": "BIELGOD",
@@ -601,14 +580,6 @@
       "photo": "/img/themes/br1/portraits/loopsesports/drive-vitin9.webp"
     },
     {
-      "n": "ITALO",
-      "team": "RISE Gaming",
-      "r": 82,
-      "fl": "brazil",
-      "role": "RUSHER",
-      "photo": "/img/themes/br1/portraits/risegaming/drive-italo.webp"
-    },
-    {
       "n": "IGUINMVP",
       "team": "RISE Gaming",
       "r": 85,
@@ -616,15 +587,6 @@
       "role": "RUSHER",
       "igl": true,
       "photo": "/img/themes/br1/portraits/risegaming/drive-iguinmvp.webp"
-    },
-    {
-      "n": "NANDOX",
-      "team": "RISE Gaming",
-      "r": 82,
-      "fl": "brazil",
-      "role": "BOMBER",
-      "igl": true,
-      "photo": "/img/themes/br1/portraits/risegaming/drive-nandox.webp"
     },
     {
       "n": "KAKAZK",
@@ -648,14 +610,16 @@
       "r": 89,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/img/themes/br1/portraits/risegaming/drive-nandox.webp"
+      "photo": "/img/themes/br1/portraits/risegaming/drive-nandox.webp",
+      "igl": true
     },
     {
       "n": "ITAL0$$",
       "team": "RISE Gaming",
       "r": 80,
       "fl": "brazil",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "photo": "/img/themes/br1/portraits/risegaming/drive-italo.webp"
     },
     {
       "n": "LOST",
@@ -689,14 +653,6 @@
       "fl": "brazil",
       "role": "SNIPER",
       "photo": "/img/themes/br1/portraits/virtuspro/drive-mala.webp"
-    },
-    {
-      "n": "SHOTZZ",
-      "team": "VIRTUS.PRO",
-      "r": 80,
-      "fl": "brazil",
-      "role": "RUSHER",
-      "photo": "/img/themes/br1/portraits/virtuspro/drive-shotzzrx.webp"
     },
     {
       "n": "SHOTZZRX",
@@ -741,14 +697,6 @@
       "photo": "/img/themes/br1/portraits/civis/drive-msyoko7.webp"
     },
     {
-      "n": "MASTER",
-      "team": "Civis",
-      "r": 79,
-      "fl": "brazil",
-      "role": "RUSHER",
-      "photo": "/img/themes/br1/portraits/civis/drive-master77.webp"
-    },
-    {
       "n": "LUCASAWP",
       "team": "Civis",
       "r": 86,
@@ -779,13 +727,6 @@
       "fl": "brazil",
       "role": "SNIPER",
       "photo": "/img/themes/br1/portraits/angelsoutplay/drive-seupai.webp"
-    },
-    {
-      "n": "WM.SUP",
-      "team": "Angels Outplay",
-      "r": 78,
-      "fl": "brazil",
-      "role": "SNIPER"
     },
     {
       "n": "NEPO IGN",
