@@ -824,6 +824,10 @@ html[data-theme=yuta] { --game-font:YutaBomstad; }
 html[data-theme=yuta] body, html[data-theme=yuta] body.ft-home { background-image:url(/img/themes/yuta/bg.webp)!important; background-position:center; }
 html[data-theme=yuta]:not([data-mode=light]) body::before { background:#20060b91; }
 html[data-theme=yuta][data-mode=light] body::before { background:#fff4f19e; }
+html[data-theme=pakistan1], .home-grid:has([data-quick-theme=pakistan1][aria-pressed=true]) { --y:#28e981; --yt:#60f5a2; --accent2:#28e981; }
+html[data-mode=light][data-theme=pakistan1], html[data-mode=light] .home-grid:has([data-quick-theme=pakistan1][aria-pressed=true]) { --yt:#075933; }
+html[data-theme=pakistan], .home-grid:has([data-quick-theme=pakistan][aria-pressed=true]) { --y:#ff9a30; --yt:#ffb95f; --accent2:#ff9a30; }
+html[data-mode=light][data-theme=pakistan], html[data-mode=light] .home-grid:has([data-quick-theme=pakistan][aria-pressed=true]) { --yt:#8b3900; }
 html[data-theme] body.event-background { background-image:var(--event-background)!important; background-position:center; }
 html[data-mode=light][data-theme] body.event-background::before { background:#fffaf098; }
 html[data-theme=yuta] :is(h1,h2,h3), [data-quick-theme=yuta] strong, .mural-cover:has(.mural-wall[data-theme=yuta]) h1 { font-family:YutaAgharti,Impact,sans-serif; font-weight:900; }
@@ -2437,6 +2441,8 @@ const ffcmRules=t=>({
   double:"Dupla eliminação. Séries em BO3 até as finais das chaves, que são BO5 junto com a grande final."
 }[DT.themes[t]?.clash?.bracket])||(t==="ffcm1"?FFCM1_RULES:FFCM_RULES);
 const OFFICIAL_ROOM_INFO={
+ pakistan1:"Três grupos de 6. Top 12 na final em Champion Rush de 80 pontos, com até 10 quedas.",
+ pakistan:"Três grupos de 6. Top 12 na final em Champion Rush de 110 pontos, sem limite de quedas.",
   mena:"Três semanas com grupos refeitos a cada semana. As 12 primeiras jogam 6 quedas de Point Rush e 8 na Grande Final.",
  br1:"Quatro grupos de 4. Top 12 na final. Champion Rush de 160 pontos, com até 16 quedas na final.",
  copa:"Quatro grupos de 6. Top 6 direto e mais 6 pela repescagem. Final de até 16 quedas com Champion Rush de 160 pontos.",
@@ -2906,6 +2912,7 @@ const catalogSeries=[
   ["FFWS MENA","mena1","mena"],
   ["FFWS-LATAM","latam1","latam"],
   ["FFWS Nepal","nepal1","nepal"],
+  ["FFWS Pakistan","pakistan1","pakistan"],
   ["FFWS Bangladesh","bangladesh1","bangladesh"],
   ["FFCM LATAM","ffcm-latam1","ffcm-latam"],
   ["FFCM SEA","ffcm-sea1","ffcm-sea-summer","ffcm-sea"],
@@ -2977,6 +2984,7 @@ const HOME_REGIONS={
   asia:["Ásia",["india","indonesia","pakistan","thailand"]],
   mena:["Oriente Médio e Norte da África",["morocco","algeria","egypt","tunisia"]],
   nepal:["Nepal",["nepal"]],
+  pakistan:["Paquistão",["pakistan"]],
   bangladesh:["Bangladesh",["bangladesh"]],
   malaysia:["Malásia",["malaysia"]],
   thailand:["Tailândia",["thailand"]],
@@ -2996,6 +3004,8 @@ function homeSplitSeries(first,second,region,logos=[],mode=""){
  if(!editions.some(id=>DT.themes[id]&&!DT.themes[id].locked))return "";
  const open=openSeries===second;
  const picker=second+"SplitPicker";
+ const theme=DT.themes[first];
+ if(!logos.length&&theme?.brand&&theme.brandLight)logos=[theme.brand,theme.brandLight];
  const brand=logos.length?`<img class="lg-d" src="${logos[0]}" alt=""><img class="lg-l" src="${logos[1]}" alt="">`:"";
  return `<button type="button" class="home-champ" data-home-series="${second}" aria-controls="${picker}" aria-expanded="${open}">${brand}<span class="home-champ-label"><strong>${name}</strong><small>${ui("Escolher split")}${mode}</small>${homeRegion(region)}</span></button>
  <div id="${picker}" class="home-split-picker" role="group" aria-label="${name}" ${open?"":"hidden"}>
@@ -3026,6 +3036,7 @@ ${homeSplitSeries("ffcm1","ffcm","br",["/img/themes/ffcm/white.png","/img/themes
 ${homeSplitSeries("laff1","laff","br",["/laff/logo.png","/laff/logo.png"])}
 ${homeSplitSeries("ffmic1","ffmic","india",["/img/themes/ffmic/brand.webp","/img/themes/ffmic/brand.webp"])}
 ${homeSplitSeries("nepal1","nepal","nepal")}
+${homeSplitSeries("pakistan1","pakistan","pakistan")}
 ${homeSplitSeries("bangladesh1","bangladesh","bangladesh")}
 ${homeSplitSeries("ffcm-my1","ffcm-my","malaysia",[]," · 4v4")}
 ${homeSplitSeries("ffcm-th-summer","ffcm-th","thailand",[]," · 4v4")}

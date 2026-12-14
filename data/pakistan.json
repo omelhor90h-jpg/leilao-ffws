@@ -1,0 +1,739 @@
+{
+  "teams": [
+    {
+      "n": "PK Battalion",
+      "s": "PB",
+      "logo": "/img/themes/pakistan/teams/pkbattalion.webp"
+    },
+    {
+      "n": "Rogue Esports",
+      "s": "RE",
+      "logo": "/img/themes/pakistan/teams/rogueesports.webp",
+      "logoLight": "/img/themes/pakistan/teams/rogueesports-alt.webp"
+    },
+    {
+      "n": "Entity",
+      "s": "Entity",
+      "logo": "/img/themes/pakistan/teams/entity.webp",
+      "logoLight": "/img/themes/pakistan/teams/entity-alt.webp"
+    },
+    {
+      "n": "DP Dominators",
+      "s": "DP",
+      "logo": "/img/themes/pakistan/teams/dpdominators.webp"
+    },
+    {
+      "n": "Falcons Tribe",
+      "s": "FT",
+      "logo": "/img/themes/pakistan/teams/falconstribe.webp",
+      "logoLight": "/img/themes/pakistan/teams/falconstribe-alt.webp"
+    },
+    {
+      "n": "Destroyer Jod",
+      "s": "DJ",
+      "logo": "/img/themes/pakistan/teams/destroyerjod.webp"
+    },
+    {
+      "n": "Total Winner Esports",
+      "s": "TW",
+      "logo": "/img/themes/pakistan/teams/totalwinneresports.webp"
+    },
+    {
+      "n": "Hotshot Esports",
+      "s": "HE",
+      "logo": "/img/themes/pakistan/teams/hotshotesports.webp"
+    },
+    {
+      "n": "Team TEZ",
+      "s": "Team TEZ",
+      "logo": "/img/themes/pakistan/teams/teamtez.webp",
+      "logoLight": "/img/themes/pakistan/teams/teamtez-alt.webp"
+    },
+    {
+      "n": "Young Gun X",
+      "s": "YGX",
+      "logo": "/img/themes/pakistan/teams/younggunx.webp",
+      "logoLight": "/img/themes/pakistan/teams/younggunx-alt.webp"
+    },
+    {
+      "n": "SDX Death Wish",
+      "s": "SDW",
+      "logo": "/img/themes/pakistan/teams/sdxdeathwish.webp"
+    },
+    {
+      "n": "OLD Skool Esports",
+      "s": "OSE",
+      "logo": "/img/themes/pakistan/teams/oldskoolesports.webp",
+      "logoLight": "/img/themes/pakistan/teams/oldskoolesports-alt.webp"
+    },
+    {
+      "n": "Khan Official",
+      "s": "KO",
+      "logo": "/img/themes/pakistan/teams/khanofficial.webp"
+    },
+    {
+      "n": "ZenithX Esports",
+      "s": "ZE",
+      "logo": "/img/themes/pakistan/teams/zenithxesports.webp"
+    },
+    {
+      "n": "Red Demons",
+      "s": "RD",
+      "logo": "/img/themes/pakistan/teams/reddemons.webp"
+    },
+    {
+      "n": "Sky Hawks",
+      "s": "SH",
+      "logo": "/img/themes/pakistan/teams/skyhawks.webp"
+    },
+    {
+      "n": "Trouble Makerz",
+      "s": "TM",
+      "logo": "/img/themes/pakistan/teams/troublemakerz.webp"
+    },
+    {
+      "n": "Death Reapers",
+      "s": "DR",
+      "logo": "/img/themes/pakistan/teams/deathreapers.webp"
+    }
+  ],
+  "players": [
+    {
+      "n": "MUZAMMIL",
+      "team": "PK Battalion",
+      "r": 81,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "AYAN",
+      "team": "PK Battalion",
+      "r": 81,
+      "fl": "pakistan",
+      "role": "SNIPER"
+    },
+    {
+      "n": "HITMAN",
+      "team": "PK Battalion",
+      "r": 81,
+      "fl": "pakistan",
+      "role": "BOMBER"
+    },
+    {
+      "n": "HANDSOME.56",
+      "team": "PK Battalion",
+      "r": 81,
+      "fl": "pakistan",
+      "role": "SUPPORT"
+    },
+    {
+      "n": "ALIJOD",
+      "team": "PK Battalion",
+      "r": 81,
+      "fl": "pakistan",
+      "role": "RIFLER"
+    },
+    {
+      "n": "ALPHINZO",
+      "team": "Rogue Esports",
+      "r": 89,
+      "fl": "pakistan",
+      "role": "RIFLER"
+    },
+    {
+      "n": "MUZAMMIL",
+      "team": "Rogue Esports",
+      "r": 89,
+      "fl": "pakistan",
+      "role": "BOMBER"
+    },
+    {
+      "n": "ITACHI",
+      "team": "Rogue Esports",
+      "r": 89,
+      "fl": "pakistan",
+      "role": "SNIPER"
+    },
+    {
+      "n": "HAWK",
+      "team": "Rogue Esports",
+      "r": 89,
+      "fl": "pakistan",
+      "role": "SUPPORT"
+    },
+    {
+      "n": "SMARTY",
+      "team": "Rogue Esports",
+      "r": 89,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "RAFFAY",
+      "team": "Entity",
+      "r": 86,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "WASSAY",
+      "team": "Entity",
+      "r": 86,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "LEW",
+      "team": "Entity",
+      "r": 86,
+      "fl": "pakistan",
+      "role": "SUPPORT"
+    },
+    {
+      "n": "ROMI",
+      "team": "Entity",
+      "r": 86,
+      "fl": "pakistan",
+      "role": "BOMBER"
+    },
+    {
+      "n": "WILL",
+      "team": "Entity",
+      "r": 86,
+      "fl": "pakistan",
+      "role": "SNIPER"
+    },
+    {
+      "n": "ASWAB",
+      "team": "DP Dominators",
+      "r": 66,
+      "fl": "pakistan",
+      "role": "BOMBER",
+      "igl": true,
+      "photo": "/img/themes/ewc/portraits/dp/aswab.webp"
+    },
+    {
+      "n": "JAZZY",
+      "team": "DP Dominators",
+      "r": 68,
+      "fl": "pakistan",
+      "role": "SUPPORT",
+      "photo": "/img/themes/ewc/portraits/dp/jazzy.webp"
+    },
+    {
+      "n": "TOP",
+      "team": "DP Dominators",
+      "r": 67,
+      "fl": "pakistan",
+      "role": "SNIPER",
+      "photo": "/img/themes/ewc/portraits/dp/top.webp"
+    },
+    {
+      "n": "SHARIF",
+      "team": "DP Dominators",
+      "r": 80,
+      "fl": "pakistan",
+      "role": "RIFLER",
+      "photo": "/img/themes/ewc/portraits/dp/sharif.webp"
+    },
+    {
+      "n": "MADARA",
+      "team": "DP Dominators",
+      "r": 69,
+      "fl": "pakistan",
+      "role": "RUSHER",
+      "photo": "/img/themes/ewc/portraits/dp/madara.webp"
+    },
+    {
+      "n": "SAIMM",
+      "team": "Falcons Tribe",
+      "r": 83,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "GUNN",
+      "team": "Falcons Tribe",
+      "r": 83,
+      "fl": "pakistan",
+      "role": "RIFLER"
+    },
+    {
+      "n": "STAR",
+      "team": "Falcons Tribe",
+      "r": 83,
+      "fl": "pakistan",
+      "role": "SNIPER"
+    },
+    {
+      "n": "SARIM21",
+      "team": "Falcons Tribe",
+      "r": 83,
+      "fl": "pakistan",
+      "role": "BOMBER"
+    },
+    {
+      "n": "RETURN456",
+      "team": "Falcons Tribe",
+      "r": 83,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "ENOUGH",
+      "team": "Destroyer Jod",
+      "r": 83,
+      "fl": "pakistan",
+      "role": "SUPPORT"
+    },
+    {
+      "n": "CHAND",
+      "team": "Destroyer Jod",
+      "r": 83,
+      "fl": "pakistan",
+      "role": "BOMBER"
+    },
+    {
+      "n": "CAPRI",
+      "team": "Destroyer Jod",
+      "r": 83,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "BILAL",
+      "team": "Destroyer Jod",
+      "r": 83,
+      "fl": "pakistan",
+      "role": "RIFLER"
+    },
+    {
+      "n": "BLUE",
+      "team": "Destroyer Jod",
+      "r": 83,
+      "fl": "pakistan",
+      "role": "SNIPER"
+    },
+    {
+      "n": "AFLATOON",
+      "team": "Total Winner Esports",
+      "r": 75,
+      "fl": "pakistan",
+      "role": "SNIPER",
+      "igl": true,
+      "photo": "/photos/globals/jogadores/AFLATOON.png"
+    },
+    {
+      "n": "PRINCE",
+      "team": "Total Winner Esports",
+      "r": 76,
+      "fl": "pakistan",
+      "role": "RUSHER",
+      "photo": "/photos/globals/jogadores/PRINCE.png"
+    },
+    {
+      "n": "HUNTER",
+      "team": "Total Winner Esports",
+      "r": 73,
+      "fl": "pakistan",
+      "role": "BOMBER",
+      "photo": "/photos/globals/jogadores/HUNTER.png"
+    },
+    {
+      "n": "SAMI",
+      "team": "Total Winner Esports",
+      "r": 76,
+      "fl": "pakistan",
+      "role": "RUSHER",
+      "photo": "/photos/globals/jogadores/SAMI.png"
+    },
+    {
+      "n": "MOMIN",
+      "team": "Total Winner Esports",
+      "r": 73,
+      "fl": "pakistan",
+      "role": "SUPPORT",
+      "photo": "/photos/globals/jogadores/MOMIN.png"
+    },
+    {
+      "n": "LEO",
+      "team": "Hotshot Esports",
+      "r": 79,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "ACTION",
+      "team": "Hotshot Esports",
+      "r": 79,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "HASU",
+      "team": "Hotshot Esports",
+      "r": 79,
+      "fl": "pakistan",
+      "role": "BOMBER"
+    },
+    {
+      "n": "ANAS",
+      "team": "Hotshot Esports",
+      "r": 79,
+      "fl": "pakistan",
+      "role": "SNIPER"
+    },
+    {
+      "n": "SAJID",
+      "team": "Hotshot Esports",
+      "r": 85,
+      "fl": "pakistan",
+      "role": "SUPPORT"
+    },
+    {
+      "n": "ABD",
+      "team": "Team TEZ",
+      "r": 85,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "DELETA",
+      "team": "Team TEZ",
+      "r": 85,
+      "fl": "pakistan",
+      "role": "RIFLER"
+    },
+    {
+      "n": "AWAN",
+      "team": "Team TEZ",
+      "r": 85,
+      "fl": "pakistan",
+      "role": "BOMBER"
+    },
+    {
+      "n": "DEADSHOT",
+      "team": "Team TEZ",
+      "r": 85,
+      "fl": "pakistan",
+      "role": "SNIPER"
+    },
+    {
+      "n": "SPEEDY",
+      "team": "Team TEZ",
+      "r": 85,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "AWAN07",
+      "team": "Young Gun X",
+      "r": 87,
+      "fl": "pakistan",
+      "role": "BOMBER"
+    },
+    {
+      "n": "MIKEY",
+      "team": "Young Gun X",
+      "r": 87,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "RAVAGE",
+      "team": "Young Gun X",
+      "r": 87,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "BACKBONE",
+      "team": "Young Gun X",
+      "r": 87,
+      "fl": "pakistan",
+      "role": "SNIPER"
+    },
+    {
+      "n": "DIDDY",
+      "team": "Young Gun X",
+      "r": 87,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "SAFI.03",
+      "team": "SDX Death Wish",
+      "r": 81,
+      "fl": "pakistan",
+      "role": "BOMBER"
+    },
+    {
+      "n": "HASSU",
+      "team": "SDX Death Wish",
+      "r": 81,
+      "fl": "pakistan",
+      "role": "RIFLER"
+    },
+    {
+      "n": "JUNAID.07",
+      "team": "SDX Death Wish",
+      "r": 81,
+      "fl": "pakistan",
+      "role": "SNIPER"
+    },
+    {
+      "n": "MONK",
+      "team": "SDX Death Wish",
+      "r": 81,
+      "fl": "pakistan",
+      "role": "SUPPORT"
+    },
+    {
+      "n": "SHADOW.40",
+      "team": "SDX Death Wish",
+      "r": 81,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "VIRUS.99",
+      "team": "OLD Skool Esports",
+      "r": 84,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "VIRUS.44",
+      "team": "OLD Skool Esports",
+      "r": 84,
+      "fl": "pakistan",
+      "role": "BOMBER"
+    },
+    {
+      "n": "VIRUS.67",
+      "team": "OLD Skool Esports",
+      "r": 84,
+      "fl": "pakistan",
+      "role": "SUPPORT"
+    },
+    {
+      "n": "SHAZI.77",
+      "team": "OLD Skool Esports",
+      "r": 84,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "MOON.33",
+      "team": "OLD Skool Esports",
+      "r": 84,
+      "fl": "pakistan",
+      "role": "SNIPER"
+    },
+    {
+      "n": "CHINGU",
+      "team": "Khan Official",
+      "r": 89,
+      "fl": "pakistan",
+      "role": "SUPPORT"
+    },
+    {
+      "n": "DADA",
+      "team": "Khan Official",
+      "r": 89,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "HASSAN",
+      "team": "Khan Official",
+      "r": 89,
+      "fl": "pakistan",
+      "role": "BOMBER"
+    },
+    {
+      "n": "LIFOX",
+      "team": "Khan Official",
+      "r": 89,
+      "fl": "pakistan",
+      "role": "SNIPER"
+    },
+    {
+      "n": "SHIKA",
+      "team": "Khan Official",
+      "r": 89,
+      "fl": "pakistan",
+      "role": "RIFLER"
+    },
+    {
+      "n": "FAIZAN",
+      "team": "ZenithX Esports",
+      "r": 88,
+      "fl": "pakistan",
+      "role": "SUPPORT"
+    },
+    {
+      "n": "RIZZ",
+      "team": "ZenithX Esports",
+      "r": 88,
+      "fl": "pakistan",
+      "role": "BOMBER"
+    },
+    {
+      "n": "RAPTOR",
+      "team": "ZenithX Esports",
+      "r": 88,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "POE",
+      "team": "ZenithX Esports",
+      "r": 88,
+      "fl": "pakistan",
+      "role": "SNIPER"
+    },
+    {
+      "n": "HOGOTAHA",
+      "team": "ZenithX Esports",
+      "r": 88,
+      "fl": "pakistan",
+      "role": "RIFLER"
+    },
+    {
+      "n": "SUPRA66",
+      "team": "Red Demons",
+      "r": 80,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "FLAME.77",
+      "team": "Red Demons",
+      "r": 80,
+      "fl": "pakistan",
+      "role": "BOMBER"
+    },
+    {
+      "n": "HAMZA.88",
+      "team": "Red Demons",
+      "r": 80,
+      "fl": "pakistan",
+      "role": "SUPPORT"
+    },
+    {
+      "n": "ASH97",
+      "team": "Red Demons",
+      "r": 80,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "REDONE",
+      "team": "Red Demons",
+      "r": 80,
+      "fl": "pakistan",
+      "role": "SNIPER"
+    },
+    {
+      "n": "ENZO",
+      "team": "Sky Hawks",
+      "r": 85,
+      "fl": "pakistan",
+      "role": "SNIPER"
+    },
+    {
+      "n": "ROUK",
+      "team": "Sky Hawks",
+      "r": 85,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "RAO",
+      "team": "Sky Hawks",
+      "r": 85,
+      "fl": "pakistan",
+      "role": "BOMBER"
+    },
+    {
+      "n": "HONEY",
+      "team": "Sky Hawks",
+      "r": 85,
+      "fl": "pakistan",
+      "role": "SUPPORT"
+    },
+    {
+      "n": "CRUST",
+      "team": "Sky Hawks",
+      "r": 85,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "ASHER",
+      "team": "Trouble Makerz",
+      "r": 82,
+      "fl": "pakistan",
+      "role": "SNIPER"
+    },
+    {
+      "n": "TANJIRO",
+      "team": "Trouble Makerz",
+      "r": 82,
+      "fl": "pakistan",
+      "role": "SNIPER"
+    },
+    {
+      "n": "AH18",
+      "team": "Trouble Makerz",
+      "r": 82,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "RX25",
+      "team": "Trouble Makerz",
+      "r": 82,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "H4D1",
+      "team": "Trouble Makerz",
+      "r": 82,
+      "fl": "pakistan",
+      "role": "SUPPORT"
+    },
+    {
+      "n": "XEROM",
+      "team": "Death Reapers",
+      "r": 79,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "DRAKEN",
+      "team": "Death Reapers",
+      "r": 79,
+      "fl": "pakistan",
+      "role": "SNIPER"
+    },
+    {
+      "n": "TUFF",
+      "team": "Death Reapers",
+      "r": 79,
+      "fl": "pakistan",
+      "role": "SUPPORT"
+    },
+    {
+      "n": "SHAN",
+      "team": "Death Reapers",
+      "r": 79,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    }
+  ],
+  "coaches": [],
+  "analysts": []
+}

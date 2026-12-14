@@ -467,5 +467,48 @@
       "days": 6,
       "bracket": "twoGroups"
     }
+  },
+  "pakistan1": {
+    "name": "FFWS Pakistan Spring 2026",
+    "series": "FFWS Pakistan",
+    "edition": "Spring",
+    "region": "pakistan",
+    "champion": "DP Dominators",
+    "background": "/img/events/pakistan1.webp",
+    "iglRequired": false,
+    "staff": false,
+    "brand": "/img/themes/pakistan1/teams/brand.webp",
+    "brandLight": "/img/themes/pakistan1/teams/brand-alt.webp",
+    "official": {
+      "total": 18,
+      "days": 6,
+      "q": 6,
+      "fin": "cr",
+      "cls": "top12",
+      "groupCount": 3,
+      "rushPoints": 80,
+      "finalMax": 10
+    }
+  },
+  "pakistan": {
+    "name": "FFWS Pakistan Fall 2026",
+    "series": "FFWS Pakistan",
+    "edition": "Fall",
+    "region": "pakistan",
+    "champion": "Total Winner Esports",
+    "background": "/img/events/pakistan.webp",
+    "iglRequired": false,
+    "staff": false,
+    "brand": "/img/themes/pakistan/teams/brand.webp",
+    "brandLight": "/img/themes/pakistan/teams/brand-alt.webp",
+    "official": {
+      "total": 18,
+      "days": 6,
+      "q": 6,
+      "fin": "cr",
+      "cls": "top12",
+      "groupCount": 3,
+      "rushPoints": 110
+    }
   }
 }

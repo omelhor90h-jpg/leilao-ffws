@@ -1,0 +1,738 @@
+{
+  "teams": [
+    {
+      "n": "Argon Esports",
+      "s": "AE",
+      "logo": "/img/themes/pakistan1/teams/argonesports.webp",
+      "logoLight": "/img/themes/pakistan1/teams/argonesports-alt.webp"
+    },
+    {
+      "n": "Rezurrection X Esports",
+      "s": "RXE",
+      "logo": "/img/themes/pakistan1/teams/rezurrectionxesports.webp"
+    },
+    {
+      "n": "Total Winner Esports",
+      "s": "TW",
+      "logo": "/img/themes/pakistan1/teams/totalwinneresports.webp"
+    },
+    {
+      "n": "Back Elite",
+      "s": "BE",
+      "logo": "/img/themes/pakistan1/teams/backelite.webp"
+    },
+    {
+      "n": "Vanguard",
+      "s": "Vanguard",
+      "logo": "/img/themes/pakistan1/teams/vanguard.webp",
+      "logoLight": "/img/themes/pakistan1/teams/vanguard-alt.webp"
+    },
+    {
+      "n": "Khan Official",
+      "s": "KO",
+      "logo": "/img/themes/pakistan1/teams/khanofficial.webp"
+    },
+    {
+      "n": "DP Dominators",
+      "s": "DP",
+      "logo": "/img/themes/pakistan1/teams/dpdominators.webp"
+    },
+    {
+      "n": "Ragnarock Esports",
+      "s": "RE",
+      "logo": "/img/themes/pakistan1/teams/ragnarockesports.webp"
+    },
+    {
+      "n": "BIGFIVE",
+      "s": "BIGFIVE",
+      "logo": "/img/themes/pakistan1/teams/bigfive.webp"
+    },
+    {
+      "n": "Sky Hawks",
+      "s": "SH",
+      "logo": "/img/themes/pakistan1/teams/skyhawks.webp"
+    },
+    {
+      "n": "Hotshot Esports",
+      "s": "HE",
+      "logo": "/img/themes/pakistan1/teams/hotshotesports.webp"
+    },
+    {
+      "n": "Confide",
+      "s": "Confide",
+      "logo": "/img/themes/pakistan1/teams/confide.webp"
+    },
+    {
+      "n": "OLD Skool Esports",
+      "s": "OSE",
+      "logo": "/img/themes/pakistan1/teams/oldskoolesports.webp",
+      "logoLight": "/img/themes/pakistan1/teams/oldskoolesports-alt.webp"
+    },
+    {
+      "n": "End Army",
+      "s": "End Army",
+      "logo": "/img/themes/pakistan1/teams/endarmy.webp",
+      "logoLight": "/img/themes/pakistan1/teams/endarmy-alt.webp"
+    },
+    {
+      "n": "SoulBreakerz",
+      "s": "S",
+      "logo": "/img/themes/pakistan1/teams/soulbreakerz.webp"
+    },
+    {
+      "n": "Team 07",
+      "s": "Team 07",
+      "logo": "/img/themes/pakistan1/teams/team07.webp"
+    },
+    {
+      "n": "The Immortals",
+      "s": "TI",
+      "logo": "/img/themes/pakistan1/teams/theimmortals.webp"
+    },
+    {
+      "n": "FS Official",
+      "s": "FO",
+      "logo": "/img/themes/pakistan1/teams/fsofficial.webp",
+      "logoLight": "/img/themes/pakistan1/teams/fsofficial-alt.webp"
+    }
+  ],
+  "players": [
+    {
+      "n": "SPPEDY",
+      "team": "Argon Esports",
+      "r": 84,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "HADI123",
+      "team": "Argon Esports",
+      "r": 84,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "ABDULLAH",
+      "team": "Argon Esports",
+      "r": 84,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "AWAN",
+      "team": "Argon Esports",
+      "r": 84,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "DELETAA",
+      "team": "Argon Esports",
+      "r": 84,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "ITACHI",
+      "team": "Rezurrection X Esports",
+      "r": 89,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "RIZZ",
+      "team": "Rezurrection X Esports",
+      "r": 89,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "ACTION",
+      "team": "Rezurrection X Esports",
+      "r": 89,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "RAPTOR",
+      "team": "Rezurrection X Esports",
+      "r": 89,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "MUZAMMIL",
+      "team": "Rezurrection X Esports",
+      "r": 89,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "AFLATOON",
+      "team": "Total Winner Esports",
+      "r": 75,
+      "fl": "pakistan",
+      "role": "SNIPER",
+      "igl": true,
+      "photo": "/photos/globals/jogadores/AFLATOON.png"
+    },
+    {
+      "n": "MOMIN",
+      "team": "Total Winner Esports",
+      "r": 73,
+      "fl": "pakistan",
+      "role": "RUSHER",
+      "photo": "/photos/globals/jogadores/MOMIN.png"
+    },
+    {
+      "n": "HUNTER",
+      "team": "Total Winner Esports",
+      "r": 73,
+      "fl": "pakistan",
+      "role": "BOMBER",
+      "photo": "/photos/globals/jogadores/HUNTER.png"
+    },
+    {
+      "n": "PRINCE",
+      "team": "Total Winner Esports",
+      "r": 76,
+      "fl": "pakistan",
+      "role": "RUSHER",
+      "photo": "/photos/globals/jogadores/PRINCE.png"
+    },
+    {
+      "n": "SAMI",
+      "team": "Total Winner Esports",
+      "r": 76,
+      "fl": "pakistan",
+      "role": "RUSHER",
+      "photo": "/photos/globals/jogadores/SAMI.png"
+    },
+    {
+      "n": "BULLET",
+      "team": "Back Elite",
+      "r": 87,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "FAIZAN",
+      "team": "Back Elite",
+      "r": 87,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "DADA",
+      "team": "Back Elite",
+      "r": 87,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "OASIM",
+      "team": "Back Elite",
+      "r": 87,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "GOAT",
+      "team": "Back Elite",
+      "r": 87,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "DOLLAR",
+      "team": "Vanguard",
+      "r": 87,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "IQ",
+      "team": "Vanguard",
+      "r": 87,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "RAHIM",
+      "team": "Vanguard",
+      "r": 87,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "BLUE",
+      "team": "Vanguard",
+      "r": 87,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "LEW",
+      "team": "Vanguard",
+      "r": 87,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "SHIKA",
+      "team": "Khan Official",
+      "r": 90,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "LIFOX",
+      "team": "Khan Official",
+      "r": 90,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "HASSAN",
+      "team": "Khan Official",
+      "r": 90,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "ABD10",
+      "team": "Khan Official",
+      "r": 90,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "CHINGU28",
+      "team": "Khan Official",
+      "r": 90,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "JAZZY",
+      "team": "DP Dominators",
+      "r": 68,
+      "fl": "pakistan",
+      "role": "RUSHER",
+      "photo": "/img/themes/ewc/portraits/dp/jazzy.webp"
+    },
+    {
+      "n": "TOP",
+      "team": "DP Dominators",
+      "r": 67,
+      "fl": "pakistan",
+      "role": "SNIPER",
+      "photo": "/img/themes/ewc/portraits/dp/top.webp"
+    },
+    {
+      "n": "ASWAB",
+      "team": "DP Dominators",
+      "r": 66,
+      "fl": "pakistan",
+      "role": "BOMBER",
+      "igl": true,
+      "photo": "/img/themes/ewc/portraits/dp/aswab.webp"
+    },
+    {
+      "n": "MADARA",
+      "team": "DP Dominators",
+      "r": 69,
+      "fl": "pakistan",
+      "role": "RUSHER",
+      "photo": "/img/themes/ewc/portraits/dp/madara.webp"
+    },
+    {
+      "n": "SHARIF",
+      "team": "DP Dominators",
+      "r": 80,
+      "fl": "pakistan",
+      "role": "RUSHER",
+      "photo": "/img/themes/ewc/portraits/dp/sharif.webp"
+    },
+    {
+      "n": "SNAKEYE",
+      "team": "Ragnarock Esports",
+      "r": 83,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "SHARIQ",
+      "team": "Ragnarock Esports",
+      "r": 83,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "CRIMINAL",
+      "team": "Ragnarock Esports",
+      "r": 83,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "AYAN",
+      "team": "Ragnarock Esports",
+      "r": 83,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "DARCO",
+      "team": "Ragnarock Esports",
+      "r": 83,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "SWIFT",
+      "team": "BIGFIVE",
+      "r": 81,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "QUANTUM",
+      "team": "BIGFIVE",
+      "r": 81,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "NEXILE",
+      "team": "BIGFIVE",
+      "r": 81,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "ALPINZO",
+      "team": "BIGFIVE",
+      "r": 81,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "ALTAMASH",
+      "team": "BIGFIVE",
+      "r": 81,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "SMARTY",
+      "team": "Sky Hawks",
+      "r": 88,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "RAO",
+      "team": "Sky Hawks",
+      "r": 88,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "HONEY",
+      "team": "Sky Hawks",
+      "r": 88,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "CRUST",
+      "team": "Sky Hawks",
+      "r": 88,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "ENZO",
+      "team": "Sky Hawks",
+      "r": 88,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "HASU",
+      "team": "Hotshot Esports",
+      "r": 79,
+      "fl": "pakistan",
+      "role": "BOMBER"
+    },
+    {
+      "n": "STARZ",
+      "team": "Hotshot Esports",
+      "r": 79,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "LEO",
+      "team": "Hotshot Esports",
+      "r": 79,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "ANAS",
+      "team": "Hotshot Esports",
+      "r": 79,
+      "fl": "pakistan",
+      "role": "SNIPER"
+    },
+    {
+      "n": "SAJID",
+      "team": "Hotshot Esports",
+      "r": 85,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "WILL",
+      "team": "Confide",
+      "r": 85,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "HAWK",
+      "team": "Confide",
+      "r": 85,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "BUNNY",
+      "team": "Confide",
+      "r": 85,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "NITROX",
+      "team": "Confide",
+      "r": 85,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "RAVAGE",
+      "team": "Confide",
+      "r": 85,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "VIRUS.99",
+      "team": "OLD Skool Esports",
+      "r": 82,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "VIRUS.44",
+      "team": "OLD Skool Esports",
+      "r": 82,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "VIRUS.67",
+      "team": "OLD Skool Esports",
+      "r": 82,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "SHAZI.77",
+      "team": "OLD Skool Esports",
+      "r": 82,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "VIRUS.09",
+      "team": "OLD Skool Esports",
+      "r": 82,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "WASAY8",
+      "team": "End Army",
+      "r": 85,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "RAFAY",
+      "team": "End Army",
+      "r": 85,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "MUZAMMIL",
+      "team": "End Army",
+      "r": 85,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "HITMAN",
+      "team": "End Army",
+      "r": 85,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "ABDUL",
+      "team": "End Army",
+      "r": 85,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "LSEETO",
+      "team": "SoulBreakerz",
+      "r": 77,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "CRAZZY",
+      "team": "SoulBreakerz",
+      "r": 77,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "ROXEN",
+      "team": "SoulBreakerz",
+      "r": 77,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "ZAYYU",
+      "team": "SoulBreakerz",
+      "r": 77,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "SURPRISE",
+      "team": "SoulBreakerz",
+      "r": 77,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "LALA",
+      "team": "Team 07",
+      "r": 77,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "BEAST",
+      "team": "Team 07",
+      "r": 77,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "RAEES",
+      "team": "Team 07",
+      "r": 77,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "CHOTO",
+      "team": "Team 07",
+      "r": 77,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "DAKAIT",
+      "team": "Team 07",
+      "r": 77,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "BLACKMOON",
+      "team": "The Immortals",
+      "r": 77,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "CHAND",
+      "team": "The Immortals",
+      "r": 77,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "SANZO",
+      "team": "The Immortals",
+      "r": 77,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "FADI",
+      "team": "The Immortals",
+      "r": 77,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "CHUZA",
+      "team": "The Immortals",
+      "r": 77,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "ZEUS",
+      "team": "FS Official",
+      "r": 77,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "BAZIL",
+      "team": "FS Official",
+      "r": 77,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "SHANAWAR",
+      "team": "FS Official",
+      "r": 77,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "OWAIS",
+      "team": "FS Official",
+      "r": 77,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    }
+  ],
+  "coaches": [],
+  "analysts": []
+}

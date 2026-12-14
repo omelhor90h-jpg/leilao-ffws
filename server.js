@@ -1723,7 +1723,7 @@ function mkBR(r, fmt, q, days = 1, fin = "wb", cls = "top12") { // "pc" = pontos
       for (let k = 1; k <= 6; k++) c.S.push({ n: `Dia ${d} · Point Rush · Queda ${k}`, day: d, final: 1, ph: "final", pointRush: true });
       d++;
     }
-    if (officialSchedule && official.finalMax && fin === "wb") c.rushLimit = official.finalMax - 6;
+    if (officialSchedule && official.finalMax && fin !== "pc") c.rushLimit = official.finalMax - (fin === "wb" ? 6 : 0);
     if (fin == "wb") { for (let k = 1; k <= 6; k++) c.S.push({ n: `Dia ${d} · Final · Queda ${k}`, day: d, final: 1, ph: "final" }); d++; c.rushPts = 160; } // FFWS BR: sábado 6 quedas, domingo Champion Rush (160 pontos)
     if (fin == "pc") for (let k = 1; k <= (officialSchedule ? official.finalRounds || q : q); k++) c.S.push({ n: `Dia ${d} · Final · Queda ${k}`, day: d, final: 1, ph: "final" });
     else { c.S.push({ n: `Dia ${d} · Final · Champion Rush · Queda 1`, day: d, final: 1, ph: "final", rush: 1 }); c.rushPts ||= (officialSchedule && official.rushPoints) || PHASES[c.cls].rushPts || 110; }
