@@ -153,7 +153,7 @@
       "fl": "brazil",
       "role": "BOMBER",
       "igl": true,
-      "photo": "/photos/br/jogadores/BOPS.webp"
+      "photo": "/img/themes/yuta/portraits/team-bops-bops7.webp"
     },
     {
       "n": "Braboxx7",
@@ -1127,7 +1127,8 @@
       "team": "Team Bops",
       "r": 80,
       "fl": "brazil",
-      "role": "SNIPER"
+      "role": "SNIPER",
+      "photo": "/img/themes/yuta/portraits/team-bops-xguaxa2.webp"
     },
     {
       "n": "Draxx7",
@@ -1135,7 +1136,7 @@
       "r": 80,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/img/themes/br1/portraits/loopsesports/drive-draxx7.webp"
+      "photo": "/img/themes/yuta/portraits/team-bops-draxx7.webp"
     },
     {
       "n": "Mlk1nq7",
