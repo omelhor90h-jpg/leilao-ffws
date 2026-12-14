@@ -2775,7 +2775,7 @@ const render=()=>{
   if(S.st!=="champ"||S.ch?.mode!=="br"||S.ch.si>=S.ch.S.length)document.body.classList.remove("br-stage");
   ({lobby,auction:auc,sobras,squad,champ})[S.st]();
 };
-$("#leaveRoom").onclick=()=>socket.emit("leaveRoom");
+$("#leaveRoom").onclick=()=>{if(confirm(ui("Tem certeza que deseja sair da sala?")))socket.emit("leaveRoom");};
 $("#takeSeat").onclick=()=>socket.emit("takeSeat");
 function returnHome(){
   prepAfkDisconnected=false;
