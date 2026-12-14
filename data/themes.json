@@ -95,7 +95,8 @@
       "cls": "top12",
       "groupCount": 3
     },
-    "edition": "Fall"
+    "edition": "Fall",
+    "iglRequired": false
   },
   "mena": {
     "name": "FFWS MENA Fall 2026",
