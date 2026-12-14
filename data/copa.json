@@ -143,7 +143,8 @@
       "r": 81,
       "fl": "brazil",
       "role": "BOMBER",
-      "photo": "/img/themes/br1/portraits/e1sports/drive-caua9.webp"
+      "photo": "/img/themes/br1/portraits/e1sports/drive-caua9.webp",
+      "igl": 1
     },
     {
       "n": "MITIN",
@@ -200,14 +201,14 @@
       "team": "E1 Sports",
       "r": 83,
       "fl": "brazil",
-      "role": "RUSHER"
+      "role": "SNIPER"
     },
     {
       "n": "EASY",
       "team": "Civis",
       "r": 89,
       "fl": "brazil",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "photo": "/laff/photos/DUX%20INVICTUS-EASY.png"
     },
     {
@@ -248,7 +249,7 @@
       "team": "Influence Rage",
       "r": 90,
       "fl": "brazil",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "photo": "/img/themes/br1/portraits/influencerage/drive-igor7.webp"
     },
     {
@@ -314,7 +315,7 @@
       "team": "SX10",
       "r": 96,
       "fl": "brazil",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "photo": "/img/themes/br1/portraits/rushgaming/drive-lc777.webp"
     },
     {
@@ -323,7 +324,8 @@
       "r": 90,
       "fl": "brazil",
       "role": "BOMBER",
-      "photo": "/img/themes/br1/portraits/e1sports/drive-bruno7.webp"
+      "photo": "/img/themes/br1/portraits/e1sports/drive-bruno7.webp",
+      "igl": 1
     },
     {
       "n": "ITZKING",
@@ -346,7 +348,7 @@
       "team": "RUSH Gaming",
       "r": 94,
       "fl": "brazil",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "photo": "/img/themes/br1/portraits/loopsesports/drive-ericking.webp"
     },
     {
@@ -421,7 +423,7 @@
       "team": "Vasco eSports",
       "r": 81,
       "fl": "brazil",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "photo": "/img/themes/br1/portraits/vascoesports/drive-zetsu9.webp"
     },
     {
@@ -438,7 +440,8 @@
       "r": 80,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/img/themes/br1/portraits/vascoesports/drive-bielgod.webp"
+      "photo": "/img/themes/br1/portraits/vascoesports/drive-bielgod.webp",
+      "igl": 1
     },
     {
       "n": "CRUEL",
@@ -495,7 +498,7 @@
       "team": "Outplay Esports",
       "r": 83,
       "fl": "brazil",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "photo": "/laff/photos/OUTPLAY-THEUS7AWP.png"
     },
     {
@@ -503,7 +506,8 @@
       "team": "Outplay Esports",
       "r": 79,
       "fl": "brazil",
-      "role": "BOMBER"
+      "role": "BOMBER",
+      "igl": 1
     },
     {
       "n": "OUSADIN",
@@ -526,7 +530,7 @@
       "team": "iNCO Gaming",
       "r": 79,
       "fl": "brazil",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "photo": "/img/themes/br1/portraits/civis/drive-msyoko7.webp"
     },
     {
@@ -568,14 +572,14 @@
       "team": "iNCO Gaming",
       "r": 80,
       "fl": "brazil",
-      "role": "RUSHER"
+      "role": "SNIPER"
     },
     {
       "n": "HONEY",
       "team": "INTZ",
       "r": 90,
       "fl": "brazil",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "photo": "/img/themes/br1/portraits/intz/drive-honeyzl.webp"
     },
     {
@@ -596,7 +600,7 @@
       "photo": "/img/themes/br1/portraits/loopsesports/drive-luan7.webp"
     },
     {
-      "n": "KAUÃNXP",
+      "n": "KAUÃXP",
       "team": "INTZ",
       "r": 87,
       "fl": "brazil",
@@ -616,7 +620,7 @@
       "team": "Antisocial Team",
       "r": 80,
       "fl": "brazil",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "photo": "/laff/photos/ANTISOCIAL%20TEAM-POLLUX.png"
     },
     {
@@ -652,11 +656,12 @@
       "photo": "/photos/br/jogadores/NEPOIGN.webp"
     },
     {
-      "n": "WHISKY",
+      "n": "WHISKYX",
       "team": "DR3 PIT",
       "r": 78,
       "fl": "brazil",
-      "role": "SUPPORT"
+      "role": "SUPPORT",
+      "photo": "/img/themes/br1/portraits/intz/drive-whiskyx.webp"
     },
     {
       "n": "ROCHA",
@@ -695,7 +700,7 @@
       "team": "AXS",
       "r": 86,
       "fl": "brazil",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "igl": true,
       "photo": "/laff/photos/KBM!%20FDS-YANN7AWP.png"
     },
@@ -727,7 +732,7 @@
       "team": "LOUD SNICKERS",
       "r": 95,
       "fl": "brazil",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "photo": "/img/themes/br1/portraits/loudsnickers/drive-guaxa.webp"
     },
     {
@@ -768,7 +773,7 @@
       "team": "Rise Gaming",
       "r": 80,
       "fl": "brazil",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "igl": true,
       "photo": "/photos/latam/jogadores/LOPESXL.webp"
     },
@@ -811,7 +816,7 @@
       "team": "MG7",
       "r": 76,
       "fl": "brazil",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "igl": true,
       "photo": "/photos/br/jogadores/GBTREM22.webp"
     },
@@ -844,7 +849,7 @@
       "team": "SIX EIGHT",
       "r": 75,
       "fl": "brazil",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "photo": "/copa/photos/IGZ.webp"
     },
     {
@@ -883,7 +888,7 @@
       "team": "VIRTUS.PRO",
       "r": 94,
       "fl": "brazil",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "photo": "/img/themes/br1/portraits/virtuspro/drive-nikeboy.webp"
     },
     {
@@ -924,7 +929,7 @@
       "team": "Alpha7 Esports",
       "r": 89,
       "fl": "brazil",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "photo": "/img/themes/br1/portraits/alpha7esports/drive-neyawp.webp"
     },
     {
@@ -965,7 +970,7 @@
       "team": "LOS",
       "r": 93,
       "fl": "brazil",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "photo": "/img/themes/br1/portraits/los/drive-yago.webp"
     },
     {
@@ -1006,7 +1011,7 @@
       "team": "XLD Gaming",
       "r": 90,
       "fl": "brazil",
-      "role": "SUPPORT",
+      "role": "SNIPER",
       "photo": "/img/themes/br1/portraits/civis/drive-lucasawp.webp"
     },
     {
