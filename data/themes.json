@@ -181,7 +181,9 @@
       "groupCount": 3,
       "pointRush": true,
       "rushPoints": 80
-    }
+    },
+    "brand": "/img/themes/_ffws/brand.webp",
+    "brandLight": "/img/themes/_ffws/brand-light.webp"
   },
   "nepal": {
     "name": "FFWS Nepal Fall 2026",
@@ -190,7 +192,9 @@
     "region": "nepal",
     "champion": "Horaa Esports",
     "background": "/img/events/nepal.webp",
-    "iglRequired": false
+    "iglRequired": false,
+    "brand": "/img/themes/_ffws/brand.webp",
+    "brandLight": "/img/themes/_ffws/brand-light.webp"
   },
   "bangladesh1": {
     "name": "FFWS Bangladesh Spring 2026",
@@ -199,7 +203,9 @@
     "region": "bangladesh",
     "champion": "Straw Hats Esports",
     "background": "/img/events/bangladesh1.webp",
-    "iglRequired": false
+    "iglRequired": false,
+    "brand": "/img/themes/_ffws/brand.webp",
+    "brandLight": "/img/themes/_ffws/brand-light.webp"
   },
   "bangladesh": {
     "name": "FFWS Bangladesh Fall 2026",
@@ -208,7 +214,9 @@
     "region": "bangladesh",
     "champion": "Team Infinity",
     "background": "/img/events/bangladesh.webp",
-    "iglRequired": false
+    "iglRequired": false,
+    "brand": "/img/themes/_ffws/brand.webp",
+    "brandLight": "/img/themes/_ffws/brand-light.webp"
   },
   "latam1": {
     "name": "FFWS LATAM Split 1",
@@ -322,7 +330,9 @@
       "fmt": "misto",
       "days": 6,
       "bracket": "twoGroups"
-    }
+    },
+    "brand": "/img/themes/ffcm/masters.webp",
+    "brandLight": "/img/themes/ffcm/masters.webp"
   },
   "ffcm-latam1": {
     "name": "FFCM LATAM Split 1",

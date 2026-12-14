@@ -147,16 +147,16 @@
   ],
   "players": [
     {
-      "n": "FX.BOPS7",
+      "n": "BOPS7",
       "team": "FLUXO W7M",
       "r": 80,
       "fl": "brazil",
       "role": "BOMBER",
       "igl": true,
-      "photo": "/img/themes/br1/portraits/fluxow7m/drive-bops.webp"
+      "photo": "/photos/br/jogadores/BOPS.webp"
     },
     {
-      "n": "FX.MT7",
+      "n": "MT7",
       "team": "FLUXO W7M",
       "r": 97,
       "fl": "brazil",
@@ -164,15 +164,15 @@
       "photo": "/photos/br/jogadores/MT7.webp"
     },
     {
-      "n": "FX.BuTziN",
+      "n": "BuTziN",
       "team": "FLUXO W7M",
       "r": 94,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/img/themes/yuta/portraits/fluxo-w7m-fx-butzin.webp"
+      "photo": "/photos/br/jogadores/BUTZIN.webp"
     },
     {
-      "n": "FX.Giuh",
+      "n": "Giuh",
       "team": "FLUXO W7M",
       "r": 95,
       "fl": "brazil",
@@ -180,15 +180,15 @@
       "photo": "/photos/br/jogadores/GIUH.webp"
     },
     {
-      "n": "FX.Proxx7",
+      "n": "Proxx7",
       "team": "FLUXO W7M",
       "r": 85,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/img/themes/br1/portraits/fluxow7m/drive-proxx7.webp"
+      "photo": "/photos/br/jogadores/PROXX7.webp"
     },
     {
-      "n": "SX.Braboxx7",
+      "n": "Braboxx7",
       "team": "SX GAMING",
       "r": 73,
       "fl": "brazil",
@@ -197,7 +197,7 @@
       "photo": "/img/themes/yuta/portraits/sx-gaming-sx-braboxx7.webp"
     },
     {
-      "n": "SX.Yato7",
+      "n": "Yato7",
       "team": "SX GAMING",
       "r": 77,
       "fl": "brazil",
@@ -205,7 +205,7 @@
       "photo": "/img/themes/yuta/portraits/sx-gaming-sx-yato7.webp"
     },
     {
-      "n": "SX.Sant10$",
+      "n": "Sant10$",
       "team": "SX GAMING",
       "r": 74,
       "fl": "brazil",
@@ -213,7 +213,7 @@
       "photo": "/img/themes/yuta/portraits/sx-gaming-sx-sant10.webp"
     },
     {
-      "n": "SX.Cachorin7",
+      "n": "Cachorin7",
       "team": "SX GAMING",
       "r": 83,
       "fl": "brazil",
@@ -221,15 +221,7 @@
       "photo": "/img/themes/yuta/portraits/sx-gaming-sx-cachorin7.webp"
     },
     {
-      "n": "SX.Nanda7",
-      "team": "SX GAMING",
-      "r": 80,
-      "fl": "brazil",
-      "role": "RUSHER",
-      "photo": "/img/themes/yuta/default.webp"
-    },
-    {
-      "n": "RUSH.NaandoX",
+      "n": "NaandoX",
       "team": "RUSH GAMING",
       "r": 89,
       "fl": "brazil",
@@ -238,7 +230,7 @@
       "photo": "/img/themes/yuta/portraits/rush-gaming-rush-naandox.webp"
     },
     {
-      "n": "RUSH.StriKezK",
+      "n": "StriKezK",
       "team": "RUSH GAMING",
       "r": 85,
       "fl": "brazil",
@@ -246,7 +238,7 @@
       "photo": "/img/themes/yuta/portraits/rush-gaming-rush-strikezk.webp"
     },
     {
-      "n": "RUSH.MALA",
+      "n": "MALA",
       "team": "RUSH GAMING",
       "r": 85,
       "fl": "brazil",
@@ -254,7 +246,7 @@
       "photo": "/img/themes/yuta/portraits/rush-gaming-rush-mala.webp"
     },
     {
-      "n": "RUSH.MitinX",
+      "n": "MitinX",
       "team": "RUSH GAMING",
       "r": 86,
       "fl": "brazil",
@@ -262,7 +254,7 @@
       "photo": "/img/themes/yuta/portraits/rush-gaming-rush-mitinx.webp"
     },
     {
-      "n": "RUSH.PLwp",
+      "n": "PLwp",
       "team": "RUSH GAMING",
       "r": 80,
       "fl": "brazil",
@@ -270,7 +262,7 @@
       "photo": "/img/themes/yuta/default.webp"
     },
     {
-      "n": "RUSH.JAPA7",
+      "n": "JAPA7",
       "team": "RUSH GAMING",
       "r": 80,
       "fl": "brazil",
@@ -278,7 +270,7 @@
       "photo": "/img/themes/yuta/default.webp"
     },
     {
-      "n": "INF.lippe!",
+      "n": "lippe!",
       "team": "INFLUENCE RAGE",
       "r": 83,
       "fl": "brazil",
@@ -287,7 +279,7 @@
       "photo": "/img/themes/yuta/portraits/influence-rage-inf-lippe.webp"
     },
     {
-      "n": "INF.Igor7",
+      "n": "Igor7",
       "team": "INFLUENCE RAGE",
       "r": 92,
       "fl": "brazil",
@@ -295,7 +287,7 @@
       "photo": "/img/themes/yuta/portraits/influence-rage-inf-igor7.webp"
     },
     {
-      "n": "INF.Lyon",
+      "n": "Lyon",
       "team": "INFLUENCE RAGE",
       "r": 92,
       "fl": "brazil",
@@ -303,7 +295,7 @@
       "photo": "/img/themes/yuta/portraits/influence-rage-inf-lyon.webp"
     },
     {
-      "n": "INF.nepoIGN",
+      "n": "nepoIGN",
       "team": "INFLUENCE RAGE",
       "r": 90,
       "fl": "brazil",
@@ -311,7 +303,7 @@
       "photo": "/img/themes/yuta/portraits/influence-rage-inf-nepoign.webp"
     },
     {
-      "n": "INF.saskito!",
+      "n": "saskito!",
       "team": "INFLUENCE RAGE",
       "r": 82,
       "fl": "brazil",
@@ -319,7 +311,7 @@
       "photo": "/img/themes/yuta/portraits/influence-rage-inf-saskito.webp"
     },
     {
-      "n": "VG.Neywp",
+      "n": "Neywp",
       "team": "VASCO ESPORTS",
       "r": 75,
       "fl": "brazil",
@@ -328,7 +320,7 @@
       "photo": "/img/themes/yuta/portraits/vasco-esports-vg-neywp.webp"
     },
     {
-      "n": "VG.Brisa7",
+      "n": "Brisa7",
       "team": "VASCO ESPORTS",
       "r": 79,
       "fl": "brazil",
@@ -336,7 +328,7 @@
       "photo": "/img/themes/yuta/portraits/vasco-esports-vg-brisa7.webp"
     },
     {
-      "n": "VG.Rzn7",
+      "n": "Rzn7",
       "team": "VASCO ESPORTS",
       "r": 75,
       "fl": "brazil",
@@ -344,7 +336,7 @@
       "photo": "/img/themes/yuta/portraits/vasco-esports-vg-rzn7.webp"
     },
     {
-      "n": "VG.Menezes7",
+      "n": "Menezes7",
       "team": "VASCO ESPORTS",
       "r": 80,
       "fl": "brazil",
@@ -352,7 +344,7 @@
       "photo": "/img/themes/yuta/portraits/vasco-esports-vg-menezes7.webp"
     },
     {
-      "n": "VG.Gordinrx",
+      "n": "Gordinrx",
       "team": "VASCO ESPORTS",
       "r": 80,
       "fl": "brazil",
@@ -360,7 +352,7 @@
       "photo": "/img/themes/yuta/portraits/vasco-esports-vg-gordinrx.webp"
     },
     {
-      "n": "A7.Sam7",
+      "n": "Sam7",
       "team": "ALPHA 7",
       "r": 87,
       "fl": "brazil",
@@ -369,7 +361,7 @@
       "photo": "/img/themes/yuta/portraits/alpha-7-a7-sam7.webp"
     },
     {
-      "n": "A7.Nikeboy",
+      "n": "Nikeboy",
       "team": "ALPHA 7",
       "r": 93,
       "fl": "brazil",
@@ -377,7 +369,7 @@
       "photo": "/img/themes/yuta/portraits/alpha-7-a7-nikeboy.webp"
     },
     {
-      "n": "A7.JNmvp7",
+      "n": "JNmvp7",
       "team": "ALPHA 7",
       "r": 90,
       "fl": "brazil",
@@ -385,7 +377,7 @@
       "photo": "/img/themes/yuta/portraits/alpha-7-a7-jnmvp7.webp"
     },
     {
-      "n": "A7.MitoMvp",
+      "n": "MitoMvp",
       "team": "ALPHA 7",
       "r": 89,
       "fl": "brazil",
@@ -393,7 +385,7 @@
       "photo": "/img/themes/yuta/portraits/alpha-7-a7-mitomvp.webp"
     },
     {
-      "n": "A7.Queirozz",
+      "n": "Queirozz",
       "team": "ALPHA 7",
       "r": 80,
       "fl": "brazil",
@@ -401,7 +393,7 @@
       "photo": "/img/themes/br1/portraits/alpha7esports/drive-queiroz.webp"
     },
     {
-      "n": "CPX.2eni",
+      "n": "2eni",
       "team": "CPT VOX E-SPORTS",
       "r": 80,
       "fl": "brazil",
@@ -410,7 +402,7 @@
       "photo": "/img/themes/yuta/portraits/cpt-vox-e-sports-cpx-2eni.webp"
     },
     {
-      "n": "CPX.RUAN245",
+      "n": "RUAN245",
       "team": "CPT VOX E-SPORTS",
       "r": 80,
       "fl": "brazil",
@@ -418,7 +410,7 @@
       "photo": "/img/themes/yuta/portraits/cpt-vox-e-sports-cpx-ruan245.webp"
     },
     {
-      "n": "CPX.Duvolt10",
+      "n": "Duvolt10",
       "team": "CPT VOX E-SPORTS",
       "r": 80,
       "fl": "brazil",
@@ -426,7 +418,7 @@
       "photo": "/img/themes/yuta/portraits/cpt-vox-e-sports-cpx-duvolt10.webp"
     },
     {
-      "n": "CPX.Kgx7",
+      "n": "Kgx7",
       "team": "CPT VOX E-SPORTS",
       "r": 80,
       "fl": "brazil",
@@ -434,7 +426,7 @@
       "photo": "/img/themes/yuta/portraits/cpt-vox-e-sports-cpx-kgx7.webp"
     },
     {
-      "n": "CPX.Mandelawp",
+      "n": "Mandelawp",
       "team": "CPT VOX E-SPORTS",
       "r": 80,
       "fl": "brazil",
@@ -442,7 +434,7 @@
       "photo": "/img/themes/yuta/portraits/cpt-vox-e-sports-cpx-mandelawp.webp"
     },
     {
-      "n": "AFG.Oculto 1",
+      "n": "Oculto 1",
       "team": "AFROGAMES",
       "r": 80,
       "fl": "brazil",
@@ -450,7 +442,7 @@
       "photo": "/img/themes/yuta/default.webp"
     },
     {
-      "n": "AFG.Oculto 2",
+      "n": "Oculto 2",
       "team": "AFROGAMES",
       "r": 80,
       "fl": "brazil",
@@ -459,7 +451,7 @@
       "photo": "/img/themes/yuta/default.webp"
     },
     {
-      "n": "AFG.Oculto 3",
+      "n": "Oculto 3",
       "team": "AFROGAMES",
       "r": 80,
       "fl": "brazil",
@@ -467,7 +459,7 @@
       "photo": "/img/themes/yuta/default.webp"
     },
     {
-      "n": "AFG.Oculto 4",
+      "n": "Oculto 4",
       "team": "AFROGAMES",
       "r": 80,
       "fl": "brazil",
@@ -475,7 +467,7 @@
       "photo": "/img/themes/yuta/default.webp"
     },
     {
-      "n": "AFG.Oculto 5",
+      "n": "Oculto 5",
       "team": "AFROGAMES",
       "r": 80,
       "fl": "brazil",
@@ -483,7 +475,7 @@
       "photo": "/img/themes/yuta/default.webp"
     },
     {
-      "n": "FT.Seven7zk",
+      "n": "Seven7zk",
       "team": "FUTURY E-SPORTS",
       "r": 79,
       "fl": "brazil",
@@ -492,7 +484,7 @@
       "photo": "/img/themes/yuta/portraits/futury-e-sports-ft-seven7zk.webp"
     },
     {
-      "n": "FT.Nextwp7",
+      "n": "Nextwp7",
       "team": "FUTURY E-SPORTS",
       "r": 81,
       "fl": "brazil",
@@ -500,7 +492,7 @@
       "photo": "/img/themes/yuta/portraits/futury-e-sports-ft-nextwp7.webp"
     },
     {
-      "n": "FT.pezeffx",
+      "n": "pezeffx",
       "team": "FUTURY E-SPORTS",
       "r": 78,
       "fl": "brazil",
@@ -508,7 +500,7 @@
       "photo": "/img/themes/yuta/portraits/futury-e-sports-ft-pezeffx.webp"
     },
     {
-      "n": "FT.Sants11x",
+      "n": "Sants11x",
       "team": "FUTURY E-SPORTS",
       "r": 80,
       "fl": "brazil",
@@ -517,7 +509,7 @@
       "photo": "/img/themes/yuta/portraits/futury-e-sports-ft-sants11x.webp"
     },
     {
-      "n": "FT.ThK1ng7",
+      "n": "ThK1ng7",
       "team": "FUTURY E-SPORTS",
       "r": 82,
       "fl": "brazil",
@@ -525,7 +517,7 @@
       "photo": "/img/themes/yuta/portraits/futury-e-sports-ft-thk1ng7.webp"
     },
     {
-      "n": "FT.Vtr7zz",
+      "n": "Vtr7zz",
       "team": "FUTURY E-SPORTS",
       "r": 80,
       "fl": "brazil",
@@ -533,7 +525,7 @@
       "photo": "/img/themes/yuta/portraits/futury-e-sports-ft-vtr7zz.webp"
     },
     {
-      "n": "SIX.Addy7",
+      "n": "Addy7",
       "team": "SIX EIGHT",
       "r": 75,
       "fl": "brazil",
@@ -541,7 +533,7 @@
       "photo": "/img/themes/yuta/portraits/six-eight-six-addy7.webp"
     },
     {
-      "n": "SIX.Drey22",
+      "n": "Drey22",
       "team": "SIX EIGHT",
       "r": 82,
       "fl": "brazil",
@@ -549,7 +541,7 @@
       "photo": "/img/themes/yuta/portraits/six-eight-six-drey22.webp"
     },
     {
-      "n": "SIX.Prozin7x",
+      "n": "Prozin7x",
       "team": "SIX EIGHT",
       "r": 75,
       "fl": "brazil",
@@ -557,7 +549,7 @@
       "photo": "/img/themes/yuta/portraits/six-eight-six-prozin7x.webp"
     },
     {
-      "n": "SIX.Vitin9",
+      "n": "Vitin9",
       "team": "SIX EIGHT",
       "r": 83,
       "fl": "brazil",
@@ -565,7 +557,7 @@
       "photo": "/img/themes/yuta/portraits/six-eight-six-vitin9.webp"
     },
     {
-      "n": "SIX.Fael",
+      "n": "Fael",
       "team": "SIX EIGHT",
       "r": 80,
       "fl": "brazil",
@@ -573,7 +565,7 @@
       "photo": "/img/themes/yuta/default.webp"
     },
     {
-      "n": "SIX.Hog.XL",
+      "n": "Hog.XL",
       "team": "SIX EIGHT",
       "r": 75,
       "fl": "brazil",
@@ -582,7 +574,7 @@
       "photo": "/img/themes/yuta/portraits/six-eight-six-hog-xl.webp"
     },
     {
-      "n": "ANTI.Pollux23",
+      "n": "Pollux23",
       "team": "TEAM ANTISOCIAL",
       "r": 80,
       "fl": "brazil",
@@ -590,7 +582,7 @@
       "photo": "/img/themes/yuta/portraits/team-antisocial-anti-pollux23.webp"
     },
     {
-      "n": "ANTI.Fnx04",
+      "n": "Fnx04",
       "team": "TEAM ANTISOCIAL",
       "r": 80,
       "fl": "brazil",
@@ -599,7 +591,7 @@
       "photo": "/img/themes/yuta/portraits/team-antisocial-anti-fnx04.webp"
     },
     {
-      "n": "ANTI.Bahiaz7",
+      "n": "Bahiaz7",
       "team": "TEAM ANTISOCIAL",
       "r": 76,
       "fl": "brazil",
@@ -607,7 +599,7 @@
       "photo": "/img/themes/yuta/portraits/team-antisocial-anti-bahiaz7.webp"
     },
     {
-      "n": "ANTI.Pikyzzj",
+      "n": "Pikyzzj",
       "team": "TEAM ANTISOCIAL",
       "r": 81,
       "fl": "brazil",
@@ -615,7 +607,7 @@
       "photo": "/img/themes/yuta/portraits/team-antisocial-anti-pikyzzj.webp"
     },
     {
-      "n": "ANTI.xGUTO7",
+      "n": "xGUTO7",
       "team": "TEAM ANTISOCIAL",
       "r": 80,
       "fl": "brazil",
@@ -623,7 +615,7 @@
       "photo": "/img/themes/yuta/portraits/team-antisocial-anti-xguto7.webp"
     },
     {
-      "n": "ANTI.JOHN79!",
+      "n": "JOHN79!",
       "team": "TEAM ANTISOCIAL",
       "r": 80,
       "fl": "brazil",
@@ -631,7 +623,7 @@
       "photo": "/img/themes/yuta/default.webp"
     },
     {
-      "n": "X.FenyxZ",
+      "n": "FenyxZ",
       "team": "PHOENIX TEAM",
       "r": 80,
       "fl": "brazil",
@@ -639,7 +631,7 @@
       "photo": "/img/themes/yuta/default.webp"
     },
     {
-      "n": "X.Carlinwp21",
+      "n": "Carlinwp21",
       "team": "PHOENIX TEAM",
       "r": 80,
       "fl": "brazil",
@@ -648,7 +640,7 @@
       "photo": "/img/themes/yuta/portraits/phoenix-team-x-carlinwp21.webp"
     },
     {
-      "n": "X.Mlk1ng7",
+      "n": "Mlk1ng7",
       "team": "PHOENIX TEAM",
       "r": 80,
       "fl": "brazil",
@@ -656,7 +648,7 @@
       "photo": "/img/themes/yuta/default.webp"
     },
     {
-      "n": "X.Salomão7",
+      "n": "Salomão7",
       "team": "PHOENIX TEAM",
       "r": 80,
       "fl": "brazil",
@@ -664,7 +656,7 @@
       "photo": "/img/themes/yuta/default.webp"
     },
     {
-      "n": "X.Bahia7awp",
+      "n": "Bahia7awp",
       "team": "PHOENIX TEAM",
       "r": 80,
       "fl": "brazil",
@@ -672,7 +664,7 @@
       "photo": "/img/themes/yuta/default.webp"
     },
     {
-      "n": "RST.Ezequias7",
+      "n": "Ezequias7",
       "team": "RESIST GAMING",
       "r": 80,
       "fl": "brazil",
@@ -680,7 +672,7 @@
       "photo": "/img/themes/yuta/default.webp"
     },
     {
-      "n": "RST.Pogba99",
+      "n": "Pogba99",
       "team": "RESIST GAMING",
       "r": 80,
       "fl": "brazil",
@@ -688,7 +680,7 @@
       "photo": "/img/themes/yuta/default.webp"
     },
     {
-      "n": "RST.Pedrin7",
+      "n": "Pedrin7",
       "team": "RESIST GAMING",
       "r": 80,
       "fl": "brazil",
@@ -697,7 +689,7 @@
       "photo": "/img/themes/yuta/default.webp"
     },
     {
-      "n": "RST.NIEL",
+      "n": "NIEL",
       "team": "RESIST GAMING",
       "r": 80,
       "fl": "brazil",
@@ -705,7 +697,7 @@
       "photo": "/img/themes/yuta/default.webp"
     },
     {
-      "n": "RST.SuplayFK",
+      "n": "SuplayFK",
       "team": "RESIST GAMING",
       "r": 80,
       "fl": "brazil",
@@ -713,7 +705,7 @@
       "photo": "/img/themes/yuta/default.webp"
     },
     {
-      "n": "RST.xxxx01",
+      "n": "xxxx01",
       "team": "RESIST GAMING",
       "r": 80,
       "fl": "brazil",
@@ -721,7 +713,7 @@
       "photo": "/img/themes/yuta/default.webp"
     },
     {
-      "n": "THP.Ferreira7",
+      "n": "Ferreira7",
       "team": "TEAM ALPHAJE",
       "r": 80,
       "fl": "brazil",
@@ -730,7 +722,7 @@
       "photo": "/img/themes/yuta/default.webp"
     },
     {
-      "n": "THP.BezinMvp",
+      "n": "BezinMvp",
       "team": "TEAM ALPHAJE",
       "r": 80,
       "fl": "brazil",
@@ -738,7 +730,7 @@
       "photo": "/img/themes/yuta/default.webp"
     },
     {
-      "n": "THP.JotaN9",
+      "n": "JotaN9",
       "team": "TEAM ALPHAJE",
       "r": 80,
       "fl": "brazil",
@@ -746,7 +738,7 @@
       "photo": "/img/themes/yuta/default.webp"
     },
     {
-      "n": "THP.Kauãzin",
+      "n": "Kauãzin",
       "team": "TEAM ALPHAJE",
       "r": 80,
       "fl": "brazil",
@@ -754,7 +746,7 @@
       "photo": "/img/themes/yuta/default.webp"
     },
     {
-      "n": "THP.DTrem9",
+      "n": "DTrem9",
       "team": "TEAM ALPHAJE",
       "r": 80,
       "fl": "brazil",
@@ -762,7 +754,7 @@
       "photo": "/img/themes/yuta/default.webp"
     },
     {
-      "n": "THP.LucasMvp",
+      "n": "LucasMvp",
       "team": "TEAM ALPHAJE",
       "r": 80,
       "fl": "brazil",
@@ -770,7 +762,7 @@
       "photo": "/img/themes/yuta/default.webp"
     },
     {
-      "n": "THP.Guzin9",
+      "n": "Guzin9",
       "team": "TEAM ALPHAJE",
       "r": 80,
       "fl": "brazil",
@@ -778,7 +770,7 @@
       "photo": "/img/themes/yuta/default.webp"
     },
     {
-      "n": "DUX.Guifox7",
+      "n": "Guifox7",
       "team": "DUX INVICTUS",
       "r": 80,
       "fl": "brazil",
@@ -787,7 +779,7 @@
       "photo": "/img/themes/yuta/portraits/dux-invictus-dux-guifox7.webp"
     },
     {
-      "n": "DUX.R7xy",
+      "n": "R7xy",
       "team": "DUX INVICTUS",
       "r": 80,
       "fl": "brazil",
@@ -795,7 +787,7 @@
       "photo": "/img/themes/yuta/portraits/dux-invictus-dux-r7xy.webp"
     },
     {
-      "n": "DUX.Joker7",
+      "n": "Joker7",
       "team": "DUX INVICTUS",
       "r": 80,
       "fl": "brazil",
@@ -803,7 +795,7 @@
       "photo": "/img/themes/yuta/portraits/dux-invictus-dux-joker7.webp"
     },
     {
-      "n": "DUX.EASY",
+      "n": "EASY",
       "team": "DUX INVICTUS",
       "r": 80,
       "fl": "brazil",
@@ -811,7 +803,7 @@
       "photo": "/img/themes/yuta/portraits/dux-invictus-dux-easy.webp"
     },
     {
-      "n": "DUX.Lobatozk",
+      "n": "Lobatozk",
       "team": "DUX INVICTUS",
       "r": 80,
       "fl": "brazil",
@@ -819,7 +811,7 @@
       "photo": "/img/themes/yuta/portraits/dux-invictus-dux-lobatozk.webp"
     },
     {
-      "n": "FUR.RochaX",
+      "n": "RochaX",
       "team": "FURY UNITED",
       "r": 80,
       "fl": "brazil",
@@ -828,7 +820,7 @@
       "photo": "/img/themes/yuta/portraits/fury-united-fur-rochax.webp"
     },
     {
-      "n": "FUR.LucasAWP",
+      "n": "LucasAWP",
       "team": "FURY UNITED",
       "r": 77,
       "fl": "brazil",
@@ -836,7 +828,7 @@
       "photo": "/img/themes/yuta/portraits/fury-united-fur-lucasawp.webp"
     },
     {
-      "n": "FUR.Mgx88",
+      "n": "Mgx88",
       "team": "FURY UNITED",
       "r": 80,
       "fl": "brazil",
@@ -844,7 +836,7 @@
       "photo": "/img/themes/yuta/portraits/fury-united-fur-mgx88.webp"
     },
     {
-      "n": "FUR.Aline2k",
+      "n": "Aline2k",
       "team": "FURY UNITED",
       "r": 80,
       "fl": "brazil",
@@ -852,7 +844,7 @@
       "photo": "/img/themes/yuta/portraits/fury-united-fur-aline2k.webp"
     },
     {
-      "n": "FUR.wpALAN",
+      "n": "wpALAN",
       "team": "FURY UNITED",
       "r": 80,
       "fl": "brazil",
@@ -860,7 +852,7 @@
       "photo": "/img/themes/yuta/portraits/fury-united-fur-wpalan.webp"
     },
     {
-      "n": "NC.Alves7wp",
+      "n": "Alves7wp",
       "team": "NEW ALLIANCE",
       "r": 80,
       "fl": "brazil",
@@ -869,7 +861,7 @@
       "photo": "/img/themes/yuta/portraits/new-alliance-nc-alves7wp.webp"
     },
     {
-      "n": "NC.Lacerda10",
+      "n": "Lacerda10",
       "team": "NEW ALLIANCE",
       "r": 80,
       "fl": "brazil",
@@ -877,7 +869,7 @@
       "photo": "/img/themes/yuta/portraits/new-alliance-nc-lacerda10.webp"
     },
     {
-      "n": "NC.Davi7ffz",
+      "n": "Davi7ffz",
       "team": "NEW ALLIANCE",
       "r": 80,
       "fl": "brazil",
@@ -885,7 +877,7 @@
       "photo": "/img/themes/yuta/portraits/new-alliance-nc-davi7ffz.webp"
     },
     {
-      "n": "NC.Oculto",
+      "n": "Oculto",
       "team": "NEW ALLIANCE",
       "r": 80,
       "fl": "brazil",
@@ -893,7 +885,7 @@
       "photo": "/img/themes/yuta/portraits/new-alliance-nc-oculto.webp"
     },
     {
-      "n": "NC.VitinnN",
+      "n": "VitinnN",
       "team": "NEW ALLIANCE",
       "r": 80,
       "fl": "brazil",
@@ -901,7 +893,7 @@
       "photo": "/img/themes/yuta/portraits/new-alliance-nc-vitinnn.webp"
     },
     {
-      "n": "FURY.Loirin7zk",
+      "n": "Loirin7zk",
       "team": "FURY",
       "r": 80,
       "fl": "brazil",
@@ -909,7 +901,7 @@
       "photo": "/img/themes/yuta/portraits/fury-fury-loirin7zk.webp"
     },
     {
-      "n": "FURY.Bgzinx7",
+      "n": "Bgzinx7",
       "team": "FURY",
       "r": 80,
       "fl": "brazil",
@@ -917,7 +909,7 @@
       "photo": "/img/themes/yuta/portraits/fury-fury-bgzinx7.webp"
     },
     {
-      "n": "FURY.Henri7ffx",
+      "n": "Henri7ffx",
       "team": "FURY",
       "r": 80,
       "fl": "brazil",
@@ -925,7 +917,7 @@
       "photo": "/img/themes/yuta/portraits/fury-fury-henri7ffx.webp"
     },
     {
-      "n": "FURY.Sam7wp",
+      "n": "Sam7wp",
       "team": "FURY",
       "r": 80,
       "fl": "brazil",
@@ -934,7 +926,7 @@
       "photo": "/img/themes/yuta/portraits/fury-fury-sam7wp.webp"
     },
     {
-      "n": "FURY.Vini7",
+      "n": "Vini7",
       "team": "FURY",
       "r": 80,
       "fl": "brazil",
@@ -942,7 +934,7 @@
       "photo": "/img/themes/yuta/portraits/fury-fury-vini7.webp"
     },
     {
-      "n": "FURY.chryszxn",
+      "n": "chryszxn",
       "team": "FURY",
       "r": 80,
       "fl": "brazil",
@@ -950,7 +942,7 @@
       "photo": "/img/themes/yuta/portraits/fury-fury-chryszxn.webp"
     },
     {
-      "n": "RISE.Black02",
+      "n": "Black02",
       "team": "RISE GAMING",
       "r": 76,
       "fl": "brazil",
@@ -959,7 +951,7 @@
       "photo": "/img/themes/yuta/portraits/rise-gaming-rise-black02.webp"
     },
     {
-      "n": "RISE.Erick1ng",
+      "n": "Erick1ng",
       "team": "RISE GAMING",
       "r": 81,
       "fl": "brazil",
@@ -967,7 +959,7 @@
       "photo": "/img/themes/yuta/portraits/rise-gaming-rise-erick1ng.webp"
     },
     {
-      "n": "RISE.Trevor9",
+      "n": "Trevor9",
       "team": "RISE GAMING",
       "r": 78,
       "fl": "brazil",
@@ -975,7 +967,7 @@
       "photo": "/img/themes/yuta/portraits/rise-gaming-rise-trevor9.webp"
     },
     {
-      "n": "RISE.Prozin05",
+      "n": "Prozin05",
       "team": "RISE GAMING",
       "r": 80,
       "fl": "brazil",
@@ -983,7 +975,7 @@
       "photo": "/img/themes/yuta/portraits/rise-gaming-rise-prozin05.webp"
     },
     {
-      "n": "RISE.OCULTO",
+      "n": "OCULTO",
       "team": "RISE GAMING",
       "r": 80,
       "fl": "brazil",
@@ -991,7 +983,7 @@
       "photo": "/img/themes/yuta/default.webp"
     },
     {
-      "n": "WP7.YorkMvp$",
+      "n": "YorkMvp$",
       "team": "WP7 SELEÇÃO",
       "r": 80,
       "fl": "brazil",
@@ -999,7 +991,7 @@
       "photo": "/img/themes/yuta/portraits/wp7-selecao-wp7-yorkmvp.webp"
     },
     {
-      "n": "WP7.DNmvp7",
+      "n": "DNmvp7",
       "team": "WP7 SELEÇÃO",
       "r": 80,
       "fl": "brazil",
@@ -1007,7 +999,7 @@
       "photo": "/img/themes/yuta/default.webp"
     },
     {
-      "n": "WP7.Lkzin7zk",
+      "n": "Lkzin7zk",
       "team": "WP7 SELEÇÃO",
       "r": 80,
       "fl": "brazil",
@@ -1016,7 +1008,7 @@
       "photo": "/img/themes/yuta/portraits/wp7-selecao-wp7-lkzin7zk.webp"
     },
     {
-      "n": "WP7.Ruan7wp",
+      "n": "Ruan7wp",
       "team": "WP7 SELEÇÃO",
       "r": 80,
       "fl": "brazil",
@@ -1024,7 +1016,7 @@
       "photo": "/img/themes/yuta/portraits/wp7-selecao-wp7-ruan7wp.webp"
     },
     {
-      "n": "WP7.IceNug$",
+      "n": "IceNug$",
       "team": "WP7 SELEÇÃO",
       "r": 80,
       "fl": "brazil",
@@ -1032,7 +1024,7 @@
       "photo": "/img/themes/yuta/portraits/wp7-selecao-wp7-icenug.webp"
     },
     {
-      "n": "VPS.lhkingz",
+      "n": "lhkingz",
       "team": "VPS ELITE",
       "r": 80,
       "fl": "brazil",
@@ -1040,7 +1032,7 @@
       "photo": "/img/themes/yuta/portraits/vps-elite-vps-lhkingz.webp"
     },
     {
-      "n": "VPS.Lipemvp7",
+      "n": "Lipemvp7",
       "team": "VPS ELITE",
       "r": 80,
       "fl": "brazil",
@@ -1048,7 +1040,7 @@
       "photo": "/img/themes/yuta/default.webp"
     },
     {
-      "n": "VPS.Tewq7$",
+      "n": "Tewq7$",
       "team": "VPS ELITE",
       "r": 80,
       "fl": "brazil",
@@ -1057,7 +1049,7 @@
       "photo": "/img/themes/yuta/portraits/vps-elite-vps-tewq7.webp"
     },
     {
-      "n": "VPS.Krawk7z",
+      "n": "Krawk7z",
       "team": "VPS ELITE",
       "r": 80,
       "fl": "brazil",
@@ -1065,7 +1057,7 @@
       "photo": "/img/themes/yuta/portraits/vps-elite-vps-krawk7z.webp"
     },
     {
-      "n": "VPS.NuelKING",
+      "n": "NuelKING",
       "team": "VPS ELITE",
       "r": 80,
       "fl": "brazil",
@@ -1073,7 +1065,7 @@
       "photo": "/img/themes/yuta/portraits/vps-elite-vps-nuelking.webp"
     },
     {
-      "n": "HYPE.Japaz7",
+      "n": "Japaz7",
       "team": "TROPA DO HYPE",
       "r": 80,
       "fl": "brazil",
@@ -1081,7 +1073,7 @@
       "photo": "/img/themes/yuta/default.webp"
     },
     {
-      "n": "HYPE.HeroXIT",
+      "n": "HeroXIT",
       "team": "TROPA DO HYPE",
       "r": 80,
       "fl": "brazil",
@@ -1089,7 +1081,7 @@
       "photo": "/img/themes/yuta/default.webp"
     },
     {
-      "n": "HYPE.Lemão7",
+      "n": "Lemão7",
       "team": "TROPA DO HYPE",
       "r": 80,
       "fl": "brazil",
@@ -1098,7 +1090,7 @@
       "photo": "/img/themes/yuta/default.webp"
     },
     {
-      "n": "HYPE.CAUÃrlq",
+      "n": "CAUÃrlq",
       "team": "TROPA DO HYPE",
       "r": 80,
       "fl": "brazil",
@@ -1106,7 +1098,7 @@
       "photo": "/img/themes/yuta/default.webp"
     },
     {
-      "n": "HYPE.Crazy444",
+      "n": "Crazy444",
       "team": "TROPA DO HYPE",
       "r": 80,
       "fl": "brazil",
@@ -1114,7 +1106,7 @@
       "photo": "/img/themes/yuta/default.webp"
     },
     {
-      "n": "HYPE.Cearense",
+      "n": "Cearense",
       "team": "TROPA DO HYPE",
       "r": 80,
       "fl": "brazil",
@@ -1122,7 +1114,7 @@
       "photo": "/img/themes/yuta/default.webp"
     },
     {
-      "n": "SG.Ryan10",
+      "n": "Ryan10",
       "team": "STRONG GAMER",
       "r": 76,
       "fl": "brazil",
@@ -1130,7 +1122,7 @@
       "photo": "/img/themes/yuta/default.webp"
     },
     {
-      "n": "SG.Wassana",
+      "n": "Wassana",
       "team": "STRONG GAMER",
       "r": 80,
       "fl": "brazil",
@@ -1138,7 +1130,7 @@
       "photo": "/img/themes/yuta/default.webp"
     },
     {
-      "n": "SG.Jotinha",
+      "n": "Jotinha",
       "team": "STRONG GAMER",
       "r": 80,
       "fl": "brazil",
@@ -1146,7 +1138,7 @@
       "photo": "/img/themes/yuta/default.webp"
     },
     {
-      "n": "SG.Dark7w",
+      "n": "Dark7w",
       "team": "STRONG GAMER",
       "r": 80,
       "fl": "brazil",
@@ -1154,7 +1146,7 @@
       "photo": "/img/themes/yuta/default.webp"
     },
     {
-      "n": "SG.Santos",
+      "n": "Santos",
       "team": "STRONG GAMER",
       "r": 82,
       "fl": "brazil",
@@ -1163,7 +1155,7 @@
       "photo": "/img/themes/yuta/default.webp"
     },
     {
-      "n": "SG.Theus9xl",
+      "n": "Theus9xl",
       "team": "STRONG GAMER",
       "r": 80,
       "fl": "brazil",
@@ -1173,12 +1165,93 @@
   ],
   "coaches": [
     {
-      "n": "INF.WF9!",
+      "n": "WF9!",
       "team": "INFLUENCE RAGE",
       "r": 89,
       "fl": "brazil",
       "photo": "/img/themes/yuta/portraits/influence-rage-inf-wf9.webp"
+    },
+    {
+      "n": "BUTTER",
+      "r": 75,
+      "fl": "brazil",
+      "photo": "/img/themes/br1/portraits/vascoesports/drive-butter.webp",
+      "team": "VASCO ESPORTS"
+    },
+    {
+      "n": "RIBAS",
+      "r": 92,
+      "fl": "brazil",
+      "photo": "/img/themes/br1/portraits/rushgaming/drive-ribas.webp",
+      "team": "RUSH GAMING"
+    },
+    {
+      "n": "QUEIROZ",
+      "r": 95,
+      "fl": "brazil",
+      "photo": "/img/themes/ffcm/portraits/coachs/QUEIROZ.png",
+      "team": "ALPHA 7"
+    },
+    {
+      "n": "SDZIN",
+      "r": 84,
+      "fl": "brazil",
+      "photo": "/laff/staff/SDZIN.png",
+      "team": "DUX INVICTUS"
+    },
+    {
+      "n": "AZAY",
+      "r": 73,
+      "fl": "brazil",
+      "team": "AFROGAMES"
+    },
+    {
+      "n": "KING9",
+      "r": 83,
+      "fl": "brazil",
+      "photo": "/laff/staff/KING9.png",
+      "team": "FURY UNITED"
+    },
+    {
+      "n": "ABREU",
+      "r": 87,
+      "fl": "brazil",
+      "photo": "/img/themes/br1/portraits/risegaming/drive-abreu.webp",
+      "team": "RISE GAMING"
+    },
+    {
+      "n": "MARVZ",
+      "r": 75,
+      "fl": "brazil",
+      "team": "SIX EIGHT"
+    },
+    {
+      "n": "Santos",
+      "team": "SX GAMING",
+      "r": 90,
+      "fl": "brazil"
+    },
+    {
+      "n": "LUUUKING",
+      "team": "FLUXO W7M",
+      "r": 91,
+      "fl": "brazil",
+      "photo": "/img/themes/br1/portraits/fluxow7m/drive-luuking.webp"
     }
   ],
-  "analysts": []
+  "analysts": [
+    {
+      "n": "JotaPe",
+      "team": "SX GAMING",
+      "r": 83,
+      "fl": "brazil",
+      "photo": "/laff/staff/JOTAPE.png"
+    },
+    {
+      "n": "Angelo",
+      "team": "SX GAMING",
+      "r": 81,
+      "fl": "brazil"
+    }
+  ]
 }
