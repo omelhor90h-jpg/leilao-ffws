@@ -2476,6 +2476,7 @@ const ffcmRules=t=>({
   double:"Dupla eliminação. Séries em BO3 até as finais das chaves, que são BO5 junto com a grande final."
 }[DT.themes[t]?.clash?.bracket])||(t==="ffcm1"?FFCM1_RULES:FFCM_RULES);
 const OFFICIAL_ROOM_INFO={
+ yuta:"Quatro grupos de 6, com 3 rodadas de 6 quedas por equipe. Top 12 na final: 6 quedas no primeiro dia e Champion Rush de 160 pontos no segundo.",
  pakistan1:"Três grupos de 6. Top 12 na final em Champion Rush de 80 pontos, com até 10 quedas.",
  pakistan:"Três grupos de 6. Top 12 na final em Champion Rush de 110 pontos, sem limite de quedas.",
   mena:"Três semanas com grupos refeitos a cada semana. As 12 primeiras jogam 6 quedas de Point Rush e 8 na Grande Final.",
@@ -2510,7 +2511,7 @@ function roomForm(){
  total.value=nfa?12:ffcm?ffcmTotal:fixedOfficial?official.total:ewc?max:Math.max(min,Math.min(count,max));
  $("#roomSummary").textContent=nfa?NFA_LABEL+" · "+ui("{0} equipes",12)+" · "+ui(NFA_RULES):ffcm?ui(ffcmLabel(chosenChamp))+" · "+ui("{0} equipes",ffcmTotal)+" · "+ui(ffcmRules(chosenChamp))
    :ewc?ui("EWC 2026 · 2 grupos de 12 · Repescagem · Champion Rush a 90 pontos")
-   :fixedOfficial?[ui("{0} equipes",official.total),ui("{0} dias de {1} quedas na classificatória",official.days,official.q),OFFICIAL_ROOM_INFO[chosenChamp]?ui(OFFICIAL_ROOM_INFO[chosenChamp]):""].filter(Boolean).join(" · ")
+   :fixedOfficial?[ui("{0} equipes",official.total),chosenChamp==="yuta"?"":ui("{0} dias de {1} quedas na classificatória",official.days,official.q),OFFICIAL_ROOM_INFO[chosenChamp]?ui(OFFICIAL_ROOM_INFO[chosenChamp]):""].filter(Boolean).join(" · ")
    :[ui("{0} equipes",total.value),fmt.selectedOptions[0].textContent].join(" · ");
 }
 ["#roomFmt","#roomTotal"].forEach(id=>$(id).onchange=roomForm);

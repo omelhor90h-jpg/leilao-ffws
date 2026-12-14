@@ -138,7 +138,14 @@
   },
   "yuta": {
     "name": "Copa Yuta Elite",
-    "locked": false
+    "locked": false,
+    "official": {
+      "total": 24,
+      "days": 6,
+      "q": 6,
+      "fin": "wb",
+      "cls": "top12"
+    }
   },
   "nfa": {
     "name": "NFA Legends",
