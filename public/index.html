@@ -441,7 +441,7 @@ html[data-mode=light]:is([data-theme=br],[data-theme=globals]){--yt:#795700}
 #srvUpd .su-x{flex:none;border:0;background:none;color:#94a3b8;font-size:14px;cursor:pointer;padding:4px}#srvUpd .su-x:hover{color:#fff}
 @keyframes suIn{from{opacity:0;transform:translate(-50%,-14px)}}.skip-game{display:block;width:100%;margin:0 0 10px;font-weight:900}html[data-theme=laff],.home-grid:has([data-quick-theme=laff][aria-pressed=true]){--y:#1e40af;--yt:#93c5fd;--accent2:#60a5fa;--on-accent:#fff}
 html[data-mode=light][data-theme=laff],html[data-mode=light] .home-grid:has([data-quick-theme=laff][aria-pressed=true]){--yt:#1e40af}
-:where(html[data-theme=laff],.home-grid:has([data-quick-theme=laff][aria-pressed=true])) :is(button.go,button.on,.crown,.admin-access,#feedbackInbox .fb-count,.guide-buttons button[aria-expanded=true],.rank-tabs button[aria-pressed=true],.sub-btn:hover){color:var(--on-accent)}
+:where(html:is([data-theme=laff],[data-theme=laff1]),.home-grid:has(:is([data-quick-theme=laff],[data-quick-theme=laff1])[aria-pressed=true])) :is(button.go,button.on,.crown,.admin-access,#feedbackInbox .fb-count,.guide-buttons button[aria-expanded=true],.rank-tabs button[aria-pressed=true],.sub-btn:hover){color:var(--on-accent)}
 :where(html[data-theme=laff]) :is(.tile .paid,[data-watch][aria-pressed=true],.watch-alert,.lot-card .rt,.lot-price){color:var(--yt)}
 .top{padding:10px 14px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.015));border:1px solid var(--ln);backdrop-filter:blur(8px)}
 .panel{border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.22)}
@@ -828,6 +828,19 @@ html[data-theme=pakistan1], .home-grid:has([data-quick-theme=pakistan1][aria-pre
 html[data-mode=light][data-theme=pakistan1], html[data-mode=light] .home-grid:has([data-quick-theme=pakistan1][aria-pressed=true]) { --yt:#075933; }
 html[data-theme=pakistan], .home-grid:has([data-quick-theme=pakistan][aria-pressed=true]) { --y:#ff9a30; --yt:#ffb95f; --accent2:#ff9a30; }
 html[data-mode=light][data-theme=pakistan], html[data-mode=light] .home-grid:has([data-quick-theme=pakistan][aria-pressed=true]) { --yt:#8b3900; }
+/* Cores destaque dos campeonatos (splits e regionais) */
+html[data-theme=br1], .home-grid:has([data-quick-theme=br1][aria-pressed=true]){--y:#facc15;--yt:#fde047;--accent2:#22c55e}
+html:is([data-theme=mena],[data-theme=mena1]), .home-grid:has(:is([data-quick-theme=mena],[data-quick-theme=mena1])[aria-pressed=true]){--y:#e8a33a;--yt:#f3c06a;--accent2:#d98e2a}
+html:is([data-theme=latam],[data-theme=latam1],[data-theme=ffcm-latam],[data-theme=ffcm-latam1]), .home-grid:has(:is([data-quick-theme=latam],[data-quick-theme=latam1],[data-quick-theme=ffcm-latam],[data-quick-theme=ffcm-latam1])[aria-pressed=true]){--y:#17b9c9;--yt:#5ad6e4;--accent2:#12a2b2}
+html:is([data-theme=nepal],[data-theme=nepal1]), .home-grid:has(:is([data-quick-theme=nepal],[data-quick-theme=nepal1])[aria-pressed=true]){--y:#e5324b;--yt:#ff5f73;--accent2:#d8243d}
+html:is([data-theme=bangladesh],[data-theme=bangladesh1],[data-theme=ffcm-bd]), .home-grid:has(:is([data-quick-theme=bangladesh],[data-quick-theme=bangladesh1],[data-quick-theme=ffcm-bd])[aria-pressed=true]){--y:#1aa06a;--yt:#3fc78d;--accent2:#138a59}
+html[data-theme=ffmic1], .home-grid:has([data-quick-theme=ffmic1][aria-pressed=true]){--y:#d89451;--yt:#f0b96a;--accent2:#c57e2f}
+html:is([data-theme=ffmai1],[data-theme=ffmai-summer]), .home-grid:has(:is([data-quick-theme=ffmai1],[data-quick-theme=ffmai-summer])[aria-pressed=true]){--y:#e17f36;--yt:#f2a062;--accent2:#d9702a}
+html[data-theme=laff1], .home-grid:has([data-quick-theme=laff1][aria-pressed=true]){--y:#1e40af;--yt:#93c5fd;--accent2:#60a5fa;--on-accent:#fff}
+html:is([data-theme=ffcm],[data-theme=ffcm1]), .home-grid:has(:is([data-quick-theme=ffcm],[data-quick-theme=ffcm1])[aria-pressed=true]){--y:#f5c518;--yt:#ffe066;--accent2:#e0a800}
+html:is([data-theme=ffcm-my],[data-theme=ffcm-my1]), .home-grid:has(:is([data-quick-theme=ffcm-my],[data-quick-theme=ffcm-my1])[aria-pressed=true]){--y:#2b6de0;--yt:#6fa2f0;--accent2:#2057c0}
+html:is([data-theme=ffcm-sea],[data-theme=ffcm-sea1],[data-theme=ffcm-sea-summer]), .home-grid:has(:is([data-quick-theme=ffcm-sea],[data-quick-theme=ffcm-sea1],[data-quick-theme=ffcm-sea-summer])[aria-pressed=true]){--y:#2b8ef0;--yt:#79b8f7;--accent2:#38bdf8}
+html:is([data-theme=ffcm-th],[data-theme=ffcm-th-summer]), .home-grid:has(:is([data-quick-theme=ffcm-th],[data-quick-theme=ffcm-th-summer])[aria-pressed=true]){--y:#e2473f;--yt:#ff6f67;--accent2:#d2342c}
 html[data-theme] body.event-background { background-image:var(--event-background)!important; background-position:center; }
 html[data-mode=light][data-theme] body.event-background::before { background:#fffaf098; }
 html[data-theme=yuta] :is(h1,h2,h3), [data-quick-theme=yuta] strong, .mural-cover:has(.mural-wall[data-theme=yuta]) h1 { font-family:YutaAgharti,Impact,sans-serif; font-weight:900; }
@@ -3029,36 +3042,30 @@ $("#v").innerHTML=`<div class="home-grid"><section class="panel home-card" id="j
 <button type="button" data-champ-tab="amateurs" aria-controls="homeAmateurs" aria-pressed="${homeChampTab==="amateurs"}">${ui("Amadores")}</button>
 </div>
 <div class="home-champ-pane" id="homeChampionships" ${homeChampTab==="championships"?"":"hidden"}>
-<section class="home-champ-group" aria-labelledby="homeNational">
-<h3 id="homeNational">${ui("Campeonatos Nacionais")}</h3><div class="home-champs">
+<section class="home-champ-group" aria-labelledby="homeBR">
+<h3 id="homeBR">Mapa Aberto (Battle Royale)</h3><div class="home-champs">
 ${homeSplitSeries("br1","br","br",["/img/themes/br/white.webp","/img/themes/br/brand-light.webp"])}
-${homeSplitSeries("ffcm1","ffcm","br",["/img/themes/ffcm/white.png","/img/themes/ffcm/black.png"]," · 4v4")}
 ${homeSplitSeries("laff1","laff","br",["/laff/logo.png","/laff/logo.png"])}
 ${homeSplitSeries("ffmic1","ffmic","india",["/img/themes/ffmic/brand.webp","/img/themes/ffmic/brand.webp"])}
-${homeSplitSeries("nepal1","nepal","nepal")}
-${homeSplitSeries("pakistan1","pakistan","pakistan")}
-${homeSplitSeries("bangladesh1","bangladesh","bangladesh")}
-${homeSplitSeries("ffcm-my1","ffcm-my","malaysia",[]," · 4v4")}
-${homeSplitSeries("ffcm-th-summer","ffcm-th","thailand",[]," · 4v4")}
-${homeExtraChamp("ffcm-bd","bangladesh")}
-</div></section>
-<section class="home-champ-group" aria-labelledby="homeRegional">
-<h3 id="homeRegional">${ui("Campeonatos Regionais")}</h3><div class="home-champs">
 ${homeSplitSeries("latam1","latam","latam",["/img/themes/latam/white.webp","/img/themes/latam/brand-light.webp"])}
 ${homeSplitSeries("sea1","sea","sea",["/img/themes/sea/brand.webp","/img/themes/sea/brand-light.webp"])}
 ${homeSplitSeries("ffmai1","ffmai","asia",["/img/themes/ffmai/brand.webp","/img/themes/ffmai/brand.webp"])}
 ${homeSplitSeries("mena1","mena","mena",["/img/themes/mena/brand.webp","/img/themes/mena/brand-light.webp"])}
-${homeSplitSeries("ffcm-latam1","ffcm-latam","latam",[]," · 4v4")}
-${homeSplitSeries("ffcm-sea1","ffcm-sea","sea",[]," · 4v4")}
-</div></section>
-<section class="home-champ-group" aria-labelledby="homePreseason">
-<h3 id="homePreseason">${ui("Pré Temporada")}</h3><div class="home-champs">
+${homeSplitSeries("nepal1","nepal","nepal")}
+${homeSplitSeries("pakistan1","pakistan","pakistan")}
+${homeSplitSeries("bangladesh1","bangladesh","bangladesh")}
 <button type="button" class="home-champ" data-quick-theme="copa" aria-pressed="${quickSel==="copa"}"><img src="/img/themes/copa/brand.webp" alt=""><span class="home-champ-label"><strong>COPA FF 2026</strong><small>${ui("{0} equipes",24)}</small>${homeRegion("br")}${homeChampion("copa")}</span></button>
-</div></section>
-<section class="home-champ-group" aria-labelledby="homeWorld">
-<h3 id="homeWorld">${ui("Campeonatos Mundiais")}</h3><div class="home-champs">
 <button type="button" class="home-champ" data-quick-theme="globals" aria-pressed="${quickSel==="globals"}"><img class="lg-d" src="/img/themes/inicio/white.webp" alt=""><img class="lg-l" src="/img/themes/inicio/brand-light.webp" alt=""><span class="home-champ-label"><strong>FFWS Global</strong><small>${ui("{0} equipes",24)}</small>${homeRegion("world")}${homeChampion("globals")}</span></button>
 <button type="button" class="home-champ" data-quick-theme="ewc" aria-pressed="${quickSel==="ewc"}"><span class="ewc-brand-frame"><img class="lg-d" src="/img/themes/ewc/card-dark.webp" alt=""><img class="lg-l" src="/img/themes/ewc/card-light.webp" alt=""></span><span class="home-champ-label"><strong>EWC 2026</strong><small>${ui("{0} equipes",24)}</small>${homeRegion("world")}${homeChampion("ewc")}</span></button>
+</div></section>
+<section class="home-champ-group" aria-labelledby="home4v4">
+<h3 id="home4v4">4v4 (Clash Squad)</h3><div class="home-champs">
+${homeSplitSeries("ffcm1","ffcm","br",["/img/themes/ffcm/white.png","/img/themes/ffcm/black.png"]," · 4v4")}
+${homeSplitSeries("ffcm-my1","ffcm-my","malaysia",[]," · 4v4")}
+${homeSplitSeries("ffcm-th-summer","ffcm-th","thailand",[]," · 4v4")}
+${homeSplitSeries("ffcm-latam1","ffcm-latam","latam",[]," · 4v4")}
+${homeSplitSeries("ffcm-sea1","ffcm-sea","sea",[]," · 4v4")}
+${homeExtraChamp("ffcm-bd","bangladesh")}
 </div></section>
 </div>
 <div class="home-champ-pane" id="homeLegends" ${homeChampTab==="legends"?"":"hidden"}>
