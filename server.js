@@ -217,16 +217,20 @@ function removeMember(r, m) {
 }
 function electHost(r) {
   const connected = m => io.sockets.sockets.has(m.sid);
-  // Durante a reconexão o líder mantém a vaga. A sala pode avançar por votação.
-  if (participants(r).some(m => m.sid === r.host)) return;
-  const next = participants(r).find(connected);
-  if (next) r.host = next.sid;
-  else if (!participants(r).length) {
+  const managers = participants(r);
+  if (managers.some(m => m.sid === r.host && connected(m))) return;
+  const next = managers.find(connected);
+  if (next) {
+    r.host = next.sid;
+    chatAdd(r, { system: true, name: next.name, text: "{0} agora é o líder da sala." });
+  }
+  else if (!managers.length) {
     const watcher = r.members.find(connected);
-    if (!watcher) return;
+    const team = r.st === "lobby" ? null : availableTeam(r);
+    if (!watcher || (r.st !== "lobby" && !team)) return;
     watcher.spectator = false;
     if (r.st === "lobby") watcher.logo = freeLogo(r, watcher);
-    else claimTeam(r, watcher, availableTeam(r));
+    else claimTeam(r, watcher, team);
     r.host = watcher.sid;
   }
 }
@@ -282,8 +286,12 @@ const FFCM_CONFIG = { mode: "4v4", fmt: "misto", total: 8, days: 6 };
 // Split 1 = 16 times: 8 confrontos MD3 (mata-mata), vencedores vão à fase de grupos + playoffs.
 const FFCM1_CONFIG = { mode: "4v4", fmt: "misto", total: 16, days: 7 };
 // Temas FFCM (mesmo formato 4v4 Clash Squad): Split 2 = "ffcm", Split 1 = "ffcm1".
-const isFFCM = t => t === "ffcm" || t === "ffcm1";
-const ffcmCfg = t => t === "ffcm1" ? FFCM1_CONFIG : FFCM_CONFIG;
+const isFFCM = t => THEMES[t]?.mode === "4v4";
+const ffcmCfg = t => {
+  const clash = THEMES[t]?.clash;
+  if (clash) return { mode: "4v4", fmt: clash.fmt, total: clash.total, days: clash.days };
+  return t === "ffcm1" ? FFCM1_CONFIG : FFCM_CONFIG;
+};
 // Capacidade da sala: o FFCM tem total fixo (até 16 no Split 1), acima do MAXT global de 12.
 const roomCap = r => isFFCM(r.cfg.theme) ? ffcmCfg(r.cfg.theme).total : cap(dat(r), r.cfg.fmt);
 const NFA_WORLD_CONFIG = { mode: "br", fmt: "pc", total: 12, days: 3, q: 6 };
@@ -978,7 +986,7 @@ function rounds(ids) {
   for (let r = 0; r < n - 1; r++) { o.push(Array.from({ length: n / 2 }, (_, i) => [a[i], a[n - 1 - i]]).filter(p => p[0] != null && p[1] != null)); a.splice(1, 0, a.pop()); }
   return o;
 }
-const res = (c, x) => x == null ? null : typeof x == "number" ? x : x[0] == "W" ? c.W[x.slice(1)] : x[0] == "L" ? c.L[x.slice(1)] : rank(c, c.gr[x[0] == "A" ? 0 : 1])[x[1] - 1];
+const res = (c, x) => x == null ? null : typeof x == "number" ? x : x[0] == "W" ? c.W[x.slice(1)] : x[0] == "L" ? c.L[x.slice(1)] : rank(c, c.gr[x.charCodeAt(0) - 65])[x[1] - 1];
 function playerStats(c, team, player) {
   const key = team.id + ":" + player.id;
   if (!c.mvp.has(key)) c.mvp.set(key, {
@@ -1006,6 +1014,7 @@ function teamPlayersView(r, c, tid) {
 }
 function mkChamp(r, fmt, days = 1) {
   const ffcm = isFFCM(r.cfg?.theme) && r.teams.length === ffcmCfg(r.cfg?.theme).total;
+  const bracket = ffcm ? THEMES[r.cfg.theme].clash?.bracket : null;
   if (ffcm) fmt = ffcmCfg(r.cfg?.theme).fmt;
   const c = { mode: "4v4", fmt, mvp: new Map(), si: 0, W: {}, L: {}, hist: [], last: null, gr: [], T: {}, busy: 0 };
   r.teams.forEach(t => c.T[t.id] = { p: 0, sw: 0, sl: 0, rw: 0, rl: 0, mw: 0, ml: 0 });
@@ -1013,7 +1022,29 @@ function mkChamp(r, fmt, days = 1) {
   const g = (a, b, bo, t) => ({ id: ++id, a, b, bo, t });
   if (fmt == "liga") c.gr = [ids];
   if (fmt == "misto") c.gr = [ids.slice(0, Math.ceil(N / 2)), ids.slice(Math.ceil(N / 2))];
-  if (ffcm) {
+  if (bracket === "fourGroups") {
+    c.ffcm = true; c.days = 4;
+    c.gr = Array.from({ length: 4 }, (_, i) => ids.slice(4 * i, 4 * i + 4));
+    const matches = c.gr.map(rounds);
+    for (let i = 0; i < 3; i++) S.push({ day: i === 0 ? 1 : 2, n: `Fase de grupos · Rodada ${i + 1}`,
+      gs: matches.flatMap(group => group[i].map(([a, b]) => g(a, b, 1, 1))) });
+    const quarter = [["A1","B2"],["C1","D2"],["B1","A2"],["D1","C2"]].map(([a,b])=>g(a,b,3));
+    const semis = [g("W"+quarter[0].id,"W"+quarter[1].id,3),g("W"+quarter[2].id,"W"+quarter[3].id,3)];
+    S.push({ day:3,n:"Quartas de final",gs:quarter },{ day:4,n:"Semifinais",gs:semis },
+      { day:4,n:"Grande final",gs:[g("W"+semis[0].id,"W"+semis[1].id,5)] });
+  } else if (bracket === "double") {
+    c.ffcm = true; c.days = 2; c.gr = [];
+    const q = Array.from({length:4},(_,i)=>g(ids[2*i],ids[2*i+1],3));
+    const a=g("W"+q[0].id,"W"+q[1].id,3), b=g("W"+q[2].id,"W"+q[3].id,3);
+    const l1=g("L"+q[0].id,"L"+q[1].id,3), l2=g("L"+q[2].id,"L"+q[3].id,3);
+    const l3=g("W"+l1.id,"L"+b.id,3), l4=g("W"+l2.id,"L"+a.id,3);
+    const lower=g("W"+l3.id,"W"+l4.id,3), upper=g("W"+a.id,"W"+b.id,5);
+    const last=g("W"+lower.id,"L"+upper.id,5);
+    S.push({day:1,n:"Chave superior · Quartas de final",gs:q},{day:1,n:"Semifinais da chave superior",gs:[a,b]},
+      {day:1,n:"Chave inferior · Rodada 1",gs:[l1,l2]},{day:1,n:"Chave inferior · Rodada 2",gs:[l3,l4]},
+      {day:2,n:"Semifinal da chave inferior",gs:[lower]},{day:2,n:"Final da chave superior",gs:[upper]},
+      {day:2,n:"Final da chave inferior",gs:[last]},{day:2,n:"Grande final",gs:[g("W"+upper.id,"W"+last.id,5)]});
+  } else if (ffcm && bracket !== "knockout") {
     c.ffcm = true;
     c.days = ffcmCfg(r.cfg?.theme).days;
     const groupDays = [[[0, 1], [2, 3]], [[0, 2], [1, 3]], [[0, 3], [1, 2]]];
@@ -1043,15 +1074,18 @@ function mkChamp(r, fmt, days = 1) {
     }
   }
   if (fmt == "copa") {
+    const seriesSize = k => k === 1 || (bracket === "knockout" && k === 2) ? 5 : 3;
     let sz = 1; while (sz < N) sz *= 2;
-    const L = [...ids, ...Array(sz - N).fill(null)]; let k = sz / 2, cur = Array.from({ length: k }, (_, i) => g(L[i], L[sz - 1 - i], k == 1 ? 5 : 3));
+    const L = [...ids, ...Array(sz - N).fill(null)]; let k = sz / 2, cur = Array.from({ length: k }, (_, i) => g(L[i], L[sz - 1 - i], seriesSize(k)));
     for (;;) {
-      S.push({ n: k == 1 ? "Final" : k == 2 ? "Semifinais" : k == 4 ? "Quartas de final" : `Rodada de ${k * 2}`, gs: cur });
+      S.push({ n: k == 1 ? "Final" : k == 2 ? "Semifinais" : k == 4 ? "Quartas de final" : `Rodada de ${k * 2}`, gs: cur,
+        ...(bracket === "knockout" ? { day: N > 4 && k < 4 ? 2 : 1 } : {}) });
       if (k == 1) break; k /= 2; const p = cur;
-      cur = Array.from({ length: k }, (_, i) => g("W" + p[2 * i].id, "W" + p[2 * i + 1].id, k == 1 ? 5 : 3));
+      cur = Array.from({ length: k }, (_, i) => g("W" + p[2 * i].id, "W" + p[2 * i + 1].id, seriesSize(k)));
     }
+    if (bracket === "knockout") { c.ffcm = true; c.days = ffcmCfg(r.cfg.theme).days; }
   }
-  if (fmt == "misto") {
+  if (fmt == "misto" && bracket !== "fourGroups" && bracket !== "double") {
     if (N == 8 || c.ffcm16) { // chave oficial do FFCM (upper/lower), G1 a G10
       const a = g("A1", "B2", 3), b = g("B1", "A2", 3), cc = g("B3", "A4", 3), d = g("A3", "B4", 3), e = g("W" + cc.id, "L" + a.id, 3), f = g("W" + d.id, "L" + b.id, 3);
       const s2 = g("W" + e.id, "W" + f.id, 3), s1 = g("W" + a.id, "W" + b.id, 5), l = g("W" + s2.id, "L" + s1.id, 5), fi = g("W" + s1.id, "W" + l.id, 5);
@@ -1160,7 +1194,7 @@ for (const { teams, maps } of require("./data/ffcm-picks.json")) {
 }
 function csPlayerCharBonus(player, char, theme) {
   const base = csCharBonus(char, theme);
-  if (!isFFCM(theme)) return base;
+  if (!isFFCM(theme) || THEMES[theme].clash) return base;
   const stats = ffcmPairStats.get(ffcmPairKey(player, char));
   if (!stats) return base;
   if (stats.games >= 3 && stats.wins / stats.games <= .25) return base - .01;
@@ -1564,7 +1598,7 @@ const FINAL_N = 12, PAIRS = [[0, 1], [2, 3], [0, 2], [1, 3], [0, 3], [1, 2]];
 // sorteio dos grupos como na LAFF: 2 potes (metade mais forte e o resto), cada pote sorteado e distribuído em ordem cíclica A→B→C→D
 const teamPow = t => { const v = (t.p || []).map(p => p.r || 0); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : 0; };
 function potDraw(teams) { const o = teams.slice().sort((a, b) => teamPow(b) - teamPow(a)).map(t => t.id), h = Math.ceil(o.length / 2); return [...sh(o.slice(0, h)), ...sh(o.slice(h))]; }
-function clsPlan(teams, D, groupCount, reshuffleDays = 0) {
+function clsPlan(teams, D, { groupCount, reshuffleDays = 0, restOrder } = {}) {
   const ids = teams.map(t => t.id), N = ids.length, o = N > 18 ? potDraw(teams) : sh(ids.slice());
   if (N <= FINAL_N) return { kind: "all", rounds: Array.from({ length: D }, () => ids.slice()) };
   if (groupCount) {
@@ -1576,7 +1610,7 @@ function clsPlan(teams, D, groupCount, reshuffleDays = 0) {
     let groups = draw();
     const rest = Array.from({ length: D }, (_, day) => {
       if (day && reshuffleDays && day % reshuffleDays === 0) groups = draw();
-      return groups[day % groupCount];
+      return groups[restOrder?.[day] ?? day % groupCount];
     });
     return { kind: "rest", groups: reshuffleDays ? undefined : groups, rest, rounds: rest.map(group => ids.filter(id => !group.includes(id))) };
   }
@@ -1676,7 +1710,7 @@ function mkBR(r, fmt, q, days = 1, fin = "wb", cls = "top12") { // "pc" = pontos
         for (let k = 1; k <= q; k++) c.S.push({ n: `Dia ${day} · ${name} · Queda ${(day - 1) * q + k}`, day, ph: key, ids: groups[i] });
       });
     } else {
-      const plan = clsPlan(r.teams, days, officialSchedule ? official.groupCount : undefined, officialSchedule ? official.reshuffleDays : 0); c.plan = { kind: plan.kind, order: plan.order, rest: plan.rest, groups: plan.groups, pairs: plan.pairs };
+      const plan = clsPlan(r.teams, days, officialSchedule ? official : undefined); c.plan = { kind: plan.kind, order: plan.order, rest: plan.rest, groups: plan.groups, pairs: plan.pairs };
       plan.rounds.forEach((ids, i) => { for (let k = 1; k <= q; k++) c.S.push({ n: `Dia ${i + 1} · Classificatória · Queda ${k}`, day: i + 1, ids }); });
     }
     let d = days + 1; c.fin = null; c.finFmt = fin; c.tabs = {}; c.ranks = {}; c.phIds = {}; c.rep = c.cls === "rep" || ewc ? 1 : 0;
@@ -1692,7 +1726,7 @@ function mkBR(r, fmt, q, days = 1, fin = "wb", cls = "top12") { // "pc" = pontos
     if (officialSchedule && official.finalMax && fin === "wb") c.rushLimit = official.finalMax - 6;
     if (fin == "wb") { for (let k = 1; k <= 6; k++) c.S.push({ n: `Dia ${d} · Final · Queda ${k}`, day: d, final: 1, ph: "final" }); d++; c.rushPts = 160; } // FFWS BR: sábado 6 quedas, domingo Champion Rush (160 pontos)
     if (fin == "pc") for (let k = 1; k <= (officialSchedule ? official.finalRounds || q : q); k++) c.S.push({ n: `Dia ${d} · Final · Queda ${k}`, day: d, final: 1, ph: "final" });
-    else { c.S.push({ n: `Dia ${d} · Final · Champion Rush · Queda 1`, day: d, final: 1, ph: "final", rush: 1 }); c.rushPts ||= PHASES[c.cls].rushPts || 110; }
+    else { c.S.push({ n: `Dia ${d} · Final · Champion Rush · Queda 1`, day: d, final: 1, ph: "final", rush: 1 }); c.rushPts ||= (officialSchedule && official.rushPoints) || PHASES[c.cls].rushPts || 110; }
     c.days = d;
   }
   else if (fmt == "pc" && days > 1) { for (let d = 1; d <= days; d++) for (let k = 1; k <= q; k++) c.S.push({ n: `Dia ${d} · Queda ${k}`, day: d }); c.days = days; } // rodadas = dias (como no FFWS)
@@ -4188,6 +4222,7 @@ io.on("connection", s => {
     }
     s.emit("session", { code: r.code, token: m.token, spectator: false });
     chatAdd(r, { system: true, name: m.name, text: "{0} saiu do modo espectador e virou técnico." });
+    electHost(r);
     push(r);
   });
   s.on("kick", id => {
@@ -4466,16 +4501,15 @@ io.on("connection", s => {
     const reply = value => { if (typeof ack === "function") ack(value); };
     const x = ctx(); if (!x || !spot || typeof spot !== "object") return reply({ok:false});
     const { r, m } = x, c = r.ch;
-    if (r.st !== "champ" || c?.mode !== "br" || c.live || c.si >= c.S.length ||
-        (!c.pick && (c.busy || c.auto)) || m.spectator || !(m.tid >= 0)) return reply({ok:false});
+    if (r.st !== "champ" || c?.mode !== "br" || !c.pick || c.live || c.si >= c.S.length ||
+        Date.now() >= c.pick.until || m.spectator || !(m.tid >= 0)) return reply({ok:false});
     if ((spot.room !== undefined && spot.room !== r.code) ||
-        (spot.round !== undefined && spot.round !== c.si) ||
-        (c.pick && Date.now() >= c.pick.until)) return reply({ok:false});
+        (spot.round !== undefined && spot.round !== c.si)) return reply({ok:false});
     const ids = stageIds(c, c.S[c.si]); if (ids && !ids.includes(m.tid)) return reply({ok:false});
     const list = [...(c.rots?.[m.tid] || [])];
     let isPrivate = false;
     if (spot.kind === "rotUndo") { list.pop(); c.rots = { ...(c.rots || {}), [m.tid]: list }; isPrivate = true; }
-    else if (spot.kind === "ready") { if (!c.pick || !c.drops?.[m.tid]) return reply({ok:false}); c.ready = { ...(c.ready || {}), [m.tid]: true }; }
+    else if (spot.kind === "ready") { if (!c.drops?.[m.tid]) return reply({ok:false}); c.ready = { ...(c.ready || {}), [m.tid]: true }; }
     else if (spot.kind === "radio") {
       const enabled = typeof spot.enabled === "boolean" ? spot.enabled : !c.preRadio?.[m.tid];
       const map = mapFor(c.si + 1);
@@ -4497,10 +4531,8 @@ io.on("connection", s => {
     notePrepActivity(r, m);
     pushSelf(r, m);
     reply({ok:true});
-    if (c.pick) {
-      if (!isPrivate) emitPickUpdate(r, m);
-      pickDone(r, c);
-    }
+    if (!isPrivate) emitPickUpdate(r, m);
+    pickDone(r, c);
   });
   s.on("auto", o => { const r = host(); if (r && r.st == "champ") { const c = r.ch; c.auto = 1; c.autoDay = o?.day && c.S[c.si]?.day != null ? c.S[c.si].day : null; if (c.pick) endPick(r, c); else play(r); } });
   s.on("pauseAuto", () => { const r = host(); if (r && r.st == "champ") { r.ch.auto = 0; r.ch.autoDay = null; r.ch.nextAt = null; clearTimeout(r.ch.nextTimer); push(r); } });

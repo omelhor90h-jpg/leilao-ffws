@@ -1,0 +1,1121 @@
+{
+  "teams": [
+    {
+      "n": "KaBuM! FDS",
+      "s": "KF",
+      "logo": "/img/themes/laff1/teams/kabumfds.webp",
+      "logoLight": "/img/themes/laff1/teams/kabumfds-alt.webp"
+    },
+    {
+      "n": "A Nova Ordem",
+      "s": "NVO",
+      "logo": "/img/themes/laff1/teams/anovaordem.webp"
+    },
+    {
+      "n": "AFG E-Sports",
+      "s": "AE",
+      "logo": "/img/themes/laff1/teams/afgesports.webp"
+    },
+    {
+      "n": "CPT VOX",
+      "s": "CPX",
+      "logo": "/img/themes/laff1/teams/cptvox.webp"
+    },
+    {
+      "n": "Antisocial Team",
+      "s": "ANTI",
+      "logo": "/img/themes/laff1/teams/antisocialteam.webp"
+    },
+    {
+      "n": "Chest Kills",
+      "s": "CK",
+      "logo": "/img/themes/laff1/teams/chestkills.webp"
+    },
+    {
+      "n": "DR3 PIT",
+      "s": "PIT",
+      "logo": "/img/themes/laff1/teams/dr3pit.webp",
+      "logoLight": "/img/themes/laff1/teams/dr3pit-alt.webp"
+    },
+    {
+      "n": "FURY United",
+      "s": "FUR",
+      "logo": "/img/themes/laff1/teams/furyunited.webp"
+    },
+    {
+      "n": "HAWK Gaming",
+      "s": "HG",
+      "logo": "/img/themes/laff1/teams/hawkgaming.webp",
+      "logoLight": "/img/themes/laff1/teams/hawkgaming-alt.webp"
+    },
+    {
+      "n": "MAZE",
+      "s": "MAZE",
+      "logo": "/img/themes/laff1/teams/maze.webp"
+    },
+    {
+      "n": "SX GG",
+      "s": "SX GG",
+      "logo": "/img/themes/laff1/teams/sxgg.webp"
+    },
+    {
+      "n": "Six Eight",
+      "s": "SIX8",
+      "logo": "/img/themes/laff1/teams/sixeight.webp"
+    },
+    {
+      "n": "KOD Royals",
+      "s": "KR",
+      "logo": "/img/themes/laff1/teams/kodroyals.webp"
+    },
+    {
+      "n": "Night Kings",
+      "s": "NK",
+      "logo": "/img/themes/laff1/teams/nightkings.webp"
+    },
+    {
+      "n": "Tropa MEC",
+      "s": "TM",
+      "logo": "/img/themes/laff1/teams/tropamec.webp"
+    },
+    {
+      "n": "Sinergia Gaming",
+      "s": "Sinergia",
+      "logo": "/img/themes/laff1/teams/sinergiagaming.webp"
+    },
+    {
+      "n": "FLQ Esports",
+      "s": "FE",
+      "logo": "/img/themes/laff1/teams/flqesports.webp"
+    },
+    {
+      "n": "RS TET",
+      "s": "RS TET",
+      "logo": "/img/themes/laff1/teams/rstet.webp"
+    },
+    {
+      "n": "Futury Seven",
+      "s": "FS",
+      "logo": "/img/themes/laff1/teams/futuryseven.webp"
+    },
+    {
+      "n": "GOW Advanced7",
+      "s": "GA",
+      "logo": "/img/themes/laff1/teams/gowadvanced7.webp"
+    },
+    {
+      "n": "God E-Sports",
+      "s": "GOD",
+      "logo": "/img/themes/laff1/teams/godesports.webp"
+    },
+    {
+      "n": "XLD Gaming",
+      "s": "XLD",
+      "logo": "/img/themes/laff1/teams/xldgaming.webp"
+    },
+    {
+      "n": "Predestinados",
+      "s": "P",
+      "logo": "/img/themes/laff1/teams/predestinados.webp"
+    },
+    {
+      "n": "Vikings E-Sports",
+      "s": "VE",
+      "logo": "/img/themes/laff1/teams/vikingsesports.webp",
+      "logoLight": "/img/themes/laff1/teams/vikingsesports-alt.webp"
+    }
+  ],
+  "players": [
+    {
+      "n": "R7XY",
+      "team": "KaBuM! FDS",
+      "r": 81,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "SOCA",
+      "team": "KaBuM! FDS",
+      "r": 81,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "VIANAW",
+      "team": "KaBuM! FDS",
+      "r": 81,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "DREY22",
+      "team": "KaBuM! FDS",
+      "r": 81,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "ROJAO10",
+      "team": "KaBuM! FDS",
+      "r": 81,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "KINGZJ",
+      "team": "A Nova Ordem",
+      "r": 85,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "GUIFOX",
+      "team": "A Nova Ordem",
+      "r": 85,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "GOABE7",
+      "team": "A Nova Ordem",
+      "r": 85,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "JOKER7",
+      "team": "A Nova Ordem",
+      "r": 85,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "PEDRIN9",
+      "team": "A Nova Ordem",
+      "r": 85,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "BRABOXX7",
+      "team": "AFG E-Sports",
+      "r": 88,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "DN7",
+      "team": "AFG E-Sports",
+      "r": 88,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "NIELFFX",
+      "team": "AFG E-Sports",
+      "r": 88,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "GBZINN7",
+      "team": "AFG E-Sports",
+      "r": 88,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "SANT10",
+      "team": "AFG E-Sports",
+      "r": 88,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "JORGIN",
+      "team": "AFG E-Sports",
+      "r": 88,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "TREVOR9",
+      "team": "CPT VOX",
+      "r": 84,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "igl": true
+    },
+    {
+      "n": "BAD9",
+      "team": "CPT VOX",
+      "r": 84,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "ÂNGELO7",
+      "team": "CPT VOX",
+      "r": 77,
+      "fl": "brazil",
+      "role": "BOMBER"
+    },
+    {
+      "n": "GBTREM22",
+      "team": "CPT VOX",
+      "r": 77,
+      "fl": "brazil",
+      "role": "SNIPER",
+      "igl": true
+    },
+    {
+      "n": "SEVEN7ZK",
+      "team": "CPT VOX",
+      "r": 90,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "MGX88",
+      "team": "Antisocial Team",
+      "r": 89,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "FNX04",
+      "team": "Antisocial Team",
+      "r": 89,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "XGUTO7",
+      "team": "Antisocial Team",
+      "r": 89,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "POLLUX7",
+      "team": "Antisocial Team",
+      "r": 89,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "NEPO IGN",
+      "team": "Antisocial Team",
+      "r": 89,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "BOLA8",
+      "team": "Chest Kills",
+      "r": 80,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "ALINE2K",
+      "team": "Chest Kills",
+      "r": 80,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "KILLER",
+      "team": "Chest Kills",
+      "r": 80,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "MG7",
+      "team": "Chest Kills",
+      "r": 80,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "KAIOSETE",
+      "team": "Chest Kills",
+      "r": 80,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "OUSADIN",
+      "team": "DR3 PIT",
+      "r": 89,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "ADDY7",
+      "team": "DR3 PIT",
+      "r": 89,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "WILL",
+      "team": "DR3 PIT",
+      "r": 89,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "EASY",
+      "team": "DR3 PIT",
+      "r": 89,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "NESQUIK",
+      "team": "DR3 PIT",
+      "r": 89,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "BOLACHA1",
+      "team": "DR3 PIT",
+      "r": 89,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "MK7",
+      "team": "FURY United",
+      "r": 82,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "GHOST7",
+      "team": "FURY United",
+      "r": 82,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "ISOPOR21",
+      "team": "FURY United",
+      "r": 82,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "KAZUMAWP",
+      "team": "FURY United",
+      "r": 82,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "GN9",
+      "team": "FURY United",
+      "r": 82,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "ACEMVP",
+      "team": "HAWK Gaming",
+      "r": 86,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "BIELGOD",
+      "team": "HAWK Gaming",
+      "r": 86,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "BROTA.10",
+      "team": "HAWK Gaming",
+      "r": 86,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "ZETSU9",
+      "team": "HAWK Gaming",
+      "r": 86,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "DVZIN7Z",
+      "team": "HAWK Gaming",
+      "r": 86,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "NODA",
+      "team": "MAZE",
+      "r": 83,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "DENE10",
+      "team": "MAZE",
+      "r": 80,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "photo": "/laff/photos/MAZE-DENE10!.png"
+    },
+    {
+      "n": "FAELZX7",
+      "team": "MAZE",
+      "r": 83,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "DELTA",
+      "team": "MAZE",
+      "r": 83,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "RTX9",
+      "team": "MAZE",
+      "r": 83,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "REDXZ7",
+      "team": "SX GG",
+      "r": 90,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "YATO7",
+      "team": "SX GG",
+      "r": 90,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "ISACKSR",
+      "team": "SX GG",
+      "r": 90,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "MEXICO",
+      "team": "SX GG",
+      "r": 90,
+      "fl": "mexico",
+      "role": "RUSHER"
+    },
+    {
+      "n": "FURIAZZ7",
+      "team": "SX GG",
+      "r": 90,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "LOSE",
+      "team": "Six Eight",
+      "r": 87,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "HOG.XL",
+      "team": "Six Eight",
+      "r": 75,
+      "fl": "brazil",
+      "role": "SNIPER",
+      "igl": true,
+      "photo": "/laff/photos/SIX%20EIGHT-HOG.XL.png"
+    },
+    {
+      "n": "ROVEX",
+      "team": "Six Eight",
+      "r": 87,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "PROZIN",
+      "team": "Six Eight",
+      "r": 87,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "SANTS",
+      "team": "Six Eight",
+      "r": 87,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "BALLA7",
+      "team": "KOD Royals",
+      "r": 83,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "MIRIM7",
+      "team": "KOD Royals",
+      "r": 83,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "BRUNO7W",
+      "team": "KOD Royals",
+      "r": 83,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "DORITO",
+      "team": "KOD Royals",
+      "r": 83,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "THREE6",
+      "team": "KOD Royals",
+      "r": 83,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "KGX7",
+      "team": "Night Kings",
+      "r": 85,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "KAENY",
+      "team": "Night Kings",
+      "r": 85,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "IROON",
+      "team": "Night Kings",
+      "r": 85,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "GUEGO",
+      "team": "Night Kings",
+      "r": 85,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "SPAIL",
+      "team": "Night Kings",
+      "r": 85,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "MODEST",
+      "team": "Night Kings",
+      "r": 85,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "NINO",
+      "team": "Tropa MEC",
+      "r": 78,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "KRATOS",
+      "team": "Tropa MEC",
+      "r": 78,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "DMZKING",
+      "team": "Tropa MEC",
+      "r": 78,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "TERRA",
+      "team": "Tropa MEC",
+      "r": 78,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "JRQ",
+      "team": "Tropa MEC",
+      "r": 78,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "PEDRINW",
+      "team": "Sinergia Gaming",
+      "r": 84,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "LOBATO",
+      "team": "Sinergia Gaming",
+      "r": 84,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "TAVIN",
+      "team": "Sinergia Gaming",
+      "r": 84,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "GN7",
+      "team": "Sinergia Gaming",
+      "r": 84,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "DIKING",
+      "team": "Sinergia Gaming",
+      "r": 84,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "BIELFFZ",
+      "team": "Sinergia Gaming",
+      "r": 84,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "DINI",
+      "team": "FLQ Esports",
+      "r": 79,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "VTN",
+      "team": "FLQ Esports",
+      "r": 79,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "JHOW",
+      "team": "FLQ Esports",
+      "r": 79,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "WPALAN",
+      "team": "FLQ Esports",
+      "r": 79,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "RENNAN7",
+      "team": "FLQ Esports",
+      "r": 79,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "RZN7",
+      "team": "RS TET",
+      "r": 81,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "SEVENKING",
+      "team": "RS TET",
+      "r": 81,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "DX7",
+      "team": "RS TET",
+      "r": 81,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "DALPIH",
+      "team": "RS TET",
+      "r": 81,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "BIEL7",
+      "team": "RS TET",
+      "r": 81,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "KN",
+      "team": "RS TET",
+      "r": 81,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "VNX",
+      "team": "Futury Seven",
+      "r": 76,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "VTR7ZZ",
+      "team": "Futury Seven",
+      "r": 76,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "2LTREM67",
+      "team": "Futury Seven",
+      "r": 76,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "NICE99",
+      "team": "Futury Seven",
+      "r": 76,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "JUAN",
+      "team": "GOW Advanced7",
+      "r": 77,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "BRN",
+      "team": "GOW Advanced7",
+      "r": 77,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "CADUM",
+      "team": "GOW Advanced7",
+      "r": 77,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "DIGEST",
+      "team": "GOW Advanced7",
+      "r": 77,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "KILLER",
+      "team": "GOW Advanced7",
+      "r": 77,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "VNDEUS",
+      "team": "GOW Advanced7",
+      "r": 77,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "MARKIN",
+      "team": "God E-Sports",
+      "r": 77,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "KAUAN",
+      "team": "God E-Sports",
+      "r": 77,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "BIEL7",
+      "team": "God E-Sports",
+      "r": 77,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "HDZINN",
+      "team": "God E-Sports",
+      "r": 77,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "BRAZ",
+      "team": "God E-Sports",
+      "r": 77,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "LUKING",
+      "team": "God E-Sports",
+      "r": 77,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "JV7AWP",
+      "team": "XLD Gaming",
+      "r": 79,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "TATU13",
+      "team": "XLD Gaming",
+      "r": 79,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "ROCHAX",
+      "team": "XLD Gaming",
+      "r": 79,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "GHOSTBB",
+      "team": "XLD Gaming",
+      "r": 79,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "RICO",
+      "team": "Predestinados",
+      "r": 76,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "DARK7",
+      "team": "Predestinados",
+      "r": 76,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "XAVIER",
+      "team": "Predestinados",
+      "r": 76,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "LIGHT",
+      "team": "Predestinados",
+      "r": 76,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "MANU",
+      "team": "Predestinados",
+      "r": 76,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "SEUPAI",
+      "team": "Vikings E-Sports",
+      "r": 87,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "SEUTIO",
+      "team": "Vikings E-Sports",
+      "r": 87,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "PH7",
+      "team": "Vikings E-Sports",
+      "r": 87,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "BRAYAN",
+      "team": "Vikings E-Sports",
+      "r": 87,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "STROX",
+      "team": "Vikings E-Sports",
+      "r": 87,
+      "fl": "brazil",
+      "role": "RUSHER"
+    }
+  ],
+  "coaches": [],
+  "analysts": [
+    {
+      "n": "ANGELO",
+      "team": "KaBuM! FDS",
+      "r": 81,
+      "fl": "brazil"
+    },
+    {
+      "n": "CAPGUI",
+      "team": "A Nova Ordem",
+      "r": 85,
+      "fl": "brazil"
+    },
+    {
+      "n": "NINJA",
+      "team": "Antisocial Team",
+      "r": 89,
+      "fl": "brazil"
+    },
+    {
+      "n": "GABRIEL",
+      "team": "Chest Kills",
+      "r": 80,
+      "fl": "brazil"
+    },
+    {
+      "n": "JN10",
+      "team": "DR3 PIT",
+      "r": 89,
+      "fl": "brazil"
+    },
+    {
+      "n": "VT",
+      "team": "HAWK Gaming",
+      "r": 86,
+      "fl": "brazil"
+    },
+    {
+      "n": "GREGUI",
+      "team": "MAZE",
+      "r": 80,
+      "fl": "brazil"
+    },
+    {
+      "n": "SANTOS",
+      "team": "SX GG",
+      "r": 90,
+      "fl": "brazil"
+    },
+    {
+      "n": "PEDRO",
+      "team": "Six Eight",
+      "r": 87,
+      "fl": "brazil"
+    },
+    {
+      "n": "MESSI",
+      "team": "Night Kings",
+      "r": 85,
+      "fl": "brazil"
+    },
+    {
+      "n": "ALEMÃO",
+      "team": "Sinergia Gaming",
+      "r": 84,
+      "fl": "brazil"
+    },
+    {
+      "n": "GUINHO",
+      "team": "FLQ Esports",
+      "r": 79,
+      "fl": "brazil"
+    },
+    {
+      "n": "DRAKEN",
+      "team": "RS TET",
+      "r": 81,
+      "fl": "brazil"
+    },
+    {
+      "n": "GUI",
+      "team": "GOW Advanced7",
+      "r": 77,
+      "fl": "brazil"
+    },
+    {
+      "n": "JASMINE",
+      "team": "God E-Sports",
+      "r": 77,
+      "fl": "brazil"
+    },
+    {
+      "n": "STRATEGIST",
+      "team": "XLD Gaming",
+      "r": 79,
+      "fl": "brazil"
+    },
+    {
+      "n": "URSO",
+      "team": "Predestinados",
+      "r": 76,
+      "fl": "brazil"
+    },
+    {
+      "n": "JOTAPE",
+      "team": "Vikings E-Sports",
+      "r": 87,
+      "fl": "brazil"
+    }
+  ]
+}

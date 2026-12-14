@@ -1,0 +1,394 @@
+{
+  "teams": [
+    {
+      "n": "P Esports",
+      "s": "PE",
+      "logo": "/img/themes/ffcm-sea1/teams/pesports.webp"
+    },
+    {
+      "n": "Heavy",
+      "s": "HV",
+      "logo": "/img/themes/ffcm-sea1/teams/heavy.webp"
+    },
+    {
+      "n": "WAG",
+      "s": "WAG",
+      "logo": "/img/themes/ffcm-sea1/teams/wag.webp"
+    },
+    {
+      "n": "All Gamers Global",
+      "s": "AGAL",
+      "logo": "/img/themes/ffcm-sea1/teams/agal.webp"
+    },
+    {
+      "n": "Team Falcons",
+      "s": "FLCN",
+      "logo": "/img/themes/ffcm-sea1/teams/teamfalcons.webp"
+    },
+    {
+      "n": "Buriram United Esports",
+      "s": "BRU",
+      "logo": "/img/themes/ffcm-sea1/teams/buriramunitedesports.webp"
+    },
+    {
+      "n": "EVOS Divine",
+      "s": "EVOS",
+      "logo": "/img/themes/ffcm-sea1/teams/evosdivine.webp"
+    },
+    {
+      "n": "RRQ Kazu",
+      "s": "RRQ",
+      "logo": "/img/themes/ffcm-sea1/teams/rrq.webp"
+    }
+  ],
+  "players": [
+    {
+      "n": "NOLAN",
+      "team": "P Esports",
+      "r": 80,
+      "fl": "vietnam",
+      "role": "RUSHER"
+    },
+    {
+      "n": "CTUAN",
+      "team": "P Esports",
+      "r": 95,
+      "fl": "vietnam",
+      "role": "SNIPER",
+      "photo": "/globals/players/CTUAN.webp"
+    },
+    {
+      "n": "HOANGSHI",
+      "team": "P Esports",
+      "r": 90,
+      "fl": "vietnam",
+      "role": "RUSHER"
+    },
+    {
+      "n": "ZEREF",
+      "team": "P Esports",
+      "r": 90,
+      "fl": "vietnam",
+      "role": "RUSHER"
+    },
+    {
+      "n": "LBT",
+      "team": "P Esports",
+      "r": 97,
+      "fl": "vietnam",
+      "role": "RUSHER",
+      "photo": "/globals/players/LBT.webp"
+    },
+    {
+      "n": "MUFASA",
+      "team": "Heavy",
+      "r": 80,
+      "fl": "vietnam",
+      "role": "RUSHER",
+      "photo": "/img/themes/sea1/portraits/mufasa.webp"
+    },
+    {
+      "n": "ALAN",
+      "team": "Heavy",
+      "r": 80,
+      "fl": "vietnam",
+      "role": "RUSHER",
+      "photo": "/globals/players/ALAN.webp"
+    },
+    {
+      "n": "SHIRYU",
+      "team": "Heavy",
+      "r": 87,
+      "fl": "vietnam",
+      "role": "RUSHER"
+    },
+    {
+      "n": "DONTCRY",
+      "team": "Heavy",
+      "r": 80,
+      "fl": "vietnam",
+      "role": "RUSHER",
+      "photo": "/img/themes/sea1/portraits/dontcry.webp"
+    },
+    {
+      "n": "BHUY",
+      "team": "Heavy",
+      "r": 80,
+      "fl": "vietnam",
+      "role": "RUSHER"
+    },
+    {
+      "n": "TQUY",
+      "team": "WAG",
+      "r": 88,
+      "fl": "vietnam",
+      "role": "RUSHER"
+    },
+    {
+      "n": "NHAN7",
+      "team": "WAG",
+      "r": 88,
+      "fl": "vietnam",
+      "role": "RUSHER"
+    },
+    {
+      "n": "HOANGM",
+      "team": "WAG",
+      "r": 88,
+      "fl": "vietnam",
+      "role": "RUSHER"
+    },
+    {
+      "n": "XBOR",
+      "team": "WAG",
+      "r": 88,
+      "fl": "vietnam",
+      "role": "RUSHER"
+    },
+    {
+      "n": "PLS1",
+      "team": "WAG",
+      "r": 88,
+      "fl": "vietnam",
+      "role": "RUSHER"
+    },
+    {
+      "n": "DEW",
+      "team": "All Gamers Global",
+      "r": 96,
+      "fl": "thailand",
+      "role": "SNIPER",
+      "igl": true,
+      "photo": "/img/themes/ewc/portraits/agal/dew.webp"
+    },
+    {
+      "n": "NAMELESS",
+      "team": "All Gamers Global",
+      "r": 91,
+      "fl": "thailand",
+      "role": "RUSHER",
+      "photo": "/img/themes/ewc/portraits/agal/nameless.webp"
+    },
+    {
+      "n": "BAROS",
+      "team": "All Gamers Global",
+      "r": 89,
+      "fl": "thailand",
+      "role": "BOMBER",
+      "photo": "/img/themes/ewc/portraits/agal/baros.webp"
+    },
+    {
+      "n": "TEAMSR",
+      "team": "All Gamers Global",
+      "r": 84,
+      "fl": "thailand",
+      "role": "RUSHER",
+      "photo": "/img/themes/ewc/portraits/agal/teamsr.webp"
+    },
+    {
+      "n": "SAIFA",
+      "team": "All Gamers Global",
+      "r": 96,
+      "fl": "thailand",
+      "role": "RUSHER",
+      "photo": "/img/themes/ewc/portraits/agal/saifa.webp"
+    },
+    {
+      "n": "SAINOI",
+      "team": "Team Falcons",
+      "r": 90,
+      "fl": "thailand",
+      "role": "RUSHER"
+    },
+    {
+      "n": "ONFIRE",
+      "team": "Team Falcons",
+      "r": 87,
+      "fl": "thailand",
+      "role": "RUSHER",
+      "photo": "/img/themes/ewc/portraits/falc/onfire.webp"
+    },
+    {
+      "n": "LIMIT",
+      "team": "Team Falcons",
+      "r": 90,
+      "fl": "thailand",
+      "role": "SNIPER",
+      "igl": true,
+      "photo": "/img/themes/ewc/portraits/falc/limit.webp"
+    },
+    {
+      "n": "KERORO",
+      "team": "Team Falcons",
+      "r": 86,
+      "fl": "thailand",
+      "role": "SNIPER",
+      "photo": "/img/themes/ewc/portraits/falc/keroro.webp"
+    },
+    {
+      "n": "PEENA",
+      "team": "Team Falcons",
+      "r": 90,
+      "fl": "thailand",
+      "role": "BOMBER",
+      "photo": "/img/themes/ewc/portraits/falc/peena.webp"
+    },
+    {
+      "n": "WASSANA",
+      "team": "Buriram United Esports",
+      "r": 90,
+      "fl": "thailand",
+      "role": "RUSHER",
+      "photo": "/img/themes/ewc/portraits/bru/wassana.webp"
+    },
+    {
+      "n": "MOSHI",
+      "team": "Buriram United Esports",
+      "r": 94,
+      "fl": "thailand",
+      "role": "SNIPER",
+      "photo": "/img/themes/ewc/portraits/bru/moshi.webp"
+    },
+    {
+      "n": "JOENA",
+      "team": "Buriram United Esports",
+      "r": 93,
+      "fl": "thailand",
+      "role": "BOMBER",
+      "igl": true,
+      "photo": "/img/themes/ewc/portraits/bru/joena.webp"
+    },
+    {
+      "n": "GETHIGH",
+      "team": "Buriram United Esports",
+      "r": 86,
+      "fl": "thailand",
+      "role": "RUSHER",
+      "photo": "/img/themes/ewc/portraits/bru/gethigh.webp"
+    },
+    {
+      "n": "ZEENON",
+      "team": "Buriram United Esports",
+      "r": 89,
+      "fl": "thailand",
+      "role": "RUSHER"
+    },
+    {
+      "n": "RASYAH",
+      "team": "EVOS Divine",
+      "r": 92,
+      "fl": "indonesia",
+      "role": "SNIPER",
+      "photo": "/img/themes/ewc/portraits/evos/rasyah.webp"
+    },
+    {
+      "n": "KOCEEL",
+      "team": "EVOS Divine",
+      "r": 80,
+      "fl": "indonesia",
+      "role": "BOMBER",
+      "photo": "/img/themes/ewc/portraits/evos/koceel.webp"
+    },
+    {
+      "n": "REYYY",
+      "team": "EVOS Divine",
+      "r": 85,
+      "fl": "indonesia",
+      "role": "RUSHER",
+      "photo": "/img/themes/ewc/portraits/evos/reyyy.webp"
+    },
+    {
+      "n": "AIMGOD",
+      "team": "EVOS Divine",
+      "r": 83,
+      "fl": "indonesia",
+      "role": "RUSHER",
+      "igl": true,
+      "photo": "/img/themes/ewc/portraits/evos/aimgod.webp"
+    },
+    {
+      "n": "ABAAAX",
+      "team": "EVOS Divine",
+      "r": 82,
+      "fl": "indonesia",
+      "role": "RUSHER",
+      "photo": "/img/themes/ewc/portraits/evos/abaaax.webp"
+    },
+    {
+      "n": "DUTZZ",
+      "team": "RRQ Kazu",
+      "r": 87,
+      "fl": "indonesia",
+      "role": "BOMBER",
+      "igl": true,
+      "photo": "/img/themes/ewc/portraits/rrq/dutzz.webp"
+    },
+    {
+      "n": "RANZ",
+      "team": "RRQ Kazu",
+      "r": 82,
+      "fl": "indonesia",
+      "role": "RUSHER",
+      "photo": "/img/themes/ewc/portraits/rrq/ranz.webp"
+    },
+    {
+      "n": "ABAY",
+      "team": "RRQ Kazu",
+      "r": 89,
+      "fl": "indonesia",
+      "role": "RUSHER",
+      "photo": "/img/themes/ewc/portraits/rrq/abay.webp"
+    },
+    {
+      "n": "18DEER",
+      "team": "RRQ Kazu",
+      "r": 77,
+      "fl": "indonesia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "MAAL",
+      "team": "RRQ Kazu",
+      "r": 87,
+      "fl": "indonesia",
+      "role": "SNIPER",
+      "photo": "/img/themes/ewc/portraits/rrq/maal.webp"
+    }
+  ],
+  "coaches": [
+    {
+      "n": "CONAN",
+      "team": "Team Falcons",
+      "r": 86,
+      "fl": "thailand"
+    },
+    {
+      "n": "D_LONG",
+      "team": "Buriram United Esports",
+      "r": 89,
+      "fl": "thailand",
+      "photo": "/img/themes/ewc/portraits/bru/dlong.webp"
+    },
+    {
+      "n": "LEEM",
+      "team": "EVOS Divine",
+      "r": 76,
+      "fl": "indonesia",
+      "photo": "/img/themes/ewc/portraits/evos/leem.webp"
+    },
+    {
+      "n": "ADI",
+      "team": "RRQ Kazu",
+      "r": 77,
+      "fl": "indonesia"
+    }
+  ],
+  "analysts": [
+    {
+      "n": "LORENZ",
+      "team": "RRQ Kazu",
+      "r": 88,
+      "fl": "indonesia"
+    }
+  ]
+}

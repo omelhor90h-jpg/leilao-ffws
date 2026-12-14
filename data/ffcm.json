@@ -17,7 +17,7 @@
     },
     {
       "n": "TEAM SOLID",
-      "s": "SOLID",
+      "s": "TS",
       "logo": "/img/themes/ffcm/logos/solid.png",
       "logoLight": "/img/themes/ffcm/logos/solid-light.png"
     },
@@ -426,6 +426,12 @@
       "r": 74,
       "fl": "brazil",
       "photo": "/img/themes/ffcm/portraits/analistas/CORREIA.png"
+    },
+    {
+      "n": "LUBILU",
+      "team": "ALPHA7",
+      "r": 93,
+      "fl": "brazil"
     },
     {
       "n": "PEDRO",

@@ -1,0 +1,782 @@
+{
+  "teams": [
+    {
+      "n": "Gyan Gaming",
+      "s": "GG",
+      "logo": "/img/themes/ffmic1/teams/gyangaming.webp"
+    },
+    {
+      "n": "Total Gaming Esports",
+      "s": "TG",
+      "logo": "/img/themes/ffmic1/teams/totalgaming.webp"
+    },
+    {
+      "n": "GodLike Esports",
+      "s": "GE",
+      "logo": "/img/themes/ffmic1/teams/godlikeesports.webp"
+    },
+    {
+      "n": "Orangutan x TSG",
+      "s": "OXT",
+      "logo": "/img/themes/ffmic1/teams/orangutanxtsg.webp",
+      "logoLight": "/img/themes/ffmic1/teams/orangutanxtsg-alt.webp"
+    },
+    {
+      "n": "Gods Reign Pros",
+      "s": "GRP",
+      "logo": "/img/themes/ffmic1/teams/godsreignpros.webp"
+    },
+    {
+      "n": "K9 Esports",
+      "s": "KE",
+      "logo": "/img/themes/ffmic1/teams/k9esports.webp"
+    },
+    {
+      "n": "Fireeyes Gaming",
+      "s": "FG",
+      "logo": "/img/themes/ffmic1/teams/fireeyesgaming.webp"
+    },
+    {
+      "n": "RNX Esports",
+      "s": "RE",
+      "logo": "/img/themes/ffmic1/teams/rnxesports.webp"
+    },
+    {
+      "n": "Emz Esports",
+      "s": "EE",
+      "logo": "/img/themes/ffmic1/teams/emzesports.webp"
+    },
+    {
+      "n": "Team Hind",
+      "s": "TH",
+      "logo": "/img/themes/ffmic1/teams/teamhind.webp"
+    },
+    {
+      "n": "GG Instinct",
+      "s": "GI",
+      "logo": "/img/themes/ffmic1/teams/gginstinct.webp"
+    },
+    {
+      "n": "Reckoning Esports",
+      "s": "RE",
+      "logo": "/img/themes/ffmic1/teams/reckoningesports.webp"
+    },
+    {
+      "n": "Aerobotz Esports",
+      "s": "AE",
+      "logo": "/img/themes/ffmic1/teams/aerobotzesports.webp"
+    },
+    {
+      "n": "Revenant XSpark",
+      "s": "RNTX",
+      "logo": "/img/themes/ffmic1/teams/revenantxspark.webp"
+    },
+    {
+      "n": "Team Tamilas",
+      "s": "TT",
+      "logo": "/img/themes/ffmic1/teams/teamtamilas.webp",
+      "logoLight": "/img/themes/ffmic1/teams/teamtamilas-alt.webp"
+    },
+    {
+      "n": "WindGod x THW Esports",
+      "s": "WXTE",
+      "logo": "/img/themes/ffmic1/teams/windgodxthwesports.webp"
+    },
+    {
+      "n": "Meta Ninza",
+      "s": "MN",
+      "logo": "/img/themes/ffmic1/teams/metaninza.webp"
+    },
+    {
+      "n": "4 ENDS",
+      "s": "4E",
+      "logo": "/img/themes/ffmic1/teams/4ends.webp",
+      "logoLight": "/img/themes/ffmic1/teams/4ends-alt.webp"
+    }
+  ],
+  "players": [
+    {
+      "n": "INSANE",
+      "team": "Gyan Gaming",
+      "r": 83,
+      "fl": "india",
+      "role": "RUSHER"
+    },
+    {
+      "n": "ARUP",
+      "team": "Gyan Gaming",
+      "r": 83,
+      "fl": "india",
+      "role": "BOMBER"
+    },
+    {
+      "n": "SUBHO",
+      "team": "Gyan Gaming",
+      "r": 83,
+      "fl": "india",
+      "role": "RUSHER"
+    },
+    {
+      "n": "SHIBA",
+      "team": "Gyan Gaming",
+      "r": 83,
+      "fl": "india",
+      "role": "RUSHER"
+    },
+    {
+      "n": "NINJA",
+      "team": "Gyan Gaming",
+      "r": 83,
+      "fl": "india",
+      "role": "SNIPER"
+    },
+    {
+      "n": "MAFIA",
+      "team": "Total Gaming Esports",
+      "r": 98,
+      "fl": "india",
+      "role": "SNIPER",
+      "photo": "/img/themes/ewc/portraits/tge/mafia.webp"
+    },
+    {
+      "n": "DELETE",
+      "team": "Total Gaming Esports",
+      "r": 89,
+      "fl": "india",
+      "role": "RUSHER"
+    },
+    {
+      "n": "AZTEC",
+      "team": "Total Gaming Esports",
+      "r": 88,
+      "fl": "india",
+      "role": "BOMBER",
+      "igl": true,
+      "photo": "/img/themes/ewc/portraits/tge/aztec.webp"
+    },
+    {
+      "n": "SHANKY",
+      "team": "Total Gaming Esports",
+      "r": 90,
+      "fl": "india",
+      "role": "RUSHER",
+      "photo": "/img/themes/ewc/portraits/tge/shanky.webp"
+    },
+    {
+      "n": "FOZYAJAY",
+      "team": "Total Gaming Esports",
+      "r": 83,
+      "fl": "india",
+      "role": "RUSHER",
+      "photo": "/img/themes/ewc/portraits/tge/fozyajay.webp"
+    },
+    {
+      "n": "YOGI",
+      "team": "GodLike Esports",
+      "r": 80,
+      "fl": "india",
+      "role": "SNIPER"
+    },
+    {
+      "n": "NANCY",
+      "team": "GodLike Esports",
+      "r": 87,
+      "fl": "india",
+      "role": "RUSHER"
+    },
+    {
+      "n": "ECOECO",
+      "team": "GodLike Esports",
+      "r": 89,
+      "fl": "india",
+      "role": "SUPPORT"
+    },
+    {
+      "n": "NOBITA",
+      "team": "GodLike Esports",
+      "r": 89,
+      "fl": "india",
+      "role": "RUSHER"
+    },
+    {
+      "n": "MARCO",
+      "team": "GodLike Esports",
+      "r": 92,
+      "fl": "india",
+      "role": "RUSHER"
+    },
+    {
+      "n": "LEGEND",
+      "team": "Orangutan x TSG",
+      "r": 85,
+      "fl": "india",
+      "role": "BOMBER"
+    },
+    {
+      "n": "KRISH",
+      "team": "Orangutan x TSG",
+      "r": 85,
+      "fl": "india",
+      "role": "RUSHER"
+    },
+    {
+      "n": "AAYUSH",
+      "team": "Orangutan x TSG",
+      "r": 85,
+      "fl": "india",
+      "role": "SUPPORT"
+    },
+    {
+      "n": "ARJUNN",
+      "team": "Orangutan x TSG",
+      "r": 85,
+      "fl": "india",
+      "role": "SNIPER"
+    },
+    {
+      "n": "PANDAT",
+      "team": "Orangutan x TSG",
+      "r": 85,
+      "fl": "india",
+      "role": "RUSHER"
+    },
+    {
+      "n": "STRUGGLE",
+      "team": "Gods Reign Pros",
+      "r": 84,
+      "fl": "india",
+      "role": "BOMBER"
+    },
+    {
+      "n": "ANUBHAV",
+      "team": "Gods Reign Pros",
+      "r": 84,
+      "fl": "india",
+      "role": "RUSHER"
+    },
+    {
+      "n": "CROPSE",
+      "team": "Gods Reign Pros",
+      "r": 84,
+      "fl": "india",
+      "role": "RUSHER"
+    },
+    {
+      "n": "MANNU",
+      "team": "Gods Reign Pros",
+      "r": 84,
+      "fl": "india",
+      "role": "SNIPER"
+    },
+    {
+      "n": "BADAL",
+      "team": "Gods Reign Pros",
+      "r": 84,
+      "fl": "india",
+      "role": "SUPPORT"
+    },
+    {
+      "n": "HUNNY",
+      "team": "K9 Esports",
+      "r": 79,
+      "fl": "india",
+      "role": "RUSHER"
+    },
+    {
+      "n": "ZORO",
+      "team": "K9 Esports",
+      "r": 79,
+      "fl": "india",
+      "role": "RUSHER"
+    },
+    {
+      "n": "DAAFIQ",
+      "team": "K9 Esports",
+      "r": 79,
+      "fl": "india",
+      "role": "RUSHER"
+    },
+    {
+      "n": "ZIYAN",
+      "team": "K9 Esports",
+      "r": 79,
+      "fl": "india",
+      "role": "SNIPER"
+    },
+    {
+      "n": "AIMGOD",
+      "team": "K9 Esports",
+      "r": 79,
+      "fl": "india",
+      "role": "BOMBER"
+    },
+    {
+      "n": "PRINXZ",
+      "team": "Fireeyes Gaming",
+      "r": 90,
+      "fl": "india",
+      "role": "RUSHER"
+    },
+    {
+      "n": "TROLL",
+      "team": "Fireeyes Gaming",
+      "r": 90,
+      "fl": "india",
+      "role": "SNIPER"
+    },
+    {
+      "n": "JACK07",
+      "team": "Fireeyes Gaming",
+      "r": 90,
+      "fl": "india",
+      "role": "RUSHER"
+    },
+    {
+      "n": "BUNNY",
+      "team": "Fireeyes Gaming",
+      "r": 90,
+      "fl": "india",
+      "role": "RUSHER"
+    },
+    {
+      "n": "STIVEN",
+      "team": "Fireeyes Gaming",
+      "r": 90,
+      "fl": "india",
+      "role": "RUSHER"
+    },
+    {
+      "n": "ARMAN",
+      "team": "RNX Esports",
+      "r": 88,
+      "fl": "india",
+      "role": "BOMBER"
+    },
+    {
+      "n": "HASAN",
+      "team": "RNX Esports",
+      "r": 88,
+      "fl": "india",
+      "role": "RUSHER"
+    },
+    {
+      "n": "SHOKOTRIX",
+      "team": "RNX Esports",
+      "r": 88,
+      "fl": "india",
+      "role": "SNIPER"
+    },
+    {
+      "n": "ADEEB",
+      "team": "RNX Esports",
+      "r": 88,
+      "fl": "india",
+      "role": "RUSHER"
+    },
+    {
+      "n": "RONINEGI",
+      "team": "RNX Esports",
+      "r": 88,
+      "fl": "india",
+      "role": "RUSHER"
+    },
+    {
+      "n": "MRANI",
+      "team": "Emz Esports",
+      "r": 82,
+      "fl": "india",
+      "role": "BOMBER"
+    },
+    {
+      "n": "RUPESH",
+      "team": "Emz Esports",
+      "r": 82,
+      "fl": "india",
+      "role": "RUSHER"
+    },
+    {
+      "n": "ADITYA",
+      "team": "Emz Esports",
+      "r": 82,
+      "fl": "india",
+      "role": "RUSHER"
+    },
+    {
+      "n": "MAC",
+      "team": "Emz Esports",
+      "r": 82,
+      "fl": "india",
+      "role": "SNIPER"
+    },
+    {
+      "n": "SID18",
+      "team": "Emz Esports",
+      "r": 82,
+      "fl": "india",
+      "role": "RUSHER"
+    },
+    {
+      "n": "KD",
+      "team": "Team Hind",
+      "r": 90,
+      "fl": "india",
+      "role": "SNIPER"
+    },
+    {
+      "n": "SAHIL",
+      "team": "Team Hind",
+      "r": 90,
+      "fl": "india",
+      "role": "BOMBER"
+    },
+    {
+      "n": "WOLVIN",
+      "team": "Team Hind",
+      "r": 90,
+      "fl": "india",
+      "role": "RUSHER"
+    },
+    {
+      "n": "SHOTO",
+      "team": "Team Hind",
+      "r": 90,
+      "fl": "india",
+      "role": "RUSHER"
+    },
+    {
+      "n": "LOUIS",
+      "team": "Team Hind",
+      "r": 90,
+      "fl": "india",
+      "role": "RUSHER"
+    },
+    {
+      "n": "POWER",
+      "team": "GG Instinct",
+      "r": 85,
+      "fl": "india",
+      "role": "RUSHER"
+    },
+    {
+      "n": "TIGER",
+      "team": "GG Instinct",
+      "r": 85,
+      "fl": "india",
+      "role": "SNIPER"
+    },
+    {
+      "n": "SWARUP",
+      "team": "GG Instinct",
+      "r": 85,
+      "fl": "india",
+      "role": "RUSHER"
+    },
+    {
+      "n": "PATLUUU",
+      "team": "GG Instinct",
+      "r": 85,
+      "fl": "india",
+      "role": "BOMBER"
+    },
+    {
+      "n": "RABARI",
+      "team": "GG Instinct",
+      "r": 85,
+      "fl": "india",
+      "role": "RUSHER"
+    },
+    {
+      "n": "WILDFOX9",
+      "team": "Reckoning Esports",
+      "r": 87,
+      "fl": "india",
+      "role": "RUSHER"
+    },
+    {
+      "n": "SABOS",
+      "team": "Reckoning Esports",
+      "r": 87,
+      "fl": "india",
+      "role": "RUSHER"
+    },
+    {
+      "n": "ASH",
+      "team": "Reckoning Esports",
+      "r": 87,
+      "fl": "india",
+      "role": "BOMBER"
+    },
+    {
+      "n": "HEMU",
+      "team": "Reckoning Esports",
+      "r": 87,
+      "fl": "india",
+      "role": "SNIPER"
+    },
+    {
+      "n": "LEVYY",
+      "team": "Reckoning Esports",
+      "r": 87,
+      "fl": "india",
+      "role": "RUSHER"
+    },
+    {
+      "n": "KUNAL",
+      "team": "Aerobotz Esports",
+      "r": 86,
+      "fl": "india",
+      "role": "BOMBER"
+    },
+    {
+      "n": "JOHAN",
+      "team": "Aerobotz Esports",
+      "r": 86,
+      "fl": "india",
+      "role": "RUSHER"
+    },
+    {
+      "n": "MADGOD",
+      "team": "Aerobotz Esports",
+      "r": 86,
+      "fl": "india",
+      "role": "RUSHER"
+    },
+    {
+      "n": "PRODIGY",
+      "team": "Aerobotz Esports",
+      "r": 86,
+      "fl": "india",
+      "role": "SUPPORT"
+    },
+    {
+      "n": "FLIXZ4",
+      "team": "Aerobotz Esports",
+      "r": 86,
+      "fl": "india",
+      "role": "RUSHER"
+    },
+    {
+      "n": "XDIVINE",
+      "team": "Revenant XSpark",
+      "r": 87,
+      "fl": "india",
+      "role": "BOMBER"
+    },
+    {
+      "n": "ARSH",
+      "team": "Revenant XSpark",
+      "r": 98,
+      "fl": "india",
+      "role": "RUSHER",
+      "photo": "/img/themes/ffmic/portraits/revenantxspark/arsh.webp"
+    },
+    {
+      "n": "VINCENT",
+      "team": "Revenant XSpark",
+      "r": 95,
+      "fl": "india",
+      "role": "SNIPER"
+    },
+    {
+      "n": "ROSHAN",
+      "team": "Revenant XSpark",
+      "r": 87,
+      "fl": "india",
+      "role": "RUSHER"
+    },
+    {
+      "n": "BLACK",
+      "team": "Revenant XSpark",
+      "r": 95,
+      "fl": "india",
+      "role": "RUSHER",
+      "igl": true
+    },
+    {
+      "n": "KHONSHU",
+      "team": "Team Tamilas",
+      "r": 83,
+      "fl": "india",
+      "role": "SNIPER"
+    },
+    {
+      "n": "SCRIPT18",
+      "team": "Team Tamilas",
+      "r": 83,
+      "fl": "india",
+      "role": "RUSHER"
+    },
+    {
+      "n": "RAIN21",
+      "team": "Team Tamilas",
+      "r": 83,
+      "fl": "india",
+      "role": "SUPPORT"
+    },
+    {
+      "n": "YOGESH23",
+      "team": "Team Tamilas",
+      "r": 83,
+      "fl": "india",
+      "role": "RUSHER"
+    },
+    {
+      "n": "KOWSIK24",
+      "team": "Team Tamilas",
+      "r": 83,
+      "fl": "india",
+      "role": "RUSHER"
+    },
+    {
+      "n": "KINGSTON",
+      "team": "WindGod x THW Esports",
+      "r": 81,
+      "fl": "india",
+      "role": "BOMBER"
+    },
+    {
+      "n": "JANGO",
+      "team": "WindGod x THW Esports",
+      "r": 81,
+      "fl": "india",
+      "role": "SNIPER"
+    },
+    {
+      "n": "GOKUL",
+      "team": "WindGod x THW Esports",
+      "r": 81,
+      "fl": "india",
+      "role": "RUSHER"
+    },
+    {
+      "n": "NYM",
+      "team": "WindGod x THW Esports",
+      "r": 81,
+      "fl": "india",
+      "role": "RUSHER"
+    },
+    {
+      "n": "BRAVE",
+      "team": "WindGod x THW Esports",
+      "r": 81,
+      "fl": "india",
+      "role": "RUSHER"
+    },
+    {
+      "n": "ZAP",
+      "team": "Meta Ninza",
+      "r": 81,
+      "fl": "india",
+      "role": "SNIPER"
+    },
+    {
+      "n": "ANSHU26",
+      "team": "Meta Ninza",
+      "r": 81,
+      "fl": "india",
+      "role": "RUSHER"
+    },
+    {
+      "n": "GINOTRA",
+      "team": "Meta Ninza",
+      "r": 81,
+      "fl": "india",
+      "role": "BOMBER"
+    },
+    {
+      "n": "JARVIS",
+      "team": "Meta Ninza",
+      "r": 81,
+      "fl": "india",
+      "role": "RUSHER"
+    },
+    {
+      "n": "RNS",
+      "team": "Meta Ninza",
+      "r": 81,
+      "fl": "india",
+      "role": "RUSHER"
+    },
+    {
+      "n": "AVIJIT20",
+      "team": "4 ENDS",
+      "r": 80,
+      "fl": "india",
+      "role": "RUSHER"
+    },
+    {
+      "n": "CYBER",
+      "team": "4 ENDS",
+      "r": 80,
+      "fl": "india",
+      "role": "RUSHER"
+    },
+    {
+      "n": "RAICHU02",
+      "team": "4 ENDS",
+      "r": 80,
+      "fl": "india",
+      "role": "RUSHER"
+    },
+    {
+      "n": "SURYA08",
+      "team": "4 ENDS",
+      "r": 80,
+      "fl": "india",
+      "role": "BOMBER"
+    },
+    {
+      "n": "ARIJEET07",
+      "team": "4 ENDS",
+      "r": 80,
+      "fl": "india",
+      "role": "SNIPER"
+    }
+  ],
+  "coaches": [
+    {
+      "n": "VASIYO",
+      "team": "Gyan Gaming",
+      "r": 83,
+      "fl": "india"
+    },
+    {
+      "n": "DUKER",
+      "team": "Gods Reign Pros",
+      "r": 84,
+      "fl": "india"
+    },
+    {
+      "n": "YG",
+      "team": "Reckoning Esports",
+      "r": 87,
+      "fl": "india"
+    },
+    {
+      "n": "VIPER",
+      "team": "Revenant XSpark",
+      "r": 87,
+      "fl": "india"
+    },
+    {
+      "n": "CHIRAYU",
+      "team": "4 ENDS",
+      "r": 80,
+      "fl": "india"
+    }
+  ],
+  "analysts": [
+    {
+      "n": "YASH",
+      "team": "K9 Esports",
+      "r": 79,
+      "fl": "india"
+    },
+    {
+      "n": "MADKING",
+      "team": "4 ENDS",
+      "r": 80,
+      "fl": "india"
+    }
+  ]
+}

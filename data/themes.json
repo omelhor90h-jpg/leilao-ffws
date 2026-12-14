@@ -1,44 +1,130 @@
 {
   "br": {
     "name": "FFWS-BR 26.2",
+    "background": "/img/events/br.webp",
     "champion": "FLUXO W7M"
   },
   "br1": {
     "name": "FFWS-BR 26.1",
+    "background": "/img/events/br1.webp",
     "champion": "LOUD SNICKERS",
-    "official": { "total": 16, "days": 20, "q": 6, "fin": "wb", "cls": "top12", "groupCount": 4, "finalMax": 16 }
+    "official": {
+      "total": 16,
+      "days": 20,
+      "q": 6,
+      "fin": "wb",
+      "cls": "top12",
+      "groupCount": 4,
+      "finalMax": 16
+    }
   },
   "copa": {
     "name": "COPA FF 2026",
     "champion": "Fluxo W7M",
-    "official": { "total": 24, "days": 6, "q": 6, "fin": "wb", "cls": "rep", "finalMax": 16 }
+    "official": {
+      "total": 24,
+      "days": 6,
+      "q": 6,
+      "fin": "wb",
+      "cls": "rep",
+      "finalMax": 16
+    }
   },
   "sea": {
     "name": "FFWS SEA Fall 2026",
     "champion": "Bigetron by Vitality",
     "iglRequired": false,
-    "official": { "total": 18, "days": 6, "q": 6, "fin": "cr", "cls": "asiaFall", "groupCount": 3, "pointRush": true }
+    "official": {
+      "total": 18,
+      "days": 6,
+      "q": 6,
+      "fin": "cr",
+      "cls": "asiaFall",
+      "groupCount": 3,
+      "pointRush": true
+    },
+    "edition": "Fall"
+  },
+  "sea1": {
+    "name": "FFWS SEA Spring 2026",
+    "background": "/img/events/sea1.webp",
+    "champion": "Secret WAG",
+    "iglRequired": false,
+    "official": {
+      "total": 18,
+      "days": 6,
+      "q": 6,
+      "fin": "cr",
+      "cls": "asiaFall",
+      "groupCount": 3,
+      "restOrder": [
+        2,
+        0,
+        1,
+        0,
+        1,
+        2
+      ],
+      "pointRush": true,
+      "rushPoints": 90
+    }
   },
   "ffmic": {
     "name": "FFMIC Fall 2026",
     "champion": "Team Apex Gaming",
     "iglRequired": false,
-    "official": { "total": 18, "days": 3, "q": 6, "fin": "cr", "cls": "asiaFall", "groupCount": 3, "pointRush": true }
+    "official": {
+      "total": 18,
+      "days": 3,
+      "q": 6,
+      "fin": "cr",
+      "cls": "asiaFall",
+      "groupCount": 3,
+      "pointRush": true
+    },
+    "edition": "Fall"
   },
   "ffmai": {
     "name": "FFMAI Fall 2026",
     "champion": "GOW",
-    "official": { "total": 18, "days": 3, "q": 6, "fin": "cr", "cls": "top12", "groupCount": 3 }
+    "official": {
+      "total": 18,
+      "days": 3,
+      "q": 6,
+      "fin": "cr",
+      "cls": "top12",
+      "groupCount": 3
+    },
+    "edition": "Fall"
   },
   "mena": {
     "name": "FFWS MENA Fall 2026",
     "champion": "xProjekt",
     "iglRequired": false,
     "staff": false,
-    "official": { "total": 18, "days": 9, "q": 6, "fin": "pc", "cls": "mena", "groupCount": 3, "reshuffleDays": 3, "pointRush": true, "finalRounds": 8, "headstart": [5, 3, 2, 2, 1] }
+    "official": {
+      "total": 18,
+      "days": 9,
+      "q": 6,
+      "fin": "pc",
+      "cls": "mena",
+      "groupCount": 3,
+      "reshuffleDays": 3,
+      "pointRush": true,
+      "finalRounds": 8,
+      "headstart": [
+        5,
+        3,
+        2,
+        2,
+        1
+      ]
+    },
+    "edition": "Fall"
   },
   "latam": {
     "name": "FFWS-LATAM",
+    "background": "/img/events/latam.webp",
     "champion": "LYON"
   },
   "globals": {
@@ -51,7 +137,7 @@
   },
   "yuta": {
     "name": "Copa Yuta Elite",
-    "locked": true
+    "locked": false
   },
   "nfa": {
     "name": "NFA Legends",
@@ -67,13 +153,319 @@
   },
   "ffcm": {
     "name": "FFCM-BR Split 2",
+    "background": "/img/events/ffcm.webp",
     "mode": "4v4",
     "locked": false
   },
   "ffcm1": {
     "name": "FFCM-BR Split 1",
+    "background": "/img/events/ffcm1.webp",
     "champion": "LOUD",
     "mode": "4v4",
     "locked": false
+  },
+  "nepal1": {
+    "name": "FFWS Nepal Spring 2026",
+    "series": "FFWS Nepal",
+    "edition": "Spring",
+    "region": "nepal",
+    "champion": "DRS Gaming",
+    "background": "/img/events/nepal1.webp",
+    "iglRequired": false,
+    "official": {
+      "total": 18,
+      "days": 3,
+      "q": 6,
+      "fin": "cr",
+      "cls": "asiaFall",
+      "groupCount": 3,
+      "pointRush": true,
+      "rushPoints": 80
+    }
+  },
+  "nepal": {
+    "name": "FFWS Nepal Fall 2026",
+    "series": "FFWS Nepal",
+    "edition": "Fall",
+    "region": "nepal",
+    "champion": "Horaa Esports",
+    "background": "/img/events/nepal.webp",
+    "iglRequired": false
+  },
+  "bangladesh1": {
+    "name": "FFWS Bangladesh Spring 2026",
+    "series": "FFWS Bangladesh",
+    "edition": "Spring",
+    "region": "bangladesh",
+    "champion": "Straw Hats Esports",
+    "background": "/img/events/bangladesh1.webp",
+    "iglRequired": false
+  },
+  "bangladesh": {
+    "name": "FFWS Bangladesh Fall 2026",
+    "series": "FFWS Bangladesh",
+    "edition": "Fall",
+    "region": "bangladesh",
+    "champion": "Team Infinity",
+    "background": "/img/events/bangladesh.webp",
+    "iglRequired": false
+  },
+  "latam1": {
+    "name": "FFWS LATAM Split 1",
+    "series": "FFWS LATAM",
+    "edition": "Split 1",
+    "region": "latam",
+    "champion": "LYON",
+    "iglRequired": false
+  },
+  "ffmic1": {
+    "name": "FFMIC Spring 2026",
+    "series": "FFMIC",
+    "edition": "Spring",
+    "region": "india",
+    "champion": "Team Hind",
+    "background": "/img/events/ffmic1.webp",
+    "iglRequired": false,
+    "official": {
+      "total": 18,
+      "days": 3,
+      "q": 6,
+      "fin": "cr",
+      "cls": "asiaFall",
+      "groupCount": 3,
+      "pointRush": true,
+      "rushPoints": 80
+    }
+  },
+  "ffmai1": {
+    "name": "FFMAI Spring 2026",
+    "series": "FFMAI",
+    "edition": "Spring",
+    "region": "asia",
+    "champion": "Dewa United Horus",
+    "iglRequired": false,
+    "official": {
+      "total": 18,
+      "days": 3,
+      "q": 6,
+      "fin": "cr",
+      "cls": "top12",
+      "groupCount": 3,
+      "rushPoints": 80
+    }
+  },
+  "ffmai-summer": {
+    "name": "FFMAI Summer 2026",
+    "series": "FFMAI",
+    "edition": "Summer",
+    "region": "asia",
+    "champion": "Bigetron by Vitality",
+    "background": "/img/events/ffmai-summer.webp",
+    "iglRequired": false,
+    "official": {
+      "total": 18,
+      "days": 3,
+      "q": 6,
+      "fin": "cr",
+      "cls": "top12",
+      "groupCount": 3,
+      "rushPoints": 90
+    }
+  },
+  "mena1": {
+    "name": "FFWS MENA Spring 2026",
+    "series": "FFWS MENA",
+    "edition": "Spring",
+    "region": "mena",
+    "champion": "Al Ahli Esports",
+    "background": "/img/events/mena1.webp",
+    "iglRequired": false,
+    "staff": false,
+    "official": {
+      "total": 18,
+      "days": 9,
+      "q": 6,
+      "fin": "pc",
+      "cls": "mena",
+      "groupCount": 3,
+      "reshuffleDays": 3,
+      "pointRush": true,
+      "finalRounds": 8,
+      "headstart": [
+        5,
+        3,
+        2,
+        2,
+        1
+      ]
+    }
+  },
+  "laff1": {
+    "name": "LAFF Split 1",
+    "series": "LAFF",
+    "edition": "Split 1",
+    "region": "br",
+    "champion": "CPT VOX",
+    "iglRequired": false
+  },
+  "ffcm-bd": {
+    "name": "FFCM Bangladesh Spring 2026",
+    "series": "FFCM Bangladesh",
+    "edition": "Spring",
+    "region": "bangladesh",
+    "champion": "The Goat",
+    "background": "/img/events/ffcm-bd.webp",
+    "iglRequired": false,
+    "mode": "4v4",
+    "clash": {
+      "total": 8,
+      "fmt": "misto",
+      "days": 6,
+      "bracket": "twoGroups"
+    }
+  },
+  "ffcm-latam1": {
+    "name": "FFCM LATAM Split 1",
+    "series": "FFCM LATAM",
+    "edition": "Split 1",
+    "region": "latam",
+    "champion": "Infinity",
+    "background": "/img/events/ffcm-latam1.webp",
+    "iglRequired": false,
+    "mode": "4v4",
+    "clash": {
+      "total": 16,
+      "fmt": "misto",
+      "days": 4,
+      "bracket": "fourGroups"
+    }
+  },
+  "ffcm-latam": {
+    "name": "FFCM LATAM Split 2",
+    "series": "FFCM LATAM",
+    "edition": "Split 2",
+    "region": "latam",
+    "champion": "LYON",
+    "background": "/img/events/ffcm-latam.webp",
+    "iglRequired": false,
+    "mode": "4v4",
+    "clash": {
+      "total": 16,
+      "fmt": "misto",
+      "days": 4,
+      "bracket": "fourGroups"
+    }
+  },
+  "ffcm-my1": {
+    "name": "FFCM Malásia Spring 2026",
+    "series": "FFCM Malásia",
+    "edition": "Spring",
+    "region": "malaysia",
+    "champion": "Argon MY",
+    "background": "/img/events/ffcm-my1.webp",
+    "iglRequired": false,
+    "mode": "4v4",
+    "clash": {
+      "total": 8,
+      "fmt": "copa",
+      "days": 2,
+      "bracket": "knockout"
+    }
+  },
+  "ffcm-my": {
+    "name": "FFCM Malásia Fall 2026",
+    "series": "FFCM Malásia",
+    "edition": "Fall",
+    "region": "malaysia",
+    "champion": "Esports Putrajaya",
+    "background": "/img/events/ffcm-my.webp",
+    "iglRequired": false,
+    "mode": "4v4",
+    "clash": {
+      "total": 4,
+      "fmt": "copa",
+      "days": 1,
+      "bracket": "knockout"
+    }
+  },
+  "ffcm-sea1": {
+    "name": "FFCM SEA Spring 2026",
+    "series": "FFCM SEA",
+    "edition": "Spring",
+    "region": "sea",
+    "champion": "P Esports",
+    "background": "/img/events/ffcm-sea1.webp",
+    "iglRequired": false,
+    "mode": "4v4",
+    "clash": {
+      "total": 8,
+      "fmt": "misto",
+      "days": 6,
+      "bracket": "twoGroups"
+    }
+  },
+  "ffcm-sea-summer": {
+    "name": "FFCM SEA Summer 2026",
+    "series": "FFCM SEA",
+    "edition": "Summer",
+    "region": "sea",
+    "champion": "AG.AL",
+    "background": "/img/events/ffcm-sea-summer.webp",
+    "iglRequired": false,
+    "mode": "4v4",
+    "clash": {
+      "total": 8,
+      "fmt": "misto",
+      "days": 6,
+      "bracket": "twoGroups"
+    }
+  },
+  "ffcm-sea": {
+    "name": "FFCM SEA Fall 2026",
+    "series": "FFCM SEA",
+    "edition": "Fall",
+    "region": "sea",
+    "champion": "Avida",
+    "background": "/img/events/ffcm-sea.webp",
+    "iglRequired": false,
+    "mode": "4v4",
+    "clash": {
+      "total": 8,
+      "fmt": "misto",
+      "days": 6,
+      "bracket": "twoGroups"
+    }
+  },
+  "ffcm-th-summer": {
+    "name": "FFCM Tailândia Summer 2026",
+    "series": "FFCM Tailândia",
+    "edition": "Summer",
+    "region": "thailand",
+    "champion": "Buriram United Esports",
+    "background": "/img/events/ffcm-th-summer.webp",
+    "iglRequired": false,
+    "mode": "4v4",
+    "clash": {
+      "total": 8,
+      "fmt": "misto",
+      "days": 2,
+      "bracket": "double"
+    }
+  },
+  "ffcm-th": {
+    "name": "FFCM Tailândia Fall 2026",
+    "series": "FFCM Tailândia",
+    "edition": "Fall",
+    "region": "thailand",
+    "champion": "Twisted Minds",
+    "background": "/img/events/ffcm-th.webp",
+    "iglRequired": false,
+    "mode": "4v4",
+    "clash": {
+      "total": 8,
+      "fmt": "misto",
+      "days": 6,
+      "bracket": "twoGroups"
+    }
   }
 }

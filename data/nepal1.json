@@ -1,0 +1,637 @@
+{
+  "teams": [
+    {
+      "n": "DRS Gaming",
+      "s": "DRS",
+      "logo": "/img/themes/nepal1/teams/dxp.webp"
+    },
+    {
+      "n": "Kathmandu Esports",
+      "s": "KE",
+      "logo": "/img/themes/nepal1/teams/kathmanduesports.webp"
+    },
+    {
+      "n": "A Esports",
+      "s": "AE",
+      "logo": "/img/themes/nepal1/teams/aesports.webp"
+    },
+    {
+      "n": "OperaX Esports",
+      "s": "OE",
+      "logo": "/img/themes/nepal1/teams/operaxesports.webp",
+      "logoLight": "/img/themes/nepal1/teams/operaxesports-alt.webp"
+    },
+    {
+      "n": "GB Esports",
+      "s": "GE",
+      "logo": "/img/themes/nepal1/teams/gbesports.webp"
+    },
+    {
+      "n": "Veteran Esports",
+      "s": "VE",
+      "logo": "/img/themes/nepal1/teams/veteranesports.webp",
+      "logoLight": "/img/themes/nepal1/teams/veteranesports-alt.webp"
+    },
+    {
+      "n": "Tonde Nepal Esports",
+      "s": "TNE",
+      "logo": "/img/themes/nepal1/teams/tondenepalesports.webp"
+    },
+    {
+      "n": "Horaa Esports",
+      "s": "HORA",
+      "logo": "/img/themes/nepal1/teams/horaaesports.webp",
+      "logoLight": "/img/themes/nepal1/teams/horaaesports-alt.webp"
+    },
+    {
+      "n": "PNL Esports",
+      "s": "PE",
+      "logo": "/img/themes/nepal1/teams/pnlesports.webp"
+    },
+    {
+      "n": "Mantra Esports",
+      "s": "ME",
+      "logo": "/img/themes/nepal1/teams/mantraesports.webp"
+    },
+    {
+      "n": "No More Mercy",
+      "s": "NMM",
+      "logo": "/img/themes/nepal1/teams/nomoremercy.webp",
+      "logoLight": "/img/themes/nepal1/teams/nomoremercy-alt.webp"
+    },
+    {
+      "n": "Closer2Death",
+      "s": "C",
+      "logo": "/img/themes/nepal1/teams/closer2death.webp"
+    },
+    {
+      "n": "Hidden Leaf Esports",
+      "s": "HLE",
+      "logo": "/img/themes/nepal1/teams/hiddenleafesports.webp"
+    },
+    {
+      "n": "BB Esports",
+      "s": "BE",
+      "logo": "/img/themes/nepal1/teams/bbesports.webp"
+    },
+    {
+      "n": "Last Soul",
+      "s": "LS",
+      "logo": "/img/themes/nepal1/teams/lastsoul.webp"
+    },
+    {
+      "n": "Dada Gang",
+      "s": "DG",
+      "logo": "/img/themes/nepal1/teams/dadagang.webp"
+    },
+    {
+      "n": "Luyten Gamer",
+      "s": "LG",
+      "logo": "/img/themes/nepal1/teams/luytengamer.webp"
+    },
+    {
+      "n": "Crimson Nova",
+      "s": "CN",
+      "logo": "/img/themes/nepal1/teams/crimsonnova.webp",
+      "logoLight": "/img/themes/nepal1/teams/crimsonnova-alt.webp"
+    }
+  ],
+  "players": [
+    {
+      "n": "AALUU",
+      "team": "DRS Gaming",
+      "r": 76,
+      "fl": "nepal",
+      "role": "SUPPORT",
+      "igl": true,
+      "photo": "/img/themes/ewc/portraits/drs/aaluu.webp"
+    },
+    {
+      "n": "THAKURI",
+      "team": "DRS Gaming",
+      "r": 71,
+      "fl": "nepal",
+      "role": "BOMBER",
+      "photo": "/img/themes/ewc/portraits/drs/thakuri.webp"
+    },
+    {
+      "n": "STROEX",
+      "team": "DRS Gaming",
+      "r": 76,
+      "fl": "nepal",
+      "role": "SNIPER",
+      "photo": "/img/themes/ewc/portraits/drs/stroex.webp"
+    },
+    {
+      "n": "PRATIK",
+      "team": "DRS Gaming",
+      "r": 72,
+      "fl": "nepal",
+      "role": "RUSHER",
+      "photo": "/img/themes/ewc/portraits/drs/pratik.webp"
+    },
+    {
+      "n": "RVENCLAW",
+      "team": "Kathmandu Esports",
+      "r": 88,
+      "fl": "nepal",
+      "role": "RUSHER"
+    },
+    {
+      "n": "RUJAN",
+      "team": "Kathmandu Esports",
+      "r": 88,
+      "fl": "nepal",
+      "role": "BOMBER"
+    },
+    {
+      "n": "MEGHIGH",
+      "team": "Kathmandu Esports",
+      "r": 88,
+      "fl": "nepal",
+      "role": "SNIPER"
+    },
+    {
+      "n": "BIBAS",
+      "team": "Kathmandu Esports",
+      "r": 88,
+      "fl": "nepal",
+      "role": "SUPPORT"
+    },
+    {
+      "n": "PANDA",
+      "team": "Kathmandu Esports",
+      "r": 88,
+      "fl": "nepal",
+      "role": "RUSHER"
+    },
+    {
+      "n": "ABHAYYY",
+      "team": "A Esports",
+      "r": 81,
+      "fl": "nepal",
+      "role": "SNIPER"
+    },
+    {
+      "n": "CLOUD27",
+      "team": "A Esports",
+      "r": 81,
+      "fl": "nepal",
+      "role": "BOMBER"
+    },
+    {
+      "n": "TILAK18!!",
+      "team": "A Esports",
+      "r": 81,
+      "fl": "nepal",
+      "role": "SUPPORT"
+    },
+    {
+      "n": "THEGHOIST07",
+      "team": "A Esports",
+      "r": 81,
+      "fl": "nepal",
+      "role": "RUSHER"
+    },
+    {
+      "n": "R13",
+      "team": "OperaX Esports",
+      "r": 79,
+      "fl": "nepal",
+      "role": "BOMBER"
+    },
+    {
+      "n": "SAPIL",
+      "team": "OperaX Esports",
+      "r": 79,
+      "fl": "nepal",
+      "role": "SNIPER"
+    },
+    {
+      "n": "KOJIRO",
+      "team": "OperaX Esports",
+      "r": 79,
+      "fl": "nepal",
+      "role": "RUSHER"
+    },
+    {
+      "n": "UKESH",
+      "team": "OperaX Esports",
+      "r": 79,
+      "fl": "nepal",
+      "role": "SUPPORT"
+    },
+    {
+      "n": "YAKUZA",
+      "team": "GB Esports",
+      "r": 86,
+      "fl": "nepal",
+      "role": "SUPPORT"
+    },
+    {
+      "n": "SPEEDY",
+      "team": "GB Esports",
+      "r": 86,
+      "fl": "nepal",
+      "role": "RUSHER"
+    },
+    {
+      "n": "ERROR",
+      "team": "GB Esports",
+      "r": 86,
+      "fl": "nepal",
+      "role": "RUSHER"
+    },
+    {
+      "n": "KAZISIR",
+      "team": "GB Esports",
+      "r": 86,
+      "fl": "nepal",
+      "role": "SNIPER"
+    },
+    {
+      "n": "NISHAN",
+      "team": "Veteran Esports",
+      "r": 80,
+      "fl": "nepal",
+      "role": "SUPPORT"
+    },
+    {
+      "n": "JINX",
+      "team": "Veteran Esports",
+      "r": 80,
+      "fl": "nepal",
+      "role": "BOMBER"
+    },
+    {
+      "n": "DH4KATOPI",
+      "team": "Veteran Esports",
+      "r": 80,
+      "fl": "nepal",
+      "role": "RUSHER"
+    },
+    {
+      "n": "L3GITGOD",
+      "team": "Veteran Esports",
+      "r": 80,
+      "fl": "nepal",
+      "role": "RUSHER"
+    },
+    {
+      "n": "BLUEHERO",
+      "team": "Tonde Nepal Esports",
+      "r": 90,
+      "fl": "nepal",
+      "role": "RUSHER"
+    },
+    {
+      "n": "BLUEGOD",
+      "team": "Tonde Nepal Esports",
+      "r": 90,
+      "fl": "nepal",
+      "role": "SNIPER"
+    },
+    {
+      "n": "SUPREME",
+      "team": "Tonde Nepal Esports",
+      "r": 90,
+      "fl": "nepal",
+      "role": "BOMBER"
+    },
+    {
+      "n": "REGAN",
+      "team": "Tonde Nepal Esports",
+      "r": 90,
+      "fl": "nepal",
+      "role": "RUSHER"
+    },
+    {
+      "n": "SAVAGE",
+      "team": "Horaa Esports",
+      "r": 79,
+      "fl": "nepal",
+      "role": "RUSHER",
+      "photo": "/photos/globals/jogadores/SAVAGE.png"
+    },
+    {
+      "n": "SPARSY",
+      "team": "Horaa Esports",
+      "r": 75,
+      "fl": "nepal",
+      "role": "SUPPORT",
+      "photo": "/photos/globals/jogadores/SPARSY.png"
+    },
+    {
+      "n": "STOPZ",
+      "team": "Horaa Esports",
+      "r": 75,
+      "fl": "nepal",
+      "role": "BOMBER",
+      "photo": "/photos/globals/jogadores/STOPZ.png"
+    },
+    {
+      "n": "BHUDU",
+      "team": "Horaa Esports",
+      "r": 75,
+      "fl": "nepal",
+      "role": "SNIPER",
+      "photo": "/photos/globals/jogadores/BHUDU.png"
+    },
+    {
+      "n": "ENVY",
+      "team": "PNL Esports",
+      "r": 83,
+      "fl": "nepal",
+      "role": "RUSHER"
+    },
+    {
+      "n": "BLOND",
+      "team": "PNL Esports",
+      "r": 83,
+      "fl": "nepal",
+      "role": "RUSHER"
+    },
+    {
+      "n": "NAXX",
+      "team": "PNL Esports",
+      "r": 83,
+      "fl": "nepal",
+      "role": "SNIPER"
+    },
+    {
+      "n": "RAJ",
+      "team": "PNL Esports",
+      "r": 83,
+      "fl": "nepal",
+      "role": "BOMBER"
+    },
+    {
+      "n": "BIPAN",
+      "team": "Mantra Esports",
+      "r": 87,
+      "fl": "nepal",
+      "role": "RUSHER"
+    },
+    {
+      "n": "SANKEN",
+      "team": "Mantra Esports",
+      "r": 87,
+      "fl": "nepal",
+      "role": "RUSHER"
+    },
+    {
+      "n": "SANEY",
+      "team": "Mantra Esports",
+      "r": 87,
+      "fl": "nepal",
+      "role": "RUSHER"
+    },
+    {
+      "n": "SPEEDY",
+      "team": "Mantra Esports",
+      "r": 87,
+      "fl": "nepal",
+      "role": "SNIPER"
+    },
+    {
+      "n": "DRAKEN",
+      "team": "No More Mercy",
+      "r": 85,
+      "fl": "nepal",
+      "role": "RUSHER"
+    },
+    {
+      "n": "YURI",
+      "team": "No More Mercy",
+      "r": 85,
+      "fl": "nepal",
+      "role": "RUSHER"
+    },
+    {
+      "n": "KAI",
+      "team": "No More Mercy",
+      "r": 85,
+      "fl": "nepal",
+      "role": "SNIPER"
+    },
+    {
+      "n": "BEAST",
+      "team": "No More Mercy",
+      "r": 85,
+      "fl": "nepal",
+      "role": "BOMBER"
+    },
+    {
+      "n": "PAIN",
+      "team": "Closer2Death",
+      "r": 85,
+      "fl": "nepal",
+      "role": "RUSHER"
+    },
+    {
+      "n": "NISCHALM",
+      "team": "Closer2Death",
+      "r": 85,
+      "fl": "nepal",
+      "role": "SUPPORT"
+    },
+    {
+      "n": "PLAYER1",
+      "team": "Closer2Death",
+      "r": 85,
+      "fl": "nepal",
+      "role": "RUSHER"
+    },
+    {
+      "n": "DAKU",
+      "team": "Closer2Death",
+      "r": 85,
+      "fl": "nepal",
+      "role": "BOMBER"
+    },
+    {
+      "n": "PRADIP",
+      "team": "Hidden Leaf Esports",
+      "r": 87,
+      "fl": "nepal",
+      "role": "SNIPER"
+    },
+    {
+      "n": "LONELY",
+      "team": "Hidden Leaf Esports",
+      "r": 87,
+      "fl": "nepal",
+      "role": "RUSHER"
+    },
+    {
+      "n": "WANGCHUK",
+      "team": "Hidden Leaf Esports",
+      "r": 87,
+      "fl": "nepal",
+      "role": "BOMBER"
+    },
+    {
+      "n": "OFFLINE",
+      "team": "Hidden Leaf Esports",
+      "r": 87,
+      "fl": "nepal",
+      "role": "RUSHER"
+    },
+    {
+      "n": "DIPU",
+      "team": "BB Esports",
+      "r": 89,
+      "fl": "nepal",
+      "role": "BOMBER"
+    },
+    {
+      "n": "OM",
+      "team": "BB Esports",
+      "r": 89,
+      "fl": "nepal",
+      "role": "SNIPER"
+    },
+    {
+      "n": "ADARSH",
+      "team": "BB Esports",
+      "r": 89,
+      "fl": "nepal",
+      "role": "SUPPORT"
+    },
+    {
+      "n": "MEGSS",
+      "team": "BB Esports",
+      "r": 89,
+      "fl": "nepal",
+      "role": "RUSHER"
+    },
+    {
+      "n": "MJX",
+      "team": "Last Soul",
+      "r": 82,
+      "fl": "nepal",
+      "role": "RUSHER"
+    },
+    {
+      "n": "SWARUPO7!",
+      "team": "Last Soul",
+      "r": 82,
+      "fl": "nepal",
+      "role": "SUPPORT"
+    },
+    {
+      "n": "HANGGRAI",
+      "team": "Last Soul",
+      "r": 82,
+      "fl": "nepal",
+      "role": "SNIPER"
+    },
+    {
+      "n": "VASMA07",
+      "team": "Last Soul",
+      "r": 82,
+      "fl": "nepal",
+      "role": "BOMBER"
+    },
+    {
+      "n": "POISON",
+      "team": "Dada Gang",
+      "r": 84,
+      "fl": "nepal",
+      "role": "RUSHER"
+    },
+    {
+      "n": "ROHIT",
+      "team": "Dada Gang",
+      "r": 84,
+      "fl": "nepal",
+      "role": "RUSHER"
+    },
+    {
+      "n": "HUTAN",
+      "team": "Dada Gang",
+      "r": 84,
+      "fl": "nepal",
+      "role": "RUSHER"
+    },
+    {
+      "n": "PIKKAA",
+      "team": "Dada Gang",
+      "r": 84,
+      "fl": "nepal",
+      "role": "SNIPER"
+    },
+    {
+      "n": "FREAK",
+      "team": "Dada Gang",
+      "r": 84,
+      "fl": "nepal",
+      "role": "BOMBER"
+    },
+    {
+      "n": "MOMO",
+      "team": "Luyten Gamer",
+      "r": 81,
+      "fl": "nepal",
+      "role": "RUSHER"
+    },
+    {
+      "n": "JEEVAN7",
+      "team": "Luyten Gamer",
+      "r": 81,
+      "fl": "nepal",
+      "role": "SNIPER"
+    },
+    {
+      "n": "OBITO7",
+      "team": "Luyten Gamer",
+      "r": 81,
+      "fl": "nepal",
+      "role": "RUSHER"
+    },
+    {
+      "n": "MADARA7",
+      "team": "Luyten Gamer",
+      "r": 81,
+      "fl": "nepal",
+      "role": "SUPPORT"
+    },
+    {
+      "n": "SUMIT",
+      "team": "Crimson Nova",
+      "r": 83,
+      "fl": "nepal",
+      "role": "SNIPER"
+    },
+    {
+      "n": "ACE.HERO",
+      "team": "Crimson Nova",
+      "r": 83,
+      "fl": "nepal",
+      "role": "RUSHER"
+    },
+    {
+      "n": "BLACK",
+      "team": "Crimson Nova",
+      "r": 83,
+      "fl": "nepal",
+      "role": "RUSHER"
+    },
+    {
+      "n": "JAKPA",
+      "team": "Crimson Nova",
+      "r": 83,
+      "fl": "nepal",
+      "role": "BOMBER"
+    }
+  ],
+  "coaches": [],
+  "analysts": [
+    {
+      "n": "YASH",
+      "team": "Dada Gang",
+      "r": 84,
+      "fl": "india"
+    }
+  ]
+}

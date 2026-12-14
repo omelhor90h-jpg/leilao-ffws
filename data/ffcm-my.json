@@ -1,0 +1,176 @@
+{
+  "teams": [
+    {
+      "n": "Argon MY",
+      "s": "ARG",
+      "logo": "/img/themes/ffcm-my/teams/argonmy.webp"
+    },
+    {
+      "n": "EWG",
+      "s": "EWG",
+      "logo": "/img/themes/ffcm-my/teams/ewg.webp"
+    },
+    {
+      "n": "Expand",
+      "s": "Expand",
+      "logo": "/img/themes/ffcm-my/teams/expand.webp"
+    },
+    {
+      "n": "Esports Putrajaya",
+      "s": "EPJ",
+      "logo": "/img/themes/ffcm-my/teams/esportsputrajaya.webp"
+    }
+  ],
+  "players": [
+    {
+      "n": "HANZ",
+      "team": "Argon MY",
+      "r": 89,
+      "fl": "indonesia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "YASTA",
+      "team": "Argon MY",
+      "r": 89,
+      "fl": "malaysia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "TRAPZ",
+      "team": "Argon MY",
+      "r": 80,
+      "fl": "malaysia",
+      "role": "RUSHER",
+      "photo": "/img/themes/sea1/portraits/trapz.webp"
+    },
+    {
+      "n": "UWAY",
+      "team": "Argon MY",
+      "r": 89,
+      "fl": "indonesia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "CHENG",
+      "team": "Argon MY",
+      "r": 89,
+      "fl": "malaysia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "RAPAL",
+      "team": "EWG",
+      "r": 90,
+      "fl": "indonesia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "FUZAN",
+      "team": "EWG",
+      "r": 90,
+      "fl": "malaysia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "XYBER",
+      "team": "EWG",
+      "r": 90,
+      "fl": "malaysia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "HAMIMM",
+      "team": "EWG",
+      "r": 90,
+      "fl": "malaysia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "PANGSKY",
+      "team": "EWG",
+      "r": 90,
+      "fl": "indonesia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "2FAST",
+      "team": "Expand",
+      "r": 77,
+      "fl": "malaysia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "LIYON",
+      "team": "Expand",
+      "r": 77,
+      "role": "RUSHER"
+    },
+    {
+      "n": "VALTZ",
+      "team": "Expand",
+      "r": 77,
+      "fl": "indonesia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "ZACKK",
+      "team": "Expand",
+      "r": 77,
+      "fl": "malaysia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "POJISZ",
+      "team": "Expand",
+      "r": 77,
+      "fl": "malaysia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "MIK4CA",
+      "team": "Esports Putrajaya",
+      "r": 79,
+      "fl": "malaysia",
+      "role": "BOMBER",
+      "igl": true,
+      "photo": "/img/themes/sea/portraits/esportsputrajaya/mik4ca.webp"
+    },
+    {
+      "n": "NOKII",
+      "team": "Esports Putrajaya",
+      "r": 79,
+      "fl": "malaysia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "FAIZ",
+      "team": "Esports Putrajaya",
+      "r": 90,
+      "fl": "malaysia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "JUNEL",
+      "team": "Esports Putrajaya",
+      "r": 79,
+      "fl": "indonesia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "KENSHIN",
+      "team": "Esports Putrajaya",
+      "r": 90,
+      "role": "RUSHER"
+    }
+  ],
+  "coaches": [
+    {
+      "n": "DARKOL",
+      "team": "Esports Putrajaya",
+      "r": 75,
+      "fl": "indonesia"
+    }
+  ],
+  "analysts": []
+}

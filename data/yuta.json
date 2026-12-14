@@ -4,135 +4,145 @@
       "n": "FLUXO W7M",
       "s": "FX",
       "group": "A",
-      "logo": "/img/logos/br/fluxo-w7m.webp"
-    },
-    {
-      "n": "SX GAMING",
-      "s": "SX",
-      "group": "C"
-    },
-    {
-      "n": "RUSH GAMING",
-      "s": "RUSH",
-      "group": "A",
-      "logo": "/img/logos/br/rush-gaming.webp"
-    },
-    {
-      "n": "INFLUENCE RAGE",
-      "s": "INF",
-      "group": "B",
-      "logo": "/img/logos/br/influence-rage.webp"
+      "logo": "/img/themes/yuta/teams/fluxo-w7m.webp"
     },
     {
       "n": "VASCO ESPORTS",
       "s": "VG",
       "group": "A",
-      "logo": "/img/themes/br1/teams/vascoesports.webp"
+      "logo": "/img/themes/yuta/teams/vasco-esports.webp"
+    },
+    {
+      "n": "RUSH GAMING",
+      "s": "RUSH",
+      "group": "A",
+      "logo": "/img/themes/yuta/teams/rush-gaming.webp"
+    },
+    {
+      "n": "LION KING ELITE",
+      "s": "LK",
+      "group": "A",
+      "logo": "/img/themes/yuta/teams/lion-king-elite.webp"
+    },
+    {
+      "n": "WP7 SELEÇÃO",
+      "s": "WP7",
+      "group": "A",
+      "logo": "/img/themes/yuta/teams/wp7-selecao.webp"
+    },
+    {
+      "n": "VPS ELITE",
+      "s": "VPS",
+      "group": "A",
+      "logo": "/img/themes/yuta/teams/vps-elite.webp"
     },
     {
       "n": "ALPHA 7",
       "s": "A7",
       "group": "B",
-      "logo": "/img/logos/br/alpha7.webp",
-      "logoLight": "/img/logos/br/alpha7-light.png"
+      "logo": "/img/themes/yuta/teams/alpha-7.webp"
     },
     {
-      "n": "CPT VOX E-SPORTS",
-      "s": "CPX",
-      "group": "C",
-      "logo": "/img/logos/br/cpt-vox.webp"
-    },
-    {
-      "n": "AFROGAMES",
-      "s": "AFG",
-      "group": "D",
-      "logo": "/img/logos/br/afrogames.webp"
-    },
-    {
-      "n": "FUTURY E-SPORTS",
-      "s": "FT",
-      "group": "D",
-      "logo": "/laff/logos/FUTURY.png"
-    },
-    {
-      "n": "TEAM BLACK",
-      "s": "X",
-      "group": "A"
-    },
-    {
-      "n": "SIX EIGHT",
-      "s": "SIX",
-      "group": "D",
-      "logo": "/laff/logos/SIX%20EIGHT.png"
+      "n": "INFLUENCE RAGE",
+      "s": "INF",
+      "group": "B",
+      "logo": "/img/themes/yuta/teams/influence-rage.webp"
     },
     {
       "n": "TEAM ANTISOCIAL",
       "s": "ANTI",
       "group": "B",
-      "logo": "/laff/logos/ANTISOCIAL%20TEAM.png"
+      "logo": "/img/themes/yuta/teams/team-antisocial.webp"
+    },
+    {
+      "n": "NEW ALLIANCE",
+      "s": "NC",
+      "group": "B",
+      "logo": "/img/themes/yuta/teams/new-alliance.webp"
+    },
+    {
+      "n": "FURY",
+      "s": "FURY",
+      "group": "B",
+      "logo": "/img/themes/yuta/teams/fury.webp"
     },
     {
       "n": "PHOENIX TEAM",
       "s": "X",
-      "group": "B"
-    },
-    {
-      "n": "RESIST GAMING",
-      "s": "RST",
-      "group": "C"
-    },
-    {
-      "n": "TEAM ALPHAJE",
-      "s": "ALP",
-      "group": "C"
+      "group": "B",
+      "logo": "/img/themes/yuta/teams/phoenix-team.webp"
     },
     {
       "n": "DUX INVICTUS",
       "s": "DUX",
       "group": "C",
-      "logo": "/laff/logos/DUX%20INVICTUS.png"
+      "logo": "/img/themes/yuta/teams/dux-invictus.webp"
+    },
+    {
+      "n": "SX GAMING",
+      "s": "SX",
+      "group": "C",
+      "logo": "/img/themes/yuta/teams/sx-gaming.webp"
+    },
+    {
+      "n": "CPT VOX E-SPORTS",
+      "s": "CPX",
+      "group": "C",
+      "logo": "/img/themes/yuta/teams/cpt-vox-e-sports.webp"
+    },
+    {
+      "n": "RESIST GAMING",
+      "s": "RST",
+      "group": "C",
+      "logo": "/img/themes/yuta/teams/resist-gaming.webp"
+    },
+    {
+      "n": "TEAM ALPHAJE",
+      "s": "ALP",
+      "group": "C",
+      "logo": "/img/themes/yuta/teams/team-alphaje.webp"
+    },
+    {
+      "n": "STRONG GAMER",
+      "s": "SG",
+      "group": "C",
+      "logo": "/img/themes/yuta/teams/strong-gamer.webp"
+    },
+    {
+      "n": "AFROGAMES",
+      "s": "AFG",
+      "group": "D",
+      "logo": "/img/themes/yuta/teams/afrogames.webp"
+    },
+    {
+      "n": "FUTURY E-SPORTS",
+      "s": "FT",
+      "group": "D",
+      "logo": "/img/themes/yuta/teams/futury-e-sports.webp"
     },
     {
       "n": "FURY UNITED",
       "s": "FUR",
       "group": "D",
-      "logo": "/laff/logos/FURY%20UNITED.png"
-    },
-    {
-      "n": "NEW ALLIANCE",
-      "s": "NC",
-      "group": "B"
-    },
-    {
-      "n": "FURY",
-      "s": "FURY",
-      "group": "B"
+      "logo": "/img/themes/yuta/teams/fury-united.webp"
     },
     {
       "n": "RISE GAMING",
       "s": "RISE",
       "group": "D",
-      "logo": "/img/logos/br/rise-gaming.webp"
+      "logo": "/img/themes/yuta/teams/rise-gaming.webp"
     },
     {
-      "n": "WP7 SELEÇÃO",
-      "s": "WP7",
-      "group": "A"
-    },
-    {
-      "n": "VPS ELITE",
-      "s": "VPS",
-      "group": "A"
+      "n": "SIX EIGHT",
+      "s": "SIX",
+      "group": "D",
+      "logo": "/img/themes/yuta/teams/six-eight.webp"
     },
     {
       "n": "TROPA DO HYPE",
       "s": "HYPE",
-      "group": "D"
-    },
-    {
-      "n": "STRONG GAMER",
-      "s": "SG",
-      "group": "C"
+      "group": "D",
+      "logo": "/img/themes/yuta/teams/tropa-do-hype.webp"
     }
   ],
   "players": [
@@ -142,7 +152,8 @@
       "r": 80,
       "fl": "brazil",
       "role": "BOMBER",
-      "igl": true
+      "igl": true,
+      "photo": "/img/themes/br1/portraits/fluxow7m/drive-bops.webp"
     },
     {
       "n": "FX.MT7",
@@ -158,7 +169,7 @@
       "r": 94,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/photos/br/jogadores/BUTZIN.webp"
+      "photo": "/img/themes/yuta/portraits/fluxo-w7m-fx-butzin.webp"
     },
     {
       "n": "FX.Giuh",
@@ -174,7 +185,7 @@
       "r": 85,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/photos/br/jogadores/PROXX7.webp"
+      "photo": "/img/themes/br1/portraits/fluxow7m/drive-proxx7.webp"
     },
     {
       "n": "SX.Braboxx7",
@@ -182,21 +193,24 @@
       "r": 73,
       "fl": "brazil",
       "role": "RUSHER",
-      "igl": true
+      "igl": true,
+      "photo": "/img/themes/yuta/portraits/sx-gaming-sx-braboxx7.webp"
     },
     {
       "n": "SX.Yato7",
       "team": "SX GAMING",
       "r": 77,
       "fl": "brazil",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "photo": "/img/themes/yuta/portraits/sx-gaming-sx-yato7.webp"
     },
     {
       "n": "SX.Sant10$",
       "team": "SX GAMING",
       "r": 74,
       "fl": "brazil",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "photo": "/img/themes/yuta/portraits/sx-gaming-sx-sant10.webp"
     },
     {
       "n": "SX.Cachorin7",
@@ -204,14 +218,15 @@
       "r": 83,
       "fl": "brazil",
       "role": "SUPPORT",
-      "photo": "/laff/photos/LAFF-CACHORIN7.png"
+      "photo": "/img/themes/yuta/portraits/sx-gaming-sx-cachorin7.webp"
     },
     {
       "n": "SX.Nanda7",
       "team": "SX GAMING",
       "r": 80,
       "fl": "brazil",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "photo": "/img/themes/yuta/default.webp"
     },
     {
       "n": "RUSH.NaandoX",
@@ -219,7 +234,8 @@
       "r": 89,
       "fl": "brazil",
       "role": "BOMBER",
-      "igl": true
+      "igl": true,
+      "photo": "/img/themes/yuta/portraits/rush-gaming-rush-naandox.webp"
     },
     {
       "n": "RUSH.StriKezK",
@@ -227,7 +243,7 @@
       "r": 85,
       "fl": "brazil",
       "role": "SNIPER",
-      "photo": "/img/themes/ffcm/portraits/jogadores/STRIKEZK.webp?v=20261209"
+      "photo": "/img/themes/yuta/portraits/rush-gaming-rush-strikezk.webp"
     },
     {
       "n": "RUSH.MALA",
@@ -235,7 +251,7 @@
       "r": 85,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/img/themes/ffcm/portraits/jogadores/MALA.png"
+      "photo": "/img/themes/yuta/portraits/rush-gaming-rush-mala.webp"
     },
     {
       "n": "RUSH.MitinX",
@@ -243,38 +259,40 @@
       "r": 86,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/photos/br/jogadores/MITINX.webp"
+      "photo": "/img/themes/yuta/portraits/rush-gaming-rush-mitinx.webp"
     },
     {
       "n": "RUSH.PLwp",
       "team": "RUSH GAMING",
       "r": 80,
       "fl": "brazil",
-      "role": "SUPPORT"
+      "role": "SUPPORT",
+      "photo": "/img/themes/yuta/default.webp"
     },
     {
       "n": "RUSH.JAPA7",
       "team": "RUSH GAMING",
       "r": 80,
       "fl": "brazil",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "photo": "/img/themes/yuta/default.webp"
     },
     {
-      "n": "INF.Lippe!",
+      "n": "INF.lippe!",
       "team": "INFLUENCE RAGE",
       "r": 83,
       "fl": "brazil",
       "role": "BOMBER",
       "igl": true,
-      "photo": "/photos/br/jogadores/LIPPE.webp"
+      "photo": "/img/themes/yuta/portraits/influence-rage-inf-lippe.webp"
     },
     {
-      "n": "INF.IGOR7",
+      "n": "INF.Igor7",
       "team": "INFLUENCE RAGE",
       "r": 92,
       "fl": "brazil",
       "role": "SNIPER",
-      "photo": "/img/themes/br1/portraits/influencerage/igor7.webp"
+      "photo": "/img/themes/yuta/portraits/influence-rage-inf-igor7.webp"
     },
     {
       "n": "INF.Lyon",
@@ -282,7 +300,7 @@
       "r": 92,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/img/themes/ffcm/portraits/jogadores/LYON.png"
+      "photo": "/img/themes/yuta/portraits/influence-rage-inf-lyon.webp"
     },
     {
       "n": "INF.nepoIGN",
@@ -290,7 +308,7 @@
       "r": 90,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/img/themes/ffcm/portraits/jogadores/NEPOIGN.png"
+      "photo": "/img/themes/yuta/portraits/influence-rage-inf-nepoign.webp"
     },
     {
       "n": "INF.saskito!",
@@ -298,7 +316,7 @@
       "r": 82,
       "fl": "brazil",
       "role": "SUPPORT",
-      "photo": "/photos/br/jogadores/SASKITO.webp"
+      "photo": "/img/themes/yuta/portraits/influence-rage-inf-saskito.webp"
     },
     {
       "n": "VG.Neywp",
@@ -307,7 +325,7 @@
       "fl": "brazil",
       "role": "SNIPER",
       "igl": true,
-      "photo": "/laff/photos/LAFF-NEYWP.png"
+      "photo": "/img/themes/yuta/portraits/vasco-esports-vg-neywp.webp"
     },
     {
       "n": "VG.Brisa7",
@@ -315,7 +333,7 @@
       "r": 79,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/laff/photos/VASCO%20ESPORTS-BRISA7.png"
+      "photo": "/img/themes/yuta/portraits/vasco-esports-vg-brisa7.webp"
     },
     {
       "n": "VG.Rzn7",
@@ -323,21 +341,23 @@
       "r": 75,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/laff/photos/VASCO%20ESPORTS-RZN7.png"
+      "photo": "/img/themes/yuta/portraits/vasco-esports-vg-rzn7.webp"
     },
     {
       "n": "VG.Menezes7",
       "team": "VASCO ESPORTS",
       "r": 80,
       "fl": "brazil",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "photo": "/img/themes/yuta/portraits/vasco-esports-vg-menezes7.webp"
     },
     {
       "n": "VG.Gordinrx",
       "team": "VASCO ESPORTS",
       "r": 80,
       "fl": "brazil",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "photo": "/img/themes/yuta/portraits/vasco-esports-vg-gordinrx.webp"
     },
     {
       "n": "A7.Sam7",
@@ -346,7 +366,7 @@
       "fl": "brazil",
       "role": "BOMBER",
       "igl": true,
-      "photo": "/photos/br/jogadores/SAM7.webp"
+      "photo": "/img/themes/yuta/portraits/alpha-7-a7-sam7.webp"
     },
     {
       "n": "A7.Nikeboy",
@@ -354,7 +374,7 @@
       "r": 93,
       "fl": "brazil",
       "role": "SUPPORT",
-      "photo": "/img/themes/ffcm/portraits/jogadores/NIKEBOY.png"
+      "photo": "/img/themes/yuta/portraits/alpha-7-a7-nikeboy.webp"
     },
     {
       "n": "A7.JNmvp7",
@@ -362,7 +382,7 @@
       "r": 90,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/img/themes/ffcm/portraits/jogadores/JNMVP7.png"
+      "photo": "/img/themes/yuta/portraits/alpha-7-a7-jnmvp7.webp"
     },
     {
       "n": "A7.MitoMvp",
@@ -370,14 +390,15 @@
       "r": 89,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/photos/br/jogadores/MITOMVP.webp"
+      "photo": "/img/themes/yuta/portraits/alpha-7-a7-mitomvp.webp"
     },
     {
       "n": "A7.Queirozz",
       "team": "ALPHA 7",
       "r": 80,
       "fl": "brazil",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "photo": "/img/themes/br1/portraits/alpha7esports/drive-queiroz.webp"
     },
     {
       "n": "CPX.2eni",
@@ -385,28 +406,32 @@
       "r": 80,
       "fl": "brazil",
       "role": "RUSHER",
-      "igl": true
+      "igl": true,
+      "photo": "/img/themes/yuta/portraits/cpt-vox-e-sports-cpx-2eni.webp"
     },
     {
       "n": "CPX.RUAN245",
       "team": "CPT VOX E-SPORTS",
       "r": 80,
       "fl": "brazil",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "photo": "/img/themes/yuta/portraits/cpt-vox-e-sports-cpx-ruan245.webp"
     },
     {
       "n": "CPX.Duvolt10",
       "team": "CPT VOX E-SPORTS",
       "r": 80,
       "fl": "brazil",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "photo": "/img/themes/yuta/portraits/cpt-vox-e-sports-cpx-duvolt10.webp"
     },
     {
       "n": "CPX.Kgx7",
       "team": "CPT VOX E-SPORTS",
       "r": 80,
       "fl": "brazil",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "photo": "/img/themes/yuta/portraits/cpt-vox-e-sports-cpx-kgx7.webp"
     },
     {
       "n": "CPX.Mandelawp",
@@ -414,7 +439,7 @@
       "r": 80,
       "fl": "brazil",
       "role": "SNIPER",
-      "photo": "/laff/photos/CPT%20VOX%20ACADEMY-MANDELAWP.png"
+      "photo": "/img/themes/yuta/portraits/cpt-vox-e-sports-cpx-mandelawp.webp"
     },
     {
       "n": "AFG.Oculto 1",
@@ -464,7 +489,7 @@
       "fl": "brazil",
       "role": "RUSHER",
       "igl": true,
-      "photo": "/futury/SEVEN7ZK.jpg"
+      "photo": "/img/themes/yuta/portraits/futury-e-sports-ft-seven7zk.webp"
     },
     {
       "n": "FT.Nextwp7",
@@ -472,7 +497,7 @@
       "r": 81,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/futury/NEXTWP7.png"
+      "photo": "/img/themes/yuta/portraits/futury-e-sports-ft-nextwp7.webp"
     },
     {
       "n": "FT.pezeffx",
@@ -480,7 +505,7 @@
       "r": 78,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/futury/PEZEFFX.jpg"
+      "photo": "/img/themes/yuta/portraits/futury-e-sports-ft-pezeffx.webp"
     },
     {
       "n": "FT.Sants11x",
@@ -488,7 +513,8 @@
       "r": 80,
       "fl": "brazil",
       "role": "RUSHER",
-      "igl": true
+      "igl": true,
+      "photo": "/img/themes/yuta/portraits/futury-e-sports-ft-sants11x.webp"
     },
     {
       "n": "FT.ThK1ng7",
@@ -496,7 +522,7 @@
       "r": 82,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/futury/THK1NG7.jpg"
+      "photo": "/img/themes/yuta/portraits/futury-e-sports-ft-thk1ng7.webp"
     },
     {
       "n": "FT.Vtr7zz",
@@ -504,42 +530,7 @@
       "r": 80,
       "fl": "brazil",
       "role": "SUPPORT",
-      "photo": "/futury/VTR7ZZ.jpg"
-    },
-    {
-      "n": "TB.Mlk1ng7",
-      "team": "TEAM BLACK",
-      "r": 80,
-      "fl": "brazil",
-      "role": "RUSHER"
-    },
-    {
-      "n": "TB.Salomão7",
-      "team": "TEAM BLACK",
-      "r": 80,
-      "fl": "brazil",
-      "role": "RUSHER"
-    },
-    {
-      "n": "TB.Bahia7awp",
-      "team": "TEAM BLACK",
-      "r": 80,
-      "fl": "brazil",
-      "role": "SUPPORT"
-    },
-    {
-      "n": "TB.Dvzin7zz",
-      "team": "TEAM BLACK",
-      "r": 80,
-      "fl": "brazil",
-      "role": "RUSHER"
-    },
-    {
-      "n": "TB.Black00",
-      "team": "TEAM BLACK",
-      "r": 80,
-      "fl": "brazil",
-      "role": "RUSHER"
+      "photo": "/img/themes/yuta/portraits/futury-e-sports-ft-vtr7zz.webp"
     },
     {
       "n": "SIX.Addy7",
@@ -547,7 +538,7 @@
       "r": 75,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/laff/photos/SIX%20EIGHT-ADDY7.png"
+      "photo": "/img/themes/yuta/portraits/six-eight-six-addy7.webp"
     },
     {
       "n": "SIX.Drey22",
@@ -555,7 +546,7 @@
       "r": 82,
       "fl": "brazil",
       "role": "SNIPER",
-      "photo": "/laff/photos/SIX%20EIGHT-DREY22.png"
+      "photo": "/img/themes/yuta/portraits/six-eight-six-drey22.webp"
     },
     {
       "n": "SIX.Prozin7x",
@@ -563,7 +554,7 @@
       "r": 75,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/laff/photos/SIX%20EIGHT-PROZIN7X.png"
+      "photo": "/img/themes/yuta/portraits/six-eight-six-prozin7x.webp"
     },
     {
       "n": "SIX.Vitin9",
@@ -571,14 +562,15 @@
       "r": 83,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/laff/photos/SIX%20EIGHT-VITIN9.png"
+      "photo": "/img/themes/yuta/portraits/six-eight-six-vitin9.webp"
     },
     {
       "n": "SIX.Fael",
       "team": "SIX EIGHT",
       "r": 80,
       "fl": "brazil",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "photo": "/img/themes/yuta/default.webp"
     },
     {
       "n": "SIX.Hog.XL",
@@ -587,14 +579,15 @@
       "fl": "brazil",
       "role": "SUPPORT",
       "igl": true,
-      "photo": "/laff/photos/SIX%20EIGHT-HOG.XL.png"
+      "photo": "/img/themes/yuta/portraits/six-eight-six-hog-xl.webp"
     },
     {
       "n": "ANTI.Pollux23",
       "team": "TEAM ANTISOCIAL",
       "r": 80,
       "fl": "brazil",
-      "role": "SNIPER"
+      "role": "SNIPER",
+      "photo": "/img/themes/yuta/portraits/team-antisocial-anti-pollux23.webp"
     },
     {
       "n": "ANTI.Fnx04",
@@ -602,14 +595,16 @@
       "r": 80,
       "fl": "brazil",
       "role": "RUSHER",
-      "igl": true
+      "igl": true,
+      "photo": "/img/themes/yuta/portraits/team-antisocial-anti-fnx04.webp"
     },
     {
       "n": "ANTI.Bahiaz7",
       "team": "TEAM ANTISOCIAL",
       "r": 76,
       "fl": "brazil",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "photo": "/img/themes/yuta/portraits/team-antisocial-anti-bahiaz7.webp"
     },
     {
       "n": "ANTI.Pikyzzj",
@@ -617,28 +612,31 @@
       "r": 81,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/laff/photos/ANTISOCIAL%20TEAM-PIKYZZJ.png"
+      "photo": "/img/themes/yuta/portraits/team-antisocial-anti-pikyzzj.webp"
     },
     {
       "n": "ANTI.xGUTO7",
       "team": "TEAM ANTISOCIAL",
       "r": 80,
       "fl": "brazil",
-      "role": "BOMBER"
+      "role": "BOMBER",
+      "photo": "/img/themes/yuta/portraits/team-antisocial-anti-xguto7.webp"
     },
     {
       "n": "ANTI.JOHN79!",
       "team": "TEAM ANTISOCIAL",
       "r": 80,
       "fl": "brazil",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "photo": "/img/themes/yuta/default.webp"
     },
     {
       "n": "X.FenyxZ",
       "team": "PHOENIX TEAM",
       "r": 80,
       "fl": "brazil",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "photo": "/img/themes/yuta/default.webp"
     },
     {
       "n": "X.Carlinwp21",
@@ -646,36 +644,48 @@
       "r": 80,
       "fl": "brazil",
       "role": "SUPPORT",
-      "igl": true
+      "igl": true,
+      "photo": "/img/themes/yuta/portraits/phoenix-team-x-carlinwp21.webp"
     },
     {
-      "n": "X.Shotzzrx",
+      "n": "X.Mlk1ng7",
       "team": "PHOENIX TEAM",
-      "r": 85,
-      "fl": "brazil",
-      "role": "RUSHER"
-    },
-    {
-      "n": "X.Rojão10",
-      "team": "PHOENIX TEAM",
-      "r": 75,
+      "r": 80,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/laff/photos/PHOENIX%20HAWK-ROJ%C3%83OWQ.png"
+      "photo": "/img/themes/yuta/default.webp"
+    },
+    {
+      "n": "X.Salomão7",
+      "team": "PHOENIX TEAM",
+      "r": 80,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "photo": "/img/themes/yuta/default.webp"
+    },
+    {
+      "n": "X.Bahia7awp",
+      "team": "PHOENIX TEAM",
+      "r": 80,
+      "fl": "brazil",
+      "role": "SUPPORT",
+      "photo": "/img/themes/yuta/default.webp"
     },
     {
       "n": "RST.Ezequias7",
       "team": "RESIST GAMING",
       "r": 80,
       "fl": "brazil",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "photo": "/img/themes/yuta/default.webp"
     },
     {
       "n": "RST.Pogba99",
       "team": "RESIST GAMING",
       "r": 80,
       "fl": "brazil",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "photo": "/img/themes/yuta/default.webp"
     },
     {
       "n": "RST.Pedrin7",
@@ -683,24 +693,27 @@
       "r": 80,
       "fl": "brazil",
       "role": "RUSHER",
-      "igl": true
+      "igl": true,
+      "photo": "/img/themes/yuta/default.webp"
     },
     {
       "n": "RST.NIEL",
       "team": "RESIST GAMING",
       "r": 80,
       "fl": "brazil",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "photo": "/img/themes/yuta/default.webp"
     },
     {
       "n": "RST.SuplayFK",
       "team": "RESIST GAMING",
       "r": 80,
       "fl": "brazil",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "photo": "/img/themes/yuta/default.webp"
     },
     {
-      "n": "RST.Oculto",
+      "n": "RST.xxxx01",
       "team": "RESIST GAMING",
       "r": 80,
       "fl": "brazil",
@@ -712,42 +725,57 @@
       "team": "TEAM ALPHAJE",
       "r": 80,
       "fl": "brazil",
-      "role": "JOGADOR"
+      "role": "BOMBER",
+      "igl": true,
+      "photo": "/img/themes/yuta/default.webp"
     },
     {
       "n": "THP.BezinMvp",
       "team": "TEAM ALPHAJE",
       "r": 80,
       "fl": "brazil",
-      "role": "JOGADOR"
+      "role": "RUSHER",
+      "photo": "/img/themes/yuta/default.webp"
     },
     {
       "n": "THP.JotaN9",
       "team": "TEAM ALPHAJE",
       "r": 80,
       "fl": "brazil",
-      "role": "JOGADOR"
+      "role": "RUSHER",
+      "photo": "/img/themes/yuta/default.webp"
     },
     {
       "n": "THP.Kauãzin",
       "team": "TEAM ALPHAJE",
       "r": 80,
       "fl": "brazil",
-      "role": "JOGADOR"
+      "role": "RUSHER",
+      "photo": "/img/themes/yuta/default.webp"
     },
     {
       "n": "THP.DTrem9",
       "team": "TEAM ALPHAJE",
       "r": 80,
       "fl": "brazil",
-      "role": "JOGADOR"
+      "role": "SUPPORT",
+      "photo": "/img/themes/yuta/default.webp"
     },
     {
       "n": "THP.LucasMvp",
       "team": "TEAM ALPHAJE",
       "r": 80,
       "fl": "brazil",
-      "role": "JOGADOR"
+      "role": "RUSHER",
+      "photo": "/img/themes/yuta/default.webp"
+    },
+    {
+      "n": "THP.Guzin9",
+      "team": "TEAM ALPHAJE",
+      "r": 80,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "photo": "/img/themes/yuta/default.webp"
     },
     {
       "n": "DUX.Guifox7",
@@ -755,14 +783,16 @@
       "r": 80,
       "fl": "brazil",
       "role": "BOMBER",
-      "igl": true
+      "igl": true,
+      "photo": "/img/themes/yuta/portraits/dux-invictus-dux-guifox7.webp"
     },
     {
       "n": "DUX.R7xy",
       "team": "DUX INVICTUS",
       "r": 80,
       "fl": "brazil",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "photo": "/img/themes/yuta/portraits/dux-invictus-dux-r7xy.webp"
     },
     {
       "n": "DUX.Joker7",
@@ -770,7 +800,7 @@
       "r": 80,
       "fl": "brazil",
       "role": "SNIPER",
-      "photo": "/laff/photos/DUX%20INVICTUS-JOKER7.png"
+      "photo": "/img/themes/yuta/portraits/dux-invictus-dux-joker7.webp"
     },
     {
       "n": "DUX.EASY",
@@ -778,14 +808,15 @@
       "r": 80,
       "fl": "brazil",
       "role": "SUPPORT",
-      "photo": "/laff/photos/DUX%20INVICTUS-EASY.png"
+      "photo": "/img/themes/yuta/portraits/dux-invictus-dux-easy.webp"
     },
     {
       "n": "DUX.Lobatozk",
       "team": "DUX INVICTUS",
       "r": 80,
       "fl": "brazil",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "photo": "/img/themes/yuta/portraits/dux-invictus-dux-lobatozk.webp"
     },
     {
       "n": "FUR.RochaX",
@@ -793,7 +824,8 @@
       "r": 80,
       "fl": "brazil",
       "role": "BOMBER",
-      "igl": true
+      "igl": true,
+      "photo": "/img/themes/yuta/portraits/fury-united-fur-rochax.webp"
     },
     {
       "n": "FUR.LucasAWP",
@@ -801,7 +833,7 @@
       "r": 77,
       "fl": "brazil",
       "role": "SUPPORT",
-      "photo": "/laff/photos/FURY%20UNITED-LUCASAWP.png"
+      "photo": "/img/themes/yuta/portraits/fury-united-fur-lucasawp.webp"
     },
     {
       "n": "FUR.Mgx88",
@@ -809,7 +841,7 @@
       "r": 80,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/laff/photos/FURY%20UNITED-MGX88.png"
+      "photo": "/img/themes/yuta/portraits/fury-united-fur-mgx88.webp"
     },
     {
       "n": "FUR.Aline2k",
@@ -817,7 +849,7 @@
       "r": 80,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/laff/photos/FURY%20UNITED-ALINE2K.png"
+      "photo": "/img/themes/yuta/portraits/fury-united-fur-aline2k.webp"
     },
     {
       "n": "FUR.wpALAN",
@@ -825,7 +857,7 @@
       "r": 80,
       "fl": "brazil",
       "role": "SUPPORT",
-      "photo": "/laff/photos/FURY%20UNITED-WPALAN.png"
+      "photo": "/img/themes/yuta/portraits/fury-united-fur-wpalan.webp"
     },
     {
       "n": "NC.Alves7wp",
@@ -833,21 +865,24 @@
       "r": 80,
       "fl": "brazil",
       "role": "SUPPORT",
-      "igl": true
+      "igl": true,
+      "photo": "/img/themes/yuta/portraits/new-alliance-nc-alves7wp.webp"
     },
     {
       "n": "NC.Lacerda10",
       "team": "NEW ALLIANCE",
       "r": 80,
       "fl": "brazil",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "photo": "/img/themes/yuta/portraits/new-alliance-nc-lacerda10.webp"
     },
     {
       "n": "NC.Davi7ffz",
       "team": "NEW ALLIANCE",
       "r": 80,
       "fl": "brazil",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "photo": "/img/themes/yuta/portraits/new-alliance-nc-davi7ffz.webp"
     },
     {
       "n": "NC.Oculto",
@@ -855,57 +890,64 @@
       "r": 80,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/img/themes/yuta/default.webp"
+      "photo": "/img/themes/yuta/portraits/new-alliance-nc-oculto.webp"
     },
     {
       "n": "NC.VitinnN",
       "team": "NEW ALLIANCE",
       "r": 80,
       "fl": "brazil",
-      "role": "SUPPORT"
+      "role": "SUPPORT",
+      "photo": "/img/themes/yuta/portraits/new-alliance-nc-vitinnn.webp"
     },
     {
-      "n": "FUR.Loirin7zk",
+      "n": "FURY.Loirin7zk",
       "team": "FURY",
       "r": 80,
       "fl": "brazil",
-      "role": "BOMBER"
+      "role": "BOMBER",
+      "photo": "/img/themes/yuta/portraits/fury-fury-loirin7zk.webp"
     },
     {
-      "n": "FUR.Bgzinx7",
+      "n": "FURY.Bgzinx7",
       "team": "FURY",
       "r": 80,
       "fl": "brazil",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "photo": "/img/themes/yuta/portraits/fury-fury-bgzinx7.webp"
     },
     {
-      "n": "FUR.Henri7ffx",
+      "n": "FURY.Henri7ffx",
       "team": "FURY",
       "r": 80,
       "fl": "brazil",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "photo": "/img/themes/yuta/portraits/fury-fury-henri7ffx.webp"
     },
     {
-      "n": "FUR.Sam7wp",
+      "n": "FURY.Sam7wp",
       "team": "FURY",
       "r": 80,
       "fl": "brazil",
       "role": "SNIPER",
-      "igl": true
+      "igl": true,
+      "photo": "/img/themes/yuta/portraits/fury-fury-sam7wp.webp"
     },
     {
-      "n": "FUR.Vini7",
+      "n": "FURY.Vini7",
       "team": "FURY",
       "r": 80,
       "fl": "brazil",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "photo": "/img/themes/yuta/portraits/fury-fury-vini7.webp"
     },
     {
-      "n": "FUR.chryszxn",
+      "n": "FURY.chryszxn",
       "team": "FURY",
       "r": 80,
       "fl": "brazil",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "photo": "/img/themes/yuta/portraits/fury-fury-chryszxn.webp"
     },
     {
       "n": "RISE.Black02",
@@ -914,7 +956,7 @@
       "fl": "brazil",
       "role": "RUSHER",
       "igl": true,
-      "photo": "/img/themes/ffcm/portraits/jogadores/BLACK02.png"
+      "photo": "/img/themes/yuta/portraits/rise-gaming-rise-black02.webp"
     },
     {
       "n": "RISE.Erick1ng",
@@ -922,7 +964,7 @@
       "r": 81,
       "fl": "brazil",
       "role": "SUPPORT",
-      "photo": "/img/themes/br1/portraits/loops/ericking.webp"
+      "photo": "/img/themes/yuta/portraits/rise-gaming-rise-erick1ng.webp"
     },
     {
       "n": "RISE.Trevor9",
@@ -930,14 +972,15 @@
       "r": 78,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/img/themes/ffcm/portraits/jogadores/TREVOR9.png"
+      "photo": "/img/themes/yuta/portraits/rise-gaming-rise-trevor9.webp"
     },
     {
       "n": "RISE.Prozin05",
       "team": "RISE GAMING",
       "r": 80,
       "fl": "brazil",
-      "role": "BOMBER"
+      "role": "BOMBER",
+      "photo": "/img/themes/yuta/portraits/rise-gaming-rise-prozin05.webp"
     },
     {
       "n": "RISE.OCULTO",
@@ -952,14 +995,16 @@
       "team": "WP7 SELEÇÃO",
       "r": 80,
       "fl": "brazil",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "photo": "/img/themes/yuta/portraits/wp7-selecao-wp7-yorkmvp.webp"
     },
     {
       "n": "WP7.DNmvp7",
       "team": "WP7 SELEÇÃO",
       "r": 80,
       "fl": "brazil",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "photo": "/img/themes/yuta/default.webp"
     },
     {
       "n": "WP7.Lkzin7zk",
@@ -967,63 +1012,81 @@
       "r": 80,
       "fl": "brazil",
       "role": "BOMBER",
-      "igl": true
+      "igl": true,
+      "photo": "/img/themes/yuta/portraits/wp7-selecao-wp7-lkzin7zk.webp"
     },
     {
       "n": "WP7.Ruan7wp",
       "team": "WP7 SELEÇÃO",
       "r": 80,
       "fl": "brazil",
-      "role": "SUPPORT"
+      "role": "SUPPORT",
+      "photo": "/img/themes/yuta/portraits/wp7-selecao-wp7-ruan7wp.webp"
+    },
+    {
+      "n": "WP7.IceNug$",
+      "team": "WP7 SELEÇÃO",
+      "r": 80,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "photo": "/img/themes/yuta/portraits/wp7-selecao-wp7-icenug.webp"
     },
     {
       "n": "VPS.lhkingz",
       "team": "VPS ELITE",
       "r": 80,
       "fl": "brazil",
-      "role": "JOGADOR"
+      "role": "RUSHER",
+      "photo": "/img/themes/yuta/portraits/vps-elite-vps-lhkingz.webp"
     },
     {
       "n": "VPS.Lipemvp7",
       "team": "VPS ELITE",
       "r": 80,
       "fl": "brazil",
-      "role": "JOGADOR"
+      "role": "RUSHER",
+      "photo": "/img/themes/yuta/default.webp"
     },
     {
       "n": "VPS.Tewq7$",
       "team": "VPS ELITE",
       "r": 80,
       "fl": "brazil",
-      "role": "JOGADOR"
+      "role": "RUSHER",
+      "igl": true,
+      "photo": "/img/themes/yuta/portraits/vps-elite-vps-tewq7.webp"
     },
     {
       "n": "VPS.Krawk7z",
       "team": "VPS ELITE",
       "r": 80,
       "fl": "brazil",
-      "role": "JOGADOR"
+      "role": "SUPPORT",
+      "photo": "/img/themes/yuta/portraits/vps-elite-vps-krawk7z.webp"
     },
     {
       "n": "VPS.NuelKING",
       "team": "VPS ELITE",
       "r": 80,
       "fl": "brazil",
-      "role": "JOGADOR"
+      "role": "RUSHER",
+      "photo": "/img/themes/yuta/portraits/vps-elite-vps-nuelking.webp"
     },
     {
       "n": "HYPE.Japaz7",
       "team": "TROPA DO HYPE",
       "r": 80,
       "fl": "brazil",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "photo": "/img/themes/yuta/default.webp"
     },
     {
       "n": "HYPE.HeroXIT",
       "team": "TROPA DO HYPE",
       "r": 80,
       "fl": "brazil",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "photo": "/img/themes/yuta/default.webp"
     },
     {
       "n": "HYPE.Lemão7",
@@ -1031,28 +1094,32 @@
       "r": 80,
       "fl": "brazil",
       "role": "RUSHER",
-      "igl": true
+      "igl": true,
+      "photo": "/img/themes/yuta/default.webp"
     },
     {
       "n": "HYPE.CAUÃrlq",
       "team": "TROPA DO HYPE",
       "r": 80,
       "fl": "brazil",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "photo": "/img/themes/yuta/default.webp"
     },
     {
       "n": "HYPE.Crazy444",
       "team": "TROPA DO HYPE",
       "r": 80,
       "fl": "brazil",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "photo": "/img/themes/yuta/default.webp"
     },
     {
       "n": "HYPE.Cearense",
       "team": "TROPA DO HYPE",
       "r": 80,
       "fl": "brazil",
-      "role": "SUPPORT"
+      "role": "SUPPORT",
+      "photo": "/img/themes/yuta/default.webp"
     },
     {
       "n": "SG.Ryan10",
@@ -1060,28 +1127,31 @@
       "r": 76,
       "fl": "brazil",
       "role": "SUPPORT",
-      "photo": "/laff/photos/CIVIS-RYAN10.png"
+      "photo": "/img/themes/yuta/default.webp"
     },
     {
       "n": "SG.Wassana",
       "team": "STRONG GAMER",
       "r": 80,
       "fl": "brazil",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "photo": "/img/themes/yuta/default.webp"
     },
     {
       "n": "SG.Jotinha",
       "team": "STRONG GAMER",
       "r": 80,
       "fl": "brazil",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "photo": "/img/themes/yuta/default.webp"
     },
     {
       "n": "SG.Dark7w",
       "team": "STRONG GAMER",
       "r": 80,
       "fl": "brazil",
-      "role": "BOMBER"
+      "role": "BOMBER",
+      "photo": "/img/themes/yuta/default.webp"
     },
     {
       "n": "SG.Santos",
@@ -1089,14 +1159,16 @@
       "r": 82,
       "fl": "brazil",
       "role": "RUSHER",
-      "igl": true
+      "igl": true,
+      "photo": "/img/themes/yuta/default.webp"
     },
     {
       "n": "SG.Theus9xl",
       "team": "STRONG GAMER",
       "r": 80,
       "fl": "brazil",
-      "role": "SUPPORT"
+      "role": "SUPPORT",
+      "photo": "/img/themes/yuta/default.webp"
     }
   ],
   "coaches": [
@@ -1105,13 +1177,7 @@
       "team": "INFLUENCE RAGE",
       "r": 89,
       "fl": "brazil",
-      "photo": "/photos/br/coaches/WF9.webp"
-    },
-    {
-      "n": "THP.Guzin9",
-      "team": "TEAM ALPHAJE",
-      "r": 80,
-      "fl": "brazil"
+      "photo": "/img/themes/yuta/portraits/influence-rage-inf-wf9.webp"
     }
   ],
   "analysts": []

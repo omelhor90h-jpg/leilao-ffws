@@ -1,0 +1,704 @@
+{
+  "teams": [
+    {
+      "n": "LYON",
+      "s": "LYON",
+      "logo": "/img/themes/ffcm-latam/teams/lyon.webp"
+    },
+    {
+      "n": "GunDynasty",
+      "s": "GD",
+      "logo": "/img/themes/ffcm-latam/teams/gundynasty.webp"
+    },
+    {
+      "n": "Nova Legión",
+      "s": "NVL",
+      "logo": "/img/themes/ffcm-latam/teams/novalegion.webp"
+    },
+    {
+      "n": "Leviatán",
+      "s": "LEV",
+      "logo": "/img/themes/ffcm-latam/teams/leviatan.webp"
+    },
+    {
+      "n": "Infinity",
+      "s": "INF",
+      "logo": "/img/themes/ffcm-latam/teams/infinity.webp",
+      "logoLight": "/img/themes/ffcm-latam/teams/infinity-alt.webp"
+    },
+    {
+      "n": "CACM Esports",
+      "s": "CACM",
+      "logo": "/img/themes/ffcm-latam/teams/cacmesports.webp"
+    },
+    {
+      "n": "Estorm DRK",
+      "s": "ESG",
+      "logo": "/img/themes/ffcm-latam/teams/estormdrk.webp"
+    },
+    {
+      "n": "Bloody Brothers",
+      "s": "BS",
+      "logo": "/img/themes/ffcm-latam/teams/bloodybrothers.webp"
+    },
+    {
+      "n": "9z Team",
+      "s": "9Z",
+      "logo": "/img/themes/ffcm-latam/teams/9zteam.webp",
+      "logoLight": "/img/themes/ffcm-latam/teams/9zteam-alt.webp"
+    },
+    {
+      "n": "HNS Esport",
+      "s": "HNS",
+      "logo": "/img/themes/ffcm-latam/teams/hnsesport.webp",
+      "logoLight": "/img/themes/ffcm-latam/teams/hnsesport-alt.webp"
+    },
+    {
+      "n": "Quisqueya FD",
+      "s": "QFD",
+      "logo": "/img/themes/ffcm-latam/teams/quisqueyafd.webp"
+    },
+    {
+      "n": "Blue Cheese",
+      "s": "BC",
+      "logo": "/img/themes/ffcm-latam/teams/bluecheese.webp"
+    },
+    {
+      "n": "Dragons",
+      "s": "Dragons",
+      "logo": "/img/themes/ffcm-latam/teams/dragons.webp"
+    },
+    {
+      "n": "X9 Esports",
+      "s": "XE",
+      "logo": "/img/themes/ffcm-latam/teams/x9esports.webp"
+    },
+    {
+      "n": "NF E-Sport",
+      "s": "NF",
+      "logo": "/img/themes/ffcm-latam/teams/nfesport.webp"
+    },
+    {
+      "n": "Glow Up",
+      "s": "Glow Up",
+      "logo": "/img/themes/ffcm-latam/teams/glowup.webp",
+      "logoLight": "/img/themes/ffcm-latam/teams/glowup-alt.webp"
+    }
+  ],
+  "players": [
+    {
+      "n": "HAAX",
+      "team": "LYON",
+      "r": 84,
+      "fl": "brazil",
+      "role": "BOMBER",
+      "igl": true,
+      "photo": "/img/themes/ewc/portraits/lyon/haax.webp"
+    },
+    {
+      "n": "GAMEZKING",
+      "team": "LYON",
+      "r": 94,
+      "fl": "chile",
+      "role": "RUSHER",
+      "igl": true,
+      "photo": "/img/themes/ewc/portraits/lyon/gamezking.webp"
+    },
+    {
+      "n": "SOYDELLA",
+      "team": "LYON",
+      "r": 90,
+      "fl": "argentina",
+      "role": "RUSHER"
+    },
+    {
+      "n": "JOKER",
+      "team": "LYON",
+      "r": 93,
+      "fl": "chile",
+      "role": "SUPPORT",
+      "photo": "/img/themes/ewc/portraits/lyon/joker.webp"
+    },
+    {
+      "n": "JOACOZD",
+      "team": "LYON",
+      "r": 95,
+      "fl": "chile",
+      "role": "SUPPORT",
+      "photo": "/img/themes/ewc/portraits/lyon/joacozd.webp"
+    },
+    {
+      "n": "TURBO",
+      "team": "LYON",
+      "r": 87,
+      "fl": "chile",
+      "role": "RUSHER",
+      "photo": "/photos/latam/jogadores/TURBO.webp"
+    },
+    {
+      "n": "BNL",
+      "team": "GunDynasty",
+      "r": 87,
+      "fl": "argentina",
+      "role": "SUPPORT",
+      "igl": true,
+      "photo": "/img/themes/ewc/portraits/gd/bnl.webp"
+    },
+    {
+      "n": "ANDREXZ",
+      "team": "GunDynasty",
+      "r": 86,
+      "fl": "colombia",
+      "role": "BOMBER",
+      "igl": true
+    },
+    {
+      "n": "DAVID444",
+      "team": "GunDynasty",
+      "r": 83,
+      "fl": "dominican-republic",
+      "role": "RUSHER",
+      "photo": "/img/themes/ewc/portraits/gd/david444.webp"
+    },
+    {
+      "n": "RUSHFXP",
+      "team": "GunDynasty",
+      "r": 93,
+      "fl": "chile",
+      "role": "RUSHER"
+    },
+    {
+      "n": "LUKKZ7",
+      "team": "GunDynasty",
+      "r": 84,
+      "fl": "argentina",
+      "role": "SNIPER"
+    },
+    {
+      "n": "DARK10",
+      "team": "Nova Legión",
+      "r": 90,
+      "fl": "colombia",
+      "role": "BOMBER"
+    },
+    {
+      "n": "SEBAS",
+      "team": "Nova Legión",
+      "r": 94,
+      "fl": "colombia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "STRIKE",
+      "team": "Nova Legión",
+      "r": 97,
+      "fl": "brazil",
+      "role": "SUPPORT",
+      "igl": true
+    },
+    {
+      "n": "CARLXS",
+      "team": "Nova Legión",
+      "r": 91,
+      "fl": "mexico",
+      "role": "RUSHER"
+    },
+    {
+      "n": "BETA17",
+      "team": "Nova Legión",
+      "r": 90,
+      "fl": "colombia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "JAIRITOP",
+      "team": "Nova Legión",
+      "r": 79,
+      "fl": "mexico",
+      "role": "RUSHER"
+    },
+    {
+      "n": "MAXI",
+      "team": "Leviatán",
+      "r": 94,
+      "fl": "argentina",
+      "role": "BOMBER",
+      "igl": true
+    },
+    {
+      "n": "JOTA",
+      "team": "Leviatán",
+      "r": 90,
+      "fl": "chile",
+      "role": "RUSHER",
+      "photo": "/photos/latam/jogadores/JOTA.webp"
+    },
+    {
+      "n": "FAQ7",
+      "team": "Leviatán",
+      "r": 86,
+      "fl": "argentina",
+      "role": "RUSHER",
+      "photo": "/photos/latam/jogadores/FAQ7.webp"
+    },
+    {
+      "n": "PACO07",
+      "team": "Leviatán",
+      "r": 94,
+      "fl": "mexico",
+      "role": "SUPPORT"
+    },
+    {
+      "n": "RODRI",
+      "team": "Leviatán",
+      "r": 85,
+      "fl": "argentina",
+      "role": "SUPPORT"
+    },
+    {
+      "n": "BEJOTA",
+      "team": "Leviatán",
+      "r": 89,
+      "fl": "argentina",
+      "role": "RUSHER"
+    },
+    {
+      "n": "CHUCKY",
+      "team": "Infinity",
+      "r": 81,
+      "fl": "brazil",
+      "role": "BOMBER",
+      "igl": true
+    },
+    {
+      "n": "POVEDA",
+      "team": "Infinity",
+      "r": 92,
+      "fl": "colombia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "DAVID9",
+      "team": "Infinity",
+      "r": 94,
+      "fl": "colombia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "PABLOO98",
+      "team": "Infinity",
+      "r": 92,
+      "fl": "mexico",
+      "role": "SUPPORT"
+    },
+    {
+      "n": "VIXOBBY",
+      "team": "Infinity",
+      "r": 88,
+      "fl": "chile",
+      "role": "RUSHER"
+    },
+    {
+      "n": "JUAN",
+      "team": "CACM Esports",
+      "r": 77,
+      "fl": "colombia",
+      "role": "BOMBER"
+    },
+    {
+      "n": "FLOKI",
+      "team": "CACM Esports",
+      "r": 89,
+      "fl": "colombia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "ROLDAN",
+      "team": "CACM Esports",
+      "r": 85,
+      "fl": "argentina",
+      "role": "RUSHER"
+    },
+    {
+      "n": "SMOKE",
+      "team": "CACM Esports",
+      "r": 93,
+      "fl": "chile",
+      "role": "SUPPORT",
+      "igl": true
+    },
+    {
+      "n": "LEXXO9",
+      "team": "CACM Esports",
+      "r": 88,
+      "fl": "argentina",
+      "role": "RUSHER"
+    },
+    {
+      "n": "MADDY",
+      "team": "CACM Esports",
+      "r": 77,
+      "fl": "chile",
+      "role": "SUPPORT"
+    },
+    {
+      "n": "MOLINA",
+      "team": "Estorm DRK",
+      "r": 89,
+      "fl": "argentina",
+      "role": "SUPPORT",
+      "igl": true
+    },
+    {
+      "n": "KINN",
+      "team": "Estorm DRK",
+      "r": 90,
+      "fl": "chile",
+      "role": "RUSHER"
+    },
+    {
+      "n": "TRIXX",
+      "team": "Estorm DRK",
+      "r": 77,
+      "fl": "ecuador",
+      "role": "RUSHER"
+    },
+    {
+      "n": "MACUIN",
+      "team": "Estorm DRK",
+      "r": 81,
+      "fl": "colombia",
+      "role": "SUPPORT"
+    },
+    {
+      "n": "MATYZN",
+      "team": "Estorm DRK",
+      "r": 81,
+      "fl": "chile",
+      "role": "RUSHER"
+    },
+    {
+      "n": "JOACO",
+      "team": "Estorm DRK",
+      "r": 88,
+      "fl": "chile",
+      "role": "RUSHER"
+    },
+    {
+      "n": "LOPESXL",
+      "team": "Bloody Brothers",
+      "r": 88,
+      "fl": "brazil",
+      "role": "SUPPORT",
+      "igl": true
+    },
+    {
+      "n": "SHYRO",
+      "team": "Bloody Brothers",
+      "r": 85,
+      "fl": "colombia",
+      "role": "BOMBER"
+    },
+    {
+      "n": "VEGATHK",
+      "team": "Bloody Brothers",
+      "r": 85,
+      "fl": "colombia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "VENE",
+      "team": "Bloody Brothers",
+      "r": 86,
+      "fl": "venezuela",
+      "role": "RUSHER"
+    },
+    {
+      "n": "WASON",
+      "team": "Bloody Brothers",
+      "r": 77,
+      "fl": "mexico",
+      "role": "SUPPORT"
+    },
+    {
+      "n": "CHIX",
+      "team": "9z Team",
+      "r": 91,
+      "fl": "chile",
+      "role": "SUPPORT",
+      "igl": true
+    },
+    {
+      "n": "PINGUI",
+      "team": "9z Team",
+      "r": 89,
+      "fl": "colombia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "NICOZADA",
+      "team": "9z Team",
+      "r": 91,
+      "fl": "chile",
+      "role": "RUSHER"
+    },
+    {
+      "n": "CHRIS",
+      "team": "9z Team",
+      "r": 73,
+      "fl": "mexico",
+      "role": "BOMBER"
+    },
+    {
+      "n": "SEBASBBY",
+      "team": "9z Team",
+      "r": 80,
+      "fl": "mexico",
+      "role": "RUSHER"
+    },
+    {
+      "n": "ISAIASZXX",
+      "team": "HNS Esport",
+      "r": 83,
+      "fl": "argentina",
+      "role": "BOMBER"
+    },
+    {
+      "n": "SOUZA",
+      "team": "HNS Esport",
+      "r": 85,
+      "fl": "chile",
+      "role": "RUSHER"
+    },
+    {
+      "n": "ISAIAS",
+      "team": "HNS Esport",
+      "r": 90,
+      "fl": "ecuador",
+      "role": "SUPPORT",
+      "igl": true
+    },
+    {
+      "n": "YZFORY",
+      "team": "HNS Esport",
+      "r": 77,
+      "fl": "ecuador",
+      "role": "RUSHER"
+    },
+    {
+      "n": "PIEROXY",
+      "team": "HNS Esport",
+      "r": 79,
+      "fl": "peru",
+      "role": "RUSHER"
+    },
+    {
+      "n": "QLUSO",
+      "team": "Quisqueya FD",
+      "r": 88,
+      "fl": "argentina",
+      "role": "BOMBER",
+      "igl": true,
+      "photo": "/photos/latam/jogadores/QLUSO.webp"
+    },
+    {
+      "n": "ELITE",
+      "team": "Quisqueya FD",
+      "r": 90,
+      "fl": "argentina",
+      "role": "SUPPORT"
+    },
+    {
+      "n": "PIPELAY",
+      "team": "Quisqueya FD",
+      "r": 85,
+      "fl": "colombia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "LEITO",
+      "team": "Quisqueya FD",
+      "r": 85,
+      "fl": "argentina",
+      "role": "RUSHER"
+    },
+    {
+      "n": "JUANITO",
+      "team": "Quisqueya FD",
+      "r": 77,
+      "fl": "colombia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "ESTEBAN",
+      "team": "Blue Cheese",
+      "r": 85,
+      "fl": "chile",
+      "role": "RUSHER"
+    },
+    {
+      "n": "JOSTIN",
+      "team": "Blue Cheese",
+      "r": 82,
+      "fl": "ecuador",
+      "role": "BOMBER"
+    },
+    {
+      "n": "STU",
+      "team": "Blue Cheese",
+      "r": 89,
+      "fl": "peru",
+      "role": "SUPPORT"
+    },
+    {
+      "n": "NARANJO",
+      "team": "Blue Cheese",
+      "r": 81,
+      "fl": "colombia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "KROWA",
+      "team": "Blue Cheese",
+      "r": 77,
+      "fl": "argentina",
+      "role": "BOMBER",
+      "igl": true
+    },
+    {
+      "n": "AXEL",
+      "team": "Dragons",
+      "r": 77,
+      "fl": "mexico",
+      "role": "RUSHER"
+    },
+    {
+      "n": "BROWN77",
+      "team": "Dragons",
+      "r": 77,
+      "fl": "guatemala",
+      "role": "RUSHER"
+    },
+    {
+      "n": "CAMILO",
+      "team": "Dragons",
+      "r": 77,
+      "fl": "colombia",
+      "role": "SUPPORT"
+    },
+    {
+      "n": "PADRON",
+      "team": "Dragons",
+      "r": 77,
+      "fl": "mexico",
+      "role": "RUSHER"
+    },
+    {
+      "n": "RUBEN",
+      "team": "Dragons",
+      "r": 77,
+      "fl": "mexico",
+      "role": "SUPPORT"
+    },
+    {
+      "n": "DANNY",
+      "team": "X9 Esports",
+      "r": 83,
+      "fl": "colombia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "NAIMZADA",
+      "team": "X9 Esports",
+      "r": 83,
+      "fl": "mexico",
+      "role": "RUSHER"
+    },
+    {
+      "n": "TIAGO",
+      "team": "X9 Esports",
+      "r": 83,
+      "fl": "ecuador",
+      "role": "RUSHER"
+    },
+    {
+      "n": "SANTI",
+      "team": "X9 Esports",
+      "r": 83,
+      "fl": "colombia",
+      "role": "BOMBER"
+    },
+    {
+      "n": "AGUZWP",
+      "team": "NF E-Sport",
+      "r": 77,
+      "fl": "argentina",
+      "role": "BOMBER"
+    },
+    {
+      "n": "ARXN7",
+      "team": "NF E-Sport",
+      "r": 82,
+      "fl": "peru",
+      "role": "SUPPORT"
+    },
+    {
+      "n": "BRAZIL",
+      "team": "NF E-Sport",
+      "r": 77,
+      "fl": "uruguay",
+      "role": "SUPPORT"
+    },
+    {
+      "n": "FER",
+      "team": "NF E-Sport",
+      "r": 91,
+      "fl": "paraguay",
+      "role": "RUSHER"
+    },
+    {
+      "n": "N1NJAGOD",
+      "team": "NF E-Sport",
+      "r": 77,
+      "fl": "chile",
+      "role": "RUSHER"
+    },
+    {
+      "n": "GUTI",
+      "team": "Glow Up",
+      "r": 77,
+      "fl": "argentina",
+      "role": "SUPPORT"
+    },
+    {
+      "n": "TIKI",
+      "team": "Glow Up",
+      "r": 77,
+      "fl": "argentina",
+      "role": "RUSHER"
+    },
+    {
+      "n": "KEO",
+      "team": "Glow Up",
+      "r": 77,
+      "fl": "argentina",
+      "role": "RUSHER"
+    },
+    {
+      "n": "PARCE",
+      "team": "Glow Up",
+      "r": 77,
+      "fl": "colombia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "SANTI",
+      "team": "Glow Up",
+      "r": 77,
+      "fl": "argentina",
+      "role": "RUSHER"
+    }
+  ],
+  "coaches": [],
+  "analysts": []
+}

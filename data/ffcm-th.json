@@ -1,0 +1,351 @@
+{
+  "teams": [
+    {
+      "n": "Team Falcons",
+      "s": "FLCN",
+      "logo": "/img/themes/ffcm-th/teams/teamfalcons.webp"
+    },
+    {
+      "n": "Buriram United Esports",
+      "s": "BRU",
+      "logo": "/img/themes/ffcm-th/teams/buriramunitedesports.webp"
+    },
+    {
+      "n": "Twisted Minds",
+      "s": "TWIS",
+      "logo": "/img/themes/ffcm-th/teams/twistedminds.webp"
+    },
+    {
+      "n": "Team Akkee",
+      "s": "TA",
+      "logo": "/img/themes/ffcm-th/teams/teamakkee.webp"
+    },
+    {
+      "n": "Not From Here",
+      "s": "NFH",
+      "logo": "/img/themes/ffcm-th/teams/notfromhere.webp"
+    },
+    {
+      "n": "Patang Esports",
+      "s": "PE",
+      "logo": "/img/themes/ffcm-th/teams/patangesports.webp"
+    },
+    {
+      "n": "Avida",
+      "s": "AV",
+      "logo": "/img/themes/ffcm-th/teams/avida.webp",
+      "logoLight": "/img/themes/ffcm-th/teams/avida-alt.webp"
+    },
+    {
+      "n": "Ninja",
+      "s": "Ninja",
+      "logo": "/img/themes/ffcm-th/teams/ninja.webp",
+      "logoLight": "/img/themes/ffcm-th/teams/ninja-alt.webp"
+    }
+  ],
+  "players": [
+    {
+      "n": "ONFIRE",
+      "team": "Team Falcons",
+      "r": 87,
+      "fl": "thailand",
+      "role": "RUSHER",
+      "photo": "/img/themes/ewc/portraits/falc/onfire.webp"
+    },
+    {
+      "n": "PEENA",
+      "team": "Team Falcons",
+      "r": 90,
+      "fl": "thailand",
+      "role": "BOMBER",
+      "photo": "/img/themes/ewc/portraits/falc/peena.webp"
+    },
+    {
+      "n": "LIMIT",
+      "team": "Team Falcons",
+      "r": 90,
+      "fl": "thailand",
+      "role": "SNIPER",
+      "igl": true,
+      "photo": "/img/themes/ewc/portraits/falc/limit.webp"
+    },
+    {
+      "n": "KERORO",
+      "team": "Team Falcons",
+      "r": 86,
+      "fl": "thailand",
+      "role": "SNIPER",
+      "photo": "/img/themes/ewc/portraits/falc/keroro.webp"
+    },
+    {
+      "n": "PORPOR",
+      "team": "Team Falcons",
+      "r": 86,
+      "fl": "thailand",
+      "role": "RUSHER",
+      "photo": "/img/themes/sea/portraits/teamfalcons/porpor.webp"
+    },
+    {
+      "n": "GETNA",
+      "team": "Buriram United Esports",
+      "r": 89,
+      "fl": "thailand",
+      "role": "RUSHER",
+      "photo": "/globals/players/GETNA777.webp"
+    },
+    {
+      "n": "JOENA",
+      "team": "Buriram United Esports",
+      "r": 93,
+      "fl": "thailand",
+      "role": "BOMBER",
+      "igl": true,
+      "photo": "/img/themes/ewc/portraits/bru/joena.webp"
+    },
+    {
+      "n": "WASSANA",
+      "team": "Buriram United Esports",
+      "r": 90,
+      "fl": "thailand",
+      "role": "RUSHER",
+      "photo": "/img/themes/ewc/portraits/bru/wassana.webp"
+    },
+    {
+      "n": "MOSHI",
+      "team": "Buriram United Esports",
+      "r": 94,
+      "fl": "thailand",
+      "role": "SNIPER",
+      "photo": "/img/themes/ewc/portraits/bru/moshi.webp"
+    },
+    {
+      "n": "TERNA",
+      "team": "Buriram United Esports",
+      "r": 83,
+      "fl": "thailand",
+      "role": "RUSHER",
+      "photo": "/img/themes/ewc/portraits/bru/terna.webp"
+    },
+    {
+      "n": "XPOZY",
+      "team": "Twisted Minds",
+      "r": 88,
+      "fl": "thailand",
+      "role": "SNIPER",
+      "photo": "/img/themes/ewc/portraits/twis/xpozy.webp"
+    },
+    {
+      "n": "THEBAS",
+      "team": "Twisted Minds",
+      "r": 89,
+      "fl": "thailand",
+      "role": "RUSHER",
+      "photo": "/img/themes/ewc/portraits/twis/thebas.webp"
+    },
+    {
+      "n": "DIAMOND",
+      "team": "Twisted Minds",
+      "r": 90,
+      "fl": "thailand",
+      "role": "BOMBER",
+      "igl": true,
+      "photo": "/img/themes/ewc/portraits/twis/diamond.webp"
+    },
+    {
+      "n": "JUMP",
+      "team": "Twisted Minds",
+      "r": 84,
+      "fl": "thailand",
+      "role": "RUSHER",
+      "photo": "/img/themes/ewc/portraits/twis/jump.webp"
+    },
+    {
+      "n": "COUGAR",
+      "team": "Twisted Minds",
+      "r": 81,
+      "fl": "thailand",
+      "role": "RUSHER",
+      "photo": "/img/themes/ewc/portraits/twis/cougar.webp"
+    },
+    {
+      "n": "RESET",
+      "team": "Team Akkee",
+      "r": 82,
+      "fl": "thailand",
+      "role": "RUSHER",
+      "igl": true
+    },
+    {
+      "n": "JLX",
+      "team": "Team Akkee",
+      "r": 88,
+      "fl": "thailand",
+      "role": "RUSHER"
+    },
+    {
+      "n": "PHUWARAK",
+      "team": "Team Akkee",
+      "r": 82,
+      "fl": "thailand",
+      "role": "SNIPER",
+      "igl": true,
+      "photo": "/img/themes/sea/portraits/teamakkee/phuwarak.webp"
+    },
+    {
+      "n": "FIX",
+      "team": "Team Akkee",
+      "r": 82,
+      "fl": "thailand",
+      "role": "RUSHER"
+    },
+    {
+      "n": "GOOFA",
+      "team": "Team Akkee",
+      "r": 88,
+      "fl": "thailand",
+      "role": "RUSHER"
+    },
+    {
+      "n": "NUTPC_K",
+      "team": "Not From Here",
+      "r": 87,
+      "fl": "thailand",
+      "role": "RUSHER"
+    },
+    {
+      "n": "JKKYUX",
+      "team": "Not From Here",
+      "r": 87,
+      "fl": "thailand",
+      "role": "RUSHER"
+    },
+    {
+      "n": "LOOK",
+      "team": "Not From Here",
+      "r": 87,
+      "fl": "thailand",
+      "role": "RUSHER"
+    },
+    {
+      "n": "SYCOB",
+      "team": "Not From Here",
+      "r": 87,
+      "fl": "thailand",
+      "role": "RUSHER"
+    },
+    {
+      "n": "ONGREE",
+      "team": "Not From Here",
+      "r": 87,
+      "fl": "thailand",
+      "role": "RUSHER"
+    },
+    {
+      "n": "THOMAS",
+      "team": "Patang Esports",
+      "r": 77,
+      "fl": "thailand",
+      "role": "RUSHER"
+    },
+    {
+      "n": "ARMIN",
+      "team": "Patang Esports",
+      "r": 77,
+      "fl": "thailand",
+      "role": "RUSHER"
+    },
+    {
+      "n": "OATNA",
+      "team": "Patang Esports",
+      "r": 77,
+      "fl": "thailand",
+      "role": "RUSHER"
+    },
+    {
+      "n": "MARIUSZ",
+      "team": "Patang Esports",
+      "r": 77,
+      "fl": "thailand",
+      "role": "RUSHER"
+    },
+    {
+      "n": "REGEN",
+      "team": "Patang Esports",
+      "r": 77,
+      "fl": "thailand",
+      "role": "RUSHER"
+    },
+    {
+      "n": "ANUSIT",
+      "team": "Avida",
+      "r": 80,
+      "fl": "thailand",
+      "role": "RUSHER"
+    },
+    {
+      "n": "TAWAN",
+      "team": "Avida",
+      "r": 80,
+      "fl": "thailand",
+      "role": "RUSHER"
+    },
+    {
+      "n": "PABLO",
+      "team": "Avida",
+      "r": 80,
+      "fl": "thailand",
+      "role": "RUSHER"
+    },
+    {
+      "n": "LONGKONG",
+      "team": "Avida",
+      "r": 80,
+      "fl": "thailand",
+      "role": "RUSHER"
+    },
+    {
+      "n": "FAHNA",
+      "team": "Avida",
+      "r": 90,
+      "fl": "thailand",
+      "role": "RUSHER"
+    },
+    {
+      "n": "ZIWA",
+      "team": "Ninja",
+      "r": 77,
+      "fl": "thailand",
+      "role": "RUSHER"
+    },
+    {
+      "n": "EUROXZ",
+      "team": "Ninja",
+      "r": 77,
+      "fl": "thailand",
+      "role": "RUSHER"
+    },
+    {
+      "n": "RIKKAXZ",
+      "team": "Ninja",
+      "r": 77,
+      "fl": "thailand",
+      "role": "RUSHER"
+    },
+    {
+      "n": "NORWAYZ",
+      "team": "Ninja",
+      "r": 77,
+      "fl": "thailand",
+      "role": "RUSHER"
+    },
+    {
+      "n": "DARKNESS",
+      "team": "Ninja",
+      "r": 77,
+      "fl": "thailand",
+      "role": "RUSHER"
+    }
+  ],
+  "coaches": [],
+  "analysts": []
+}

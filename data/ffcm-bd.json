@@ -1,0 +1,345 @@
+{
+  "teams": [
+    {
+      "n": "Red Hawks",
+      "s": "RH",
+      "logo": "/img/themes/ffcm-bd/teams/redhawks.webp"
+    },
+    {
+      "n": "Zodiac Esports",
+      "s": "ZE",
+      "logo": "/img/themes/ffcm-bd/teams/zodiacesports.webp"
+    },
+    {
+      "n": "T4B Official",
+      "s": "TO",
+      "logo": "/img/themes/ffcm-bd/teams/t4bofficial.webp"
+    },
+    {
+      "n": "Noxious Blaze",
+      "s": "NB",
+      "logo": "/img/themes/ffcm-bd/teams/noxiousblaze.webp",
+      "logoLight": "/img/themes/ffcm-bd/teams/noxiousblaze-alt.webp"
+    },
+    {
+      "n": "OFC Esports",
+      "s": "OE",
+      "logo": "/img/themes/ffcm-bd/teams/ofcesports.webp"
+    },
+    {
+      "n": "Reflex United",
+      "s": "RU",
+      "logo": "/img/themes/ffcm-bd/teams/reflexunited.webp",
+      "logoLight": "/img/themes/ffcm-bd/teams/reflexunited-alt.webp"
+    },
+    {
+      "n": "VEXIS",
+      "s": "VEXIS",
+      "logo": "/img/themes/ffcm-bd/teams/vexis.webp",
+      "logoLight": "/img/themes/ffcm-bd/teams/vexis-alt.webp"
+    },
+    {
+      "n": "The Goat",
+      "s": "The Goat",
+      "logo": "/img/themes/ffcm-bd/teams/thegoat.webp"
+    }
+  ],
+  "players": [
+    {
+      "n": "BLADE",
+      "team": "Red Hawks",
+      "r": 89,
+      "fl": "bangladesh",
+      "role": "RUSHER"
+    },
+    {
+      "n": "NEJAD",
+      "team": "Red Hawks",
+      "r": 89,
+      "fl": "bangladesh",
+      "role": "RUSHER"
+    },
+    {
+      "n": "KUTTUSH",
+      "team": "Red Hawks",
+      "r": 89,
+      "fl": "bangladesh",
+      "role": "RUSHER"
+    },
+    {
+      "n": "RAHAT",
+      "team": "Red Hawks",
+      "r": 89,
+      "fl": "bangladesh",
+      "role": "RUSHER"
+    },
+    {
+      "n": "KAFI",
+      "team": "Red Hawks",
+      "r": 89,
+      "fl": "bangladesh",
+      "role": "RUSHER"
+    },
+    {
+      "n": "VOLTE",
+      "team": "Zodiac Esports",
+      "r": 77,
+      "fl": "bangladesh",
+      "role": "RUSHER"
+    },
+    {
+      "n": "SHUVO1",
+      "team": "Zodiac Esports",
+      "r": 77,
+      "fl": "bangladesh",
+      "role": "RUSHER"
+    },
+    {
+      "n": "HEYBABY",
+      "team": "Zodiac Esports",
+      "r": 77,
+      "fl": "bangladesh",
+      "role": "RUSHER"
+    },
+    {
+      "n": "FLAMEX",
+      "team": "Zodiac Esports",
+      "r": 77,
+      "fl": "bangladesh",
+      "role": "RUSHER"
+    },
+    {
+      "n": "RIYADI",
+      "team": "Zodiac Esports",
+      "r": 77,
+      "fl": "bangladesh",
+      "role": "RUSHER"
+    },
+    {
+      "n": "CAPTAIN",
+      "team": "T4B Official",
+      "r": 90,
+      "fl": "bangladesh",
+      "role": "RUSHER"
+    },
+    {
+      "n": "CHAMPZZZ",
+      "team": "T4B Official",
+      "r": 90,
+      "fl": "bangladesh",
+      "role": "RUSHER"
+    },
+    {
+      "n": "MAYANNN",
+      "team": "T4B Official",
+      "r": 90,
+      "fl": "bangladesh",
+      "role": "RUSHER"
+    },
+    {
+      "n": "ZIHAD",
+      "team": "T4B Official",
+      "r": 90,
+      "fl": "bangladesh",
+      "role": "RUSHER"
+    },
+    {
+      "n": "MEHERAB",
+      "team": "T4B Official",
+      "r": 90,
+      "fl": "bangladesh",
+      "role": "RUSHER"
+    },
+    {
+      "n": "JOKERX",
+      "team": "Noxious Blaze",
+      "r": 77,
+      "fl": "bangladesh",
+      "role": "RUSHER"
+    },
+    {
+      "n": "MANGO",
+      "team": "Noxious Blaze",
+      "r": 77,
+      "fl": "bangladesh",
+      "role": "RUSHER"
+    },
+    {
+      "n": "RAFI",
+      "team": "Noxious Blaze",
+      "r": 77,
+      "fl": "bangladesh",
+      "role": "RUSHER"
+    },
+    {
+      "n": "CYCLONE",
+      "team": "Noxious Blaze",
+      "r": 77,
+      "fl": "bangladesh",
+      "role": "RUSHER"
+    },
+    {
+      "n": "REBELX",
+      "team": "Noxious Blaze",
+      "r": 77,
+      "fl": "bangladesh",
+      "role": "RUSHER"
+    },
+    {
+      "n": "FLICKER",
+      "team": "OFC Esports",
+      "r": 87,
+      "fl": "bangladesh",
+      "role": "RUSHER"
+    },
+    {
+      "n": "TENNYSON",
+      "team": "OFC Esports",
+      "r": 87,
+      "fl": "bangladesh",
+      "role": "RUSHER"
+    },
+    {
+      "n": "GODSEND",
+      "team": "OFC Esports",
+      "r": 87,
+      "fl": "bangladesh",
+      "role": "RUSHER"
+    },
+    {
+      "n": "ZATCH",
+      "team": "OFC Esports",
+      "r": 87,
+      "fl": "bangladesh",
+      "role": "RUSHER"
+    },
+    {
+      "n": "RUSTY07",
+      "team": "OFC Esports",
+      "r": 87,
+      "fl": "bangladesh",
+      "role": "RUSHER"
+    },
+    {
+      "n": "FAHIM",
+      "team": "Reflex United",
+      "r": 88,
+      "fl": "bangladesh",
+      "role": "RUSHER"
+    },
+    {
+      "n": "TAKLA",
+      "team": "Reflex United",
+      "r": 88,
+      "fl": "bangladesh",
+      "role": "RUSHER"
+    },
+    {
+      "n": "AIMBOT",
+      "team": "Reflex United",
+      "r": 88,
+      "fl": "bangladesh",
+      "role": "RUSHER"
+    },
+    {
+      "n": "KRAKEN",
+      "team": "Reflex United",
+      "r": 88,
+      "fl": "bangladesh",
+      "role": "RUSHER"
+    },
+    {
+      "n": "TAHSEEN",
+      "team": "Reflex United",
+      "r": 88,
+      "fl": "bangladesh",
+      "role": "RUSHER"
+    },
+    {
+      "n": "REAWAKE",
+      "team": "VEXIS",
+      "r": 89,
+      "fl": "bangladesh",
+      "role": "RUSHER"
+    },
+    {
+      "n": "TAJZ",
+      "team": "VEXIS",
+      "r": 89,
+      "fl": "bangladesh",
+      "role": "RUSHER"
+    },
+    {
+      "n": "GOXO",
+      "team": "VEXIS",
+      "r": 89,
+      "fl": "bangladesh",
+      "role": "RUSHER"
+    },
+    {
+      "n": "AZOIC",
+      "team": "VEXIS",
+      "r": 89,
+      "fl": "bangladesh",
+      "role": "RUSHER"
+    },
+    {
+      "n": "ELECTRO",
+      "team": "VEXIS",
+      "r": 89,
+      "fl": "bangladesh",
+      "role": "RUSHER"
+    },
+    {
+      "n": "SHARINX",
+      "team": "The Goat",
+      "r": 90,
+      "fl": "bangladesh",
+      "role": "RUSHER"
+    },
+    {
+      "n": "MANIK",
+      "team": "The Goat",
+      "r": 90,
+      "fl": "bangladesh",
+      "role": "RUSHER"
+    },
+    {
+      "n": "SAJIDX",
+      "team": "The Goat",
+      "r": 90,
+      "fl": "bangladesh",
+      "role": "RUSHER"
+    },
+    {
+      "n": "RAFIM",
+      "team": "The Goat",
+      "r": 90,
+      "fl": "bangladesh",
+      "role": "RUSHER"
+    },
+    {
+      "n": "REXAN",
+      "team": "The Goat",
+      "r": 90,
+      "fl": "bangladesh",
+      "role": "RUSHER"
+    }
+  ],
+  "coaches": [
+    {
+      "n": "SELZER",
+      "team": "T4B Official",
+      "r": 90,
+      "fl": "india"
+    }
+  ],
+  "analysts": [
+    {
+      "n": "VAIBHAV",
+      "team": "Reflex United",
+      "r": 88,
+      "fl": "india"
+    }
+  ]
+}

@@ -1,0 +1,375 @@
+{
+  "teams": [
+    {
+      "n": "Argon MY",
+      "s": "ARG",
+      "logo": "/img/themes/ffcm-my1/teams/argonmy.webp"
+    },
+    {
+      "n": "Expand",
+      "s": "Expand",
+      "logo": "/img/themes/ffcm-my1/teams/expand.webp"
+    },
+    {
+      "n": "EWG",
+      "s": "EWG",
+      "logo": "/img/themes/ffcm-my1/teams/ewg.webp"
+    },
+    {
+      "n": "Aurora Gaming",
+      "s": "AUR",
+      "logo": "/img/themes/ffcm-my1/teams/auroragaming.webp"
+    },
+    {
+      "n": "Maqna Esports Club",
+      "s": "MEC",
+      "logo": "/img/themes/ffcm-my1/teams/maqnaesportsclub.webp"
+    },
+    {
+      "n": "Lost Boyz",
+      "s": "LB",
+      "logo": "/img/themes/ffcm-my1/teams/lostboyz.webp",
+      "logoLight": "/img/themes/ffcm-my1/teams/lostboyz-alt.webp"
+    },
+    {
+      "n": "NoXscape",
+      "s": "NoXscape",
+      "logo": "/img/themes/ffcm-my1/teams/noxscape.webp",
+      "logoLight": "/img/themes/ffcm-my1/teams/noxscape-alt.webp"
+    },
+    {
+      "n": "Team Haq",
+      "s": "Team Haq",
+      "logo": "/img/themes/ffcm-my1/teams/teamhaq.webp"
+    }
+  ],
+  "players": [
+    {
+      "n": "TRAPZ",
+      "team": "Argon MY",
+      "r": 80,
+      "fl": "malaysia",
+      "role": "RUSHER",
+      "photo": "/img/themes/sea1/portraits/trapz.webp"
+    },
+    {
+      "n": "FAIZZ",
+      "team": "Argon MY",
+      "r": 80,
+      "fl": "malaysia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "NOKII",
+      "team": "Argon MY",
+      "r": 80,
+      "fl": "malaysia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "ALIFF",
+      "team": "Argon MY",
+      "r": 80,
+      "fl": "malaysia",
+      "role": "RUSHER",
+      "photo": "/img/themes/sea/portraits/maqnaesports/aliff.webp"
+    },
+    {
+      "n": "AJIMMBOO",
+      "team": "Argon MY",
+      "r": 80,
+      "fl": "malaysia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "VALT",
+      "team": "Expand",
+      "r": 77,
+      "fl": "malaysia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "AFIQQ",
+      "team": "Expand",
+      "r": 77,
+      "fl": "malaysia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "LUQYY",
+      "team": "Expand",
+      "r": 77,
+      "fl": "malaysia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "MIKIDD",
+      "team": "Expand",
+      "r": 77,
+      "fl": "malaysia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "XEON77",
+      "team": "Expand",
+      "r": 77,
+      "fl": "malaysia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "AKIDD",
+      "team": "EWG",
+      "r": 90,
+      "fl": "malaysia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "FUZAN",
+      "team": "EWG",
+      "r": 90,
+      "fl": "malaysia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "RAPAL",
+      "team": "EWG",
+      "r": 90,
+      "fl": "indonesia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "XYBER",
+      "team": "EWG",
+      "r": 90,
+      "fl": "malaysia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "HAMIMM",
+      "team": "EWG",
+      "r": 90,
+      "fl": "malaysia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "THEAXEL",
+      "team": "Aurora Gaming",
+      "r": 79,
+      "fl": "malaysia",
+      "role": "SNIPER",
+      "photo": "/img/themes/ewc/portraits/aur/theaxel.webp"
+    },
+    {
+      "n": "JUN",
+      "team": "Aurora Gaming",
+      "r": 79,
+      "fl": "malaysia",
+      "role": "BOMBER",
+      "igl": true,
+      "photo": "/img/themes/ewc/portraits/aur/jun.webp"
+    },
+    {
+      "n": "ZUEZZ",
+      "team": "Aurora Gaming",
+      "r": 81,
+      "fl": "malaysia",
+      "role": "RUSHER",
+      "photo": "/img/themes/ewc/portraits/aur/zuezz.webp"
+    },
+    {
+      "n": "AZRIEL",
+      "team": "Aurora Gaming",
+      "r": 75,
+      "fl": "indonesia",
+      "role": "RUSHER",
+      "photo": "/img/themes/ewc/portraits/aur/azriel.webp"
+    },
+    {
+      "n": "YASTA",
+      "team": "Aurora Gaming",
+      "r": 80,
+      "fl": "malaysia",
+      "role": "RUSHER",
+      "photo": "/img/themes/ewc/portraits/aur/yasta.webp"
+    },
+    {
+      "n": "YANNZ",
+      "team": "Maqna Esports Club",
+      "r": 86,
+      "fl": "malaysia",
+      "role": "RUSHER",
+      "igl": true,
+      "photo": "/img/themes/sea/portraits/maqnaesports/yannz.webp"
+    },
+    {
+      "n": "WINZZY",
+      "team": "Maqna Esports Club",
+      "r": 86,
+      "fl": "malaysia",
+      "role": "RUSHER",
+      "photo": "/img/themes/sea/portraits/maqnaesports/winzzy.webp"
+    },
+    {
+      "n": "GETBU",
+      "team": "Maqna Esports Club",
+      "r": 86,
+      "fl": "malaysia",
+      "role": "RUSHER",
+      "igl": true,
+      "photo": "/img/themes/sea/portraits/maqnaesports/getbu.webp"
+    },
+    {
+      "n": "DRIANN",
+      "team": "Maqna Esports Club",
+      "r": 80,
+      "fl": "indonesia",
+      "role": "RUSHER",
+      "photo": "/img/themes/sea1/portraits/driann.webp"
+    },
+    {
+      "n": "VIRUZ",
+      "team": "Maqna Esports Club",
+      "r": 80,
+      "fl": "indonesia",
+      "role": "RUSHER",
+      "photo": "/img/themes/sea/portraits/maqnaesports/viruzz.webp"
+    },
+    {
+      "n": "RAINE",
+      "team": "Lost Boyz",
+      "r": 77,
+      "fl": "malaysia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "CHENG",
+      "team": "Lost Boyz",
+      "r": 77,
+      "fl": "malaysia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "XROY",
+      "team": "Lost Boyz",
+      "r": 77,
+      "fl": "malaysia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "GHAAA",
+      "team": "Lost Boyz",
+      "r": 77,
+      "fl": "indonesia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "TIEFYCHUY",
+      "team": "Lost Boyz",
+      "r": 77,
+      "fl": "malaysia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "SAWIE",
+      "team": "NoXscape",
+      "r": 77,
+      "fl": "malaysia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "ZAFRANG",
+      "team": "NoXscape",
+      "r": 77,
+      "fl": "malaysia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "YUHAA",
+      "team": "NoXscape",
+      "r": 77,
+      "fl": "malaysia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "RENZO4X",
+      "team": "NoXscape",
+      "r": 77,
+      "role": "RUSHER"
+    },
+    {
+      "n": "XELL",
+      "team": "NoXscape",
+      "r": 77,
+      "fl": "malaysia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "MIK4CA",
+      "team": "Team Haq",
+      "r": 89,
+      "fl": "malaysia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "RAJAA",
+      "team": "Team Haq",
+      "r": 89,
+      "fl": "malaysia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "CRABZY",
+      "team": "Team Haq",
+      "r": 89,
+      "fl": "malaysia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "KENSHIN",
+      "team": "Team Haq",
+      "r": 89,
+      "role": "RUSHER"
+    },
+    {
+      "n": "RYUU",
+      "team": "Team Haq",
+      "r": 89,
+      "fl": "indonesia",
+      "role": "RUSHER"
+    }
+  ],
+  "coaches": [
+    {
+      "n": "RNDY",
+      "team": "EWG",
+      "r": 90,
+      "fl": "indonesia"
+    },
+    {
+      "n": "MYPUTRA",
+      "team": "Aurora Gaming",
+      "r": 72,
+      "fl": "indonesia",
+      "photo": "/img/themes/ewc/portraits/aur/myputra.webp"
+    },
+    {
+      "n": "CUPAY",
+      "team": "Maqna Esports Club",
+      "r": 88,
+      "fl": "indonesia"
+    },
+    {
+      "n": "RAINE",
+      "team": "Lost Boyz",
+      "r": 77,
+      "fl": "malaysia"
+    },
+    {
+      "n": "ALONG",
+      "team": "NoXscape",
+      "r": 77,
+      "fl": "malaysia"
+    }
+  ],
+  "analysts": []
+}

@@ -436,7 +436,7 @@
   function canPick(s) {
     const c = s?.ch;
     return !!(s?.st === "champ" && c?.mode === "br" && c.nextMap && !c.live &&
-      (c.pick || (!c.busy && !c.auto)) && !s.spectator && s.me >= 0 && (!c.ids || c.ids.includes(s.me)));
+      c.pick && pickRemaining(c) > 0 && !s.spectator && s.me >= 0 && (!c.ids || c.ids.includes(s.me)));
   }
   let pickMode = "drop", pickLeft = null, pickT0 = 0, geraAim = false, geraSending = false, lastMouse = null, aimNow = () => {}, onKey = null, keyBound = false;
   let geraBuyRequest = null;
@@ -668,7 +668,7 @@
     setHTML(view.help, "help", tabs + `<span>` + (picking
       ? (pickMode === "drop"
         ? esc(t_("Clique no mapa para escolher onde {0} cai.", me?.name || ""))
-        : esc(t_(c.pick ? "Marque a rotação de {0} (até {1}) e clique em Pronto." : "Marque a rotação de {0} (até {1}) antes do início.", me?.name || "", MAX_ROT)))
+        : esc(t_("Marque a rotação de {0} (até {1}) e clique em Pronto.", me?.name || "", MAX_ROT)))
       : c.pick ? esc(t_("Os técnicos estão escolhendo a queda e a rotação."))
       : esc(t_("Aguardando o início da queda."))) + `</span>` +
       (planWarning && samePlan(s, planWarning) && Date.now() < planWarning.until ? `<span class="warn" role="status">${esc(t_("A alteração da rota não foi confirmada. Tente novamente."))}</span>` : "") +

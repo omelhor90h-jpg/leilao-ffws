@@ -1,0 +1,748 @@
+{
+  "teams": [
+    {
+      "n": "Team Hind",
+      "s": "TH",
+      "logo": "/img/themes/ffmai1/teams/teamhind.webp"
+    },
+    {
+      "n": "Titanic",
+      "s": "Titanic",
+      "logo": "/img/themes/ffmai1/teams/titanic.webp"
+    },
+    {
+      "n": "Team Akkee",
+      "s": "TA",
+      "logo": "/img/themes/ffmai1/teams/teamakkee.webp"
+    },
+    {
+      "n": "Dewa United Horus",
+      "s": "DUH",
+      "logo": "/img/themes/ffmai1/teams/dewaunitedhorus.webp"
+    },
+    {
+      "n": "Pandora Stars",
+      "s": "PS",
+      "logo": "/img/themes/ffmai1/teams/pandorastars.webp"
+    },
+    {
+      "n": "Expand",
+      "s": "Expand",
+      "logo": "/img/themes/ffmai1/teams/expand.webp"
+    },
+    {
+      "n": "EWG",
+      "s": "EWG",
+      "logo": "/img/themes/ffmai1/teams/ewg.webp"
+    },
+    {
+      "n": "Straw Hats Esports",
+      "s": "SH",
+      "logo": "/img/themes/ffmai1/teams/strawhatsesports.webp"
+    },
+    {
+      "n": "Hotshot Esports",
+      "s": "HE",
+      "logo": "/img/themes/ffmai1/teams/hotshotesports.webp"
+    },
+    {
+      "n": "Horaa Esports",
+      "s": "HORA",
+      "logo": "/img/themes/ffmai1/teams/horaaesports.webp",
+      "logoLight": "/img/themes/ffmai1/teams/horaaesports-alt.webp"
+    },
+    {
+      "n": "Revenant XSpark",
+      "s": "RNTX",
+      "logo": "/img/themes/ffmai1/teams/revenantxspark.webp"
+    },
+    {
+      "n": "Autobotz Esports",
+      "s": "AE",
+      "logo": "/img/themes/ffmai1/teams/autobotzesports.webp"
+    },
+    {
+      "n": "Total Gaming Esports",
+      "s": "TG",
+      "logo": "/img/themes/ffmai1/teams/totalgaming.webp"
+    },
+    {
+      "n": "NXT Esports",
+      "s": "NE",
+      "logo": "/img/themes/ffmai1/teams/nxtesports.webp"
+    },
+    {
+      "n": "GodLike Esports",
+      "s": "GE",
+      "logo": "/img/themes/ffmai1/teams/godlikeesports.webp"
+    },
+    {
+      "n": "GG Instinct",
+      "s": "GI",
+      "logo": "/img/themes/ffmai1/teams/gginstinct.webp"
+    },
+    {
+      "n": "Team 2XD",
+      "s": "Team 2XD",
+      "logo": "/img/themes/ffmai1/teams/team2xd.webp"
+    },
+    {
+      "n": "Extreme Ex",
+      "s": "EE",
+      "logo": "/img/themes/ffmai1/teams/extremeex.webp"
+    }
+  ],
+  "players": [
+    {
+      "n": "KD",
+      "team": "Team Hind",
+      "r": 88,
+      "fl": "india",
+      "role": "SNIPER"
+    },
+    {
+      "n": "SAHIL",
+      "team": "Team Hind",
+      "r": 88,
+      "fl": "india",
+      "role": "BOMBER"
+    },
+    {
+      "n": "WOLVIN",
+      "team": "Team Hind",
+      "r": 88,
+      "fl": "india",
+      "role": "RUSHER"
+    },
+    {
+      "n": "SHOTO",
+      "team": "Team Hind",
+      "r": 88,
+      "fl": "india",
+      "role": "RUSHER"
+    },
+    {
+      "n": "LOUIS",
+      "team": "Team Hind",
+      "r": 88,
+      "fl": "india",
+      "role": "RUSHER"
+    },
+    {
+      "n": "CARAMEL",
+      "team": "Titanic",
+      "r": 83,
+      "fl": "thailand",
+      "role": "BOMBER"
+    },
+    {
+      "n": "CHINOY",
+      "team": "Titanic",
+      "r": 83,
+      "fl": "thailand",
+      "role": "SUPPORT"
+    },
+    {
+      "n": "ATTA",
+      "team": "Titanic",
+      "r": 83,
+      "fl": "thailand",
+      "role": "RUSHER"
+    },
+    {
+      "n": "PER",
+      "team": "Titanic",
+      "r": 83,
+      "fl": "thailand",
+      "role": "SUPPORT"
+    },
+    {
+      "n": "POOM",
+      "team": "Titanic",
+      "r": 83,
+      "fl": "thailand",
+      "role": "SNIPER"
+    },
+    {
+      "n": "RESET",
+      "team": "Team Akkee",
+      "r": 82,
+      "fl": "thailand",
+      "role": "RUSHER",
+      "igl": true
+    },
+    {
+      "n": "PHUWARAK",
+      "team": "Team Akkee",
+      "r": 82,
+      "fl": "thailand",
+      "role": "SNIPER",
+      "igl": true,
+      "photo": "/img/themes/sea/portraits/teamakkee/phuwarak.webp"
+    },
+    {
+      "n": "FIX",
+      "team": "Team Akkee",
+      "r": 82,
+      "fl": "thailand",
+      "role": "RUSHER"
+    },
+    {
+      "n": "ROBIN",
+      "team": "Team Akkee",
+      "r": 85,
+      "fl": "thailand",
+      "role": "SNIPER"
+    },
+    {
+      "n": "NJOHIO",
+      "team": "Team Akkee",
+      "r": 85,
+      "fl": "thailand",
+      "role": "SNIPER"
+    },
+    {
+      "n": "NORTH",
+      "team": "Dewa United Horus",
+      "r": 90,
+      "fl": "indonesia",
+      "role": "BOMBER"
+    },
+    {
+      "n": "ZAXX",
+      "team": "Dewa United Horus",
+      "r": 90,
+      "fl": "indonesia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "ADRIAN",
+      "team": "Dewa United Horus",
+      "r": 90,
+      "fl": "indonesia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "KIKYYY",
+      "team": "Dewa United Horus",
+      "r": 90,
+      "fl": "indonesia",
+      "role": "SNIPER"
+    },
+    {
+      "n": "IKAL",
+      "team": "Dewa United Horus",
+      "r": 90,
+      "fl": "indonesia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "TEO08",
+      "team": "Pandora Stars",
+      "r": 82,
+      "fl": "indonesia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "OTANG99",
+      "team": "Pandora Stars",
+      "r": 82,
+      "fl": "indonesia",
+      "role": "SNIPER"
+    },
+    {
+      "n": "PUTRA15",
+      "team": "Pandora Stars",
+      "r": 82,
+      "fl": "indonesia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "FAIZ",
+      "team": "Pandora Stars",
+      "r": 82,
+      "fl": "indonesia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "KISANSSS",
+      "team": "Pandora Stars",
+      "r": 82,
+      "fl": "indonesia",
+      "role": "BOMBER"
+    },
+    {
+      "n": "VALT",
+      "team": "Expand",
+      "r": 90,
+      "fl": "malaysia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "AFIQQ",
+      "team": "Expand",
+      "r": 90,
+      "fl": "malaysia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "LUQYY",
+      "team": "Expand",
+      "r": 90,
+      "fl": "malaysia",
+      "role": "SNIPER"
+    },
+    {
+      "n": "MIKIDD",
+      "team": "Expand",
+      "r": 90,
+      "fl": "malaysia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "XEON77",
+      "team": "Expand",
+      "r": 90,
+      "fl": "malaysia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "AKIDD",
+      "team": "EWG",
+      "r": 80,
+      "fl": "malaysia",
+      "role": "BOMBER"
+    },
+    {
+      "n": "FUZAN",
+      "team": "EWG",
+      "r": 80,
+      "fl": "malaysia",
+      "role": "SNIPER"
+    },
+    {
+      "n": "RAPAL",
+      "team": "EWG",
+      "r": 80,
+      "fl": "indonesia",
+      "role": "RIFLER"
+    },
+    {
+      "n": "XYBER",
+      "team": "EWG",
+      "r": 80,
+      "fl": "malaysia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "HAMIMM",
+      "team": "EWG",
+      "r": 80,
+      "fl": "malaysia",
+      "role": "RUSHER"
+    },
+    {
+      "n": "SHOCKED",
+      "team": "Straw Hats Esports",
+      "r": 74,
+      "fl": "bangladesh",
+      "role": "RUSHER",
+      "photo": "/img/themes/ewc/portraits/sh/shocked.webp"
+    },
+    {
+      "n": "NILL",
+      "team": "Straw Hats Esports",
+      "r": 67,
+      "fl": "bangladesh",
+      "role": "SUPPORT",
+      "photo": "/img/themes/ewc/portraits/sh/nill.webp"
+    },
+    {
+      "n": "XTROV",
+      "team": "Straw Hats Esports",
+      "r": 67,
+      "fl": "bangladesh",
+      "role": "SNIPER",
+      "photo": "/img/themes/ewc/portraits/sh/xtrov.webp"
+    },
+    {
+      "n": "PLABON",
+      "team": "Straw Hats Esports",
+      "r": 80,
+      "fl": "bangladesh",
+      "role": "BOMBER",
+      "photo": "/img/themes/ewc/portraits/sh/plabon.webp"
+    },
+    {
+      "n": "WHOO",
+      "team": "Straw Hats Esports",
+      "r": 68,
+      "fl": "bangladesh",
+      "role": "RUSHER",
+      "igl": true,
+      "photo": "/img/themes/ewc/portraits/sh/whoo.webp"
+    },
+    {
+      "n": "HASU",
+      "team": "Hotshot Esports",
+      "r": 79,
+      "fl": "pakistan",
+      "role": "BOMBER"
+    },
+    {
+      "n": "STARZ",
+      "team": "Hotshot Esports",
+      "r": 79,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "LEO",
+      "team": "Hotshot Esports",
+      "r": 79,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "ANAS",
+      "team": "Hotshot Esports",
+      "r": 79,
+      "fl": "pakistan",
+      "role": "SNIPER"
+    },
+    {
+      "n": "ACTION",
+      "team": "Hotshot Esports",
+      "r": 79,
+      "fl": "pakistan",
+      "role": "RUSHER"
+    },
+    {
+      "n": "SAVAGE",
+      "team": "Horaa Esports",
+      "r": 79,
+      "fl": "nepal",
+      "role": "RUSHER",
+      "photo": "/photos/globals/jogadores/SAVAGE.png"
+    },
+    {
+      "n": "SPARSY",
+      "team": "Horaa Esports",
+      "r": 75,
+      "fl": "nepal",
+      "role": "SUPPORT",
+      "photo": "/photos/globals/jogadores/SPARSY.png"
+    },
+    {
+      "n": "STOPZ",
+      "team": "Horaa Esports",
+      "r": 75,
+      "fl": "nepal",
+      "role": "BOMBER",
+      "photo": "/photos/globals/jogadores/STOPZ.png"
+    },
+    {
+      "n": "BHUDU",
+      "team": "Horaa Esports",
+      "r": 75,
+      "fl": "nepal",
+      "role": "SNIPER",
+      "photo": "/photos/globals/jogadores/BHUDU.png"
+    },
+    {
+      "n": "RENZY",
+      "team": "Horaa Esports",
+      "r": 83,
+      "fl": "nepal",
+      "role": "SUPPORT"
+    },
+    {
+      "n": "XDIVINE",
+      "team": "Revenant XSpark",
+      "r": 85,
+      "fl": "india",
+      "role": "BOMBER"
+    },
+    {
+      "n": "ARSH",
+      "team": "Revenant XSpark",
+      "r": 98,
+      "fl": "india",
+      "role": "RUSHER",
+      "photo": "/img/themes/ffmic/portraits/revenantxspark/arsh.webp"
+    },
+    {
+      "n": "VINCENT",
+      "team": "Revenant XSpark",
+      "r": 95,
+      "fl": "india",
+      "role": "SNIPER"
+    },
+    {
+      "n": "ROSHAN",
+      "team": "Revenant XSpark",
+      "r": 85,
+      "fl": "india",
+      "role": "RUSHER"
+    },
+    {
+      "n": "GOPUOP",
+      "team": "Revenant XSpark",
+      "r": 85,
+      "fl": "india",
+      "role": "RUSHER"
+    },
+    {
+      "n": "KUNAL",
+      "team": "Autobotz Esports",
+      "r": 89,
+      "fl": "india",
+      "role": "BOMBER"
+    },
+    {
+      "n": "JOHAN",
+      "team": "Autobotz Esports",
+      "r": 89,
+      "fl": "india",
+      "role": "RUSHER"
+    },
+    {
+      "n": "MADGOD",
+      "team": "Autobotz Esports",
+      "r": 89,
+      "fl": "india",
+      "role": "RUSHER"
+    },
+    {
+      "n": "FLIXZ4",
+      "team": "Autobotz Esports",
+      "r": 89,
+      "fl": "india",
+      "role": "SNIPER"
+    },
+    {
+      "n": "VENOM",
+      "team": "Autobotz Esports",
+      "r": 89,
+      "fl": "india",
+      "role": "SUPPORT"
+    },
+    {
+      "n": "MAFIA",
+      "team": "Total Gaming Esports",
+      "r": 98,
+      "fl": "india",
+      "role": "SNIPER",
+      "photo": "/img/themes/ewc/portraits/tge/mafia.webp"
+    },
+    {
+      "n": "DELETE",
+      "team": "Total Gaming Esports",
+      "r": 87,
+      "fl": "india",
+      "role": "RUSHER"
+    },
+    {
+      "n": "AZTEC",
+      "team": "Total Gaming Esports",
+      "r": 88,
+      "fl": "india",
+      "role": "BOMBER",
+      "igl": true,
+      "photo": "/img/themes/ewc/portraits/tge/aztec.webp"
+    },
+    {
+      "n": "SHANKY",
+      "team": "Total Gaming Esports",
+      "r": 90,
+      "fl": "india",
+      "role": "RUSHER",
+      "photo": "/img/themes/ewc/portraits/tge/shanky.webp"
+    },
+    {
+      "n": "FOZYAJAY",
+      "team": "Total Gaming Esports",
+      "r": 83,
+      "fl": "india",
+      "role": "SUPPORT",
+      "photo": "/img/themes/ewc/portraits/tge/fozyajay.webp"
+    },
+    {
+      "n": "WILDFOX",
+      "team": "NXT Esports",
+      "r": 87,
+      "fl": "india",
+      "role": "RUSHER"
+    },
+    {
+      "n": "SABO",
+      "team": "NXT Esports",
+      "r": 87,
+      "fl": "india",
+      "role": "RUSHER"
+    },
+    {
+      "n": "ASH",
+      "team": "NXT Esports",
+      "r": 87,
+      "fl": "india",
+      "role": "BOMBER"
+    },
+    {
+      "n": "HEMU01",
+      "team": "NXT Esports",
+      "r": 87,
+      "fl": "india",
+      "role": "RIFLER"
+    },
+    {
+      "n": "LEVELUP",
+      "team": "NXT Esports",
+      "r": 87,
+      "fl": "india",
+      "role": "RUSHER"
+    },
+    {
+      "n": "YOGI",
+      "team": "GodLike Esports",
+      "r": 80,
+      "fl": "india",
+      "role": "BOMBER"
+    },
+    {
+      "n": "NANCY",
+      "team": "GodLike Esports",
+      "r": 87,
+      "fl": "india",
+      "role": "SUPPORT"
+    },
+    {
+      "n": "MARCO",
+      "team": "GodLike Esports",
+      "r": 92,
+      "fl": "india",
+      "role": "SNIPER"
+    },
+    {
+      "n": "NOBITA",
+      "team": "GodLike Esports",
+      "r": 89,
+      "fl": "india",
+      "role": "RUSHER"
+    },
+    {
+      "n": "ECOECO",
+      "team": "GodLike Esports",
+      "r": 89,
+      "fl": "india",
+      "role": "SUPPORT"
+    },
+    {
+      "n": "POWER",
+      "team": "GG Instinct",
+      "r": 81,
+      "fl": "india",
+      "role": "RUSHER"
+    },
+    {
+      "n": "TIGER",
+      "team": "GG Instinct",
+      "r": 81,
+      "fl": "india",
+      "role": "SNIPER"
+    },
+    {
+      "n": "SWARUP",
+      "team": "GG Instinct",
+      "r": 81,
+      "fl": "india",
+      "role": "RUSHER"
+    },
+    {
+      "n": "PATLUUU",
+      "team": "GG Instinct",
+      "r": 81,
+      "fl": "india",
+      "role": "BOMBER"
+    },
+    {
+      "n": "RABARI",
+      "team": "GG Instinct",
+      "r": 81,
+      "fl": "india",
+      "role": "SUPPORT"
+    },
+    {
+      "n": "PSYCHOO",
+      "team": "Team 2XD",
+      "r": 81,
+      "fl": "bangladesh",
+      "role": "RUSHER"
+    },
+    {
+      "n": "F4HIM",
+      "team": "Team 2XD",
+      "r": 81,
+      "fl": "bangladesh",
+      "role": "RUSHER"
+    },
+    {
+      "n": "YEANUS",
+      "team": "Team 2XD",
+      "r": 81,
+      "fl": "bangladesh",
+      "role": "SUPPORT"
+    },
+    {
+      "n": "DONTCRY",
+      "team": "Team 2XD",
+      "r": 81,
+      "fl": "bangladesh",
+      "role": "SNIPER"
+    },
+    {
+      "n": "ELECTROX",
+      "team": "Team 2XD",
+      "r": 81,
+      "fl": "bangladesh",
+      "role": "SUPPORT"
+    },
+    {
+      "n": "FLICKER",
+      "team": "Extreme Ex",
+      "r": 86,
+      "fl": "bangladesh",
+      "role": "SNIPER"
+    },
+    {
+      "n": "TUSIN",
+      "team": "Extreme Ex",
+      "r": 86,
+      "fl": "bangladesh",
+      "role": "SUPPORT"
+    },
+    {
+      "n": "RUSTY",
+      "team": "Extreme Ex",
+      "r": 86,
+      "fl": "bangladesh",
+      "role": "BOMBER"
+    },
+    {
+      "n": "SEJAN",
+      "team": "Extreme Ex",
+      "r": 86,
+      "fl": "bangladesh",
+      "role": "RUSHER"
+    },
+    {
+      "n": "KAZIEX",
+      "team": "Extreme Ex",
+      "r": 86,
+      "fl": "bangladesh",
+      "role": "SUPPORT"
+    }
+  ],
+  "coaches": [],
+  "analysts": []
+}
