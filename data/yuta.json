@@ -1309,13 +1309,6 @@
       "photo": "/laff/staff/JN10.png"
     },
     {
-      "n": "JOTAPE",
-      "team": "FURY UNITED",
-      "r": 80,
-      "fl": "brazil",
-      "photo": "/laff/staff/JOTAPE.png"
-    },
-    {
       "n": "ALEMÃO",
       "team": "SIX EIGHT",
       "r": 80,
@@ -1325,6 +1318,12 @@
     {
       "n": "NINJA7",
       "team": "AFROGAMES",
+      "r": 80,
+      "fl": "brazil"
+    },
+    {
+      "n": "MT",
+      "team": "TEAM ANTISOCIAL",
       "r": 80,
       "fl": "brazil"
     }
