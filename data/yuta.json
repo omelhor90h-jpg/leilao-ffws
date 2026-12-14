@@ -1286,6 +1286,53 @@
       "team": "SX GAMING",
       "r": 81,
       "fl": "brazil"
+    },
+    {
+      "n": "C9",
+      "team": "RUSH GAMING",
+      "r": 80,
+      "fl": "brazil",
+      "photo": "/img/themes/ffcm/portraits/analistas/C9.webp"
+    },
+    {
+      "n": "PEDRO",
+      "team": "INFLUENCE RAGE",
+      "r": 80,
+      "fl": "brazil",
+      "photo": "/img/themes/ffcm/portraits/analistas/PEDRO.png"
+    },
+    {
+      "n": "JN10",
+      "team": "DUX INVICTUS",
+      "r": 80,
+      "fl": "brazil",
+      "photo": "/laff/staff/JN10.png"
+    },
+    {
+      "n": "JOTAPE",
+      "team": "FURY UNITED",
+      "r": 80,
+      "fl": "brazil",
+      "photo": "/laff/staff/JOTAPE.png"
+    },
+    {
+      "n": "ALEMÃO",
+      "team": "SIX EIGHT",
+      "r": 80,
+      "fl": "brazil",
+      "photo": "/laff/staff/ALEMAO.png"
+    },
+    {
+      "n": "NINJA7",
+      "team": "AFROGAMES",
+      "r": 80,
+      "fl": "brazil"
+    },
+    {
+      "n": "KING9",
+      "team": "RISE GAMING",
+      "r": 80,
+      "fl": "brazil"
     }
   ]
 }
