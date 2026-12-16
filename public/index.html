@@ -2549,42 +2549,23 @@ function fillRankChamps(){const sel=$("#rankChamp");if(!sel||sel.options.length>
 async function loadRanking(page=1){
  if(!$("#rankBox").open)return;
  fillRankChamps();
- const rec=rankMode==="records", supporter=rankMode==="supporters";
- $("#rankBox .rank-sort").style.display=rec||supporter?"none":"";
- $("#rankBox .rank-champ").style.display=supporter?"none":"";
+ const rec=rankMode==="records";
+ $("#rankBox .rank-sort").style.display=rec?"none":"";
  if(rec)return loadRecords();
- const box=$("#rankRows"),request=++rankRequest,mode=rankMode,key=supporter?"kills":rankKey,champ=supporter?"":$("#rankChamp").value;
+ const box=$("#rankRows"),request=++rankRequest,mode=rankMode,key=rankKey,champ=$("#rankChamp").value;
  const note=text=>{const d=document.createElement("div");d.className="rank-empty";d.textContent=text;box.replaceChildren(d)};
  if(!box.childElementCount)note(ui("Carregando…"));
  try{const params=new URLSearchParams({group:mode,sort:key,theme:champ,page});
-  const options=mode==="supporters"?{headers:{Authorization:"Bearer "+ftToken}}:undefined;
-  const response=await fetch("/api/ranking?"+params,options);if(!response.ok)throw Error();
-  const {rows,page:current,pages,week,month,period,prizes}=await response.json();if(request!==rankRequest)return;
+  const response=await fetch("/api/ranking?"+params);if(!response.ok)throw Error();
+  const {rows,page:current,pages,week}=await response.json();if(request!==rankRequest)return;
   const portraits=mode==="player"&&["ewc","nfa"].includes(champ)?(DT.catalog?.[champ]||[]).filter(card=>card.k==="p"):null;
   const keys=["kills","booyahs","titles"],labels={kills:ui("Abates"),booyahs:"Booyahs",titles:ui("Títulos")};
   const weekLabel=document.createElement("p");weekLabel.className="small";
-  let prizeLabel;
-  if(supporter){
-   if(period){
-    const dates=new Intl.DateTimeFormat(lang,{day:"2-digit",month:"2-digit",year:"numeric",timeZone:"UTC"});
-    const status={upcoming:ui("Começa em breve"),open:ui("Em andamento"),closed:ui("Encerrado")}[period.status];
-    const dateRange=[period.startsOn,period.endsOn].map(day=>dates.format(new Date(day+"T12:00:00Z")));
-    weekLabel.textContent=dateRange.join(" – ")+" · "+status;
-   }else if(month){
-    weekLabel.textContent=new Intl.DateTimeFormat(lang,{month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(month+"-01T12:00:00Z"));
-   }
-   if(prizes?.length){
-    const money=new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"});
-    prizeLabel=document.createElement("p");prizeLabel.className="small";
-    prizeLabel.textContent=ui("Prêmios do período")+" · "+prizes.map((cents,i)=>`${i+1}º ${money.format(cents/100)}`).join(" · ");
-   }
-  }else{
    const start=new Date(week+"T12:00:00Z"),end=new Date(start.getTime()+6*86400000);
    const dates=new Intl.DateTimeFormat(lang,{day:"2-digit",month:"2-digit",timeZone:"UTC"});
    const period={pt:"Semana",en:"Week",es:"Semana"}[lang]||ui("Semana");
    weekLabel.textContent=`${period} ${dates.format(start)} – ${dates.format(end)}`;
-  }
-  const rankHeading=prizeLabel?[weekLabel,prizeLabel]:[weekLabel];
+  const rankHeading=[weekLabel];
   if(!rows.length){note(ui("Nenhum resultado registrado."));box.prepend(...rankHeading);return;}
   const ol=document.createElement("ol");ol.className="rank-list";
   const head=document.createElement("li");head.className="rank-row labels";head.setAttribute("aria-hidden","true");
@@ -2651,81 +2632,40 @@ async function loadRecords(){const box=$("#rankRows"),request=++rankRequest,cham
    card("🧲","Jogador mais escolhido",r.mostPicked,r.mostPicked?.v+"×",nm(r.mostPicked),r.mostPicked?th(r.mostPicked.theme):"")
   ])(r.modes?.[mode]||{}).join("")+'</div>';$$("[data-recmode]").forEach(b=>b.onclick=()=>{if(mode!==b.dataset.recmode){recMode=b.dataset.recmode;loadRecords()}})}catch{if(request===rankRequest){const d=document.createElement("div");d.className="rank-empty";d.textContent=ui("Recordes indisponíveis.");box.replaceChildren(d)}}
 }
-const supportRankButton=document.createElement("button");
 const supportHub=document.createElement("details");
 supportHub.className="panel";
 supportHub.hidden=true;
 supportHub.innerHTML=`<summary><b>Área dos assinantes</b> <small data-support-plan></small></summary>
- <div class="rank-head"><div class="rank-tabs" aria-label="Área dos assinantes">
-  <button type="button" data-support-view="ranking" aria-pressed="true">Ranking</button>
-  <button type="button" data-support-view="news" aria-pressed="false">Novidades</button>
- </div></div>
  <div data-support-content aria-live="polite"></div>`;
 $("#rankBox").before(supportHub);
-let supportHubView="ranking", supportHubRequest;
+let supportHubRequest;
 function syncSupportHub() {
  const plan=ftUser?.supportPlan;
  supportHub.hidden=!!S||!plan;
  supportHub.querySelector("[data-support-plan]").textContent=plan==="plus"?"· Apoiador Plus":plan?"· Apoiador":"";
  if(!plan){supportHubRequest?.abort();supportHub.open=false;supportHub.querySelector("[data-support-content]").replaceChildren();}
 }
-async function loadSupportHub(page=1) {
+async function loadSupportHub() {
  if(!supportHub.open||supportHub.hidden||!ftUser?.supportPlan)return;
  supportHubRequest?.abort();
  const request=supportHubRequest=new AbortController();
  const content=supportHub.querySelector("[data-support-content]");
- const ranking=supportHubView==="ranking";
  const el=(tag,value)=>{const node=document.createElement(tag);node.textContent=value;return node;};
  content.replaceChildren(el("p",ui("Carregando…")));
  try{
-  const url=ranking?"/api/ranking?group=supporters&sort=kills&page="+page:"/api/support/news";
+  const url="/api/support/news";
   const response=await fetch(url,{headers:{Authorization:"Bearer "+ftToken},signal:request.signal});
   if(!response.ok)throw Error();
   const data=await response.json();
   if(request.signal.aborted)return;
   content.replaceChildren();
-  if(!ranking){
    for(const item of data.news){const entry=el("article","");entry.append(el("h3",item.title),el("p",item.body));content.append(entry);}
-   return;
-  }
-  if(data.period){
-   const dates=[data.period.startsOn,data.period.endsOn].map(day=>day.split("-").reverse().join("/"));
-   content.append(el("p",dates.join(" – ")));
-  }
-  if(!data.rows.length){content.append(el("p",data.period?.status==="upcoming"?"O ranking ainda não começou.":"Ainda não há resultados no seu plano."));return;}
-  const table=el("table",""),head=table.createTHead().insertRow(),body=table.createTBody();
-  table.className="champ-table";
-  for(const label of ["#","Técnico","Abates","Booyahs","Títulos"]){const th=el("th",label);th.scope="col";head.append(th);}
-  for(const row of data.rows){const tr=body.insertRow();for(const value of [row.pos,row.name,row.kills,row.booyahs,row.titles])tr.append(el("td",value));}
-  const scroll=el("div","");scroll.className="champ-table-scroll";scroll.append(table);content.append(scroll);
-  if(data.pages>1){
-   const nav=el("div","");
-   nav.className="rank-tabs";
-   for(const [offset,label] of [[-1,"Anterior"],[1,"Próxima"]]){
-    const button=el("button",label);
-    button.type="button";
-    const next=data.page+offset;
-    button.disabled=next<1||next>data.pages;
-    button.onclick=()=>loadSupportHub(next);
-    nav.append(button);
-   }
-   content.append(nav);
-  }
+   if(!data.news.length)content.append(el("p","Nenhuma novidade no momento."));
  }catch{
   if(!request.signal.aborted)content.replaceChildren(el("p","Não foi possível carregar. Reabra a área para tentar novamente."));
  }
 }
 supportHub.ontoggle=()=>loadSupportHub();
-supportHub.querySelectorAll("[data-support-view]").forEach(button=>{
- button.onclick=()=>{
-  supportHubView=button.dataset.supportView;
-  supportHub.querySelectorAll("[data-support-view]").forEach(tab=>tab.setAttribute("aria-pressed",String(tab===button)));
-  loadSupportHub();
- };
-});
-supportRankButton.type="button";supportRankButton.hidden=true;supportRankButton.dataset.rank="supporters";
-supportRankButton.textContent="Apoiador Plus";supportRankButton.setAttribute("aria-pressed","false");
-$("#rankBox .rank-tabs").append(supportRankButton);
 $$("[data-rank]").forEach(button=>button.onclick=()=>{rankMode=button.dataset.rank;$$("[data-rank]").forEach(x=>x.setAttribute("aria-pressed",String(x===button)));loadRanking()});
 $$("[data-sort]").forEach(button=>button.onclick=()=>{rankKey=button.dataset.sort;$$("[data-sort]").forEach(x=>x.setAttribute("aria-pressed",String(x===button)));loadRanking()});
 $("#rankBox").ontoggle=()=>loadRanking();$("#rankChamp").onchange=()=>loadRanking();
@@ -3084,7 +3024,7 @@ ${homeSplitSeries("bangladesh1","bangladesh","bangladesh")}
 ${homeSplitSeries("latam1","latam","latam",["/img/themes/latam/white.webp","/img/themes/latam/brand-light.webp"])}
 ${homeSplitSeries("sea1","sea","sea",["/img/themes/sea/brand.webp","/img/themes/sea/brand-light.webp"])}
 ${homeSplitSeries("ffmai1","ffmai","asia",["/img/themes/ffmai/brand.webp","/img/themes/ffmai/brand.webp"])}
-${homeSplitSeries("mena1","mena","mena",["/img/themes/mena/brand.webp","/img/themes/mena/brand-light.webp"])}
+${homeSplitSeries("mena1","mena","mena",["/img/themes/mena/ffws-mena.png","/img/themes/mena/ffws-mena.png"])}
 </div></section>
 <section class="home-champ-group" aria-labelledby="homePreseason">
 <h3 id="homePreseason">${ui("Pré Temporada")}</h3><div class="home-champs">
@@ -3921,35 +3861,6 @@ function roomBadges(person){
  const html=(person?.futury?label.outerHTML:"")+roles.map(role=>`<span class="room-chip role">${role}</span>`).join("")+teams.map(([team,src])=>`<span class="room-chip team" title="Analista · ${team}"><img src="${src}" alt="">${team}</span>`).join("");
  return html?`<span class="room-badges">${html}</span>`:"";
 }
-const supportContactForm=document.createElement("form");
-supportContactForm.hidden=true;
-supportContactForm.className="site-fields";
-supportContactForm.innerHTML=`<label>Telefone para contato sobre premiações
- <input name="phone" type="tel" autocomplete="tel" maxlength="32" placeholder="DDD + número">
- </label><small>Opcional. Apenas a administração vê esse telefone para falar com os ganhadores. Deixe em branco para remover.</small>
- <button type="submit">Salvar telefone</button><p role="status"></p>`;
-$("#ftMe .ft-me-actions").before(supportContactForm);
-let supportContactRead=0;
-async function syncSupportContact(){
- const request=++supportContactRead;
- supportContactForm.hidden=true;
- if(!ftUser||!ftToken)return;
- const result=await ftCall("ftSupportContact",{token:ftToken});
- if(request!==supportContactRead||!result.ok)return;
- supportContactForm.elements.phone.value=result.phone;
- supportContactForm.querySelector("[role=status]").textContent="";
- supportContactForm.hidden=false;
-}
-supportContactForm.onsubmit=async event=>{
- event.preventDefault();
- const request=supportContactRead,button=supportContactForm.querySelector("button");
- button.disabled=true;
- const result=await ftCall("ftSupportContact",{token:ftToken,phone:supportContactForm.elements.phone.value});
- button.disabled=false;
- if(request!==supportContactRead)return;
- if(result.ok)supportContactForm.elements.phone.value=result.phone;
- supportContactForm.querySelector("[role=status]").textContent=result.ok?"Telefone atualizado.":"Confira o telefone com DDD.";
-};
 function ftApply(data){
  if(data.token){ftToken=data.token;ls.set("ftToken",ftToken)}
  ftUser=data.account||null;
@@ -3960,15 +3871,6 @@ function ftApply(data){
  const badges=$("#ftAnalystBadges");
  badges.replaceChildren();
  $("#ftMeAvatar").classList.toggle("supporter-frame",!!ftUser?.supportPlan);
- syncSupportContact();
- const rankingPlan=ftUser?.supportRankingPlan||ftUser?.supportPlan;
- supportRankButton.hidden=!rankingPlan;
- supportRankButton.textContent=rankingPlan==="plus"?"Apoiador Plus":"Apoiador";
- if(rankMode==="supporters"){
-  $("#rankRows").replaceChildren();
-  if(supportRankButton.hidden)$('[data-rank="coach"]').click();
-  else loadRanking();
- }
  if(ftUser?.supportPlan){
   const badge=document.createElement("span");
   badge.className="room-chip role";badge.textContent="✦ APOIADOR";
@@ -4160,19 +4062,14 @@ function renderFtAccount(a,type,plans){
   identity.append(nick,meta);
   header.append(identity,status);
   row.append(header,actions);
-  if(a.supportPhone){
-    const contact=document.createElement("p");
-    contact.className="small";
-    contact.textContent="Contato para premiação · "+a.supportPhone;
-    row.append(contact);
-  }
   const hasBadge=!!(a.badge||a.special);
-  for (const [action,label] of [["reset",a.active?"Redefinir acesso":"Gerar ativação"],["disable","Desativar"],["revoke","Revogar sessões"],["badge",hasBadge?"Remover selo":"Conceder selo"]]) {
+  for (const [action,label] of [...(a.canGrantPlus?[["grantPlus","Conceder Plus por 1 mês"]]:[]),["reset",a.active?"Redefinir acesso":"Gerar ativação"],["disable","Desativar"],["revoke","Revogar sessões"],["badge",hasBadge?"Remover selo":"Conceder selo"]]) {
     const button=document.createElement("button");
     button.type="button";
     button.textContent=label;
     button.dataset.action=action;
     button.disabled=!a.active&&(action==="disable"||action==="revoke");
+  if(a.supportPlan==="plus")meta.textContent+=" · Plus ativo";
     button.onclick=async()=>{
       button.disabled=true;
       const result=await ftCall("ftAdmin",{nick:a.login||a.nick,action,badge:!hasBadge});
@@ -4190,6 +4087,7 @@ function renderFtAccount(a,type,plans){
     select.add(new Option("Sem plano",""));
     for(const [id,plan] of Object.entries(plans)){
       const price=(plan.cents/100).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+      if(action==="grantPlus"&&!confirm("Conceder Apoiador Plus por um mês sem cobrança a "+a.nick+" ("+a.login+")?"))return;
       select.add(new Option(plan.name+" · "+price+"/mês",id));
     }
     select.value=a.supportPlan||"";

@@ -1,23 +1,9 @@
 "use strict";
 
 const plans = {
-  supporter: { name: "Apoiador", cents: 500, monthlyPrizeCents: 5000 },
-  plus: { name: "Apoiador Plus", cents: 1000, monthlyPrizeCents: 10000 }
+  supporter: { name: "Apoiador", cents: 500 },
+  plus: { name: "Apoiador Plus", cents: 1000 }
 };
-
-const prizeShares = [75, 15, 10];
-const monthlyPrizes = plan => prizeShares.map(share => plans[plan].monthlyPrizeCents * share / 100);
-const rankingPeriod = {
-  startsOn: "2026-12-14",
-  endsOn: "2027-01-14",
-  startsAt: Date.parse("2026-12-14T00:00:00-03:00"),
-  endsAt: Date.parse("2027-01-15T00:00:00-03:00")
-};
-
-function supportRankingStatus(at) {
-  if (at < rankingPeriod.startsAt) return "upcoming";
-  return at < rankingPeriod.endsAt ? "open" : "closed";
-}
 
 function pilotLinks(env = process.env) {
   if (env.FFWS_SUPPORT_PILOT !== "1") return null;
@@ -40,9 +26,4 @@ function activeSupportPlan(account, now = Date.now()) {
   return Number.isSafeInteger(support.until) && support.until > now ? support.plan : null;
 }
 
-function supportRankingPlan(account, at = Date.now()) {
-  return activeSupportPlan(account, at) ||
-    (at >= rankingPeriod.startsAt ? activeSupportPlan(account, rankingPeriod.startsAt) : null);
-}
-
-module.exports = { plans, monthlyPrizes, activeSupportPlan, pilotLinks, supportRenewal, rankingPeriod, supportRankingStatus, supportRankingPlan };
+module.exports = { plans, activeSupportPlan, pilotLinks, supportRenewal };

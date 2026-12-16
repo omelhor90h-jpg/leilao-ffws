@@ -40,10 +40,6 @@
     .plan li::before{content:"✓";color:var(--accent);font-weight:700}
     .plan .included{font-weight:700;color:var(--accent)}
     .plan h3{margin:0;font-size:1rem}
-    .plan .prizes{display:grid;gap:3px;margin:8px 0 18px;padding-top:10px}
-    .plan .prizes li{justify-content:space-between;align-items:center;margin:0}
-    .plan .prizes li::before{content:none}
-    .prizes strong{color:var(--accent)}
     .condition{margin:0 0 16px;color:var(--muted);font-size:.82rem}
     .plan-action,.close-plan{display:block;margin-top:auto;width:100%;border:0;border-radius:7px;padding:10px 12px;text-align:center;text-decoration:none;background:var(--accent);color:var(--ink);font-weight:900}
     .plan-action:hover,.close-plan:hover{filter:brightness(1.08)}
@@ -103,9 +99,7 @@
         <ul>
           <li>Selo APOIADOR no perfil, nas salas e no ranking</li>
           <li>Moldura exclusiva no perfil</li>
-          <li>Ranking mensal exclusivo dos técnicos Apoiadores</li>
         </ul>
-        {{supporterPrizes}}
         {{supporterAction}}
       </article>
       <article class="plan plus" aria-labelledby="plus">
@@ -115,16 +109,13 @@
           <li class="included">Selo APOIADOR e moldura exclusiva no perfil</li>
           <li>Novidades mensais por e-mail</li>
           <li>Acesso antecipado a novidades em teste</li>
-          <li>Ranking mensal exclusivo dos técnicos Plus</li>
         </ul>
-        {{plusPrizes}}
         {{plusAction}}
       </article>
     </section>
     <section class="wrap steps" aria-labelledby="access">
       <h2 id="access">Como será o acesso</h2>
       <p>{{accessCopy}}</p>
-      <p class="condition">{{prizeNote}}</p>
     </section>
     <section id="informar-nick" class="wrap" data-claims="{{claimEnabled}}" aria-labelledby="claim-title" hidden>
       <h2 id="claim-title">Já paguei · Informar meu nick</h2>

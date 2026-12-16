@@ -2953,8 +2953,6 @@ function recordResults(r,prior,result,cs=[]){
   const at = Date.now(), week = weekStart(at), theme0 = r.cfg.theme;
   const previousWeek = site.weeklyRanking?.week === week ? site.weeklyRanking : {};
   const weeklyPlayers = { ...previousWeek.players }, weeklyCoaches = { ...previousWeek.coaches };
-  const supporterHistory = site.supporterRanking || {};
-  let standings;
   const mk = c.mode === "br" ? "br" : "4v4";
   const winner=c.si>=c.S.length?champion(r):null;
   const booyah=result.winner === undefined ? result.stats?.find(row => row.rank === 1)?.id : result.winner;
@@ -3028,21 +3026,10 @@ function recordResults(r,prior,result,cs=[]){
     const weekly = addRankTotals(weeklyCoaches[key], { name }, kills, booyahs, titles);
     weekly.byTheme = { ...weekly.byTheme, [theme]: addRankTotals(weekly.byTheme?.[theme], {}, kills, booyahs, titles) };
     weeklyCoaches[key] = weekly;
-    const account = futuryAuth.identity(site,member.ftToken);
-    const supportPlan=activeSupportPlan(account,at);
-    if(supportPlan && (kills || booyahs || titles) && supportRankingStatus(at) === "open"){
-      if (!standings) {
-        const previous = supporterHistory[rankingPeriod.startsOn];
-        standings = { supporter: { ...previous?.supporter }, plus: { ...previous?.plus } };
-      }
-      const login=account.nick.normalize("NFC").toLowerCase();
-      const standing=standings[supportPlan];
-      standing[login]=addRankTotals(Object.hasOwn(standing,login)?standing[login]:{}, {},kills,booyahs,titles);
-    }
   }
   saveSite({...site,playerRanking:table,coachRanking:coaches,records:rec,profileBests,
-    weeklyRanking:{week,players:weeklyPlayers,coaches:weeklyCoaches},
-    ...(standings && {supporterRanking:{...supporterHistory,[rankingPeriod.startsOn]:standings}})});
+    weeklyRanking:{week,players:weeklyPlayers,coaches:weeklyCoaches}});
+
 }
 function addRankTotals(previous = {}, identity, kills, booyahs, titles) {
   return { ...previous, ...identity, kills: (previous.kills || 0) + kills,
@@ -3088,11 +3075,7 @@ app.get("/api/support/news", (req, res) => {
   const auth = /^Bearer ([a-f0-9]{64})$/.exec(req.get("Authorization") || "");
   const plan = auth && activeSupportPlan(futuryAuth.identity(site, auth[1]));
   if (!plan) return res.sendStatus(403);
-  const format = day => day.split("-").reverse().join("/");
-  const news = [{
-    title: "Ranking mensal de assinantes",
-    body: `O período vai de ${format(rankingPeriod.startsOn)} a ${format(rankingPeriod.endsOn)}. A classificação é separada por plano e ordenada por abates.`
-  }];
+  const news = [];
   for (const item of Array.isArray(site.supportNews) ? site.supportNews : []) {
     if ((!item.plan || item.plan === plan) && typeof item.title === "string" && typeof item.body === "string") {
       news.push({ title: item.title, body: item.body });
@@ -3102,32 +3085,11 @@ app.get("/api/support/news", (req, res) => {
 });
 app.get("/api/ranking", (req, res) => {
   const { group = "coach", sort = "kills", theme = "", page: requested = "1" } = req.query;
-  const supportOnly=group==="supporters";
-  if (!["coach", "player", "supporters"].includes(group) || !rankMetrics.includes(sort) ||
+  if (!["coach", "player"].includes(group) || !rankMetrics.includes(sort) ||
       typeof theme !== "string" || (theme && !Object.hasOwn(THEMES, theme)) ||
       typeof requested !== "string" || !/^\d{1,6}$/.test(requested) || Number(requested) < 1) return res.sendStatus(400);
 
   const at = Date.now(), week = weekStart(at);
-  if(supportOnly){
-    res.set("Cache-Control","private, no-store");
-    const auth=/^Bearer ([a-f0-9]{64})$/.exec(req.get("Authorization")||"");
-    const account = auth && futuryAuth.identity(site, auth[1]);
-    const status = supportRankingStatus(at);
-    const plan = supportRankingPlan(account, at);
-    if(!plan)return res.sendStatus(403);
-    const standings = status !== "upcoming" && site.supporterRanking?.[rankingPeriod.startsOn]?.[plan];
-    const entries=Object.entries(standings||{}).flatMap(([login,row])=>{
-      const account=Object.hasOwn(site.futuryAccounts||{},login)?site.futuryAccounts[login]:null;
-      return account ? [{...row,login,account}] : [];
-    }).sort((a,b)=>b.kills-a.kills||b.booyahs-a.booyahs||b.titles-a.titles||a.login.localeCompare(b.login,"pt-BR"));
-    const pages=Math.max(1,Math.ceil(entries.length/rankPageSize));
-    const page=Math.min(pages,Number(requested)), offset=(page-1)*rankPageSize;
-    const rows=entries.slice(offset,offset+rankPageSize).map(({account,kills,booyahs,titles},index)=>({
-      pos:offset+index+1,name:account.display||account.nick,kills,booyahs,titles,badges:accountBadges(account)
-    }));
-    const period = { startsOn: rankingPeriod.startsOn, endsOn: rankingPeriod.endsOn, status };
-    return res.json({rows,page,pages,period,prizes:SHOW_SUPPORT_PRIZES?supportPrizes(plan):undefined});
-  }
   const current = site.weeklyRanking?.week === week ? site.weeklyRanking : {};
   const orderKey = [week, group, sort, theme].join(":");
   let ordered = rankOrderCache.get(orderKey);
@@ -3255,9 +3217,6 @@ app.get("/assinaturas", (req, res) => {
   const money = (cents, digits = 2) => (cents / 100).toLocaleString("pt-BR", {
     style: "currency", currency: "BRL", maximumFractionDigits: digits
   });
-  const prizes = id => SHOW_SUPPORT_PRIZES ? `<h3>Premiação mensal de ${money(supportPlans[id].monthlyPrizeCents,0)}</h3>
-    <ol class="prizes">${supportPrizes(id).map((cents,index)=>
-    `<li><span>${index+1}º lugar</span><strong>${money(cents)}</strong></li>`).join("")}</ol>` : "";
   const action = id => PILOT_LINKS && !SANDBOX_MODE
     ? `<a class="plan-action" data-plan="${id}" href="${PILOT_LINKS[id]}" rel="noopener noreferrer" target="_blank">Pagar no Asaas · ${supportPlans[id].name}</a>`
     : `<button class="plan-action" type="button" data-plan="${id}">Ver plano ${supportPlans[id].name}</button>`;
@@ -3265,13 +3224,10 @@ app.get("/assinaturas", (req, res) => {
   res.set("Cache-Control", "no-store").type("html").send(page
     .replace("{{supporterPrice}}", money(supportPlans.supporter.cents,0))
     .replace("{{plusPrice}}", money(supportPlans.plus.cents,0))
-    .replace("{{supporterPrizes}}", prizes("supporter"))
-    .replace("{{plusPrizes}}", prizes("plus"))
     .replace("{{supporterAction}}", action("supporter"))
     .replace("{{plusAction}}", action("plus"))
     .replace("{{pageStatus}}", SANDBOX_MODE ? "Prévia de assinaturas" : "Planos de apoio")
     .replace("{{claimEnabled}}", PILOT_LINKS && !SANDBOX_MODE ? "enabled" : "disabled")
-    .replace("{{prizeNote}}", SHOW_SUPPORT_PRIZES ? "Os prêmios dos rankings mensais são pagos pelo organizador do Leilão FFWS." : "")
     .replace("{{accessCopy}}", SANDBOX_MODE ? "Você confirma o Pix a cada mês. Depois do primeiro pagamento confirmado, o código para ativar sua conta especial chega por e-mail."
       : "Depois de pagar no Asaas, informe seu nick e o e-mail usado no pagamento. A equipe do Leilão FFWS confere o Pix e envia o código da conta especial por e-mail. A renovação é feita com um novo Pix.")
     .replace("{{sandboxCheckout}}", LOCAL_ASAAS_TEST ? "enabled" : "disabled"));
@@ -3710,9 +3666,20 @@ function armLive(r) {
 
 // ---------- conexões ----------
 const futuryAuth=require("./futury-auth");
-const {activeSupportPlan,plans:supportPlans,monthlyPrizes:supportPrizes,rankingPeriod,supportRankingStatus,supportRankingPlan}=require("./support-plans");
+const {activeSupportPlan,plans:supportPlans,supportRenewal}=require("./support-plans");
+// Converte uma única vez os três perfis cadastrados antes da cortesia no painel.
+if (!site.plusCourtesyDec16 && site.futuryAccounts) {
+  const accounts = {...site.futuryAccounts};
+  const until = supportRenewal(Date.now());
+  for (const login of ["princ", "nfc 2pac", "nativa"]) {
+    const account = accounts[login];
+    if (!account?.active || !account.custom || account.role !== "Apoiador Plus" ||
+        account.nick?.toLowerCase() !== login || account.support) continue;
+    accounts[login] = {...account, support:{plan:"plus", until, source:"courtesy"}};
+  }
+  saveSite({...site, futuryAccounts:accounts, plusCourtesyDec16:true});
+}
 const PILOT_LINKS=null; // Adesões pelo WhatsApp enquanto o checkout público está desativado.
-const SHOW_SUPPORT_PRIZES=SANDBOX_MODE||process.env.FFWS_SUPPORT_PRIZES==="1";
 futuryAuth.setTeamLookup((tag, ...names) => {
   const T = String(tag || "").trim().toUpperCase();
   const nk = n => String(n).normalize("NFD").replace(/[̀-ͯ]/g, "").toUpperCase().replace(/[^A-Z0-9]/g, ""); // SASKITO = SASKITO! (pontuação e acento não contam)

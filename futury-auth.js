@@ -1,7 +1,7 @@
 "use strict";
 const bcrypt=require("bcryptjs");
 const {randomBytes,createHash}=require("node:crypto");
-const {plans,activeSupportPlan,supportRenewal,supportRankingPlan}=require("./support-plans");
+const {plans,activeSupportPlan,supportRenewal}=require("./support-plans");
 const hash=value=>createHash("sha256").update(value).digest("hex");
 const token=()=>randomBytes(32).toString("hex");
 const key=name=>name.normalize("NFC").toLowerCase();
@@ -10,7 +10,7 @@ const temporary=a=>key(a.nick)==="pedrow"&&a.profileTeams?.length?"CEO":key(a.ni
 let teamLookup=()=>null; // (tag, nomes...) => {role, logo} do time com essa tag; o servidor preenche
 const specialOf=a=>{const k=key(a.nick);if(k==="lucas9")return a.idealizadorBadge===false?null:{role:"Idealizador",tag:""};if(a.badge===false)return null;if(k==="dav")return {role:"Colaborador",tag:""};if(!a.custom)return null;const hit=teamLookup(a.tag,a.display||a.nick,a.nick)||{};return {role:hit.role||a.role||"Membro",tag:(a.tag||hit.tag||"").toUpperCase(),logo:hit.logo||null};};
 const canRename=a=>!!a.custom||["dav","lucas9","pedrow"].includes(key(a.nick));
-const publicAccount=a=>({nick:a.display||a.nick,login:a.nick,rename:canRename(a),role:a.role,photo:a.photo,active:a.active,first:!a.password,last:a.last||null,badge:!a.custom&&a.badge!==false,profileTeams:a.profileTeams||[],ownerRole:key(a.nick)==="pedrow"&&a.profileTeams?.length?"CEO":null,special:specialOf(a),supportPlan:activeSupportPlan(a)||undefined,supportRankingPlan:supportRankingPlan(a)||undefined});
+const publicAccount=a=>({nick:a.display||a.nick,login:a.nick,rename:canRename(a),role:a.role,photo:a.photo,active:a.active,first:!a.password,last:a.last||null,badge:!a.custom&&a.badge!==false,profileTeams:a.profileTeams||[],ownerRole:key(a.nick)==="pedrow"&&a.profileTeams?.length?"CEO":null,special:specialOf(a),supportPlan:activeSupportPlan(a)||undefined});
 module.exports=function install(socket,read,save,members,limited,onIdentity,sandbox=false,pilot=false){
   function accounts(){
     return {...Object.fromEntries(members.map(m=>[key(m.nick),{...m,active:false}])),...read().futuryAccounts};
@@ -39,24 +39,8 @@ module.exports=function install(socket,read,save,members,limited,onIdentity,sand
   }
   reply("ftAccounts",()=>({accounts:Object.values(accounts()).map(a=>({...publicAccount(a),supportTestEligible:sandbox&&!!a.custom&&!!a.active,
     supportEligible:pilot&&!!a.custom&&!!a.active,supportUntil:pilot?a.support?.until:undefined,
-    supportPhone:a.supportPhone})),plans:sandbox||pilot?plans:undefined,
+    canGrantPlus:!!a.custom && !!a.active && !activeSupportPlan(a)})),plans:sandbox||pilot?plans:undefined,
     supportClaims:pilot?Object.entries(read().supportClaims||{}).map(([id,claim])=>({id,...claim})):undefined}),true);
-  reply("ftSupportContact",({token:raw,phone})=>{
-    const all=accounts(),[account]=authenticated(raw,all);
-    if(!activeSupportPlan(account)&&!account.supportPhone)throw Error();
-    if(phone===undefined)return {phone:account.supportPhone||""};
-    if(typeof phone!=="string"||phone.length>32||!/^\+?[0-9 ()-]*$/.test(phone))throw Error();
-    const text=phone.trim(),digits=text.replace(/\D/g,"");
-    if(!text)delete account.supportPhone;
-    else {
-      const norm=text.startsWith("+")?digits:"55"+digits;
-      if(!/^\d{10,15}$/.test(norm)||(!text.startsWith("+")&&!/^\d{10,11}$/.test(digits)))throw Error();
-      if(!activeSupportPlan(account))throw Error();
-      account.supportPhone="+"+norm;
-    }
-    persist(all);
-    return {phone:account.supportPhone||""};
-  });
   if(sandbox)reply("ftTestSupport",({login,plan})=>{
     if(typeof login!=="string"||typeof plan!=="string"||(plan&&!Object.hasOwn(plans,plan)))throw Error();
     const all=accounts(),a=all[key(login)];
@@ -124,6 +108,10 @@ module.exports=function install(socket,read,save,members,limited,onIdentity,sand
     if(!a)throw Error();
     let code;
     if(action==="reset"){a.tagPw=true;code=token();a.activation=hash(code);a.active=true;delete a.password;a.sessions={};}
+    else if(action==="grantPlus"){
+      if(!a.custom || !a.active || activeSupportPlan(a))throw Error();
+      a.support={plan:"plus",until:supportRenewal(Date.now()),source:"courtesy"};
+    }
     else if(action==="disable"){a.active=false;delete a.activation;a.sessions={};}
     else if(action==="revoke"){a.sessions={};}
     else if(action==="badge"){
