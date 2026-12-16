@@ -1,7 +1,7 @@
 "use strict";
 const bcrypt=require("bcryptjs");
 const {randomBytes,createHash}=require("node:crypto");
-const {plans,activeSupportPlan,supportRenewal,supportRankingPlan}=require("./support-plans");
+const {plans,activeSupportPlan,supportRenewal}=require("./support-plans");
 const hash=value=>createHash("sha256").update(value).digest("hex");
 const token=()=>randomBytes(32).toString("hex");
 const key=name=>name.normalize("NFC").toLowerCase();
@@ -10,7 +10,7 @@ const temporary=a=>key(a.nick)==="pedrow"&&a.profileTeams?.length?"CEO":key(a.ni
 let teamLookup=()=>null; // (tag, nomes...) => {role, logo} do time com essa tag; o servidor preenche
 const specialOf=a=>{const k=key(a.nick);if(k==="lucas9")return a.idealizadorBadge===false?null:{role:"Idealizador",tag:""};if(a.badge===false)return null;if(k==="dav")return {role:"Colaborador",tag:""};if(!a.custom)return null;const hit=teamLookup(a.tag,a.display||a.nick,a.nick)||{};return {role:hit.role||a.role||"Membro",tag:(a.tag||hit.tag||"").toUpperCase(),logo:hit.logo||null};};
 const canRename=a=>!!a.custom||["dav","lucas9","pedrow"].includes(key(a.nick));
-const publicAccount=a=>({nick:a.display||a.nick,login:a.nick,rename:canRename(a),role:a.role,photo:a.photo,active:a.active,first:!a.password,last:a.last||null,badge:!a.custom&&a.badge!==false,profileTeams:a.profileTeams||[],ownerRole:key(a.nick)==="pedrow"&&a.profileTeams?.length?"CEO":null,special:specialOf(a),supportPlan:activeSupportPlan(a)||undefined,supportRankingPlan:supportRankingPlan(a)||undefined});
+const publicAccount=a=>({nick:a.display||a.nick,login:a.nick,rename:canRename(a),role:a.role,photo:a.photo,active:a.active,first:!a.password,last:a.last||null,badge:!a.custom&&a.badge!==false,profileTeams:a.profileTeams||[],ownerRole:key(a.nick)==="pedrow"&&a.profileTeams?.length?"CEO":null,special:specialOf(a),supportPlan:activeSupportPlan(a)||undefined});
 module.exports=function install(socket,read,save,members,limited,onIdentity,sandbox=false,pilot=false){
   function accounts(){
     return {...Object.fromEntries(members.map(m=>[key(m.nick),{...m,active:false}])),...read().futuryAccounts};
@@ -37,26 +37,19 @@ module.exports=function install(socket,read,save,members,limited,onIdentity,sand
     a.sessions=sessions;a.last=Date.now();persist(all);onIdentity(raw);
     return {token:raw,account:publicAccount(a)};
   }
-  reply("ftAccounts",()=>({accounts:Object.values(accounts()).map(a=>({...publicAccount(a),supportTestEligible:sandbox&&!!a.custom&&!!a.active,
-    supportEligible:pilot&&!!a.custom&&!!a.active,supportUntil:pilot?a.support?.until:undefined,
-    supportPhone:a.supportPhone})),plans:sandbox||pilot?plans:undefined,
+  function adminAccount(a){
+    const support=a.support;
+    const receipt=support && !support.startedAt && Object.values(read().supportPixReceipts||{}).find(r=>r.login===key(a.nick)&&r.plan===support.plan&&r.until===support.until);
+    return {...publicAccount(a),createdAt:a.createdAt,supportStarted:support?.startedAt||receipt?.at,
+    planName:plans[support?.plan]?.name,courtesy:support?.source==="courtesy",supportTestEligible:sandbox&&!!a.custom&&!!a.active,
+    supportEligible:pilot&&!!a.custom&&!!a.active,supportUntil:support?.until,
+    canGrantPlus:!!a.custom && !!a.active && !activeSupportPlan(a)};
+  }
+  function grantPlus(a,startedAt=Date.now()){
+    a.support={plan:"plus",startedAt,until:supportRenewal(startedAt),source:"courtesy"};
+  }
+  reply("ftAccounts",()=>({accounts:Object.values(accounts()).map(adminAccount),plans:sandbox||pilot?plans:undefined,
     supportClaims:pilot?Object.entries(read().supportClaims||{}).map(([id,claim])=>({id,...claim})):undefined}),true);
-  reply("ftSupportContact",({token:raw,phone})=>{
-    const all=accounts(),[account]=authenticated(raw,all);
-    if(!activeSupportPlan(account)&&!account.supportPhone)throw Error();
-    if(phone===undefined)return {phone:account.supportPhone||""};
-    if(typeof phone!=="string"||phone.length>32||!/^\+?[0-9 ()-]*$/.test(phone))throw Error();
-    const text=phone.trim(),digits=text.replace(/\D/g,"");
-    if(!text)delete account.supportPhone;
-    else {
-      const norm=text.startsWith("+")?digits:"55"+digits;
-      if(!/^\d{10,15}$/.test(norm)||(!text.startsWith("+")&&!/^\d{10,11}$/.test(digits)))throw Error();
-      if(!activeSupportPlan(account))throw Error();
-      account.supportPhone="+"+norm;
-    }
-    persist(all);
-    return {phone:account.supportPhone||""};
-  });
   if(sandbox)reply("ftTestSupport",({login,plan})=>{
     if(typeof login!=="string"||typeof plan!=="string"||(plan&&!Object.hasOwn(plans,plan)))throw Error();
     const all=accounts(),a=all[key(login)];
@@ -76,7 +69,7 @@ module.exports=function install(socket,read,save,members,limited,onIdentity,sand
     }
     const at=Date.now();
     const until=supportRenewal(Math.max(at,account.support?.until || 0));
-    const updated={...account,support:{plan,until}};
+    const updated={...account,support:{plan,until,startedAt:at}};
     save({...state,...extra,futuryAccounts:{...all,[id]:updated},supportPixReceipts:{...receipts,[payment]:{login:id,plan,at,until}}});
     return {account:publicAccount(updated)};
   }
@@ -99,7 +92,7 @@ module.exports=function install(socket,read,save,members,limited,onIdentity,sand
     let code;
     if(!existing){
       code=token();
-      all[id]={nick:claim.nick,custom:true,active:true,badge:false,tag:"",role:"Apoiador",supportEmail:claim.email,activation:hash(code),tagPw:true};
+      all[id]={createdAt:Date.now(),nick:claim.nick,custom:true,active:true,badge:false,tag:"",role:"Apoiador",supportEmail:claim.email,activation:hash(code),tagPw:true};
     }
     const pending={...state.supportClaims};
     delete pending[claimId];
@@ -107,16 +100,17 @@ module.exports=function install(socket,read,save,members,limited,onIdentity,sand
     if(result.duplicate||result.alreadyRegistered)return {ok:false,error:"Essa cobrança já foi registrada."};
     return {...result,email:claim.email,code};
   },true);
-  reply("ftCreate",({nick,tag,role})=>{
+  reply("ftCreate",({nick,tag,role,grantPlus:plus})=>{
     if(![nick,tag,role].every(v=>typeof v==="string"))throw Error();
     nick=nick.trim();tag=tag.trim();role=role.trim();
     if(!nick||nick.length>18||!role||role.length>32||!/^[a-z0-9_-]{0,18}$/i.test(tag))throw Error();
     const all=accounts(),id=key(nick);
     if(Object.hasOwn(all,id)||["__proto__","constructor","prototype"].includes(id))throw Error();
     const code=token();
-    const account={nick,tag,role,custom:true,badge:true,active:true,activation:hash(code),tagPw:true};
+    const account={createdAt:Date.now(),nick,tag,role,custom:true,badge:true,active:true,activation:hash(code),tagPw:true};
+    if(plus==="yes")grantPlus(account,account.createdAt);
     all[id]=account;persist(all);
-    return {account:publicAccount(account),code};
+    return {account:adminAccount(account),code,plans:sandbox||pilot?plans:undefined};
   },true);
   reply("ftAdmin",({nick,action,badge})=>{
     if(typeof nick!=="string")throw Error();
@@ -124,6 +118,10 @@ module.exports=function install(socket,read,save,members,limited,onIdentity,sand
     if(!a)throw Error();
     let code;
     if(action==="reset"){a.tagPw=true;code=token();a.activation=hash(code);a.active=true;delete a.password;a.sessions={};}
+    else if(action==="grantPlus"){
+      if(!a.custom || !a.active || activeSupportPlan(a))throw Error();
+      grantPlus(a);
+    }
     else if(action==="disable"){a.active=false;delete a.activation;a.sessions={};}
     else if(action==="revoke"){a.sessions={};}
     else if(action==="badge"){
