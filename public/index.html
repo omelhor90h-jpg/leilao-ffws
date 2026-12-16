@@ -467,6 +467,8 @@ button.go:hover:not(:disabled){filter:brightness(1.06);transform:translateY(-1px
 .home-champs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .home-champ{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:9px;min-height:66px;padding:9px;border-radius:10px;background:var(--b2);border:1px solid var(--ln);text-align:left;min-width:0;transition:border-color .15s,background .15s,transform .12s}
 .home-champ img{width:38px;height:38px;object-fit:contain;justify-self:center}
+.home-champ[data-home-series=mena] .home-region{row-gap:4px}
+.home-champ[data-home-series=mena] .home-region span:last-child{flex-basis:100%;margin-inline-start:0;overflow-wrap:anywhere}
 .home-champ .nfa-emblem{width:37px;justify-self:center}
 .home-champ-label{display:grid;gap:4px;min-width:0}
 .home-split-picker{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:9px;border:1px solid var(--ln);border-left:2px solid var(--y);border-radius:9px;background:var(--k)}
@@ -573,6 +575,10 @@ button.go:hover:not(:disabled){filter:brightness(1.06);transform:translateY(-1px
 .lobby-fields select{min-width:0;padding:8px 10px}
 .lobby-checks{display:flex;flex-wrap:wrap;gap:10px 16px}
 .lobby-checks label{display:inline-flex;flex-direction:row;align-items:center;gap:6px}
+.lobby-room-password{margin-block-start:12px}
+.room-settings-menu{position:relative;margin-inline-start:auto}
+.room-settings-menu summary{cursor:pointer}
+.room-settings-menu[open]>button{position:absolute;z-index:5;inset-inline-end:0;top:100%;margin-top:6px;white-space:nowrap}
 #createDialog .room-fields label:has(select:disabled){display:none}
 #createDialog{width:min(550px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:clamp(17px,4vw,28px);overflow:auto}
 #createDialog h2{margin:0 34px 14px 0}
@@ -2709,8 +2715,12 @@ const render=()=>{
   renderExtras(); renderSitePoll();
   $("#roomToolbar").style.display=S?"flex":"none";
   $("#roomRole").textContent=S?.spectator?ui("Modo espectador"):S?.code||"";
-  roomPrivacyButton.hidden=!S?.host;
-  if(S?.host)roomPrivacyButton.textContent=ui(S.cfg.open?"Tornar a sala privada":S.passwordSet?"Trocar senha":"Definir senha");
+  roomSettingsMenu.hidden=!S?.host||S.st==="lobby";
+  if(roomSettingsMenu.hidden)roomSettingsMenu.open=false;
+  else{
+    roomSettingsLabel.textContent=tr("config");
+    roomPrivacyButton.textContent=ui(S.cfg.open?"Tornar a sala privada":S.passwordSet?"Trocar senha":"Definir senha");
+  }
   $("#takeSeat").hidden=!(S?.spectator&&S.seat); // abriu vaga (técnico saiu): o espectador pode assumir o time
   if(!S){document.body.classList.remove("br-stage");return home();}
   if(S.st!=="champ"||S.ch?.mode!=="br"||S.ch.si>=S.ch.S.length)document.body.classList.remove("br-stage");
@@ -2778,11 +2788,15 @@ document.addEventListener("click",event=>{
   $("#formatDialog").showModal();
 });
 let lastJoin, roomPasswordAction;
+const roomSettingsMenu=document.createElement("details");
+roomSettingsMenu.className="room-settings-menu";
+roomSettingsMenu.hidden=true;
+const roomSettingsLabel=document.createElement("summary");
 const roomPrivacyButton=document.createElement("button");
 roomPrivacyButton.type="button";
-roomPrivacyButton.hidden=true;
-roomPrivacyButton.onclick=()=>openRoomPasswordDialog("manage");
-$("#roomRole").after(roomPrivacyButton);
+roomPrivacyButton.onclick=()=>{roomSettingsMenu.open=false;openRoomPasswordDialog("manage");};
+roomSettingsMenu.append(roomSettingsLabel,roomPrivacyButton);
+$("#roomRole").after(roomSettingsMenu);
 const roomPasswordDialog=document.createElement("dialog");
 roomPasswordDialog.setAttribute("aria-labelledby","roomPasswordTitle");
 roomPasswordDialog.className="room-pass";
@@ -3195,7 +3209,7 @@ document.addEventListener("click",event=>{
  const button=event.target.closest("[data-start-vote]");
  if(button)socket.emit("startVote",{id:button.dataset.startVote,yes:button.getAttribute("aria-pressed")!=="true"});
 });
-function lobbyConfigHTML(c,n) {
+function lobbyConfigHTML(c,n,passwordSet) {
  const br=c.mode==="br", fixedMode=isFFCM(c.theme)||c.theme==="nfa", officialEwc=c.fmt==="cf"&&(c.theme==="ewc"||Boolean(DT.themes[c.theme]?.official));
  const select=(id,label,items,current)=>items.length>1?`<label for="${id}"><span>${label}</span><select id="${id}">${items.map(([value,text])=>`<option value="${value}" ${String(value)===String(current)?"selected":""}>${text}</option>`).join("")}</select></label>`:"";
  const numbers=(min,max,label=String)=>Array.from({length:Math.max(0,max-min+1)},(_,i)=>[min+i,label(min+i)]);
@@ -3218,7 +3232,7 @@ function lobbyConfigHTML(c,n) {
    <label><input type="checkbox" id="op" ${c.open?"checked":""}> ${tr("open_room")}</label>
    <label><input type="checkbox" id="ho" ${c.hideOver?"checked":""}> ${tr("hide")}</label>
    ${br?`<label><input type="checkbox" id="geraEnabled" ${c.geraEnabled===false?"":"checked"}> ${ui("Permitir Gera Raio")}</label>`:""}
-  </div></div>`;
+  </div>${c.open?"":`<button type="button" class="lobby-room-password" id="lobbyRoomPassword">${ui(passwordSet?"Trocar senha":"Definir senha")}</button>`}</div>`;
 }
 function lobby(){const draft=$("#chatInput")?.value||"", focused=document.activeElement?.id==="chatInput", badgeQuery=$("#nfaBadgeSearch")?.value||"", badgeFocused=document.activeElement?.id==="nfaBadgeSearch";const s=S,people=s.members.filter(m=>!m.spectator),n=people.length,rd=people.filter(m=>m.ready&&m.connected),mi=s.mi,mym=s.members[mi]||{};
 const bidSeconds=s.cfg.bidSeconds??10;
@@ -3227,7 +3241,7 @@ const pickLabel=ui("Tempo para escolher a queda e a rota");
 const nfa=s.cfg.theme==="nfa";
 const missing=people.filter(m=>!m.ready||!m.connected).map(m=>m.name).join(", "),allr=rd.length==n,canForce=!allr&&rd.length>n/2;
 $("#v").innerHTML=`<div class="lobby-grid"><div class="panel lobby-invite"><h2>${s.cfg.roomName||tr("room",s.code)}</h2><p class="small">${ui("Código")}: ${s.code}</p><p class="small">${tr("share")}</p><input id="lk" readonly value="${location.origin}/?sala=${s.code}" style="width:100%"><p><button id="cp">${tr("copy")}</button></p><h3>${tr("members",n)}</h3>${s.members.map((m,i)=>`<div class="tm"><span class="tl">${lg(m.logo)}</span><span class="tm-who"><b class="tm-name">${m.name}</b>${roomBadges(m)}${[m.spectator&&ui("Espectador"),!m.connected&&ui("Reconectando"),m.host&&tr("leader")].filter(Boolean).map(x=>`<small class="tm-st">${x}</small>`).join("")}</span><span class="${m.ready?"ready":"wait"}">${m.ready?"✓":"…"}</span>${s.host&&i!==mi&&!m.spectator&&m.connected?`<button class="kick-btn lead-btn" data-lead="${i}">${ui("Passar líder")}</button>`:""}${s.host&&i!==mi?`<button class="kick-btn" data-kick="${i}">${ui("Remover")}</button>`:""}</div>`).join("")}<h3 style="margin-top:12px">${tr("badge")}</h3>${nfa?`<input id="nfaBadgeSearch" type="search" autocomplete="off" placeholder="${ui("Buscar time")}" aria-label="${ui("Buscar time")}">`:""}<div class="logos ${nfa?"nfa-logos":""}">${TL().map(t=>{const o=s.members.findIndex(m=>m.logo==t.n);return`<button data-l="${t.n}" aria-label="${t.n}" title="${t.n}" class="${o==mi?"on":""}" ${s.spectator||(o>=0&&o!=mi)?"disabled":""}><span class="lobby-logo-art" aria-hidden="true">${lg(t.n)}</span><span class="lobby-logo-tag">${(t.s||t.n).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}</span></button>`}).join("")}</div></div>
-<div class="panel lobby-settings"><h3>${tr("config")}</h3><p class="small">${fmtSummary(s.cfg)} · ${s.cfg.open?ui("Sala pública"):ui("Sala privada")}${!s.host?` · ${ui("Tempo por carta")} ${bidSeconds} s${s.cfg.mode==="br"?" · "+pickLabel+" "+pickSeconds+" s":""}`:""}</p>${s.host?lobbyConfigHTML(s.cfg,n):""}
+<div class="panel lobby-settings"><h3>${tr("config")}</h3><p class="small">${fmtSummary(s.cfg)} · ${s.cfg.open?ui("Sala pública"):ui("Sala privada")}${!s.host?` · ${ui("Tempo por carta")} ${bidSeconds} s${s.cfg.mode==="br"?" · "+pickLabel+" "+pickSeconds+" s":""}`:""}</p>${s.host?lobbyConfigHTML(s.cfg,n,s.passwordSet):""}
 <p><button type="button" data-format-info="lf">${ui("Saiba mais")}</button></p><div class="lobby-summary"><b>${ui("{0} equipes",s.cfg.total)} · ${s.cfg.mode==="br"?"Battle Royale":"4v4"}</b><p class="small">${ui(hasStaff()?"4 titulares + 1 reserva + 1 coach + 1 analista":"4 titulares + 1 reserva")}</p><p class="small">${tr("ready_n",rd.length,n)}</p></div><p><button id="rd" ${s.spectator?"hidden":""} class="${mym.ready?"on":""}">${mym.ready?"✓ "+tr("ready_on"):tr("ready_btn")}</button></p>${s.spectator?"":`<p><label><input type="checkbox" id="hm" ${mym.hideMoney?"checked":""}> ${ui("Esconder meu saldo dos outros técnicos")}</label></p>`}${s.host?`<p><button class="go" id="st" ${allr?"":"disabled"}>${tr("start_a")}</button></p>${allr?"":`<p><button id="forceStart" ${canForce?"":"disabled"}>${tr("force_start")}</button></p><p class="small">${tr("missing",missing)}</p>${canForce?"":`<p class="small">${tr("e_majority")}</p>`}`}`:startVoteHTML(s)||`<p class="small">${tr("wait_leader")}</p>`}</div><div class="panel lobby-chat"><h3>${ui("Chat da sala")}</h3><div id="chatLog" role="log" aria-live="polite"></div><form id="chatForm"><input id="chatInput" maxlength="300" placeholder="${ui("Digite uma mensagem")}" autocomplete="off"><button type="submit">${ui("Enviar")}</button></form></div></div>`;
 const badgeSearch=$("#nfaBadgeSearch");
 if(badgeSearch){
@@ -3249,6 +3263,8 @@ if(s.host){
   const input=$("#"+id);if(!input)continue;
   input.onchange=()=>socket.emit("cfg",{[key]:input.type==="checkbox"?input.checked:["days","q","total","bidSeconds","pickSeconds"].includes(key)?+input.value:input.value});
  }
+ const passwordButton=$("#lobbyRoomPassword");
+ if(passwordButton)passwordButton.onclick=()=>openRoomPasswordDialog("manage");
  $("#op").onchange=e=>{const open=e.target.checked;e.target.checked=S.cfg.open;
   if(open)socket.timeout(8000).emit("roomPrivacy",{open:true},(error,result)=>showRoomPrivacyError(error?null:result));
   else openRoomPasswordDialog("manage");
@@ -3948,6 +3964,9 @@ socket.on("ftIdentity",account=>{
  if(!account&&!ls.get("ftGuest","")&&!ls.get("ffwsTechnicianNick","")&&!S)ftOpen();
 });
 const ftCreateForm=$("#ftCreateForm");
+const plusOption=document.createElement("label");
+plusOption.innerHTML='<span>Pagamento do Apoiador Plus (opcional, ativa 1 mês)</span><input type="date" name="paidOn">';
+ftCreateForm.querySelector("button").before(plusOption);
 ftCreateForm.oninput=()=>{
  const nick=ftCreateForm.elements.nick.value.trim(),tag=ftCreateForm.elements.tag.value.trim();
   $("#ftRoleLabel").textContent=tag?"Cargo no time":"Identificação do perfil";
@@ -3961,7 +3980,16 @@ ftCreateForm.onsubmit=async e=>{
   const result=await ftCall("ftCreate",Object.fromEntries(new FormData(ftCreateForm)));
   if (!adminDialog.classList.contains("admin-signed-in")) return;
   setFtAccountMessage("special",result.ok?"Código para envio privado a "+result.account.nick+": "+result.code:"Não foi possível criar a conta. Confira os campos e se o nick já existe.");
-  if(result.ok){ftCreateForm.reset();ftCreateForm.oninput();await loadFtAccounts()}
+  if(result.ok){
+    ftCreateForm.reset();ftCreateForm.oninput();
+    const {list,count}=ftAccountGroups.special;
+    list.querySelector(":scope > p")?.remove();
+    if(!Array.from(list.children).some(row=>row.dataset.login===result.account.login))
+      list.prepend(renderFtAccount(result.account,"special",result.plans));
+    count.hidden=false;count.textContent=list.children.length;
+    list.scrollTop=0;
+    if(!ftAccountsLoaded||$("#ftLoad").disabled)void loadFtAccounts();
+  }
  }finally{button.disabled=false}
 };
 const ftAccountGroups = {
@@ -4053,26 +4081,38 @@ function renderSupportClaims(claims,plans){
 }
 function renderFtAccount(a,type,plans){
   const row=document.createElement("article"),header=document.createElement("header"),identity=document.createElement("div"),nick=document.createElement("strong"),meta=document.createElement("small"),status=document.createElement("span"),actions=document.createElement("div");
-  row.className="ft-account";
+  row.className="ft-account";row.dataset.login=a.login||a.nick;
   actions.className="ft-account-actions";
   nick.textContent=a.nick+(a.login&&a.login!==a.nick?" ("+a.login+")":"");
   meta.textContent=(a.ownerRole||a.role)+(a.special?.tag?" - "+a.special.tag:"")+(a.last?" · Último acesso "+new Date(a.last).toLocaleString():"");
   status.className="ft-account-status "+(!a.active?"off":a.first?"pending":"active");
   status.textContent=!a.active?"Desativada":a.first?"Aguardando primeiro acesso":"Ativa";
+  const date=at=>new Date(at).toLocaleDateString("pt-BR",{timeZone:"America/Sao_Paulo"});
+  if(a.createdAt)meta.textContent+=" · Cadastro "+date(a.createdAt);
+  if(a.supportUntil){
+    const label="Assinatura";
+    meta.textContent+=" · "+label+" "+(a.planName||"")+(a.paidOn?" · Pagamento ":" · Início registrado ")+(a.supportStarted?date(a.supportStarted):"não registrado")+" · Vencimento "+date(a.supportUntil);
+  }else if(/^apoiador/i.test(a.role))meta.textContent+=" · Data de pagamento não registrada";
   identity.append(nick,meta);
   header.append(identity,status);
   row.append(header,actions);
   const hasBadge=!!(a.badge||a.special);
-  for (const [action,label] of [...(a.canGrantPlus?[["grantPlus","Conceder Plus por 1 mês"]]:[]),["reset",a.active?"Redefinir acesso":"Gerar ativação"],["disable","Desativar"],["revoke","Revogar sessões"],["badge",hasBadge?"Remover selo":"Conceder selo"]]) {
+  for (const [action,label] of [...(a.canGrantPlus?[["registerPaidPlus","Registrar pagamento Plus"]]:[]),["reset",a.active?"Redefinir acesso":"Gerar ativação"],["disable","Desativar"],["revoke","Revogar sessões"],["badge",hasBadge?"Remover selo":"Conceder selo"]]) {
     const button=document.createElement("button");
     button.type="button";
     button.textContent=label;
     button.dataset.action=action;
     button.disabled=!a.active&&(action==="disable"||action==="revoke");
-  if(a.supportPlan==="plus")meta.textContent+=" · Plus ativo";
     button.onclick=async()=>{
+      let paidOn;
+      if(action==="registerPaidPlus"){
+        const input=prompt("Pagamento confirmado de "+a.nick+" ("+a.login+") · data em DD/MM/AAAA");
+        if(!input)return;
+        paidOn=input.trim().split("/").reverse().join("-");
+        if(!confirm("Registrar 1 mês de Plus para "+a.nick+" a partir de "+input+"?"))return;
+      }
       button.disabled=true;
-      const result=await ftCall("ftAdmin",{nick:a.login||a.nick,action,badge:!hasBadge});
+      const result=await ftCall("ftAdmin",{nick:a.login||a.nick,action,paidOn,badge:!hasBadge});
       button.disabled=false;
       if (!adminDialog.classList.contains("admin-signed-in")) return;
       const message=result.code?"Código para envio privado a "+a.nick+": "+result.code:result.ok?"Conta atualizada.":"Falha ao atualizar.";
@@ -4087,7 +4127,6 @@ function renderFtAccount(a,type,plans){
     select.add(new Option("Sem plano",""));
     for(const [id,plan] of Object.entries(plans)){
       const price=(plan.cents/100).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
-      if(action==="grantPlus"&&!confirm("Conceder Apoiador Plus por um mês sem cobrança a "+a.nick+" ("+a.login+")?"))return;
       select.add(new Option(plan.name+" · "+price+"/mês",id));
     }
     select.value=a.supportPlan||"";
