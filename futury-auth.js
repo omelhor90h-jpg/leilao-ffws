@@ -41,12 +41,15 @@ module.exports=function install(socket,read,save,members,limited,onIdentity,sand
     const support=a.support;
     const receipt=support && !support.startedAt && Object.values(read().supportPixReceipts||{}).find(r=>r.login===key(a.nick)&&r.plan===support.plan&&r.until===support.until);
     return {...publicAccount(a),createdAt:a.createdAt,supportStarted:support?.startedAt||receipt?.at,
-    planName:plans[support?.plan]?.name,courtesy:support?.source==="courtesy",supportTestEligible:sandbox&&!!a.custom&&!!a.active,
+    planName:plans[support?.plan]?.name,paidOn:support?.paidOn,supportTestEligible:sandbox&&!!a.custom&&!!a.active,
     supportEligible:pilot&&!!a.custom&&!!a.active,supportUntil:support?.until,
     canGrantPlus:!!a.custom && !!a.active && !activeSupportPlan(a)};
   }
-  function grantPlus(a,startedAt=Date.now()){
-    a.support={plan:"plus",startedAt,until:supportRenewal(startedAt),source:"courtesy"};
+  function registerPlus(a,paidOn){
+    if(typeof paidOn!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(paidOn))throw Error();
+    const startedAt=Date.parse(paidOn+"T00:00:00-03:00");
+    if(!Number.isFinite(startedAt)||startedAt>Date.now()||new Date(startedAt).toISOString().slice(0,10)!==paidOn)throw Error();
+    a.support={plan:"plus",paidOn,startedAt,until:supportRenewal(startedAt),source:"manual"};
   }
   reply("ftAccounts",()=>({accounts:Object.values(accounts()).map(adminAccount),plans:sandbox||pilot?plans:undefined,
     supportClaims:pilot?Object.entries(read().supportClaims||{}).map(([id,claim])=>({id,...claim})):undefined}),true);
@@ -100,7 +103,7 @@ module.exports=function install(socket,read,save,members,limited,onIdentity,sand
     if(result.duplicate||result.alreadyRegistered)return {ok:false,error:"Essa cobrança já foi registrada."};
     return {...result,email:claim.email,code};
   },true);
-  reply("ftCreate",({nick,tag,role,grantPlus:plus})=>{
+  reply("ftCreate",({nick,tag,role,paidOn})=>{
     if(![nick,tag,role].every(v=>typeof v==="string"))throw Error();
     nick=nick.trim();tag=tag.trim();role=role.trim();
     if(!nick||nick.length>18||!role||role.length>32||!/^[a-z0-9_-]{0,18}$/i.test(tag))throw Error();
@@ -108,19 +111,19 @@ module.exports=function install(socket,read,save,members,limited,onIdentity,sand
     if(Object.hasOwn(all,id)||["__proto__","constructor","prototype"].includes(id))throw Error();
     const code=token();
     const account={createdAt:Date.now(),nick,tag,role,custom:true,badge:true,active:true,activation:hash(code),tagPw:true};
-    if(plus==="yes")grantPlus(account,account.createdAt);
+    if(paidOn)registerPlus(account,paidOn);
     all[id]=account;persist(all);
     return {account:adminAccount(account),code,plans:sandbox||pilot?plans:undefined};
   },true);
-  reply("ftAdmin",({nick,action,badge})=>{
+  reply("ftAdmin",({nick,action,badge,paidOn})=>{
     if(typeof nick!=="string")throw Error();
     const all=accounts(),a=all[key(nick)];
     if(!a)throw Error();
     let code;
     if(action==="reset"){a.tagPw=true;code=token();a.activation=hash(code);a.active=true;delete a.password;a.sessions={};}
-    else if(action==="grantPlus"){
+    else if(action==="registerPaidPlus"){
       if(!a.custom || !a.active || activeSupportPlan(a))throw Error();
-      grantPlus(a);
+      registerPlus(a,paidOn);
     }
     else if(action==="disable"){a.active=false;delete a.activation;a.sessions={};}
     else if(action==="revoke"){a.sessions={};}

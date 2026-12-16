@@ -3886,7 +3886,7 @@ socket.on("ftIdentity",account=>{
 });
 const ftCreateForm=$("#ftCreateForm");
 const plusOption=document.createElement("label");
-plusOption.innerHTML='<input type="checkbox" name="grantPlus" value="yes"> Conceder Apoiador Plus por 1 mês sem cobrança';
+plusOption.innerHTML='<span>Pagamento do Apoiador Plus (opcional, ativa 1 mês)</span><input type="date" name="paidOn">';
 ftCreateForm.querySelector("button").before(plusOption);
 ftCreateForm.oninput=()=>{
  const nick=ftCreateForm.elements.nick.value.trim(),tag=ftCreateForm.elements.tag.value.trim();
@@ -4011,23 +4011,29 @@ function renderFtAccount(a,type,plans){
   const date=at=>new Date(at).toLocaleDateString("pt-BR",{timeZone:"America/Sao_Paulo"});
   if(a.createdAt)meta.textContent+=" · Cadastro "+date(a.createdAt);
   if(a.supportUntil){
-    const label=a.courtesy?"Cortesia": "Assinatura";
-    meta.textContent+=" · "+label+" "+(a.planName||"")+" · Início "+(a.supportStarted?date(a.supportStarted):"não registrado")+" · Vencimento "+date(a.supportUntil);
-  }else if(/^apoiador/i.test(a.role))meta.textContent+=" · Sem assinatura registrada";
+    const label="Assinatura";
+    meta.textContent+=" · "+label+" "+(a.planName||"")+(a.paidOn?" · Pagamento ":" · Início registrado ")+(a.supportStarted?date(a.supportStarted):"não registrado")+" · Vencimento "+date(a.supportUntil);
+  }else if(/^apoiador/i.test(a.role))meta.textContent+=" · Data de pagamento não registrada";
   identity.append(nick,meta);
   header.append(identity,status);
   row.append(header,actions);
   const hasBadge=!!(a.badge||a.special);
-  for (const [action,label] of [...(a.canGrantPlus?[["grantPlus","Conceder Plus por 1 mês"]]:[]),["reset",a.active?"Redefinir acesso":"Gerar ativação"],["disable","Desativar"],["revoke","Revogar sessões"],["badge",hasBadge?"Remover selo":"Conceder selo"]]) {
+  for (const [action,label] of [...(a.canGrantPlus?[["registerPaidPlus","Registrar pagamento Plus"]]:[]),["reset",a.active?"Redefinir acesso":"Gerar ativação"],["disable","Desativar"],["revoke","Revogar sessões"],["badge",hasBadge?"Remover selo":"Conceder selo"]]) {
     const button=document.createElement("button");
     button.type="button";
     button.textContent=label;
     button.dataset.action=action;
     button.disabled=!a.active&&(action==="disable"||action==="revoke");
     button.onclick=async()=>{
-      if(action==="grantPlus"&&!confirm("Conceder Apoiador Plus por um mês sem cobrança a "+a.nick+" ("+a.login+")?"))return;
+      let paidOn;
+      if(action==="registerPaidPlus"){
+        const input=prompt("Pagamento confirmado de "+a.nick+" ("+a.login+") · data em DD/MM/AAAA");
+        if(!input)return;
+        paidOn=input.trim().split("/").reverse().join("-");
+        if(!confirm("Registrar 1 mês de Plus para "+a.nick+" a partir de "+input+"?"))return;
+      }
       button.disabled=true;
-      const result=await ftCall("ftAdmin",{nick:a.login||a.nick,action,badge:!hasBadge});
+      const result=await ftCall("ftAdmin",{nick:a.login||a.nick,action,paidOn,badge:!hasBadge});
       button.disabled=false;
       if (!adminDialog.classList.contains("admin-signed-in")) return;
       const message=result.code?"Código para envio privado a "+a.nick+": "+result.code:result.ok?"Conta atualizada.":"Falha ao atualizar.";

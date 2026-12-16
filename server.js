@@ -3667,17 +3667,23 @@ function armLive(r) {
 // ---------- conexões ----------
 const futuryAuth=require("./futury-auth");
 const {activeSupportPlan,plans:supportPlans,supportRenewal}=require("./support-plans");
-// Converte uma única vez os três perfis cadastrados antes da cortesia no painel.
-if (!site.plusCourtesyDec16 && site.futuryAccounts) {
+// Pagamentos mensais confirmados pela administração. Datas no horário de Brasília.
+if (!site.plusPaymentsDec16 && site.futuryAccounts) {
   const accounts = {...site.futuryAccounts};
-  const startedAt = Date.now(), until = supportRenewal(startedAt);
-  for (const login of ["princ", "nfc 2pac", "nativa"]) {
-    const account = accounts[login];
-    if (!account?.active || !account.custom || account.role !== "Apoiador Plus" ||
-        account.nick?.toLowerCase() !== login || account.support) continue;
-    accounts[login] = {...account, support:{plan:"plus", startedAt, until, source:"courtesy"}};
+  const payments = {
+  "dbb4e692c9327807fd2d2737125b13c2f90e2a0e7ee52a594252a334c7c91aeb": "2026-12-15",
+  "1c2f4b103935a387e0efb907bf84458c79696e3520255d5d0f812ae640d8ff7c": "2026-12-15",
+  "c5a86d0115bf2ec0912ac75f088683390d15310e634340fb716005d52b267487": "2026-12-16"
+};
+  for (const [login,account] of Object.entries(accounts)) {
+    const paidOn = payments[digest(login).toString("hex")];
+    if (!paidOn) continue;
+    if (!account?.custom || account.role !== "Apoiador Plus" || account.nick?.toLowerCase() !== login) continue;
+    if (account.support && account.support.source !== "courtesy") continue;
+    const startedAt = Date.parse(paidOn+"T00:00:00-03:00");
+    accounts[login] = {...account,support:{plan:"plus",startedAt,paidOn,until:supportRenewal(startedAt),source:"manual"}};
   }
-  saveSite({...site, futuryAccounts:accounts, plusCourtesyDec16:true});
+  saveSite({...site,futuryAccounts:accounts,plusPaymentsDec16:true});
 }
 const PILOT_LINKS=null; // Adesões pelo WhatsApp enquanto o checkout público está desativado.
 futuryAuth.setTeamLookup((tag, ...names) => {
