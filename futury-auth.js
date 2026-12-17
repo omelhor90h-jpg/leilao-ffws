@@ -43,7 +43,7 @@ module.exports=function install(socket,read,save,members,limited,onIdentity,sand
     return {...publicAccount(a),createdAt:a.createdAt,supportStarted:support?.startedAt||receipt?.at,
     planName:plans[support?.plan]?.name,paidOn:support?.paidOn,supportTestEligible:sandbox&&!!a.custom&&!!a.active,
     supportEligible:pilot&&!!a.custom&&!!a.active,supportUntil:support?.until,
-    canGrantPlus:!!a.custom && !!a.active && !activeSupportPlan(a),canEditRole:!!a.custom,tag:a.tag||"",roleOnly:!!a.roleOnly};
+    canGrantPlus:!!a.custom && !!a.active && activeSupportPlan(a)!=="plus",canEditRole:!!a.custom,tag:a.tag||"",roleOnly:!!a.roleOnly};
   }
   function registerPlus(a,paidOn){
     if(typeof paidOn!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(paidOn))throw Error();
@@ -122,7 +122,7 @@ module.exports=function install(socket,read,save,members,limited,onIdentity,sand
     let code;
     if(action==="reset"){a.tagPw=true;code=token();a.activation=hash(code);a.active=true;delete a.password;a.sessions={};}
     else if(action==="registerPaidPlus"){
-      if(!a.custom || !a.active || activeSupportPlan(a))throw Error();
+      if(!a.custom || !a.active || activeSupportPlan(a)==="plus")throw Error();
       registerPlus(a,paidOn);
     }
     else if(action==="role"){

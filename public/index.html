@@ -3965,7 +3965,7 @@ socket.on("ftIdentity",account=>{
 });
 const ftCreateForm=$("#ftCreateForm");
 const plusOption=document.createElement("label");
-plusOption.innerHTML='<span>Pagamento do Apoiador Plus (opcional, ativa 1 mês)</span><input type="date" name="paidOn">';
+plusOption.innerHTML='<span>Pagamento do Apoiador Plus (opcional, plano vitalício)</span><input type="date" name="paidOn">';
 ftCreateForm.querySelector("button").before(plusOption);
 ftCreateForm.oninput=()=>{
  const nick=ftCreateForm.elements.nick.value.trim(),tag=ftCreateForm.elements.tag.value.trim();
@@ -4090,8 +4090,8 @@ function renderFtAccount(a,type,plans){
   const date=at=>new Date(at).toLocaleDateString("pt-BR",{timeZone:"America/Sao_Paulo"});
   if(a.createdAt)meta.textContent+=" · Cadastro "+date(a.createdAt);
   if(a.supportUntil){
-    const label="Assinatura";
-    meta.textContent+=" · "+label+" "+(a.planName||"")+(a.paidOn?" · Pagamento ":" · Início registrado ")+(a.supportStarted?date(a.supportStarted):"não registrado")+" · Vencimento "+date(a.supportUntil);
+    const lifetime=a.supportUntil>=Date.UTC(9999,0,1);
+    meta.textContent+=" · Plano "+(a.planName||"")+(a.paidOn?" · Pagamento ":" · Início registrado ")+(a.supportStarted?date(a.supportStarted):"não registrado")+(lifetime?" · Vitalício":" · Vencimento "+date(a.supportUntil));
   }else if(/^apoiador/i.test(a.role))meta.textContent+=" · Data de pagamento não registrada";
   identity.append(nick,meta);
   header.append(identity,status);
@@ -4119,7 +4119,7 @@ function renderFtAccount(a,type,plans){
         const input=prompt("Pagamento confirmado de "+a.nick+" ("+a.login+") · data em DD/MM/AAAA");
         if(!input)return;
         paidOn=input.trim().split("/").reverse().join("-");
-        if(!confirm("Registrar 1 mês de Plus para "+a.nick+" a partir de "+input+"?"))return;
+        if(!confirm("Registrar o Plus vitalício para "+a.nick+" com pagamento em "+input+"?"))return;
       }
       button.disabled=true;
       const result=await ftCall("ftAdmin",{nick:a.login||a.nick,action,paidOn,role,tag,roleOnly:!a.roleOnly,badge:!hasBadge});
@@ -4137,7 +4137,7 @@ function renderFtAccount(a,type,plans){
     select.add(new Option("Sem plano",""));
     for(const [id,plan] of Object.entries(plans)){
       const price=(plan.cents/100).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
-      select.add(new Option(plan.name+" · "+price+"/mês",id));
+      select.add(new Option(plan.name+" · "+price+" · vitalício",id));
     }
     select.value=a.supportPlan||"";
     select.onchange=async()=>{
@@ -4152,7 +4152,7 @@ function renderFtAccount(a,type,plans){
   }
   if(plans&&a.supportEligible){
     const details=document.createElement("details"), summary=document.createElement("summary");
-    summary.textContent=a.supportUntil> Date.now()?"Apoio ativo até "+new Date(a.supportUntil).toLocaleDateString("pt-BR",{timeZone:"America/Sao_Paulo"}):"Registrar Pix confirmado";
+    summary.textContent=a.supportUntil>=Date.UTC(9999,0,1)?"Apoio vitalício ativo":a.supportUntil> Date.now()?"Apoio ativo até "+new Date(a.supportUntil).toLocaleDateString("pt-BR",{timeZone:"America/Sao_Paulo"}):"Registrar Pix confirmado";
     const form=document.createElement("form");
     form.className="site-fields";
     const planLabel=document.createElement("label"), planSelect=document.createElement("select");

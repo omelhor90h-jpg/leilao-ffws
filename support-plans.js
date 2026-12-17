@@ -1,8 +1,8 @@
 "use strict";
 
 const plans = {
-  supporter: { name: "Apoiador", cents: 500 },
-  plus: { name: "Apoiador Plus", cents: 1000 }
+  supporter: { name: "Apoiador", cents: 1000 },
+  plus: { name: "Apoiador Plus", cents: 2500 }
 };
 
 function pilotLinks(env = process.env) {
@@ -11,13 +11,10 @@ function pilotLinks(env = process.env) {
   return links.supporter !== links.plus && Object.values(links).every(link => /^https:\/\/(?:www\.)?asaas\.com\/[a-z0-9/_-]+$/i.test(link || "")) ? links : null;
 }
 
-function supportRenewal(from) {
-  const date = new Date(from), day = date.getUTCDate();
-  date.setUTCDate(1);
-  date.setUTCMonth(date.getUTCMonth() + 1);
-  const lastDay = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth()+1, 0)).getUTCDate();
-  date.setUTCDate(Math.min(day,lastDay));
-  return date.getTime();
+// Planos vitalícios: pagou uma vez, vale para sempre (data simbólica no ano 9999).
+const LIFETIME_UNTIL = Date.UTC(9999, 11, 31);
+function supportRenewal() {
+  return LIFETIME_UNTIL;
 }
 
 function activeSupportPlan(account, now = Date.now()) {
@@ -26,4 +23,4 @@ function activeSupportPlan(account, now = Date.now()) {
   return Number.isSafeInteger(support.until) && support.until > now ? support.plan : null;
 }
 
-module.exports = { plans, activeSupportPlan, pilotLinks, supportRenewal };
+module.exports = { plans, activeSupportPlan, pilotLinks, supportRenewal, LIFETIME_UNTIL };

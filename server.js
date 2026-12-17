@@ -3228,8 +3228,8 @@ app.get("/assinaturas", (req, res) => {
     .replace("{{plusAction}}", action("plus"))
     .replace("{{pageStatus}}", SANDBOX_MODE ? "Prévia de assinaturas" : "Planos de apoio")
     .replace("{{claimEnabled}}", PILOT_LINKS && !SANDBOX_MODE ? "enabled" : "disabled")
-    .replace("{{accessCopy}}", SANDBOX_MODE ? "Você confirma o Pix a cada mês. Depois do primeiro pagamento confirmado, o código para ativar sua conta especial chega por e-mail."
-      : "Depois de pagar no Asaas, informe seu nick e o e-mail usado no pagamento. A equipe do Leilão FFWS confere o Pix e envia o código da conta especial por e-mail. A renovação é feita com um novo Pix.")
+    .replace("{{accessCopy}}", SANDBOX_MODE ? "Pagamento único via Pix: o plano é vitalício. Depois do pagamento confirmado, o código para ativar sua conta especial chega por e-mail."
+      : "Depois de pagar no Asaas, informe seu nick e o e-mail usado no pagamento. A equipe do Leilão FFWS confere o Pix e envia o código da conta especial por e-mail. O plano é vitalício: não tem mensalidade.")
     .replace("{{sandboxCheckout}}", LOCAL_ASAAS_TEST ? "enabled" : "disabled"));
 });
 app.post("/api/support/claim", express.json({limit:"2kb"}), (req,res)=>{
@@ -3684,6 +3684,15 @@ if (!site.plusPaymentsDec16 && site.futuryAccounts) {
     accounts[login] = {...account,support:{plan:"plus",startedAt,paidOn,until:supportRenewal(startedAt),source:"manual"}};
   }
   saveSite({...site,futuryAccounts:accounts,plusPaymentsDec16:true});
+}
+// Planos viraram vitalícios: quem já tinha plano ativo fica com ele para sempre.
+if (!site.lifetimePlans && site.futuryAccounts) {
+  const now = Date.now(), accounts = {...site.futuryAccounts};
+  for (const [login,account] of Object.entries(accounts)) {
+    if (account?.support && Object.hasOwn(supportPlans, account.support.plan) && account.support.until > now)
+      accounts[login] = {...account,support:{...account.support,until:supportRenewal()}};
+  }
+  saveSite({...site,futuryAccounts:accounts,lifetimePlans:true});
 }
 const PILOT_LINKS=null; // Adesões pelo WhatsApp enquanto o checkout público está desativado.
 futuryAuth.setTeamLookup((tag, ...names) => {
