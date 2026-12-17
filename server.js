@@ -1904,6 +1904,8 @@ const REVIVE_COST_LATE = 6; // a partir da 2ª safe
 const STORE_CLOSE = 5, STORE_CLOSE_REVIVE = .85; // colado na loja (% do mapa): chance de reviver por lance
 const STORE_REACH = 16; // distância máxima (% do mapa) que o time anda até uma loja para reviver
 const mapFor = n => BR_MAPS[(n - 1) % BR_MAPS.length];
+const CALL_TRUCE_END = .5;   // quem saiu vivo da mesma quebra não se caça até a metade da queda...
+const CALL_TRUCE_CLOSE = 2.5; // ...a não ser que trombe de frente (% do mapa)
 const CALL_RADIUS = 9; // em % do mapa: times que caem mais perto que isso brigam logo no pouso
 const clampPct = v => Math.min(95, Math.max(5, +v));
 const SANDBOX_MODE = process.env.FFWS_SANDBOX === "1";
@@ -2055,6 +2057,9 @@ function rotsFor(r, c, drops, zone, lootSpots) {
   const zf = { x: zone?.x ?? 50, y: zone?.y ?? 50 };
   const zr = (zone?.d || 80) / 2;
   const bags = lootSpots || [];
+  // times que caem na mesma quebra saem por lados opostos (senão andam juntos e brigam de novo)
+  const mates = new Map(), sides = {};
+  for (const g of callGroups(r, drops)) for (const id of g) mates.set(id, g);
   for (const t of r.teams) {
     const list = c.rots?.[t.id], d = drops[t.id];
     if (list?.length) {
@@ -2075,7 +2080,10 @@ function rotsFor(r, c, drops, zone, lootSpots) {
       const st = stores.some(([sx, sy]) => Math.hypot(sx - mx, sy - my) < 11) ? 1.5 : 0;
       return hs + bg + st + Math.random() * 2.2;
     };
-    const side = testSide(1) >= testSide(-1) ? 1 : -1;
+    let side = testSide(1) >= testSide(-1) ? 1 : -1;
+    const taken = (mates.get(t.id) || []).map(id => sides[id]).filter(Boolean);
+    if (taken.length && taken.every(x => x === side) && !isDead(map, { x: clampPct(d.x + px * -side * 12), y: clampPct(d.y + py * -side * 12) })) side = -side;
+    sides[t.id] = side;
     const wps = [];
     // WP1: loot/compound secundário perto do pouso (curvando lateralmente em vez de ir reto pra safe)
     const sweepDist = sty === "adiantado" ? 9 + Math.random() * 6 : sty === "atrasado" ? 11 + Math.random() * 8 : 10 + Math.random() * 7;
@@ -2473,7 +2481,9 @@ function queda(r, c, want = {}) {
     }
   }
   // Quebra de call: quem caiu no mesmo lugar troca tiro antes do resto da queda.
+  const callMates = new Map();
   for (const group of callGroups(r, drops)) {
+    for (const id of group) callMates.set(id, group);
     ev.push({ t: "call", teams: group });
     const fights = group.length + Math.floor(Math.random() * group.length * 2);
     for (let i = 0; i < fights && alive.length > 1; i++) {
@@ -2749,7 +2759,13 @@ function queda(r, c, want = {}) {
     // O time mais fraco ainda tende a cair primeiro, e o mais forte/mais perto tende a atirar.
     const byPower = alive.slice().sort((a, b) => pw(a) - pw(b)), frailty = x => [1, .4][byPower.indexOf(x)] ?? .08;
     const pairs = [];
-    for (const v of alive) for (const a of alive) if (a !== v) pairs.push({ v, a, d: dist(v, a) });
+    const truce = zoneP() < CALL_TRUCE_END;
+    for (const v of alive) for (const a of alive) {
+      if (a === v) continue;
+      const d = dist(v, a);
+      if (truce && d > CALL_TRUCE_CLOSE && callMates.get(v.t.id)?.includes(a.t.id)) continue; // saiu da quebra: não é caçado por quem ficou
+      pairs.push({ v, a, d });
+    }
     const nextEnd = (ph => ph <= 5 ? ph / 5 : ph === 6 ? 1.2 : 1.6)(Math.min(7, safePhase(zoneP()) + 1)), nextC = zoneAt(zone, nextEnd), nextR = SAFE_DIA(nextEnd, zone.d) / 2;
     const ahead = new Set(zoneP() >= .2 && zoneP() < 1.2 ? alive.filter(x => { const p = posAt(x); return Math.hypot(p.x - nextC.x, p.y - nextC.y) <= nextR; }) : []); // jogou adiantado
     const aheadW = p => (ahead.has(p.a) ? 1 + AHEAD_BONUS : 1) * (ahead.has(p.v) ? 1 - AHEAD_BONUS * .7 : 1);
