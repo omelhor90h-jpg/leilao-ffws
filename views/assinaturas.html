@@ -43,6 +43,8 @@
     .condition{margin:0 0 16px;color:var(--muted);font-size:.82rem}
     .plan-action,.close-plan{display:block;margin-top:auto;width:100%;border:0;border-radius:7px;padding:10px 12px;text-align:center;text-decoration:none;background:var(--accent);color:var(--ink);font-weight:900}
     .plan-action:hover,.close-plan:hover{filter:brightness(1.08)}
+    .plan-action.plan-monthly{margin-top:8px;background:transparent;color:var(--accent);border:1px solid var(--accent)}
+    .price-monthly{margin:-6px 0 12px;color:var(--muted);font-size:.9rem}
     .steps{padding:19px 0 25px;border-top:1px solid #ffffff24}
     .steps h2{font-size:1.23rem}
     .steps p{margin-top:4px;color:var(--muted);max-width:76ch}
@@ -96,6 +98,7 @@
       <article class="plan" aria-labelledby="supporter">
         <h2 id="supporter">Apoiador</h2>
         <p class="price"><strong>{{supporterPrice}}</strong><span>vitalício</span></p>
+        <p class="price-monthly">ou {{supporterMonthly}} por mês</p>
         <ul>
           <li>Selo APOIADOR no perfil, nas salas e no ranking</li>
           <li>Moldura exclusiva no perfil</li>
@@ -105,6 +108,7 @@
       <article class="plan plus" aria-labelledby="plus">
         <h2 id="plus">Apoiador Plus</h2>
         <p class="price"><strong>{{plusPrice}}</strong><span>vitalício</span></p>
+        <p class="price-monthly">ou {{plusMonthly}} por mês</p>
         <ul>
           <li class="included">Selo APOIADOR e moldura exclusiva no perfil</li>
           <li>Novidades por e-mail</li>

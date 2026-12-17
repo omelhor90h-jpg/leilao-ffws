@@ -1,7 +1,7 @@
 "use strict";
 const bcrypt=require("bcryptjs");
 const {randomBytes,createHash}=require("node:crypto");
-const {plans,activeSupportPlan,supportRenewal}=require("./support-plans");
+const {plans,activeSupportPlan,supportRenewal,LIFETIME_UNTIL}=require("./support-plans");
 const hash=value=>createHash("sha256").update(value).digest("hex");
 const token=()=>randomBytes(32).toString("hex");
 const key=name=>name.normalize("NFC").toLowerCase();
@@ -43,13 +43,19 @@ module.exports=function install(socket,read,save,members,limited,onIdentity,sand
     return {...publicAccount(a),createdAt:a.createdAt,supportStarted:support?.startedAt||receipt?.at,
     planName:plans[support?.plan]?.name,paidOn:support?.paidOn,supportTestEligible:sandbox&&!!a.custom&&!!a.active,
     supportEligible:pilot&&!!a.custom&&!!a.active,supportUntil:support?.until,
-    canGrantPlus:!!a.custom && !!a.active && activeSupportPlan(a)!=="plus",canEditRole:!!a.custom,tag:a.tag||"",roleOnly:!!a.roleOnly};
+    canGrantPlus:!!a.custom && !!a.active && !(activeSupportPlan(a)==="plus" && support?.until>=LIFETIME_UNTIL),canEditRole:!!a.custom,tag:a.tag||"",roleOnly:!!a.roleOnly};
   }
-  function registerPlus(a,paidOn){
+  // planKind: "plus-life", "plus-month", "supporter-life" ou "supporter-month"
+  function registerPlus(a,paidOn,planKind="plus-life"){
     if(typeof paidOn!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(paidOn))throw Error();
+    const m=/^(supporter|plus)-(life|month)$/.exec(String(planKind||"plus-life"));if(!m)throw Error();
+    const plan=m[1],monthly=m[2]==="month";
     const startedAt=Date.parse(paidOn+"T00:00:00-03:00");
     if(!Number.isFinite(startedAt)||startedAt>Date.now()||new Date(startedAt).toISOString().slice(0,10)!==paidOn)throw Error();
-    a.support={plan:"plus",paidOn,startedAt,until:supportRenewal(startedAt),source:"manual"};
+    const active=activeSupportPlan(a),lifetime=active&&a.support.until>=LIFETIME_UNTIL;
+    if(lifetime&&!(active==="supporter"&&plan==="plus"&&!monthly))throw Error(); // vitalício só sobe de Apoiador para Plus vitalício
+    const base=monthly&&active===plan?Math.max(startedAt,a.support.until):startedAt; // mensal do mesmo plano: soma mais um mês
+    a.support={plan,paidOn,startedAt,until:supportRenewal(base,monthly),...(monthly?{monthly:true}:{}),source:"manual"};
   }
   reply("ftAccounts",()=>({accounts:Object.values(accounts()).map(adminAccount),plans:sandbox||pilot?plans:undefined,
     supportClaims:pilot?Object.entries(read().supportClaims||{}).map(([id,claim])=>({id,...claim})):undefined}),true);
@@ -103,7 +109,7 @@ module.exports=function install(socket,read,save,members,limited,onIdentity,sand
     if(result.duplicate||result.alreadyRegistered)return {ok:false,error:"Essa cobrança já foi registrada."};
     return {...result,email:claim.email,code};
   },true);
-  reply("ftCreate",({nick,tag,role,paidOn})=>{
+  reply("ftCreate",({nick,tag,role,paidOn,planKind})=>{
     if(![nick,tag,role].every(v=>typeof v==="string"))throw Error();
     nick=nick.trim();tag=tag.trim();role=role.trim();
     if(!nick||nick.length>18||!role||role.length>32||!/^[a-z0-9_-]{0,18}$/i.test(tag))throw Error();
@@ -111,19 +117,19 @@ module.exports=function install(socket,read,save,members,limited,onIdentity,sand
     if(Object.hasOwn(all,id)||["__proto__","constructor","prototype"].includes(id))throw Error();
     const code=token();
     const account={createdAt:Date.now(),nick,tag,role,custom:true,badge:true,active:true,activation:hash(code),tagPw:true};
-    if(paidOn)registerPlus(account,paidOn);
+    if(paidOn)registerPlus(account,paidOn,planKind);
     all[id]=account;persist(all);
     return {account:adminAccount(account),code,plans:sandbox||pilot?plans:undefined};
   },true);
-  reply("ftAdmin",({nick,action,badge,paidOn,role,tag,roleOnly})=>{
+  reply("ftAdmin",({nick,action,badge,paidOn,planKind,role,tag,roleOnly})=>{
     if(typeof nick!=="string")throw Error();
     const all=accounts(),a=all[key(nick)];
     if(!a)throw Error();
     let code;
     if(action==="reset"){a.tagPw=true;code=token();a.activation=hash(code);a.active=true;delete a.password;a.sessions={};}
     else if(action==="registerPaidPlus"){
-      if(!a.custom || !a.active || activeSupportPlan(a)==="plus")throw Error();
-      registerPlus(a,paidOn);
+      if(!a.custom || !a.active)throw Error();
+      registerPlus(a,paidOn,planKind);
     }
     else if(action==="role"){
       if(!a.custom||typeof role!=="string")throw Error();

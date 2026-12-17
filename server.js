@@ -3269,20 +3269,22 @@ app.get("/assinaturas", (req, res) => {
   const money = (cents, digits = 2) => (cents / 100).toLocaleString("pt-BR", {
     style: "currency", currency: "BRL", maximumFractionDigits: digits
   });
-  const whatsapp = id => "https://wa.me/5521986093300?text=" + encodeURIComponent(`Olá! Quero assinar o plano ${supportPlans[id].name} (${money(supportPlans[id].cents,0)}, vitalício) do Leilão FFWS. Meu nick é: `);
+  const whatsapp = (id, monthly) => "https://wa.me/5521986093300?text=" + encodeURIComponent(`Olá! Quero o plano ${supportPlans[id].name} ${monthly ? "mensal (" + money(supportPlans[id].monthlyCents,0) + " por mês)" : "vitalício (" + money(supportPlans[id].cents,0) + ", pagamento único)"} do Leilão FFWS. Meu nick é: `);
   const action = id => !SANDBOX_MODE
-    ? `<a class="plan-action" data-plan="${id}" href="${whatsapp(id)}" rel="noopener noreferrer" target="_blank">Assinar pelo WhatsApp · ${supportPlans[id].name}</a>`
+    ? `<a class="plan-action" data-plan="${id}" href="${whatsapp(id, false)}" rel="noopener noreferrer" target="_blank">Vitalício pelo WhatsApp · ${money(supportPlans[id].cents,0)}</a><a class="plan-action plan-monthly" data-plan="${id}" href="${whatsapp(id, true)}" rel="noopener noreferrer" target="_blank">Mensal pelo WhatsApp · ${money(supportPlans[id].monthlyCents,0)}/mês</a>`
     : `<button class="plan-action" type="button" data-plan="${id}">Ver plano ${supportPlans[id].name}</button>`;
   const page = fs.readFileSync(path.join(__dirname, "views", "assinaturas.html"), "utf8");
   res.set("Cache-Control", "no-store").type("html").send(page
     .replace("{{supporterPrice}}", money(supportPlans.supporter.cents,0))
     .replace("{{plusPrice}}", money(supportPlans.plus.cents,0))
+    .replace("{{supporterMonthly}}", money(supportPlans.supporter.monthlyCents,0))
+    .replace("{{plusMonthly}}", money(supportPlans.plus.monthlyCents,0))
     .replace("{{supporterAction}}", action("supporter"))
     .replace("{{plusAction}}", action("plus"))
     .replace("{{pageStatus}}", SANDBOX_MODE ? "Prévia de assinaturas" : "Planos de apoio")
     .replace("{{claimEnabled}}", "disabled")
     .replace("{{accessCopy}}", SANDBOX_MODE ? "Pagamento único via Pix: o plano é vitalício. Depois do pagamento confirmado, o código para ativar sua conta especial chega por e-mail."
-      : "Chame no WhatsApp com o seu nick e o plano escolhido. Depois do pagamento, a equipe do Leilão FFWS libera a sua conta especial e envia o código de ativação. O plano é vitalício: não tem mensalidade.")
+      : "Chame no WhatsApp com o seu nick e o plano escolhido: vitalício (paga uma vez e vale para sempre) ou mensal (vale um mês). Depois do pagamento, a equipe do Leilão FFWS libera a sua conta especial e envia o código de ativação.")
     .replace("{{sandboxCheckout}}", LOCAL_ASAAS_TEST ? "enabled" : "disabled"));
 });
 app.post("/api/support/claim", express.json({limit:"2kb"}), (req,res)=>{

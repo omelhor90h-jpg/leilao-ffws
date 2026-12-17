@@ -1,8 +1,8 @@
 "use strict";
 
 const plans = {
-  supporter: { name: "Apoiador", cents: 1000 },
-  plus: { name: "Apoiador Plus", cents: 2500 }
+  supporter: { name: "Apoiador", cents: 1000, monthlyCents: 500 },
+  plus: { name: "Apoiador Plus", cents: 2500, monthlyCents: 1000 }
 };
 
 function pilotLinks(env = process.env) {
@@ -11,10 +11,18 @@ function pilotLinks(env = process.env) {
   return links.supporter !== links.plus && Object.values(links).every(link => /^https:\/\/(?:www\.)?asaas\.com\/[a-z0-9/_-]+$/i.test(link || "")) ? links : null;
 }
 
-// Planos vitalícios: pagou uma vez, vale para sempre (data simbólica no ano 9999).
+// Cada plano tem duas formas: vitalício (paga uma vez, vale para sempre: data simbólica no ano 9999) ou mensal (vale um mês).
 const LIFETIME_UNTIL = Date.UTC(9999, 11, 31);
-function supportRenewal() {
-  return LIFETIME_UNTIL;
+function addMonth(from) {
+  const date = new Date(from), day = date.getUTCDate();
+  date.setUTCDate(1);
+  date.setUTCMonth(date.getUTCMonth() + 1);
+  const lastDay = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth()+1, 0)).getUTCDate();
+  date.setUTCDate(Math.min(day,lastDay));
+  return date.getTime();
+}
+function supportRenewal(from, monthly = false) {
+  return monthly ? addMonth(from) : LIFETIME_UNTIL;
 }
 
 function activeSupportPlan(account, now = Date.now()) {

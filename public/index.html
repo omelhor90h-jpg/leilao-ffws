@@ -3997,7 +3997,7 @@ socket.on("ftIdentity",account=>{
 });
 const ftCreateForm=$("#ftCreateForm");
 const plusOption=document.createElement("label");
-plusOption.innerHTML='<span>Pagamento do Apoiador Plus (opcional, plano vitalício)</span><input type="date" name="paidOn">';
+plusOption.innerHTML='<span>Plano pago (opcional)</span><select name="planKind"><option value="plus-life">Apoiador Plus · vitalício · R$ 25</option><option value="plus-month">Apoiador Plus · mensal · R$ 10</option><option value="supporter-life">Apoiador · vitalício · R$ 10</option><option value="supporter-month">Apoiador · mensal · R$ 5</option></select><span>Data do pagamento</span><input type="date" name="paidOn">';
 ftCreateForm.querySelector("button").before(plusOption);
 ftCreateForm.oninput=()=>{
  const nick=ftCreateForm.elements.nick.value.trim(),tag=ftCreateForm.elements.tag.value.trim();
@@ -4129,14 +4129,14 @@ function renderFtAccount(a,type,plans){
   header.append(identity,status);
   row.append(header,actions);
   const hasBadge=!!(a.badge||a.special);
-  for (const [action,label] of [...(a.canGrantPlus?[["registerPaidPlus","Registrar pagamento Plus"]]:[]),["reset",a.active?"Redefinir acesso":"Gerar ativação"],...(a.canEditRole?[["role","Alterar cargo"],["tag","Alterar tag"],["roleOnly",a.roleOnly?"Usar função do time":"Usar só o cargo"]]:[]),["disable","Desativar"],["revoke","Revogar sessões"],["badge",hasBadge?"Remover selo":"Conceder selo"]]) {
+  for (const [action,label] of [...(a.canGrantPlus?[["registerPaidPlus","Registrar pagamento"]]:[]),["reset",a.active?"Redefinir acesso":"Gerar ativação"],...(a.canEditRole?[["role","Alterar cargo"],["tag","Alterar tag"],["roleOnly",a.roleOnly?"Usar função do time":"Usar só o cargo"]]:[]),["disable","Desativar"],["revoke","Revogar sessões"],["badge",hasBadge?"Remover selo":"Conceder selo"]]) {
     const button=document.createElement("button");
     button.type="button";
     button.textContent=label;
     button.dataset.action=action;
     button.disabled=!a.active&&(action==="disable"||action==="revoke");
     button.onclick=async()=>{
-      let paidOn,role,tag;
+      let paidOn,planKind,role,tag;
       if(action==="tag"){
         const input=prompt("Tag do time de "+a.nick+" ("+a.login+"). Deixe em branco para tirar a tag."+(a.first?" A senha do primeiro acesso passa a ser NICK-TAG (ou NICK-FT sem tag).":""),a.tag||"");
         if(input===null||input.trim()===(a.tag||""))return;
@@ -4148,13 +4148,17 @@ function renderFtAccount(a,type,plans){
         role=input.trim();
       }
       if(action==="registerPaidPlus"){
+        const kinds={"1":["supporter-month","Apoiador mensal (R$ 5)"],"2":["supporter-life","Apoiador vitalício (R$ 10)"],"3":["plus-month","Apoiador Plus mensal (R$ 10)"],"4":["plus-life","Apoiador Plus vitalício (R$ 25)"]};
+        const pick=prompt("Plano pago por "+a.nick+":\n1 · Apoiador mensal (R$ 5)\n2 · Apoiador vitalício (R$ 10)\n3 · Apoiador Plus mensal (R$ 10)\n4 · Apoiador Plus vitalício (R$ 25)","4");
+        if(!pick||!kinds[pick.trim()])return;
+        planKind=kinds[pick.trim()][0];
         const input=prompt("Pagamento confirmado de "+a.nick+" ("+a.login+") · data em DD/MM/AAAA");
         if(!input)return;
         paidOn=input.trim().split("/").reverse().join("-");
-        if(!confirm("Registrar o Plus vitalício para "+a.nick+" com pagamento em "+input+"?"))return;
+        if(!confirm("Registrar "+kinds[pick.trim()][1]+" para "+a.nick+" com pagamento em "+input+"?"))return;
       }
       button.disabled=true;
-      const result=await ftCall("ftAdmin",{nick:a.login||a.nick,action,paidOn,role,tag,roleOnly:!a.roleOnly,badge:!hasBadge});
+      const result=await ftCall("ftAdmin",{nick:a.login||a.nick,action,paidOn,planKind,role,tag,roleOnly:!a.roleOnly,badge:!hasBadge});
       button.disabled=false;
       if (!adminDialog.classList.contains("admin-signed-in")) return;
       const message=result.code?"Código para envio privado a "+a.nick+": "+result.code:result.ok?"Conta atualizada.":"Falha ao atualizar.";
