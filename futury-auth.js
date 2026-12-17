@@ -15,8 +15,10 @@ const shieldId=(a,slot)=>hash("escudo:"+key(a.nick)).slice(0,16)+slot;
 const shieldUrl=(a,slot)=>a?.shields?.[slot]?"/escudo/"+shieldId(a,slot)+"?v="+a.shields[slot].v:null;
 const shieldList=a=>Array.from({length:SHIELD_SLOTS},(_,slot)=>a?.shields?.[slot]?{slot,url:shieldUrl(a,slot),name:a.shields[slot].name||"",tag:a.shields[slot].tag||"",color:a.shields[slot].color||""}:null);
 const SHIELD_MAGIC={webp:b=>b.subarray(0,4).toString("latin1")==="RIFF"&&b.subarray(8,12).toString("latin1")==="WEBP",png:b=>b.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])),jpeg:b=>b[0]===0xff&&b[1]===0xd8&&b[2]===0xff};
+// conta com plano ativo e cargo "Apoiador...": o selo do plano já diz isso, então não mostra o cargo repetido
+const supportOnlyRole=a=>!!activeSupportPlan(a)&&/^apoiador/i.test(String(specialOf(a)?.role||"").trim());
 const canRename=a=>!!a.custom||["dav","lucas9","pedrow"].includes(key(a.nick));
-const publicAccount=a=>({nick:a.display||a.nick,login:a.nick,rename:canRename(a),role:a.role,photo:a.photo,active:a.active,first:!a.password,last:a.last||null,badge:!a.custom&&a.badge!==false,profileTeams:a.profileTeams||[],ownerRole:key(a.nick)==="pedrow"&&a.profileTeams?.length?"CEO":null,special:specialOf(a),supportPlan:activeSupportPlan(a)||undefined,shields:shieldList(a)});
+const publicAccount=a=>({nick:a.display||a.nick,login:a.nick,rename:canRename(a),role:a.role,photo:a.photo,active:a.active,first:!a.password,last:a.last||null,badge:!a.custom&&a.badge!==false,profileTeams:a.profileTeams||[],ownerRole:key(a.nick)==="pedrow"&&a.profileTeams?.length?"CEO":null,special:supportOnlyRole(a)?null:specialOf(a),supportPlan:activeSupportPlan(a)||undefined,shields:shieldList(a)});
 module.exports=function install(socket,read,save,members,limited,onIdentity,sandbox=false,pilot=false){
   function accounts(){
     return {...Object.fromEntries(members.map(m=>[key(m.nick),{...m,active:false}])),...read().futuryAccounts};
