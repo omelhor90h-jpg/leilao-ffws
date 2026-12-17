@@ -3906,8 +3906,8 @@ const ftCall=(event,data)=>new Promise(resolve=>socket.timeout(8000).emit(event,
   const brl=c=>(c/100).toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0});
   const perks={supporter:[["Selo APOIADOR no perfil, nas salas e no ranking"],["Moldura exclusiva no perfil"]],
    plus:[["Tudo do Apoiador"],["Novidades por e-mail e acesso antecipado"]],
-   ultra:[["Tudo do Apoiador Plus"],["Selo roxo APOIADOR ULTRA"],["Figurinhas exclusivas para zoar nas salas",1],["Escudo próprio: use o escudo que quiser",1]],
-   mega:[["Tudo do Apoiador Ultra"],["Selo vermelho APOIADOR MEGA"],["Ligas personalizadas (até 3 ligas)",1],["Mudar o orçamento do leilão",1],["Pacotes extras, como Lendas 2021",1]]};
+   ultra:[["Tudo do Apoiador Plus"],["Selo roxo APOIADOR ULTRA"],["Figurinhas exclusivas para zoar nas salas",1]],
+   mega:[["Tudo do Apoiador Ultra"],["Selo vermelho APOIADOR MEGA"],["Ligas personalizadas (até 3 ligas)",1],["Mudar o orçamento do leilão",1],["Pacotes extras, como Lendas 2021",1],["Escudo próprio: use o escudo que quiser",1]]};
   const wa=(p,monthly)=>"https://wa.me/5521986093300?text="+encodeURIComponent("Olá! Quero o plano "+p.name+" "+(monthly?"mensal ("+brl(p.monthlyCents)+" por mês)":"vitalício ("+brl(p.cents)+", pagamento único)")+" do Leilão FFWS. Meu nick é: ");
   const esc=v=>String(v).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
   box.innerHTML=plans.map(p=>{
