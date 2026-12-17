@@ -43,7 +43,7 @@ module.exports=function install(socket,read,save,members,limited,onIdentity,sand
     return {...publicAccount(a),createdAt:a.createdAt,supportStarted:support?.startedAt||receipt?.at,
     planName:plans[support?.plan]?.name,paidOn:support?.paidOn,supportTestEligible:sandbox&&!!a.custom&&!!a.active,
     supportEligible:pilot&&!!a.custom&&!!a.active,supportUntil:support?.until,
-    canGrantPlus:!!a.custom && !!a.active && !activeSupportPlan(a)};
+    canGrantPlus:!!a.custom && !!a.active && !activeSupportPlan(a),canEditRole:!!a.custom};
   }
   function registerPlus(a,paidOn){
     if(typeof paidOn!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(paidOn))throw Error();
@@ -115,7 +115,7 @@ module.exports=function install(socket,read,save,members,limited,onIdentity,sand
     all[id]=account;persist(all);
     return {account:adminAccount(account),code,plans:sandbox||pilot?plans:undefined};
   },true);
-  reply("ftAdmin",({nick,action,badge,paidOn})=>{
+  reply("ftAdmin",({nick,action,badge,paidOn,role})=>{
     if(typeof nick!=="string")throw Error();
     const all=accounts(),a=all[key(nick)];
     if(!a)throw Error();
@@ -125,6 +125,12 @@ module.exports=function install(socket,read,save,members,limited,onIdentity,sand
       if(!a.custom || !a.active || activeSupportPlan(a))throw Error();
       registerPlus(a,paidOn);
     }
+    else if(action==="role"){
+      if(!a.custom||typeof role!=="string")throw Error();
+      role=role.trim().replace(/\s+/g," ");
+      if(!role||[...role].length>32)throw Error();
+      a.role=role;
+    }
     else if(action==="disable"){a.active=false;delete a.activation;a.sessions={};}
     else if(action==="revoke"){a.sessions={};}
     else if(action==="badge"){
@@ -133,7 +139,7 @@ module.exports=function install(socket,read,save,members,limited,onIdentity,sand
     }
     else throw Error();
     persist(all);
-    return {code,account:publicAccount(a)};
+    return {code,account:adminAccount(a)};
   },true);
   reply("ftLogin",({nick,password,code,next,confirmation})=>{
     if(typeof nick!=="string"||typeof password!=="string"||Buffer.byteLength(password)>72)throw Error();

@@ -4097,14 +4097,19 @@ function renderFtAccount(a,type,plans){
   header.append(identity,status);
   row.append(header,actions);
   const hasBadge=!!(a.badge||a.special);
-  for (const [action,label] of [...(a.canGrantPlus?[["registerPaidPlus","Registrar pagamento Plus"]]:[]),["reset",a.active?"Redefinir acesso":"Gerar ativação"],["disable","Desativar"],["revoke","Revogar sessões"],["badge",hasBadge?"Remover selo":"Conceder selo"]]) {
+  for (const [action,label] of [...(a.canGrantPlus?[["registerPaidPlus","Registrar pagamento Plus"]]:[]),["reset",a.active?"Redefinir acesso":"Gerar ativação"],...(a.canEditRole?[["role","Alterar cargo"]]:[]),["disable","Desativar"],["revoke","Revogar sessões"],["badge",hasBadge?"Remover selo":"Conceder selo"]]) {
     const button=document.createElement("button");
     button.type="button";
     button.textContent=label;
     button.dataset.action=action;
     button.disabled=!a.active&&(action==="disable"||action==="revoke");
     button.onclick=async()=>{
-      let paidOn;
+      let paidOn,role;
+      if(action==="role"){
+        const input=prompt("Novo cargo de "+a.nick+" ("+a.login+")",a.role||"");
+        if(!input||!input.trim()||input.trim()===a.role)return;
+        role=input.trim();
+      }
       if(action==="registerPaidPlus"){
         const input=prompt("Pagamento confirmado de "+a.nick+" ("+a.login+") · data em DD/MM/AAAA");
         if(!input)return;
@@ -4112,7 +4117,7 @@ function renderFtAccount(a,type,plans){
         if(!confirm("Registrar 1 mês de Plus para "+a.nick+" a partir de "+input+"?"))return;
       }
       button.disabled=true;
-      const result=await ftCall("ftAdmin",{nick:a.login||a.nick,action,paidOn,badge:!hasBadge});
+      const result=await ftCall("ftAdmin",{nick:a.login||a.nick,action,paidOn,role,badge:!hasBadge});
       button.disabled=false;
       if (!adminDialog.classList.contains("admin-signed-in")) return;
       const message=result.code?"Código para envio privado a "+a.nick+": "+result.code:result.ok?"Conta atualizada.":"Falha ao atualizar.";
