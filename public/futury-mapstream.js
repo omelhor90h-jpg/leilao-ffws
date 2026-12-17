@@ -362,6 +362,15 @@
         else aimNow();
         return;
       }
+      if (k === "reroute") {
+        if (routeAim) cancelRouteAim();
+        else {
+          if (geraAim) cancelGeraAim();
+          routeAim = true; view.map.classList.add("pick"); view.map.style.cursor = "crosshair";
+          liveMsg = { text: "Clique no mapa no ponto da nova rota.", until: Date.now() + 15000 };
+        }
+        return;
+      }
       if (k === "gera") {
         const s = state(), live = s?.ch?.live;
         if (!live || geraBuyRequest?.waiting) return;
@@ -393,8 +402,10 @@
     // O ouvinte único no documento usa a ação da tela montada no momento.
     onKey = e => {
       if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName) || e.target.isContentEditable || view.help.hidden) return;
-      const k = ["KeyG", "KeyE", "KeyR", "KeyC"].includes(e.code) ? e.code.slice(-1).toLowerCase() : (e.key || "").toLowerCase();
+      const k = ["KeyG", "KeyE", "KeyR", "KeyC", "KeyM"].includes(e.code) ? e.code.slice(-1).toLowerCase() : (e.key || "").toLowerCase();
       if (geraAim && k === "escape") { e.preventDefault(); cancelGeraAim(); return; }
+      if (routeAim && k === "escape") { e.preventDefault(); cancelRouteAim(); return; }
+      if (k === "m") { const rb = view.help.querySelector('[data-live="reroute"]:not([disabled])'); if (rb) { e.preventDefault(); liveBtn(rb); } return; }
       if (geraAim && k === "e") { e.preventDefault(); return; }
       const action = k === "g" ? "gera" : k === "e" ? "geraUse" : k === "r" ? "radio" : k === "c" ? "barr" : null;
       const b = action && view.help.querySelector(`[data-live="${action}"]:not([disabled])`);
@@ -438,7 +449,7 @@
     return !!(s?.st === "champ" && c?.mode === "br" && c.nextMap && !c.live &&
       c.pick && pickRemaining(c) > 0 && !s.spectator && s.me >= 0 && (!c.ids || c.ids.includes(s.me)));
   }
-  let pickMode = "drop", pickLeft = null, pickT0 = 0, geraAim = false, geraSending = false, lastMouse = null, aimNow = () => {}, onKey = null, keyBound = false;
+  let pickMode = "drop", pickLeft = null, pickT0 = 0, geraAim = false, geraSending = false, routeAim = false, routeSending = false, lastMouse = null, aimNow = () => {}, onKey = null, keyBound = false;
   let geraBuyRequest = null;
   const sameGeraRound = (s, request) => !!s?.ch?.live && s.code === request.room && s.ch.si === request.round;
   let planOrder = null, planWarning = null;
@@ -489,6 +500,26 @@
     liveMsg = null;
   }
 
+  function cancelRouteAim() {
+    routeAim = false;
+    view.map.classList.remove("pick");
+    view.map.style.cursor = "";
+    liveMsg = null;
+  }
+  function fireRouteAt(point) {
+    const s = state(), round = s?.ch?.live?.n;
+    if (!routeAim || !point || !round || routeSending) return;
+    const z = view.camZ || { zs: 1, zx: 0, zy: 0 };
+    const x = clamp((point.sx - z.zx) / z.zs, 0, 100), y = clamp((point.sy - z.zy) / z.zs, 0, 100);
+    if (isDead(s.ch.live.map, { x, y })) return deadWarn({ x, y });
+    cancelRouteAim();
+    routeSending = true;
+    socket.timeout(8000).emit("liveAct", { kind: "reroute", x: +x.toFixed(1), y: +y.toFixed(1) }, (error, ok) => {
+      routeSending = false;
+      if (state()?.ch?.live?.n !== round || state()?.code !== s.code) return;
+      liveMsg = { text: error ? "O servidor não confirmou a nova rota. Confira o mapa." : ok ? "Nova rota a caminho!" : "Não deu para mudar a rota agora: sem usos, time fora ou queda no fim.", until: Date.now() + 3500 };
+    });
+  }
   function fireGeraAt(point) {
     const s = state();
     const round = s?.ch?.live?.n;
@@ -509,6 +540,11 @@
 
   function onMapClick(event) {
     const s = state();
+    if (routeAim) {
+      const box = view.map.getBoundingClientRect();
+      fireRouteAt({ sx: (event.clientX - box.left) / box.width * 100, sy: (event.clientY - box.top) / box.height * 100 });
+      return;
+    }
     if (geraAim) {
       const box = view.map.getBoundingClientRect();
       fireGeraAt({ sx: (event.clientX - box.left) / box.width * 100, sy: (event.clientY - box.top) / box.height * 100 });
@@ -926,7 +962,7 @@
     const [ga, gb] = STYLE_GO[t.sty] || [LOOT_PHASE, TRAVEL_END];
     const go = clamp(((tClamped - holdAt(live, t.id, tClamped)) / exp - ga) / (gb - ga), 0, 1);
     const rs = Array.isArray(o) ? o : o ? [o] : [], zp = Math.max(0, tClamped / exp);
-    const cut = (live.rotCuts || []).find(u => u[1] === t.id && u[0] <= tClamped);
+    const cut = (live.rotCuts || []).findLast(u => u[1] === t.id && u[0] <= tClamped); // vale a última troca de rota (gás ou pedido do técnico)
     let pt;
     if (cut) {
       const cutHeld = (live.holds || []).reduce((n, h) => h[2] === t.id && h[0] >= cut[0] ? n + clamp(tClamped - h[0], 0, h[1] - h[0]) : n, 0);
@@ -1495,7 +1531,7 @@
       }
       view.geraHud.hidden = !hudTxt;
       if (hudTxt) { if (view.geraHud.textContent !== hudTxt) view.geraHud.textContent = hudTxt; for (const k of ["busy", "aim", "danger", "live"]) view.geraHud.classList.toggle(k, hudSt === k); }
-      setHTML(view.help, "help", `<span class="ms-tabs"><button type="button" data-live="radio" ${radioNow || coins < RADIO_COST ? "disabled" : ""} title="${esc(t_("Mostra a próxima safe só para o seu time e deixa ele 20% mais forte até o fim da queda"))}">📻 ${esc(t_("Rádio"))} (${RADIO_COST}🪙)${radioN ? " " + radioN + "/" + RADIO_MAX : ""} <kbd>R</kbd></button>${barrButton}${geraBtn}${buySecond}${geraEnabled ? `<span class="meta-pill">${esc(t_("Estoque"))} ${geraLeft}/${GERA_STOCK} · ${esc(t_("Comprados pelo time"))} ${bought}/${GERA_PER_TEAM}</span>` : ""}</span>${msg ? `<span>${esc(t_(msg))}</span>` : ""}`);
+      setHTML(view.help, "help", `<span class="ms-tabs"><button type="button" data-live="radio" ${radioNow || coins < RADIO_COST ? "disabled" : ""} title="${esc(t_("Mostra a próxima safe só para o seu time e deixa ele 20% mais forte até o fim da queda"))}">📻 ${esc(t_("Rádio"))} (${RADIO_COST}🪙)${radioN ? " " + radioN + "/" + RADIO_MAX : ""} <kbd>R</kbd></button>${barrButton}${geraBtn}${buySecond}${s.reroute ? `<button type="button" data-live="reroute" ${s.reroute.left && !routeSending ? "" : "disabled"} aria-pressed="${routeAim}" title="${esc(t_("Escolha um ponto no mapa: o time larga a rota atual, passa por lá e segue para a safe"))}">🧭 ${esc(t_(routeAim ? "Cancelar nova rota" : "Mudar rota"))} ${s.reroute.left}/${s.reroute.max} <kbd>M</kbd></button>` : ""}${geraEnabled ? `<span class="meta-pill">${esc(t_("Estoque"))} ${geraLeft}/${GERA_STOCK} · ${esc(t_("Comprados pelo time"))} ${bought}/${GERA_PER_TEAM}</span>` : ""}</span>${msg ? `<span>${esc(t_(msg))}</span>` : ""}`);
     } else {
       view.help.hidden = true;
       if (view.geraHud) view.geraHud.hidden = true;

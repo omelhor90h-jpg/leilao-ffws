@@ -462,6 +462,10 @@ function view(r, m) {
     o.startVote = { id, count: voters.filter(voter => votes.has(voter.token)).length,
       required: Math.floor(voters.length / 2) + 1, mine: votes.has(m.token) };
   }
+  if (r.st === "champ" && r.ch?.mode === "br" && !m.spectator) {
+    const account = futuryAuth.identity(site, m.ftToken), max = REROUTE_USES[activeSupportPlan(account)] || 0;
+    if (account && max) o.reroute = { max, left: Math.max(0, max - (r.rerouteUsed?.["ft:" + String(account.nick || "").toLowerCase()] || 0)) };
+  }
   const kt = kickTally(r);
   if (kt) o.kickVote = { id: kt.v.id, name: kt.v.name, by: kt.v.by, ends: kt.v.ends, yes: kt.yes, no: kt.no, required: kt.need,
     target: m.token === kt.v.target, canVote: kt.tokens.has(m.token), mine: kt.v.yes.has(m.token) ? "yes" : kt.v.no.has(m.token) ? "no" : null };
@@ -2654,7 +2658,23 @@ function queda(r, c, want = {}) {
       rotCuts.push([ev.length, team.t.id, team.rotCut.x, team.rotCut.y, team.rotCut.zp, mx, my]);
     }
   }
+  // nova rota pedida pelo técnico no meio da queda: sai de onde está, passa no ponto escolhido e segue para a safe
+  const rerouted = new Set();
+  function applyReroutes() {
+    for (const team of alive) {
+      for (const order of want.reroute?.[team.t.id] || []) {
+        if (order.at > ev.length || rerouted.has(order)) continue;
+        rerouted.add(order);
+        const at = posAt(team), zp = Math.round(zoneP() * 1000) / 1000;
+        team.detour = null; team.cutHold = 0;
+        team.rotCut = { x: Math.round(at.x * 100) / 100, y: Math.round(at.y * 100) / 100, zp, mx: order.x, my: order.y };
+        team._posEv = -1;
+        rotCuts.push([ev.length, team.t.id, team.rotCut.x, team.rotCut.y, zp, order.x, order.y]);
+      }
+    }
+  }
   while (alive.length > 1) {
+    applyReroutes();
     for (const team of alive) if (team.falling?.length) { // revividos na loja pousando: agora podem atirar e levar tiro
       const land = team.falling.filter(x => x.at <= ev.length); if (!land.length) continue;
       team.falling = team.falling.filter(x => x.at > ev.length);
@@ -3281,6 +3301,12 @@ app.get("/assinaturas", (req, res) => {
     .replace("{{plusMonthly}}", money(supportPlans.plus.monthlyCents,0))
     .replace("{{supporterAction}}", action("supporter"))
     .replace("{{plusAction}}", action("plus"))
+    .replace("{{ultraPrice}}", money(supportPlans.ultra.cents,0))
+    .replace("{{ultraMonthly}}", money(supportPlans.ultra.monthlyCents,0))
+    .replace("{{ultraAction}}", action("ultra"))
+    .replace("{{megaPrice}}", money(supportPlans.mega.cents,0))
+    .replace("{{megaMonthly}}", money(supportPlans.mega.monthlyCents,0))
+    .replace("{{megaAction}}", action("mega"))
     .replace("{{pageStatus}}", SANDBOX_MODE ? "Prévia de assinaturas" : "Planos de apoio")
     .replace("{{claimEnabled}}", "disabled")
     .replace("{{accessCopy}}", SANDBOX_MODE ? "Pagamento único via Pix: o plano é vitalício. Depois do pagamento confirmado, o código para ativar sua conta especial chega por e-mail."
@@ -3559,7 +3585,7 @@ function runPlay(r) {
   const priorKills=new Map([...c.mvp].map(([id,p])=>[id,p.kills]));
   // guarda o que a queda muda, para poder refazer igual quando um técnico abre um barracão no meio
   const snap = c.mode == "br" ? structuredClone({ T: c.T, mvp: c.mvp, win: c.win, S: c.S, nextZone: c.nextZone, zoneHist: c.zoneHist, nextLoot: c.nextLoot, drops: c.drops, rots: c.rots, ready: c.ready }) : null;
-  const seed = Math.floor(Math.random() * 2 ** 31), want = { barr: {}, manualBarr: true, radio: {}, gera: {}, geraUse: {}, geraDirect: true, geraPulseVersion: 4 };
+  const seed = Math.floor(Math.random() * 2 ** 31), want = { barr: {}, manualBarr: true, radio: {}, gera: {}, geraUse: {}, reroute: {}, geraDirect: true, geraPulseVersion: 4 };
   const s = c.S[c.si], br = c.mode === "br";
   const map = br ? mapFor(c.si + 1) : null;
   for (const [tid, on] of Object.entries(c.preRadio || {})) {
@@ -3660,6 +3686,10 @@ function armLive(r) {
       const orders = (x.want.gera[tid] ||= []);
       geraBuyKey = tid + ":" + orders.length;
       orders.push({ at, ...(o?.requestId && { requestId: o.requestId }) });
+    } else if (kind === "reroute") {
+      const orders = ((x.want.reroute ||= {})[tid] ||= []);
+      if (orders.some(order => order.at >= at)) return false;
+      orders.push({ at, x: o.x, y: o.y });
     } else if (kind === "geraUse") {
       if ((live.geraAreas || []).some(([start, end]) => start <= at && at < end)) return false;
       const ownOrders = (x.want.geraUse[tid] ||= []);
@@ -3696,7 +3726,8 @@ function armLive(r) {
     const oldPurchases = live.geraPicks.filter(pick => pick[0] <= at);
     const purchase = geraBuyKey && result.geraReceipts[geraBuyKey];
     const purchasesMatch = JSON.stringify(oldPurchases) === JSON.stringify(result.geraPicks.filter(pick => pick[0] <= at && pick !== purchase));
-    const accepted = historyMatches && purchasesMatch && (geraBuyKey ? !!purchase
+    const rerouteOk = kind === "reroute" && (result.rotCuts || []).some(cut => cut[1] === tid && cut[0] >= at && cut[5] === o.x && cut[6] === o.y);
+    const accepted = historyMatches && purchasesMatch && (kind === "reroute" ? rerouteOk : geraBuyKey ? !!purchase
       : geraOrderKey ? result.geraOrders[geraOrderKey] != null : field ? count(result[field], belongs) > count(live[field], belongs)
         : count(result.ev, thrown) > count(live.ev, thrown));
     if (!accepted) {
@@ -3721,7 +3752,7 @@ function armLive(r) {
 
 // ---------- conexões ----------
 const futuryAuth=require("./futury-auth");
-const {activeSupportPlan,plans:supportPlans,supportRenewal}=require("./support-plans");
+const {activeSupportPlan,plans:supportPlans,supportRenewal,REROUTE_USES}=require("./support-plans");
 // Pagamentos mensais confirmados pela administração. Datas no horário de Brasília.
 if (!site.plusPaymentsDec16 && site.futuryAccounts) {
   const accounts = {...site.futuryAccounts};
@@ -3792,6 +3823,13 @@ const roomBadges=m=>{
   const account=futuryAuth.identity(site,m?.ftToken);
   return account?accountBadges(account):null;
 };
+// mudar a rota no meio da queda: usos por sala, conforme o plano de apoio da conta (Plus 2, Ultra 5, Mega 10)
+function rerouteLeft(r, m) {
+  const account = futuryAuth.identity(site, m?.ftToken), max = REROUTE_USES[activeSupportPlan(account)] || 0;
+  if (!account || !max) return null;
+  const key = "ft:" + String(account.nick || "").toLowerCase(), used = r.rerouteUsed?.[key] || 0;
+  return used < max ? { key, left: max - used, max } : null;
+}
 const memberBadge=m=>!!m&&((account)=>!!account&&!account.custom&&account.badge!==false)(futuryAuth.identity(site,m.ftToken));
 // Pico de jogadores por dia (horário de Brasília): conectados no site, jogando (técnicos em sala, sem espectador)
 // e salas abertas. Confere a cada 10 s e na hora que alguém entra; grava no site.json no máximo 1x por minuto.
@@ -4547,7 +4585,15 @@ io.on("connection", s => {
     if (r.st !== "champ" || c?.mode !== "br" || !c.live || !c.liveAct || m.spectator || !(m.tid >= 0)) return reply(false);
     let o = null;
     if (a.kind === "barr") { if (!Number.isInteger(a.i) || !c.live.barr?.[a.i]) return reply(false); o = a.i; }
-    else if (!["radio", "gera", "geraUse"].includes(a.kind)) return;
+    else if (!["radio", "gera", "geraUse", "reroute"].includes(a.kind)) return;
+    let rerouteKey = null;
+    if (a.kind === "reroute") {
+      const left = rerouteLeft(r, m);
+      if (!left || !Number.isFinite(a.x) || !Number.isFinite(a.y)) return reply(false);
+      o = { x: Math.round(clampPct(a.x) * 100) / 100, y: Math.round(clampPct(a.y) * 100) / 100 };
+      if (isDead(c.live.map, o)) return reply(false);
+      rerouteKey = left.key;
+    }
     if (a.kind === "gera" && a.requestId !== undefined) {
       if (typeof a.requestId !== "string" || !/^[a-f0-9]{32}$/.test(a.requestId) || a.room !== r.code || a.round !== c.si) return reply(false);
       o = { requestId: a.requestId };
@@ -4557,6 +4603,7 @@ io.on("connection", s => {
       o = { x: clampPct(a.x), y: clampPct(a.y) };
     }
     const ok = c.liveAct(m.tid, a.kind, o);
+    if (ok && rerouteKey) (r.rerouteUsed ||= {})[rerouteKey] = (r.rerouteUsed[rerouteKey] || 0) + 1;
     reply(ok);
     if (ok || a.kind === "barr") { pushSelf(r, m); emitLivePatch(r, m); }
   });

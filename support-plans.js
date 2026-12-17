@@ -2,8 +2,12 @@
 
 const plans = {
   supporter: { name: "Apoiador", cents: 1000, monthlyCents: 500 },
-  plus: { name: "Apoiador Plus", cents: 2500, monthlyCents: 1000 }
+  plus: { name: "Apoiador Plus", cents: 2500, monthlyCents: 1000 },
+  ultra: { name: "Apoiador Ultra", cents: 4000, monthlyCents: 1500 },
+  mega: { name: "Apoiador Mega", cents: 5000, monthlyCents: 2000 }
 };
+const PLAN_TIERS = ["supporter", "plus", "ultra", "mega"]; // do mais simples ao mais completo
+const REROUTE_USES = { plus: 2, ultra: 5, mega: 10 }; // mudanças de rota no meio da queda, por sala
 
 function pilotLinks(env = process.env) {
   if (env.FFWS_SUPPORT_PILOT !== "1") return null;
@@ -31,4 +35,4 @@ function activeSupportPlan(account, now = Date.now()) {
   return Number.isSafeInteger(support.until) && support.until > now ? support.plan : null;
 }
 
-module.exports = { plans, activeSupportPlan, pilotLinks, supportRenewal, LIFETIME_UNTIL };
+module.exports = { plans, activeSupportPlan, pilotLinks, supportRenewal, LIFETIME_UNTIL, PLAN_TIERS, REROUTE_USES };
