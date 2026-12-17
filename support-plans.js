@@ -32,7 +32,11 @@ function supportRenewal(from, monthly = false) {
   return monthly ? addMonth(from) : LIFETIME_UNTIL;
 }
 
+const OWNER_NICKS = String(process.env.FFWS_OWNER_NICKS || "pedrow").split(",").map(n => n.trim().normalize("NFC").toLowerCase()).filter(Boolean);
+
 function activeSupportPlan(account, now = Date.now()) {
+  // conta do dono do site: todos os benefícios, sem precisar registrar pagamento
+  if (account?.active && OWNER_NICKS.includes(String(account.nick || "").normalize("NFC").toLowerCase())) return "mega";
   const support = account?.support ?? (process.env.FFWS_SANDBOX === "1" ? account?.testSupport : null);
   if (!account?.active || !account.custom || !support || !Object.hasOwn(plans, support.plan)) return null;
   return Number.isSafeInteger(support.until) && support.until > now ? support.plan : null;
