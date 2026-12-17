@@ -69,6 +69,7 @@ app.get("/api/data", (q, r) => { // fotos: public/photos/<tema>/{jogadores,coach
   responseBody(q, r, catalogJson);
 });
 
+const BUDGETS = [50, 75, 100, 150, 200, 300]; // orçamentos que o dono Apoiador Mega pode escolher
 const SOB_ROUNDS = 5, SOB_PER_ROUND = 4, SOB_MS = 15_000, SQUAD_MS = 90_000;
 const MAPS = ["Bermuda", "Kalahari", "Nexterra", "Solara"], rooms = Object.create(null), MAXT = 12;
 const storeDir = process.env.FFWS_DATA_DIR || path.join(__dirname, "var");
@@ -374,7 +375,7 @@ const AUTO_FORM = "2r1s1b"; // automática: 2 rushs, 1 sniper e 1 bomba
 const FORMS_ON = true; // formação ligada: escolhida pelo técnico, pesa na força do time
 const teamForm = t => FORMS_ON && !t.noFormation ? formFit(t, FORMS[t.f] ? t.f : AUTO_FORM) : { k: 1 };
 const str = t => { const members=[...t.p,t.c,t.a].filter(Boolean); return members.reduce((sum,p)=>sum+er(t,p),0)/Math.max(1,members.length) * teamForm(t).k; };
-const val = (b, i) => Math.round(Math.pow(Math.max(i.r - 62, 0) / 34, 1.5) * 26 * b.greed * (i.k == "p" ? 1 : .55)) + 1;
+const val = (b, i) => Math.round(Math.pow(Math.max(i.r - 62, 0) / 34, 1.5) * 26 * b.greed * (b.scale || 1) * (i.k == "p" ? 1 : .55)) + 1; // scale: orçamento da sala ÷ 100
 // ---------- bots montam o elenco como um técnico ----------
 // Cada bot tem uma formação que quer jogar (plan) e um nível técnico (lvl, de .55 a 1). Quanto maior o nível, mais ele paga pela
 // função que falta, menos gasta em jogador repetido e mais dinheiro guarda para fechar o time.
@@ -422,7 +423,34 @@ function botLineup(t) {
   if (best) { t.p = best.p; t.f = best.f; t.plan = best.f; }
 }
 const nm = (r, id) => r.teams[id].name;
-const dat = r => DATA[r.cfg.theme];
+// liga personalizada (Apoiador Mega): junta até 3 ligas de Battle Royale no mesmo leilão
+const mixable = id => Object.hasOwn(THEMES, id) && !THEMES[id].locked && !isFFCM(id) && id !== "nfa" && THEMES[id].formation !== false;
+const mixOf = cfg => (cfg.mix || []).filter(id => id !== cfg.theme && mixable(id)).slice(0, 2);
+const photoMaps = {};
+function photoMap(id) {
+  if (photoMaps[id]) return photoMaps[id];
+  const out = { p: {}, c: {}, a: {} };
+  for (const [k, dir] of [["p", "jogadores"], ["c", "coaches"], ["a", "analistas"]]) {
+    try { fs.readdirSync(path.join(PUB, "photos", id, dir)).forEach(f => { if (/\.(png|jpe?g|webp)$/i.test(f)) out[k][nz(path.parse(f).name)] = `/photos/${id}/${dir}/${encodeURIComponent(f)}`; }); } catch {}
+  }
+  return photoMaps[id] = out;
+}
+const mixedData = {};
+function mixData(ids) {
+  const key = ids.join("+");
+  if (mixedData[key]) return mixedData[key];
+  const out = { teams: [], players: [], coaches: [], analysts: [] }, teamNames = new Set(), cards = new Set();
+  for (const id of ids) {
+    const d = DATA[id], photos = photoMap(id);
+    for (const t of d.teams) if (!teamNames.has(t.n)) { teamNames.add(t.n); out.teams.push({ ...t, from: id }); }
+    for (const [list, k] of [["players", "p"], ["coaches", "c"], ["analysts", "a"]]) for (const x of d[list] || []) {
+      const cardKey = k + ":" + nz(x.n) + ":" + x.team; if (cards.has(cardKey)) continue; cards.add(cardKey);
+      out[list].push({ ...x, photo: x.photo || photos[k][nz(x.n)] || undefined, from: id });
+    }
+  }
+  return mixedData[key] = out;
+}
+const dat = r => { const mix = mixable(r.cfg.theme) ? mixOf(r.cfg) : []; return mix.length ? mixData([r.cfg.theme, ...mix]) : DATA[r.cfg.theme]; };
 
 function tradeCard(team, slot) {
   if (slot === "c" || slot === "a") return team[slot];
@@ -463,8 +491,10 @@ function view(r, m) {
       required: Math.floor(voters.length / 2) + 1, mine: votes.has(m.token) };
   }
   if (!m.spectator && planTier(memberPlan(m)) >= 3) o.stickers = true;
+  if (r.host === m.sid && memberPlan(m) === "mega") o.megaHost = { budgets: BUDGETS, mixable: Object.keys(THEMES).filter(mixable) };
   { const a = !m.spectator && futuryAuth.identity(site, m.ftToken); if (a?.shields && activeSupportPlan(a) === "mega") o.myShields = a.shields.map((x, slot) => x ? { slot, n: "escudo:" + futuryAuth.shieldId(a, slot), name: x.name || "" } : null).filter(Boolean); }
   o.xteams = shieldTeams(r);
+  { const mix = mixable(r.cfg.theme) ? mixOf(r.cfg) : []; if (mix.length) o.xteams.push(...mixData([r.cfg.theme, ...mix]).teams.filter(t => t.from !== r.cfg.theme).map(({ n, s, logo, logoLight }) => ({ n, s, logo, logoLight }))); }
   if (r.st === "champ" && r.ch?.mode === "br" && !m.spectator) {
     const account = futuryAuth.identity(site, m.ftToken), max = REROUTE_USES[activeSupportPlan(account)] || 0;
     if (account && max) o.reroute = { max, left: Math.max(0, max - (r.ch.rerouteUsed?.["ft:" + String(account.nick || "").toLowerCase()] || 0)) };
@@ -721,7 +751,7 @@ function startAuction(r) {
   const bots = sh(D.teams.map(t => t.n).filter(n => !used.has(n)));
   r.teams = [...people.map((m, i) => (m.tid = i, { id: i, name: teamNameOf(m), logo: m.logo, sid: m.sid, bonusBudget: m.nextBudgetBonus || 0 })),
     ...Array.from({ length: N - hum }, (_, i) => ({ id: hum + i, name: bots[i], logo: bots[i], ...newBot() }))]
-    .map(t => ({ ...t, budget: 100 + (t.bonusBudget || 0), p: [], c: null, a: null, iglReq: useIgl ? 1 : 0,
+    .map(t => ({ ...t, budget: (r.cfg.budget || 100) + (t.bonusBudget || 0), scale: (r.cfg.budget || 100) / 100, p: [], c: null, a: null, iglReq: useIgl ? 1 : 0,
       ...(THEMES[r.cfg.theme].formation === false && { noFormation: true }),
       ...(THEMES[r.cfg.theme].staff === false && { noStaff: true }) }));
   for (const member of people) delete member.nextBudgetBonus;
@@ -4368,6 +4398,11 @@ io.on("connection", s => {
     }
     if (FMTS[r.cfg.mode].includes(o.fmt)) r.cfg.fmt=o.fmt;
     if (Number.isInteger(o.bidSeconds) && o.bidSeconds >= 5 && o.bidSeconds <= 10) r.cfg.bidSeconds = o.bidSeconds;
+    const megaHost = memberPlan(r.members.find(x => x.sid === s.id)) === "mega";
+    if (megaHost && BUDGETS.includes(o.budget)) r.cfg.budget = o.budget;
+    if (megaHost && Array.isArray(o.mix) && o.mix.length <= 2) r.cfg.mix = [...new Set(o.mix.filter(id => typeof id === "string" && mixable(id) && id !== r.cfg.theme))].slice(0, 2);
+    if (!mixable(r.cfg.theme)) r.cfg.mix = [];
+    else r.cfg.mix = mixOf(r.cfg);
     if (r.cfg.mode === "br" && PICK_SECONDS.includes(o.pickSeconds)) r.cfg.pickSeconds = o.pickSeconds;
     if (r.cfg.mode === "br" && typeof o.geraEnabled === "boolean") r.cfg.geraEnabled = o.geraEnabled;
     if (o.total != null) r.cfg.total = Math.max(r.cfg.fmt === "misto" ? 4 : 2, participants(r).length, Math.floor(+o.total) || 1);
