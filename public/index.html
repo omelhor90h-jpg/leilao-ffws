@@ -2138,6 +2138,18 @@ function renderInbox(items) {
   const count=document.createElement("span");count.className="fb-count";count.textContent=items.length;
   const search=document.createElement("input");search.type="search";search.placeholder=ui("Buscar nos feedbacks");search.className="fb-search";
   head.append(count,search);
+  if(items.length){
+    const clearAll=document.createElement("button");clearAll.type="button";clearAll.className="fb-delete fb-clear-all";clearAll.textContent=ui("Apagar todos");
+    clearAll.onclick=()=>{
+      if(!window.confirm(ui("Apagar TODOS os feedbacks? Isso não pode ser desfeito.")))return;
+      clearAll.disabled=true;
+      socket.timeout(8000).emit("adminClearFeedback",(error,ok)=>{
+        clearAll.disabled=false;
+        if($("#adminDialog").classList.contains("admin-signed-in"))uiStatus("#adminStatus",!error&&ok?"Todos os feedbacks foram apagados.":"Não foi possível apagar os feedbacks.");
+      });
+    };
+    head.append(clearAll);
+  }
   const list=document.createElement("div");list.className="fb-list";
   const cards=items.map(item=>{
     const name=item.name==="Anônimo"?ui("Anônimo"):String(item.name||"");

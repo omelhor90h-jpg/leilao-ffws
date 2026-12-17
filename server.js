@@ -4199,6 +4199,18 @@ io.on("connection", s => {
     io.sockets.sockets.forEach(client => { if (client.data.admin) client.emit("adminFeedback", feedback); });
     reply(true);
   });
+  s.on("adminClearFeedback", reply => {
+    if (typeof reply !== "function") return;
+    if (!s.data.admin) return reply(false);
+    try {
+      saveSite({ ...site, feedback: [] });
+    } catch (error) {
+      console.error("Falha ao apagar todos os feedbacks:", error.message);
+      return reply(false);
+    }
+    io.sockets.sockets.forEach(client => { if (client.data.admin) client.emit("adminFeedback", []); });
+    reply(true);
+  });
   const officialFormat = theme => THEMES[theme]?.official || OFFICIAL_CF[theme];
   const OFFICIAL_CF = { laff: { days: 6, q: 6, fin: "wb", cls: "rep", total: 24 }, globals: { days: 6, q: 12, fin: "cr", cls: "mundial", total: 24 }, latam: { days: 16, q: 6, fin: "cr", cls: "latam", total: 18 }, br: { days: 14, q: 6, fin: "wb", cls: "top12", total: 14 }, ewc: { days: 2, q: 6, fin: "cr", cls: "ewc", total: 24 } };
   s.on("create", async payload => {
