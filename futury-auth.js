@@ -13,7 +13,7 @@ const specialOf=a=>{const k=key(a.nick);if(k==="lucas9")return a.idealizadorBadg
 const SHIELD_SLOTS=2;
 const shieldId=(a,slot)=>hash("escudo:"+key(a.nick)).slice(0,16)+slot;
 const shieldUrl=(a,slot)=>a?.shields?.[slot]?"/escudo/"+shieldId(a,slot)+"?v="+a.shields[slot].v:null;
-const shieldList=a=>Array.from({length:SHIELD_SLOTS},(_,slot)=>a?.shields?.[slot]?{slot,url:shieldUrl(a,slot),name:a.shields[slot].name||""}:null);
+const shieldList=a=>Array.from({length:SHIELD_SLOTS},(_,slot)=>a?.shields?.[slot]?{slot,url:shieldUrl(a,slot),name:a.shields[slot].name||"",tag:a.shields[slot].tag||"",color:a.shields[slot].color||""}:null);
 const SHIELD_MAGIC={webp:b=>b.subarray(0,4).toString("latin1")==="RIFF"&&b.subarray(8,12).toString("latin1")==="WEBP",png:b=>b.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])),jpeg:b=>b[0]===0xff&&b[1]===0xd8&&b[2]===0xff};
 const canRename=a=>!!a.custom||["dav","lucas9","pedrow"].includes(key(a.nick));
 const publicAccount=a=>({nick:a.display||a.nick,login:a.nick,rename:canRename(a),role:a.role,photo:a.photo,active:a.active,first:!a.password,last:a.last||null,badge:!a.custom&&a.badge!==false,profileTeams:a.profileTeams||[],ownerRole:key(a.nick)==="pedrow"&&a.profileTeams?.length?"CEO":null,special:specialOf(a),supportPlan:activeSupportPlan(a)||undefined,shields:shieldList(a)});
@@ -197,7 +197,7 @@ module.exports=function install(socket,read,save,members,limited,onIdentity,sand
     persist(all);return {account:publicAccount(a)};
   });
   // slot 0 ou 1; image null apaga o escudo; image string troca a imagem; name troca o nome do time
-  reply("ftShield",({token:raw,slot,image,name})=>{
+  reply("ftShield",({token:raw,slot,image,name,tag,color})=>{
     const all=accounts(),[a]=authenticated(raw,all);
     if(!Number.isInteger(slot)||slot<0||slot>=SHIELD_SLOTS)throw Error();
     a.shields=Array.from({length:SHIELD_SLOTS},(_,i)=>a.shields?.[i]||null);
@@ -217,6 +217,16 @@ module.exports=function install(socket,read,save,members,limited,onIdentity,sand
       if([...name].length>18)throw Error();
       if(!next)throw Error();
       next.name=name;
+    }
+    if(tag!==undefined){ // TAG do time: 2 a 4 letras ou números
+      if(typeof tag!=="string"||!next)throw Error();
+      tag=tag.normalize("NFC").trim().toUpperCase();
+      if(tag&&!/^[\p{L}\p{N}]{2,4}$/u.test(tag))throw Error();
+      next.tag=tag;
+    }
+    if(color!==undefined){ // cor de destaque do time
+      if(typeof color!=="string"||!next||(color&&!/^#[0-9a-f]{6}$/i.test(color)))throw Error();
+      next.color=color.toLowerCase();
     }
     if(!next?.data)throw Error();
     a.shields[slot]=next;persist(all);return {account:publicAccount(a)};

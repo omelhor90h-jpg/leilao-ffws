@@ -37,7 +37,7 @@
   const t_ = (text, ...args) => (typeof ui === "function" ? ui(text, ...args) : text);
   const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const logo = t => (typeof lg === "function" ? lg(t?.logo || t?.name || "") : "");
-  const color = id => COLORS[id % COLORS.length];
+  const color = id => state()?.teams?.find(t => t.id === id)?.color || COLORS[id % COLORS.length]; // escudo próprio pode ter cor de destaque
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const pad = n => String(n).padStart(2, "0");
   const clock = ms => pad(Math.floor(ms / 60000)) + ":" + pad(Math.floor(ms / 1000) % 60);

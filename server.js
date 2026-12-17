@@ -492,9 +492,9 @@ function view(r, m) {
   }
   if (!m.spectator && planTier(memberPlan(m)) >= 3) o.stickers = true;
   if (r.host === m.sid && memberPlan(m) === "mega") o.megaHost = { budgets: BUDGETS, mixable: Object.keys(THEMES).filter(mixable) };
-  { const a = !m.spectator && futuryAuth.identity(site, m.ftToken); if (a?.shields && activeSupportPlan(a) === "mega") o.myShields = a.shields.map((x, slot) => x ? { slot, n: "escudo:" + futuryAuth.shieldId(a, slot), name: x.name || "" } : null).filter(Boolean); }
+  { const a = !m.spectator && futuryAuth.identity(site, m.ftToken); if (a?.shields && activeSupportPlan(a) === "mega") o.myShields = a.shields.map((x, slot) => x ? { slot, n: "escudo:" + futuryAuth.shieldId(a, slot), name: x.name || "", tag: x.tag || "" } : null).filter(Boolean); }
   o.xteams = shieldTeams(r);
-  for (const x of o.myShields || []) if (!o.xteams.some(t => t.n === x.n)) { const f = shieldById(x.n.slice(7)); if (f) o.xteams.push({ n: x.n, s: tagOf(x.name || m.name), logo: futuryAuth.shieldUrl(f.a, f.slot), name: x.name }); } // meus escudos aparecem na escolha mesmo sem uso
+  for (const x of o.myShields || []) if (!o.xteams.some(t => t.n === x.n)) { const f = shieldById(x.n.slice(7)); if (f) o.xteams.push({ n: x.n, s: f.shield.tag || tagOf(x.name || m.name), logo: futuryAuth.shieldUrl(f.a, f.slot), name: x.name, color: f.shield.color || undefined }); } // meus escudos aparecem na escolha mesmo sem uso
   { const mix = mixable(r.cfg.theme) ? mixOf(r.cfg) : []; if (mix.length) o.xteams.push(...mixData([r.cfg.theme, ...mix]).teams.filter(t => t.from !== r.cfg.theme).map(({ n, s, logo, logoLight }) => ({ n, s, logo, logoLight }))); }
   if (r.st === "champ" && r.ch?.mode === "br" && !m.spectator) {
     const account = futuryAuth.identity(site, m.ftToken), max = REROUTE_USES[activeSupportPlan(account)] || 0;
@@ -506,7 +506,7 @@ function view(r, m) {
   if (r.st == "lobby") { o.chat = r.chat || []; return o; }
   o.chat = (r.chat || []).slice(-40);
   const coachesByTeam = new Map(r.members.filter(member => !member.spectator && member.tid != null).map(member => [member.tid, member]));
-  o.teams = r.teams.map(t => ({ id: t.id, name: t.name, out: t.out ?? null, futury: memberBadge(coachesByTeam.get(t.id)), badges: roomBadges(coachesByTeam.get(t.id)), logo: t.logo, budget: hid(t) ? null : t.budget, n: filled(t), bot: !t.sid, mb: hid(t) ? null : maxBid(t), f: t.f || null, sty: styleOf(t, r.cfg.theme), styPick: t.sty || null, cp: t.cp || null, ig: t.iglReq ? 1 : 0, form: FORMS_ON && !t.noFormation ? (({ f, fit, off, alt, noIgl }) => ({ f, fit, off, alt, noIgl }))(teamForm(t)) : null, p: t.p.map(p => pd(t, hp(t, p))), c: pd(t, hs(t, t.c)), a: pd(t, hs(t, t.a)), s: r.st == "auction" || hide(t) ? null : +str(t).toFixed(1) }));
+  o.teams = r.teams.map(t => ({ id: t.id, name: t.name, color: shieldColor(t.logo), out: t.out ?? null, futury: memberBadge(coachesByTeam.get(t.id)), badges: roomBadges(coachesByTeam.get(t.id)), logo: t.logo, budget: hid(t) ? null : t.budget, n: filled(t), bot: !t.sid, mb: hid(t) ? null : maxBid(t), f: t.f || null, sty: styleOf(t, r.cfg.theme), styPick: t.sty || null, cp: t.cp || null, ig: t.iglReq ? 1 : 0, form: FORMS_ON && !t.noFormation ? (({ f, fit, off, alt, noIgl }) => ({ f, fit, off, alt, noIgl }))(teamForm(t)) : null, p: t.p.map(p => pd(t, hp(t, p))), c: pd(t, hs(t, t.c)), a: pd(t, hs(t, t.a)), s: r.st == "auction" || hide(t) ? null : +str(t).toFixed(1) }));
   if (r.st == "auction") {
     const c = r.cur;
     o.cur = c && { it: blind(c.it), bids:r.bidFeed, bid: c.bid, by: c.by ? c.by.id : null, left: Math.max(0, c.end - Date.now()), pass: [...c.pass] };
@@ -3803,7 +3803,8 @@ function shieldById(id){
   return null;
 }
 const tagOf=name=>String(name||"FT").replace(/[^\p{L}\p{N}]/gu,"").slice(0,3).toUpperCase()||"FT";
-const shieldTeams=r=>{const out=[],seen=new Set();for(const t of [...r.members.map(m=>({logo:m.logo,name:m.name})),...(r.teams||[]).map(t=>({logo:t.logo,name:t.name}))]){if(!t.logo?.startsWith("escudo:")||seen.has(t.logo))continue;seen.add(t.logo);const f=shieldById(t.logo.slice(7));if(f)out.push({n:t.logo,s:tagOf(f.shield.name||t.name),logo:futuryAuth.shieldUrl(f.a,f.slot),name:f.shield.name||""});}return out;};
+const shieldTeams=r=>{const out=[],seen=new Set();for(const t of [...r.members.map(m=>({logo:m.logo,name:m.name})),...(r.teams||[]).map(t=>({logo:t.logo,name:t.name}))]){if(!t.logo?.startsWith("escudo:")||seen.has(t.logo))continue;seen.add(t.logo);const f=shieldById(t.logo.slice(7));if(f)out.push({n:t.logo,s:f.shield.tag||tagOf(f.shield.name||t.name),logo:futuryAuth.shieldUrl(f.a,f.slot),name:f.shield.name||"",color:f.shield.color||undefined});}return out;};
+const shieldColor=logo=>logo?.startsWith("escudo:")?shieldById(logo.slice(7))?.shield?.color||undefined:undefined;
 // nome do time: com escudo próprio que tem nome, o time usa esse nome; senão, o nick do técnico
 const teamNameOf=m=>{if(!m?.logo?.startsWith("escudo:"))return m.name;const f=shieldById(m.logo.slice(7));return f?.shield?.name||m.name;};
 const memberPlan=m=>activeSupportPlan(futuryAuth.identity(site,m?.ftToken)); // plano de apoio ativo da conta do membro
