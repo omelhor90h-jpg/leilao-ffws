@@ -4126,19 +4126,28 @@ socket.on("ftIdentity",account=>{
 });
 const ftCreateForm=$("#ftCreateForm");
 const plusOption=document.createElement("label");
-plusOption.innerHTML='<span>Plano pago (opcional)</span><select name="planKind"><option value="plus-life">Apoiador Plus · vitalício · R$ 25</option><option value="plus-month">Apoiador Plus · mensal · R$ 10</option><option value="supporter-life">Apoiador · vitalício · R$ 15</option><option value="supporter-month">Apoiador · mensal · R$ 5</option><option value="ultra-life">Apoiador Ultra · vitalício · R$ 40</option><option value="ultra-month">Apoiador Ultra · mensal · R$ 15</option><option value="mega-life">Apoiador Mega · vitalício · R$ 50</option><option value="mega-month">Apoiador Mega · mensal · R$ 20</option></select><span>Data do pagamento</span><input type="date" name="paidOn">';
+plusOption.innerHTML='<span>Plano pago (opcional)</span><select name="planKind"><option value="">Sem plano</option><option value="plus-life">Apoiador Plus · vitalício · R$ 25</option><option value="plus-month">Apoiador Plus · mensal · R$ 10</option><option value="supporter-life">Apoiador · vitalício · R$ 15</option><option value="supporter-month">Apoiador · mensal · R$ 5</option><option value="ultra-life">Apoiador Ultra · vitalício · R$ 40</option><option value="ultra-month">Apoiador Ultra · mensal · R$ 15</option><option value="mega-life">Apoiador Mega · vitalício · R$ 50</option><option value="mega-month">Apoiador Mega · mensal · R$ 20</option></select><span>Data do pagamento</span><input type="date" name="paidOn">';
 ftCreateForm.querySelector("button").before(plusOption);
 ftCreateForm.oninput=()=>{
  const nick=ftCreateForm.elements.nick.value.trim(),tag=ftCreateForm.elements.tag.value.trim();
   $("#ftRoleLabel").textContent=tag?"Cargo no time":"Identificação do perfil";
  ftCreateForm.elements.role.placeholder=tag?"Ex.: Analista":"Ex.: Amigo do CEO";
  $("#ftInitialPassword").textContent=nick?nick+"-"+(tag||"FT"):"";$("#ftInitialRow").hidden=!nick; // igual ao temporary() do futury-auth.js
+ const plan=ftCreateForm.elements.planKind,paid=ftCreateForm.elements.paidOn,roleInput=ftCreateForm.elements.role,withPlan=!!plan.value;
+ roleInput.closest("label").hidden=withPlan&&!tag;roleInput.required=!withPlan||!!tag;
+ paid.closest("label")?.querySelectorAll(":scope > span:last-of-type, :scope > input[name=paidOn]").forEach(el=>el.hidden=!withPlan);
+ if(withPlan&&!paid.value)paid.value=new Date().toLocaleDateString("en-CA",{timeZone:"America/Sao_Paulo"});
+ if(!withPlan)paid.value="";
 };
+ftCreateForm.elements.planKind.onchange=()=>ftCreateForm.oninput();ftCreateForm.oninput();
 ftCreateForm.onsubmit=async e=>{
  e.preventDefault();
  const button=ftCreateForm.querySelector("button");button.disabled=true;
  try{
-  const result=await ftCall("ftCreate",Object.fromEntries(new FormData(ftCreateForm)));
+  const data=Object.fromEntries(new FormData(ftCreateForm));
+  if(data.planKind&&!data.tag&&!data.role.trim())data.role=ftCreateForm.elements.planKind.selectedOptions[0].textContent.split(" · ")[0]; // cargo = nome do plano
+  if(!data.planKind){delete data.planKind;data.paidOn="";}
+  const result=await ftCall("ftCreate",data);
   if (!adminDialog.classList.contains("admin-signed-in")) return;
   setFtAccountMessage("special",result.ok?"Código para envio privado a "+result.account.nick+": "+result.code:"Não foi possível criar a conta. Confira os campos e se o nick já existe.");
   if(result.ok){
@@ -4258,7 +4267,7 @@ function renderFtAccount(a,type,plans){
   header.append(identity,status);
   row.append(header,actions);
   const hasBadge=!!(a.badge||a.special);
-  for (const [action,label] of [...(a.canGrantPlus?[["registerPaidPlus","Registrar pagamento"]]:[]),["reset",a.active?"Redefinir acesso":"Gerar ativação"],...(a.canEditRole?[["role","Alterar cargo"],["tag","Alterar tag"],["roleOnly",a.roleOnly?"Usar função do time":"Usar só o cargo"]]:[]),["disable","Desativar"],["revoke","Revogar sessões"],["badge",hasBadge?"Remover selo":"Conceder selo"]]) {
+  for (const [action,label] of [...(a.canEditRole&&a.active?[["setPlan","Alterar plano"]]:[]),["reset",a.active?"Redefinir acesso":"Gerar ativação"],["disable","Desativar"],["revoke","Revogar sessões"],["badge",hasBadge?"Remover selo":"Conceder selo"]]) {
     const button=document.createElement("button");
     button.type="button";
     button.textContent=label;
@@ -4275,6 +4284,19 @@ function renderFtAccount(a,type,plans){
         const input=prompt("Novo cargo de "+a.nick+" ("+a.login+")",a.role||"");
         if(!input||!input.trim()||input.trim()===a.role)return;
         role=input.trim();
+      }
+      if(action==="setPlan"){
+        const kinds={"0":["none","Sem plano"],"1":["supporter-month","Apoiador mensal (R$ 5)"],"2":["supporter-life","Apoiador vitalício (R$ 15)"],"3":["plus-month","Apoiador Plus mensal (R$ 10)"],"4":["plus-life","Apoiador Plus vitalício (R$ 25)"],"5":["ultra-month","Apoiador Ultra mensal (R$ 15)"],"6":["ultra-life","Apoiador Ultra vitalício (R$ 40)"],"7":["mega-month","Apoiador Mega mensal (R$ 20)"],"8":["mega-life","Apoiador Mega vitalício (R$ 50)"]};
+        const pick=prompt("Novo plano de "+a.nick+(a.planName?" (hoje: "+a.planName+")":"")+":\n"+Object.entries(kinds).map(([n,[,label]])=>n+" · "+label).join("\n"));
+        if(!pick||!kinds[pick.trim()])return;
+        planKind=kinds[pick.trim()][0];
+        if(planKind!=="none"){
+          const today=new Date().toLocaleDateString("pt-BR",{timeZone:"America/Sao_Paulo"});
+          const input=prompt("Data do pagamento de "+a.nick+" (DD/MM/AAAA)",today);
+          if(!input)return;
+          paidOn=input.trim().split("/").reverse().join("-");
+        }
+        if(!confirm("Mudar o plano de "+a.nick+" para "+kinds[pick.trim()][1]+"?"))return;
       }
       if(action==="registerPaidPlus"){
         const kinds={"1":["supporter-month","Apoiador mensal (R$ 5)"],"2":["supporter-life","Apoiador vitalício (R$ 15)"],"3":["plus-month","Apoiador Plus mensal (R$ 10)"],"4":["plus-life","Apoiador Plus vitalício (R$ 25)"],"5":["ultra-month","Apoiador Ultra mensal (R$ 15)"],"6":["ultra-life","Apoiador Ultra vitalício (R$ 40)"],"7":["mega-month","Apoiador Mega mensal (R$ 20)"],"8":["mega-life","Apoiador Mega vitalício (R$ 50)"]};

@@ -54,15 +54,15 @@ module.exports=function install(socket,read,save,members,limited,onIdentity,sand
     canGrantPlus:!!a.custom && !!a.active && !(activeSupportPlan(a)==="mega" && support?.until>=LIFETIME_UNTIL),canEditRole:!!a.custom,tag:a.tag||"",roleOnly:!!a.roleOnly};
   }
   // planKind: "<plano>-life" ou "<plano>-month"; plano = supporter, plus, ultra ou mega
-  function registerPlus(a,paidOn,planKind="plus-life"){
+  function registerPlus(a,paidOn,planKind="plus-life",force=false){
     if(typeof paidOn!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(paidOn))throw Error();
     const m=/^(supporter|plus|ultra|mega)-(life|month)$/.exec(String(planKind||"plus-life"));if(!m)throw Error();
     const plan=m[1],monthly=m[2]==="month";
     const startedAt=Date.parse(paidOn+"T00:00:00-03:00");
     if(!Number.isFinite(startedAt)||startedAt>Date.now()||new Date(startedAt).toISOString().slice(0,10)!==paidOn)throw Error();
     const active=activeSupportPlan(a),lifetime=active&&a.support.until>=LIFETIME_UNTIL;
-    if(lifetime&&(monthly||PLAN_TIERS.indexOf(plan)<=PLAN_TIERS.indexOf(active)))throw Error(); // vitalício só sobe para um plano vitalício maior
-    const base=monthly&&active===plan?Math.max(startedAt,a.support.until):startedAt; // mensal do mesmo plano: soma mais um mês
+    if(!force&&lifetime&&(monthly||PLAN_TIERS.indexOf(plan)<=PLAN_TIERS.indexOf(active)))throw Error(); // vitalício só sobe para um plano vitalício maior
+    const base=!force&&monthly&&active===plan?Math.max(startedAt,a.support.until):startedAt; // mensal do mesmo plano: soma mais um mês
     a.support={plan,paidOn,startedAt,until:supportRenewal(base,monthly),...(monthly?{monthly:true}:{}),source:"manual"};
   }
   reply("ftAccounts",()=>({accounts:Object.values(accounts()).map(adminAccount),plans:sandbox||pilot?plans:undefined,
@@ -138,6 +138,11 @@ module.exports=function install(socket,read,save,members,limited,onIdentity,sand
     else if(action==="registerPaidPlus"){
       if(!a.custom || !a.active)throw Error();
       registerPlus(a,paidOn,planKind);
+    }
+    else if(action==="setPlan"){
+      if(!a.custom || !a.active)throw Error();
+      if(planKind==="none")delete a.support;
+      else registerPlus(a,paidOn,planKind,true);
     }
     else if(action==="role"){
       if(!a.custom||typeof role!=="string")throw Error();
