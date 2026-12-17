@@ -189,9 +189,10 @@ function claimTeam(r, m, t) {
   r.cur?.pass.delete(t.id);
   r.lots?.forEach(l => l.pass.delete(t.id));
 }
-function removeMember(r, m) {
+function removeMember(r, m, text = "{0} saiu da sala.") {
   clearTimeout(m.grace);
   r.members = r.members.filter(y => y !== m);
+  if (r.kickVote?.target === m.token) closeKickVote(r);
   const t = r.teams[m.tid];
   if (t) {
     if (r.ch?.mode === "br" && !r.ch.live) {
@@ -204,7 +205,7 @@ function removeMember(r, m) {
     Object.assign(t, newBot(), FORMS[t.f] ? { plan: t.f } : {}); // vira bot: segue a formação que o técnico tinha
     r.offers = r.offers.filter(o => o.from !== t.id && o.to !== t.id);
   }
-  chatAdd(r, { system: true, name: m.name, text: "{0} saiu da sala." });
+  chatAdd(r, { system: true, name: m.name, text });
   electHost(r);
   if (r.members.length) { if (r.poll) updatePoll(r); else push(r); return; }
   clearInterval(r.iv);
@@ -235,6 +236,39 @@ function electHost(r) {
   }
 }
 const leaderOffline = r => !io.sockets.sockets.has(r.host);
+// ---------- votação para tirar alguém da sala ----------
+const KICK_VOTE_MS = 60 * 1000, KICK_RETRY_MS = 2 * 60 * 1000;
+const kickVoters = (r, target) => participants(r).filter(m => m !== target && io.sockets.sockets.has(m.sid));
+const kickNeeded = n => Math.max(2, Math.floor(n / 2) + 1); // maioria dos técnicos conectados, nunca menos de 2 votos
+const kickKey = token => { const a = futuryAuth.identity(site, token); return a ? "ft:" + String(a.login || a.nick || "").toLowerCase() : null; };
+const refreshRoom = r => { if (r.poll) updatePoll(r); else push(r); };
+function kickTally(r) {
+  const v = r.kickVote, target = v && r.members.find(m => m.token === v.target);
+  if (!target) return null;
+  const voters = kickVoters(r, target), tokens = new Set(voters.map(m => m.token));
+  return { v, target, voters, tokens, yes: [...v.yes].filter(t => tokens.has(t)).length, no: [...v.no].filter(t => tokens.has(t)).length, need: kickNeeded(voters.length) };
+}
+function closeKickVote(r, text) {
+  const v = r.kickVote; if (!v) return;
+  clearTimeout(v.timer); r.kickVote = null;
+  if (text) { (r.kickRetry ||= {})[v.target] = Date.now() + KICK_RETRY_MS; chatAdd(r, { system: true, name: v.name, text }); }
+}
+// confere a votação; devolve true se já atualizou a sala (alguém foi tirado)
+function settleKickVote(r, timeUp = false) {
+  if (!r.kickVote) return false;
+  const t = kickTally(r);
+  if (!t) { closeKickVote(r); return false; }
+  if (t.yes >= t.need) {
+    closeKickVote(r);
+    const key = kickKey(t.target.ftToken); if (key) (r.kicked ||= {})[key] = true;
+    const sock = io.sockets.sockets.get(t.target.sid);
+    if (sock) { sock.leave(r.code); sock.data.room = null; sock.emit("kicked", { vote: true }); }
+    removeMember(r, t.target, "{0} foi tirado da sala por votação.");
+    return true;
+  }
+  if (timeUp || t.voters.length - t.no < t.need) closeKickVote(r, "A votação para tirar {0} da sala não passou.");
+  return false;
+}
 const startVoters = r => participants(r).filter(m => io.sockets.sockets.has(m.sid));
 function startVoteTarget(r) {
   if (!leaderOffline(r)) return null;
@@ -428,6 +462,9 @@ function view(r, m) {
     o.startVote = { id, count: voters.filter(voter => votes.has(voter.token)).length,
       required: Math.floor(voters.length / 2) + 1, mine: votes.has(m.token) };
   }
+  const kt = kickTally(r);
+  if (kt) o.kickVote = { id: kt.v.id, name: kt.v.name, by: kt.v.by, ends: kt.v.ends, yes: kt.yes, no: kt.no, required: kt.need,
+    target: m.token === kt.v.target, canVote: kt.tokens.has(m.token), mine: kt.v.yes.has(m.token) ? "yes" : kt.v.no.has(m.token) ? "no" : null };
   if (r.st == "lobby") { o.chat = r.chat || []; return o; }
   o.chat = (r.chat || []).slice(-40);
   const coachesByTeam = new Map(r.members.filter(member => !member.spectator && member.tid != null).map(member => [member.tid, member]));
@@ -4145,6 +4182,8 @@ io.on("connection", s => {
     if (ctx()) return;
     const r = rooms[String(code || "").toUpperCase().trim()];
     if (!r) return s.emit("err", "noroom");
+    const joinKey = kickKey(s.data.ftToken);
+    if (joinKey && r.kicked?.[joinKey]) return s.emit("err", "kicked_room");
     if (!r.cfg.open) {
       const stored = r.roomPassword;
       if (!stored) return s.emit("err", "room_password_setup");
@@ -4210,7 +4249,7 @@ io.on("connection", s => {
   s.on("kick", id => {
     const r=host(); if(!r || r.st!=="lobby" || typeof id!=="string" || id===s.id) return;
     const m=r.members.find(x=>x.sid===id); if(!m)return;
-    clearTimeout(m.grace); r.members=r.members.filter(x=>x!==m);
+    clearTimeout(m.grace); r.members=r.members.filter(x=>x!==m); if(r.kickVote?.target===m.token)closeKickVote(r);
     const target=io.sockets.sockets.get(id); if(target){target.leave(r.code);target.data.room=null;target.emit("kicked");}
     chatAdd(r,{system:true,name: m.name, text: "{0} foi removido pelo líder."});push(r);
   });
@@ -4271,6 +4310,30 @@ io.on("connection", s => {
   s.on("badge", logo => { const x = ctx(); if (!x || x.m.spectator || x.r.st != "lobby") return; const { r, m } = x; if (dat(r).teams.some(t => t.n == logo) && !r.members.some(y => y != m && y.logo == logo)) { m.logo = logo; push(r); } });
   s.on("hideMoney", v => { const x = ctx(); if (!x || x.m.spectator) return; x.m.hideMoney = v === true; if (x.r.st === "lobby" || x.r.st === "auction") push(x.r); else pushSelf(x.r, x.m); });
   s.on("ready", () => { const x = ctx(); if (!x || x.m.spectator || x.r.st != "lobby") return; x.m.ready = !x.m.ready; push(x.r); });
+  s.on("kickVote", payload => {
+    const x = ctx(); if (!x || x.m.spectator || !payload || typeof payload !== "object") return;
+    const { r, m } = x;
+    if (typeof payload.start === "string") {
+      if (r.kickVote) return s.emit("err", "kick_vote_busy");
+      const target = r.members.find(t => t.sid === payload.start);
+      if (!target || target === m) return;
+      const now = Date.now();
+      if (now - (m.lastKickVote || 0) < KICK_VOTE_MS || (r.kickRetry?.[target.token] || 0) > now) return s.emit("err", "kick_vote_wait");
+      const voters = kickVoters(r, target);
+      if (voters.length < kickNeeded(voters.length)) return s.emit("err", "kick_vote_few");
+      m.lastKickVote = now;
+      const id = randomBytes(10).toString("hex");
+      r.kickVote = { id, target: target.token, name: target.name, by: m.name, yes: new Set([m.token]), no: new Set(), ends: now + KICK_VOTE_MS };
+      r.kickVote.timer = setTimeout(() => { if (rooms[r.code] !== r || r.kickVote?.id !== id) return; if (!settleKickVote(r, true)) refreshRoom(r); }, KICK_VOTE_MS);
+      chatAdd(r, { system: true, name: target.name, text: "Votação aberta para tirar {0} da sala." });
+      if (!settleKickVote(r)) refreshRoom(r);
+      return;
+    }
+    const v = r.kickVote;
+    if (!v || payload.id !== v.id || typeof payload.yes !== "boolean" || m.token === v.target) return;
+    (payload.yes ? v.yes : v.no).add(m.token); (payload.yes ? v.no : v.yes).delete(m.token);
+    if (!settleKickVote(r)) refreshRoom(r);
+  });
   s.on("startVote", payload => {
     const x = ctx(); if (!x || x.m.spectator || typeof payload?.yes !== "boolean") return;
     const {r, m} = x, vote = r.startVote;
@@ -4524,7 +4587,7 @@ io.on("connection", s => {
     const old = s.id;
     m.grace = setTimeout(() => { if (m.sid === old && r.members.includes(m)) removeMember(r, m); }, 5 * 60 * 1000);
     electHost(r);
-    push(r);
+    if (!settleKickVote(r)) push(r);
   });
 });
 // ---------- passagem das salas para a versão nova (atualização sem parar a partida) ----------
@@ -4566,6 +4629,7 @@ function stopRoomTimers(r) {
   clearInterval(r.iv); clearTimeout(r.to); clearTimeout(r.poll?.timer);
   const c = r.ch; if (c) { clearTimeout(c.liveTimer); clearTimeout(c.nextTimer); clearTimeout(c.pickTimer); clearTimeout(c.prepAfkTimer); clearInterval(c.draftIv); (botTimers.get(c) || []).forEach(clearTimeout); }
   for (const m of r.members) clearTimeout(m.grace);
+  if (r.kickVote) { clearTimeout(r.kickVote.timer); r.kickVote = null; }
 }
 // religa os cronômetros de uma sala recebida (os horários de fim são absolutos, então continuam de onde pararam)
 function rearmRoom(r) {
