@@ -3213,12 +3213,12 @@ if (require.main === module) { process.on("uncaughtException", onCrash("uncaught
 app.get("/api/health",(req,res)=>res.set("Cache-Control","no-store").json({ ok: true, up: Math.round(process.uptime()), mem: Math.round(process.memoryUsage().rss / 1048576), errs: CRASH.n, ...nowCounts(), live: Object.values(rooms).filter(r => r.st !== "lobby" && r.members.some(m => !m.spectator && io.sockets.sockets.has(m.sid))).length }));
 app.get("/api/sandbox",(req,res)=>res.set("Cache-Control","no-store").json({sandbox:SANDBOX_MODE,supportPilot:!!PILOT_LINKS}));
 app.get("/assinaturas", (req, res) => {
-  if (!SANDBOX_MODE && !PILOT_LINKS) return res.sendStatus(404);
   const money = (cents, digits = 2) => (cents / 100).toLocaleString("pt-BR", {
     style: "currency", currency: "BRL", maximumFractionDigits: digits
   });
-  const action = id => PILOT_LINKS && !SANDBOX_MODE
-    ? `<a class="plan-action" data-plan="${id}" href="${PILOT_LINKS[id]}" rel="noopener noreferrer" target="_blank">Pagar no Asaas · ${supportPlans[id].name}</a>`
+  const whatsapp = id => "https://wa.me/5521986093300?text=" + encodeURIComponent(`Olá! Quero assinar o plano ${supportPlans[id].name} (${money(supportPlans[id].cents,0)}, vitalício) do Leilão FFWS. Meu nick é: `);
+  const action = id => !SANDBOX_MODE
+    ? `<a class="plan-action" data-plan="${id}" href="${whatsapp(id)}" rel="noopener noreferrer" target="_blank">Assinar pelo WhatsApp · ${supportPlans[id].name}</a>`
     : `<button class="plan-action" type="button" data-plan="${id}">Ver plano ${supportPlans[id].name}</button>`;
   const page = fs.readFileSync(path.join(__dirname, "views", "assinaturas.html"), "utf8");
   res.set("Cache-Control", "no-store").type("html").send(page
@@ -3227,9 +3227,9 @@ app.get("/assinaturas", (req, res) => {
     .replace("{{supporterAction}}", action("supporter"))
     .replace("{{plusAction}}", action("plus"))
     .replace("{{pageStatus}}", SANDBOX_MODE ? "Prévia de assinaturas" : "Planos de apoio")
-    .replace("{{claimEnabled}}", PILOT_LINKS && !SANDBOX_MODE ? "enabled" : "disabled")
+    .replace("{{claimEnabled}}", "disabled")
     .replace("{{accessCopy}}", SANDBOX_MODE ? "Pagamento único via Pix: o plano é vitalício. Depois do pagamento confirmado, o código para ativar sua conta especial chega por e-mail."
-      : "Depois de pagar no Asaas, informe seu nick e o e-mail usado no pagamento. A equipe do Leilão FFWS confere o Pix e envia o código da conta especial por e-mail. O plano é vitalício: não tem mensalidade.")
+      : "Chame no WhatsApp com o seu nick e o plano escolhido. Depois do pagamento, a equipe do Leilão FFWS libera a sua conta especial e envia o código de ativação. O plano é vitalício: não tem mensalidade.")
     .replace("{{sandboxCheckout}}", LOCAL_ASAAS_TEST ? "enabled" : "disabled"));
 });
 app.post("/api/support/claim", express.json({limit:"2kb"}), (req,res)=>{
