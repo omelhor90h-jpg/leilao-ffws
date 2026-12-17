@@ -283,16 +283,8 @@
       "team": "INFLUENCE RAGE",
       "r": 80,
       "fl": "brazil",
-      "role": "RUSHER",
+      "role": "SNIPER",
       "photo": "/img/themes/yuta/portraits/influence-rage-inf-saskito.webp"
-    },
-    {
-      "n": "WF9!",
-      "team": "INFLUENCE RAGE",
-      "r": 81,
-      "fl": "brazil",
-      "role": "RUSHER",
-      "photo": "/img/themes/yuta/portraits/influence-rage-inf-wf9.webp"
     },
     {
       "n": "RogerX7",
@@ -324,7 +316,8 @@
       "r": 81,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/img/themes/yuta/portraits/padrao.webp"
+      "photo": "/img/themes/yuta/portraits/padrao.webp",
+      "igl": true
     },
     {
       "n": "Neywp",
@@ -415,7 +408,8 @@
       "r": 83,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/img/themes/yuta/portraits/padrao.webp"
+      "photo": "/img/themes/yuta/portraits/padrao.webp",
+      "igl": true
     },
     {
       "n": "DROP7",
@@ -663,6 +657,23 @@
       "photo": "/img/themes/yuta/portraits/padrao.webp"
     },
     {
+      "n": "JOÃO11",
+      "team": "SIX EIGHT",
+      "r": 82,
+      "fl": "brazil",
+      "role": "SNIPER",
+      "photo": "/img/themes/yuta/portraits/padrao.webp"
+    },
+    {
+      "n": "MRX",
+      "team": "SIX EIGHT",
+      "r": 82,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "igl": true,
+      "photo": "/img/themes/yuta/portraits/padrao.webp"
+    },
+    {
       "n": "Pollux23",
       "team": "TEAM ANTISOCIAL",
       "r": 87,
@@ -709,7 +720,8 @@
       "r": 91,
       "fl": "brazil",
       "role": "SNIPER",
-      "photo": "/img/themes/yuta/portraits/padrao.webp"
+      "photo": "/img/themes/yuta/portraits/padrao.webp",
+      "igl": true
     },
     {
       "n": "Kenzo",
@@ -1042,7 +1054,7 @@
       "team": "NEW ALLIANCE",
       "r": 80,
       "fl": "brazil",
-      "role": "RUSHER",
+      "role": "SNIPER",
       "photo": "/img/themes/yuta/portraits/new-alliance-nc-vitinnn.webp"
     },
     {
@@ -1116,6 +1128,15 @@
       "r": 87,
       "fl": "brazil",
       "role": "RUSHER",
+      "photo": "/img/themes/yuta/portraits/padrao.webp"
+    },
+    {
+      "n": "theusX",
+      "team": "FURY",
+      "r": 82,
+      "fl": "brazil",
+      "role": "BOMBER",
+      "igl": true,
       "photo": "/img/themes/yuta/portraits/padrao.webp"
     },
     {
@@ -1336,8 +1357,16 @@
       "team": "STRONG GAMER",
       "r": 85,
       "fl": "brazil",
-      "role": "RUSHER",
+      "role": "SNIPER",
       "photo": "/img/themes/yuta/default.webp"
+    },
+    {
+      "n": "Danzin7",
+      "team": "STRONG GAMER",
+      "r": 82,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "photo": "/img/themes/yuta/portraits/padrao.webp"
     },
     {
       "n": "xGuaxa7",
@@ -1461,6 +1490,23 @@
       "photo": "/img/themes/yuta/portraits/padrao.webp"
     },
     {
+      "n": "RagnarX",
+      "team": "LION KING ELITE",
+      "r": 82,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "igl": true,
+      "photo": "/img/themes/yuta/portraits/padrao.webp"
+    },
+    {
+      "n": "XP7",
+      "team": "LION KING ELITE",
+      "r": 82,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "photo": "/img/themes/yuta/portraits/padrao.webp"
+    },
+    {
       "n": "MÉXICO",
       "team": "RUSH GAMING",
       "r": 93,
@@ -1491,6 +1537,14 @@
       "fl": "brazil",
       "role": "RUSHER",
       "photo": "/img/themes/yuta/portraits/phoenix-team-x-shotzzrx.webp"
+    },
+    {
+      "n": "itzking1",
+      "team": "PHOENIX TEAM",
+      "r": 82,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "photo": "/img/themes/yuta/portraits/phoenix-team-x-itzking1.webp"
     }
   ],
   "coaches": [
