@@ -7,7 +7,7 @@ const plans = {
   mega: { name: "Apoiador Mega", cents: 5000, monthlyCents: 2000 }
 };
 const PLAN_TIERS = ["supporter", "plus", "ultra", "mega"]; // do mais simples ao mais completo
-const REROUTE_USES = { plus: 2, ultra: 5, mega: 10 }; // mudanças de rota no meio da queda, por sala
+const REROUTE_USES = { plus: 2, ultra: 5, mega: 10 }; // mudanças de rota no meio da queda, por campeonato
 
 function pilotLinks(env = process.env) {
   if (env.FFWS_SUPPORT_PILOT !== "1") return null;

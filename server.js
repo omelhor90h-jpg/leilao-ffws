@@ -464,7 +464,7 @@ function view(r, m) {
   }
   if (r.st === "champ" && r.ch?.mode === "br" && !m.spectator) {
     const account = futuryAuth.identity(site, m.ftToken), max = REROUTE_USES[activeSupportPlan(account)] || 0;
-    if (account && max) o.reroute = { max, left: Math.max(0, max - (r.rerouteUsed?.["ft:" + String(account.nick || "").toLowerCase()] || 0)) };
+    if (account && max) o.reroute = { max, left: Math.max(0, max - (r.ch.rerouteUsed?.["ft:" + String(account.nick || "").toLowerCase()] || 0)) };
   }
   const kt = kickTally(r);
   if (kt) o.kickVote = { id: kt.v.id, name: kt.v.name, by: kt.v.by, ends: kt.v.ends, yes: kt.yes, no: kt.no, required: kt.need,
@@ -3284,6 +3284,8 @@ const CRASH = { n: 0, last: "" };
 const onCrash = kind => err => { CRASH.n++; CRASH.last = new Date().toISOString() + " " + kind + ": " + String(err && err.stack || err).slice(0, 600); console.error("[ERRO EVITADO]", CRASH.last); };
 if (require.main === module) { process.on("uncaughtException", onCrash("uncaughtException")); process.on("unhandledRejection", onCrash("unhandledRejection")); }
 app.get("/api/health",(req,res)=>res.set("Cache-Control","no-store").json({ ok: true, up: Math.round(process.uptime()), mem: Math.round(process.memoryUsage().rss / 1048576), errs: CRASH.n, ...nowCounts(), live: Object.values(rooms).filter(r => r.st !== "lobby" && r.members.some(m => !m.spectator && io.sockets.sockets.has(m.sid))).length }));
+// planos de apoio para a página inicial (preços em centavos)
+app.get("/api/plans",(req,res)=>res.set("Cache-Control","public, max-age=300").json({plans:Object.entries(supportPlans).map(([id,p])=>({id,name:p.name,cents:p.cents,monthlyCents:p.monthlyCents,reroute:REROUTE_USES[id]||0}))}));
 app.get("/api/sandbox",(req,res)=>res.set("Cache-Control","no-store").json({sandbox:SANDBOX_MODE,supportPilot:!!PILOT_LINKS}));
 app.get("/assinaturas", (req, res) => {
   const money = (cents, digits = 2) => (cents / 100).toLocaleString("pt-BR", {
@@ -3823,11 +3825,11 @@ const roomBadges=m=>{
   const account=futuryAuth.identity(site,m?.ftToken);
   return account?accountBadges(account):null;
 };
-// mudar a rota no meio da queda: usos por sala, conforme o plano de apoio da conta (Plus 2, Ultra 5, Mega 10)
+// mudar a rota no meio da queda: usos por campeonato (zera a cada campeonato novo), conforme o plano de apoio da conta (Plus 2, Ultra 5, Mega 10)
 function rerouteLeft(r, m) {
   const account = futuryAuth.identity(site, m?.ftToken), max = REROUTE_USES[activeSupportPlan(account)] || 0;
   if (!account || !max) return null;
-  const key = "ft:" + String(account.nick || "").toLowerCase(), used = r.rerouteUsed?.[key] || 0;
+  const key = "ft:" + String(account.nick || "").toLowerCase(), used = r.ch?.rerouteUsed?.[key] || 0;
   return used < max ? { key, left: max - used, max } : null;
 }
 const memberBadge=m=>!!m&&((account)=>!!account&&!account.custom&&account.badge!==false)(futuryAuth.identity(site,m.ftToken));
@@ -4603,7 +4605,7 @@ io.on("connection", s => {
       o = { x: clampPct(a.x), y: clampPct(a.y) };
     }
     const ok = c.liveAct(m.tid, a.kind, o);
-    if (ok && rerouteKey) (r.rerouteUsed ||= {})[rerouteKey] = (r.rerouteUsed[rerouteKey] || 0) + 1;
+    if (ok && rerouteKey) (c.rerouteUsed ||= {})[rerouteKey] = (c.rerouteUsed[rerouteKey] || 0) + 1;
     reply(ok);
     if (ok || a.kind === "barr") { pushSelf(r, m); emitLivePatch(r, m); }
   });
