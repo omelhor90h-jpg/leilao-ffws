@@ -462,6 +462,9 @@ function view(r, m) {
     o.startVote = { id, count: voters.filter(voter => votes.has(voter.token)).length,
       required: Math.floor(voters.length / 2) + 1, mine: votes.has(m.token) };
   }
+  if (!m.spectator && planTier(memberPlan(m)) >= 3) o.stickers = true;
+  { const a = !m.spectator && futuryAuth.identity(site, m.ftToken); if (a?.shields && activeSupportPlan(a) === "mega") o.myShields = a.shields.map((x, slot) => x ? { slot, n: "escudo:" + futuryAuth.shieldId(a, slot), name: x.name || "" } : null).filter(Boolean); }
+  o.xteams = shieldTeams(r);
   if (r.st === "champ" && r.ch?.mode === "br" && !m.spectator) {
     const account = futuryAuth.identity(site, m.ftToken), max = REROUTE_USES[activeSupportPlan(account)] || 0;
     if (account && max) o.reroute = { max, left: Math.max(0, max - (r.ch.rerouteUsed?.["ft:" + String(account.nick || "").toLowerCase()] || 0)) };
@@ -681,7 +684,7 @@ const listOpen = () => Object.values(rooms).filter(r => r.cfg.open).map(r => ({
   if (a.started !== b.started) return a.started ? 1 : -1;
   return b.n - a.n;
 }).slice(0, OPEN_LIST_LIMIT);
-const freeLogo = (r, m) => { const used = new Set(r.members.filter(x => x != m).map(x => x.logo)); const ts = dat(r).teams; if (m && m.logo && !used.has(m.logo) && ts.some(t => t.n == m.logo)) return m.logo; return (ts.find(t => !used.has(t.n)) || ts[0]).n; };
+const freeLogo = (r, m) => { const used = new Set(r.members.filter(x => x != m).map(x => x.logo)); const ts = dat(r).teams; if (m && m.logo && !used.has(m.logo) && (ts.some(t => t.n == m.logo) || m.logo.startsWith("escudo:"))) return m.logo; return (ts.find(t => !used.has(t.n)) || ts[0]).n; };
 
 // ---------- leilão ----------
 function clearCardIgl(card) {
@@ -716,7 +719,7 @@ function startAuction(r) {
   const isClashSquad = r.cfg.mode === "4v4";
   const useIgl = usesIgl(r);
   const bots = sh(D.teams.map(t => t.n).filter(n => !used.has(n)));
-  r.teams = [...people.map((m, i) => (m.tid = i, { id: i, name: m.name, logo: m.logo, sid: m.sid, bonusBudget: m.nextBudgetBonus || 0 })),
+  r.teams = [...people.map((m, i) => (m.tid = i, { id: i, name: teamNameOf(m), logo: m.logo, sid: m.sid, bonusBudget: m.nextBudgetBonus || 0 })),
     ...Array.from({ length: N - hum }, (_, i) => ({ id: hum + i, name: bots[i], logo: bots[i], ...newBot() }))]
     .map(t => ({ ...t, budget: 100 + (t.bonusBudget || 0), p: [], c: null, a: null, iglReq: useIgl ? 1 : 0,
       ...(THEMES[r.cfg.theme].formation === false && { noFormation: true }),
@@ -3284,6 +3287,12 @@ const CRASH = { n: 0, last: "" };
 const onCrash = kind => err => { CRASH.n++; CRASH.last = new Date().toISOString() + " " + kind + ": " + String(err && err.stack || err).slice(0, 600); console.error("[ERRO EVITADO]", CRASH.last); };
 if (require.main === module) { process.on("uncaughtException", onCrash("uncaughtException")); process.on("unhandledRejection", onCrash("unhandledRejection")); }
 app.get("/api/health",(req,res)=>res.set("Cache-Control","no-store").json({ ok: true, up: Math.round(process.uptime()), mem: Math.round(process.memoryUsage().rss / 1048576), errs: CRASH.n, ...nowCounts(), live: Object.values(rooms).filter(r => r.st !== "lobby" && r.members.some(m => !m.spectator && io.sockets.sockets.has(m.sid))).length }));
+// escudo próprio das contas Apoiador Mega
+app.get("/escudo/:id", (req, res) => {
+  const found = shieldById(String(req.params.id));
+  if (!found) return res.status(404).end();
+  res.set({ "Content-Type": "image/" + found.shield.type, "Cache-Control": "public, max-age=86400", "X-Content-Type-Options": "nosniff", "Content-Security-Policy": "default-src 'none'" }).send(Buffer.from(found.shield.data, "base64"));
+});
 // planos de apoio para a página inicial (preços em centavos)
 app.get("/api/plans",(req,res)=>res.set("Cache-Control","public, max-age=300").json({plans:Object.entries(supportPlans).map(([id,p])=>({id,name:p.name,cents:p.cents,monthlyCents:p.monthlyCents,reroute:REROUTE_USES[id]||0}))}));
 app.get("/api/sandbox",(req,res)=>res.set("Cache-Control","no-store").json({sandbox:SANDBOX_MODE,supportPilot:!!PILOT_LINKS}));
@@ -3754,7 +3763,19 @@ function armLive(r) {
 
 // ---------- conexões ----------
 const futuryAuth=require("./futury-auth");
-const {activeSupportPlan,plans:supportPlans,supportRenewal,REROUTE_USES}=require("./support-plans");
+const {activeSupportPlan,plans:supportPlans,supportRenewal,REROUTE_USES,planTier,STICKERS}=require("./support-plans");
+// escudos próprios em uso na sala: o cliente acha o escudo pelo nome "escudo:<id>"
+function shieldById(id){
+  if(!/^[0-9a-f]{16}[01]$/.test(id))return null;
+  const slot=+id.slice(-1);
+  for(const a of Object.values(site.futuryAccounts||{}))if(a.shields?.[slot]&&futuryAuth.shieldId(a,slot)===id)return {a,slot,shield:a.shields[slot]};
+  return null;
+}
+const tagOf=name=>String(name||"FT").replace(/[^\p{L}\p{N}]/gu,"").slice(0,3).toUpperCase()||"FT";
+const shieldTeams=r=>{const out=[],seen=new Set();for(const t of [...r.members.map(m=>({logo:m.logo,name:m.name})),...(r.teams||[]).map(t=>({logo:t.logo,name:t.name}))]){if(!t.logo?.startsWith("escudo:")||seen.has(t.logo))continue;seen.add(t.logo);const f=shieldById(t.logo.slice(7));if(f)out.push({n:t.logo,s:tagOf(f.shield.name||t.name),logo:futuryAuth.shieldUrl(f.a,f.slot),name:f.shield.name||""});}return out;};
+// nome do time: com escudo próprio que tem nome, o time usa esse nome; senão, o nick do técnico
+const teamNameOf=m=>{if(!m?.logo?.startsWith("escudo:"))return m.name;const f=shieldById(m.logo.slice(7));return f?.shield?.name||m.name;};
+const memberPlan=m=>activeSupportPlan(futuryAuth.identity(site,m?.ftToken)); // plano de apoio ativo da conta do membro
 // Pagamentos mensais confirmados pela administração. Datas no horário de Brasília.
 if (!site.plusPaymentsDec16 && site.futuryAccounts) {
   const accounts = {...site.futuryAccounts};
@@ -4322,6 +4343,13 @@ io.on("connection", s => {
     notePrepActivity(r, m);
     m.lastChat=Date.now();chatAdd(r,{name:m.name,logo:m.logo,text:msg,futury:memberBadge(m),badges:roomBadges(m)});if(r.st==="lobby")push(r);else io.to(r.code).emit("matchChat",r.chat.at(-1));
   });
+  // figurinhas para zoar no chat: Apoiador Ultra e Mega
+  s.on("sticker", id => {
+    const x=ctx();if(!x || x.m.spectator || !STICKERS.includes(id))return;
+    const {r,m}=x;if(planTier(memberPlan(m))<3 || Date.now()-(m.lastChat||0)<2500)return;
+    notePrepActivity(r, m);
+    m.lastChat=Date.now();chatAdd(r,{name:m.name,logo:m.logo,text:"",sticker:id,futury:memberBadge(m),badges:roomBadges(m)});if(r.st==="lobby")push(r);else io.to(r.code).emit("matchChat",r.chat.at(-1));
+  });
   s.on("cfg", o => {
     if (!o || typeof o !== "object") return;
     const r = host(); if (!r || r.st != "lobby") return;
@@ -4365,7 +4393,7 @@ io.on("connection", s => {
     if (r.cfg.theme === "nfa") Object.assign(r.cfg, NFA_WORLD_CONFIG);
     push(r);
   });
-  s.on("badge", logo => { const x = ctx(); if (!x || x.m.spectator || x.r.st != "lobby") return; const { r, m } = x; if (dat(r).teams.some(t => t.n == logo) && !r.members.some(y => y != m && y.logo == logo)) { m.logo = logo; push(r); } });
+  s.on("badge", logo => { const x = ctx(); if (!x || x.m.spectator || x.r.st != "lobby") return; const { r, m } = x; if (/^escudo[01]$/.test(logo)) { const a = futuryAuth.identity(site, m.ftToken), slot = +logo.slice(-1); if (a?.shields?.[slot] && activeSupportPlan(a) === "mega") { m.logo = "escudo:" + futuryAuth.shieldId(a, slot); push(r); } return; } if (dat(r).teams.some(t => t.n == logo) && !r.members.some(y => y != m && y.logo == logo)) { m.logo = logo; push(r); } });
   s.on("hideMoney", v => { const x = ctx(); if (!x || x.m.spectator) return; x.m.hideMoney = v === true; if (x.r.st === "lobby" || x.r.st === "auction") push(x.r); else pushSelf(x.r, x.m); });
   s.on("ready", () => { const x = ctx(); if (!x || x.m.spectator || x.r.st != "lobby") return; x.m.ready = !x.m.ready; push(x.r); });
   s.on("kickVote", payload => {

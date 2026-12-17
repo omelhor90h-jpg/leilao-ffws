@@ -7,6 +7,9 @@ const plans = {
   mega: { name: "Apoiador Mega", cents: 5000, monthlyCents: 2000 }
 };
 const PLAN_TIERS = ["supporter", "plus", "ultra", "mega"]; // do mais simples ao mais completo
+// nível do plano: 0 nenhum, 1 Apoiador, 2 Plus, 3 Ultra, 4 Mega
+const planTier = plan => PLAN_TIERS.indexOf(plan) + 1;
+const STICKERS = ["chora", "gg", "booyah", "palhaco", "dormindo", "semsaldo", "cade", "amassou", "bot", "rei", "fugiu", "vendido"];
 const REROUTE_USES = { plus: 2, ultra: 5, mega: 10 }; // mudanças de rota no meio da queda, por campeonato
 
 function pilotLinks(env = process.env) {
@@ -35,4 +38,4 @@ function activeSupportPlan(account, now = Date.now()) {
   return Number.isSafeInteger(support.until) && support.until > now ? support.plan : null;
 }
 
-module.exports = { plans, activeSupportPlan, pilotLinks, supportRenewal, LIFETIME_UNTIL, PLAN_TIERS, REROUTE_USES };
+module.exports = { plans, activeSupportPlan, pilotLinks, supportRenewal, LIFETIME_UNTIL, PLAN_TIERS, REROUTE_USES, planTier, STICKERS };

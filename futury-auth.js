@@ -9,8 +9,14 @@ const temporary=a=>key(a.nick)==="pedrow"&&a.profileTeams?.length?"CEO":key(a.ni
 // nick = nome que aparece no site (display, se a conta especial trocou); login = nick de entrar, que nunca muda
 let teamLookup=()=>null; // (tag, nomes...) => {role, logo} do time com essa tag; o servidor preenche
 const specialOf=a=>{const k=key(a.nick);if(k==="lucas9")return a.idealizadorBadge===false?null:{role:"Idealizador",tag:""};if(a.badge===false)return null;if(k==="dav")return {role:"Colaborador",tag:""};if(!a.custom)return null;const hit=a.roleOnly?{}:teamLookup(a.tag,a.display||a.nick,a.nick)||{};return {role:hit.role||a.role||"Membro",tag:(a.tag||hit.tag||"").toUpperCase(),logo:hit.logo||null};};
+// escudos próprios (Apoiador Mega): até 2, cada um com imagem pequena e nome de time; servidos em /escudo/<id>
+const SHIELD_SLOTS=2;
+const shieldId=(a,slot)=>hash("escudo:"+key(a.nick)).slice(0,16)+slot;
+const shieldUrl=(a,slot)=>a?.shields?.[slot]?"/escudo/"+shieldId(a,slot)+"?v="+a.shields[slot].v:null;
+const shieldList=a=>Array.from({length:SHIELD_SLOTS},(_,slot)=>a?.shields?.[slot]?{slot,url:shieldUrl(a,slot),name:a.shields[slot].name||""}:null);
+const SHIELD_MAGIC={webp:b=>b.subarray(0,4).toString("latin1")==="RIFF"&&b.subarray(8,12).toString("latin1")==="WEBP",png:b=>b.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])),jpeg:b=>b[0]===0xff&&b[1]===0xd8&&b[2]===0xff};
 const canRename=a=>!!a.custom||["dav","lucas9","pedrow"].includes(key(a.nick));
-const publicAccount=a=>({nick:a.display||a.nick,login:a.nick,rename:canRename(a),role:a.role,photo:a.photo,active:a.active,first:!a.password,last:a.last||null,badge:!a.custom&&a.badge!==false,profileTeams:a.profileTeams||[],ownerRole:key(a.nick)==="pedrow"&&a.profileTeams?.length?"CEO":null,special:specialOf(a),supportPlan:activeSupportPlan(a)||undefined});
+const publicAccount=a=>({nick:a.display||a.nick,login:a.nick,rename:canRename(a),role:a.role,photo:a.photo,active:a.active,first:!a.password,last:a.last||null,badge:!a.custom&&a.badge!==false,profileTeams:a.profileTeams||[],ownerRole:key(a.nick)==="pedrow"&&a.profileTeams?.length?"CEO":null,special:specialOf(a),supportPlan:activeSupportPlan(a)||undefined,shields:shieldList(a)});
 module.exports=function install(socket,read,save,members,limited,onIdentity,sandbox=false,pilot=false){
   function accounts(){
     return {...Object.fromEntries(members.map(m=>[key(m.nick),{...m,active:false}])),...read().futuryAccounts};
@@ -190,6 +196,31 @@ module.exports=function install(socket,read,save,members,limited,onIdentity,sand
     if(key(name)===key(a.nick))delete a.display;else a.display=name;
     persist(all);return {account:publicAccount(a)};
   });
+  // slot 0 ou 1; image null apaga o escudo; image string troca a imagem; name troca o nome do time
+  reply("ftShield",({token:raw,slot,image,name})=>{
+    const all=accounts(),[a]=authenticated(raw,all);
+    if(!Number.isInteger(slot)||slot<0||slot>=SHIELD_SLOTS)throw Error();
+    a.shields=Array.from({length:SHIELD_SLOTS},(_,i)=>a.shields?.[i]||null);
+    if(image===null){a.shields[slot]=null;if(!a.shields.some(Boolean))delete a.shields;persist(all);return {account:publicAccount(a)};}
+    if(activeSupportPlan(a)!=="mega")throw Error();
+    let next=a.shields[slot]?{...a.shields[slot]}:null;
+    if(image!==undefined){
+      if(typeof image!=="string")throw Error();
+      const m=/^data:image\/(webp|png|jpeg);base64,([A-Za-z0-9+/]+={0,2})$/.exec(image);if(!m)throw Error();
+      const bytes=Buffer.from(m[2],"base64");
+      if(bytes.length<64||bytes.length>40000||!SHIELD_MAGIC[m[1]](bytes))throw Error();
+      next={...next,type:m[1],data:m[2],v:Date.now()};
+    }
+    if(name!==undefined){
+      if(typeof name!=="string")throw Error();
+      name=name.normalize("NFC").trim().replace(/\s+/g," ");
+      if([...name].length>18)throw Error();
+      if(!next)throw Error();
+      next.name=name;
+    }
+    if(!next?.data)throw Error();
+    a.shields[slot]=next;persist(all);return {account:publicAccount(a)};
+  });
   reply("ftLogout",({token:raw})=>{
     const all=accounts(),[a,digest]=authenticated(raw,all);delete a.sessions[digest];persist(all);onIdentity(null);return {};
   });
@@ -205,3 +236,7 @@ module.exports.identity=(site,raw)=>{
 
 module.exports.publicAccount=publicAccount;
 module.exports.setTeamLookup=f=>{teamLookup=f};
+
+module.exports.shieldId=shieldId;
+module.exports.shieldUrl=shieldUrl;
+module.exports.SHIELD_SLOTS=SHIELD_SLOTS;
