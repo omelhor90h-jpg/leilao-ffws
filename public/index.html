@@ -4097,14 +4097,19 @@ function renderFtAccount(a,type,plans){
   header.append(identity,status);
   row.append(header,actions);
   const hasBadge=!!(a.badge||a.special);
-  for (const [action,label] of [...(a.canGrantPlus?[["registerPaidPlus","Registrar pagamento Plus"]]:[]),["reset",a.active?"Redefinir acesso":"Gerar ativação"],...(a.canEditRole?[["role","Alterar cargo"]]:[]),["disable","Desativar"],["revoke","Revogar sessões"],["badge",hasBadge?"Remover selo":"Conceder selo"]]) {
+  for (const [action,label] of [...(a.canGrantPlus?[["registerPaidPlus","Registrar pagamento Plus"]]:[]),["reset",a.active?"Redefinir acesso":"Gerar ativação"],...(a.canEditRole?[["role","Alterar cargo"],["tag","Alterar tag"],["roleOnly",a.roleOnly?"Usar função do time":"Usar só o cargo"]]:[]),["disable","Desativar"],["revoke","Revogar sessões"],["badge",hasBadge?"Remover selo":"Conceder selo"]]) {
     const button=document.createElement("button");
     button.type="button";
     button.textContent=label;
     button.dataset.action=action;
     button.disabled=!a.active&&(action==="disable"||action==="revoke");
     button.onclick=async()=>{
-      let paidOn,role;
+      let paidOn,role,tag;
+      if(action==="tag"){
+        const input=prompt("Tag do time de "+a.nick+" ("+a.login+"). Deixe em branco para tirar a tag."+(a.first?" A senha do primeiro acesso passa a ser NICK-TAG (ou NICK-FT sem tag).":""),a.tag||"");
+        if(input===null||input.trim()===(a.tag||""))return;
+        tag=input.trim();
+      }
       if(action==="role"){
         const input=prompt("Novo cargo de "+a.nick+" ("+a.login+")",a.role||"");
         if(!input||!input.trim()||input.trim()===a.role)return;
@@ -4117,7 +4122,7 @@ function renderFtAccount(a,type,plans){
         if(!confirm("Registrar 1 mês de Plus para "+a.nick+" a partir de "+input+"?"))return;
       }
       button.disabled=true;
-      const result=await ftCall("ftAdmin",{nick:a.login||a.nick,action,paidOn,role,badge:!hasBadge});
+      const result=await ftCall("ftAdmin",{nick:a.login||a.nick,action,paidOn,role,tag,roleOnly:!a.roleOnly,badge:!hasBadge});
       button.disabled=false;
       if (!adminDialog.classList.contains("admin-signed-in")) return;
       const message=result.code?"Código para envio privado a "+a.nick+": "+result.code:result.ok?"Conta atualizada.":"Falha ao atualizar.";

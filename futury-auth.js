@@ -8,7 +8,7 @@ const key=name=>name.normalize("NFC").toLowerCase();
 const temporary=a=>key(a.nick)==="pedrow"&&a.profileTeams?.length?"CEO":key(a.nick)==="dav"?"Colaborador":key(a.nick)==="lucas9"?"Idealizador":a.custom?a.nick+"-"+(a.tag||"FT"):a.nick+"-FT"; // conta criada no painel: NICK-TAG (ex.: WF9-INF); sem tag, NICK-FT
 // nick = nome que aparece no site (display, se a conta especial trocou); login = nick de entrar, que nunca muda
 let teamLookup=()=>null; // (tag, nomes...) => {role, logo} do time com essa tag; o servidor preenche
-const specialOf=a=>{const k=key(a.nick);if(k==="lucas9")return a.idealizadorBadge===false?null:{role:"Idealizador",tag:""};if(a.badge===false)return null;if(k==="dav")return {role:"Colaborador",tag:""};if(!a.custom)return null;const hit=teamLookup(a.tag,a.display||a.nick,a.nick)||{};return {role:hit.role||a.role||"Membro",tag:(a.tag||hit.tag||"").toUpperCase(),logo:hit.logo||null};};
+const specialOf=a=>{const k=key(a.nick);if(k==="lucas9")return a.idealizadorBadge===false?null:{role:"Idealizador",tag:""};if(a.badge===false)return null;if(k==="dav")return {role:"Colaborador",tag:""};if(!a.custom)return null;const hit=a.roleOnly?{}:teamLookup(a.tag,a.display||a.nick,a.nick)||{};return {role:hit.role||a.role||"Membro",tag:(a.tag||hit.tag||"").toUpperCase(),logo:hit.logo||null};};
 const canRename=a=>!!a.custom||["dav","lucas9","pedrow"].includes(key(a.nick));
 const publicAccount=a=>({nick:a.display||a.nick,login:a.nick,rename:canRename(a),role:a.role,photo:a.photo,active:a.active,first:!a.password,last:a.last||null,badge:!a.custom&&a.badge!==false,profileTeams:a.profileTeams||[],ownerRole:key(a.nick)==="pedrow"&&a.profileTeams?.length?"CEO":null,special:specialOf(a),supportPlan:activeSupportPlan(a)||undefined});
 module.exports=function install(socket,read,save,members,limited,onIdentity,sandbox=false,pilot=false){
@@ -43,7 +43,7 @@ module.exports=function install(socket,read,save,members,limited,onIdentity,sand
     return {...publicAccount(a),createdAt:a.createdAt,supportStarted:support?.startedAt||receipt?.at,
     planName:plans[support?.plan]?.name,paidOn:support?.paidOn,supportTestEligible:sandbox&&!!a.custom&&!!a.active,
     supportEligible:pilot&&!!a.custom&&!!a.active,supportUntil:support?.until,
-    canGrantPlus:!!a.custom && !!a.active && !activeSupportPlan(a),canEditRole:!!a.custom};
+    canGrantPlus:!!a.custom && !!a.active && !activeSupportPlan(a),canEditRole:!!a.custom,tag:a.tag||"",roleOnly:!!a.roleOnly};
   }
   function registerPlus(a,paidOn){
     if(typeof paidOn!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(paidOn))throw Error();
@@ -115,7 +115,7 @@ module.exports=function install(socket,read,save,members,limited,onIdentity,sand
     all[id]=account;persist(all);
     return {account:adminAccount(account),code,plans:sandbox||pilot?plans:undefined};
   },true);
-  reply("ftAdmin",({nick,action,badge,paidOn,role})=>{
+  reply("ftAdmin",({nick,action,badge,paidOn,role,tag,roleOnly})=>{
     if(typeof nick!=="string")throw Error();
     const all=accounts(),a=all[key(nick)];
     if(!a)throw Error();
@@ -130,6 +130,16 @@ module.exports=function install(socket,read,save,members,limited,onIdentity,sand
       role=role.trim().replace(/\s+/g," ");
       if(!role||[...role].length>32)throw Error();
       a.role=role;
+    }
+    else if(action==="tag"){
+      if(!a.custom||typeof tag!=="string")throw Error();
+      tag=tag.trim();
+      if(!/^[a-z0-9_-]{0,18}$/i.test(tag))throw Error();
+      a.tag=tag;
+    }
+    else if(action==="roleOnly"){
+      if(!a.custom||typeof roleOnly!=="boolean")throw Error();
+      if(roleOnly)a.roleOnly=true;else delete a.roleOnly;
     }
     else if(action==="disable"){a.active=false;delete a.activation;a.sessions={};}
     else if(action==="revoke"){a.sessions={};}
