@@ -1,7 +1,7 @@
 "use strict";
 
 const plans = {
-  supporter: { name: "Apoiador", cents: 1000, monthlyCents: 500 },
+  supporter: { name: "Apoiador", cents: 1500, monthlyCents: 500 },
   plus: { name: "Apoiador Plus", cents: 2500, monthlyCents: 1000 },
   ultra: { name: "Apoiador Ultra", cents: 4000, monthlyCents: 1500 },
   mega: { name: "Apoiador Mega", cents: 5000, monthlyCents: 2000 }

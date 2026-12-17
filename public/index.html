@@ -3359,7 +3359,7 @@ const log=$("#chatLog");for(const m of s.chat||[]){const line=document.createEle
 $("#cp").onclick=async()=>{$("#lk").select();try{if(navigator.clipboard)await navigator.clipboard.writeText($("#lk").value);else if(!document.execCommand("copy"))throw Error();$("#cp").textContent=ui("Link copiado!")}catch{$("#cp").textContent=ui("Selecione e copie o link")}};$("#rd").onclick=()=>socket.emit("ready");if($("#hm"))$("#hm").onchange=e=>socket.emit("hideMoney",e.target.checked);$$("[data-l]").forEach(b=>b.onclick=()=>socket.emit("badge",b.dataset.l));applySelectedBadgeAccent();
 if(s.host){
  const configInputs={th:"theme",lf:"fmt",ldn:"days",lqn:"q",lfin:"fin",lcls:"cls",tt:"total",bidSeconds:"bidSeconds",pickSeconds:"pickSeconds",geraEnabled:"geraEnabled",ho:"hideOver",lbudget:"budget"};
- $("[data-budget]").forEach(b=>b.onclick=()=>socket.emit("cfg",{budget:+b.dataset.budget}));
+ document.querySelectorAll("[data-budget]").forEach(b=>b.onclick=()=>socket.emit("cfg",{budget:+b.dataset.budget}));
  for(const id of ["lmix1","lmix2"]){const input=$("#"+id);if(input)input.onchange=()=>socket.emit("cfg",{mix:[$("#lmix1")?.value,id==="lmix1"?"":$("#lmix2")?.value].filter(Boolean)})}
  for(const [id,key] of Object.entries(configInputs)){
   const input=$("#"+id);if(!input)continue;
@@ -4126,7 +4126,7 @@ socket.on("ftIdentity",account=>{
 });
 const ftCreateForm=$("#ftCreateForm");
 const plusOption=document.createElement("label");
-plusOption.innerHTML='<span>Plano pago (opcional)</span><select name="planKind"><option value="plus-life">Apoiador Plus · vitalício · R$ 25</option><option value="plus-month">Apoiador Plus · mensal · R$ 10</option><option value="supporter-life">Apoiador · vitalício · R$ 10</option><option value="supporter-month">Apoiador · mensal · R$ 5</option><option value="ultra-life">Apoiador Ultra · vitalício · R$ 40</option><option value="ultra-month">Apoiador Ultra · mensal · R$ 15</option><option value="mega-life">Apoiador Mega · vitalício · R$ 50</option><option value="mega-month">Apoiador Mega · mensal · R$ 20</option></select><span>Data do pagamento</span><input type="date" name="paidOn">';
+plusOption.innerHTML='<span>Plano pago (opcional)</span><select name="planKind"><option value="plus-life">Apoiador Plus · vitalício · R$ 25</option><option value="plus-month">Apoiador Plus · mensal · R$ 10</option><option value="supporter-life">Apoiador · vitalício · R$ 15</option><option value="supporter-month">Apoiador · mensal · R$ 5</option><option value="ultra-life">Apoiador Ultra · vitalício · R$ 40</option><option value="ultra-month">Apoiador Ultra · mensal · R$ 15</option><option value="mega-life">Apoiador Mega · vitalício · R$ 50</option><option value="mega-month">Apoiador Mega · mensal · R$ 20</option></select><span>Data do pagamento</span><input type="date" name="paidOn">';
 ftCreateForm.querySelector("button").before(plusOption);
 ftCreateForm.oninput=()=>{
  const nick=ftCreateForm.elements.nick.value.trim(),tag=ftCreateForm.elements.tag.value.trim();
@@ -4277,7 +4277,7 @@ function renderFtAccount(a,type,plans){
         role=input.trim();
       }
       if(action==="registerPaidPlus"){
-        const kinds={"1":["supporter-month","Apoiador mensal (R$ 5)"],"2":["supporter-life","Apoiador vitalício (R$ 10)"],"3":["plus-month","Apoiador Plus mensal (R$ 10)"],"4":["plus-life","Apoiador Plus vitalício (R$ 25)"],"5":["ultra-month","Apoiador Ultra mensal (R$ 15)"],"6":["ultra-life","Apoiador Ultra vitalício (R$ 40)"],"7":["mega-month","Apoiador Mega mensal (R$ 20)"],"8":["mega-life","Apoiador Mega vitalício (R$ 50)"]};
+        const kinds={"1":["supporter-month","Apoiador mensal (R$ 5)"],"2":["supporter-life","Apoiador vitalício (R$ 15)"],"3":["plus-month","Apoiador Plus mensal (R$ 10)"],"4":["plus-life","Apoiador Plus vitalício (R$ 25)"],"5":["ultra-month","Apoiador Ultra mensal (R$ 15)"],"6":["ultra-life","Apoiador Ultra vitalício (R$ 40)"],"7":["mega-month","Apoiador Mega mensal (R$ 20)"],"8":["mega-life","Apoiador Mega vitalício (R$ 50)"]};
         const pick=prompt("Plano pago por "+a.nick+":\n"+Object.entries(kinds).map(([n,[,label]])=>n+" · "+label).join("\n"),"4");
         if(!pick||!kinds[pick.trim()])return;
         planKind=kinds[pick.trim()][0];
