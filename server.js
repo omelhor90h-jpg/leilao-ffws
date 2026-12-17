@@ -494,6 +494,7 @@ function view(r, m) {
   if (r.host === m.sid && memberPlan(m) === "mega") o.megaHost = { budgets: BUDGETS, mixable: Object.keys(THEMES).filter(mixable) };
   { const a = !m.spectator && futuryAuth.identity(site, m.ftToken); if (a?.shields && activeSupportPlan(a) === "mega") o.myShields = a.shields.map((x, slot) => x ? { slot, n: "escudo:" + futuryAuth.shieldId(a, slot), name: x.name || "" } : null).filter(Boolean); }
   o.xteams = shieldTeams(r);
+  for (const x of o.myShields || []) if (!o.xteams.some(t => t.n === x.n)) { const f = shieldById(x.n.slice(7)); if (f) o.xteams.push({ n: x.n, s: tagOf(x.name || m.name), logo: futuryAuth.shieldUrl(f.a, f.slot), name: x.name }); } // meus escudos aparecem na escolha mesmo sem uso
   { const mix = mixable(r.cfg.theme) ? mixOf(r.cfg) : []; if (mix.length) o.xteams.push(...mixData([r.cfg.theme, ...mix]).teams.filter(t => t.from !== r.cfg.theme).map(({ n, s, logo, logoLight }) => ({ n, s, logo, logoLight }))); }
   if (r.st === "champ" && r.ch?.mode === "br" && !m.spectator) {
     const account = futuryAuth.identity(site, m.ftToken), max = REROUTE_USES[activeSupportPlan(account)] || 0;
