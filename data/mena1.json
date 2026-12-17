@@ -148,7 +148,8 @@
       "r": 90,
       "fl": "egypt",
       "role": "SNIPER",
-      "photo": "/img/themes/ewc/portraits/ahl/hawk.webp"
+      "photo": "/img/themes/ewc/portraits/ahl/hawk.webp",
+      "note": "🏆 Campeões do FFWS MENA Spring 2026"
     },
     {
       "n": "SIMOX",
@@ -156,7 +157,8 @@
       "r": 94,
       "fl": "algeria",
       "role": "RUSHER",
-      "photo": "/img/themes/ewc/portraits/ahl/simox.webp"
+      "photo": "/img/themes/ewc/portraits/ahl/simox.webp",
+      "note": "🏆 Campeões do FFWS MENA Spring 2026"
     },
     {
       "n": "SIFOX",
@@ -164,7 +166,8 @@
       "r": 94,
       "fl": "algeria",
       "role": "RUSHER",
-      "photo": "/img/themes/ewc/portraits/ahl/sifoux.webp"
+      "photo": "/img/themes/ewc/portraits/ahl/sifoux.webp",
+      "note": "🏆 Campeões do FFWS MENA Spring 2026"
     },
     {
       "n": "YASSER",
@@ -172,14 +175,16 @@
       "r": 87,
       "fl": "algeria",
       "role": "SUPPORT",
-      "photo": "/img/themes/ewc/portraits/ahl/yasser.webp"
+      "photo": "/img/themes/ewc/portraits/ahl/yasser.webp",
+      "note": "🏆 Campeões do FFWS MENA Spring 2026"
     },
     {
       "n": "KING",
       "team": "Al Ahli Esports",
       "r": 90,
       "fl": "algeria",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "note": "🏆 Campeões do FFWS MENA Spring 2026"
     },
     {
       "n": "REMIND",
@@ -188,7 +193,8 @@
       "fl": "tunisia",
       "role": "BOMBER",
       "igl": true,
-      "photo": "/img/themes/ewc/portraits/ahl/remind.webp"
+      "photo": "/img/themes/ewc/portraits/ahl/remind.webp",
+      "note": "🏆 Campeões do FFWS MENA Spring 2026"
     },
     {
       "n": "SNOPY",

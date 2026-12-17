@@ -725,7 +725,8 @@
       "r": 82,
       "fl": "bangladesh",
       "role": "BOMBER",
-      "photo": "/img/themes/ffmai/portraits/teaminfinity/rusty.webp"
+      "photo": "/img/themes/ffmai/portraits/teaminfinity/rusty.webp",
+      "note": "🏆 Campeões do FFWS Bangladesh Fall 2026"
     },
     {
       "n": "MIKEY",
@@ -733,7 +734,8 @@
       "r": 82,
       "fl": "bangladesh",
       "role": "SNIPER",
-      "photo": "/img/themes/ffmai/portraits/teaminfinity/mikey.webp"
+      "photo": "/img/themes/ffmai/portraits/teaminfinity/mikey.webp",
+      "note": "🏆 Campeões do FFWS Bangladesh Fall 2026"
     },
     {
       "n": "OVI",
@@ -741,7 +743,8 @@
       "r": 80,
       "fl": "bangladesh",
       "role": "RUSHER",
-      "photo": "/photos/globals/jogadores/OVI.png"
+      "photo": "/photos/globals/jogadores/OVI.png",
+      "note": "🏆 Campeões do FFWS Bangladesh Fall 2026"
     },
     {
       "n": "MATRIX",
@@ -749,7 +752,8 @@
       "r": 80,
       "fl": "bangladesh",
       "role": "SUPPORT",
-      "photo": "/photos/globals/jogadores/MATRIX.png"
+      "photo": "/photos/globals/jogadores/MATRIX.png",
+      "note": "🏆 Campeões do FFWS Bangladesh Fall 2026"
     },
     {
       "n": "ROMAN",
@@ -757,7 +761,8 @@
       "r": 82,
       "fl": "bangladesh",
       "role": "RUSHER",
-      "photo": "/photos/globals/jogadores/ROMAN.png"
+      "photo": "/photos/globals/jogadores/ROMAN.png",
+      "note": "🏆 Campeões do FFWS Bangladesh Fall 2026"
     },
     {
       "n": "HRIDOY",

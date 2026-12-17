@@ -243,7 +243,8 @@
       "r": 75,
       "fl": "nepal",
       "role": "BOMBER",
-      "photo": "/photos/globals/jogadores/STOPZ.png"
+      "photo": "/photos/globals/jogadores/STOPZ.png",
+      "note": "🏆 Campeões do FFWS Nepal Fall 2026"
     },
     {
       "n": "BHUDU",
@@ -251,7 +252,8 @@
       "r": 75,
       "fl": "nepal",
       "role": "SNIPER",
-      "photo": "/photos/globals/jogadores/BHUDU.png"
+      "photo": "/photos/globals/jogadores/BHUDU.png",
+      "note": "🏆 Campeões do FFWS Nepal Fall 2026"
     },
     {
       "n": "SPARSY",
@@ -259,7 +261,8 @@
       "r": 75,
       "fl": "nepal",
       "role": "RUSHER",
-      "photo": "/photos/globals/jogadores/SPARSY.png"
+      "photo": "/photos/globals/jogadores/SPARSY.png",
+      "note": "🏆 Campeões do FFWS Nepal Fall 2026"
     },
     {
       "n": "BLUEE",
@@ -268,7 +271,8 @@
       "fl": "nepal",
       "role": "RUSHER",
       "igl": true,
-      "photo": "/photos/globals/jogadores/BLUEE.png"
+      "photo": "/photos/globals/jogadores/BLUEE.png",
+      "note": "🏆 Campeões do FFWS Nepal Fall 2026"
     },
     {
       "n": "SAVAGE",
@@ -276,7 +280,8 @@
       "r": 79,
       "fl": "nepal",
       "role": "RUSHER",
-      "photo": "/photos/globals/jogadores/SAVAGE.png"
+      "photo": "/photos/globals/jogadores/SAVAGE.png",
+      "note": "🏆 Campeões do FFWS Nepal Fall 2026"
     },
     {
       "n": "MEGHIGH",
@@ -962,7 +967,8 @@
       "n": "RENICE",
       "team": "Horaa Esports",
       "r": 76,
-      "fl": "nepal"
+      "fl": "nepal",
+      "note": "🏆 Campeões do FFWS Nepal Fall 2026"
     },
     {
       "n": "XTYLO",

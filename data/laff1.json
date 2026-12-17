@@ -244,21 +244,24 @@
       "r": 84,
       "fl": "brazil",
       "role": "RUSHER",
-      "igl": true
+      "igl": true,
+      "note": "🏆 Campeões do LAFF Split 1"
     },
     {
       "n": "BAD9",
       "team": "CPT VOX",
       "r": 84,
       "fl": "brazil",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "note": "🏆 Campeões do LAFF Split 1"
     },
     {
       "n": "ÂNGELO7",
       "team": "CPT VOX",
       "r": 77,
       "fl": "brazil",
-      "role": "BOMBER"
+      "role": "BOMBER",
+      "note": "🏆 Campeões do LAFF Split 1"
     },
     {
       "n": "GBTREM22",
@@ -266,14 +269,16 @@
       "r": 77,
       "fl": "brazil",
       "role": "SNIPER",
-      "igl": true
+      "igl": true,
+      "note": "🏆 Campeões do LAFF Split 1"
     },
     {
       "n": "SEVEN7ZK",
       "team": "CPT VOX",
       "r": 90,
       "fl": "brazil",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "note": "🏆 Campeões do LAFF Split 1"
     },
     {
       "n": "MGX88",

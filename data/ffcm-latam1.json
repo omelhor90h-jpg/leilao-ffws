@@ -406,35 +406,40 @@
       "r": 81,
       "fl": "brazil",
       "role": "BOMBER",
-      "igl": true
+      "igl": true,
+      "note": "🏆 Campeões do FFCM LATAM Split 1"
     },
     {
       "n": "POVEDA",
       "team": "Infinity",
       "r": 92,
       "fl": "colombia",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "note": "🏆 Campeões do FFCM LATAM Split 1"
     },
     {
       "n": "JOSTIN",
       "team": "Infinity",
       "r": 90,
       "fl": "ecuador",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "note": "🏆 Campeões do FFCM LATAM Split 1"
     },
     {
       "n": "DAVID9",
       "team": "Infinity",
       "r": 94,
       "fl": "colombia",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "note": "🏆 Campeões do FFCM LATAM Split 1"
     },
     {
       "n": "PABLOO98",
       "team": "Infinity",
       "r": 92,
       "fl": "mexico",
-      "role": "SUPPORT"
+      "role": "SUPPORT",
+      "note": "🏆 Campeões do FFCM LATAM Split 1"
     },
     {
       "n": "CHIX",

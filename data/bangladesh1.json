@@ -403,7 +403,8 @@
       "r": 67,
       "fl": "bangladesh",
       "role": "RIFLER",
-      "photo": "/img/themes/ewc/portraits/sh/nill.webp"
+      "photo": "/img/themes/ewc/portraits/sh/nill.webp",
+      "note": "🏆 Campeões do FFWS Bangladesh Spring 2026"
     },
     {
       "n": "PLABON",
@@ -411,7 +412,8 @@
       "r": 80,
       "fl": "bangladesh",
       "role": "BOMBER",
-      "photo": "/img/themes/ewc/portraits/sh/plabon.webp"
+      "photo": "/img/themes/ewc/portraits/sh/plabon.webp",
+      "note": "🏆 Campeões do FFWS Bangladesh Spring 2026"
     },
     {
       "n": "SHOCKED",
@@ -419,7 +421,8 @@
       "r": 74,
       "fl": "bangladesh",
       "role": "RUSHER",
-      "photo": "/img/themes/ewc/portraits/sh/shocked.webp"
+      "photo": "/img/themes/ewc/portraits/sh/shocked.webp",
+      "note": "🏆 Campeões do FFWS Bangladesh Spring 2026"
     },
     {
       "n": "WHOO",
@@ -428,7 +431,8 @@
       "fl": "bangladesh",
       "role": "SUPPORT",
       "igl": true,
-      "photo": "/img/themes/ewc/portraits/sh/whoo.webp"
+      "photo": "/img/themes/ewc/portraits/sh/whoo.webp",
+      "note": "🏆 Campeões do FFWS Bangladesh Spring 2026"
     },
     {
       "n": "XTROV",
@@ -436,7 +440,8 @@
       "r": 67,
       "fl": "bangladesh",
       "role": "SNIPER",
-      "photo": "/img/themes/ewc/portraits/sh/xtrov.webp"
+      "photo": "/img/themes/ewc/portraits/sh/xtrov.webp",
+      "note": "🏆 Campeões do FFWS Bangladesh Spring 2026"
     },
     {
       "n": "AIZENX",
@@ -1472,7 +1477,8 @@
       "n": "HRIDU",
       "team": "Straw Hats Esports",
       "r": 90,
-      "fl": "bangladesh"
+      "fl": "bangladesh",
+      "note": "🏆 Campeões do FFWS Bangladesh Spring 2026"
     },
     {
       "n": "SELZER",

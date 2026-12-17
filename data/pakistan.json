@@ -321,7 +321,8 @@
       "fl": "pakistan",
       "role": "SNIPER",
       "igl": true,
-      "photo": "/photos/globals/jogadores/AFLATOON.png"
+      "photo": "/photos/globals/jogadores/AFLATOON.png",
+      "note": "🏆 Campeões do FFWS Pakistan Fall 2026"
     },
     {
       "n": "PRINCE",
@@ -329,7 +330,8 @@
       "r": 76,
       "fl": "pakistan",
       "role": "RUSHER",
-      "photo": "/photos/globals/jogadores/PRINCE.png"
+      "photo": "/photos/globals/jogadores/PRINCE.png",
+      "note": "🏆 Campeões do FFWS Pakistan Fall 2026"
     },
     {
       "n": "HUNTER",
@@ -337,7 +339,8 @@
       "r": 73,
       "fl": "pakistan",
       "role": "BOMBER",
-      "photo": "/photos/globals/jogadores/HUNTER.png"
+      "photo": "/photos/globals/jogadores/HUNTER.png",
+      "note": "🏆 Campeões do FFWS Pakistan Fall 2026"
     },
     {
       "n": "SAMI",
@@ -345,7 +348,8 @@
       "r": 76,
       "fl": "pakistan",
       "role": "RUSHER",
-      "photo": "/photos/globals/jogadores/SAMI.png"
+      "photo": "/photos/globals/jogadores/SAMI.png",
+      "note": "🏆 Campeões do FFWS Pakistan Fall 2026"
     },
     {
       "n": "MOMIN",
@@ -353,7 +357,8 @@
       "r": 73,
       "fl": "pakistan",
       "role": "SUPPORT",
-      "photo": "/photos/globals/jogadores/MOMIN.png"
+      "photo": "/photos/globals/jogadores/MOMIN.png",
+      "note": "🏆 Campeões do FFWS Pakistan Fall 2026"
     },
     {
       "n": "LEO",

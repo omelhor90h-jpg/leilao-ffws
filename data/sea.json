@@ -191,7 +191,7 @@
       "role": "BOMBER",
       "igl": true,
       "photo": "/photos/globals/jogadores/KOJAA.png",
-      "note": "🏅 MVP da Final"
+      "note": "🏆 Campeões do FFWS SEA Fall 2026 · 🏅 MVP da Final"
     },
     {
       "n": "KYONGG",
@@ -199,7 +199,8 @@
       "r": 84,
       "fl": "indonesia",
       "role": "RUSHER",
-      "photo": "/photos/globals/jogadores/KYONGG.png"
+      "photo": "/photos/globals/jogadores/KYONGG.png",
+      "note": "🏆 Campeões do FFWS SEA Fall 2026"
     },
     {
       "n": "C1B3NK",
@@ -207,7 +208,8 @@
       "r": 85,
       "fl": "indonesia",
       "role": "SNIPER",
-      "photo": "/photos/globals/jogadores/C1B3NK.png"
+      "photo": "/photos/globals/jogadores/C1B3NK.png",
+      "note": "🏆 Campeões do FFWS SEA Fall 2026"
     },
     {
       "n": "TIUSZZ",
@@ -215,7 +217,8 @@
       "r": 85,
       "fl": "indonesia",
       "role": "RUSHER",
-      "photo": "/photos/globals/jogadores/TIUSZZ.png"
+      "photo": "/photos/globals/jogadores/TIUSZZ.png",
+      "note": "🏆 Campeões do FFWS SEA Fall 2026"
     },
     {
       "n": "FELLOW",
@@ -223,7 +226,8 @@
       "r": 85,
       "fl": "indonesia",
       "role": "RUSHER",
-      "photo": "/photos/globals/jogadores/FELLOW.png"
+      "photo": "/photos/globals/jogadores/FELLOW.png",
+      "note": "🏆 Campeões do FFWS SEA Fall 2026"
     },
     {
       "n": "POOM",
@@ -855,7 +859,8 @@
       "team": "Bigetron by Vitality",
       "r": 90,
       "fl": "indonesia",
-      "photo": "/globals/coaches/CHRISJO.webp"
+      "photo": "/globals/coaches/CHRISJO.webp",
+      "note": "🏆 Campeões do FFWS SEA Fall 2026"
     },
     {
       "n": "AFM",

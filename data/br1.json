@@ -257,7 +257,8 @@
       "r": 90,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/img/themes/br1/portraits/loudsnickers/drive-hak.webp"
+      "photo": "/img/themes/br1/portraits/loudsnickers/drive-hak.webp",
+      "note": "🏆 Campeões do FFWS-BR 26.1"
     },
     {
       "n": "NICKZ7",
@@ -265,7 +266,8 @@
       "r": 96,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/img/themes/br1/portraits/loudsnickers/drive-nickz.webp"
+      "photo": "/img/themes/br1/portraits/loudsnickers/drive-nickz.webp",
+      "note": "🏆 Campeões do FFWS-BR 26.1"
     },
     {
       "n": "TRAP",
@@ -274,7 +276,8 @@
       "fl": "brazil",
       "role": "BOMBER",
       "igl": true,
-      "photo": "/img/themes/br1/portraits/loudsnickers/drive-trap.webp"
+      "photo": "/img/themes/br1/portraits/loudsnickers/drive-trap.webp",
+      "note": "🏆 Campeões do FFWS-BR 26.1"
     },
     {
       "n": "GUAXA7",
@@ -282,7 +285,8 @@
       "r": 95,
       "fl": "brazil",
       "role": "SNIPER",
-      "photo": "/img/themes/br1/portraits/loudsnickers/drive-guaxa.webp"
+      "photo": "/img/themes/br1/portraits/loudsnickers/drive-guaxa.webp",
+      "note": "🏆 Campeões do FFWS-BR 26.1"
     },
     {
       "n": "BZP10",
@@ -290,7 +294,8 @@
       "r": 96,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/img/themes/br1/portraits/loudsnickers/drive-bzp.webp"
+      "photo": "/img/themes/br1/portraits/loudsnickers/drive-bzp.webp",
+      "note": "🏆 Campeões do FFWS-BR 26.1"
     },
     {
       "n": "SAM7",
@@ -814,7 +819,8 @@
       "team": "LOUD SNICKERS",
       "r": 95,
       "fl": "brazil",
-      "photo": "/img/themes/br1/portraits/loudsnickers/drive-joker.webp"
+      "photo": "/img/themes/br1/portraits/loudsnickers/drive-joker.webp",
+      "note": "🏆 Campeões do FFWS-BR 26.1"
     },
     {
       "n": "QUEIROZ",
@@ -917,7 +923,8 @@
       "team": "LOUD SNICKERS",
       "r": 95,
       "fl": "brazil",
-      "photo": "/img/themes/br1/portraits/loudsnickers/drive-viana.webp"
+      "photo": "/img/themes/br1/portraits/loudsnickers/drive-viana.webp",
+      "note": "🏆 Campeões do FFWS-BR 26.1"
     },
     {
       "n": "FRANK",

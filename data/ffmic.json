@@ -147,7 +147,7 @@
       "role": "SNIPER",
       "igl": true,
       "photo": "/img/themes/ewc/portraits/tag/kd.webp",
-      "note": "🏅 MVP da Final"
+      "note": "🏆 Campeões do FFMIC Fall 2026 · 🏅 MVP da Final"
     },
     {
       "n": "SAHIL",
@@ -155,7 +155,8 @@
       "r": 93,
       "fl": "india",
       "role": "BOMBER",
-      "photo": "/img/themes/ewc/portraits/tag/sahil.webp"
+      "photo": "/img/themes/ewc/portraits/tag/sahil.webp",
+      "note": "🏆 Campeões do FFMIC Fall 2026"
     },
     {
       "n": "SHOTO",
@@ -163,7 +164,8 @@
       "r": 95,
       "fl": "india",
       "role": "RUSHER",
-      "photo": "/img/themes/ewc/portraits/tag/shoto.webp"
+      "photo": "/img/themes/ewc/portraits/tag/shoto.webp",
+      "note": "🏆 Campeões do FFMIC Fall 2026"
     },
     {
       "n": "WOLVIN",
@@ -171,7 +173,8 @@
       "r": 96,
       "fl": "india",
       "role": "RUSHER",
-      "photo": "/img/themes/ewc/portraits/tag/wolvin.webp"
+      "photo": "/img/themes/ewc/portraits/tag/wolvin.webp",
+      "note": "🏆 Campeões do FFMIC Fall 2026"
     },
     {
       "n": "LOUIS",
@@ -179,7 +182,8 @@
       "r": 85,
       "fl": "india",
       "role": "RUSHER",
-      "photo": "/img/themes/ewc/portraits/tag/louis.webp"
+      "photo": "/img/themes/ewc/portraits/tag/louis.webp",
+      "note": "🏆 Campeões do FFMIC Fall 2026"
     },
     {
       "n": "KOUSHIK",
@@ -771,7 +775,8 @@
       "team": "Team Apex Gaming",
       "r": 94,
       "fl": "brazil",
-      "photo": "/globals/coaches/FROIS.webp"
+      "photo": "/globals/coaches/FROIS.webp",
+      "note": "🏆 Campeões do FFMIC Fall 2026"
     },
     {
       "n": "MARTIAN",

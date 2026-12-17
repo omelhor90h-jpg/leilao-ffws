@@ -325,7 +325,8 @@
       "r": 89,
       "fl": "indonesia",
       "role": "RUSHER",
-      "photo": "/img/themes/ewc/portraits/vit/dhikz.webp"
+      "photo": "/img/themes/ewc/portraits/vit/dhikz.webp",
+      "note": "🏆 Campeões do FFMAI Summer 2026"
     },
     {
       "n": "KYONGG",
@@ -333,7 +334,8 @@
       "r": 84,
       "fl": "indonesia",
       "role": "RUSHER",
-      "photo": "/photos/globals/jogadores/KYONGG.png"
+      "photo": "/photos/globals/jogadores/KYONGG.png",
+      "note": "🏆 Campeões do FFMAI Summer 2026"
     },
     {
       "n": "JOOEEEL",
@@ -341,7 +343,8 @@
       "r": 82,
       "fl": "indonesia",
       "role": "RUSHER",
-      "photo": "/img/themes/ewc/portraits/vit/jooeel.webp"
+      "photo": "/img/themes/ewc/portraits/vit/jooeel.webp",
+      "note": "🏆 Campeões do FFMAI Summer 2026"
     },
     {
       "n": "KOJAA",
@@ -350,7 +353,8 @@
       "fl": "indonesia",
       "role": "BOMBER",
       "igl": true,
-      "photo": "/photos/globals/jogadores/KOJAA.png"
+      "photo": "/photos/globals/jogadores/KOJAA.png",
+      "note": "🏆 Campeões do FFMAI Summer 2026"
     },
     {
       "n": "C1B3NK",
@@ -358,7 +362,8 @@
       "r": 85,
       "fl": "indonesia",
       "role": "SNIPER",
-      "photo": "/photos/globals/jogadores/C1B3NK.png"
+      "photo": "/photos/globals/jogadores/C1B3NK.png",
+      "note": "🏆 Campeões do FFMAI Summer 2026"
     },
     {
       "n": "ABAY",
@@ -807,7 +812,8 @@
       "team": "Bigetron by Vitality",
       "r": 90,
       "fl": "indonesia",
-      "photo": "/globals/coaches/CHRISJO.webp"
+      "photo": "/globals/coaches/CHRISJO.webp",
+      "note": "🏆 Campeões do FFMAI Summer 2026"
     },
     {
       "n": "ADYY",

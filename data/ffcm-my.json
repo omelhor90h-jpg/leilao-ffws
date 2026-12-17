@@ -134,34 +134,39 @@
       "fl": "malaysia",
       "role": "BOMBER",
       "igl": true,
-      "photo": "/img/themes/sea/portraits/esportsputrajaya/mik4ca.webp"
+      "photo": "/img/themes/sea/portraits/esportsputrajaya/mik4ca.webp",
+      "note": "🏆 Campeões do FFCM Malásia Fall 2026"
     },
     {
       "n": "NOKII",
       "team": "Esports Putrajaya",
       "r": 79,
       "fl": "malaysia",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "note": "🏆 Campeões do FFCM Malásia Fall 2026"
     },
     {
       "n": "FAIZ",
       "team": "Esports Putrajaya",
       "r": 90,
       "fl": "malaysia",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "note": "🏆 Campeões do FFCM Malásia Fall 2026"
     },
     {
       "n": "JUNEL",
       "team": "Esports Putrajaya",
       "r": 79,
       "fl": "indonesia",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "note": "🏆 Campeões do FFCM Malásia Fall 2026"
     },
     {
       "n": "KENSHIN",
       "team": "Esports Putrajaya",
       "r": 90,
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "note": "🏆 Campeões do FFCM Malásia Fall 2026"
     }
   ],
   "coaches": [
@@ -169,7 +174,8 @@
       "n": "DARKOL",
       "team": "Esports Putrajaya",
       "r": 75,
-      "fl": "indonesia"
+      "fl": "indonesia",
+      "note": "🏆 Campeões do FFCM Malásia Fall 2026"
     }
   ],
   "analysts": []

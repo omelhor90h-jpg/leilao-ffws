@@ -128,7 +128,8 @@
       "r": 89,
       "fl": "thailand",
       "role": "BOMBER",
-      "photo": "/img/themes/ewc/portraits/agal/baros.webp"
+      "photo": "/img/themes/ewc/portraits/agal/baros.webp",
+      "note": "🏆 Campeões do FFCM SEA Summer 2026"
     },
     {
       "n": "DEW",
@@ -137,7 +138,8 @@
       "fl": "thailand",
       "role": "SNIPER",
       "igl": true,
-      "photo": "/img/themes/ewc/portraits/agal/dew.webp"
+      "photo": "/img/themes/ewc/portraits/agal/dew.webp",
+      "note": "🏆 Campeões do FFCM SEA Summer 2026"
     },
     {
       "n": "NAMELESS",
@@ -145,7 +147,8 @@
       "r": 91,
       "fl": "thailand",
       "role": "SUPPORT",
-      "photo": "/img/themes/ewc/portraits/agal/nameless.webp"
+      "photo": "/img/themes/ewc/portraits/agal/nameless.webp",
+      "note": "🏆 Campeões do FFCM SEA Summer 2026"
     },
     {
       "n": "SAIFA",
@@ -153,7 +156,8 @@
       "r": 96,
       "fl": "thailand",
       "role": "RUSHER",
-      "photo": "/img/themes/ewc/portraits/agal/saifa.webp"
+      "photo": "/img/themes/ewc/portraits/agal/saifa.webp",
+      "note": "🏆 Campeões do FFCM SEA Summer 2026"
     },
     {
       "n": "TEAMSR",
@@ -161,7 +165,8 @@
       "r": 84,
       "fl": "thailand",
       "role": "RUSHER",
-      "photo": "/img/themes/ewc/portraits/agal/teamsr.webp"
+      "photo": "/img/themes/ewc/portraits/agal/teamsr.webp",
+      "note": "🏆 Campeões do FFCM SEA Summer 2026"
     },
     {
       "n": "DUTZZ",
@@ -385,7 +390,8 @@
       "team": "AG.AL",
       "r": 91,
       "fl": "thailand",
-      "photo": "/globals/coaches/PEPONLY.webp"
+      "photo": "/globals/coaches/PEPONLY.webp",
+      "note": "🏆 Campeões do FFCM SEA Summer 2026"
     },
     {
       "n": "ADYY",

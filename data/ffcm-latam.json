@@ -93,7 +93,8 @@
       "fl": "brazil",
       "role": "BOMBER",
       "igl": true,
-      "photo": "/img/themes/ewc/portraits/lyon/haax.webp"
+      "photo": "/img/themes/ewc/portraits/lyon/haax.webp",
+      "note": "🏆 Campeões do FFCM LATAM Split 2"
     },
     {
       "n": "GAMEZKING",
@@ -102,14 +103,16 @@
       "fl": "chile",
       "role": "RUSHER",
       "igl": true,
-      "photo": "/img/themes/ewc/portraits/lyon/gamezking.webp"
+      "photo": "/img/themes/ewc/portraits/lyon/gamezking.webp",
+      "note": "🏆 Campeões do FFCM LATAM Split 2"
     },
     {
       "n": "SOYDELLA",
       "team": "LYON",
       "r": 90,
       "fl": "argentina",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "note": "🏆 Campeões do FFCM LATAM Split 2"
     },
     {
       "n": "JOKER",
@@ -117,7 +120,8 @@
       "r": 93,
       "fl": "chile",
       "role": "SUPPORT",
-      "photo": "/img/themes/ewc/portraits/lyon/joker.webp"
+      "photo": "/img/themes/ewc/portraits/lyon/joker.webp",
+      "note": "🏆 Campeões do FFCM LATAM Split 2"
     },
     {
       "n": "JOACOZD",
@@ -125,7 +129,8 @@
       "r": 95,
       "fl": "chile",
       "role": "SUPPORT",
-      "photo": "/img/themes/ewc/portraits/lyon/joacozd.webp"
+      "photo": "/img/themes/ewc/portraits/lyon/joacozd.webp",
+      "note": "🏆 Campeões do FFCM LATAM Split 2"
     },
     {
       "n": "TURBO",
@@ -133,7 +138,8 @@
       "r": 87,
       "fl": "chile",
       "role": "RUSHER",
-      "photo": "/photos/latam/jogadores/TURBO.webp"
+      "photo": "/photos/latam/jogadores/TURBO.webp",
+      "note": "🏆 Campeões do FFCM LATAM Split 2"
     },
     {
       "n": "BNL",

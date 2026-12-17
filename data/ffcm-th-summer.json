@@ -182,7 +182,8 @@
       "r": 86,
       "fl": "thailand",
       "role": "RUSHER",
-      "photo": "/img/themes/ewc/portraits/bru/gethigh.webp"
+      "photo": "/img/themes/ewc/portraits/bru/gethigh.webp",
+      "note": "🏆 Campeões do FFCM Tailândia Summer 2026"
     },
     {
       "n": "JOENA",
@@ -191,7 +192,8 @@
       "fl": "thailand",
       "role": "BOMBER",
       "igl": true,
-      "photo": "/img/themes/ewc/portraits/bru/joena.webp"
+      "photo": "/img/themes/ewc/portraits/bru/joena.webp",
+      "note": "🏆 Campeões do FFCM Tailândia Summer 2026"
     },
     {
       "n": "MOSHI",
@@ -199,7 +201,8 @@
       "r": 94,
       "fl": "thailand",
       "role": "SNIPER",
-      "photo": "/img/themes/ewc/portraits/bru/moshi.webp"
+      "photo": "/img/themes/ewc/portraits/bru/moshi.webp",
+      "note": "🏆 Campeões do FFCM Tailândia Summer 2026"
     },
     {
       "n": "WASSANA",
@@ -207,14 +210,16 @@
       "r": 90,
       "fl": "thailand",
       "role": "RUSHER",
-      "photo": "/img/themes/ewc/portraits/bru/wassana.webp"
+      "photo": "/img/themes/ewc/portraits/bru/wassana.webp",
+      "note": "🏆 Campeões do FFCM Tailândia Summer 2026"
     },
     {
       "n": "ZEENON",
       "team": "Buriram United Esports",
       "r": 90,
       "fl": "thailand",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "note": "🏆 Campeões do FFCM Tailândia Summer 2026"
     },
     {
       "n": "COUGAR",

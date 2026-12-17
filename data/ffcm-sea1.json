@@ -47,7 +47,8 @@
       "team": "P Esports",
       "r": 80,
       "fl": "vietnam",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "note": "🏆 Campeões do FFCM SEA Spring 2026"
     },
     {
       "n": "CTUAN",
@@ -55,21 +56,24 @@
       "r": 95,
       "fl": "vietnam",
       "role": "SNIPER",
-      "photo": "/globals/players/CTUAN.webp"
+      "photo": "/globals/players/CTUAN.webp",
+      "note": "🏆 Campeões do FFCM SEA Spring 2026"
     },
     {
       "n": "HOANGSHI",
       "team": "P Esports",
       "r": 90,
       "fl": "vietnam",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "note": "🏆 Campeões do FFCM SEA Spring 2026"
     },
     {
       "n": "ZEREF",
       "team": "P Esports",
       "r": 90,
       "fl": "vietnam",
-      "role": "RUSHER"
+      "role": "RUSHER",
+      "note": "🏆 Campeões do FFCM SEA Spring 2026"
     },
     {
       "n": "LBT",
@@ -77,7 +81,8 @@
       "r": 97,
       "fl": "vietnam",
       "role": "RUSHER",
-      "photo": "/globals/players/LBT.webp"
+      "photo": "/globals/players/LBT.webp",
+      "note": "🏆 Campeões do FFCM SEA Spring 2026"
     },
     {
       "n": "MUFASA",

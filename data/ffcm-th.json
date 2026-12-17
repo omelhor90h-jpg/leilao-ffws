@@ -132,7 +132,8 @@
       "r": 88,
       "fl": "thailand",
       "role": "SNIPER",
-      "photo": "/img/themes/ewc/portraits/twis/xpozy.webp"
+      "photo": "/img/themes/ewc/portraits/twis/xpozy.webp",
+      "note": "🏆 Campeões do FFCM Tailândia Fall 2026"
     },
     {
       "n": "THEBAS",
@@ -140,7 +141,8 @@
       "r": 89,
       "fl": "thailand",
       "role": "RUSHER",
-      "photo": "/img/themes/ewc/portraits/twis/thebas.webp"
+      "photo": "/img/themes/ewc/portraits/twis/thebas.webp",
+      "note": "🏆 Campeões do FFCM Tailândia Fall 2026"
     },
     {
       "n": "DIAMOND",
@@ -149,7 +151,8 @@
       "fl": "thailand",
       "role": "BOMBER",
       "igl": true,
-      "photo": "/img/themes/ewc/portraits/twis/diamond.webp"
+      "photo": "/img/themes/ewc/portraits/twis/diamond.webp",
+      "note": "🏆 Campeões do FFCM Tailândia Fall 2026"
     },
     {
       "n": "JUMP",
@@ -157,7 +160,8 @@
       "r": 84,
       "fl": "thailand",
       "role": "RUSHER",
-      "photo": "/img/themes/ewc/portraits/twis/jump.webp"
+      "photo": "/img/themes/ewc/portraits/twis/jump.webp",
+      "note": "🏆 Campeões do FFCM Tailândia Fall 2026"
     },
     {
       "n": "COUGAR",
@@ -165,7 +169,8 @@
       "r": 81,
       "fl": "thailand",
       "role": "RUSHER",
-      "photo": "/img/themes/ewc/portraits/twis/cougar.webp"
+      "photo": "/img/themes/ewc/portraits/twis/cougar.webp",
+      "note": "🏆 Campeões do FFCM Tailândia Fall 2026"
     },
     {
       "n": "RESET",

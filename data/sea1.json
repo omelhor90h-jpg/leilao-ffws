@@ -229,7 +229,8 @@
       "fl": "vietnam",
       "role": "BOMBER",
       "photo": "/img/themes/ewc/portraits/ts/hoangm.webp",
-      "igl": true
+      "igl": true,
+      "note": "🏆 Campeões do FFWS SEA Spring 2026"
     },
     {
       "n": "SHIRYU",
@@ -237,7 +238,8 @@
       "r": 82,
       "fl": "vietnam",
       "role": "RUSHER",
-      "photo": "/img/themes/ewc/portraits/ts/shiryu.webp"
+      "photo": "/img/themes/ewc/portraits/ts/shiryu.webp",
+      "note": "🏆 Campeões do FFWS SEA Spring 2026"
     },
     {
       "n": "PLS1",
@@ -245,7 +247,8 @@
       "r": 94,
       "fl": "vietnam",
       "role": "SNIPER",
-      "photo": "/img/themes/ewc/portraits/ts/pls1.webp"
+      "photo": "/img/themes/ewc/portraits/ts/pls1.webp",
+      "note": "🏆 Campeões do FFWS SEA Spring 2026"
     },
     {
       "n": "TQUY",
@@ -253,7 +256,8 @@
       "r": 91,
       "fl": "vietnam",
       "role": "RUSHER",
-      "photo": "/img/themes/ewc/portraits/ts/tquy.webp"
+      "photo": "/img/themes/ewc/portraits/ts/tquy.webp",
+      "note": "🏆 Campeões do FFWS SEA Spring 2026"
     },
     {
       "n": "NHAN7",
@@ -262,7 +266,8 @@
       "fl": "vietnam",
       "role": "RUSHER",
       "photo": "/img/themes/ewc/portraits/ts/nhan7.webp",
-      "igl": true
+      "igl": true,
+      "note": "🏆 Campeões do FFWS SEA Spring 2026"
     },
     {
       "n": "ABCD",
@@ -847,7 +852,8 @@
       "n": "THEGHOST",
       "team": "Secret WAG",
       "r": 84,
-      "fl": "vietnam"
+      "fl": "vietnam",
+      "note": "🏆 Campeões do FFWS SEA Spring 2026"
     },
     {
       "n": "SHIN",

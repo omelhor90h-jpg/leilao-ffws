@@ -275,7 +275,8 @@
       "fl": "vietnam",
       "role": "BOMBER",
       "igl": true,
-      "photo": "/photos/globals/jogadores/DEMON.png"
+      "photo": "/photos/globals/jogadores/DEMON.png",
+      "note": "🏆 Campeões do FFMAI Fall 2026"
     },
     {
       "n": "GOCU",
@@ -283,7 +284,8 @@
       "r": 90,
       "fl": "vietnam",
       "role": "RUSHER",
-      "photo": "/photos/globals/jogadores/GOCU.png"
+      "photo": "/photos/globals/jogadores/GOCU.png",
+      "note": "🏆 Campeões do FFMAI Fall 2026"
     },
     {
       "n": "PICIU",
@@ -291,7 +293,8 @@
       "r": 89,
       "fl": "vietnam",
       "role": "SNIPER",
-      "photo": "/photos/globals/jogadores/PICIUU.png"
+      "photo": "/photos/globals/jogadores/PICIUU.png",
+      "note": "🏆 Campeões do FFMAI Fall 2026"
     },
     {
       "n": "DYAN",
@@ -300,7 +303,8 @@
       "fl": "vietnam",
       "role": "BOMBER",
       "igl": true,
-      "photo": "/photos/globals/jogadores/DYAN.png"
+      "photo": "/photos/globals/jogadores/DYAN.png",
+      "note": "🏆 Campeões do FFMAI Fall 2026"
     },
     {
       "n": "MTAI",
@@ -308,7 +312,8 @@
       "r": 89,
       "fl": "vietnam",
       "role": "RUSHER",
-      "photo": "/photos/globals/jogadores/MTAI.png"
+      "photo": "/photos/globals/jogadores/MTAI.png",
+      "note": "🏆 Campeões do FFMAI Fall 2026"
     },
     {
       "n": "LBT",
@@ -853,7 +858,8 @@
       "team": "GOW",
       "r": 91,
       "fl": "vietnam",
-      "photo": "/globals/coaches/4SURE.webp"
+      "photo": "/globals/coaches/4SURE.webp",
+      "note": "🏆 Campeões do FFMAI Fall 2026"
     },
     {
       "n": "HOANGANH",
@@ -899,7 +905,8 @@
       "n": "DONTCRY",
       "team": "GOW",
       "r": 91,
-      "fl": "vietnam"
+      "fl": "vietnam",
+      "note": "🏆 Campeões do FFMAI Fall 2026"
     },
     {
       "n": "WARRIOR",
