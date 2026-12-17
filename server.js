@@ -506,7 +506,7 @@ function view(r, m) {
   if (r.st == "lobby") { o.chat = r.chat || []; return o; }
   o.chat = (r.chat || []).slice(-40);
   const coachesByTeam = new Map(r.members.filter(member => !member.spectator && member.tid != null).map(member => [member.tid, member]));
-  o.teams = r.teams.map(t => ({ id: t.id, name: t.name, color: shieldColor(t.logo), out: t.out ?? null, futury: memberBadge(coachesByTeam.get(t.id)), badges: roomBadges(coachesByTeam.get(t.id)), logo: t.logo, budget: hid(t) ? null : t.budget, n: filled(t), bot: !t.sid, mb: hid(t) ? null : maxBid(t), f: t.f || null, sty: styleOf(t, r.cfg.theme), styPick: t.sty || null, cp: t.cp || null, ig: t.iglReq ? 1 : 0, form: FORMS_ON && !t.noFormation ? (({ f, fit, off, alt, noIgl }) => ({ f, fit, off, alt, noIgl }))(teamForm(t)) : null, p: t.p.map(p => pd(t, hp(t, p))), c: pd(t, hs(t, t.c)), a: pd(t, hs(t, t.a)), s: r.st == "auction" || hide(t) ? null : +str(t).toFixed(1) }));
+  o.teams = r.teams.map(t => ({ id: t.id, name: t.name, afk: !!t.afk, color: shieldColor(t.logo), out: t.out ?? null, futury: memberBadge(coachesByTeam.get(t.id)), badges: roomBadges(coachesByTeam.get(t.id)), logo: t.logo, budget: hid(t) ? null : t.budget, n: filled(t), bot: !t.sid, mb: hid(t) ? null : maxBid(t), f: t.f || null, sty: styleOf(t, r.cfg.theme), styPick: t.sty || null, cp: t.cp || null, ig: t.iglReq ? 1 : 0, form: FORMS_ON && !t.noFormation ? (({ f, fit, off, alt, noIgl }) => ({ f, fit, off, alt, noIgl }))(teamForm(t)) : null, p: t.p.map(p => pd(t, hp(t, p))), c: pd(t, hs(t, t.c)), a: pd(t, hs(t, t.a)), s: r.st == "auction" || hide(t) ? null : +str(t).toFixed(1) }));
   if (r.st == "auction") {
     const c = r.cur;
     o.cur = c && { it: blind(c.it), bids:r.bidFeed, bid: c.bid, by: c.by ? c.by.id : null, left: Math.max(0, c.end - Date.now()), pass: [...c.pass] };
@@ -777,7 +777,7 @@ function next(r) {
   if (r.sob) return nextLots(r);
   while (r.idx < r.queue.length) {
     const it = r.queue[r.idx++];
-    if (r.teams.some(t => mayBid(r, t, it) && maxBid(t) >= 1)) { (r.offeredCards ||= []).push(it.id); r.cur = { it, bid: 0, by: null, pass: new Set(), end: Date.now() + (r.cfg.bidSeconds ?? 10) * 1000 }; r.bidFeed = []; return push(r); }
+    if (r.teams.some(t => mayBid(r, t, it) && maxBid(t) >= 1)) { checkAuctionAfk(r); (r.offeredCards ||= []).push(it.id); r.cur = { it, bid: 0, by: null, pass: new Set(), end: Date.now() + (r.cfg.bidSeconds ?? 10) * 1000 }; r.bidFeed = []; return push(r); }
     r.left.push(it);
   }
   clearInterval(r.iv);
@@ -873,12 +873,28 @@ function bid(r, t, a) { const c = r.cur; c.bid = a; c.by = t; c.end = Math.max(c
   (r.bidFeed ||= []).push(entry);
   if(r.bidFeed.length>50)r.bidFeed.shift();
   pushBid(r,entry); }
+const AUCTION_AFK_MS = Number(process.env.FFWS_AUCTION_AFK_MS) || 90_000;
+const autoTeam = t => !t.sid || !!t.afk; // time sem técnico, ou com técnico parado: o bot dá os lances
+function markAuctionActive(r, t) {
+  if (!t) return;
+  t.lastAct = Date.now();
+  if (t.afk) { t.afk = false; push(r); }
+}
+function checkAuctionAfk(r) {
+  const now = Date.now();
+  for (const t of r.teams) {
+    if (!t.sid || t.afk) continue;
+    if (!t.lastAct) { t.lastAct = now; continue; }
+    if (now - t.lastAct >= AUCTION_AFK_MS) { t.afk = true; t.greed ??= .9; t.lvl ??= .8; } // o bot precisa de um jeito de avaliar as cartas
+  }
+}
 const done = (r, c) => !r.teams.some(t => t != c.by && mayBid(r, t, c.it) && maxBid(t) > c.bid && !c.pass.has(t.id));
 // ---------- Multileilão: 4 cartas ao mesmo tempo, cada técnico dá lance na que quiser, 15 s fixos ----------
 function nextLots(r) {
   const lots = [];
   while (r.idx < r.queue.length && lots.length < SOB_PER_ROUND) {
     const it = r.queue[r.idx++];
+    if (!lots.length) checkAuctionAfk(r);
     if (r.teams.some(t => mayBid(r, t, it) && maxBid(t) >= 1)) lots.push({ i: lots.length, it, bid: 0, by: null, pass: new Set() });
     else r.left.push(it);
   }
@@ -915,19 +931,19 @@ function lotBid(r, t, l, a) {
   pushLots(r, l);
 }
 function allPeoplePassedLots(r) {
-  const connected = r.teams.filter(team => team.sid && io.sockets.sockets.has(team.sid));
+  const connected = r.teams.filter(team => team.sid && !team.afk && io.sockets.sockets.has(team.sid));
   return connected.length > 0 && connected.every(team => r.lots.every(lot => lot.pass.has(team.id)));
 }
 function tickLots(r) {
   if (Date.now() >= r.lotEnd || allPeoplePassedLots(r)) return closeLots(r);
   if (Math.random() < .25) { // bots: escolhem um lote e cobrem, ou passam
-    const l = R(r.lots), b = l && R(r.teams.filter(t => !t.sid && l.by !== t && !l.pass.has(t.id) && canBid(t, l.it)));
+    const l = R(r.lots), b = l && R(r.teams.filter(t => autoTeam(t) && l.by !== t && !l.pass.has(t.id) && canBid(t, l.it)));
     if (b) { const m = Math.min(Math.round(botVal(b, l.it) * (l.it.igl && b.iglReq ? (b.p.some(p => p.igl) ? .7 : 1.5) : 1)), lotRoom(r, b, l)); if (l.bid + 1 <= m) lotBid(r, b, l, l.bid + (l.bid + 2 <= m && Math.random() < .3 ? 2 : 1)); else l.pass.add(b.id); }
   }
   // Fecha quando ninguém conectado pode ou quer cobrir nenhum lote.
   if (r.lots.some(lot => r.teams.some(team => {
     if (lot.by === team || lot.pass.has(team.id)) return false;
-    if (!team.sid) return canBid(team, lot.it) && lotRoom(r, team, lot) > lot.bid;
+    if (autoTeam(team)) return canBid(team, lot.it) && lotRoom(r, team, lot) > lot.bid;
     if (!io.sockets.sockets.has(team.sid) || !mayBid(r, team, lot.it)) return false;
     if (canBid(team, lot.it)) return lotRoom(r, team, lot) > lot.bid;
     const committed = r.lots.reduce((sum, item) => sum + (item.by === team ? item.bid : 0), 0);
@@ -974,7 +990,7 @@ function tick(r) {
   const c = r.cur; if (!c) return;
 
   if (Math.random() < .09) {
-    const b = R(r.teams.filter(t => !t.sid && elig(t, c.it) && t != c.by && !c.pass.has(t.id)));
+    const b = R(r.teams.filter(t => autoTeam(t) && elig(t, c.it) && t != c.by && !c.pass.has(t.id)));
     if (b) { const m = Math.min(Math.round(botVal(b, c.it) * (c.it.igl && b.iglReq ? (b.p.some(p => p.igl) ? .7 : 1.5) : 1)), maxBid(b)); if (c.bid + 1 <= m) bid(r, b, c.bid + (c.bid + 2 <= m && Math.random() < .3 ? 2 : 1)); else { c.pass.add(b.id); pushBid(r); } }
   }
   if (c.end - Date.now() <= 0 || done(r, c)) {
@@ -3115,8 +3131,12 @@ function recordResults(r,prior,result,cs=[]){
       if(member)markResult("csTeamKills","teamMatch",k[0]+k[1]+k[2]+k[3],{mode:"4v4",coach:member.name,team:team.name,map:g.map},member)}});
     if(!member)continue;
     const name=member.name;
-    const key=JSON.stringify([name.toLowerCase()]);
-    const row={...(coaches[key]||{name,kills:0,booyahs:0,titles:0})};
+    const login=futuryAuth.identity(site,member.ftToken)?.nick||null;
+    const key=login?JSON.stringify(["ft:"+login.normalize("NFC").toLowerCase()]):JSON.stringify([name.toLowerCase()]);
+    if(login&&!coaches[key]){ // primeira vez pela conta: junta o que estava salvo com o nome atual e com o login
+      for(const old of new Set([name,login].map(n=>JSON.stringify([n.toLowerCase()]))))if(coaches[old]){coaches[key]=mergeCoachRows(coaches[key],coaches[old]);delete coaches[old];}
+    }
+    const row={...(coaches[key]||{name,kills:0,booyahs:0,titles:0})};row.name=name;if(login)row.login=login;
     const byMode=careerModes(row);
     const theme = r.cfg.theme;
     const brTotals = coachThemeMode(row, theme, "br", byMode), csTotals = coachThemeMode(row, theme, "4v4", byMode);
@@ -3130,7 +3150,7 @@ function recordResults(r,prior,result,cs=[]){
     const pm={...(byMode[mk]||{kills:0,booyahs:0,titles:0})};pm.kills+=kills;pm.booyahs+=Number(team.id===booyah);pm.titles+=Number(team.id===winner);
     row.byMode={...byMode,[mk]:pm};row.ffcmModeFixed=true;coaches[key]=row;
     const booyahs = Number(team.id===booyah), titles = Number(team.id===winner);
-    const weekly = addRankTotals(weeklyCoaches[key], { name }, kills, booyahs, titles);
+    const weekly = addRankTotals(weeklyCoaches[key], { name, ...(login ? { login } : {}) }, kills, booyahs, titles);weekly.name = name;
     weekly.byTheme = { ...weekly.byTheme, [theme]: addRankTotals(weekly.byTheme?.[theme], {}, kills, booyahs, titles) };
     weeklyCoaches[key] = weekly;
   }
@@ -3270,6 +3290,18 @@ app.get("/api/records", (req, res) => {
     mostPicked: top(picks, "picks"), modes
   });
 });
+// soma duas linhas de desempenho de técnico (usada quando o desempenho passa a ser da conta)
+function mergeCoachRows(a, b) {
+  if (!a) return { ...b };
+  const add = (x = {}, y = {}) => ({ ...x, ...y, kills: (x.kills || 0) + (y.kills || 0), booyahs: (x.booyahs || 0) + (y.booyahs || 0), titles: (x.titles || 0) + (y.titles || 0) });
+  const out = add(a, b), modes = {}, themes = {};
+  for (const m of new Set([...Object.keys(a.byMode || {}), ...Object.keys(b.byMode || {})])) modes[m] = add(a.byMode?.[m], b.byMode?.[m]);
+  for (const t of new Set([...Object.keys(a.byTheme || {}), ...Object.keys(b.byTheme || {})])) {
+    const x = a.byTheme?.[t], y = b.byTheme?.[t];
+    themes[t] = x && y ? { ...add(x, y), byMode: Object.fromEntries([...new Set([...Object.keys(x.byMode || {}), ...Object.keys(y.byMode || {})])].map(m => [m, add(x.byMode?.[m], y.byMode?.[m])])) } : { ...(x || y) };
+  }
+  return { ...out, byMode: modes, byTheme: themes, name: a.name || b.name };
+}
 app.get("/api/coach-ranking",(req,res)=>publicRanking(req,res,()=>Object.values(site.coachRanking||{}).map(rankedByMode).map(p=>({...p,futury:ftNickBadge(p.name),badges:rankBadges(p.name)}))));
 // perfil de uma pessoa: carta do elenco + carreira (abates/booyahs/títulos) + vezes escolhido + recordes que ela detém
 app.get("/api/person", (req, res) => {
@@ -3284,7 +3316,8 @@ app.get("/api/person", (req, res) => {
   const picks = Object.values(site.playerPicks || {});
   const sameNick = row => row.name.normalize("NFC").toLowerCase() === name.normalize("NFC").toLowerCase();
   const pool = {p:"players", c:"coaches", a:"analysts"}[k];
-  const coach = k === "c" && !club ? coachRows.find(sameNick) : null;
+  const login = String(req.query.login || "").trim().normalize("NFC").toLowerCase();
+  const coach = k === "c" && !club ? (login && coachRows.find(row => String(row.login || "").normalize("NFC").toLowerCase() === login)) || coachRows.find(sameNick) || (login && coachRows.find(row => row.name.normalize("NFC").toLowerCase() === login)) : null;
   let person = null, theme = null;
   if (!coach) for (const id of themes) {
     const hit = DATA[id][pool].find(row => row.n === name && (!club || row.team === club));
@@ -4491,6 +4524,7 @@ io.on("connection", s => {
   const matchesCard = (r, payload) => payload?.idx === r.idx && payload?.extra === !!r.sob;
   s.on("bid", payload => {
     const x = ctx(); if (!x) return; const { r, m } = x, c = r.cur, t = r.teams[m.tid];
+    if (r.st === "auction") markAuctionActive(r, t);
     if (r.lots && payload?.lot != null) { // Multileilão: lance num dos 4 lotes da rodada
       const l = r.lots[payload.lot], amount = Math.floor(+payload.amount);
       if (r.st != "auction" || Date.now() >= r.lotEnd || !l || !t || payload.round !== r.round || !(amount > l.bid) || amount > lotRoom(r, t, l) || !canBid(t, l.it) || l.by == t || l.pass.has(t.id)) return;
@@ -4504,6 +4538,7 @@ io.on("connection", s => {
   });
   s.on("pass", payload => {
     const x = ctx(); if (!x) return; const { r, m } = x, c = r.cur, t = r.teams[m.tid];
+    if (r.st === "auction") markAuctionActive(r, t);
     if (r.lots && payload?.all === true) {
       if (r.st !== "auction" || !t || payload.round !== r.round || Date.now() >= r.lotEnd || r.lots.every(lot => lot.pass.has(t.id))) return;
       for (const lot of r.lots) lot.pass.add(t.id);
