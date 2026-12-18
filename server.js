@@ -80,6 +80,18 @@ const { profileKey, rememberBest, profileStats, careerModes } = require("./profi
 let site = { notice: null, overrides: {}, feedback: [], poll: null };
 if (fs.existsSync(storeFile)) site = { ...site, ...JSON.parse(fs.readFileSync(storeFile, "utf8")) };
 site.feedback = (site.feedback || []).map(item => item.id ? item : { ...item, id: randomBytes(16).toString("hex") });
+// Ranking semanal: quando o desempenho passou a ser salvo pela conta, a linha antiga (pelo nick) ficou parada
+// e a da conta cresceu separada. Junta as duas numa só.
+function mergeWeeklyAccountRows(coaches = {}) {
+  const out = { ...coaches }; let merged = 0;
+  for (const [key, row] of Object.entries(coaches)) {
+    if (!row?.login || !key.startsWith('["ft:') || !out[key]) continue;
+    for (const old of new Set([row.name, row.login].filter(Boolean).map(x => JSON.stringify([String(x).toLowerCase()]))))
+      if (old !== key && out[old]) { out[key] = mergeCoachRows(out[key], out[old]); delete out[old]; merged++; }
+  }
+  return merged ? out : null;
+}
+if (site.weeklyRanking?.coaches) { const fixed = mergeWeeklyAccountRows(site.weeklyRanking.coaches); if (fixed) site.weeklyRanking = { ...site.weeklyRanking, coaches: fixed }; }
 for (const k of ["playerKills", "teamKills"]) if (site.records?.[k] && site.records[k].mode !== "br") delete site.records[k]; // recordes de abates numa queda: os antigos também contavam a série inteira do 4v4
 const RECORD_FIELDS = { playerDrop:"playerKills", teamDrop:"teamKills", teamPointsDrop:"teamPoints", playerMatch:"csPlayerKills", teamMatch:"csTeamKills" };
 function rememberThemeBid(byTheme, bid, mode) {
@@ -3143,6 +3155,7 @@ function recordResults(r,prior,result,cs=[]){
     const pm={...(byMode[mk]||{kills:0,booyahs:0,titles:0})};pm.kills+=kills;pm.booyahs+=Number(team.id===booyah);pm.titles+=Number(team.id===winner);
     row.byMode={...byMode,[mk]:pm};row.ffcmModeFixed=true;coaches[key]=row;
     const booyahs = Number(team.id===booyah), titles = Number(team.id===winner);
+    if(login)for(const old of new Set([name,login].map(n=>JSON.stringify([n.toLowerCase()]))))if(old!==key&&weeklyCoaches[old]){weeklyCoaches[key]=mergeCoachRows(weeklyCoaches[key],weeklyCoaches[old]);delete weeklyCoaches[old];}
     const weekly = addRankTotals(weeklyCoaches[key], { name, ...(login ? { login } : {}) }, kills, booyahs, titles);weekly.name = name;
     weekly.byTheme = { ...weekly.byTheme, [theme]: addRankTotals(weekly.byTheme?.[theme], {}, kills, booyahs, titles) };
     weeklyCoaches[key] = weekly;
