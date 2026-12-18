@@ -4029,8 +4029,9 @@ function ftApply(data){
  $("#ftProfile").querySelector("img")?.remove();
  const badges=$("#ftAnalystBadges");
  badges.replaceChildren();
- $("#ftMeAvatar").classList.toggle("supporter-frame",!!ftUser?.supportPlan);
- if(ftUser?.supportPlan){
+ const showPlan=ftUser?.supportPlan&&!ftUser.hideSupportBadge; // dono: benefícios sem selo
+ $("#ftMeAvatar").classList.toggle("supporter-frame",!!showPlan);
+ if(showPlan){
   const badge=document.createElement("span");
   const plan=supportChip(ftUser.supportPlan);badge.className="room-chip role "+plan[1];badge.textContent=plan[0];
   badges.append(badge);$("#ftProfile").append(badge.cloneNode(true));

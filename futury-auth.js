@@ -1,7 +1,7 @@
 "use strict";
 const bcrypt=require("bcryptjs");
 const {randomBytes,createHash}=require("node:crypto");
-const {plans,activeSupportPlan,supportRenewal,LIFETIME_UNTIL,PLAN_TIERS}=require("./support-plans");
+const {plans,activeSupportPlan,isOwnerAccount,supportRenewal,LIFETIME_UNTIL,PLAN_TIERS}=require("./support-plans");
 const hash=value=>createHash("sha256").update(value).digest("hex");
 const token=()=>randomBytes(32).toString("hex");
 const key=name=>name.normalize("NFC").toLowerCase();
@@ -18,7 +18,7 @@ const SHIELD_MAGIC={webp:b=>b.subarray(0,4).toString("latin1")==="RIFF"&&b.subar
 // conta com plano ativo e cargo "Apoiador...": o selo do plano já diz isso, então não mostra o cargo repetido
 const supportOnlyRole=a=>!!activeSupportPlan(a)&&/^apoiador/i.test(String(specialOf(a)?.role||"").trim());
 const canRename=a=>!!a.custom||["dav","lucas9","pedrow"].includes(key(a.nick));
-const publicAccount=a=>({nick:a.display||a.nick,login:a.nick,rename:canRename(a),role:a.role,photo:a.photo,active:a.active,first:!a.password,last:a.last||null,badge:!a.custom&&a.badge!==false,profileTeams:a.profileTeams||[],ownerRole:key(a.nick)==="pedrow"&&a.profileTeams?.length?"CEO":null,special:supportOnlyRole(a)?null:specialOf(a),supportPlan:activeSupportPlan(a)||undefined,shields:shieldList(a)});
+const publicAccount=a=>({hideSupportBadge:isOwnerAccount(a),nick:a.display||a.nick,login:a.nick,rename:canRename(a),role:a.role,photo:a.photo,active:a.active,first:!a.password,last:a.last||null,badge:!a.custom&&a.badge!==false,profileTeams:a.profileTeams||[],ownerRole:key(a.nick)==="pedrow"&&a.profileTeams?.length?"CEO":null,special:supportOnlyRole(a)?null:specialOf(a),supportPlan:activeSupportPlan(a)||undefined,shields:shieldList(a)});
 module.exports=function install(socket,read,save,members,limited,onIdentity,sandbox=false,pilot=false){
   function accounts(){
     return {...Object.fromEntries(members.map(m=>[key(m.nick),{...m,active:false}])),...read().futuryAccounts};

@@ -3905,7 +3905,7 @@ const futuryLimits=new Map();
 setInterval(()=>{for(const [k,v] of futuryLimits)if(v.until<=Date.now())futuryLimits.delete(k)},60000).unref();
 const accountBadges=account=>{
   const {ownerRole,profileTeams,special,supportPlan}=futuryAuth.publicAccount(account);
-  return {ownerRole,profileTeams,special,supportPlan,futuryRole:account.role};
+  return {ownerRole,profileTeams,special,supportPlan:require("./support-plans").isOwnerAccount(account)?null:supportPlan,futuryRole:account.role};
 };
 const roomBadges=m=>{
   const account=futuryAuth.identity(site,m?.ftToken);
