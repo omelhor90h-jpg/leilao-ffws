@@ -704,7 +704,7 @@
     setHTML(view.help, "help", tabs + `<span>` + (picking
       ? (pickMode === "drop"
         ? esc(t_("Clique no mapa para escolher onde {0} cai.", me?.name || ""))
-        : esc(t_("Marque a rotação de {0} (até {1}) e clique em Pronto.", me?.name || "", MAX_ROT)))
+        : esc(t_("Marque a rotação de {0} (até {1}) e clique em Pronto. Os pontos que sobrarem viram trocas de rota durante a queda.", me?.name || "", MAX_ROT)))
       : c.pick ? esc(t_("Os técnicos estão escolhendo a queda e a rotação."))
       : esc(t_("Aguardando o início da queda."))) + `</span>` +
       (planWarning && samePlan(s, planWarning) && Date.now() < planWarning.until ? `<span class="warn" role="status">${esc(t_("A alteração da rota não foi confirmada. Tente novamente."))}</span>` : "") +
@@ -1531,7 +1531,7 @@
       }
       view.geraHud.hidden = !hudTxt;
       if (hudTxt) { if (view.geraHud.textContent !== hudTxt) view.geraHud.textContent = hudTxt; for (const k of ["busy", "aim", "danger", "live"]) view.geraHud.classList.toggle(k, hudSt === k); }
-      setHTML(view.help, "help", `<span class="ms-tabs"><button type="button" data-live="radio" ${radioNow || coins < RADIO_COST ? "disabled" : ""} title="${esc(t_("Mostra a próxima safe só para o seu time e deixa ele 20% mais forte até o fim da queda"))}">📻 ${esc(t_("Rádio"))} (${RADIO_COST}🪙)${radioN ? " " + radioN + "/" + RADIO_MAX : ""} <kbd>R</kbd></button>${barrButton}${geraBtn}${buySecond}${s.reroute ? `<button type="button" data-live="reroute" ${s.reroute.left && !routeSending ? "" : "disabled"} aria-pressed="${routeAim}" title="${esc(t_("Escolha um ponto no mapa: o time larga a rota atual, passa por lá e segue para a safe"))}">🧭 ${esc(t_(routeAim ? "Cancelar nova rota" : "Mudar rota"))} ${s.reroute.left}/${s.reroute.max} <kbd>M</kbd></button>` : ""}${geraEnabled ? `<span class="meta-pill">${esc(t_("Estoque"))} ${geraLeft}/${GERA_STOCK} · ${esc(t_("Comprados pelo time"))} ${bought}/${GERA_PER_TEAM}</span>` : ""}</span>${msg ? `<span>${esc(t_(msg))}</span>` : ""}`);
+      setHTML(view.help, "help", `<span class="ms-tabs"><button type="button" data-live="radio" ${radioNow || coins < RADIO_COST ? "disabled" : ""} title="${esc(t_("Mostra a próxima safe só para o seu time e deixa ele 20% mais forte até o fim da queda"))}">📻 ${esc(t_("Rádio"))} (${RADIO_COST}🪙)${radioN ? " " + radioN + "/" + RADIO_MAX : ""} <kbd>R</kbd></button>${barrButton}${geraBtn}${buySecond}${s.reroute ? `<button type="button" data-live="reroute" ${s.reroute.left && !routeSending ? "" : "disabled"} aria-pressed="${routeAim}" title="${esc(t_("Escolha um ponto no mapa: o time larga a rota atual, passa por lá e segue para a safe"))}">🧭 ${esc(t_(routeAim ? "Cancelar nova rota" : "Mudar rota"))} ${s.reroute.left}/${s.reroute.max}${s.reroute.spare ? " · " + esc(t_("{0} da rotação que sobrou", s.reroute.spare)) : ""} <kbd>M</kbd></button>` : ""}${geraEnabled ? `<span class="meta-pill">${esc(t_("Estoque"))} ${geraLeft}/${GERA_STOCK} · ${esc(t_("Comprados pelo time"))} ${bought}/${GERA_PER_TEAM}</span>` : ""}</span>${msg ? `<span>${esc(t_(msg))}</span>` : ""}`);
     } else {
       view.help.hidden = true;
       if (view.geraHud) view.geraHud.hidden = true;

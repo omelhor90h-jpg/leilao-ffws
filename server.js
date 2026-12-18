@@ -498,8 +498,9 @@ function view(r, m) {
   for (const x of o.myShields || []) if (!o.xteams.some(t => t.n === x.n)) { const f = shieldById(x.n.slice(7)); if (f) o.xteams.push({ n: x.n, s: f.shield.tag || tagOf(x.name || m.name), logo: futuryAuth.shieldUrl(f.a, f.slot), name: x.name, color: f.shield.color || undefined }); } // meus escudos aparecem na escolha mesmo sem uso
   { const mix = mixable(r.cfg.theme) ? mixOf(r.cfg) : []; if (mix.length) o.xteams.push(...mixData([r.cfg.theme, ...mix]).teams.filter(t => t.from !== r.cfg.theme).map(({ n, s, logo, logoLight }) => ({ n, s, logo, logoLight }))); }
   if (r.st === "champ" && r.ch?.mode === "br" && !m.spectator) {
-    const account = futuryAuth.identity(site, m.ftToken), max = REROUTE_USES[activeSupportPlan(account)] || 0;
-    if (account && max) o.reroute = { max, left: Math.max(0, max - (r.ch.rerouteUsed?.["ft:" + String(account.nick || "").toLowerCase()] || 0)) };
+    const account = futuryAuth.identity(site, m.ftToken), max = account ? REROUTE_USES[activeSupportPlan(account)] || 0 : 0;
+    const plan = max ? Math.max(0, max - (r.ch.rerouteUsed?.["ft:" + String(account.nick || "").toLowerCase()] || 0)) : 0, spare = spareLeft(r, m);
+    if (max || spare.max) o.reroute = { max: max + spare.max, left: plan + spare.left, spare: spare.left };
   }
   const kt = kickTally(r);
   if (kt) o.kickVote = { id: kt.v.id, name: kt.v.name, by: kt.v.by, ends: kt.v.ends, yes: kt.yes, no: kt.no, required: kt.need,
@@ -3692,6 +3693,7 @@ function runPlay(r) {
   if (!br) { ev.forEach(e => e.at ??= 0); ev.sort((x, y) => x.at - y.at); }
   const ms = br ? brMs(c) : 650;
   c.live={n:s.n,winner:result.winner,healthTicks:result.healthTicks,ids:br?stageIds(c,s):null,map:result.map,exp:result.exp,drops:result.drops,rots:result.rots,zone:result.zone,stores:result.stores,loot:result.loot,lootUps:result.lootUps,initWeapons:result.initWeapons,coins:result.coins,pickups:result.pickups,ground:result.ground,lootWeaponStats:result.lootWeaponStats,lootPicks:result.lootPicks,barr:result.barr,manualBarr:want.manualBarr,barrPicks:result.barrPicks,hearts:result.hearts,holds:result.holds,engPairs:result.engPairs,detours:result.detours,rotCuts:result.rotCuts,leaderChanges:result.leaderChanges,radioPicks:result.radioPicks,geraPicks:result.geraPicks,geraAreas:result.geraAreas,cs:br?undefined:cs,roundMs:CS_ROUND_MS,gapMs:CS_GAP_MS,ev,ms,w:br?slowW(ev):undefined,start:Date.now()};
+  if (br && snap) c.live.spareRots = Object.fromEntries(r.teams.filter(t => t.sid && snap.drops?.[t.id]).map(t => [t.id, Math.max(0, MAX_ROT - (snap.rots?.[t.id]?.length || 0))]).filter(([, n]) => n > 0));
   // o que a queda ao vivo precisa para terminar ou ser refeita fica em c.liveCtx (dá para salvar e retomar numa versão nova do servidor)
   c.liveCtx = { si: c.si, br, priorKills: [...priorKills], result, snap, seed, want, lineup, teamsAtStart, cs };
   armLive(r);
@@ -3919,6 +3921,10 @@ const roomBadges=m=>{
   return account?accountBadges(account):null;
 };
 // mudar a rota no meio da queda: usos por campeonato (zera a cada campeonato novo), conforme o plano de apoio da conta (Plus 2, Ultra 5, Mega 10)
+function spareLeft(r, m) { // sobra dos pontos de rotação que o time não marcou no preparo desta queda
+  const live = r.ch?.live, max = live?.spareRots?.[m?.tid] || 0;
+  return { max, left: Math.max(0, max - (live?.spareUsed?.[m?.tid] || 0)) };
+}
 function rerouteLeft(r, m) {
   const account = futuryAuth.identity(site, m?.ftToken), max = REROUTE_USES[activeSupportPlan(account)] || 0;
   if (!account || !max) return null;
@@ -4728,11 +4734,11 @@ io.on("connection", s => {
     else if (!["radio", "gera", "geraUse", "reroute"].includes(a.kind)) return;
     let rerouteKey = null;
     if (a.kind === "reroute") {
-      const left = rerouteLeft(r, m);
+      const spare = spareLeft(r, m).left > 0, left = spare ? { spare: true } : rerouteLeft(r, m); // gasta primeiro a sobra da rotação
       if (!left || !Number.isFinite(a.x) || !Number.isFinite(a.y)) return reply(false);
       o = { x: Math.round(clampPct(a.x) * 100) / 100, y: Math.round(clampPct(a.y) * 100) / 100 };
       if (isDead(c.live.map, o)) return reply(false);
-      rerouteKey = left.key;
+      rerouteKey = left.spare ? "spare" : left.key;
     }
     if (a.kind === "gera" && a.requestId !== undefined) {
       if (typeof a.requestId !== "string" || !/^[a-f0-9]{32}$/.test(a.requestId) || a.room !== r.code || a.round !== c.si) return reply(false);
@@ -4743,7 +4749,8 @@ io.on("connection", s => {
       o = { x: clampPct(a.x), y: clampPct(a.y) };
     }
     const ok = c.liveAct(m.tid, a.kind, o);
-    if (ok && rerouteKey) (c.rerouteUsed ||= {})[rerouteKey] = (c.rerouteUsed[rerouteKey] || 0) + 1;
+    if (ok && rerouteKey === "spare") (c.live.spareUsed ||= {})[m.tid] = (c.live.spareUsed[m.tid] || 0) + 1;
+    else if (ok && rerouteKey) (c.rerouteUsed ||= {})[rerouteKey] = (c.rerouteUsed[rerouteKey] || 0) + 1;
     reply(ok);
     if (ok || a.kind === "barr") { pushSelf(r, m); emitLivePatch(r, m); }
   });
