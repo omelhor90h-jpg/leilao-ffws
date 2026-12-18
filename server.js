@@ -165,6 +165,7 @@ const adminPassword = process.env.ADMIN_PASSWORD;
 const adminAttempts = new Map();
 const roomPasswordAttempts = new Map();
 const feedbackAttempts = new Map();
+const reportAttempts = new Map(); // denúncias por IP
 function rateLimit(map, key, max, window) {
   const now = Date.now();
   const item = map.get(key);
@@ -4221,6 +4222,25 @@ io.on("connection", s => {
     lastFeedback = Date.now();
     s.emit("feedbackResult", true);
     io.sockets.sockets.forEach(client => { if (client.data.admin) client.emit("adminFeedback", feedback); });
+  });
+  // denúncia de alguém da sala: aparece no painel admin, junto dos feedbacks
+  s.on("report", (payload, reply) => {
+    const done = ok => { if (typeof reply === "function") reply(ok); };
+    const x = ctx(); if (!x || !payload || typeof payload !== "object") return done(false);
+    const { r, m } = x, reason = bounded(payload.reason, 500);
+    const target = typeof payload.target === "string" && r.members.find(t => t.sid === payload.target);
+    if (!target || target === m || !reason || reason.length < 3) return done(false);
+    if (Date.now() - (m.lastReport || 0) < 30000 || rateLimit(reportAttempts, ip, 5, 600000)) return done("wait");
+    const loginOf = member => futuryAuth.identity(site, member.ftToken)?.nick;
+    const said = (r.chat || []).filter(c => !c.system && c.name === target.name).slice(-5).map(c => "“" + String(c.sticker ? "[figurinha]" : c.text).slice(0, 120) + "”");
+    const who = target.name + (loginOf(target) ? " (conta " + loginOf(target) + ")" : " (convidado)");
+    const message = "Contra: " + who + " · Sala " + r.code + "\nMotivo: " + reason + (said.length ? "\nÚltimas mensagens: " + said.join(" ") : "");
+    const entry = { id: randomBytes(16).toString("hex"), name: "🚩 Denúncia de " + m.name + (loginOf(m) ? " (" + loginOf(m) + ")" : ""), message: message.slice(0, 1200), date: Date.now(), report: true };
+    const feedback = [entry, ...site.feedback].slice(0, 1000);
+    try { saveSite({ ...site, feedback }); } catch (error) { console.error("Falha ao salvar denúncia:", error.message); return done(false); }
+    m.lastReport = Date.now();
+    io.sockets.sockets.forEach(client => { if (client.data.admin) client.emit("adminFeedback", feedback); });
+    done(true);
   });
   s.on("adminDeleteFeedback", (id, reply) => {
     if (typeof reply !== "function") return;
