@@ -1243,6 +1243,13 @@
       "r": 66,
       "fl": "pakistan",
       "photo": "/img/themes/ewc/portraits/dp/tryhard.webp"
+    },
+    {
+      "n": "ANDRW",
+      "team": "GunDynasty",
+      "r": 73,
+      "fl": "colombia",
+      "photo": "/photos/latam/analistas/ANDRW.webp"
     }
   ],
   "analysts": [
@@ -1272,13 +1279,6 @@
       "r": 86,
       "fl": "brazil",
       "photo": "/photos/br/analistas/RENAN.webp"
-    },
-    {
-      "n": "ANDRW",
-      "team": "GunDynasty",
-      "r": 73,
-      "fl": "colombia",
-      "photo": "/photos/latam/analistas/ANDRW.webp"
     }
   ]
 }
