@@ -508,7 +508,7 @@ function view(r, m) {
   if (r.st == "lobby") { o.chat = r.chat || []; return o; }
   o.chat = (r.chat || []).slice(-40);
   const coachesByTeam = new Map(r.members.filter(member => !member.spectator && member.tid != null).map(member => [member.tid, member]));
-  o.teams = r.teams.map(t => ({ id: t.id, name: t.name, afk: !!t.afk, color: shieldColor(t.logo), out: t.out ?? null, futury: memberBadge(coachesByTeam.get(t.id)), badges: roomBadges(coachesByTeam.get(t.id)), logo: t.logo, budget: hid(t) ? null : t.budget, n: filled(t), bot: !t.sid, mb: hid(t) ? null : maxBid(t), f: t.f || null, sty: styleOf(t, r.cfg.theme), styPick: t.sty || null, cp: t.cp || null, ig: t.iglReq ? 1 : 0, form: FORMS_ON && !t.noFormation ? (({ f, fit, off, alt, noIgl }) => ({ f, fit, off, alt, noIgl }))(teamForm(t)) : null, p: t.p.map(p => pd(t, hp(t, p))), c: pd(t, hs(t, t.c)), a: pd(t, hs(t, t.a)), s: r.st == "auction" || hide(t) ? null : +str(t).toFixed(1) }));
+  o.teams = r.teams.map(t => ({ id: t.id, name: t.name, color: shieldColor(t.logo), out: t.out ?? null, futury: memberBadge(coachesByTeam.get(t.id)), badges: roomBadges(coachesByTeam.get(t.id)), logo: t.logo, budget: hid(t) ? null : t.budget, n: filled(t), bot: !t.sid, mb: hid(t) ? null : maxBid(t), f: t.f || null, sty: styleOf(t, r.cfg.theme), styPick: t.sty || null, cp: t.cp || null, ig: t.iglReq ? 1 : 0, form: FORMS_ON && !t.noFormation ? (({ f, fit, off, alt, noIgl }) => ({ f, fit, off, alt, noIgl }))(teamForm(t)) : null, p: t.p.map(p => pd(t, hp(t, p))), c: pd(t, hs(t, t.c)), a: pd(t, hs(t, t.a)), s: r.st == "auction" || hide(t) ? null : +str(t).toFixed(1) }));
   if (r.st == "auction") {
     const c = r.cur;
     o.cur = c && { it: blind(c.it), bids:r.bidFeed, bid: c.bid, by: c.by ? c.by.id : null, left: Math.max(0, c.end - Date.now()), pass: [...c.pass] };
@@ -779,7 +779,7 @@ function next(r) {
   if (r.sob) return nextLots(r);
   while (r.idx < r.queue.length) {
     const it = r.queue[r.idx++];
-    if (r.teams.some(t => mayBid(r, t, it) && maxBid(t) >= 1)) { checkAuctionAfk(r); (r.offeredCards ||= []).push(it.id); r.cur = { it, bid: 0, by: null, pass: new Set(), end: Date.now() + (r.cfg.bidSeconds ?? 10) * 1000 }; r.bidFeed = []; return push(r); }
+    if (r.teams.some(t => mayBid(r, t, it) && maxBid(t) >= 1)) { (r.offeredCards ||= []).push(it.id); r.cur = { it, bid: 0, by: null, pass: new Set(), end: Date.now() + (r.cfg.bidSeconds ?? 10) * 1000 }; r.bidFeed = []; return push(r); }
     r.left.push(it);
   }
   clearInterval(r.iv);
@@ -875,28 +875,13 @@ function bid(r, t, a) { const c = r.cur; c.bid = a; c.by = t; c.end = Math.max(c
   (r.bidFeed ||= []).push(entry);
   if(r.bidFeed.length>50)r.bidFeed.shift();
   pushBid(r,entry); }
-const AUCTION_AFK_MS = Number(process.env.FFWS_AUCTION_AFK_MS) || 90_000;
-const autoTeam = t => !t.sid || !!t.afk; // time sem técnico, ou com técnico parado: o bot dá os lances
-function markAuctionActive(r, t) {
-  if (!t) return;
-  t.lastAct = Date.now();
-  if (t.afk) { t.afk = false; push(r); }
-}
-function checkAuctionAfk(r) {
-  const now = Date.now();
-  for (const t of r.teams) {
-    if (!t.sid || t.afk) continue;
-    if (!t.lastAct) { t.lastAct = now; continue; }
-    if (now - t.lastAct >= AUCTION_AFK_MS) { t.afk = true; t.greed ??= .9; t.lvl ??= .8; } // o bot precisa de um jeito de avaliar as cartas
-  }
-}
+const autoTeam = t => !t.sid; // só time sem técnico tem lance automático
 const done = (r, c) => !r.teams.some(t => t != c.by && mayBid(r, t, c.it) && maxBid(t) > c.bid && !c.pass.has(t.id));
 // ---------- Multileilão: 4 cartas ao mesmo tempo, cada técnico dá lance na que quiser, 15 s fixos ----------
 function nextLots(r) {
   const lots = [];
   while (r.idx < r.queue.length && lots.length < SOB_PER_ROUND) {
     const it = r.queue[r.idx++];
-    if (!lots.length) checkAuctionAfk(r);
     if (r.teams.some(t => mayBid(r, t, it) && maxBid(t) >= 1)) lots.push({ i: lots.length, it, bid: 0, by: null, pass: new Set() });
     else r.left.push(it);
   }
@@ -933,7 +918,7 @@ function lotBid(r, t, l, a) {
   pushLots(r, l);
 }
 function allPeoplePassedLots(r) {
-  const connected = r.teams.filter(team => team.sid && !team.afk && io.sockets.sockets.has(team.sid));
+  const connected = r.teams.filter(team => team.sid && io.sockets.sockets.has(team.sid));
   return connected.length > 0 && connected.every(team => r.lots.every(lot => lot.pass.has(team.id)));
 }
 function tickLots(r) {
@@ -4556,7 +4541,6 @@ io.on("connection", s => {
   const matchesCard = (r, payload) => payload?.idx === r.idx && payload?.extra === !!r.sob;
   s.on("bid", payload => {
     const x = ctx(); if (!x) return; const { r, m } = x, c = r.cur, t = r.teams[m.tid];
-    if (r.st === "auction") markAuctionActive(r, t);
     if (r.lots && payload?.lot != null) { // Multileilão: lance num dos 4 lotes da rodada
       const l = r.lots[payload.lot], amount = Math.floor(+payload.amount);
       if (r.st != "auction" || Date.now() >= r.lotEnd || !l || !t || payload.round !== r.round || !(amount > l.bid) || amount > lotRoom(r, t, l) || !canBid(t, l.it) || l.by == t || l.pass.has(t.id)) return;
@@ -4570,7 +4554,6 @@ io.on("connection", s => {
   });
   s.on("pass", payload => {
     const x = ctx(); if (!x) return; const { r, m } = x, c = r.cur, t = r.teams[m.tid];
-    if (r.st === "auction") markAuctionActive(r, t);
     if (r.lots && payload?.all === true) {
       if (r.st !== "auction" || !t || payload.round !== r.round || Date.now() >= r.lotEnd || r.lots.every(lot => lot.pass.has(t.id))) return;
       for (const lot of r.lots) lot.pass.add(t.id);
