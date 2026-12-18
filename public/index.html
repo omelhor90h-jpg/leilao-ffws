@@ -2451,7 +2451,7 @@ socket.on("disconnect", () => {
    const text=document.createElement("div");text.className="afk-pause-text";text.append(heading,message);
    const until=Date.now()+5*60*1000,tick=()=>{const left=Math.max(0,until-Date.now()),m=Math.floor(left/60000),sec=String(Math.floor(left/1000)%60).padStart(2,"0");
     message.textContent=left?ui("Sua vaga fica reservada por mais {0}.",m+":"+sec):ui("O tempo da reserva acabou. Tente reconectar mesmo assim.");if(!left||!panel.isConnected)clearInterval(timer)};
-   const timer=setInterval(tick,1000);tick();
+   const timer=setInterval(tick,1000);queueMicrotask(tick); // espera o aviso entrar na tela
    const reconnect=document.createElement("button");
    reconnect.type="button";
    reconnect.className="go";
