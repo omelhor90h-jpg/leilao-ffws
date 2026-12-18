@@ -2302,12 +2302,18 @@ function queda(r, c, want = {}) {
   const manualBarr = want.manualBarr === true;
   const wants = (team, i) => !manualBarr || (zoneP() >= BARR_OPEN_PROGRESS && (!team.t.sid ||
     (barrOrders[team.t.id] || []).some(order => order.i === i && order.at <= ev.length && ev.length < order.at + BARR_WINDOW)));
+  // um time consegue abrir este barracão agora? (quer, tem as moedas que precisa e está no alcance)
+  function barrReach(team, i) {
+    const [x, y] = barrSpots[i], at = posAt(team), d = Math.hypot(x - at.x, y - at.y);
+    const prio = coinPrio(team.t), need = BARR_COST + (prio === "salvar" && (!manualBarr || !team.t.sid) ? REVIVE_COST_LATE : 0); // salvar: só abre se ainda sobrar para um revive
+    return { d, ok: wants(team, i) && upCoins(team) >= need && d <= BARR_REACH * (prio === "recursos" ? RES_REACH : 1) };
+  }
+  const ordered = team => manualBarr && !!team.t.sid; // técnico apertou "abrir barracão"
   function lootBarracks(team) {
-    const at = posAt(team);
-    barrSpots.forEach(([x, y], i) => {
-      const d = Math.hypot(x - at.x, y - at.y);
-      const prio = coinPrio(team.t), need = BARR_COST + (prio === "salvar" && (!manualBarr || !team.t.sid) ? REVIVE_COST_LATE : 0); // salvar: só abre se ainda sobrar para um revive
-      if (barrTaken.has(i) || !wants(team, i) || upCoins(team) < need || d > BARR_REACH * (prio === "recursos" ? RES_REACH : 1) || alive.some(o => o !== team && wants(o, i) && upCoins(o) >= BARR_COST && Math.hypot(x - posAt(o).x, y - posAt(o).y) < d)) return; // se outro time com moedas está mais perto, ele abre
+    barrSpots.forEach((_, i) => {
+      const me = barrReach(team, i);
+      // outro time só passa na frente se ele mesmo conseguir abrir e estiver mais perto; o pedido do técnico vale mais que um bot
+      if (barrTaken.has(i) || !me.ok || alive.some(o => { if (o === team || (ordered(team) && !ordered(o))) return false; const other = barrReach(o, i); return other.ok && other.d < me.d; })) return;
       barrTaken.add(i); const paid = pay(team, BARR_COST); team.power *= 1 + BARR_BONUS; barrPicks.push([ev.length, team.t.id, i, paid]);
       const stock = sh(BARRACKS_WEAPONS).slice(0, 2);
       const given = chooseFromBackpack({ up: team.up, down: [] }, stock, weapons, theme, { barracks: true });
