@@ -1631,7 +1631,8 @@
       "n": "FROIS",
       "team": "PHOENIX HAWK",
       "r": 82,
-      "photo": "/globals/coaches/FROIS.webp"
+      "photo": "/globals/coaches/FROIS.webp",
+      "fl": "brazil"
     },
     {
       "n": "4SURE",
@@ -1726,7 +1727,7 @@
       "team": "Stellar Esport",
       "r": 69,
       "photo": "/globals/coaches/BRN.webp",
-      "fl": "united-states"
+      "fl": "brazil"
     },
     {
       "n": "KYM",
