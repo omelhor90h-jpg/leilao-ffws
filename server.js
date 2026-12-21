@@ -92,6 +92,10 @@ function mergeWeeklyAccountRows(coaches = {}) {
   return merged ? out : null;
 }
 if (site.weeklyRanking?.coaches) { const fixed = mergeWeeklyAccountRows(site.weeklyRanking.coaches); if (fixed) site.weeklyRanking = { ...site.weeklyRanking, coaches: fixed }; }
+// Ranking mensal novo: começa com o que a semana atual já tem, se ela for deste mês
+{ const month = new Date().toLocaleDateString("sv-SE", { timeZone: "America/Sao_Paulo" }).slice(0, 7);
+  if (site.monthlyRanking?.week !== month && site.weeklyRanking?.week?.slice(0, 7) === month)
+    site.monthlyRanking = { week: month, players: { ...site.weeklyRanking.players }, coaches: { ...site.weeklyRanking.coaches } }; }
 for (const k of ["playerKills", "teamKills"]) if (site.records?.[k] && site.records[k].mode !== "br") delete site.records[k]; // recordes de abates numa queda: os antigos também contavam a série inteira do 4v4
 const RECORD_FIELDS = { playerDrop:"playerKills", teamDrop:"teamKills", teamPointsDrop:"teamPoints", playerMatch:"csPlayerKills", teamMatch:"csTeamKills" };
 function rememberThemeBid(byTheme, bid, mode) {
@@ -3076,11 +3080,28 @@ function weekStart(at = Date.now()) {
   date.setUTCDate(date.getUTCDate() - (date.getUTCDay() + 6) % 7);
   return date.toISOString().slice(0, 10);
 }
+// Rankings por período. Cada um guarda {week: id do período, players, coaches} ("week" por compatibilidade).
+const RANK_PERIODS = {
+  day: { field: "dailyRanking", id: at => brDay(at) },
+  week: { field: "weeklyRanking", id: at => weekStart(at) },
+  month: { field: "monthlyRanking", id: at => brDay(at).slice(0, 7) },
+};
+const periodStore = (period, at = Date.now()) => {
+  const p = RANK_PERIODS[period], id = p.id(at), stored = site[p.field];
+  return stored?.week === id ? stored : {};
+};
+// Quando o período termina (meia-noite de Brasília = 03:00 UTC)
+function periodEnd(period, id) {
+  if (period === "month") { const [y, m] = id.split("-").map(Number); return Date.UTC(y, m, 1, 3); }
+  return Date.parse(id + "T03:00:00Z") + (period === "day" ? 1 : 7) * 86400000;
+}
 function recordResults(r,prior,result,cs=[]){
   const c=r.ch,table={...(site.playerRanking||{})}, coaches={...(site.coachRanking||{})};
   const at = Date.now(), week = weekStart(at), theme0 = r.cfg.theme;
-  const previousWeek = site.weeklyRanking?.week === week ? site.weeklyRanking : {};
-  const weeklyPlayers = { ...previousWeek.players }, weeklyCoaches = { ...previousWeek.coaches };
+  const periods = Object.entries(RANK_PERIODS).map(([name, p]) => {
+    const prev = periodStore(name, at);
+    return { field: p.field, id: p.id(at), players: { ...prev.players }, coaches: { ...prev.coaches } };
+  });
   const mk = c.mode === "br" ? "br" : "4v4";
   const winner=c.si>=c.S.length?champion(r):null;
   const booyah=result.winner === undefined ? result.stats?.find(row => row.rank === 1)?.id : result.winner;
@@ -3096,7 +3117,7 @@ function recordResults(r,prior,result,cs=[]){
     row.titles+=titles;pm.titles+=titles;
     row.byMode={...byMode,[mk]:pm};
     table[key]=row;
-    weeklyPlayers[key] = addRankTotals(weeklyPlayers[key], { name: p.n, club: p.team, theme: theme0 }, gainP, booyahs, titles);
+    for (const pd of periods) pd.players[key] = addRankTotals(pd.players[key], { name: p.n, club: p.team, theme: theme0 }, gainP, booyahs, titles);
   }
   r.ovrProgress ||= Object.create(null);
   const rec = {...site.records, byTheme: {...site.records?.byTheme}}, profileBests = {...site.profileBests};
@@ -3155,13 +3176,15 @@ function recordResults(r,prior,result,cs=[]){
     const pm={...(byMode[mk]||{kills:0,booyahs:0,titles:0})};pm.kills+=kills;pm.booyahs+=Number(team.id===booyah);pm.titles+=Number(team.id===winner);
     row.byMode={...byMode,[mk]:pm};row.ffcmModeFixed=true;coaches[key]=row;
     const booyahs = Number(team.id===booyah), titles = Number(team.id===winner);
+    for (const {coaches: weeklyCoaches} of periods) {
     if(login)for(const old of new Set([name,login].map(n=>JSON.stringify([n.toLowerCase()]))))if(old!==key&&weeklyCoaches[old]){weeklyCoaches[key]=mergeCoachRows(weeklyCoaches[key],weeklyCoaches[old]);delete weeklyCoaches[old];}
     const weekly = addRankTotals(weeklyCoaches[key], { name, ...(login ? { login } : {}) }, kills, booyahs, titles);weekly.name = name;
     weekly.byTheme = { ...weekly.byTheme, [theme]: addRankTotals(weekly.byTheme?.[theme], {}, kills, booyahs, titles) };
     weeklyCoaches[key] = weekly;
+    }
   }
   saveSite({...site,playerRanking:table,coachRanking:coaches,records:rec,profileBests,
-    weeklyRanking:{week,players:weeklyPlayers,coaches:weeklyCoaches}});
+    ...Object.fromEntries(periods.map(pd => [pd.field, { week: pd.id, players: pd.players, coaches: pd.coaches }]))});
 
 }
 function addRankTotals(previous = {}, identity, kills, booyahs, titles) {
@@ -3217,14 +3240,15 @@ app.get("/api/support/news", (req, res) => {
   return res.json({ news });
 });
 app.get("/api/ranking", (req, res) => {
-  const { group = "coach", sort = "kills", theme = "", page: requested = "1" } = req.query;
+  const { group = "coach", sort = "kills", theme = "", page: requested = "1", period = "week" } = req.query;
   if (!["coach", "player"].includes(group) || !rankMetrics.includes(sort) ||
+      typeof period !== "string" || !Object.hasOwn(RANK_PERIODS, period) ||
       typeof theme !== "string" || (theme && !Object.hasOwn(THEMES, theme)) ||
       typeof requested !== "string" || !/^\d{1,6}$/.test(requested) || Number(requested) < 1) return res.sendStatus(400);
 
-  const at = Date.now(), week = weekStart(at);
-  const current = site.weeklyRanking?.week === week ? site.weeklyRanking : {};
-  const orderKey = [week, group, sort, theme].join(":");
+  const at = Date.now(), week = RANK_PERIODS[period].id(at);
+  const current = periodStore(period, at);
+  const orderKey = [period, week, group, sort, theme].join(":");
   let ordered = rankOrderCache.get(orderKey);
   if (!ordered) {
     const source = Object.values((group === "coach" ? current.coaches : current.players) || {});
@@ -3251,12 +3275,12 @@ app.get("/api/ranking", (req, res) => {
       ...(group === "player" ? { theme: row.theme, club: row.club }
         : { futury: ftNickBadge(row.name) || undefined, badges: rankBadges(row.name) || undefined })
     }));
-    cached = { body: Buffer.from(JSON.stringify({ rows, page, pages, week })) };
+    cached = { body: Buffer.from(JSON.stringify({ rows, page, pages, week, period })) };
     if (publicRankingCache.size >= 96) publicRankingCache.delete(publicRankingCache.keys().next().value);
     publicRankingCache.set(pageKey, cached);
   }
   // O cache do ranking é curto. Perto da virada, expira junto com a semana em Brasília.
-  const remaining = Math.floor((Date.parse(week + "T03:00:00Z") + 7 * 86400000 - at) / 1000);
+  const remaining = Math.floor((periodEnd(period, week) - at) / 1000);
   const maxAge = Math.max(0, Math.min(30, remaining));
   res.type("json").set("Cache-Control", `public, max-age=${Math.min(15, maxAge)}, s-maxage=${maxAge}`);
   return responseBody(req, res, cached);
