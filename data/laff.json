@@ -343,21 +343,24 @@
       "team": "LOOPS",
       "role": "SNIPER",
       "r": 92,
-      "photo": "/laff/photos/LOOPS-PAO7-2.png"
+      "photo": "/laff/photos/LOOPS-PAO7-2.png",
+      "note": "🏆 Campeões do LAFF 2026 Split 2"
     },
     {
       "n": "BROTA10",
       "team": "LOOPS",
       "role": "BOMBER",
       "r": 92,
-      "photo": "/laff/photos/LOOPS-BROTA10-2.png"
+      "photo": "/laff/photos/LOOPS-BROTA10-2.png",
+      "note": "🏆 Campeões do LAFF 2026 Split 2"
     },
     {
       "n": "VTEGA",
       "team": "LOOPS",
       "role": "RUSHER",
       "r": 94,
-      "photo": "/laff/photos/LOOPS-VTEGA-2.png"
+      "photo": "/laff/photos/LOOPS-VTEGA-2.png",
+      "note": "🏆 Campeões do LAFF 2026 Split 2"
     },
     {
       "n": "LOST",
@@ -365,14 +368,16 @@
       "role": "RUSHER",
       "r": 94,
       "photo": "/laff/photos/LOOPS-LOST-2.png",
-      "igl": 1
+      "igl": 1,
+      "note": "🏆 Campeões do LAFF 2026 Split 2"
     },
     {
       "n": "NESQUIK7",
       "team": "LOOPS",
       "role": "RUSHER",
       "r": 82,
-      "photo": "/laff/photos/LOOPS-NESQUIK7-2.png"
+      "photo": "/laff/photos/LOOPS-NESQUIK7-2.png",
+      "note": "🏆 Campeões do LAFF 2026 Split 2"
     },
     {
       "n": "PTERBOT",
@@ -1090,7 +1095,8 @@
       "n": "NINJA",
       "team": "LOOPS",
       "r": 97,
-      "photo": "/laff/staff/LOOPS-NINJA.png"
+      "photo": "/laff/staff/LOOPS-NINJA.png",
+      "note": "🏆 Campeões do LAFF 2026 Split 2"
     },
     {
       "n": "NITE",
