@@ -36,6 +36,9 @@ const OWNER_NICKS = String(process.env.FFWS_OWNER_NICKS || "pedrow").split(",").
 
 // dono do site: tem todos os benefícios, mas sem selo de apoiador no perfil
 const isOwnerAccount = account => !!account?.active && OWNER_NICKS.includes(String(account.nick || "").normalize("NFC").toLowerCase());
+// contas com o selo do plano em outra cor (login, minúsculo)
+const BADGE_TONES = { duipt: "blue" };
+const badgeToneOf = account => BADGE_TONES[String(account?.nick || "").normalize("NFC").toLowerCase()] || undefined;
 function activeSupportPlan(account, now = Date.now()) {
   // conta do dono do site: todos os benefícios, sem precisar registrar pagamento
   if (account?.active && OWNER_NICKS.includes(String(account.nick || "").normalize("NFC").toLowerCase())) return "mega";
@@ -44,4 +47,4 @@ function activeSupportPlan(account, now = Date.now()) {
   return Number.isSafeInteger(support.until) && support.until > now ? support.plan : null;
 }
 
-module.exports = { plans, activeSupportPlan, isOwnerAccount, pilotLinks, supportRenewal, LIFETIME_UNTIL, PLAN_TIERS, REROUTE_USES, planTier, STICKERS };
+module.exports = { badgeToneOf, plans, activeSupportPlan, isOwnerAccount, pilotLinks, supportRenewal, LIFETIME_UNTIL, PLAN_TIERS, REROUTE_USES, planTier, STICKERS };
