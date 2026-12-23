@@ -511,6 +511,7 @@ function view(r, m) {
   if (r.host === m.sid && memberPlan(m) === "mega") o.megaHost = { budgets: BUDGETS, mixable: Object.keys(THEMES).filter(mixable) };
   { const a = !m.spectator && futuryAuth.identity(site, m.ftToken); if (a?.shields && activeSupportPlan(a) === "mega") o.myShields = a.shields.map((x, slot) => x ? { slot, n: "escudo:" + futuryAuth.shieldId(a, slot), name: x.name || "", tag: x.tag || "" } : null).filter(Boolean); }
   o.xteams = shieldTeams(r);
+  for (const t of r.megaTeams || []) if (!o.xteams.some(x => x.n === t.n)) o.xteams.push(t);
   for (const x of o.myShields || []) if (!o.xteams.some(t => t.n === x.n)) { const f = shieldById(x.n.slice(7)); if (f) o.xteams.push({ n: x.n, s: f.shield.tag || tagOf(x.name || m.name), logo: futuryAuth.shieldUrl(f.a, f.slot), name: x.name, color: f.shield.color || undefined }); } // meus escudos aparecem na escolha mesmo sem uso
   { const mix = mixable(r.cfg.theme) ? mixOf(r.cfg) : []; if (mix.length) o.xteams.push(...mixData([r.cfg.theme, ...mix]).teams.filter(t => t.from !== r.cfg.theme).map(({ n, s, logo, logoLight }) => ({ n, s, logo, logoLight }))); }
   if (r.st === "champ" && r.ch?.mode === "br" && !m.spectator) {
@@ -786,9 +787,34 @@ function startAuction(r) {
   const plIgl = n => { const all = sh(D.players).map(x => card("p", x)), want = Math.min(n, Math.ceil(N * 1.5)), igl = all.filter(x => x.igl).slice(0, want), rest = all.filter(x => !igl.includes(x)); pool.push(...rest.slice(n - igl.length)); return [...igl, ...rest.slice(0, n - igl.length)]; };
   // 11 cartas por técnico no leilão (o time continua com 7): 1,5 coach e 1,5 analista por técnico, o resto jogadores.
   const CARDS_PER_TEAM = 11, nc = Math.min(D.coaches.length, Math.ceil(N * 1.5)), na = Math.min(D.analysts.length, Math.ceil(N * 1.5));
-  r.queue = sh([...(useIgl ? plIgl : n => pl("p", D.players, n))(Math.max(N * 5, N * CARDS_PER_TEAM - nc - na)), ...pl("c", D.coaches, nc), ...pl("a", D.analysts, na)]);
+  const megaCards = megaRosterCards(r, people, card);
+  r.queue = sh([...megaCards, ...(useIgl ? plIgl : n => pl("p", D.players, n))(Math.max(N * 5, N * CARDS_PER_TEAM - nc - na)), ...pl("c", D.coaches, nc), ...pl("a", D.analysts, na)]);
   Object.assign(r, { st: "auction", bidFeed: [], offeredCards: [], postMode: null, postResult: null, poll: null, left: [], pool, idx: 0, cur: null, tk: 0, sob: 0, sale: null, offers: [], oid: 0, sid: 0 });
   runAuction(r);
+}
+// Apoiador Mega: quem entra na sala com o escudo próprio leva o elenco dele para o leilão (qualquer técnico pode dar lance)
+function megaRosterCards(r, people, card) {
+  r.megaTeams = [];
+  const out = [], names = new Set(dat(r).teams.map(t => t.n.toLowerCase()));
+  for (const m of people) {
+    if (!String(m.logo || "").startsWith("escudo:")) continue;
+    const f = shieldById(m.logo.slice(7)), ro = f?.shield.roster;
+    if (!ro || activeSupportPlan(f.a) !== "mega") continue;
+    let team = (f.shield.name || "Time de " + m.name).slice(0, 24);
+    while (names.has(team.toLowerCase())) team += " ✦";
+    names.add(team.toLowerCase());
+    r.megaTeams.push({ n: team, s: f.shield.tag || tagOf(team), logo: futuryAuth.shieldUrl(f.a, f.slot), color: f.shield.color || undefined });
+    const base = who => { const e = futuryAuth.rosterEntry(ro, who); return { n: e.n, team, r: futuryAuth.rosterOvr(e.xp), photo: futuryAuth.rosterPhotoUrl(f.a, f.slot, who) || undefined, fl: "brazil", mega: { id: m.logo.slice(7), who } }; };
+    ro.p.forEach((e, i) => out.push(card("p", { ...base("p" + i), role: e.role, ...(e.igl && { igl: 1 }) })));
+    if (THEMES[r.cfg.theme]?.staff !== false) { if (ro.c) out.push(card("c", base("c"))); if (ro.a) out.push(card("a", base("a"))); }
+  }
+  return out;
+}
+// evolução do elenco Mega: cada abate vale 1 ponto, o Booyah vale 2; a cada 15 pontos, +1 de OVR (até 99)
+function megaXp(card, add) {
+  if (!card?.mega || !(add > 0)) return;
+  const f = shieldById(card.mega.id), e = f && futuryAuth.rosterEntry(f.shield.roster, card.mega.who);
+  if (e && e.n === card.n) e.xp = (e.xp || 0) + add;
 }
 function runAuction(r) { clearInterval(r.iv); r.iv = setInterval(() => tick(r), 100); next(r); }
 function next(r) {
@@ -3136,6 +3162,7 @@ function recordResults(r,prior,result,cs=[]){
     for(const p of team.p){
       const id=team.id+":"+p.id, gain=(c.mvp.get(id)?.kills||0)-(prior.get(id)||0);
       kills+=gain;
+      if(c.mode==="br")megaXp(p,gain+(team.id===booyah?2:0));
       if(!p.fictional&&c.mode==="br")markResult("playerKills","playerDrop",gain,{mode:"br",name:p.n,club:p.team,coach:member?.name,team:team.name},member);
       if(!p.fictional&&gain>=3){
         const key=JSON.stringify([r.cfg.theme,p.team,p.n]);
@@ -3143,6 +3170,7 @@ function recordResults(r,prior,result,cs=[]){
         if (p.r < MAX_OVR) p.r++;
       }
     }
+    if (c.mode === "br") for (const st of [team.c, team.a]) megaXp(st, Math.floor(kills / 4) + (team.id === booyah ? 2 : 0));
     if (member && c.mode === "br") {
       const info = { mode: "br", coach: member.name, team: team.name };
       markResult("teamKills", "teamDrop", kills, info, member);
@@ -3386,6 +3414,11 @@ app.get("/escudo/:id", (req, res) => {
   const found = shieldById(String(req.params.id));
   if (!found) return res.status(404).end();
   res.set({ "Content-Type": "image/" + found.shield.type, "Cache-Control": "public, max-age=86400", "X-Content-Type-Options": "nosniff", "Content-Security-Policy": "default-src 'none'" }).send(Buffer.from(found.shield.data, "base64"));
+});
+app.get("/elenco/:id/:who", (req, res) => {
+  const found = shieldById(String(req.params.id)), e = found && futuryAuth.rosterEntry(found.shield.roster, String(req.params.who));
+  if (!e?.photo) return res.status(404).end();
+  res.set({ "Content-Type": "image/" + e.photo.type, "Cache-Control": "public, max-age=86400", "X-Content-Type-Options": "nosniff", "Content-Security-Policy": "default-src 'none'" }).send(Buffer.from(e.photo.data, "base64"));
 });
 // planos de apoio para a página inicial (preços em centavos)
 app.get("/api/plans",(req,res)=>res.set("Cache-Control","public, max-age=300").json({plans:Object.entries(supportPlans).map(([id,p])=>({id,name:p.name,cents:p.cents,monthlyCents:p.monthlyCents,reroute:REROUTE_USES[id]||0}))}));

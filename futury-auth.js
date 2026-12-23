@@ -13,7 +13,15 @@ const specialOf=a=>{const k=key(a.nick);if(k==="lucas9")return a.idealizadorBadg
 const SHIELD_SLOTS=2;
 const shieldId=(a,slot)=>hash("escudo:"+key(a.nick)).slice(0,16)+slot;
 const shieldUrl=(a,slot)=>a?.shields?.[slot]?"/escudo/"+shieldId(a,slot)+"?v="+a.shields[slot].v:null;
-const shieldList=a=>Array.from({length:SHIELD_SLOTS},(_,slot)=>a?.shields?.[slot]?{slot,url:shieldUrl(a,slot),name:a.shields[slot].name||"",tag:a.shields[slot].tag||"",color:a.shields[slot].color||""}:null);
+const shieldList=a=>Array.from({length:SHIELD_SLOTS},(_,slot)=>a?.shields?.[slot]?{slot,url:shieldUrl(a,slot),name:a.shields[slot].name||"",tag:a.shields[slot].tag||"",color:a.shields[slot].color||"",roster:rosterPublic(a,slot)}:null);
+// elenco do time próprio (Apoiador Mega): 4 a 6 jogadores, 1 coach e 1 analista; todos começam com 85 e sobem com as partidas
+const ROSTER_ROLES=["RUSHER","SNIPER","BOMBER"],ROSTER_BASE=85,ROSTER_XP_STEP=15;
+const rosterOvr=xp=>Math.min(99,ROSTER_BASE+Math.floor((xp||0)/ROSTER_XP_STEP));
+const rosterWho=r=>[...(r?.p||[]).map((_,i)=>"p"+i),...(r?.c?["c"]:[]),...(r?.a?["a"]:[])];
+const rosterEntry=(r,who)=>who==="c"?r?.c:who==="a"?r?.a:/^p[0-5]$/.test(who)?r?.p?.[+who.slice(1)]:null;
+const rosterPhotoUrl=(a,slot,who)=>{const e=rosterEntry(a?.shields?.[slot]?.roster,who);return e?.photo?"/elenco/"+shieldId(a,slot)+"/"+who+"?v="+e.photo.v:null};
+const rosterPublic=(a,slot)=>{const r=a?.shields?.[slot]?.roster;if(!r)return null;const one=(e,who)=>e&&{n:e.n,ovr:rosterOvr(e.xp),xp:e.xp||0,photo:rosterPhotoUrl(a,slot,who),...(e.role&&{role:e.role}),...(e.igl&&{igl:1})};
+  return {p:r.p.map((e,i)=>one(e,"p"+i)),c:one(r.c,"c"),a:one(r.a,"a")}};
 const SHIELD_MAGIC={webp:b=>b.subarray(0,4).toString("latin1")==="RIFF"&&b.subarray(8,12).toString("latin1")==="WEBP",png:b=>b.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])),jpeg:b=>b[0]===0xff&&b[1]===0xd8&&b[2]===0xff};
 // conta com plano ativo e cargo "Apoiador...": o selo do plano já diz isso, então não mostra o cargo repetido
 const supportOnlyRole=a=>!!activeSupportPlan(a)&&/^apoiador/i.test(String(specialOf(a)?.role||"").trim());
@@ -238,6 +246,35 @@ module.exports=function install(socket,read,save,members,limited,onIdentity,sand
     if(!next?.data)throw Error();
     a.shields[slot]=next;persist(all);return {account:publicAccount(a)};
   });
+  // elenco do time próprio: troca nomes, funções e IGL; quem mantém o nick mantém a evolução e a foto
+  reply("ftRoster",({token:raw,slot,roster})=>{
+    const all=accounts(),[a]=authenticated(raw,all);
+    if(!Number.isInteger(slot)||slot<0||slot>=SHIELD_SLOTS||activeSupportPlan(a)!=="mega")throw Error();
+    const sh=a.shields?.[slot];if(!sh?.data)throw Error();
+    if(roster===null){delete sh.roster;persist(all);return {account:publicAccount(a)};}
+    if(!roster||typeof roster!=="object"||!Array.isArray(roster.p))throw Error();
+    const clean=v=>{if(typeof v!=="string")throw Error();v=v.normalize("NFC").trim().replace(/\s+/g," ");if(!v||[...v].length>16)throw Error();return v};
+    const old=sh.roster||{},same=(e,n)=>e&&e.n.toLowerCase()===n.toLowerCase();
+    const keep=(prev,n)=>({n,...(prev?.xp&&{xp:prev.xp}),...(prev?.photo&&{photo:prev.photo})});
+    if(roster.p.length<4||roster.p.length>6)throw Error();
+    let igls=0;const seen=new Set();
+    const p=roster.p.map(x=>{const n=clean(x?.n);if(seen.has(n.toLowerCase()))throw Error();seen.add(n.toLowerCase());
+      const role=String(x.role||"").toUpperCase();if(!ROSTER_ROLES.includes(role))throw Error();if(x.igl)igls++;
+      return {...keep((old.p||[]).find(e=>same(e,n)),n),role,...(x.igl&&{igl:1})}});
+    if(igls>1)throw Error();
+    const c=clean(roster.c?.n),an=clean(roster.a?.n);
+    sh.roster={p,c:keep(same(old.c,c)?old.c:null,c),a:keep(same(old.a,an)?old.a:null,an)};
+    persist(all);return {account:publicAccount(a)};
+  });
+  reply("ftRosterPhoto",({token:raw,slot,who,image})=>{
+    const all=accounts(),[a]=authenticated(raw,all);
+    if(!Number.isInteger(slot)||slot<0||slot>=SHIELD_SLOTS||activeSupportPlan(a)!=="mega")throw Error();
+    const e=rosterEntry(a.shields?.[slot]?.roster,String(who));if(!e)throw Error();
+    if(image===null){delete e.photo;persist(all);return {account:publicAccount(a)};}
+    const m=typeof image==="string"&&/^data:image\/(webp|png|jpeg);base64,([A-Za-z0-9+/]+={0,2})$/.exec(image);if(!m)throw Error();
+    const bytes=Buffer.from(m[2],"base64");if(bytes.length<64||bytes.length>30000||!SHIELD_MAGIC[m[1]](bytes))throw Error();
+    e.photo={type:m[1],data:m[2],v:Date.now()};persist(all);return {account:publicAccount(a)};
+  });
   reply("ftLogout",({token:raw})=>{
     const all=accounts(),[a,digest]=authenticated(raw,all);delete a.sessions[digest];persist(all);onIdentity(null);return {};
   });
@@ -257,3 +294,6 @@ module.exports.setTeamLookup=f=>{teamLookup=f};
 module.exports.shieldId=shieldId;
 module.exports.shieldUrl=shieldUrl;
 module.exports.SHIELD_SLOTS=SHIELD_SLOTS;
+module.exports.rosterOvr=rosterOvr;
+module.exports.rosterEntry=rosterEntry;
+module.exports.rosterPhotoUrl=rosterPhotoUrl;
