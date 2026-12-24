@@ -4090,7 +4090,7 @@ io.on("connection", s => {
   });
   const ctx = () => { const r = rooms[s.data.room]; const m = r && r.members.find(x => x.sid == s.id); return m && {r,m}; };
   const host = () => { const x = ctx(); return x && x.r.host == s.id ? x.r : null; };
-  futuryAuth(s,()=>site,saveSite,futuryMembers,event=>rateLimit(futuryLimits,ip+":"+event,12,60000),raw=>{
+  futuryAuth(s,()=>site,saveSite,futuryMembers,event=>rateLimit(futuryLimits,ip+":"+event,event==="ftRosterPhoto"?40:12,60000),raw=>{
     s.data.ftToken=raw;
     const x=ctx();if(x){x.m.ftToken=raw;push(x.r)}
   },SANDBOX_MODE,!!PILOT_LINKS);
