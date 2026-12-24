@@ -1500,6 +1500,212 @@
       "fl": "brazil",
       "role": "RUSHER",
       "photo": "/img/themes/yuta/portraits/influence-rage-inf-wf9.webp"
+    },
+    {
+      "n": "Joker7",
+      "team": "DUX INVICTUS",
+      "r": 96,
+      "fl": "brazil",
+      "role": "SNIPER",
+      "photo": "/img/themes/yuta/portraits/dux-invictus-dux-joker7.webp"
+    },
+    {
+      "n": "R7xy",
+      "team": "DUX INVICTUS",
+      "r": 95,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "photo": "/img/themes/yuta/portraits/dux-invictus-dux-r7xy.webp"
+    },
+    {
+      "n": "Lobatozk",
+      "team": "DUX INVICTUS",
+      "r": 91,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "photo": "/img/themes/yuta/portraits/dux-invictus-dux-lobatozk.webp"
+    },
+    {
+      "n": "Duvolt10",
+      "team": "CPT VOX E-SPORTS",
+      "r": 95,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "photo": "/img/themes/yuta/portraits/cpt-vox-e-sports-cpx-duvolt10.webp"
+    },
+    {
+      "n": "RUAN245",
+      "team": "CPT VOX E-SPORTS",
+      "r": 94,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "photo": "/img/themes/yuta/portraits/cpt-vox-e-sports-cpx-ruan245.webp"
+    },
+    {
+      "n": "Guifox7",
+      "team": "DUX INVICTUS",
+      "r": 88,
+      "fl": "brazil",
+      "role": "BOMBER",
+      "igl": true,
+      "photo": "/img/themes/yuta/portraits/dux-invictus-dux-guifox7.webp"
+    },
+    {
+      "n": "Brisa7",
+      "team": "VASCO ESPORTS",
+      "r": 88,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "photo": "/img/themes/yuta/portraits/vasco-esports-vg-brisa7.webp"
+    },
+    {
+      "n": "Neywp",
+      "team": "VASCO ESPORTS",
+      "r": 87,
+      "fl": "brazil",
+      "role": "SNIPER",
+      "igl": true,
+      "photo": "/img/themes/yuta/portraits/vasco-esports-vg-neywp.webp"
+    },
+    {
+      "n": "Jackmvp$",
+      "team": "LION KING ELITE",
+      "r": 91,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "2eni",
+      "team": "CPT VOX E-SPORTS",
+      "r": 88,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "igl": true,
+      "photo": "/img/themes/yuta/portraits/cpt-vox-e-sports-cpx-2eni.webp"
+    },
+    {
+      "n": "Rzn7",
+      "team": "VASCO ESPORTS",
+      "r": 83,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "photo": "/img/themes/yuta/portraits/vasco-esports-vg-rzn7.webp"
+    },
+    {
+      "n": "Theus29",
+      "team": "FURY",
+      "r": 93,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "photo": "/img/themes/yuta/portraits/padrao.webp"
+    },
+    {
+      "n": "celyxl",
+      "team": "FURY",
+      "r": 91,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "photo": "/img/themes/yuta/portraits/padrao.webp"
+    },
+    {
+      "n": "Gustodez",
+      "team": "FURY",
+      "r": 91,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "photo": "/img/themes/yuta/portraits/padrao.webp"
+    },
+    {
+      "n": "Mandelawp",
+      "team": "CPT VOX E-SPORTS",
+      "r": 85,
+      "fl": "brazil",
+      "role": "SNIPER",
+      "photo": "/img/themes/yuta/portraits/cpt-vox-e-sports-cpx-mandelawp.webp"
+    },
+    {
+      "n": "Sevex9",
+      "team": "LION KING ELITE",
+      "r": 84,
+      "fl": "brazil",
+      "role": "SNIPER"
+    },
+    {
+      "n": "Kgx7",
+      "team": "CPT VOX E-SPORTS",
+      "r": 86,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "photo": "/img/themes/yuta/portraits/cpt-vox-e-sports-cpx-kgx7.webp"
+    },
+    {
+      "n": "WhyzerxD",
+      "team": "LION KING ELITE",
+      "r": 83,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "Alexking7",
+      "team": "LION KING ELITE",
+      "r": 84,
+      "fl": "brazil",
+      "role": "SNIPER"
+    },
+    {
+      "n": "guerraxm",
+      "team": "FURY UNITED",
+      "r": 81,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "photo": "/img/themes/yuta/portraits/padrao.webp"
+    },
+    {
+      "n": "bigmac$",
+      "team": "FURY UNITED",
+      "r": 80,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "photo": "/img/themes/yuta/portraits/padrao.webp"
+    },
+    {
+      "n": "Lopezyou",
+      "team": "FURY UNITED",
+      "r": 81,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "photo": "/img/themes/yuta/portraits/padrao.webp"
+    },
+    {
+      "n": "Agu7!",
+      "team": "LION KING ELITE",
+      "r": 82,
+      "fl": "brazil",
+      "role": "RUSHER"
+    },
+    {
+      "n": "EASY",
+      "team": "DUX INVICTUS",
+      "r": 80,
+      "fl": "brazil",
+      "role": "SNIPER",
+      "photo": "/img/themes/yuta/portraits/dux-invictus-dux-easy.webp"
+    },
+    {
+      "n": "cf7mvp$",
+      "team": "FURY UNITED",
+      "r": 81,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "photo": "/img/themes/yuta/portraits/padrao.webp"
+    },
+    {
+      "n": "icebreak",
+      "team": "FURY UNITED",
+      "r": 82,
+      "fl": "brazil",
+      "role": "RUSHER",
+      "photo": "/img/themes/yuta/portraits/padrao.webp"
     }
   ],
   "coaches": [
