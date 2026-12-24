@@ -36,7 +36,7 @@ module.exports=function install(socket,read,save,members,limited,onIdentity,sand
     socket.on(event,(input,ack)=>{
       if(typeof ack!=="function")return;
       if((admin&&!socket.data.admin)||limited(event))return ack({ok:false});
-      try{ack({ok:true,...fn(input||{})})}catch{ack({ok:false})}
+      try{ack({ok:true,...fn(input||{})})}catch(e){ack({ok:false,...(e?.reason&&{reason:e.reason})})}
     });
   }
   function authenticated(raw,all){
@@ -184,12 +184,14 @@ module.exports=function install(socket,read,save,members,limited,onIdentity,sand
     const aliases=Object.values(all).filter(account=>account.active&&account.display&&key(account.display)===login);
     const a=Object.hasOwn(all,login)?all[login]:aliases.length===1?aliases[0]:null;
     if(!a?.active)throw Error();
+    const isTemporary=password===temporary(a)||(!!a.custom&&!a.tagPw&&password===a.role);
     if(a.password){
-      if(!bcrypt.compareSync(password,a.password))throw Error();
+      // quem usa a senha provisória numa conta já ativada recebe o motivo, em vez de achar que precisa ativar de novo
+      if(!bcrypt.compareSync(password,a.password))throw Object.assign(Error(),isTemporary?{reason:"activated"}:{});
       return session(a,all);
     }
-    if(password!==temporary(a)&&!(a.custom&&!a.tagPw&&password===a.role))throw Error(); // contas do painel criadas antes do NICK-TAG ainda entram com o cargo
-    if(typeof code!=="string"||hash(code.trim())!==a.activation)throw Error();
+    if(!isTemporary)throw Error(); // contas do painel criadas antes do NICK-TAG ainda entram com o cargo
+    if(typeof code!=="string"||hash(code.trim())!==a.activation)throw Object.assign(Error(),{reason:"code"});
     if(next==null)return {change:true,account:publicAccount(a)};
     validate(a,next,confirmation);a.password=bcrypt.hashSync(next,10);delete a.activation;a.sessions={};
     return session(a,all);
