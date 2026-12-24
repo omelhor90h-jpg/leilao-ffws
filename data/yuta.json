@@ -327,7 +327,8 @@
       "role": "BOMBER",
       "igl": true,
       "photo": "/img/themes/yuta/portraits/alpha-7-a7-sam7.webp",
-      "role2": "SNIPER"
+      "role2": "SNIPER",
+      "note": "🏆 Campeões da Copa Yuta Elite"
     },
     {
       "n": "Nikeboy",
@@ -343,7 +344,8 @@
       "r": 96,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/img/themes/yuta/portraits/alpha-7-a7-jnmvp7.webp"
+      "photo": "/img/themes/yuta/portraits/alpha-7-a7-jnmvp7.webp",
+      "note": "🏆 Campeões da Copa Yuta Elite"
     },
     {
       "n": "MitoMvp",
@@ -351,7 +353,8 @@
       "r": 97,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/img/themes/yuta/portraits/alpha-7-a7-mitomvp.webp"
+      "photo": "/img/themes/yuta/portraits/alpha-7-a7-mitomvp.webp",
+      "note": "🏆 Campeões da Copa Yuta Elite"
     },
     {
       "n": "Queirozz",
@@ -359,7 +362,8 @@
       "r": 97,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/img/themes/br1/portraits/alpha7esports/drive-queiroz.webp"
+      "photo": "/img/themes/br1/portraits/alpha7esports/drive-queiroz.webp",
+      "note": "🏆 Campeões da Copa Yuta Elite"
     },
     {
       "n": "AFONSO7zz",
@@ -1728,7 +1732,8 @@
       "r": 95,
       "fl": "brazil",
       "photo": "/img/themes/ffcm/portraits/coachs/QUEIROZ.png",
-      "team": "ALPHA 7"
+      "team": "ALPHA 7",
+      "note": "🏆 Campeões da Copa Yuta Elite"
     },
     {
       "n": "SDZIN",
