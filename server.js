@@ -80,6 +80,9 @@ const { profileKey, rememberBest, profileStats, careerModes } = require("./profi
 let site = { notice: null, overrides: {}, feedback: [], poll: null };
 if (fs.existsSync(storeFile)) site = { ...site, ...JSON.parse(fs.readFileSync(storeFile, "utf8")) };
 site.feedback = (site.feedback || []).map(item => item.id ? item : { ...item, id: randomBytes(16).toString("hex") });
+// denúncias têm lista própria; as antigas, que ficavam junto dos feedbacks, vêm para cá
+site.reports = [...(site.reports || []), ...site.feedback.filter(item => item.report)].sort((a, b) => b.date - a.date);
+site.feedback = site.feedback.filter(item => !item.report);
 // Ranking semanal: quando o desempenho passou a ser salvo pela conta, a linha antiga (pelo nick) ficou parada
 // e a da conta cresceu separada. Junta as duas numa só.
 function mergeWeeklyAccountRows(coaches = {}) {
@@ -4168,7 +4171,7 @@ io.on("connection", s => {
       timingSafeEqual(digest(nick), digest(adminNick)) && timingSafeEqual(digest(password), digest(adminPassword));
     if (!s.data.admin) s.leave(ADMIN_METRICS_ROOM);
     s.emit("adminResult", s.data.admin);
-    if (s.data.admin) s.emit("adminData", { notice: activeNotice(), feedback: site.feedback, players: adminPlayers(), peaks: site.peaks || {}, now: nowCounts() });
+    if (s.data.admin) s.emit("adminData", { notice: activeNotice(), feedback: site.feedback, reports: site.reports, players: adminPlayers(), peaks: site.peaks || {}, now: nowCounts() });
   });
   s.on("adminLogout", () => { s.data.admin = false; s.leave(ADMIN_METRICS_ROOM); });
   s.on("adminMetricsLive", enabled => {
@@ -4284,7 +4287,7 @@ io.on("connection", s => {
     s.emit("feedbackResult", true);
     io.sockets.sockets.forEach(client => { if (client.data.admin) client.emit("adminFeedback", feedback); });
   });
-  // denúncia de alguém da sala: aparece no painel admin, junto dos feedbacks
+  // denúncia de alguém da sala: aparece no painel admin, na parte de denúncias
   s.on("report", (payload, reply) => {
     const done = ok => { if (typeof reply === "function") reply(ok); };
     const x = ctx(); if (!x || !payload || typeof payload !== "object") return done(false);
@@ -4296,11 +4299,11 @@ io.on("connection", s => {
     const said = (r.chat || []).filter(c => !c.system && c.name === target.name).slice(-5).map(c => "“" + String(c.sticker ? "[figurinha]" : c.text).slice(0, 120) + "”");
     const who = target.name + (loginOf(target) ? " (conta " + loginOf(target) + ")" : " (convidado)");
     const message = "Contra: " + who + " · Sala " + r.code + "\nMotivo: " + reason + (said.length ? "\nÚltimas mensagens: " + said.join(" ") : "");
-    const entry = { id: randomBytes(16).toString("hex"), name: "🚩 Denúncia de " + m.name + (loginOf(m) ? " (" + loginOf(m) + ")" : ""), message: message.slice(0, 1200), date: Date.now(), report: true };
-    const feedback = [entry, ...site.feedback].slice(0, 1000);
-    try { saveSite({ ...site, feedback }); } catch (error) { console.error("Falha ao salvar denúncia:", error.message); return done(false); }
+    const entry = { id: randomBytes(16).toString("hex"), name: m.name + (loginOf(m) ? " (" + loginOf(m) + ")" : ""), message: message.slice(0, 1200), date: Date.now(), report: true };
+    const reports = [entry, ...site.reports].slice(0, 1000);
+    try { saveSite({ ...site, reports }); } catch (error) { console.error("Falha ao salvar denúncia:", error.message); return done(false); }
     m.lastReport = Date.now();
-    io.sockets.sockets.forEach(client => { if (client.data.admin) client.emit("adminFeedback", feedback); });
+    io.sockets.sockets.forEach(client => { if (client.data.admin) client.emit("adminReports", reports); });
     done(true);
   });
   s.on("adminDeleteFeedback", (id, reply) => {
@@ -4317,6 +4320,21 @@ io.on("connection", s => {
       return reply(false);
     }
     io.sockets.sockets.forEach(client => { if (client.data.admin) client.emit("adminFeedback", feedback); });
+    reply(true);
+  });
+  s.on("adminDeleteReport", (id, reply) => {
+    if (typeof reply !== "function") return;
+    if (!s.data.admin || typeof id !== "string" || !site.reports.some(item => item.id === id)) return reply(false);
+    const reports = site.reports.filter(item => item.id !== id);
+    try { saveSite({ ...site, reports }); } catch (error) { console.error("Falha ao apagar denúncia:", error.message); return reply(false); }
+    io.sockets.sockets.forEach(client => { if (client.data.admin) client.emit("adminReports", reports); });
+    reply(true);
+  });
+  s.on("adminClearReports", reply => {
+    if (typeof reply !== "function") return;
+    if (!s.data.admin) return reply(false);
+    try { saveSite({ ...site, reports: [] }); } catch (error) { console.error("Falha ao apagar todas as denúncias:", error.message); return reply(false); }
+    io.sockets.sockets.forEach(client => { if (client.data.admin) client.emit("adminReports", []); });
     reply(true);
   });
   s.on("adminClearFeedback", reply => {
