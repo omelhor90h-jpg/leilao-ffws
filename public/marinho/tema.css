@@ -116,3 +116,7 @@ html[data-sponsor=marinho] .lm-cards:not(:empty){background:linear-gradient(120d
 html[data-sponsor=marinho] .mural-card .mural-caption small{line-height:1.1}
 html[data-sponsor=marinho] .mural-card .mural-caption b{line-height:1.06}
 html[data-sponsor=marinho] .mural-card .ewc-waist{top:12%;height:73%}
+.brand-pair button:disabled{opacity:1;filter:none;cursor:default;box-shadow:none!important;padding-bottom:0}
+#lmOpen:disabled{border-color:#2079c9!important}
+#ftOpenTeam:disabled{border-color:#8f46ca!important}
+.brand-pair button:disabled span{display:none}
