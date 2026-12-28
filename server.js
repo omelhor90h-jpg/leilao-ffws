@@ -11,6 +11,7 @@ const PUB = path.join(__dirname, "public"), THEMES = require("./data/themes.json
 for (const id of Object.keys(THEMES)) {
   DATA[id] = id === "yuta" && THEMES[id].locked
     ? { teams: [], players: [], coaches: [], analysts: [] }
+    : THEMES[id].rosterSource ? JSON.parse(JSON.stringify(require(`./data/${THEMES[id].rosterSource}.json`)))
     : require(`./data/${id}.json`);
 }
 let C9_PROFILES = {};
@@ -60,10 +61,7 @@ app.get("/api/data", (q, r) => { // fotos: public/photos/<tema>/{jogadores,coach
   const photos = {};
   for (const id in THEMES) {
     if (THEMES[id].locked) continue;
-    photos[id] = { p: {}, c: {}, a: {} };
-    for (const [k, dir] of [["p", "jogadores"], ["c", "coaches"], ["a", "analistas"]]) {
-      try { fs.readdirSync(path.join(PUB, "photos", id, dir)).forEach(f => { if (/\.(png|jpe?g|webp)$/i.test(f)) photos[id][k][nz(path.parse(f).name)] = `/photos/${id}/${dir}/${encodeURIComponent(f)}`; }); } catch {}
-    }
+    photos[id] = photoMap(id);
   }
   catalogJson = {body:Buffer.from(JSON.stringify({ themes: THEMES, teams: Object.fromEntries(Object.entries(DATA).map(([id, d]) => [id, d.teams])), photos, catalog: Object.fromEntries(Object.entries(DATA).filter(([id]) => !THEMES[id].locked).map(([id,d])=>[id, [["p",d.players],["c",d.coaches],["a",d.analysts]].flatMap(([k,items])=>items.map(({n,team,role,role2,fl,photo,igl,iglAlt,alt,note,r})=>({n,team,k,photo,role:role||(k==="c"?"COACH":"ANALISTA"),role2,fl,igl,iglAlt,alt,note,r}))) ])) }))};
   responseBody(q, r, catalogJson);
@@ -444,10 +442,11 @@ function botLineup(t) {
 }
 const nm = (r, id) => r.teams[id].name;
 // liga personalizada (Apoiador Mega): junta até 3 ligas de Battle Royale no mesmo leilão
-const mixable = id => Object.hasOwn(THEMES, id) && !THEMES[id].locked && !isFFCM(id) && id !== "nfa" && THEMES[id].formation !== false;
+const mixable = id => Object.hasOwn(THEMES, id) && !THEMES[id].locked && !isFFCM(id) && id !== "nfa" && THEMES[id].formation !== false && !THEMES[id].rosterSource;
 const mixOf = cfg => (cfg.mix || []).filter(id => id !== cfg.theme && mixable(id)).slice(0, 2);
 const photoMaps = {};
 function photoMap(id) {
+  id = THEMES[id]?.rosterSource || id;
   if (photoMaps[id]) return photoMaps[id];
   const out = { p: {}, c: {}, a: {} };
   for (const [k, dir] of [["p", "jogadores"], ["c", "coaches"], ["a", "analistas"]]) {

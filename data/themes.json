@@ -2,7 +2,8 @@
   "br": {
     "name": "FFWS-BR 26.2",
     "background": "/img/events/br.webp",
-    "champion": "FLUXO W7M"
+    "champion": "FLUXO W7M",
+    "edition": "2026 · Split 2"
   },
   "br1": {
     "name": "FFWS-BR 26.1",
@@ -16,7 +17,8 @@
       "cls": "top12",
       "groupCount": 4,
       "finalMax": 16
-    }
+    },
+    "edition": "2026 · Split 1"
   },
   "copa": {
     "name": "COPA FF 2026",
@@ -145,7 +147,8 @@
       "q": 6,
       "fin": "wb",
       "cls": "top12"
-    }
+    },
+    "champion": "ALPHA 7"
   },
   "nfa": {
     "name": "NFA Legends",
@@ -154,7 +157,8 @@
     "formation": false
   },
   "laff": {
-    "name": "LAFF 2026 Split 2"
+    "name": "LAFF 2026 Split 2",
+    "champion": "LOOPS"
   },
   "legends": {
     "name": "FFWS Legends"
@@ -528,5 +532,13 @@
       "groupCount": 3,
       "rushPoints": 110
     }
+  },
+  "marinho": {
+    "name": "Liga Marinho",
+    "edition": "Elenco provisório da FFWS-BR 26.2",
+    "rosterSource": "br",
+    "brand": "/marinho/logo.webp",
+    "brandLight": "/marinho/logo.webp",
+    "background": "/marinho/trofeu.webp"
   }
 }

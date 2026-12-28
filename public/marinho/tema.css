@@ -1,0 +1,118 @@
+@font-face{font-family:Marinho;src:url(/marinho/DharmaGothicM-ExBold.ttf) format("truetype");font-display:swap;font-weight:800}
+.lm-mark,.lm-prize,.lm-present,.lm-side{display:none}
+html[data-sponsor=marinho]:not([data-mode=light]){--y:#36ddff;--yt:#50ddff;--k:#03081c;--k2:#091739;--b2:#0e2249;--w:#f4faff;--mut:#adc1df;--ln:#25477f;--ov:#041232ee;--p:#358bff}
+html[data-sponsor=marinho] body.ft-home{background-image:radial-gradient(ellipse at top right,#004d9e,transparent 54%),linear-gradient(135deg,#010516,#061339 72%,#003070)!important;background-attachment:fixed}
+html[data-sponsor=marinho][data-mode=light] body.ft-home{background-image:linear-gradient(115deg,#e8f8ff,#ccdffa)!important;--yt:#004795}
+html[data-sponsor=marinho] .mural-cover{background:radial-gradient(ellipse at 5% -14%,#14e4fe 0,transparent 32%),radial-gradient(ellipse at 100% 25%,#056ce0,transparent 60%),linear-gradient(116deg,#012568,#030b32 58%,#032275);border-bottom:2px solid #27dcff;color:#fff}
+html[data-sponsor=marinho] .mural-wall{opacity:.55;mask-image:linear-gradient(95deg,transparent 0%,#000 33%,transparent 51%)}
+html[data-sponsor=marinho] .mural-cover:after{background:linear-gradient(0deg,#02071fd9,transparent 35%),radial-gradient(ellipse 50% 75% at 23% 65%,#00071a 0%,#030c35c9 54%,transparent 100%);pointer-events:none}
+html[data-sponsor=marinho] .lm-prize{display:block;position:absolute;right:4%;height:99%;width:47%;bottom:0;object-fit:contain;mask-image:linear-gradient(90deg,transparent,#000 23%,#000 82%,transparent),linear-gradient(transparent,#000 17%,#000 85%,transparent);mask-composite:intersect;pointer-events:none}
+html[data-sponsor=marinho] .lm-present{display:flex;align-items:center;gap:16px;margin-bottom:3.5vh;font:700 11px system-ui;letter-spacing:.18em;text-transform:uppercase;color:#a9d7ff}
+.lm-present img{width:clamp(125px,14vw,200px)}
+html[data-sponsor=marinho] .mural-content h1{font:800 clamp(86px,11.2vw,178px)/.94 Marinho,Impact,sans-serif;background:linear-gradient(#fff 23%,#d1e6fd 57%,#78a8e2);background-clip:text;color:transparent;filter:drop-shadow(3px 5px 0 #001039)}
+html[data-sponsor=marinho] .mural-champ{border-left:4px solid #1eeafa;padding:4px 9px;background:#03368d;color:white;letter-spacing:.16em}
+html[data-sponsor=marinho] .mural-content p:before{background:#14dafb}
+html[data-sponsor=marinho] .mural-content a{background:#020e2ccf;color:white;border-color:#65b3ed;border-radius:4px;font-weight:700}
+html[data-sponsor=marinho] .mural-content a:first-of-type,html[data-sponsor=marinho] .mural-content a:hover{color:#021038;background:linear-gradient(110deg,#14c5ff,#81f6ff);border-color:#51ffff}
+html[data-sponsor=marinho] .lm-side{display:block;position:absolute;right:2.5%;top:22%;writing-mode:vertical-rl;font:700 11px system-ui;letter-spacing:.48em;color:#adf4ff}
+html[data-sponsor=marinho] .mural-motion{background:#020c2fbb;border:1px solid #1d7bb5;color:#e4fbff}
+
+
+
+
+html[data-sponsor=marinho] #ftEntry{background:#04102f;border-color:#3786c9;color:#fff}
+html[data-sponsor=marinho] .ft-entry-hero{background:radial-gradient(ellipse at 90% 10%,#008bdb,transparent 60%),linear-gradient(130deg,#0c327e,#010b2c)}
+html[data-sponsor=marinho] .ft-entry-hero .ft-brand{width:126px;object-position:left}
+html[data-sponsor=marinho] .ft-entry-hero h2{font:800 46px/1 Marinho,Impact;text-transform:uppercase;color:white}
+html[data-sponsor=marinho] .ft-entry-hero>img{height:135px;border-radius:0;mask-image:radial-gradient(#000 52%,transparent 78%)}
+html[data-sponsor=marinho] .ft-entry-options :is(.ft-panel,details){border-color:#234877;background:#081e48}
+html[data-sponsor=marinho] .ft-entry-options .ft-pick{background:#053887;color:#f0fcff;border-color:#338eca}
+html[data-sponsor=marinho] #ftEntry p{color:#c9e4ff}
+@media(max-width:760px){
+html[data-sponsor=marinho] .lm-prize{width:76%;height:67%;right:-14%;bottom:32%;opacity:.94}
+html[data-sponsor=marinho] .mural-content{bottom:12%;left:16px;right:12px}
+html[data-sponsor=marinho] .mural-content h1{font-size:clamp(68px,18vw,105px)}
+html[data-sponsor=marinho] .lm-present{flex-direction:column;align-items:start;gap:7px;margin-bottom:24px;font-size:9px}
+html[data-sponsor=marinho] .lm-present img{width:112px}
+html[data-sponsor=marinho] .mural-content a{min-width:0;padding:0 12px;margin:0 4px 0 0;font-size:14px}
+
+html[data-sponsor=marinho] .ft-entry-hero h2{font-size:36px}}
+html[data-sponsor=marinho] :is(.mural-card,.lm-player .ph,.lot-card .ph){
+ background:#071525 url(/marinho/card.webp) center/130% 114% no-repeat!important;
+ clip-path:polygon(0 12%,12% 10%,20% 5%,43% 0,50% 3%,57% 0,80% 5%,88% 10%,100% 12%,100% 84%,97% 89%,58% 97%,50% 100%,42% 97%,3% 89%,0 84%);
+ border:0;border-radius:0;color:white;position:relative;isolation:isolate
+}
+html[data-sponsor=marinho] :is(.lm-player .ph,.lot-card .ph){aspect-ratio:.67;height:auto;flex:none}
+html[data-sponsor=marinho] :is(.lm-player .ph,.lot-card .ph)>:is(img,.ewc-waist),html[data-sponsor=marinho] .mural-portrait{position:absolute;top:12%;left:-6%;width:112%;height:74%;object-fit:cover;object-position:center top;clip-path:inset(0 13.5%);border-radius:0;mask-image:linear-gradient(#000 66%,transparent 96%)}
+html[data-sponsor=marinho] .mural-caption{inset:auto 9% 14%;text-align:center;padding:17% 0 3%;color:white;background:linear-gradient(transparent,#03112efc 54%,#021331 82%,transparent);clip-path:polygon(0 0,100% 0,100% 90%,50% 100%,0 90%);text-shadow:0 1px 3px black}
+html[data-sponsor=marinho] .mural-caption b{font:800 clamp(18px,1.8vw,30px)/1 Marinho,Impact;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-sponsor=marinho] .mural-caption small{color:#73ecff;letter-spacing:.1em;font-size:10px}
+html[data-sponsor=marinho] .mural-team{top:16%;right:11%;z-index:1;filter:drop-shadow(0 2px 3px #000)}
+html[data-sponsor=marinho] .mural-card{aspect-ratio:.67}
+html[data-sponsor=marinho] .lm-player{background:linear-gradient(108deg,#041335,#0a2e65);border-color:#5acfff;color:white}
+html[data-sponsor=marinho] .lm-player small{color:#b8d7ff}
+html[data-sponsor=marinho] .lm-rating{display:block;position:absolute;z-index:1;top:15%;left:12%;font:800 clamp(21px,2vw,38px)/1 Marinho,Impact;color:#fff;text-shadow:0 2px 4px #000}
+.lm-rating,.lm-cards{display:none}
+html[data-sponsor=marinho] .lm-cards:not(:empty){display:grid;grid-template-columns:repeat(5,1fr);gap:1.2%;padding:18px 2% 26px;background:radial-gradient(ellipse at 50% 140%,#0860af,#040e2d 78%);margin-bottom:20px}
+.lm-cards .mural-card{width:100%}.lm-cards .mural-card .ar-stamp,.lm-cards .mural-card .ar-bid{display:none}
+@media(max-width:680px){html[data-sponsor=marinho] .lm-cards:not(:empty){grid-template-columns:repeat(3,1fr)}.lm-cards .mural-card:nth-child(n+4){display:none}}
+
+#lmPartners[hidden],#lmCards[hidden]{display:none!important}
+html[data-sponsor=marinho] body.ft-home{background-image:linear-gradient(115deg,#041c53,#091230 44%,#2d0c4f 78%,#531686)!important}
+html[data-sponsor=marinho] .mural-cover{background:radial-gradient(ellipse at 0% 0%,#17c7ff,transparent 38%),radial-gradient(ellipse at 100% 75%,#a333ea,transparent 48%),linear-gradient(113deg,#0055c6,#0c1d63 45%,#55148e 82%,#972fc3)}
+html[data-sponsor=marinho] .mural-cover:after{background:linear-gradient(0deg,#0408229a,transparent 30%),radial-gradient(ellipse 52% 60% at 20% 64%,#001030ed,transparent 98%)}
+html[data-sponsor=marinho] .lm-prize{mask-image:radial-gradient(ellipse 48% 53% at 50% 50%,#000 50%,transparent 100%);mix-blend-mode:luminosity}
+.lm-duo{display:flex;align-items:center;gap:16px}.lm-duo img:last-child{width:62px}
+html[data-sponsor=marinho] .ft-entry-hero{background:linear-gradient(108deg,#034893,#092660 34%,#442080 68%,#851abe)}
+
+
+.lm-present .lm-ft{width:clamp(60px,6vw,92px);max-height:80px;object-fit:contain}
+html[data-sponsor=marinho] .lm-cards:not(:empty){background:linear-gradient(120deg,#023988,#071842 44%,#48117f)}
+@media(max-width:760px){html[data-sponsor=marinho] .lm-present{flex-direction:row;align-items:center;gap:10px}.lm-present .lm-ft{width:46px}.lm-duo img:last-child{width:44px}}
+
+
+
+
+#lmPartners{margin:18px 0 24px}
+#lmPartners[hidden],#lmPartners .sponsor-page[hidden]{display:none!important}
+#sponsorHeading{display:flex;align-items:center;gap:18px;margin:0 0 15px;font:800 13px system-ui;letter-spacing:.17em;text-transform:uppercase;color:var(--w)}
+#sponsorHeading:after{content:"";flex:1;height:2px;background:linear-gradient(90deg,#21c5ff,#9c4bed)}
+.brand-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.brand-pair button{position:relative;isolation:isolate;overflow:hidden;text-align:left;display:flex;align-items:center;justify-content:flex-start;gap:10px;height:176px;padding:0 5% 29px;border-radius:12px;color:#fff;box-shadow:none;transition:border-color .2s}
+#lmOpen{background:radial-gradient(ellipse at top right,#108ee6,transparent 69%),linear-gradient(110deg,#031d58,#044cbe);border:1px solid #2079c9;--edge:#65edff}
+#ftOpenTeam{background:radial-gradient(ellipse at top right,#c948ff,transparent 72%),linear-gradient(110deg,#200942,#651397);border:1px solid #8f46ca;--edge:#efacff}
+.brand-pair button:is(:hover,[aria-expanded=true]){border-color:var(--edge)!important;box-shadow:inset 0 -4px var(--edge)}
+.brand-pair button span{position:absolute;left:5%;bottom:14%;font:700 14px system-ui;letter-spacing:0;text-transform:none}
+.brand-pair span:after{content:" ＋";color:var(--edge)}
+.brand-pair [aria-expanded=true] span:after{content:" −"}
+.brand-word{width:45%;max-height:75px;object-fit:contain;object-position:left}
+#ftOpenTeam .brand-word{width:17%}
+#ftOpenTeam b{font:800 52px/1 Marinho,Impact,sans-serif;letter-spacing:.03em}
+.brand-art{position:absolute;z-index:-1;right:-3%;top:-3%;height:114%;width:53%;object-fit:contain;pointer-events:none}
+#lmOpen .brand-art{mask-image:radial-gradient(ellipse 49% 55%,black 40%,transparent 98%);mix-blend-mode:screen}
+#ftOpenTeam .brand-art{height:133%;top:-3%;right:0;filter:drop-shadow(-8px 6px 16px #27103388)}
+#lmPartners .sponsor-page{margin-top:12px;border:1px solid #2863a6;border-radius:12px;padding:20px;background:linear-gradient(120deg,#023583,#05183e 64%,#03275e);color:white}
+#lmPartners #ftPage{background:linear-gradient(120deg,#220c39,#391052);border-color:#8741b9}
+#lmPartners .ft-hero{margin-top:0}
+#lmPartners .ft-card{color:white;background:#210d33}
+#lmPartners .ft-card small{color:#e4c1ff}
+#lmPartners #lmCards{padding:10px 0;background:none;margin:0}
+.lm-tools,.lm-pager{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.lm-tools h3{font:800 33px/1 Marinho,Impact,sans-serif;text-transform:uppercase;margin:0;letter-spacing:.025em;color:white}
+.lm-tools select,.lm-pager button{background:#041838;color:white;border:1px solid #3872ba;max-width:100%}
+.lm-pager{justify-content:center;margin-top:8px;font-size:14px}
+.lm-pager button:disabled{opacity:.4;cursor:default}
+@media(max-width:680px){
+.brand-pair{grid-template-columns:1fr;gap:9px}.brand-pair button{height:126px}
+#ftOpenTeam b{font-size:38px}.brand-word{max-height:54px}.brand-pair button span{font-size:12px}
+#lmPartners .sponsor-page{padding:10px}.lm-tools select{width:100%}
+#lmCards .mural-caption b{font-size:16px}#lmCards .mural-caption small{font-size:8px}#lmCards .lm-rating{font-size:16px}
+}
+
+#homeAmateurs [data-quick-theme="marinho"]{background:linear-gradient(115deg,#062860,#081939);border-color:#2970cb;color:white}
+#homeAmateurs [data-quick-theme="marinho"] :is(small,strong){color:#e1f5ff}
+#homeAmateurs [data-quick-theme="marinho"][aria-pressed=true]{border-color:#51e7ff;box-shadow:0 0 0 1px #51e7ff;background:linear-gradient(110deg,#07479b,#102754)}
+.home-grid:has([data-quick-theme="marinho"][aria-pressed=true]){--y:#42dafa;--yt:#42dafa}
+html[data-sponsor=marinho] .mural-card .mural-caption small{line-height:1.1}
+html[data-sponsor=marinho] .mural-card .mural-caption b{line-height:1.06}
+html[data-sponsor=marinho] .mural-card .ewc-waist{top:12%;height:73%}
