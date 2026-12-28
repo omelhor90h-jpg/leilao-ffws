@@ -135,8 +135,7 @@
       "r": 93,
       "fl": "brazil",
       "role": "SNIPER",
-      "photo": "/img/themes/ffcm/portraits/jogadores/YAGO.png",
-      "note": "🏆 Campeões do FFCM-BR Split 2"
+      "photo": "/img/themes/ffcm/portraits/jogadores/YAGO.png"
     },
     {
       "n": "RAONE7",
@@ -144,8 +143,7 @@
       "r": 92,
       "fl": "brazil",
       "role": "SNIPER",
-      "photo": "/img/themes/ffcm/portraits/jogadores/RAONE7.png",
-      "note": "🏆 Campeões do FFCM-BR Split 2"
+      "photo": "/img/themes/ffcm/portraits/jogadores/RAONE7.png"
     },
     {
       "n": "RIGBY245",
@@ -153,8 +151,7 @@
       "r": 93,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/img/themes/ffcm/portraits/jogadores/RIGBY245.png",
-      "note": "🏆 Campeões do FFCM-BR Split 2"
+      "photo": "/img/themes/ffcm/portraits/jogadores/RIGBY245.png"
     },
     {
       "n": "GENERAL!",
@@ -162,8 +159,7 @@
       "r": 80,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/img/themes/ffcm/portraits/jogadores/GENERAL!.png",
-      "note": "🏆 Campeões do FFCM-BR Split 2"
+      "photo": "/img/themes/ffcm/portraits/jogadores/GENERAL!.png"
     },
     {
       "n": "MTSEXY.",
@@ -171,8 +167,7 @@
       "r": 91,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/img/themes/ffcm/portraits/jogadores/MTSEXY..png",
-      "note": "🏆 Campeões do FFCM-BR Split 2"
+      "photo": "/img/themes/ffcm/portraits/jogadores/MTSEXY..png"
     },
     {
       "n": "MOTOVEA",
@@ -244,7 +239,8 @@
       "r": 91,
       "fl": "brazil",
       "role": "SNIPER",
-      "photo": "/img/themes/ffcm/portraits/jogadores/NIKEBOY.png"
+      "photo": "/img/themes/ffcm/portraits/jogadores/NIKEBOY.png",
+      "note": "🏆 Campeões do FFCM-BR Split 2"
     },
     {
       "n": "SAM7",
@@ -252,7 +248,8 @@
       "r": 91,
       "fl": "brazil",
       "role": "SNIPER",
-      "photo": "/img/themes/ffcm/portraits/jogadores/SAM7.png"
+      "photo": "/img/themes/ffcm/portraits/jogadores/SAM7.png",
+      "note": "🏆 Campeões do FFCM-BR Split 2"
     },
     {
       "n": "MITOMVP",
@@ -260,7 +257,8 @@
       "r": 99,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/img/themes/ffcm/portraits/jogadores/MITOMVP.png"
+      "photo": "/img/themes/ffcm/portraits/jogadores/MITOMVP.png",
+      "note": "🏆 Campeões do FFCM-BR Split 2"
     },
     {
       "n": "JNMVP7",
@@ -268,7 +266,8 @@
       "r": 94,
       "fl": "brazil",
       "role": "RUSHER",
-      "photo": "/img/themes/ffcm/portraits/jogadores/JNMVP7.png"
+      "photo": "/img/themes/ffcm/portraits/jogadores/JNMVP7.png",
+      "note": "🏆 Campeões do FFCM-BR Split 2"
     },
     {
       "n": "IGOR7",
@@ -364,8 +363,7 @@
       "team": "LOS",
       "r": 85,
       "fl": "brazil",
-      "photo": "/img/themes/ffcm/portraits/coachs/LIP%C3%83O.png",
-      "note": "🏆 Campeões do FFCM-BR Split 2"
+      "photo": "/img/themes/ffcm/portraits/coachs/LIP%C3%83O.png"
     },
     {
       "n": "PUTSGRILO",
@@ -393,7 +391,8 @@
       "team": "ALPHA7",
       "r": 95,
       "fl": "brazil",
-      "photo": "/img/themes/ffcm/portraits/coachs/QUEIROZ.png"
+      "photo": "/img/themes/ffcm/portraits/coachs/QUEIROZ.png",
+      "note": "🏆 Campeões do FFCM-BR Split 2"
     },
     {
       "n": "WF9",
@@ -424,8 +423,7 @@
       "team": "LOS",
       "r": 85,
       "fl": "brazil",
-      "photo": "/img/themes/ffcm/portraits/analistas/JAYA.png",
-      "note": "🏆 Campeões do FFCM-BR Split 2"
+      "photo": "/img/themes/ffcm/portraits/analistas/JAYA.png"
     },
     {
       "n": "CORREIA",
@@ -438,7 +436,8 @@
       "n": "LUBILU",
       "team": "ALPHA7",
       "r": 93,
-      "fl": "brazil"
+      "fl": "brazil",
+      "note": "🏆 Campeões do FFCM-BR Split 2"
     },
     {
       "n": "PEDRO",

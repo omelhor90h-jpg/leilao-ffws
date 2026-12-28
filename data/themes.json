@@ -167,7 +167,8 @@
     "name": "FFCM-BR Split 2",
     "background": "/img/events/ffcm.webp",
     "mode": "4v4",
-    "locked": false
+    "locked": false,
+    "champion": "ALPHA7"
   },
   "ffcm1": {
     "name": "FFCM-BR Split 1",
