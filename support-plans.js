@@ -39,9 +39,7 @@ const isOwnerAccount = account => !!account?.active && OWNER_NICKS.includes(Stri
 // contas com o selo do plano em outra cor (login, minúsculo)
 const BADGE_TONES = { duipt: "blue" };
 const badgeToneOf = account => BADGE_TONES[String(account?.nick || "").normalize("NFC").toLowerCase()] || undefined;
-const {partnerMega}=require("./partner-accounts");
 function activeSupportPlan(account, now = Date.now()) {
-  if (partnerMega(account)) return "mega";
   // conta do dono do site: todos os benefícios, sem precisar registrar pagamento
   if (account?.active && OWNER_NICKS.includes(String(account.nick || "").normalize("NFC").toLowerCase())) return "mega";
   const support = account?.support ?? (process.env.FFWS_SANDBOX === "1" ? account?.testSupport : null);
