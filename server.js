@@ -1991,7 +1991,8 @@ const GAS_STACK = 3; // o gás acumula quando o time insiste em ficar fora da sa
 const SAFE_HEAL = 8, SAFE_HEAL_CAP = 150, SAFE_HEAL_GAS_WAIT = 4; // cura passiva na safe: +HP/lance até SAFE_HEAL_CAP (sem kit não enche); só volta SAFE_HEAL_GAS_WAIT lances depois de sair do gás, pra tankar gás deixar sequela
 const FLEE_REVIVE = .7;  // chance de revive de quem fugiu (o normal é .33), se tiver loja perto e 4 moedas
 const FIGHT_RANGE = 6.2; // % do mapa: quanto maior, mais longe os times brigam
-const KILL_RANGE = 8; // % do mapa: alcance de abate (~80m); de mais longe não mata (era 13,5)
+const KILL_RANGE_OLD = 8; // % do mapa: quedas que já estavam em andamento antes da regra de perto
+const KILL_RANGE = 5; // % do mapa: alcance de abate; de mais longe não mata, nem na briga do pouso
 const TRAVEL_END = .55; // ...e chegam na safe com 55% da queda (mapa usa a mesma conta)
 const LOOT_PHASE = .08; // começo da queda em que os times ficam lootando onde caíram (mapa usa a mesma conta)
 // Loot: cair dentro de uma cidade (perto da loja dela) deixa o time mais forte na queda.
@@ -2255,6 +2256,7 @@ function queda(r, c, want = {}) {
     healthTicks.push([ev.length, team.t.id, player.n, hp, Number(gas)]);
   }
   const geraVersion = want.geraPulseVersion ?? 4;
+  const killRange = want.nearKills ? KILL_RANGE : KILL_RANGE_OLD; // sem a marca: queda antiga refeita igual
   const damage = Object.fromEntries(r.teams.map(team => [team.id, 0]));
   const radioPicks = [];
   const roundPlayers = new Map(), leaderChanges = [];
@@ -2588,13 +2590,32 @@ function queda(r, c, want = {}) {
   }
   // Quebra de call: quem caiu no mesmo lugar troca tiro antes do resto da queda.
   const callMates = new Map();
-  for (const group of callGroups(r, drops)) {
+  const landing = callGroups(r, drops);
+  for (const [turn, group] of landing.entries()) {
     for (const id of group) callMates.set(id, group);
     ev.push({ t: "call", teams: group });
     const fights = group.length + Math.floor(Math.random() * group.length * 2);
     for (let i = 0; i < fights && alive.length > 1; i++) {
       const here = alive.filter(x => group.includes(x.t.id));
       if (here.length < 2) break;
+      if (want.nearKills) {
+        // só briga quem caiu perto de verdade; quem ainda vai brigar no pouso fica parado até resolver
+        const foes = x => here.filter(y => y !== x && y.up.length && dist(x, y) <= killRange);
+        const near = here.filter(x => foes(x).length).sort((a, b) => pw(a) - pw(b));
+        if (!near.length) break;
+        const victim = Math.random() < .65 ? near[0] : R(near), others = foes(victim);
+        const callW = x => pw(x) * x.up.length * (1 + ((c9Team(theme, x.t.logo)?.cwr ?? .5) - .5) * .35);
+        let roll = Math.random() * others.reduce((sum, x) => sum + callW(x), 0);
+        const attacker = others.find(x => (roll -= callW(x)) < 0) || others[0], from = ev.length;
+        knock(victim, attacker, dist(victim, attacker));
+        const waiting = new Set(landing.slice(turn).flat());
+        for (const x of alive) if (waiting.has(x.t.id)) {
+          x.hold = (x.hold || 0) + ev.length - from; x._posEv = -1;
+          const last = holds.findLast(h => h[2] === x.t.id);
+          if (last && last[1] === from) last[1] = ev.length; else holds.push([from, ev.length, x.t.id]);
+        }
+        continue;
+      }
       const weakest = here.slice().sort((a, b) => pw(a) - pw(b));
       const victim = Math.random() < .65 ? weakest[0] : R(here);
       const others = here.filter(x => x !== victim);
@@ -2893,7 +2914,7 @@ function queda(r, c, want = {}) {
     const aheadW = p => (ahead.has(p.a) ? 1 + AHEAD_BONUS : 1) * (ahead.has(p.v) ? 1 - AHEAD_BONUS * .7 : 1);
     const gasZc = zoneAt(zone, zoneP()), gasR = zoneR(), inGas = new Set(zoneP() >= .2 ? alive.filter(x => { const p = posAt(x); return Math.hypot(p.x - gasZc.x, p.y - gasZc.y) > gasR; }) : []);
     const cov = new Map(alive.map(x => { const p = posAt(x); return [x, Math.max(coverAt(map, p), houseNear(map, p, 2) ? .5 : 0)]; }));
-    const weight = p => p.d > KILL_RANGE ? 0 : frailty(p.v) * (p.v.heart ? 1.3 : 1) * (1 - COVER * cov.get(p.v)) * pw(p.a) * p.a.up.length * Math.exp(-p.d / FIGHT_RANGE) * STYLE_ATK[styleOf(p.a.t, theme)] * STYLE_EXP[styleOf(p.v.t, theme)] * (inGas.has(p.v) ? GAS_EXP : 1) * (1 + RADIO_BONUS * (p.a.radio || 0)) * aheadW(p) * (hasFresh(p.v) ? FRESH_REV_EXP : 1);
+    const weight = p => p.d > killRange ? 0 : frailty(p.v) * (p.v.heart ? 1.3 : 1) * (1 - COVER * cov.get(p.v)) * pw(p.a) * p.a.up.length * Math.exp(-p.d / FIGHT_RANGE) * STYLE_ATK[styleOf(p.a.t, theme)] * STYLE_EXP[styleOf(p.v.t, theme)] * (inGas.has(p.v) ? GAS_EXP : 1) * (1 + RADIO_BONUS * (p.a.radio || 0)) * aheadW(p) * (hasFresh(p.v) ? FRESH_REV_EXP : 1);
     // dois times muito perto sempre trocam tiro: se houver algum par assim, a próxima derrubada sai dele
     // quem está sozinho pode fugir desta troca (não cai agora) e ganha chance maior de salvar na loja
     // Regra de colisão: quando duas equipes trombam (<= effForceRange), elas param e trocam tiro!
@@ -2901,7 +2922,7 @@ function queda(r, c, want = {}) {
     const goingToSave = x => !x.heart && x.up.length <= 2 && x.down.length > 0 && upCoins(x) >= cost && coinPrio(x.t) !== "recursos" && (x.detour?.kind === "store" || !!storeNear(x));
     const fled = new Set(alive.filter(x => goingToSave(x) && Math.random() < (x.up.length === 1 ? .88 : .72)));
     for (const x of alive) x.colliding = false;
-    const effForceRange = Math.min(7.5, Math.max(3.2, zoneR() * .95));
+    const effForceRange = Math.min(want.nearKills ? killRange : 7.5, Math.max(3.2, zoneR() * .95));
     // Se um time está indo salvar (1-2 vivos), ele pode passar reto sem travar trocação (a menos que todos estejam salvando)
     const rawClose = pairs.filter(p => p.d <= effForceRange);
     if (fled.size && pairs.some(p => !fled.has(p.v) && !fled.has(p.a))) {
@@ -2922,7 +2943,7 @@ function queda(r, c, want = {}) {
     }
     // Em colisão direta (pointBlank/close), dá peso massivo aos pares mais colados para NUNCA ficarem se olhando
     const smartW = p => {
-      if (p.d > KILL_RANGE) return 0;
+      if (p.d > killRange) return 0;
       const base = pointBlank.length
         ? (p.v.heart ? 1.3 : 1) * (1 - COVER * cov.get(p.v)) * (pw(p.a) / Math.max(20, pw(p.v))) * p.a.up.length * Math.exp(-p.d / 1.4) * STYLE_ATK[styleOf(p.a.t, theme)] * STYLE_EXP[styleOf(p.v.t, theme)] * (inGas.has(p.v) ? GAS_EXP : 1) * (1 + RADIO_BONUS * (p.a.radio || 0)) * aheadW(p) * (hasFresh(p.v) ? FRESH_REV_EXP : 1)
         : weight(p) * (close.length ? Math.exp(-p.d / 1.6) * 8 : 1);
@@ -2987,7 +3008,7 @@ function queda(r, c, want = {}) {
     if (pointBlank.length > 2 && alive.length > 1) {
       const otherPB = pointBlank.filter(p => p.a !== pick.a && p.a !== pick.v && p.v !== pick.a && p.v !== pick.v && p.a.up.length && p.v.up.length);
       const pick2 = pickPair(otherPB);
-      if (pick2) resolveFight(pick2);
+      if (pick2 && (!want.nearKills || dist(pick2.v, pick2.a) <= killRange)) resolveFight(pick2);
     }
     // Todos os pares que trombaram (exceto quem está indo salvar 1/2 na loja) PARAM e trocam tiro (hold + engPairs)
     if (close.length) engaged = close.filter(p => !fled.has(p.v) && !fled.has(p.a));
@@ -3745,7 +3766,7 @@ function runPlay(r) {
   // guarda o que a queda muda, para poder refazer igual quando um técnico abre um barracão no meio
   const snap = c.mode == "br" ? structuredClone({ T: c.T, mvp: c.mvp, win: c.win, S: c.S, nextZone: c.nextZone, zoneHist: c.zoneHist, nextLoot: c.nextLoot, drops: c.drops, rots: c.rots, ready: c.ready }) : null;
   let seed = Math.floor(Math.random() * 2 ** 31);
-  const want = { barr: {}, manualBarr: true, radio: {}, gera: {}, geraUse: {}, reroute: {}, geraDirect: true, geraPulseVersion: 4 };
+  const want = { barr: {}, manualBarr: true, radio: {}, gera: {}, geraUse: {}, reroute: {}, geraDirect: true, geraPulseVersion: 4, nearKills: 1 };
   const s = c.S[c.si], br = c.mode === "br";
   const map = br ? mapFor(c.si + 1) : null;
   for (const [tid, on] of Object.entries(c.preRadio || {})) {
