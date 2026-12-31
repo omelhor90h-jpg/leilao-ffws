@@ -47,6 +47,25 @@ function assetCacheControl(file) {
   if (/\.(png|webp|jpe?g)$/i.test(file)) return "public, max-age=2592000";
   if (/\.(js|html|css)$/i.test(file)) return "no-cache";
 }
+// Liga Marinho programada: antes da data o site usa a página de antes dela, e a troca é sozinha
+const MARINHO_OPENS = Date.parse(process.env.FFWS_MARINHO_OPENS || "2027-01-03T00:00:00-03:00");
+const marinhoWaiting = () => Date.now() < MARINHO_OPENS;
+if (marinhoWaiting()) {
+  THEMES.marinho.locked = true;
+  const beforePage = { body: fs.readFileSync(path.join(__dirname, "views", "index-antes-marinho.html")) };
+  app.use((req, res, next) => {
+    if (!marinhoWaiting() || !["GET", "HEAD"].includes(req.method)) return next();
+    if (/^\/marinho(\/|$)/i.test(req.path)) return res.set("Cache-Control", "no-store").sendStatus(404);
+    if (req.path !== "/" && req.path !== "/index.html") return next();
+    return responseBody(req, res.type("html").set("Cache-Control", "no-cache"), beforePage);
+  });
+  const open = () => {
+    if (marinhoWaiting()) return setTimeout(open, Math.min(MARINHO_OPENS - Date.now() + 50, 3600000)).unref();
+    delete THEMES.marinho.locked; catalogJson = null;
+    console.log("Liga Marinho no ar.");
+  };
+  setImmediate(open);
+}
 app.use(imagensLeves(PUB, assetCacheControl));
 app.use(publicText(PUB));
 app.use(express.static(PUB, {setHeaders(res, file) {
@@ -58,12 +77,12 @@ let catalogJson;
 app.get("/api/data", (q, r) => { // fotos: public/photos/<tema>/{jogadores,coaches,analistas}/NOME.png
   r.type("json").set("Cache-Control","no-cache"); // sempre confere (ETag): foto ou carta nova aparece na hora
   if (catalogJson) return responseBody(q, r, catalogJson);
-  const photos = {};
+  const photos = {}, shown = ([id]) => id !== "marinho" || !THEMES[id].locked;
   for (const id in THEMES) {
     if (THEMES[id].locked) continue;
     photos[id] = photoMap(id);
   }
-  catalogJson = {body:Buffer.from(JSON.stringify({ themes: THEMES, teams: Object.fromEntries(Object.entries(DATA).map(([id, d]) => [id, d.teams])), photos, catalog: Object.fromEntries(Object.entries(DATA).filter(([id]) => !THEMES[id].locked).map(([id,d])=>[id, [["p",d.players],["c",d.coaches],["a",d.analysts]].flatMap(([k,items])=>items.map(({n,team,role,role2,fl,photo,igl,iglAlt,alt,note,r})=>({n,team,k,photo,role:role||(k==="c"?"COACH":"ANALISTA"),role2,fl,igl,iglAlt,alt,note,r}))) ])) }))};
+  catalogJson = {body:Buffer.from(JSON.stringify({ themes: Object.fromEntries(Object.entries(THEMES).filter(shown)), teams: Object.fromEntries(Object.entries(DATA).filter(shown).map(([id, d]) => [id, d.teams])), photos, catalog: Object.fromEntries(Object.entries(DATA).filter(([id]) => !THEMES[id].locked).map(([id,d])=>[id, [["p",d.players],["c",d.coaches],["a",d.analysts]].flatMap(([k,items])=>items.map(({n,team,role,role2,fl,photo,igl,iglAlt,alt,note,r})=>({n,team,k,photo,role:role||(k==="c"?"COACH":"ANALISTA"),role2,fl,igl,iglAlt,alt,note,r}))) ])) }))};
   responseBody(q, r, catalogJson);
 });
 
@@ -74,6 +93,7 @@ const storeDir = process.env.FFWS_DATA_DIR || path.join(__dirname, "var");
 const storeFile = path.join(storeDir, "site.json");
 const publicRankingCache = new Map();
 const rankOrderCache = new Map();
+const resenha = require("./resenha"); // brincadeiras em sala privada; a partida não conta
 const { profileKey, rememberBest, profileStats, careerModes } = require("./profile-stats");
 let site = { notice: null, overrides: {}, feedback: [], poll: null };
 if (fs.existsSync(storeFile)) site = { ...site, ...JSON.parse(fs.readFileSync(storeFile, "utf8")) };
@@ -552,6 +572,7 @@ function view(r, m) {
     o.offers = r.offers.map(f => ({ id: f.id, from: f.from, to: f.to, give: find(f.from, f.gid), want: find(f.to, f.wid) })).filter(f => (f.from == m.tid || f.to == m.tid) && f.give && f.want);
   }
   if (r.st == "champ") { const c = r.ch; const nextMap = c.mode === "br" && c.si < c.S.length ? mapFor(c.si + 1) : null; const nextLoot = nextMap && !c.live ? groundLootFor(c, nextMap) : []; const nextZone = nextMap && !c.live ? zoneFor(c) : null; const radioPlan = prepRadioView(c, m.tid, nextMap, nextZone); o.ch = { ...radioPlan, mode: c.mode || "4v4", q: c.q, days: c.days || 1, ids: c.mode === "br" && c.si < c.S.length ? stageIds(c, c.S[c.si]) : null, plan: c.plan || null, clsT: c.clsT || null, rep: c.rep || 0, clsRank: c.clsRank || null, ph: c.ph || null, tabs: c.tabs || null, phs: c.cls ? phaseLabels(c) : null, phIds: c.cls ? Object.fromEntries([...PHASES[c.cls].list.map(p => p.key), "final"].map(k => [k, c.phIds[k] || phaseIds(c, k, c.ranks)])) : null, cuts: c.cls && c.ph !== "final" ? phaseCuts(c) : null, fin: c.fin || null, finFmt: c.finFmt || null, rushPts: rushTarget(r, c), rush: c.mode === "br" && rushOn(c, c.S[Math.min(c.si, c.S.length - 1)]), auto: c.auto, nextAt: c.nextAt || null, speed: c.speed || 4, fmt: c.fmt, gr: c.gr, T: c.live && c.liveT ? c.liveT : c.T, hist: c.hist, last: c.last, S: c.S.map(s => s.n), si: c.si, champ: c.si >= c.S.length ? champion(r) : null, busy: c.busy, live:c.live?{...c.live,elapsed:Date.now()-c.live.start}:null, drops: c.drops || {}, rots: m.tid != null && c.rots?.[m.tid] ? { [m.tid]: c.rots[m.tid] } : {}, preRadio: !!(m.tid != null && (c.live ? c.liveCtx?.want?.radio?.[m.tid]?.some(order => order.pre) : c.preRadio?.[m.tid])), rotCount: Object.fromEntries(Object.entries(c.rots || {}).map(([id, l]) => [id, l?.length || 0])), /* rota: só o técnico do time vê a dele; os outros veem só quantos pontos */ ready: c.ready || {}, pick: c.pick ? { left: Math.max(0, c.pick.until - Date.now()) } : null, nextMap, nextZone: nextZone ? { sx: nextZone.sx ?? nextZone.x, sy: nextZone.sy ?? nextZone.y, d: nextZone.d } : null, nextStores: nextMap ? STORES[nextMap] || [] : [], nextCoins: nextMap ? COINS[nextMap] || [] : [], nextLoot, lootWeaponStats: nextLoot.length ? lootWeaponStatsFor(nextLoot, r.cfg.theme) : undefined, nextBarr: nextMap ? BARRACKS[nextMap] || [] : [], nextHearts: nextMap ? HEARTS[nextMap] || [] : [], draft: c.draft ? { stage: c.si, done: !!c.draft.doneAt, order: DRAFT_ORDER, chars: isFFCM(r.cfg.theme) ? FFCM_CHARS : CS_CHARS, list: c.draft.list.map(d => ({ a: d.a, b: d.b, mapNo: d.mapNo, map: d.map, bo: d.bo, ready: !!d.ready?.includes(m.tid), step: d.step, bans: d.bans, picks: d.picks, left: Math.max(0, d.t0 + DRAFT_MS - Date.now()) })) } : null, myPlayers: m.tid != null && m.tid >= 0 ? teamPlayersView(r, c, m.tid) : null }; if (o.ch.champ != null || c.mode === "br") o.ch.mvp = mvpRanking(c); o.ch.autoDay = c.autoDay ?? null; o.ch.curDay = c.S[c.si]?.day ?? null; }
+  if (r.rz && r.st === "champ" && r.ch.si >= r.ch.S.length) o.resenha = true; // só no resultado final
   if (o.ch && r.ch.ffcm) o.ch.ffcm = true;
   if (o.ch && r.ch.nfa) o.ch.nfa = true;
   if (o.ch?.mode === "br" && !r.ch.pick) {
@@ -994,15 +1015,16 @@ function award(r, c) {
   const { it, bid: p } = c; let by = c.by;
   if (by && (by.budget < p || !canBid(by, it))) by = null;
   if (!by) { r.left.push(it); return { id: ++r.sid, n: it.n, to: null, p: 0 }; }
-  by.budget -= p; it.paid = p; // quanto o técnico pagou pela carta
+  if (!resenha.free(r, by)) by.budget -= p;
+  it.paid = p; // quanto o técnico pagou pela carta
   let gone = null;
   if (!elig(by, it) && swapFits(by, it)) { // troca: a carta marcada sai e volta para o leilão
     if (it.k == "p") { gone = by.p[by.out]; by.p[by.out] = it; } else { gone = by[it.k]; by[it.k] = it; }
     by.out = null; r.left.push(gone); // a carta trocada vai para as sobras
   } else it.k == "p" ? by.p.push(it) : by[it.k] = it;
-  markPick(it, r.cfg.theme); // "jogador mais escolhido"
+  if (!r.rz) markPick(it, r.cfg.theme); // "jogador mais escolhido"
   const coach = r.members.find(m => m.tid === by.id && !m.spectator);
-  if (coach && !it.fictional) { // recorde: lance mais caro (geral e por modo: mapa aberto / 4v4)
+  if (coach && !it.fictional && !r.rz) { // recorde: lance mais caro (geral e por modo: mapa aberto / 4v4)
     const mk = r.cfg.mode === "4v4" ? "4v4" : "br", rec = { v: p, name: it.n, club: it.team, kind: it.k, coach: coach.name, team: by.name, theme: r.cfg.theme, at: Date.now() }, old = site.records || {};
     const top = p > (old.topBid?.v || 0), topM = p > (old.byMode?.[mk]?.topBid?.v || 0);
     const byTheme = { ...old.byTheme };
@@ -1342,7 +1364,7 @@ function draftApply(d, id) {
 }
 const draftAuto = theme => { const d = { bans: [[], []], picks: [[], []], step: 0 }; while (d.step < DRAFT_ORDER.length) draftApply(d, draftBot(d, null, theme)); return d; };
 const FFCM_POI_INDEX = [0, 0, 1, 2, 2, 3, 4, 4, 5, 6, 6];
-function csRound(map, n, teams, kit, coins, streak, theme, firstSideA, ffcm) {
+function csRound(map, n, teams, kit, coins, streak, theme, firstSideA, ffcm, rz) {
   const sideA = (firstSideA + (ffcm ? n - 1 : Math.floor((n - 1) / 3))) % 2;
   const [pn, px, py] = (CS_POIS[map] || CS_POIS.Bermuda)[ffcm ? FFCM_POI_INDEX[n - 1] : (n - 1) % 7];
   // compra
@@ -1363,6 +1385,7 @@ function csRound(map, n, teams, kit, coins, streak, theme, firstSideA, ffcm) {
     const pl = kit[ti][k], c9 = c9Player(theme, p.n);
     const c9Edge = c9 ? 1 + Math.min(.08, c9.kpm * .025 + (c9.hsPct || 0) * .001) : 1;
     return Math.max(5, er(team, p) - 45) * c9Edge * teamForm(team).k
+      * resenha.teamPower(rz, team.id) * (resenha.isBugged(rz, team, p) ? .05 : 1)
       * (1 + csPlayerCharBonus(p.n, pl.ch, theme)) * csPower(map, pl.w)
       * (pl.colete ? 1.08 : 1) * (pl.capacete ? 1.04 : 1) * (pl.gel ? 1.02 : 1) * (pl.granada ? 1.02 : 1);
   }));
@@ -1400,7 +1423,7 @@ function csGame(r, map, teams, lineups, chars, firstSideA = 0) {
   const kit = [0, 1].map(ti => [0, 1, 2, 3].map(k => ({ ch: chars?.[ti]?.[k] || "" }))), coins = [0, 1].map(() => [0, 0, 0, 0]), streak = [0, 0], sc = [0, 0], rounds = [];
   for (let n = 1; sc[0] < 6 && sc[1] < 6; n++) {
     coins.forEach(list => list.forEach((v, k) => list[k] = Math.min(CS_MAX, v + CS_INCOME[Math.min(10, n - 1)])));
-    const rd = csRound(map, n, teams, kit, coins, streak, r.cfg.theme, firstSideA, r.ch.ffcm);
+    const rd = csRound(map, n, teams, kit, coins, streak, r.cfg.theme, firstSideA, r.ch.ffcm, resenha.plan(r.rz));
     sc[rd.win]++; rd.sc = [...sc]; rounds.push(rd);
     for (const kl of rd.kills) if (!kl.z) lineups[kl.ks][kl.k].stats.kills++;
     // fim do round: quem morreu perde a arma e a proteção; utilitários são gastos; moedas por resultado, abates e drop
@@ -2393,7 +2416,7 @@ function queda(r, c, want = {}) {
   c.drops = {}; c.rots = {}; c.ready = {};
   const loot = Object.fromEntries(r.teams.map(t => [t.id, lootLevel(stores, drops[t.id])]));
   const alive = r.teams.map(t => ({
-    t, power: str(t) * (.8 + Math.random() * .4), loot: loot[t.id], lootPh: 1,
+    t, power: str(t) * (.8 + Math.random() * .4) * resenha.teamPower(want.rz, t.id), loot: loot[t.id], lootPh: 1,
     armor: loot[t.id] >= 3 ? 1 : 0, helmet: loot[t.id] >= 3 ? 1 : 0, gel: loot[t.id] >= 4 ? 1 : 0, hp: new Map(),
     up: [...t.p.slice(0, 4)], down: [], pc: {}
   }));
@@ -2467,7 +2490,7 @@ function queda(r, c, want = {}) {
       const c9W = c9 ? (1 + Math.min(.45, c9.kpm * .12) + Math.min(.3, (c9.fk || 0) * .5)) : 1;
       const weapW = wl ? Math.max(weaponScore(wl.a, d, vCov, theme), weaponScore(wl.b, d, vCov, theme), wl.th ? weaponScore(wl.th, d, vCov, theme) * .95 : 0) * (1 + ((wl.tier || 1) - 1) * .06) : 1;
       const habitW = playerHabitBonus(p, theme, d, vCov);
-      return roleW * ovrW * c9W * weapW * habitW;
+      return roleW * ovrW * c9W * weapW * habitW * (resenha.isBugged(want.rz, attacker.t, p) ? .001 : 1);
     });
     let roll = Math.random() * weights.reduce((a, b) => a + b, 0);
     return list.find((_, i) => (roll -= weights[i]) < 0) || list[0];
@@ -2483,7 +2506,7 @@ function queda(r, c, want = {}) {
       const c9W = c9 ? (0.85 + Math.min(.5, (c9.ff || 0) * .8)) * Math.max(.75, 1 - (c9.gloo || 0) * .025) : 1;
       const lowHpW = (victim.hp?.get(p) ?? 200) < 110 ? 1.35 : 1;
       const freshW = isFresh(victim, p) ? 4 : 1; // revivido nos primeiros instantes é o alvo mais fácil
-      return roleW * covW * c9W * lowHpW * freshW;
+      return roleW * covW * c9W * lowHpW * freshW * (resenha.isBugged(want.rz, victim.t, p) ? 25 : 1);
     });
     let roll = Math.random() * weights.reduce((a, b) => a + b, 0);
     const idx = list.findIndex((_, i) => (roll -= weights[i]) < 0);
@@ -3083,6 +3106,7 @@ function roundSummary({ n, day, winner, stats, players, ev }, highlights = false
   return { n, day, winner, stats, ...(!highlights && players ? { players } : {}), ev: highlights ? roundHighlights(ev) : ev.filter(event => event.t !== "move") };
 }
 function awardNextAuctionBonus(r) {
+  if (r.rz) return;
   const c = r.ch;
   const winner = champion(r);
   let order;
@@ -3124,6 +3148,7 @@ function periodEnd(period, id) {
   return Date.parse(id + "T03:00:00Z") + (period === "day" ? 1 : 7) * 86400000;
 }
 function recordResults(r,prior,result,cs=[]){
+  if (r.rz) return; // partida resenha não conta para nada
   const c=r.ch,table={...(site.playerRanking||{})}, coaches={...(site.coachRanking||{})};
   const at = Date.now(), week = weekStart(at), theme0 = r.cfg.theme;
   const periods = Object.entries(RANK_PERIODS).map(([name, p]) => {
@@ -3425,6 +3450,7 @@ app.get("/elenco/:id/:who", (req, res) => {
 // planos de apoio para a página inicial (preços em centavos)
 app.get("/api/plans",(req,res)=>res.set("Cache-Control","public, max-age=300").json({plans:Object.entries(supportPlans).map(([id,p])=>({id,name:p.name,cents:p.cents,monthlyCents:p.monthlyCents,reroute:REROUTE_USES[id]||0}))}));
 app.get("/api/sandbox",(req,res)=>res.set("Cache-Control","no-store").json({sandbox:SANDBOX_MODE,supportPilot:!!PILOT_LINKS}));
+app.get("/resenha", (req, res) => res.set({ "Cache-Control": "no-store", "X-Frame-Options": "DENY", "X-Robots-Tag": "noindex" }).sendFile(path.join(__dirname, "views", "resenha.html")));
 app.get("/assinaturas", (req, res) => {
   const money = (cents, digits = 2) => (cents / 100).toLocaleString("pt-BR", {
     style: "currency", currency: "BRL", maximumFractionDigits: digits
@@ -3588,6 +3614,7 @@ function playCsMatch(r, match, chars) {
   const draftSideA = match.draft?.a ?? teams[firstSideA].id;
   const teamChars = draftSideA === a ? chars : [chars[1], chars[0]];
   const game = csGame(r, match.maps[mapNo - 1], teams, stats, teamChars, firstSideA);
+  if (r.rz && (r.rz.win === a || r.rz.win === b)) r.rz.win = null; // vale para uma partida
   const start = Date.now(), offset = start - r.ch.csStage.start, duration = game.rounds.length * CS_ROUND_MS;
   match.run = {
     game, lineup, stats, end: start + duration + CS_GAP_MS,
@@ -3725,7 +3752,8 @@ function runPlay(r) {
   const priorKills=new Map([...c.mvp].map(([id,p])=>[id,p.kills]));
   // guarda o que a queda muda, para poder refazer igual quando um técnico abre um barracão no meio
   const snap = c.mode == "br" ? structuredClone({ T: c.T, mvp: c.mvp, win: c.win, S: c.S, nextZone: c.nextZone, zoneHist: c.zoneHist, nextLoot: c.nextLoot, drops: c.drops, rots: c.rots, ready: c.ready }) : null;
-  const seed = Math.floor(Math.random() * 2 ** 31), want = { barr: {}, manualBarr: true, radio: {}, gera: {}, geraUse: {}, reroute: {}, geraDirect: true, geraPulseVersion: 4 };
+  let seed = Math.floor(Math.random() * 2 ** 31);
+  const want = { barr: {}, manualBarr: true, radio: {}, gera: {}, geraUse: {}, reroute: {}, geraDirect: true, geraPulseVersion: 4 };
   const s = c.S[c.si], br = c.mode === "br";
   const map = br ? mapFor(c.si + 1) : null;
   for (const [tid, on] of Object.entries(c.preRadio || {})) {
@@ -3734,7 +3762,17 @@ function runPlay(r) {
   c.preRadio = {};
   const teamsAtStart = br ? structuredClone(r.teams) : null;
   const lineup = br ? teamsAtStart.map(t => t.p) : null;
+  if (br && r.rz) want.rz = resenha.plan(r.rz);
   let result = br ? quedaSeeded(r, c, seed, want) : { ev: [] };
+  if (br && want.rz?.win != null && (!stageIds(c, s) || stageIds(c, s).includes(want.rz.win))) {
+    // procura uma queda em que o time marcado vence, sem travar o servidor
+    for (const limit = Date.now() + 700; result.winner !== want.rz.win && Date.now() < limit;) {
+      Object.assign(c, structuredClone(snap));
+      seed = Math.floor(Math.random() * 2 ** 31);
+      result = quedaSeeded(r, c, seed, want);
+    }
+    r.rz.win = null;
+  }
   const ev = result.ev, cs = [];
   const drafted = c.drafted || {}; c.drafted = null;
   (s.gs || []).forEach((x, gi) => {
@@ -4172,6 +4210,8 @@ io.on("connection", s => {
     s.emit("adminResult", s.data.admin);
     if (s.data.admin) s.emit("adminData", { notice: activeNotice(), feedback: site.feedback, reports: site.reports, players: adminPlayers(), peaks: site.peaks || {}, now: nowCounts() });
   });
+  resenha.attach(s, { io, rooms, getSite: () => site, saveSite, matchesRoomPassword,
+    limited: (name, max) => rateLimit(adminAttempts, "resenha:" + name + ":" + ip, max, 60000) });
   s.on("adminLogout", () => { s.data.admin = false; s.leave(ADMIN_METRICS_ROOM); });
   s.on("adminMetricsLive", enabled => {
     if (!s.data.admin) return;
@@ -4473,6 +4513,7 @@ io.on("connection", s => {
     const reply = code => { if (typeof ack === "function") ack({ ok: !code, code }); };
     const r = host();
     if (!r || typeof payload?.open !== "boolean") return reply("room_password_error");
+    if (payload.open && r.rz) return reply("room_password_error"); // resenha nunca vira sala aberta
     if (payload.open) {
       r.cfg.open = true;
       delete r.roomPassword;
@@ -4863,7 +4904,7 @@ io.on("connection", s => {
   });
   s.on("auto", o => { const r = host(); if (r && r.st == "champ") { const c = r.ch; c.auto = 1; c.autoDay = o?.day && c.S[c.si]?.day != null ? c.S[c.si].day : null; if (c.pick) endPick(r, c); else play(r); } });
   s.on("pauseAuto", () => { const r = host(); if (r && r.st == "champ") { r.ch.auto = 0; r.ch.autoDay = null; r.ch.nextAt = null; clearTimeout(r.ch.nextTimer); push(r); } });
-  s.on("again", () => { const r = host(); if (!r) return; clearInterval(r.iv); clearTimeout(r.to); clearTimeout(r.poll?.timer); r.poll = null; clearTimeout(r.ch?.nextTimer); clearTimeout(r.ch?.pickTimer); clearInterval(r.ch?.draftIv); r.st = "lobby"; r.teams = []; r.ch = null; r.offers = []; r.members.forEach(m => { delete m.tid; m.ready = false; }); push(r); });
+  s.on("again", () => { const r = host(); if (!r) return; delete r.rz; clearInterval(r.iv); clearTimeout(r.to); clearTimeout(r.poll?.timer); r.poll = null; clearTimeout(r.ch?.nextTimer); clearTimeout(r.ch?.pickTimer); clearInterval(r.ch?.draftIv); r.st = "lobby"; r.teams = []; r.ch = null; r.offers = []; r.members.forEach(m => { delete m.tid; m.ready = false; }); push(r); });
   s.on("disconnect", () => {
     const x = ctx(); if (!x) return; const { r, m } = x;
     const old = s.id;

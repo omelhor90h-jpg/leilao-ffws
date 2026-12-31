@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Resenha · Leilão FFWS</title>
+<link rel="icon" href="/img/brand/leilao-ffws-logo-64.png">
+<style>
+@font-face{font-family:GFF;src:url(/fonts/gff-latin-regular.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:GFF;src:url(/fonts/gff-latin-bold.ttf);font-weight:700;font-display:swap}
+@font-face{font-family:GFF;src:url(/fonts/gff-latin-black.ttf);font-weight:900;font-display:swap}
+:root{color-scheme:dark;--bg:#14101b;--card:#1f1929;--line:#ffffff1f;--text:#fff7e8;--muted:#c8bbca;--gold:#ffd264;--red:#ff8f8f}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.5 GFF,system-ui,sans-serif}
+header{border-bottom:1px solid var(--line);background:#100d15}
+.wrap{width:min(1080px,calc(100% - 40px));margin-inline:auto}
+header .wrap{display:flex;gap:16px;align-items:center;padding:16px 0}
+h1{font-weight:900;font-size:22px;margin:0 auto 0 0}h2{font-weight:900;font-size:26px;margin:0}
+main{padding:28px 0 60px;display:grid;gap:24px}
+form{display:grid;gap:14px;max-width:420px}label{display:grid;gap:6px;color:var(--muted);font-size:14px}
+input{font:inherit;padding:11px 12px;border-radius:8px;border:1px solid #ffffff38;background:#0e0b13;color:var(--text);width:100%}
+button{font:700 15px GFF,system-ui,sans-serif;padding:10px 14px;border-radius:8px;border:1px solid #ffffff38;background:transparent;color:var(--text);cursor:pointer}
+button:hover{border-color:var(--gold)}button.go,button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1b1406}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+p{margin:0;color:var(--muted);max-width:68ch}#msg{color:var(--red);min-height:24px}
+.head{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+#teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.team{background:var(--card);border-radius:12px;padding:16px;display:grid;gap:12px;align-content:start}
+.team h3{margin:0;font-weight:900;font-size:18px;overflow-wrap:anywhere}.team h3 small{display:block;font-weight:400;font-size:14px;color:var(--muted)}
+.acts,.men{display:flex;flex-wrap:wrap;gap:8px}.men button{font-weight:400;padding:7px 11px}
+details{border-top:1px solid var(--line);padding-top:16px}summary{cursor:pointer;font-weight:700;margin-bottom:12px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>Painel resenha</h1><button id="out" hidden>Sair</button></div></header>
+<main class="wrap">
+<p id="msg" role="alert"></p>
+<form id="login"><h2>Entrar</h2><label>Nick<input name="nick" autocomplete="username" maxlength="128" required></label><label>Senha<input name="password" type="password" autocomplete="current-password" maxlength="256" required></label><button class="go">Entrar</button></form>
+<form id="enter" hidden><h2>Sala privada</h2><p>Use o código e a senha da sala. Ligue a resenha antes de a primeira carta ser vendida.</p><label>Código da sala<input name="code" autocomplete="off" maxlength="8" required></label><label>Senha da sala<input name="password" type="password" autocomplete="off" maxlength="64" required></label><button class="go">Abrir sala</button></form>
+<section id="room" hidden style="display:grid;gap:20px"><div class="head"><div><h2 id="roomName"></h2><p id="roomSay"></p></div><div class="acts"><button class="go" id="arm">Ligar resenha</button><button id="other">Trocar de sala</button></div></div><div id="teams"></div></section>
+<details id="access" hidden><summary>Acesso do jota99z</summary><form id="pass"><p id="passSay"></p><label>Senha nova do jota99z<input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="256" required></label><div class="acts"><button class="go">Salvar senha</button><button type="button" id="cut">Cortar acesso</button></div></form></details>
+</main>
+<script src="/socket.io/socket.io.js"></script>
+<script>
+const $=id=>document.getElementById(id),socket=io();let logged=false,state=null,shown='';
+const ask=(event,data)=>new Promise(done=>{const t=setTimeout(()=>done({ok:false,error:'O servidor não respondeu. Tente de novo.'}),6000),end=x=>{clearTimeout(t);done(x)};data===undefined?socket.emit(event,end):socket.emit(event,data,end)});
+const say=text=>{$('msg').textContent=text||''};
+function take(x,quiet){if(!x?.ok){if(!quiet)say(x?.error||'Não deu certo.');return false}state=x;say('');draw();return true}
+function draw(){
+ const r=state?.room;$('login').hidden=logged;$('out').hidden=!logged;$('enter').hidden=!logged||!!r;$('room').hidden=!logged||!r;$('access').hidden=!logged||!state?.admin;
+ if(state?.admin){$('passSay').textContent=state.hasPassword?'O jota99z já tem acesso. Uma senha nova derruba a antiga.':'O jota99z ainda não tem acesso. Deixe que ele escolha a senha e digite aqui.';$('cut').hidden=!state.hasPassword}
+ if(!r)return;
+ $('roomName').textContent=(r.name||'Sala')+' · '+r.code;$('arm').hidden=!r.canArm;
+ $('roomSay').textContent=r.done?'Partida encerrada.':r.armed?r.teams.length?'Resenha ligada. Booyah vale para a próxima '+(r.mode==='4v4'?'partida':'queda')+' do time, e jogador bugado fica assim até você tirar.':'Resenha ligada. Os times aparecem quando o leilão começar.':r.canArm?'Resenha desligada nesta sala.':'Já houve carta vendida, então esta partida conta para o ranking. Ligue na próxima.';
+ const key=JSON.stringify([r.armed,r.done,r.teams]);if(key===shown)return;shown=key;
+ const focus=document.activeElement?.dataset?.k;$('teams').replaceChildren(...(r.armed?r.teams:[]).map(t=>{
+  const box=document.createElement('article'),h=document.createElement('h3'),sm=document.createElement('small'),acts=document.createElement('div'),men=document.createElement('div');box.className='team';h.textContent=t.name;sm.textContent=t.human?'Técnico: '+t.coach:'Computador';h.append(sm);acts.className='acts';men.className='men';
+  const btn=(text,on,act)=>{const b=document.createElement('button');b.textContent=text;b.setAttribute('aria-pressed',on);b.dataset.k=JSON.stringify(act);b.disabled=r.done;b.onclick=async()=>take(await ask('resenhaAct',{...act,on:!on}));return b};
+  acts.append(btn('Dinheiro infinito',t.money,{kind:'money',team:t.id}),btn('Dar booyah',t.win,{kind:'win',team:t.id}));
+  men.append(...t.players.map(p=>btn(p.bug?p.n+' bugado':'Bugar '+p.n,p.bug,{kind:'bug',team:t.id,player:p.id})));box.append(h,acts,men);return box}));
+ if(focus)[...$('teams').querySelectorAll('button')].find(b=>b.dataset.k===focus)?.focus()
+}
+$('login').onsubmit=async e=>{e.preventDefault();const f=e.target,data={nick:f.nick.value.trim(),password:f.password.value};f.password.value='';
+ // o admin entra com o login dele; o jota99z, com o próprio
+ let x=await ask('resenhaLogin',data);if(!x.ok){const admin=await new Promise(done=>{const t=setTimeout(()=>done(false),4000);socket.once('adminResult',ok=>{clearTimeout(t);done(ok)});socket.emit('adminLogin',data)});if(admin)x=await ask('resenhaState')}
+ logged=x.ok;take(x)};
+$('enter').onsubmit=async e=>{e.preventDefault();const f=e.target,x=await ask('resenhaRoom',{code:f.code.value,password:f.password.value});if(take(x))f.reset()};
+$('arm').onclick=async()=>take(await ask('resenhaAct',{kind:'arm'}));
+$('other').onclick=()=>{state.room=null;shown='';paused=true;draw()};
+$('pass').onsubmit=async e=>{e.preventDefault();const f=e.target,x=await ask('resenhaPassword',f.password.value);f.reset();if(take(x))$('passSay').textContent='Senha salva. O jota99z já pode entrar nesta página.'};
+$('cut').onclick=async()=>{if(confirm('Cortar o acesso do jota99z?'))take(await ask('resenhaPassword',null))};
+const leave=text=>{logged=false;state=null;shown='';draw();say(text)};
+let paused=false;$('enter').addEventListener('submit',()=>{paused=false});
+$('out').onclick=()=>{socket.emit('resenhaLogout');socket.emit('adminLogout');leave('')};
+socket.on('resenhaOut',()=>leave('Seu acesso mudou. Entre de novo.'));socket.on('disconnect',()=>{if(logged)leave('A conexão caiu. Entre de novo.')});
+setInterval(async()=>{if(logged&&state?.room&&!paused){const x=await ask('resenhaState');if(!logged||paused)return;if(x.ok&&!x.room){take(x);say('A sala fechou ou ficou aberta.')}else take(x,true)}},2000);
+</script>
+</body></html>
