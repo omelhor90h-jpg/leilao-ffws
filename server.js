@@ -47,22 +47,14 @@ function assetCacheControl(file) {
   if (/\.(png|webp|jpe?g)$/i.test(file)) return "public, max-age=2592000";
   if (/\.(js|html|css)$/i.test(file)) return "no-cache";
 }
-// Liga Marinho programada: antes da data o site usa a página de antes dela, e a troca é sozinha
+// O campeonato Liga Marinho abre sozinho nesta data; o visual do site já é o dela
 const MARINHO_OPENS = Date.parse(process.env.FFWS_MARINHO_OPENS || "2027-01-03T00:00:00-03:00");
-const marinhoWaiting = () => Date.now() < MARINHO_OPENS;
-if (marinhoWaiting()) {
+if (Date.now() < MARINHO_OPENS) {
   THEMES.marinho.locked = true;
-  const beforePage = { body: fs.readFileSync(path.join(__dirname, "views", "index-antes-marinho.html")) };
-  app.use((req, res, next) => {
-    if (!marinhoWaiting() || !["GET", "HEAD"].includes(req.method)) return next();
-    if (/^\/marinho(\/|$)/i.test(req.path)) return res.set("Cache-Control", "no-store").sendStatus(404);
-    if (req.path !== "/" && req.path !== "/index.html") return next();
-    return responseBody(req, res.type("html").set("Cache-Control", "no-cache"), beforePage);
-  });
   const open = () => {
-    if (marinhoWaiting()) return setTimeout(open, Math.min(MARINHO_OPENS - Date.now() + 50, 3600000)).unref();
+    if (Date.now() < MARINHO_OPENS) return setTimeout(open, Math.min(MARINHO_OPENS - Date.now() + 50, 3600000)).unref();
     delete THEMES.marinho.locked; catalogJson = null;
-    console.log("Liga Marinho no ar.");
+    console.log("Campeonato Liga Marinho no ar.");
   };
   setImmediate(open);
 }

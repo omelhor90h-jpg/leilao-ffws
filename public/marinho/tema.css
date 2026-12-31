@@ -1,11 +1,12 @@
 @font-face{font-family:Marinho;src:url(/marinho/DharmaGothicM-ExBold.ttf) format("truetype");font-display:swap;font-weight:800}
 .lm-mark,.lm-prize,.lm-present,.lm-side{display:none}
 html[data-sponsor=marinho]:not([data-mode=light]){--y:#36ddff;--yt:#50ddff;--k:#03081c;--k2:#091739;--b2:#0e2249;--w:#f4faff;--mut:#adc1df;--ln:#25477f;--ov:#041232ee;--p:#358bff}
-html[data-sponsor=marinho] body.ft-home{background-image:radial-gradient(ellipse at top right,#004d9e,transparent 54%),linear-gradient(135deg,#010516,#061339 72%,#003070)!important;background-attachment:fixed}
+html[data-sponsor=marinho] body.ft-home{background:#031237 url(bg-01.png) center/cover fixed no-repeat!important}
 html[data-sponsor=marinho][data-mode=light] body.ft-home{background-image:linear-gradient(115deg,#e8f8ff,#ccdffa)!important;--yt:#004795}
-html[data-sponsor=marinho] .mural-cover{background:radial-gradient(ellipse at 5% -14%,#14e4fe 0,transparent 32%),radial-gradient(ellipse at 100% 25%,#056ce0,transparent 60%),linear-gradient(116deg,#012568,#030b32 58%,#032275);border-bottom:2px solid #27dcff;color:#fff}
+html[data-sponsor=marinho] .mural-cover{background:#041741 url(bg-01.png) center 22%/max(108%,360px) auto no-repeat;border-bottom:2px solid #27dcff;color:#fff}
+@media(max-aspect-ratio: 3/4){html[data-sponsor=marinho] .mural-cover{background-size:cover}}
 html[data-sponsor=marinho] .mural-wall{opacity:.55;mask-image:linear-gradient(95deg,transparent 0%,#000 33%,transparent 51%)}
-html[data-sponsor=marinho] .mural-cover:after{background:linear-gradient(0deg,#02071fd9,transparent 35%),radial-gradient(ellipse 50% 75% at 23% 65%,#00071a 0%,#030c35c9 54%,transparent 100%);pointer-events:none}
+html[data-sponsor=marinho] .mural-cover:after{background:linear-gradient(0deg,#0408229a,transparent 30%),radial-gradient(ellipse 52% 60% at 20% 64%,#001030ed,transparent 98%);pointer-events:none}
 html[data-sponsor=marinho] .lm-prize{display:block;position:absolute;right:4%;height:99%;width:47%;bottom:0;object-fit:contain;mask-image:linear-gradient(90deg,transparent,#000 23%,#000 82%,transparent),linear-gradient(transparent,#000 17%,#000 85%,transparent);mask-composite:intersect;pointer-events:none}
 html[data-sponsor=marinho] .lm-present{display:flex;align-items:center;gap:16px;margin-bottom:3.5vh;font:700 11px system-ui;letter-spacing:.18em;text-transform:uppercase;color:#a9d7ff}
 .lm-present img{width:clamp(125px,14vw,200px)}
@@ -21,7 +22,7 @@ html[data-sponsor=marinho] .mural-motion{background:#020c2fbb;border:1px solid #
 
 
 html[data-sponsor=marinho] #ftEntry{background:#04102f;border-color:#3786c9;color:#fff}
-html[data-sponsor=marinho] .ft-entry-hero{background:radial-gradient(ellipse at 90% 10%,#008bdb,transparent 60%),linear-gradient(130deg,#0c327e,#010b2c)}
+html[data-sponsor=marinho] .ft-entry-hero{background:#041741 url(bg-01.png) center 39%/cover no-repeat}
 html[data-sponsor=marinho] .ft-entry-hero .ft-brand{width:126px;object-position:left}
 html[data-sponsor=marinho] .ft-entry-hero h2{font:800 46px/1 Marinho,Impact;text-transform:uppercase;color:white}
 html[data-sponsor=marinho] .ft-entry-hero>img{height:135px;border-radius:0;mask-image:radial-gradient(#000 52%,transparent 78%)}
@@ -58,12 +59,12 @@ html[data-sponsor=marinho] .lm-cards:not(:empty){display:grid;grid-template-colu
 @media(max-width:680px){html[data-sponsor=marinho] .lm-cards:not(:empty){grid-template-columns:repeat(3,1fr)}.lm-cards .mural-card:nth-child(n+4){display:none}}
 
 #lmPartners[hidden],#lmCards[hidden]{display:none!important}
-html[data-sponsor=marinho] body.ft-home{background-image:linear-gradient(115deg,#041c53,#091230 44%,#2d0c4f 78%,#531686)!important}
-html[data-sponsor=marinho] .mural-cover{background:radial-gradient(ellipse at 0% 0%,#17c7ff,transparent 38%),radial-gradient(ellipse at 100% 75%,#a333ea,transparent 48%),linear-gradient(113deg,#0055c6,#0c1d63 45%,#55148e 82%,#972fc3)}
-html[data-sponsor=marinho] .mural-cover:after{background:linear-gradient(0deg,#0408229a,transparent 30%),radial-gradient(ellipse 52% 60% at 20% 64%,#001030ed,transparent 98%)}
+
+
+
 html[data-sponsor=marinho] .lm-prize{mask-image:radial-gradient(ellipse 48% 53% at 50% 50%,#000 50%,transparent 100%);mix-blend-mode:luminosity}
 .lm-duo{display:flex;align-items:center;gap:16px}.lm-duo img:last-child{width:62px}
-html[data-sponsor=marinho] .ft-entry-hero{background:linear-gradient(108deg,#034893,#092660 34%,#442080 68%,#851abe)}
+
 
 
 .lm-present .lm-ft{width:clamp(60px,6vw,92px);max-height:80px;object-fit:contain}
@@ -120,3 +121,17 @@ html[data-sponsor=marinho] .mural-card .ewc-waist{top:12%;height:73%}
 #lmOpen:disabled{border-color:#2079c9!important}
 #ftOpenTeam:disabled{border-color:#8f46ca!important}
 .brand-pair button:disabled span{display:none}
+
+/* Fundos da Liga Marinho por etapa da sala */
+html[data-theme=marinho] body[data-marinho-stage=lobby]{--lm-bg:url(bg-01.png);--lm-y:36%}
+html[data-theme=marinho] body[data-marinho-stage=auction]{--lm-bg:url(bg-02.png);--lm-y:55%}
+html[data-theme=marinho] body[data-marinho-stage=champ]{--lm-bg:url(bg-03.png);--lm-y:44%}
+html[data-theme=marinho] body[data-marinho-stage]:not([data-marinho-stage=""]){
+ background-image:var(--lm-bg)!important;
+ background-position:center var(--lm-y);background-size:cover;background-repeat:no-repeat;
+ background-attachment:fixed;--ov:rgba(2,10,39,.52)
+}
+html[data-theme=marinho][data-mode=light] body[data-marinho-stage]:not([data-marinho-stage=""])::before{background:#ecf6ffad}
+@media (orientation:portrait){
+ html[data-theme=marinho] body[data-marinho-stage]{--lm-y:50%}
+}
