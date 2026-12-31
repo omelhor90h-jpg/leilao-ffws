@@ -522,7 +522,7 @@ function view(r, m) {
   const hp = (t, p) => p && { ...p, r: hide(t) ? null : er(t, p), b: hide(t) ? 0 : Math.max(0, er(t, p) - p.r) }, hs = (t, s) => s && { ...s, r: hide(t) ? null : s.r }, blind = s => s && (r.cfg.hideOver ? { ...s, r: null } : s), pd = (t, x) => x && (hid(t) ? { ...x, paid: undefined, ...(r.st == "auction" || r.st == "sobras" ? { r: null, b: 0 } : {}) } : x); // pd: quem esconde o saldo esconde o valor pago e, durante o leilão, o over das cartas dele; carta à venda: over só aparece depois de comprada
   const leader = r.members.find(member => member.sid === r.host);
   const account = futuryAuth.identity(site, leader?.ftToken);
-  const futuryTheme = !!account && (account.custom ? account.tag?.toUpperCase() === "FUTURY" : !account.profileTeams?.length);
+  const futuryTheme = !!account && (account.custom ? isManager(account) || account.tag?.toUpperCase() === "FUTURY" : !account.profileTeams?.length);
   const o = { futuryTheme, mi: r.members.indexOf(m), code: r.code, st: r.st, host: m.sid == r.host, cfg: r.cfg, passwordSet: !!r.roomPassword, spectator: !!m.spectator, seat: !!m.spectator && (r.st === "lobby" ? participants(r).length < Math.min(r.cfg.total, roomCap(r)) : !!availableTeam(r)), nextBudgetBonus: m.nextBudgetBonus || 0, me: m.tid ?? -1, members: r.members.map(x => ({ id: x.sid, name: x.name, hideMoney: !!x.hideMoney, futury:memberBadge(x), badges:roomBadges(x), logo: x.logo, host: x.sid == r.host, ready: !!x.ready, spectator: !!x.spectator, connected: io.sockets.sockets.has(x.sid) })) };
   if (!m.spectator && r.startVote && r.startVote.target === startVoteTarget(r)) {
     const { id, votes } = r.startVote, voters = startVoters(r);
@@ -3275,7 +3275,7 @@ function publicRanking(req, res, build) {
 const rankedByMode = ({ffcmModeFixed, ...row}) => ({ ...row, byMode: careerModes({ ...row, ffcmModeFixed }) });
 app.get("/api/player-ranking",(req,res)=>publicRanking(req,res,()=>Object.values(site.playerRanking||{}).filter(inRoster).map(rankedByMode)));
 // Selo FUTURY no ranking segue a conta (pelo nick), não só quem estava logado quando a partida acabou.
-const ftNickBadge=name=>{const k=String(name||"").normalize("NFC").toLowerCase(),all={...Object.fromEntries(futuryMembers.map(m=>[m.nick.normalize("NFC").toLowerCase(),m])),...(site.futuryAccounts||{})},a=all[k]||Object.values(all).find(x=>x.display&&x.display.normalize("NFC").toLowerCase()===k);return !!a&&!a.custom&&a.badge!==false}; // selo FT só de quem tem (pedroW não: ele usa os selos de CEO e dos times)
+const ftNickBadge=name=>{const k=String(name||"").normalize("NFC").toLowerCase(),all={...Object.fromEntries(futuryMembers.map(m=>[m.nick.normalize("NFC").toLowerCase(),m])),...(site.futuryAccounts||{})},a=all[k]||Object.values(all).find(x=>x.display&&x.display.normalize("NFC").toLowerCase()===k);return !!a&&(!a.custom||isManager(a))&&a.badge!==false}; // selo FT só de quem tem (pedroW não: ele usa os selos de CEO e dos times)
 // Selos da conta no ranking (CEO, função especial, times), iguais aos da sala; procura a conta pelo nick
 const ftAccountByNick=name=>{const k=String(name||"").normalize("NFC").toLowerCase(),all={...Object.fromEntries(futuryMembers.map(m=>[m.nick.normalize("NFC").toLowerCase(),m])),...(site.futuryAccounts||{})};return all[k]||Object.values(all).find(x=>x.display&&x.display.normalize("NFC").toLowerCase()===k)||null};
 const rankBadges=name=>{const a=ftAccountByNick(name);if(!a?.nick)return null;const badges=accountBadges(a);return badges.ownerRole||badges.special||badges.profileTeams.length||badges.supportPlan?badges:null};
@@ -3990,20 +3990,11 @@ futuryAuth.setTeamLookup((tag, ...names) => {
   }
   return first;
 });
+const {futuryRoster,isManager}=require("./partner-accounts");
 const futuryMembers=[
  {nick:"DAV",role:"Colaborador",custom:true},
  {nick:"LUCAS9",role:"Idealizador",custom:true},
- {nick:"pedroW",role:"Analista",badge:false,profileTeams:["Influence Rage","DUX Invictus"]},
- ...DATA.laff.players.filter(p=>p.team==="FUTURY").map(p=>({nick:p.n,role:"Jogador",photo:p.photo})),
- ...DATA.laff.coaches.filter(p=>p.team==="FUTURY").map(p=>({nick:p.n,role:"Coach",photo:p.photo})),
- {nick:"BAN",role:"Analista",photo:"/futury/BAN.jpg"},
- {nick:"TN",role:"Analista",photo:"/futury/TN.png"},
- {nick:"GABINO",role:"Coach",photo:"/futury/GABINO.jpg"},
- {nick:"FIXA",role:"Coach",photo:"/futury/FIXA.jpg"},
- {nick:"BABALU",role:"Jogador",photo:"/futury/BABALU.jpg"},
- {nick:"PAOLLO",role:"CEO",photo:"/futury/PAOLLO.jpg"},
- {nick:"PSI WESLEY",role:"Psicólogo"},
- {nick:"Jotaa",role:"Membro"}
+ ...futuryRoster
 ];
 const futuryLimits=new Map();
 setInterval(()=>{for(const [k,v] of futuryLimits)if(v.until<=Date.now())futuryLimits.delete(k)},60000).unref();
@@ -4026,7 +4017,7 @@ function rerouteLeft(r, m) {
   const key = "ft:" + String(account.nick || "").toLowerCase(), used = r.ch?.rerouteUsed?.[key] || 0;
   return used < max ? { key, left: max - used, max } : null;
 }
-const memberBadge=m=>!!m&&((account)=>!!account&&!account.custom&&account.badge!==false)(futuryAuth.identity(site,m.ftToken));
+const memberBadge=m=>!!m&&((account)=>!!account&&(!account.custom||isManager(account))&&account.badge!==false)(futuryAuth.identity(site,m.ftToken));
 // Pico de jogadores por dia (horário de Brasília): conectados no site, jogando (técnicos em sala, sem espectador)
 // e salas abertas. Confere a cada 10 s e na hora que alguém entra; grava no site.json no máximo 1x por minuto.
 const brDay = (t = Date.now()) => new Date(t).toLocaleDateString("sv-SE", { timeZone: "America/Sao_Paulo" });
