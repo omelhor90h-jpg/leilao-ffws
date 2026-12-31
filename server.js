@@ -69,12 +69,12 @@ let catalogJson;
 app.get("/api/data", (q, r) => { // fotos: public/photos/<tema>/{jogadores,coaches,analistas}/NOME.png
   r.type("json").set("Cache-Control","no-cache"); // sempre confere (ETag): foto ou carta nova aparece na hora
   if (catalogJson) return responseBody(q, r, catalogJson);
-  const photos = {}, shown = ([id]) => id !== "marinho" || !THEMES[id].locked;
+  const photos = {};
   for (const id in THEMES) {
     if (THEMES[id].locked) continue;
     photos[id] = photoMap(id);
   }
-  catalogJson = {body:Buffer.from(JSON.stringify({ themes: Object.fromEntries(Object.entries(THEMES).filter(shown)), teams: Object.fromEntries(Object.entries(DATA).filter(shown).map(([id, d]) => [id, d.teams])), photos, catalog: Object.fromEntries(Object.entries(DATA).filter(([id]) => !THEMES[id].locked).map(([id,d])=>[id, [["p",d.players],["c",d.coaches],["a",d.analysts]].flatMap(([k,items])=>items.map(({n,team,role,role2,fl,photo,igl,iglAlt,alt,note,r})=>({n,team,k,photo,role:role||(k==="c"?"COACH":"ANALISTA"),role2,fl,igl,iglAlt,alt,note,r}))) ])) }))};
+  catalogJson = {body:Buffer.from(JSON.stringify({ themes: THEMES, teams: Object.fromEntries(Object.entries(DATA).map(([id, d]) => [id, d.teams])), photos, catalog: Object.fromEntries(Object.entries(DATA).filter(([id]) => !THEMES[id].locked).map(([id,d])=>[id, [["p",d.players],["c",d.coaches],["a",d.analysts]].flatMap(([k,items])=>items.map(({n,team,role,role2,fl,photo,igl,iglAlt,alt,note,r})=>({n,team,k,photo,role:role||(k==="c"?"COACH":"ANALISTA"),role2,fl,igl,iglAlt,alt,note,r}))) ])) }))};
   responseBody(q, r, catalogJson);
 });
 
